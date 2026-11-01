@@ -980,7 +980,8 @@ writeModuleJson schemaMap basePath mod = do
     case CodeGeneration.moduleToJson schemaMap mod of
       Left err -> fail $ "Failed to convert module to JSON: " ++ unModuleName (moduleName mod) ++ ": " ++ showError err
       Right jsonStr -> do
-        let filePath = basePath FP.</> CodeGeneration.moduleNameToPath (moduleName mod) ++ ".json"
+        let relPath = CodeGeneration.moduleNameToPath (moduleName mod) ++ ".json"
+            filePath = basePath FP.</> relPath
             newContent = jsonStr ++ "\n"
         SD.createDirectoryIfMissing True $ FP.takeDirectory filePath
         -- Skip the write (and the putStrLn spam) when the on-disk content
@@ -997,6 +998,21 @@ writeModuleJson schemaMap basePath mod = do
         CM.unless skip $ do
           TIO.writeFile filePath (T.pack newContent)
           putStrLn $ "Wrote: " ++ filePath
+        -- #789 (second gap): verify the write actually landed at its full
+        -- size before this call returns successfully. Without this, a
+        -- truncated write here (ENOSPC, kill, OOM) is MORE dangerous than
+        -- the dist/haskell generation gap this issue was originally filed
+        -- for: every caller of 'writeModuleJson' (writeModulesJson,
+        -- writeModulesJsonPackageSplit's writePackageSplitJson /
+        -- inferAndWriteByPackage paths) unconditionally refreshes the
+        -- content-hash digest on return, which would mark the truncated
+        -- file as cache-fresh -- so a subsequent run sees a clean cache
+        -- hit and never attempts to regenerate it, baking the truncation
+        -- in permanently instead of just failing to produce it once.
+        missing <- verifyWrittenFiles basePath id [(relPath, newContent)]
+        CM.unless (Prelude.null missing) $
+          fail $ "writeModuleJson: " ++ unModuleName (moduleName mod)
+            ++ ": wrote a truncated or missing file at " ++ filePath
 
 -- | Write multiple modules to JSON files.
 -- Each module is written to basePath/<namespace-path>.json
