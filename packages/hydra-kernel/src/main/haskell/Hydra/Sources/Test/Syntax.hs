@@ -59,6 +59,7 @@ module_ = Module {
       Phantoms.toDefinition moduleAliasGroup,
       Phantoms.toDefinition multiLineDocCommentGroup,
       Phantoms.toDefinition nominalSugarGroup,
+      Phantoms.toDefinition operatorSugarGroup,
       Phantoms.toDefinition parseModulesGroup,
       Phantoms.toDefinition primitiveProvisionGroup,
       Phantoms.toDefinition primitiveSignatureSyntaxGroup,
@@ -78,9 +79,9 @@ allTests = define "allTests" $
   where
     subgroups = [annotationRoundtripGroup, corpusRoundtripGroup, doSugarGroup, forallMultiBinderGroup,
                  lambdaMultiBinderGroup, lazyParameterRoundtripGroup, mapSetLiteralGroup, moduleAliasGroup,
-                 multiLineDocCommentGroup, nominalSugarGroup, parseModulesGroup, primitiveProvisionGroup,
-                 primitiveSignatureSyntaxGroup, sourceSpanGroup, sourcePositionGroup, termDocCommentGroup,
-                 typeSourceSpanGroup, unqualifiedNamesGroup]
+                 multiLineDocCommentGroup, nominalSugarGroup, operatorSugarGroup, parseModulesGroup,
+                 primitiveProvisionGroup, primitiveSignatureSyntaxGroup, sourceSpanGroup, sourcePositionGroup,
+                 termDocCommentGroup, typeSourceSpanGroup, unqualifiedNamesGroup]
 
 -- | Print a term signature, then parse the printed text back, and show the round-tripped
 -- signature. Compares against the original signature's own printed form, so the test both
@@ -1369,6 +1370,78 @@ doSugarGroup = define "doSugarGroup" $
       "do effect { eff, r }" doEffectSeqExpected,
     termParseTest "do list: single result clause (no bind)"
       "do list { r }" doListSingleExpected])
+
+-- #811 Wave 2 operator-sugar fixtures ------------------------------------------------------------
+-- All parse-only: each test asserts parse(sugar) desugars to the explicit primitive-application
+-- term. Built with appT/refT (plain applications); comparison via printed form (termParseTest), so
+-- the parser's span annotations don't affect equality.
+
+-- 'prim a b' == primitive applied to two args.
+op2 :: String -> TypedTerm Term -> TypedTerm Term -> TypedTerm Term
+op2 prim a b = appT (appT (refT prim) a) b
+
+operatorSugarGroup :: TypedTermDefinition TestGroup
+operatorSugarGroup = define "operatorSugarGroup" $
+  doc "Infix/prefix operator + pipeline sugar (#811 Wave 2): parse-only desugaring to hydra.core.lib.* applications" $
+  Testing.testGroup (string "operator sugar") nothing (list ([] :: [TypedTerm TestGroup])) (list [
+    -- arithmetic
+    termParseTest "add: a + b -> math.add a b"
+      "a + b" (op2 "hydra.core.lib.math.add" (refT "a") (refT "b")),
+    termParseTest "sub: a - b -> math.sub a b (binary minus)"
+      "a - b" (op2 "hydra.core.lib.math.sub" (refT "a") (refT "b")),
+    termParseTest "mul: a * b -> math.mul a b"
+      "a * b" (op2 "hydra.core.lib.math.mul" (refT "a") (refT "b")),
+    termParseTest "div: a / b -> math.divide a b"
+      "a / b" (op2 "hydra.core.lib.math.divide" (refT "a") (refT "b")),
+    -- precedence: '*' tighter than '+'  => a + (b*c)
+    termParseTest "precedence: a + b * c -> math.add a (math.mul b c)"
+      "a + b * c"
+      (op2 "hydra.core.lib.math.add" (refT "a") (op2 "hydra.core.lib.math.mul" (refT "b") (refT "c"))),
+    -- left-assoc: a - b - c => (a-b)-c
+    termParseTest "left-assoc: a - b - c -> math.sub (math.sub a b) c"
+      "a - b - c"
+      (op2 "hydra.core.lib.math.sub" (op2 "hydra.core.lib.math.sub" (refT "a") (refT "b")) (refT "c")),
+    -- binary minus vs negative literal: 'f -1:int32' is application of f to -1 (literal), NOT subtraction
+    termParseTest "neg-literal: f -1:int32 is application (tighter than binary minus)"
+      "f -1:int32" (appT (refT "f") (i32T (0 - 1))),
+    -- comparison
+    termParseTest "lt: a < b -> ordering.lt a b"
+      "a < b" (op2 "hydra.core.lib.ordering.lt" (refT "a") (refT "b")),
+    termParseTest "lte: a <= b -> ordering.lte a b (longer token not shadowed by '<')"
+      "a <= b" (op2 "hydra.core.lib.ordering.lte" (refT "a") (refT "b")),
+    termParseTest "eq: a == b -> equality.equal a b"
+      "a == b" (op2 "hydra.core.lib.equality.equal" (refT "a") (refT "b")),
+    termParseTest "gte: a >= b -> ordering.gte a b"
+      "a >= b" (op2 "hydra.core.lib.ordering.gte" (refT "a") (refT "b")),
+    termParseTest "gt: a > b -> ordering.gt a b"
+      "a > b" (op2 "hydra.core.lib.ordering.gt" (refT "a") (refT "b")),
+    -- comparison looser than arithmetic: a + b < c => (a+b) < c
+    termParseTest "mixed: a + b < c -> ordering.lt (math.add a b) c"
+      "a + b < c"
+      (op2 "hydra.core.lib.ordering.lt" (op2 "hydra.core.lib.math.add" (refT "a") (refT "b")) (refT "c")),
+    -- boolean
+    termParseTest "and: a && b -> logic.and a b"
+      "a && b" (op2 "hydra.core.lib.logic.and" (refT "a") (refT "b")),
+    termParseTest "or: a || b -> logic.or a b"
+      "a || b" (op2 "hydra.core.lib.logic.or" (refT "a") (refT "b")),
+    -- '&&' right-assoc: a && b && c => and a (and b c)
+    termParseTest "and right-assoc: a && b && c -> logic.and a (logic.and b c)"
+      "a && b && c"
+      (op2 "hydra.core.lib.logic.and" (refT "a") (op2 "hydra.core.lib.logic.and" (refT "b") (refT "c"))),
+    -- '&&' tighter than '||': a && b || c => or (and a b) c
+    termParseTest "and tighter than or: a && b || c -> logic.or (logic.and a b) c"
+      "a && b || c"
+      (op2 "hydra.core.lib.logic.or" (op2 "hydra.core.lib.logic.and" (refT "a") (refT "b")) (refT "c")),
+    -- prefix not
+    termParseTest "not: !a -> logic.not a"
+      "!a" (appT (refT "hydra.core.lib.logic.not") (refT "a")),
+    termParseTest "not unicode: \172a -> logic.not a"
+      "\172a" (appT (refT "hydra.core.lib.logic.not") (refT "a")),
+    -- pipeline: reversed application
+    termParseTest "pipeline: x |> f -> f x"
+      "x |> f" (appT (refT "f") (refT "x")),
+    termParseTest "pipeline chain: x |> f |> g -> g (f x)"
+      "x |> f |> g" (appT (refT "g") (appT (refT "f") (refT "x")))])
 
 ----------------------------------------------------------------------------------------------
 -- #815: source spans

@@ -87,6 +87,8 @@ module_ = Module {
               "Parsers for hydra.core.model types, per docs/specification/syntax.md. The counterpart to hydra.core.print.model.")}
   where
    definitions = [
+     toDefinition additiveLevel,
+     toDefinition andLevel,
      toDefinition annotSuffix,
      toDefinition atomicTerm,
      toDefinition backtickedName,
@@ -100,6 +102,7 @@ module_ = Module {
      toDefinition caseSugarTerm,
      toDefinition caseTerm,
      toDefinition caseTermField,
+     toDefinition comparisonLevel,
      toDefinition constraint,
      toDefinition decimalDigits,
      toDefinition doClause,
@@ -118,15 +121,18 @@ module_ = Module {
      toDefinition listTerm,
      toDefinition literalLit,
      toDefinition literalTypeLit,
+     toDefinition multiplicativeLevel,
      toDefinition name,
      toDefinition numericLit,
      toDefinition optionalTerm,
+     toDefinition orLevel,
      toDefinition parseTerm,
      toDefinition parseTermSignature,
      toDefinition parseTermWithSpans,
      toDefinition parseType,
      toDefinition parseTypeScheme,
      toDefinition parseTypeWithSpans,
+     toDefinition pipelineLevel,
      toDefinition postfixTerm,
      toDefinition postfixType,
      toDefinition primitiveSignature,
@@ -150,6 +156,7 @@ module_ = Module {
      toDefinition typeFunctionLevel,
      toDefinition typeKeyword,
      toDefinition typeScheme,
+     toDefinition unaryNotLevel,
      toDefinition unsignedDigits,
      toDefinition unwrapTerm,
      toDefinition whitespace,
@@ -1117,15 +1124,136 @@ applicationLevel =
     applyLeft = "f" ~> "a" ~>
       Positions.annotateApplicationSpan @@ var "f" @@ var "a" @@ Core.termApplication (Core.application (var "f") (var "a"))
 
--- | Parse a term (the full grammar, top-level entry point): the application level.
--- NOTE: this entry point does not itself implement the '@'/'⟨⟩' postfix loop or the right-hand
--- side of '->' (types only) -- those are folded into 'postfixTerm' (for '@'/'⟨⟩') and into
--- typeFunctionLevel (for types). Term grammar has no infix operators above application per the
--- precedence table, so 'term' is exactly 'applicationLevel'.
+-- #811 Wave 2: infix-operator + pipeline sugar, as precedence bands layered ABOVE application and
+-- BELOW the binder bodies. All PARSE-ONLY: each operator desugars immediately to a plain primitive
+-- application (or, for '|>', a reversed application) -- no new AST node, and the printer re-emits the
+-- prefix form. Bands, tightest→loosest: application < unary '!' < '*' '/' < '+' '-' < comparison
+-- < '&&' < '||' < '|>'. ASCII operators are intentional (spec §2.3/§2.6 amended for term-level
+-- arithmetic/logic/pipeline). Left-assoc bands use the applicationLevel 'P.many'+'Lists.foldl'
+-- idiom; '&&'/'||' are right-assoc (matching logic.and/or's short-circuit nesting) via the
+-- typeFunctionLevel recursion idiom. The desugar builds Core.termApplication and mirrors
+-- applicationLevel's span annotation.
+
+-- | Build 'prim a b' as a double application, with span annotation (mirrors applicationLevel).
+opApply2 :: TypedTerm (String -> Term -> Term -> Term)
+opApply2 = "prim" ~> "a" ~> "b" ~>
+  "f1" <~ (Positions.annotateApplicationSpan @@ (Core.termVariable (Core.name (var "prim"))) @@ var "a"
+            @@ Core.termApplication (Core.application (Core.termVariable (Core.name (var "prim"))) (var "a"))) $
+  Positions.annotateApplicationSpan @@ var "f1" @@ var "b"
+    @@ Core.termApplication (Core.application (var "f1") (var "b"))
+
+-- | Parse the unary-prefix level (#811, tightest operator band): optional leading '!' (logical NOT),
+-- then an application-level term. '!x' desugars to 'logic.not x'. A Unicode '¬' is also accepted.
+-- Non-prefixed input falls straight through to applicationLevel.
+unaryNotLevel :: TypedTermDefinition (Parser Term)
+unaryNotLevel = define "unaryNotLevel" $
+  doc "Parse a unary-prefix term: optional '!'/'¬' (logic.not) then an application-level term" $
+  P.alt
+    @@ (P.bind @@ notOp @@ (constant $
+          P.map @@ ("x" ~> Core.termApplication (Core.application
+                      (Core.termVariable (Core.name (string "hydra.core.lib.logic.not"))) (var "x")))
+            @@ (P.lazy @@ (constant $ asTerm unaryNotLevel))))
+    @@ applicationLevel
+  where
+    notOp = P.alt @@ (termKeyword @@ string "!") @@ (termKeyword @@ string "\172")    -- '!' or '¬'
+
+-- | Left-associative binary band builder: parse 'next', then zero or more '(op, next)' pairs,
+-- left-folding each into 'prim op a b'. 'ops' is a list of (token, primitiveName); the FIRST
+-- matching token wins, so callers list longer tokens before their prefixes (e.g. "<=" before "<").
+opLevelLeft :: TypedTerm (Parser Term) -> [(String, String)] -> TypedTerm (Parser Term)
+opLevelLeft next ops =
+  P.bind @@ next @@ ("t0" ~>
+    P.map @@ ("rest" ~> Lists.foldl (asTerm applyPair) (var "t0") (var "rest")) @@
+      (P.many @@ opPair))
+  where
+    -- one (prim, rhs) pair: try each operator token; on match, pair its primitive with the rhs
+    opPair = P.bind @@ opToken @@ ("prim" ~> P.map @@ ("b" ~> pair (var "prim") (var "b")) @@ next)
+    opToken = P.choice @@ list
+      [ P.bind @@ (termKeyword @@ string tok) @@ (constant $ P.pure @@ string prim) | (tok, prim) <- ops ]
+    applyPair = "acc" ~> "pr" ~> opApply2 @@ (Pairs.first (var "pr")) @@ var "acc" @@ (Pairs.second (var "pr"))
+
+-- | Right-associative binary band builder (for '&&'/'||'): parse 'next' (the next-tighter band),
+-- then if 'tok' follows, recurse into 'self' for the right side and build 'prim left right'. Right
+-- recursion gives right-associativity, which matches logic.and/or's short-circuit nesting
+-- (a && b && c = and a (and b c)). #802 made logic.and/or lazy in their 2nd operand via the
+-- primitive's own TermSignature, so the plain application emitted here inherits short-circuit
+-- evaluation. 'self' is the band's own registered definition (for the right-side recursion via
+-- P.lazy); 'next' is the next-tighter band's parser.
+-- NOTE: helper combinator, not a registered parser definition. Its first PARAMETER is a
+-- TypedTermDefinition, which the def-completeness checker's signature scan would otherwise misread
+-- as this binding itself being a registered definition; the marker on the next line excludes it.
+-- unregistered: helper combinator whose signature starts with a TypedTermDefinition parameter
+opLevelRight :: TypedTermDefinition (Parser Term) -> TypedTerm (Parser Term) -> String -> String -> TypedTerm (Parser Term)
+opLevelRight self next tok prim =
+  P.bind @@ next @@ ("a" ~>
+    P.alt
+      @@ (P.bind @@ (termKeyword @@ string tok) @@ (constant $
+            P.map @@ ("b" ~> opApply2 @@ string prim @@ var "a" @@ var "b")
+              @@ (P.lazy @@ (constant $ asTerm self))))
+      @@ (P.pure @@ var "a"))
+
+-- | Multiplicative band: '*' '/' (left-assoc) over math.mul / math.divide. Next-tighter: unaryNot.
+multiplicativeLevel :: TypedTermDefinition (Parser Term)
+multiplicativeLevel = define "multiplicativeLevel" $
+  doc "Parse '*' '/' (left-assoc) over math.mul / math.divide" $
+  opLevelLeft (asTerm unaryNotLevel)
+    [("*", "hydra.core.lib.math.mul"), ("/", "hydra.core.lib.math.divide")]
+
+-- | Additive band: '+' '-' (left-assoc) over math.add / math.sub. Next-tighter: multiplicative.
+-- NOTE on binary '-': a leading '-' abutting digits is part of a numeric literal (§2.6), consumed by
+-- applicationLevel as an argument BEFORE this band sees an infix '-'; the lexeme '-' here (whitespace-
+-- skipping) is the binary operator. 'f -1:int32' = application; 'a - b' / 'a - 1:int32' = subtraction.
+additiveLevel :: TypedTermDefinition (Parser Term)
+additiveLevel = define "additiveLevel" $
+  doc "Parse '+' '-' (left-assoc) over math.add / math.sub" $
+  opLevelLeft (asTerm multiplicativeLevel)
+    [("+", "hydra.core.lib.math.add"), ("-", "hydra.core.lib.math.sub")]
+
+-- | Comparison band: '<=' '<' '>=' '>' '==' (non-chaining in practice; parsed left-assoc) over
+-- ordering.lte/lt/gte/gt and equality.equal. Longer tokens listed first so '<' doesn't shadow '<='.
+-- Next-tighter: additive.
+comparisonLevel :: TypedTermDefinition (Parser Term)
+comparisonLevel = define "comparisonLevel" $
+  doc "Parse '< <= == >= >' over ordering.* / equality.equal" $
+  opLevelLeft (asTerm additiveLevel)
+    [("<=", "hydra.core.lib.ordering.lte"), (">=", "hydra.core.lib.ordering.gte"),
+     ("==", "hydra.core.lib.equality.equal"), ("<", "hydra.core.lib.ordering.lt"),
+     (">", "hydra.core.lib.ordering.gt")]
+
+-- | Boolean-AND band: '&&' (right-assoc) over logic.and. Next-tighter: comparison.
+andLevel :: TypedTermDefinition (Parser Term)
+andLevel = define "andLevel" $
+  doc "Parse '&&' (right-assoc) over logic.and (lazy 2nd operand via #802)" $
+  opLevelRight andLevel (asTerm comparisonLevel) "&&" "hydra.core.lib.logic.and"
+
+-- | Boolean-OR band: '||' (right-assoc) over logic.or. Next-tighter: and.
+orLevel :: TypedTermDefinition (Parser Term)
+orLevel = define "orLevel" $
+  doc "Parse '||' (right-assoc) over logic.or (lazy 2nd operand via #802)" $
+  opLevelRight orLevel (asTerm andLevel) "||" "hydra.core.lib.logic.or"
+
+-- | Pipeline band (loosest operator band): '|>' (left-assoc). 'x |> f' desugars to the application
+-- 'f x' (reversed application); 'x |> f |> g' = 'g (f x)'. No primitive -- pure application. Next-
+-- tighter: or.
+pipelineLevel :: TypedTermDefinition (Parser Term)
+pipelineLevel = define "pipelineLevel" $
+  doc "Parse '|>' (left-assoc): 'x |> f' = 'f x' (reversed application)" $
+  P.bind @@ (asTerm orLevel) @@ ("t0" ~>
+    P.map @@ ("rest" ~> Lists.foldl (asTerm applyRev) (var "t0") (var "rest")) @@
+      (P.many @@ pipeRhs))
+  where
+    pipeRhs = P.bind @@ (termKeyword @@ string "|>") @@ (constant $ asTerm orLevel)
+    applyRev = "x" ~> "f" ~>
+      Positions.annotateApplicationSpan @@ var "f" @@ var "x"
+        @@ Core.termApplication (Core.application (var "f") (var "x"))
+
+-- | Parse a term (the full grammar, top-level entry point): the loosest operator band (pipeline),
+-- which chains down through the operator precedence bands to application and the atoms. (Pre-#811
+-- this was exactly 'applicationLevel'; Wave 2 inserted the operator bands between.)
 term :: TypedTermDefinition (Parser Term)
 term = define "term" $
-  doc "Parse a full term: application of postfix-level terms" $
-  applicationLevel
+  doc "Parse a full term: operator-precedence bands down to application of postfix-level terms" $
+  asTerm pipelineLevel
 
 -- | Like 'parseTerm', but keeps the source spans: every parsed node is wrapped in a span-only annotation layer
 -- (see hydra.core.positions) recording the codepoint range [start, end) it was parsed from.

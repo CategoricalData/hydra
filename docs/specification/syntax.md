@@ -69,7 +69,14 @@ exactly like non-canonical whitespace.
 
 ### 2.3 Operators and tokens
 
-The grammar is Unicode-only: there are no ASCII synonyms for the Unicode operators.
+The **structural** operators — the type/binder/annotation syntax — are Unicode-only: there are no
+ASCII synonyms for `λ`, `Λ`, `∀`, `→`, `⇒`, `⟨`, `⟩`. The **term-level infix/prefix operator sugar**
+(§3; arithmetic, comparison, boolean, pipeline — a parse-only abbreviation over
+`hydra.core.lib.*` primitive applications) uses conventional ASCII tokens, since those operators
+have no established Unicode spelling and an ASCII-free arithmetic/logic notation would be hostile to
+authors. (`!` additionally admits the Unicode synonym `¬`.) This is the single exception to the
+Unicode-only rule, and it is confined to the operator sugar; the structural grammar remains
+Unicode-only.
 
 | Token | Role |
 |---|---|
@@ -86,6 +93,10 @@ The grammar is Unicode-only: there are no ASCII synonyms for the Unicode operato
 | `:` | type ascription (lambda domains, literal suffixes, type fields) |
 | `` ` `` | name escaping |
 | `#` | comment start |
+| `+` `-` `*` `/` | arithmetic operator sugar (§3; over `math.add`/`sub`/`mul`/`divide`) |
+| `<` `<=` `==` `>=` `>` | comparison operator sugar (§3; over `ordering.*`/`equality.equal`) |
+| `&&` `\|\|` `!` (`¬`) | boolean operator sugar (§3; over `logic.and`/`or`/`not`) |
+| `\|>` | pipeline operator sugar (§3; `x \|> f` = `f x`) |
 
 **Typing the Unicode operators.**
 Because the grammar is Unicode-only, every program needs `λ`, `Λ`, `∀`, `→`, `⇒`, `⟨`, and `⟩`,
@@ -174,8 +185,14 @@ The same kernel code SHOULD serve JSON and textual printing and parsing of strin
 - **Binary**: a base64 string with the `binary` suffix — `"aGVsbG8=":binary`.
   Standard base64 alphabet with padding, exactly as specified by the
   [JSON wire format](json-format.md)'s binary encoding.
-- The character `-` occurs only inside numeric literals (there are no infix operators),
-  so a form such as `f -1:int32` lexes unambiguously.
+- A `-` immediately abutting digits (no intervening whitespace) is part of a numeric literal
+  (`-7:int64`, `-0.5`). The term grammar also has a binary `-` operator (§3, additive band), but it
+  is a *lexeme* — it skips leading whitespace and is recognized only at an operator boundary, after a
+  complete left operand. So the literal reading wins at the tightest level: in `f -1:int32`, the
+  `-1:int32` is a negative literal consumed as an argument by application (tighter than the additive
+  band), not a subtraction; `a - b` and `a - 1:int32` (with surrounding space) are subtraction.
+  (Before #811 there were no infix operators at all and `-` occurred only inside literals; the
+  operator sugar of §3 is the parse-only addition.)
 
 ### 2.7 Reserved words
 
@@ -209,14 +226,16 @@ Precedence, tightest to loosest:
 
 1. postfix: `@` annotation, `⟨T⟩` type application
 2. application: adjacency, left-associative
-3. infix operator sugar (RESERVED, #811): `!`/`¬` prefix, then (tightest to loosest)
-   `*` `/`, `+` `-`, `++` (concat, exact token TBD), comparison (`<` `<=` `==` `>=` `>`),
-   `&&`, `||`, `|>` — all looser than application and tighter than `→`, so
-   `f x + g y` parses as `(f x) + (g y)`, and `a + b → c` parses as `(a + b) → c`.
-   The relative order among these operator tiers follows conventional precedence
-   (arithmetic tighter than comparison, comparison tighter than boolean, pipeline
-   loosest) and is not otherwise stated in #811; it is not yet exercised by any
-   printer or parser.
+3. infix/prefix operator sugar (#811, parse-only): `!`/`¬` prefix, then (tightest to loosest)
+   `*` `/`, `+` `-`, comparison (`<` `<=` `==` `>=` `>`), `&&`, `||`, `|>` — all looser than
+   application and tighter than `→`, so `f x + g y` parses as `(f x) + (g y)`, and `a + b → c`
+   parses as `(a + b) → c`. The relative order follows conventional precedence (arithmetic
+   tighter than comparison, comparison tighter than boolean, pipeline loosest). `*` `/` `+` `-`
+   and `|>` are left-associative; `&&` `||` are right-associative (matching `logic.and`/`or`'s
+   short-circuit nesting). The parser accepts these and desugars immediately to the
+   `hydra.core.lib.*` primitive applications below; the printer emits the prefix form (parse-only,
+   per §1's carve-out). Concat `++` is NOT yet included — it maps to two primitives
+   (`strings.concat2`/`lists.concat2`) and needs type-directed resolution; tracked as a follow-up.
 4. `→`: right-associative
 5. binder bodies (`λ`, `Λ`, `let`, `forall`, `∀`): extend maximally to the right
 
@@ -231,7 +250,7 @@ term          ::= annotatedTerm | applicationTerm | caseTerm | doTerm | eitherTe
                 | setTerm | typeApplicationTerm | typeLambdaTerm | unitTerm
                 | unwrapTerm | variableTerm | wrapTerm
                 | '(' term ')'
-                | operatorTerm   -- SUGAR, RESERVED (#811), not yet implemented
+                | operatorTerm   -- SUGAR (#811, parse-only): infix/prefix operator + pipeline
 
 annotatedTerm ::= term annot
 annot         ::= '@' term        -- postfix, abutting the left term (no space); payload
@@ -325,21 +344,23 @@ pattern       ::= '(' name ',' name ')'         -- pair destructuring
                 | '{' name (',' name)* '}'      -- record destructuring (field names
                                                -- double as the bound variable names)
 
--- Infix operator sugar (SUGAR, RESERVED (#811), not yet implemented): parse-only;
--- the parser desugars each operator immediately to the primitive-application form
--- shown, and the printer continues to emit only that prefix form (§1 round-trip
--- carve-out: see the Notes below). Precedence is given in this section's table above.
-operatorTerm  ::= term arithOp term             -- 'x + y' ⇒ 'math.add x y', etc.
-                | term compareOp term           -- 'x < y' ⇒ 'ordering.lt x y', etc.
-                | term '&&' term                -- ⇒ 'logic.and x y'
-                | term '||' term                -- ⇒ 'logic.or x y'
-                | '!' term                      -- prefix; ⇒ 'logic.not x'
-                                                -- ('¬' also admissible, per §2.3's
-                                                -- Unicode-only convention; token TBD
-                | term '++' term                -- concat; exact token TBD, see #811
-                | term '|>' term (' |>' term)*  -- pipeline; 'x |> f |> g' ⇒ 'g (f x)'
-arithOp       ::= '+' | '-' | '*' | '/'         -- '-' as binary minus: exact
-                                               -- primitive TBD, see #811
+-- Infix/prefix operator sugar (SUGAR, #811, parse-only): the parser desugars each operator
+-- immediately to the primitive-application form shown, and the printer emits only that prefix
+-- form (§1 round-trip carve-out: see the Notes below). Precedence/associativity are in this
+-- section's table above. '-' as binary minus desugars to math.sub. '&&'/'||' desugar to
+-- logic.and/or, which are lazy in their second operand (#802) — the plain application inherits
+-- short-circuit evaluation (no thunk at the call site). Concat '++' is a planned follow-up (it
+-- maps to strings.concat2 OR lists.concat2 and needs type-directed resolution), so it is not in
+-- this grammar yet.
+operatorTerm  ::= '!' term                      -- prefix NOT; ⇒ 'logic.not x' ('¬' also accepted)
+                | term arithMulOp term          -- '*' '/' (left-assoc) ⇒ 'math.mul x y' / 'math.divide x y'
+                | term arithAddOp term          -- '+' '-' (left-assoc) ⇒ 'math.add x y' / 'math.sub x y'
+                | term compareOp term           -- (left-assoc) ⇒ 'ordering.lt x y' etc., 'equality.equal x y'
+                | term '&&' term                -- (right-assoc) ⇒ 'logic.and x y'
+                | term '||' term                -- (right-assoc) ⇒ 'logic.or x y'
+                | term '|>' term (' |>' term)*  -- pipeline (left-assoc); 'x |> f |> g' ⇒ 'g (f x)'
+arithMulOp    ::= '*' | '/'
+arithAddOp    ::= '+' | '-'
 compareOp     ::= '<' | '<=' | '==' | '>=' | '>'
 -- (The monadic 'do' block, formerly reserved here, has landed — its production
 -- 'doTerm'/'monadTag'/'doClause' is defined above alongside 'caseTerm'.)
