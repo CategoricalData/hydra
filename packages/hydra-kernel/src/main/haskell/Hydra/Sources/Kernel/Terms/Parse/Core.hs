@@ -126,6 +126,7 @@ module_ = Module {
      toDefinition numericLit,
      toDefinition optionalTerm,
      toDefinition orLevel,
+     toDefinition pairPattern,
      toDefinition parseTerm,
      toDefinition parseTermSignature,
      toDefinition parseTermWithSpans,
@@ -138,6 +139,7 @@ module_ = Module {
      toDefinition primitiveSignature,
      toDefinition projectTerm,
      toDefinition rawName,
+     toDefinition recordPattern,
      toDefinition recordTerm,
      toDefinition signedDigits,
      toDefinition stringLit,
@@ -810,21 +812,113 @@ lamBinder =
   where
     domainType = P.bind @@ (lexeme @@ (P.char @@ int32 58)) @@ (constant $ asTerm type_)    -- ':'
 
--- | Parse a lambdaTerm: 'λ' lamBinder (',' lamBinder)* '.' term. 'λp1,p2.body' desugars to the
--- same nested-lambda chain as 'λp1.λp2.body' (#711, consistent with forall/∀'s multi-binder
--- form); the AST is unchanged, only the surface syntax gains a comma-separated binder list.
+-- | Build a pair-destructuring let: 'let (x,y) := scrut in body' desugars to
+-- 'let <fresh> := scrut, x := pairs.first <fresh>, y := pairs.second <fresh> in body'. The scrutinee
+-- is bound once to a fresh variable (so it isn't re-evaluated per component), then each component is
+-- bound via pairs.first/second. #811 Wave 3, parse-only. 'fresh' is a generated name unlikely to
+-- collide; it is only referenced by the two component bindings.
+desugarPairLet :: TypedTerm (Name -> Name -> Term -> Term -> Term)
+desugarPairLet = "xn" ~> "yn" ~> "scrut" ~> "body" ~>
+  "pvar" <~ Core.name (string "_hydra_destructure_pair") $
+  "pref" <~ Core.termVariable (var "pvar") $
+  "bScrut" <~ Core.binding (var "pvar") (var "scrut") nothing $
+  "bX" <~ Core.binding (var "xn")
+            (Core.termApplication (Core.application
+              (Core.termVariable (Core.name (string "hydra.core.lib.pairs.first"))) (var "pref"))) nothing $
+  "bY" <~ Core.binding (var "yn")
+            (Core.termApplication (Core.application
+              (Core.termVariable (Core.name (string "hydra.core.lib.pairs.second"))) (var "pref"))) nothing $
+  Core.termLet (Core.let_ (list [var "bScrut", var "bX", var "bY"]) (var "body"))
+
+-- | Parse a '(' name ',' name ')' pair pattern, returning the two bound names as a pair. Shared by
+-- the destructuring forms of 'let' and 'λ' (#811 Wave 3).
+pairPattern :: TypedTermDefinition (Parser (Name, Name))
+pairPattern = define "pairPattern" $
+  doc "Parse a pair destructuring pattern: '(' name ',' name ')'" $
+  P.bind @@ (termKeyword @@ string "(") @@ (constant $
+    P.bind @@ (asTerm name) @@ ("xn" ~>
+      P.bind @@ (termKeyword @@ string ",") @@ (constant $
+        P.bind @@ (asTerm name) @@ ("yn" ~>
+          P.bind @@ (termKeyword @@ string ")") @@ (constant $
+            P.pure @@ pair (var "xn") (var "yn"))))))
+
+-- | Build a TYPED-record-destructuring let: 'let TypeName{f1, f2, ...} := scrut in body' desugars to
+-- 'let <fresh> := scrut, f1 := project(TypeName){f1} <fresh>, f2 := ... in body'. Each field binds a
+-- variable of the same name to the projection of that field from the scrutinee. The explicit
+-- TypeName makes Core.Projection {typeName, fieldName} buildable at parse time (#811 Wave 3,
+-- parse-only) — no inference or schema needed (the untyped '{f1,f2}' form, which lacks TypeName, is a
+-- deferred schema-aware follow-up). 'project(TypeName){f}' is a Term.project eliminator (a function
+-- record->field); applying it to the scrutinee projects the field.
+desugarRecordLet :: TypedTerm (Name -> [Name] -> Term -> Term -> Term)
+desugarRecordLet = "tname" ~> "fields" ~> "scrut" ~> "body" ~>
+  "rvar" <~ Core.name (string "_hydra_destructure_record") $
+  "rref" <~ Core.termVariable (var "rvar") $
+  "bScrut" <~ Core.binding (var "rvar") (var "scrut") nothing $
+  "fieldBindings" <~ Lists.map ("fn" ~>
+    Core.binding (var "fn")
+      (Core.termApplication (Core.application
+        (Core.termProject (Core.projection (var "tname") (var "fn"))) (var "rref"))) nothing)
+    (var "fields") $
+  Core.termLet (Core.let_ (Lists.cons (var "bScrut") (var "fieldBindings")) (var "body"))
+
+-- | Parse a typed record destructuring pattern: name '{' name (',' name)* '}'. Returns (typeName,
+-- [fieldNames]). The leading name is the record TYPE name (required — see desugarRecordLet); the
+-- braces hold the field names, which double as the bound variable names. (#811 Wave 3.)
+recordPattern :: TypedTermDefinition (Parser (Name, [Name]))
+recordPattern = define "recordPattern" $
+  doc "Parse a typed record destructuring pattern: TypeName '{' name (',' name)* '}'" $
+  P.bind @@ (asTerm name) @@ ("tname" ~>
+    P.bind @@ (termKeyword @@ string "{") @@ (constant $
+      P.bind @@ (P.sepBy1 @@ (asTerm name) @@ (termKeyword @@ string ",")) @@ ("fields" ~>
+        P.bind @@ (termKeyword @@ string "}") @@ (constant $
+          P.pure @@ pair (var "tname") (var "fields")))))
+
+-- | Parse a lambdaTerm: 'λ' (pair|record)Pattern '.' term (#811 Wave 3 destructuring), or
+-- 'λ' lamBinder (',' lamBinder)* '.' term (#711 multi-binder). The destructuring forms are tried
+-- first under 'P.try' (a pair pattern starts with '(', a record pattern is a name immediately
+-- followed by '{'); both rewind cleanly to the multi-binder form, which a '(' or 'name{' that isn't
+-- a destructuring pattern must reach. 'λp1,p2.body' desugars to the same nested-lambda chain as
+-- 'λp1.λp2.body' (consistent with forall/∀); 'λ(x,y).body' / 'λName{a,b}.body' bind a fresh param
+-- and destructure it in the body (parse-only).
 lambdaTerm :: TypedTermDefinition (Parser Term)
 lambdaTerm = define "lambdaTerm" $
-  doc "Parse a lambda term: 'λ' lamBinder (',' lamBinder)* '.' term" $
+  doc "Parse a lambda: 'λ' (pair|record)Pattern '.' term (#811), or 'λ' lamBinder (',' lamBinder)* '.' term (#711)" $
   P.bind @@ (lexeme @@ (P.char @@ int32 955)) @@ (constant $    -- 'λ'
-    P.bind @@ (P.sepBy1 @@ (asTerm lamBinder) @@ (lexeme @@ (P.char @@ int32 44))) @@ ("binders" ~>    -- ','
-      P.bind @@ (lexeme @@ (P.char @@ int32 46)) @@ (constant $    -- '.'
-        P.map @@ ("body" ~>
-            Lists.foldl
-              ("t" ~> "b" ~> Core.termLambda $ Core.lambda (Pairs.first (var "b")) (Pairs.second (var "b")) (var "t"))
-              (var "body")
-              (Lists.reverse $ var "binders")) @@
-          (P.lazy @@ (constant $ asTerm term)))))
+    P.choice @@ list [
+      P.try @@ pairLambda,       -- 'λ(x,y). b'  — starts with '(', distinct from a name
+      P.try @@ recordLambda,     -- 'λName{a,b}. b' — name then '{'; P.try rewinds if no '{'
+      multiBinderLambda])        -- 'λv[:t][, v2[:t2]]*. b'
+  where
+    -- 'λp1, p2. body' = 'λp1. λp2. body': comma-separated binders fold to a nested-lambda chain (#711).
+    multiBinderLambda =
+      P.bind @@ (P.sepBy1 @@ (asTerm lamBinder) @@ (lexeme @@ (P.char @@ int32 44))) @@ ("binders" ~>    -- ','
+        P.bind @@ (lexeme @@ (P.char @@ int32 46)) @@ (constant $    -- '.'
+          P.map @@ ("body" ~>
+              Lists.foldl
+                ("t" ~> "b" ~> Core.termLambda $ Core.lambda (Pairs.first (var "b")) (Pairs.second (var "b")) (var "t"))
+                (var "body")
+                (Lists.reverse $ var "binders")) @@
+            (P.lazy @@ (constant $ asTerm term))))
+    -- 'λ(x,y). body' = 'λp. let (x,y) := p in body': bind a fresh param, destructure it in the body.
+    pairLambda =
+      P.bind @@ (asTerm pairPattern) @@ ("pat" ~>
+        P.bind @@ (lexeme @@ (P.char @@ int32 46)) @@ (constant $    -- '.'
+          P.map @@ ("body" ~>
+            "pv" <~ Core.name (string "_hydra_destructure_arg") $
+            Core.termLambda (Core.lambda (var "pv") nothing
+              (desugarPairLet @@ (Pairs.first (var "pat")) @@ (Pairs.second (var "pat"))
+                @@ (Core.termVariable (var "pv")) @@ var "body"))) @@
+            (P.lazy @@ (constant $ asTerm term))))
+    -- 'λName{a,b}. body' = 'λp. let Name{a,b} := p in body'.
+    recordLambda =
+      P.bind @@ (asTerm recordPattern) @@ ("pat" ~>
+        P.bind @@ (lexeme @@ (P.char @@ int32 46)) @@ (constant $    -- '.'
+          P.map @@ ("body" ~>
+            "pv" <~ Core.name (string "_hydra_destructure_arg") $
+            Core.termLambda (Core.lambda (var "pv") nothing
+              (desugarRecordLet @@ (Pairs.first (var "pat")) @@ (Pairs.second (var "pat"))
+                @@ (Core.termVariable (var "pv")) @@ var "body"))) @@
+            (P.lazy @@ (constant $ asTerm term))))
 
 -- | Parse a binding: name [':' '(' typeScheme ')'] ':=' term.
 binding :: TypedTermDefinition (Parser Binding)
@@ -843,15 +937,43 @@ binding = define "binding" $
             P.bind @@ (termKeyword @@ string ")") @@ (constant $
               P.pure @@ var "ts"))))
 
--- | Parse a letTerm: 'let' binding (',' binding)* 'in' term.
+-- | Parse a letTerm: 'let' binding (',' binding)* 'in' term, or a destructuring let (#811 Wave 3):
+-- 'let (x,y) := e in body' (pair) or 'let TypeName{a,b} := e in body' (typed record), each desugaring
+-- to a plain 'let' that binds the scrutinee once then each component via pairs.first/second or
+-- project(TypeName){f}. The destructuring forms are tried first under 'P.try' (a pair pattern starts
+-- with '(', a record pattern is a name immediately followed by '{'); both rewind cleanly to the
+-- ordinary binding-list let, which a '(' or 'name{' that isn't a destructuring pattern must reach.
 letTerm :: TypedTermDefinition (Parser Term)
 letTerm = define "letTerm" $
-  doc "Parse a let term: 'let' binding (',' binding)* 'in' term" $
+  doc "Parse a let: 'let' binding (',' binding)* 'in' term, or a pair/typed-record destructuring let (#811 Wave 3)" $
   P.bind @@ (termKeyword @@ string "let") @@ (constant $
-    P.bind @@ (P.sepBy1 @@ (asTerm binding) @@ (termKeyword @@ string ",")) @@ ("bs" ~>
-      P.bind @@ (termKeyword @@ string "in") @@ (constant $
-        P.map @@ ("body" ~> Core.termLet (Core.let_ (var "bs") (var "body"))) @@
-          (P.lazy @@ (constant $ asTerm term)))))
+    P.choice @@ list [
+      P.try @@ pairLet,
+      P.try @@ recordLet,
+      plainLet])
+  where
+    inBody = P.bind @@ (termKeyword @@ string "in") @@ (constant $ P.lazy @@ (constant $ asTerm term))
+    plainLet =
+      P.bind @@ (P.sepBy1 @@ (asTerm binding) @@ (termKeyword @@ string ",")) @@ ("bs" ~>
+        P.bind @@ (termKeyword @@ string "in") @@ (constant $
+          P.map @@ ("body" ~> Core.termLet (Core.let_ (var "bs") (var "body"))) @@
+            (P.lazy @@ (constant $ asTerm term))))
+    pairLet =
+      P.bind @@ (asTerm pairPattern) @@ ("pat" ~>
+        P.bind @@ (termKeyword @@ string ":=") @@ (constant $
+          P.bind @@ (P.lazy @@ (constant $ asTerm term)) @@ ("scrut" ~>
+            P.map @@ ("body" ~>
+              desugarPairLet @@ (Pairs.first (var "pat")) @@ (Pairs.second (var "pat"))
+                @@ var "scrut" @@ var "body") @@
+              inBody)))
+    recordLet =
+      P.bind @@ (asTerm recordPattern) @@ ("pat" ~>
+        P.bind @@ (termKeyword @@ string ":=") @@ (constant $
+          P.bind @@ (P.lazy @@ (constant $ asTerm term)) @@ ("scrut" ~>
+            P.map @@ ("body" ~>
+              desugarRecordLet @@ (Pairs.first (var "pat")) @@ (Pairs.second (var "pat"))
+                @@ var "scrut" @@ var "body") @@
+              inBody)))
 
 -- | Parse a listTerm: '[' [term (',' term)*] ']'.
 listTerm :: TypedTermDefinition (Parser Term)

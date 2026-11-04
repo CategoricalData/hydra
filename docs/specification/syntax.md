@@ -288,10 +288,12 @@ lambdaTerm    ::= 'λ' lamBinder (',' lamBinder)* '.' term
                                                -- multi-binder form (not across an annotation or
                                                -- other wrapper, so the round-trip stays an
                                                -- identity).
-                | 'λ' pattern '.' term          -- SUGAR, RESERVED (#811): destructuring
-                                                -- lambda; λ(x,y).body = λp.let (x,y):=p in body
+                | 'λ' pattern '.' term          -- SUGAR (#811 Wave 3): destructuring lambda;
+                                                -- 'λpat.body' = 'λp. let pat := p in body'
+                                                -- (tried before the binder-list form)
 lamBinder     ::= binderName [':' type]        -- domain type optional
 letTerm       ::= 'let' binding (',' binding)* 'in' term
+                | 'let' pattern ':=' term 'in' term   -- SUGAR (#811 Wave 3): destructuring let
 listTerm      ::= '[' [term (',' term)*] ']'
 literalTerm   ::= literal
 mapTerm       ::= '{' '=' '}' | '{' mapEntry (',' mapEntry)* '}'
@@ -336,13 +338,21 @@ caseSugarField ::= name [binderName] '=' term  -- variant branch; a binder ⇒ h
                  | '_' '=' term                --   λbinder.term, else term as-is;
                                                 --   '_' is the default (no binder)
 
--- Destructuring patterns (SUGAR, RESERVED (#811), not yet implemented): a pattern
--- stands for a single fresh parameter immediately taken apart by a 'let', e.g.
--- 'λ(x,y).body' desugars to 'λp.let (x,y):=p in body'; there is no new AST node,
--- so the printer does not reconstruct a pattern from the desugared let/lambda.
-pattern       ::= '(' name ',' name ')'         -- pair destructuring
-                | '{' name (',' name)* '}'      -- record destructuring (field names
-                                               -- double as the bound variable names)
+-- Destructuring patterns (SUGAR, #811 Wave 3, parse-only): a pattern stands for a single fresh
+-- parameter immediately taken apart by a 'let', e.g. 'λ(x,y).body' desugars to
+-- 'λp. let (x,y) := p in body', and the let binds the scrutinee once then each component. There is
+-- no new AST node, so the printer does not reconstruct a pattern from the desugared let/lambda.
+--   * PAIR '(x,y)': x := pairs.first p, y := pairs.second p  (no type info needed).
+--   * TYPED RECORD 'TypeName{f1,...}': fi := project(TypeName){fi} p. The type name is REQUIRED —
+--     it supplies Core.Projection's typeName (mirrors #809's 'Person{...}' construction /
+--     'Person[field]' projection), so no inference/schema is needed at parse time.
+-- The UNTYPED record form '{f1,...}' (no type name) is NOT yet supported: the context-free parser
+-- cannot resolve the scrutinee's record type to pick the projection's typeName; it needs a
+-- type-aware pass and is a deferred follow-up (tracked with nested-pattern matching).
+pattern       ::= '(' name ',' name ')'              -- pair destructuring
+                | name '{' name (',' name)* '}'      -- TYPED record destructuring; the leading name
+                                                     -- is the record type; braces hold field names,
+                                                     -- which double as the bound variable names
 
 -- Infix/prefix operator sugar (SUGAR, #811, parse-only): the parser desugars each operator
 -- immediately to the primitive-application form shown, and the printer emits only that prefix
@@ -506,19 +516,19 @@ Notes:
     indistinguishable from a hand-written `bind` chain, so the printer does not reconstruct the `do`
     form — it emits the prefix-application form. Round-tripping *through* the `do` surface is therefore
     not expected (`parse(print(parse(s))) ≠ s` in general for `do`-sugared input).
-- **Operator and destructuring sugar (RESERVED, #811).** `operatorTerm` and `pattern`
-  (destructuring in `lambdaTerm`/`binding`) are reserved for #811 and are not yet produced or
-  accepted by any printer or parser. (The monadic `do`-block sugar, formerly reserved here, has
-  landed — see the note just above.) Several spellings are explicitly unsettled in #811 itself
-  rather than decided here: binary `-`'s underlying primitive, the concat operator's token
-  (candidate `++`), and whether `!` or `¬` is the boolean-negation spelling. `case` extended to
-  match nested shapes (not just the top-level variant tag) is noted in #811 as in-scope but not yet
-  designed, and is intentionally omitted from this grammar.
-  This sugar is **parse-only when it lands**: #811 states the parser will desugar it immediately
-  to the existing primitive-application/`let`/`λ`/`cases` forms shown above, with no new `Term`
-  AST node, and the printer will not re-emit the sugared spelling. This is a scoped carve-out of
-  §1's round-trip contract, parallel to the existing `ModuleDependency` alias carve-out (§6.4):
-  the grammar describes what the parser will accept, not a new printed canonical form.
+- **Operator and destructuring sugar (#811), parse-only.** `operatorTerm` (Wave 2) and `pattern`
+  destructuring in `lambdaTerm`/`letTerm` (Wave 3) have LANDED, alongside the monadic `do`-block
+  (Wave 1). All are **parse-only**: the parser desugars each immediately to the existing
+  primitive-application / `let` / `λ` / `cases` forms shown above, with no new `Term` AST node, and
+  the printer does not re-emit the sugared spelling — a scoped carve-out of §1's round-trip contract
+  (parallel to the `ModuleDependency` alias carve-out, §6.4): the grammar describes what the parser
+  accepts, not a new printed canonical form.
+  Still DEFERRED to #811 follow-ups (intentionally omitted from this grammar): the concat operator
+  (`++`, which maps to `strings.concat2` OR `lists.concat2` and needs a monoid-like typeclass to
+  resolve); `case` extended to nested/structural patterns (not just the top-level variant tag);
+  untagged `do { … }` resolved by a `Monad` typeclass; and untyped record destructuring
+  `let {a,b} := e` (no type name) — the last three all need the type-aware layer the context-free
+  parser lacks.
 
 ## 4. Canonical form
 

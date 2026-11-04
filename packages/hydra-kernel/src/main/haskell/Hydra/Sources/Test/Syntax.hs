@@ -51,6 +51,7 @@ module_ = Module {
       Phantoms.toDefinition allTests,
       Phantoms.toDefinition annotationRoundtripGroup,
       Phantoms.toDefinition corpusRoundtripGroup,
+      Phantoms.toDefinition destructuringSugarGroup,
       Phantoms.toDefinition doSugarGroup,
       Phantoms.toDefinition forallMultiBinderGroup,
       Phantoms.toDefinition lambdaMultiBinderGroup,
@@ -77,11 +78,11 @@ allTests = define "allTests" $
     doc "Test cases for the textual syntax (#497/#710)" $
     Testing.testGroup (string "textual syntax") nothing (list subgroups) (list ([] :: [TypedTerm TestCaseWithMetadata]))
   where
-    subgroups = [annotationRoundtripGroup, corpusRoundtripGroup, doSugarGroup, forallMultiBinderGroup,
-                 lambdaMultiBinderGroup, lazyParameterRoundtripGroup, mapSetLiteralGroup, moduleAliasGroup,
-                 multiLineDocCommentGroup, nominalSugarGroup, operatorSugarGroup, parseModulesGroup,
-                 primitiveProvisionGroup, primitiveSignatureSyntaxGroup, sourceSpanGroup, sourcePositionGroup,
-                 termDocCommentGroup, typeSourceSpanGroup, unqualifiedNamesGroup]
+    subgroups = [annotationRoundtripGroup, corpusRoundtripGroup, destructuringSugarGroup, doSugarGroup,
+                 forallMultiBinderGroup, lambdaMultiBinderGroup, lazyParameterRoundtripGroup, mapSetLiteralGroup,
+                 moduleAliasGroup, multiLineDocCommentGroup, nominalSugarGroup, operatorSugarGroup,
+                 parseModulesGroup, primitiveProvisionGroup, primitiveSignatureSyntaxGroup, sourceSpanGroup,
+                 sourcePositionGroup, termDocCommentGroup, typeSourceSpanGroup, unqualifiedNamesGroup]
 
 -- | Print a term signature, then parse the printed text back, and show the round-tripped
 -- signature. Compares against the original signature's own printed form, so the test both
@@ -1442,6 +1443,66 @@ operatorSugarGroup = define "operatorSugarGroup" $
       "x |> f" (appT (refT "f") (refT "x")),
     termParseTest "pipeline chain: x |> f |> g -> g (f x)"
       "x |> f |> g" (appT (refT "g") (appT (refT "f") (refT "x")))])
+
+-- #811 Wave 3 destructuring fixtures ------------------------------------------------------------
+-- Expected terms mirror the parser's desugar EXACTLY (same fresh-var names, same constructors), so
+-- their printed forms match the parse result (termParseTest compares printed forms).
+
+bindingT :: String -> TypedTerm Term -> TypedTerm Binding
+bindingT n t = Core.binding (nm n) t nothing
+
+letT :: [TypedTerm Binding] -> TypedTerm Term -> TypedTerm Term
+letT bs body = Core.termLet (Core.let_ (Phantoms.list bs) body)
+
+-- project(TypeName){field} applied to a scrutinee term
+projFieldT :: String -> String -> TypedTerm Term -> TypedTerm Term
+projFieldT tname fld scrut =
+  appT (Core.termProject (Core.projection (nm tname) (nm fld))) scrut
+
+-- Expected desugar of 'let (x,y) := e in b'  (fresh pair var '_hydra_destructure_pair')
+pairLetExpected :: TypedTerm Term
+pairLetExpected = letT
+  [ bindingT "_hydra_destructure_pair" (refT "e"),
+    bindingT "x" (appT (refT "hydra.core.lib.pairs.first")  (refT "_hydra_destructure_pair")),
+    bindingT "y" (appT (refT "hydra.core.lib.pairs.second") (refT "_hydra_destructure_pair")) ]
+  (appT (appT (refT "hydra.core.lib.math.add") (refT "x")) (refT "y"))
+
+-- Expected desugar of 'λ(x,y). x'  = 'λ_hydra_destructure_arg. let (x,y):=arg in x'
+pairLambdaExpected :: TypedTerm Term
+pairLambdaExpected = lamT "_hydra_destructure_arg" (letT
+  [ bindingT "_hydra_destructure_pair" (refT "_hydra_destructure_arg"),
+    bindingT "x" (appT (refT "hydra.core.lib.pairs.first")  (refT "_hydra_destructure_pair")),
+    bindingT "y" (appT (refT "hydra.core.lib.pairs.second") (refT "_hydra_destructure_pair")) ]
+  (refT "x"))
+
+-- Expected desugar of 'let example.Person{firstName, lastName} := e in firstName'
+recordLetExpected :: TypedTerm Term
+recordLetExpected = letT
+  [ bindingT "_hydra_destructure_record" (refT "e"),
+    bindingT "firstName" (projFieldT "example.Person" "firstName" (refT "_hydra_destructure_record")),
+    bindingT "lastName"  (projFieldT "example.Person" "lastName"  (refT "_hydra_destructure_record")) ]
+  (refT "firstName")
+
+-- Expected desugar of 'λexample.Point{x, y}. x'
+recordLambdaExpected :: TypedTerm Term
+recordLambdaExpected = lamT "_hydra_destructure_arg" (letT
+  [ bindingT "_hydra_destructure_record" (refT "_hydra_destructure_arg"),
+    bindingT "x" (projFieldT "example.Point" "x" (refT "_hydra_destructure_record")),
+    bindingT "y" (projFieldT "example.Point" "y" (refT "_hydra_destructure_record")) ]
+  (refT "x"))
+
+destructuringSugarGroup :: TypedTermDefinition TestGroup
+destructuringSugarGroup = define "destructuringSugarGroup" $
+  doc "let/λ destructuring sugar (#811 Wave 3): pair + typed-record, parse-only" $
+  Testing.testGroup (string "destructuring sugar") nothing (list ([] :: [TypedTerm TestGroup])) (list [
+    termParseTest "pair let: let (x,y) := e in x + y"
+      "let (x, y) := e in x + y" pairLetExpected,
+    termParseTest "pair lambda: λ(x,y). x"
+      "\955(x, y). x" pairLambdaExpected,
+    termParseTest "typed-record let: let Person{firstName, lastName} := e in firstName"
+      "let example.Person{firstName, lastName} := e in firstName" recordLetExpected,
+    termParseTest "typed-record lambda: λPoint{x, y}. x"
+      "\955example.Point{x, y}. x" recordLambdaExpected])
 
 ----------------------------------------------------------------------------------------------
 -- #815: source spans
