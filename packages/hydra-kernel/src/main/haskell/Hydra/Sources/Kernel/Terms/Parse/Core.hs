@@ -835,12 +835,15 @@ desugarPairLet = "xn" ~> "yn" ~> "scrut" ~> "body" ~>
 pairPattern :: TypedTermDefinition (Parser (Name, Name))
 pairPattern = define "pairPattern" $
   doc "Parse a pair destructuring pattern: '(' name ',' name ')'" $
-  P.bind @@ (termKeyword @@ string "(") @@ (constant $
-    P.bind @@ (asTerm name) @@ ("xn" ~>
-      P.bind @@ (termKeyword @@ string ",") @@ (constant $
-        P.bind @@ (asTerm name) @@ ("yn" ~>
-          P.bind @@ (termKeyword @@ string ")") @@ (constant $
-            P.pure @@ pair (var "xn") (var "yn"))))))
+  -- P.lazy for load-order safety on strict Lisp targets (see unaryNotLevel note) — this value's
+  -- construction would otherwise force 'termKeyword'/'lexeme' via the leading '(' token.
+  P.lazy @@ (constant $
+    P.bind @@ (termKeyword @@ string "(") @@ (constant $
+      P.bind @@ (asTerm name) @@ ("xn" ~>
+        P.bind @@ (termKeyword @@ string ",") @@ (constant $
+          P.bind @@ (asTerm name) @@ ("yn" ~>
+            P.bind @@ (termKeyword @@ string ")") @@ (constant $
+              P.pure @@ pair (var "xn") (var "yn")))))))
 
 -- | Build a TYPED-record-destructuring let: 'let TypeName{f1, f2, ...} := scrut in body' desugars to
 -- 'let <fresh> := scrut, f1 := project(TypeName){f1} <fresh>, f2 := ... in body'. Each field binds a
@@ -867,11 +870,13 @@ desugarRecordLet = "tname" ~> "fields" ~> "scrut" ~> "body" ~>
 recordPattern :: TypedTermDefinition (Parser (Name, [Name]))
 recordPattern = define "recordPattern" $
   doc "Parse a typed record destructuring pattern: TypeName '{' name (',' name)* '}'" $
-  P.bind @@ (asTerm name) @@ ("tname" ~>
-    P.bind @@ (termKeyword @@ string "{") @@ (constant $
-      P.bind @@ (P.sepBy1 @@ (asTerm name) @@ (termKeyword @@ string ",")) @@ ("fields" ~>
-        P.bind @@ (termKeyword @@ string "}") @@ (constant $
-          P.pure @@ pair (var "tname") (var "fields")))))
+  -- P.lazy for load-order safety on strict Lisp targets (see unaryNotLevel note).
+  P.lazy @@ (constant $
+    P.bind @@ (asTerm name) @@ ("tname" ~>
+      P.bind @@ (termKeyword @@ string "{") @@ (constant $
+        P.bind @@ (P.sepBy1 @@ (asTerm name) @@ (termKeyword @@ string ",")) @@ ("fields" ~>
+          P.bind @@ (termKeyword @@ string "}") @@ (constant $
+            P.pure @@ pair (var "tname") (var "fields"))))))
 
 -- | Parse a lambdaTerm: 'λ' (pair|record)Pattern '.' term (#811 Wave 3 destructuring), or
 -- 'λ' lamBinder (',' lamBinder)* '.' term (#711 multi-binder). The destructuring forms are tried
@@ -1267,15 +1272,25 @@ opApply2 = "prim" ~> "a" ~> "b" ~>
 -- | Parse the unary-prefix level (#811, tightest operator band): optional leading '!' (logical NOT),
 -- then an application-level term. '!x' desugars to 'logic.not x'. A Unicode '¬' is also accepted.
 -- Non-prefixed input falls straight through to applicationLevel.
+-- NOTE on the 'P.lazy' wrapper (shared by all operator bands): each band is a top-level value whose
+-- construction would otherwise eagerly force a 'termKeyword'/'lexeme' call (building the operator-token
+-- parsers). In Haskell that is harmless (laziness), but in strict Lisp targets (Clojure/Scheme) the
+-- generated module evaluates top-level values in definition order, so forcing 'lexeme' before its own
+-- top-level binding exists crashes at load ("unbound fn ... parse.core.lexeme"). Wrapping the body in
+-- 'P.lazy @@ (constant $ ...)' defers all evaluation (including the 'termKeyword'/'lexeme' calls) to
+-- parse time, making the bands order-independent at load. (The pre-existing typeFunctionLevel avoids
+-- this by keeping 'lexeme' inside a continuation lambda; the bands' token-table shape makes an explicit
+-- P.lazy the cleaner uniform fix.)
 unaryNotLevel :: TypedTermDefinition (Parser Term)
 unaryNotLevel = define "unaryNotLevel" $
   doc "Parse a unary-prefix term: optional '!'/'¬' (logic.not) then an application-level term" $
-  P.alt
-    @@ (P.bind @@ notOp @@ (constant $
-          P.map @@ ("x" ~> Core.termApplication (Core.application
-                      (Core.termVariable (Core.name (string "hydra.core.lib.logic.not"))) (var "x")))
-            @@ (P.lazy @@ (constant $ asTerm unaryNotLevel))))
-    @@ applicationLevel
+  P.lazy @@ (constant $
+    P.alt
+      @@ (P.bind @@ notOp @@ (constant $
+            P.map @@ ("x" ~> Core.termApplication (Core.application
+                        (Core.termVariable (Core.name (string "hydra.core.lib.logic.not"))) (var "x")))
+              @@ (P.lazy @@ (constant $ asTerm unaryNotLevel))))
+      @@ applicationLevel)
   where
     notOp = P.alt @@ (termKeyword @@ string "!") @@ (termKeyword @@ string "\172")    -- '!' or '¬'
 
@@ -1284,9 +1299,11 @@ unaryNotLevel = define "unaryNotLevel" $
 -- matching token wins, so callers list longer tokens before their prefixes (e.g. "<=" before "<").
 opLevelLeft :: TypedTerm (Parser Term) -> [(String, String)] -> TypedTerm (Parser Term)
 opLevelLeft next ops =
-  P.bind @@ next @@ ("t0" ~>
-    P.map @@ ("rest" ~> Lists.foldl (asTerm applyPair) (var "t0") (var "rest")) @@
-      (P.many @@ opPair))
+  -- P.lazy defers the termKeyword/lexeme-forcing token table to parse time (see unaryNotLevel note).
+  P.lazy @@ (constant $
+    P.bind @@ next @@ ("t0" ~>
+      P.map @@ ("rest" ~> Lists.foldl (asTerm applyPair) (var "t0") (var "rest")) @@
+        (P.many @@ opPair)))
   where
     -- one (prim, rhs) pair: try each operator token; on match, pair its primitive with the rhs
     opPair = P.bind @@ opToken @@ ("prim" ~> P.map @@ ("b" ~> pair (var "prim") (var "b")) @@ next)
@@ -1307,12 +1324,14 @@ opLevelLeft next ops =
 -- unregistered: helper combinator whose signature starts with a TypedTermDefinition parameter
 opLevelRight :: TypedTermDefinition (Parser Term) -> TypedTerm (Parser Term) -> String -> String -> TypedTerm (Parser Term)
 opLevelRight self next tok prim =
-  P.bind @@ next @@ ("a" ~>
-    P.alt
-      @@ (P.bind @@ (termKeyword @@ string tok) @@ (constant $
-            P.map @@ ("b" ~> opApply2 @@ string prim @@ var "a" @@ var "b")
-              @@ (P.lazy @@ (constant $ asTerm self))))
-      @@ (P.pure @@ var "a"))
+  -- P.lazy defers the termKeyword/lexeme-forcing op token to parse time (see unaryNotLevel note).
+  P.lazy @@ (constant $
+    P.bind @@ next @@ ("a" ~>
+      P.alt
+        @@ (P.bind @@ (termKeyword @@ string tok) @@ (constant $
+              P.map @@ ("b" ~> opApply2 @@ string prim @@ var "a" @@ var "b")
+                @@ (P.lazy @@ (constant $ asTerm self))))
+        @@ (P.pure @@ var "a")))
 
 -- | Multiplicative band: '*' '/' (left-assoc) over math.mul / math.divide. Next-tighter: unaryNot.
 multiplicativeLevel :: TypedTermDefinition (Parser Term)
@@ -1360,9 +1379,11 @@ orLevel = define "orLevel" $
 pipelineLevel :: TypedTermDefinition (Parser Term)
 pipelineLevel = define "pipelineLevel" $
   doc "Parse '|>' (left-assoc): 'x |> f' = 'f x' (reversed application)" $
-  P.bind @@ (asTerm orLevel) @@ ("t0" ~>
-    P.map @@ ("rest" ~> Lists.foldl (asTerm applyRev) (var "t0") (var "rest")) @@
-      (P.many @@ pipeRhs))
+  -- P.lazy for load-order safety on strict Lisp targets (see unaryNotLevel note).
+  P.lazy @@ (constant $
+    P.bind @@ (asTerm orLevel) @@ ("t0" ~>
+      P.map @@ ("rest" ~> Lists.foldl (asTerm applyRev) (var "t0") (var "rest")) @@
+        (P.many @@ pipeRhs)))
   where
     pipeRhs = P.bind @@ (termKeyword @@ string "|>") @@ (constant $ asTerm orLevel)
     applyRev = "x" ~> "f" ~>
