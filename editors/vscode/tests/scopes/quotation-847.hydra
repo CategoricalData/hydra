@@ -1,0 +1,30 @@
+# SYNTAX TEST "source.hydra" "name literals, unquotes and the quote keyword (#847)"
+
+module hydra.test.quotation
+
+term n = &hydra.core.model.Term
+#        ^ punctuation.definition.name.literal.hydra
+#        ^^^^^^^^^^^^^^^^^^^^^^ constant.other.name.hydra
+
+term s = &"cx"
+#        ^^^^^ constant.other.name.hydra
+
+term b = &`x y`
+#        ^^^^^^ constant.other.name.hydra
+
+# '&&' stays the reserved #811 logical operator, not a name literal.
+term c = p && q
+#          ^^ keyword.operator.logical.reserved.hydra
+
+term u = f $x
+#          ^^ meta.interpolation.hydra
+#          ^ punctuation.section.interpolation.hydra
+#           ^ variable.other.hydra
+
+term v = f $(g (h x)) y
+#          ^^^^^^^^^^ meta.interpolation.hydra
+#                     ^ variable.other.hydra
+#                     - meta.interpolation.hydra
+
+term q = quote
+#        ^^^^^ keyword.control.hydra

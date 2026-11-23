@@ -16,6 +16,8 @@
       "comment": "Everything that can appear in term/type position. Lexical patterns (literals, strings, names) come before structural keywords so e.g. a suffixed literal's ':int32' wins over a bare reserved word.",
       "patterns": [
         { "include": "#comments" },
+        { "include": "#name-literal" },
+        { "include": "#unquote" },
         { "include": "#strings" },
         { "include": "#literals" },
         { "include": "#backtick-name" },
@@ -222,6 +224,70 @@
       ]
     },
 
+    "name-literal": {
+      "comment": "#847 name literal: '&' immediately followed by a qualified name, a backticked name, or a string literal (&hydra.core.model.Term, &`x y`, &\"cx\"). A lone '&' is never an operator; only '&&' is (#811), so the '&(?!&)' guard leaves '&&' to #operators-reserved.",
+      "patterns": [
+        {
+          "match": "(&)(?!&)([A-Za-z_][A-Za-z0-9_]*(?:\\.[A-Za-z_][A-Za-z0-9_]*)*)\\b",
+          "name": "constant.other.name.hydra",
+          "captures": { "1": { "name": "punctuation.definition.name.literal.hydra" } }
+        },
+        {
+          "begin": "(&)(`)",
+          "end": "`",
+          "name": "constant.other.name.hydra",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.name.literal.hydra" },
+            "2": { "name": "punctuation.definition.name.begin.hydra" }
+          },
+          "endCaptures": { "0": { "name": "punctuation.definition.name.end.hydra" } },
+          "patterns": [ { "match": "\\\\([\"\\\\bfnrt`]|u[0-9a-fA-F]{4})", "name": "constant.character.escape.hydra" } ]
+        },
+        {
+          "begin": "(&)(\")",
+          "end": "\"",
+          "name": "constant.other.name.hydra",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.name.literal.hydra" },
+            "2": { "name": "punctuation.definition.string.begin.hydra" }
+          },
+          "endCaptures": { "0": { "name": "punctuation.definition.string.end.hydra" } },
+          "patterns": [ { "match": "\\\\([\"\\\\bfnrt]|u[0-9a-fA-F]{4})", "name": "constant.character.escape.hydra" } ]
+        }
+      ]
+    },
+
+    "unquote": {
+      "comment": "#847 unquote inside a quotation: '$' followed by a name ($x) or a parenthesised expression ($( ... )), which embeds ordinary Hydra source. Nested parentheses are balanced by #unquote-parens so '$(f (g x))' ends at the right ')'. (The 'quote { ... }' region itself is held until #857 settles the delimiters; 'quote' is only a reserved word for now.)",
+      "patterns": [
+        {
+          "match": "(\\$)([A-Za-z_][A-Za-z0-9_]*(?:\\.[A-Za-z_][A-Za-z0-9_]*)*)\\b",
+          "name": "meta.interpolation.hydra",
+          "captures": {
+            "1": { "name": "punctuation.section.interpolation.hydra" },
+            "2": { "name": "variable.other.hydra" }
+          }
+        },
+        {
+          "begin": "(\\$)(\\()",
+          "end": "\\)",
+          "name": "meta.interpolation.hydra",
+          "beginCaptures": {
+            "1": { "name": "punctuation.section.interpolation.hydra" },
+            "2": { "name": "punctuation.section.interpolation.begin.hydra" }
+          },
+          "endCaptures": { "0": { "name": "punctuation.section.interpolation.end.hydra" } },
+          "patterns": [ { "include": "#unquote-parens" }, { "include": "#expression" } ]
+        }
+      ]
+    },
+
+    "unquote-parens": {
+      "begin": "\\(",
+      "end": "\\)",
+      "patterns": [ { "include": "#unquote-parens" }, { "include": "#expression" } ]
+    },
+
     "backtick-name": {
       "comment": "§2.4: backtick-escaped name `...`, admitting any name (uses the §2.5 string escape set for its content). Example in-use: `_` (escaped reserved word).",
       "name": "variable.other.escaped.hydra",
@@ -247,7 +313,7 @@
         },
         {
           "comment": "Term-level keywords: binders, eliminators, let, module/definition keywords (§3, §6). (record/union/wrap are type constructors, scoped above.)",
-          "match": "\\b(as|cases|from|given|import|in|inject|lazy|left|let|module|none|partial|primitive|project|right|term|type|unwrap|impure)\\b",
+          "match": "\\b(as|cases|from|given|import|in|inject|lazy|left|let|module|none|partial|primitive|project|quote|right|term|type|unwrap|impure)\\b",
           "name": "keyword.control.hydra"
         },
         {
