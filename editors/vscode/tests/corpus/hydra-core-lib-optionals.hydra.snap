@@ -104,7 +104,8 @@
 #                                       ^ source.hydra
 #                                        ^ source.hydra entity.name.type.hydra
 #                                         ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                          ^^ source.hydra
+#                                          ^ source.hydra
+#                                           ^ source.hydra
 #                                            ^^ source.hydra variable.other.member.hydra
 #                                              ^ source.hydra punctuation.separator.type.hydra
 #                                               ^ source.hydra
@@ -206,7 +207,8 @@
 #                                 ^ source.hydra punctuation.definition.typeargs.begin.hydra
 #                                  ^ source.hydra entity.name.type.hydra
 #                                   ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                    ^^ source.hydra
+#                                    ^ source.hydra
+#                                     ^ source.hydra
 #                                      ^ source.hydra variable.other.member.hydra
 #                                       ^ source.hydra punctuation.separator.type.hydra
 #                                        ^^ source.hydra
@@ -311,7 +313,8 @@
 #                                            ^ source.hydra punctuation.definition.typeargs.begin.hydra
 #                                             ^ source.hydra entity.name.type.hydra
 #                                              ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                               ^^^ source.hydra
+#                                               ^^ source.hydra
+#                                                 ^ source.hydra
 #                                                  ^ source.hydra variable.other.member.hydra
 #                                                   ^ source.hydra punctuation.separator.type.hydra
 #                                                    ^^ source.hydra
@@ -323,7 +326,8 @@
 #                                                                  ^ source.hydra punctuation.definition.typeargs.begin.hydra
 #                                                                   ^ source.hydra entity.name.type.hydra
 #                                                                    ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                                                     ^^^ source.hydra
+#                                                                     ^^ source.hydra
+#                                                                       ^ source.hydra
 #                                                                        ^ source.hydra variable.other.member.hydra
 #                                                                         ^ source.hydra punctuation.separator.type.hydra
 #                                                                          ^ source.hydra
@@ -420,12 +424,14 @@
 #                                              ^ source.hydra punctuation.definition.typeargs.begin.hydra
 #                                               ^ source.hydra entity.name.type.hydra
 #                                                ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                                 ^^^ source.hydra
+#                                                 ^^ source.hydra
+#                                                   ^ source.hydra
 #                                                    ^^^ source.hydra variable.other.member.hydra
 #                                                       ^ source.hydra punctuation.separator.type.hydra
 #                                                        ^ source.hydra
 #                                                         ^ source.hydra variable.other.hydra
-#                                                          ^^ source.hydra
+#                                                          ^ source.hydra
+#                                                           ^ source.hydra
 #                                                            ^^ source.hydra variable.other.member.hydra
 #                                                              ^ source.hydra punctuation.separator.type.hydra
 #                                                               ^ source.hydra
@@ -823,7 +829,8 @@
 #                           ^ source.hydra keyword.control.arrow.hydra
 #                            ^ source.hydra
 #                             ^ source.hydra variable.other.hydra
-#                              ^^^ source.hydra
+#                              ^^ source.hydra
+#                                ^ source.hydra
 #                                 ^ source.hydra variable.other.member.hydra
 #                                  ^ source.hydra punctuation.separator.type.hydra
 #                                   ^ source.hydra
@@ -916,7 +923,8 @@
 #                                         ^ source.hydra punctuation.definition.typeargs.begin.hydra
 #                                          ^ source.hydra entity.name.type.hydra
 #                                           ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                            ^^^ source.hydra
+#                                            ^^ source.hydra
+#                                              ^ source.hydra
 #                                               ^^ source.hydra variable.other.member.hydra
 #                                                 ^ source.hydra punctuation.separator.type.hydra
 #                                                  ^ source.hydra
@@ -1042,7 +1050,8 @@
 #                                             ^ source.hydra punctuation.definition.typeargs.begin.hydra
 #                                              ^ source.hydra entity.name.type.hydra
 #                                               ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                                ^^^ source.hydra
+#                                                ^^ source.hydra
+#                                                  ^ source.hydra
 #                                                   ^^ source.hydra variable.other.member.hydra
 #                                                     ^ source.hydra punctuation.separator.type.hydra
 #                                                      ^ source.hydra
@@ -1141,7 +1150,8 @@
 #                                                                   ^ source.hydra punctuation.definition.typeargs.begin.hydra
 #                                                                    ^ source.hydra entity.name.type.hydra
 #                                                                     ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                                                      ^^^ source.hydra
+#                                                                      ^^ source.hydra
+#                                                                        ^ source.hydra
 #                                                                         ^ source.hydra variable.other.member.hydra
 #                                                                          ^ source.hydra punctuation.separator.type.hydra
 #                                                                           ^ source.hydra
@@ -1285,14 +1295,16 @@
 #                                  ^ source.hydra punctuation.definition.typeargs.begin.hydra
 #                                   ^ source.hydra entity.name.type.hydra
 #                                    ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                     ^^ source.hydra
+#                                     ^ source.hydra
+#                                      ^ source.hydra
 #                                       ^^^ source.hydra variable.other.member.hydra
 #                                          ^ source.hydra punctuation.separator.type.hydra
 #                                           ^ source.hydra
 #                                            ^^^^ source.hydra keyword.control.hydra
 #                                                ^ source.hydra
 #                                                 ^ source.hydra variable.other.hydra
-#                                                  ^^ source.hydra
+#                                                  ^ source.hydra
+#                                                   ^ source.hydra
 #                                                    ^ source.hydra variable.other.member.hydra
 #                                                     ^ source.hydra punctuation.separator.type.hydra
 #                                                      ^^ source.hydra
@@ -1429,7 +1441,8 @@
 #                               ^^^^ source.hydra keyword.control.hydra
 #                                   ^ source.hydra
 #                                    ^ source.hydra variable.other.hydra
-#                                     ^^ source.hydra
+#                                     ^ source.hydra
+#                                      ^ source.hydra
 #                                       ^ source.hydra variable.other.member.hydra
 #                                        ^ source.hydra punctuation.separator.type.hydra
 #                                         ^ source.hydra

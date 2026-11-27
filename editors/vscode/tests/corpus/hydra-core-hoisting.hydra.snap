@@ -644,7 +644,8 @@
 #                                                               ^ source.hydra keyword.operator.equals.hydra
 #                                                                ^ source.hydra
 #                                                                 ^ source.hydra variable.other.hydra
-#                                                                  ^^ source.hydra
+#                                                                  ^ source.hydra
+#                                                                   ^ source.hydra
 #                                                                    ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                            ^ source.hydra
 #                                                                             ^ source.hydra keyword.operator.equals.hydra
@@ -1176,7 +1177,8 @@
 #                                           ^ source.hydra keyword.operator.equals.hydra
 #                                            ^ source.hydra
 #                                             ^^^^^^^^ source.hydra variable.other.hydra
-#                                                     ^^ source.hydra
+#                                                     ^ source.hydra
+#                                                      ^ source.hydra
 #                                                       ^^^^ source.hydra variable.other.member.hydra
 #                                                           ^ source.hydra
 #                                                            ^ source.hydra keyword.operator.equals.hydra
@@ -2044,7 +2046,8 @@
 #                                                                                  ^ source.hydra keyword.operator.equals.hydra
 #                                                                                   ^ source.hydra
 #                                                                                    ^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                                                       ^^ source.hydra
+#                                                                                                       ^ source.hydra
+#                                                                                                        ^ source.hydra
 #                                                                                                         ^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                                   ^ source.hydra
 #                                                                                                                    ^ source.hydra keyword.operator.equals.hydra
@@ -4926,7 +4929,8 @@
 #                                            ^ source.hydra keyword.operator.equals.hydra
 #                                             ^ source.hydra
 #                                              ^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                         ^^ source.hydra
+#                                                         ^ source.hydra
+#                                                          ^ source.hydra
 #                                                           ^^^^ source.hydra variable.other.member.hydra
 #                                                               ^ source.hydra
 #                                                                ^ source.hydra keyword.operator.equals.hydra

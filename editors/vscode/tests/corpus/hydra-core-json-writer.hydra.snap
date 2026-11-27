@@ -399,7 +399,8 @@
 #                            ^ source.hydra keyword.operator.equals.hydra
 #                             ^ source.hydra
 #                              ^^^^^ source.hydra constant.language.boolean.hydra
-#                                   ^^ source.hydra
+#                                   ^ source.hydra
+#                                    ^ source.hydra
 #                                     ^^^^^^ source.hydra variable.other.member.hydra
 #                                           ^ source.hydra
 #                                            ^ source.hydra keyword.operator.equals.hydra
@@ -407,7 +408,8 @@
 #                                              ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
 #                                               ^^ source.hydra string.quoted.double.hydra
 #                                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                  ^^ source.hydra
+#                                                  ^ source.hydra
+#                                                   ^ source.hydra
 #                                                    ^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                ^ source.hydra
 #                                                                 ^ source.hydra keyword.operator.equals.hydra
@@ -415,7 +417,8 @@
 #                                                                   ^^^ source.hydra constant.numeric.integer.hydra
 #                                                                      ^ source.hydra punctuation.separator.type.hydra
 #                                                                       ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                                            ^^ source.hydra
+#                                                                            ^ source.hydra
+#                                                                             ^ source.hydra
 #                                                                              ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                            ^ source.hydra
 #                                                                                             ^ source.hydra keyword.operator.equals.hydra

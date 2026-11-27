@@ -4018,7 +4018,8 @@
 #                                                          ^ source.hydra
 #                                                           ^ source.hydra
 #                                                            ^ source.hydra
-#                                                             ^^ source.hydra
+#                                                             ^ source.hydra
+#                                                              ^ source.hydra
 #                                                               ^^^^ source.hydra variable.other.member.hydra
 #                                                                   ^ source.hydra
 #                                                                    ^ source.hydra keyword.operator.equals.hydra
@@ -4031,7 +4032,8 @@
 #                                                                                     ^ source.hydra
 #                                                                                      ^ source.hydra variable.other.hydra
 #                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                        ^^ source.hydra
+#                                                                                        ^ source.hydra
+#                                                                                         ^ source.hydra
 #                                                                                          ^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                     ^ source.hydra
 #                                                                                                      ^ source.hydra keyword.operator.equals.hydra
@@ -4400,7 +4402,8 @@
 #                                                          ^ source.hydra
 #                                                           ^ source.hydra
 #                                                            ^ source.hydra
-#                                                             ^^ source.hydra
+#                                                             ^ source.hydra
+#                                                              ^ source.hydra
 #                                                               ^^^^ source.hydra variable.other.member.hydra
 #                                                                   ^ source.hydra
 #                                                                    ^ source.hydra keyword.operator.equals.hydra
@@ -4413,7 +4416,8 @@
 #                                                                                     ^ source.hydra
 #                                                                                      ^ source.hydra variable.other.hydra
 #                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                        ^^ source.hydra
+#                                                                                        ^ source.hydra
+#                                                                                         ^ source.hydra
 #                                                                                          ^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                     ^ source.hydra
 #                                                                                                      ^ source.hydra keyword.operator.equals.hydra
@@ -4764,7 +4768,8 @@
 #                                                          ^ source.hydra
 #                                                           ^ source.hydra
 #                                                            ^ source.hydra
-#                                                             ^^ source.hydra
+#                                                             ^ source.hydra
+#                                                              ^ source.hydra
 #                                                               ^^^^ source.hydra variable.other.member.hydra
 #                                                                   ^ source.hydra
 #                                                                    ^ source.hydra keyword.operator.equals.hydra
@@ -4777,7 +4782,8 @@
 #                                                                                     ^ source.hydra
 #                                                                                      ^ source.hydra variable.other.hydra
 #                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                        ^^ source.hydra
+#                                                                                        ^ source.hydra
+#                                                                                         ^ source.hydra
 #                                                                                          ^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                     ^ source.hydra
 #                                                                                                      ^ source.hydra keyword.operator.equals.hydra
@@ -5120,7 +5126,8 @@
 #                                                          ^ source.hydra
 #                                                           ^ source.hydra
 #                                                            ^ source.hydra
-#                                                             ^^ source.hydra
+#                                                             ^ source.hydra
+#                                                              ^ source.hydra
 #                                                               ^^^^ source.hydra variable.other.member.hydra
 #                                                                   ^ source.hydra
 #                                                                    ^ source.hydra keyword.operator.equals.hydra
@@ -5133,7 +5140,8 @@
 #                                                                                     ^ source.hydra
 #                                                                                      ^ source.hydra variable.other.hydra
 #                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                        ^^ source.hydra
+#                                                                                        ^ source.hydra
+#                                                                                         ^ source.hydra
 #                                                                                          ^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                     ^ source.hydra
 #                                                                                                      ^ source.hydra keyword.operator.equals.hydra
@@ -5519,7 +5527,8 @@
 #                                                          ^ source.hydra
 #                                                           ^ source.hydra
 #                                                            ^ source.hydra
-#                                                             ^^ source.hydra
+#                                                             ^ source.hydra
+#                                                              ^ source.hydra
 #                                                               ^^^^ source.hydra variable.other.member.hydra
 #                                                                   ^ source.hydra
 #                                                                    ^ source.hydra keyword.operator.equals.hydra
@@ -5532,7 +5541,8 @@
 #                                                                                     ^ source.hydra
 #                                                                                      ^ source.hydra variable.other.hydra
 #                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                        ^^ source.hydra
+#                                                                                        ^ source.hydra
+#                                                                                         ^ source.hydra
 #                                                                                          ^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                     ^ source.hydra
 #                                                                                                      ^ source.hydra keyword.operator.equals.hydra
@@ -5918,7 +5928,8 @@
 #                                                          ^ source.hydra
 #                                                           ^ source.hydra
 #                                                            ^ source.hydra
-#                                                             ^^ source.hydra
+#                                                             ^ source.hydra
+#                                                              ^ source.hydra
 #                                                               ^^^^ source.hydra variable.other.member.hydra
 #                                                                   ^ source.hydra
 #                                                                    ^ source.hydra keyword.operator.equals.hydra
@@ -5931,7 +5942,8 @@
 #                                                                                     ^ source.hydra
 #                                                                                      ^ source.hydra variable.other.hydra
 #                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                        ^^ source.hydra
+#                                                                                        ^ source.hydra
+#                                                                                         ^ source.hydra
 #                                                                                          ^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                     ^ source.hydra
 #                                                                                                      ^ source.hydra keyword.operator.equals.hydra
@@ -6297,7 +6309,8 @@
 #                                                          ^ source.hydra
 #                                                           ^ source.hydra
 #                                                            ^ source.hydra
-#                                                             ^^ source.hydra
+#                                                             ^ source.hydra
+#                                                              ^ source.hydra
 #                                                               ^^^^ source.hydra variable.other.member.hydra
 #                                                                   ^ source.hydra
 #                                                                    ^ source.hydra keyword.operator.equals.hydra
@@ -6310,7 +6323,8 @@
 #                                                                                     ^ source.hydra
 #                                                                                      ^ source.hydra variable.other.hydra
 #                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                        ^^ source.hydra
+#                                                                                        ^ source.hydra
+#                                                                                         ^ source.hydra
 #                                                                                          ^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                     ^ source.hydra
 #                                                                                                      ^ source.hydra keyword.operator.equals.hydra
@@ -6720,7 +6734,8 @@
 #                                                          ^ source.hydra
 #                                                           ^ source.hydra
 #                                                            ^ source.hydra
-#                                                             ^^ source.hydra
+#                                                             ^ source.hydra
+#                                                              ^ source.hydra
 #                                                               ^^^^ source.hydra variable.other.member.hydra
 #                                                                   ^ source.hydra
 #                                                                    ^ source.hydra keyword.operator.equals.hydra
@@ -6733,7 +6748,8 @@
 #                                                                                     ^ source.hydra
 #                                                                                      ^ source.hydra variable.other.hydra
 #                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                        ^^ source.hydra
+#                                                                                        ^ source.hydra
+#                                                                                         ^ source.hydra
 #                                                                                          ^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                     ^ source.hydra
 #                                                                                                      ^ source.hydra keyword.operator.equals.hydra
@@ -7106,7 +7122,8 @@
 #                                                          ^ source.hydra
 #                                                           ^ source.hydra
 #                                                            ^ source.hydra
-#                                                             ^^ source.hydra
+#                                                             ^ source.hydra
+#                                                              ^ source.hydra
 #                                                               ^^^^ source.hydra variable.other.member.hydra
 #                                                                   ^ source.hydra
 #                                                                    ^ source.hydra keyword.operator.equals.hydra
@@ -7119,7 +7136,8 @@
 #                                                                                     ^ source.hydra
 #                                                                                      ^ source.hydra variable.other.hydra
 #                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                        ^^ source.hydra
+#                                                                                        ^ source.hydra
+#                                                                                         ^ source.hydra
 #                                                                                          ^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                     ^ source.hydra
 #                                                                                                      ^ source.hydra keyword.operator.equals.hydra
@@ -7618,7 +7636,8 @@
 #                                                          ^ source.hydra
 #                                                           ^ source.hydra
 #                                                            ^ source.hydra
-#                                                             ^^ source.hydra
+#                                                             ^ source.hydra
+#                                                              ^ source.hydra
 #                                                               ^^^^ source.hydra variable.other.member.hydra
 #                                                                   ^ source.hydra
 #                                                                    ^ source.hydra keyword.operator.equals.hydra
@@ -7631,7 +7650,8 @@
 #                                                                                     ^ source.hydra
 #                                                                                      ^ source.hydra variable.other.hydra
 #                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                        ^^ source.hydra
+#                                                                                        ^ source.hydra
+#                                                                                         ^ source.hydra
 #                                                                                          ^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                     ^ source.hydra
 #                                                                                                      ^ source.hydra keyword.operator.equals.hydra
@@ -8084,7 +8104,8 @@
 #                                                          ^ source.hydra
 #                                                           ^ source.hydra
 #                                                            ^ source.hydra
-#                                                             ^^ source.hydra
+#                                                             ^ source.hydra
+#                                                              ^ source.hydra
 #                                                               ^^^^ source.hydra variable.other.member.hydra
 #                                                                   ^ source.hydra
 #                                                                    ^ source.hydra keyword.operator.equals.hydra
@@ -8097,7 +8118,8 @@
 #                                                                                     ^ source.hydra
 #                                                                                      ^ source.hydra variable.other.hydra
 #                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                        ^^ source.hydra
+#                                                                                        ^ source.hydra
+#                                                                                         ^ source.hydra
 #                                                                                          ^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                     ^ source.hydra
 #                                                                                                      ^ source.hydra keyword.operator.equals.hydra
@@ -8507,7 +8529,8 @@
 #                                                          ^ source.hydra
 #                                                           ^ source.hydra
 #                                                            ^ source.hydra
-#                                                             ^^ source.hydra
+#                                                             ^ source.hydra
+#                                                              ^ source.hydra
 #                                                               ^^^^ source.hydra variable.other.member.hydra
 #                                                                   ^ source.hydra
 #                                                                    ^ source.hydra keyword.operator.equals.hydra
@@ -8520,7 +8543,8 @@
 #                                                                                     ^ source.hydra
 #                                                                                      ^ source.hydra variable.other.hydra
 #                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                        ^^ source.hydra
+#                                                                                        ^ source.hydra
+#                                                                                         ^ source.hydra
 #                                                                                          ^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                     ^ source.hydra
 #                                                                                                      ^ source.hydra keyword.operator.equals.hydra
@@ -9019,7 +9043,8 @@
 #                                                          ^ source.hydra
 #                                                           ^ source.hydra
 #                                                            ^ source.hydra
-#                                                             ^^ source.hydra
+#                                                             ^ source.hydra
+#                                                              ^ source.hydra
 #                                                               ^^^^ source.hydra variable.other.member.hydra
 #                                                                   ^ source.hydra
 #                                                                    ^ source.hydra keyword.operator.equals.hydra
@@ -9032,7 +9057,8 @@
 #                                                                                     ^ source.hydra
 #                                                                                      ^ source.hydra variable.other.hydra
 #                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                        ^^ source.hydra
+#                                                                                        ^ source.hydra
+#                                                                                         ^ source.hydra
 #                                                                                          ^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                     ^ source.hydra
 #                                                                                                      ^ source.hydra keyword.operator.equals.hydra
@@ -9543,7 +9569,8 @@
 #                                                          ^ source.hydra
 #                                                           ^ source.hydra
 #                                                            ^ source.hydra
-#                                                             ^^ source.hydra
+#                                                             ^ source.hydra
+#                                                              ^ source.hydra
 #                                                               ^^^^ source.hydra variable.other.member.hydra
 #                                                                   ^ source.hydra
 #                                                                    ^ source.hydra keyword.operator.equals.hydra
@@ -9556,7 +9583,8 @@
 #                                                                                     ^ source.hydra
 #                                                                                      ^ source.hydra variable.other.hydra
 #                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                        ^^ source.hydra
+#                                                                                        ^ source.hydra
+#                                                                                         ^ source.hydra
 #                                                                                          ^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                     ^ source.hydra
 #                                                                                                      ^ source.hydra keyword.operator.equals.hydra
@@ -10059,7 +10087,8 @@
 #                                                          ^ source.hydra
 #                                                           ^ source.hydra
 #                                                            ^ source.hydra
-#                                                             ^^ source.hydra
+#                                                             ^ source.hydra
+#                                                              ^ source.hydra
 #                                                               ^^^^ source.hydra variable.other.member.hydra
 #                                                                   ^ source.hydra
 #                                                                    ^ source.hydra keyword.operator.equals.hydra
@@ -10072,7 +10101,8 @@
 #                                                                                     ^ source.hydra
 #                                                                                      ^ source.hydra variable.other.hydra
 #                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                        ^^ source.hydra
+#                                                                                        ^ source.hydra
+#                                                                                         ^ source.hydra
 #                                                                                          ^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                     ^ source.hydra
 #                                                                                                      ^ source.hydra keyword.operator.equals.hydra
@@ -10482,7 +10512,8 @@
 #                                                          ^ source.hydra
 #                                                           ^ source.hydra
 #                                                            ^ source.hydra
-#                                                             ^^ source.hydra
+#                                                             ^ source.hydra
+#                                                              ^ source.hydra
 #                                                               ^^^^ source.hydra variable.other.member.hydra
 #                                                                   ^ source.hydra
 #                                                                    ^ source.hydra keyword.operator.equals.hydra
@@ -10495,7 +10526,8 @@
 #                                                                                     ^ source.hydra
 #                                                                                      ^ source.hydra variable.other.hydra
 #                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                        ^^ source.hydra
+#                                                                                        ^ source.hydra
+#                                                                                         ^ source.hydra
 #                                                                                          ^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                     ^ source.hydra
 #                                                                                                      ^ source.hydra keyword.operator.equals.hydra
@@ -10824,7 +10856,8 @@
 #                                                          ^ source.hydra
 #                                                           ^ source.hydra
 #                                                            ^ source.hydra
-#                                                             ^^ source.hydra
+#                                                             ^ source.hydra
+#                                                              ^ source.hydra
 #                                                               ^^^^ source.hydra variable.other.member.hydra
 #                                                                   ^ source.hydra
 #                                                                    ^ source.hydra keyword.operator.equals.hydra
@@ -10837,7 +10870,8 @@
 #                                                                                     ^ source.hydra
 #                                                                                      ^ source.hydra variable.other.hydra
 #                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                        ^^ source.hydra
+#                                                                                        ^ source.hydra
+#                                                                                         ^ source.hydra
 #                                                                                          ^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                     ^ source.hydra
 #                                                                                                      ^ source.hydra keyword.operator.equals.hydra
@@ -11120,7 +11154,8 @@
 #                                                          ^ source.hydra
 #                                                           ^ source.hydra
 #                                                            ^ source.hydra
-#                                                             ^^ source.hydra
+#                                                             ^ source.hydra
+#                                                              ^ source.hydra
 #                                                               ^^^^ source.hydra variable.other.member.hydra
 #                                                                   ^ source.hydra
 #                                                                    ^ source.hydra keyword.operator.equals.hydra
@@ -11133,7 +11168,8 @@
 #                                                                                     ^ source.hydra
 #                                                                                      ^ source.hydra variable.other.hydra
 #                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                        ^^ source.hydra
+#                                                                                        ^ source.hydra
+#                                                                                         ^ source.hydra
 #                                                                                          ^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                     ^ source.hydra
 #                                                                                                      ^ source.hydra keyword.operator.equals.hydra
@@ -11487,7 +11523,8 @@
 #                                                          ^ source.hydra
 #                                                           ^ source.hydra
 #                                                            ^ source.hydra
-#                                                             ^^ source.hydra
+#                                                             ^ source.hydra
+#                                                              ^ source.hydra
 #                                                               ^^^^ source.hydra variable.other.member.hydra
 #                                                                   ^ source.hydra
 #                                                                    ^ source.hydra keyword.operator.equals.hydra
@@ -11500,7 +11537,8 @@
 #                                                                                     ^ source.hydra
 #                                                                                      ^ source.hydra variable.other.hydra
 #                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                        ^^ source.hydra
+#                                                                                        ^ source.hydra
+#                                                                                         ^ source.hydra
 #                                                                                          ^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                     ^ source.hydra
 #                                                                                                      ^ source.hydra keyword.operator.equals.hydra
@@ -11779,7 +11817,8 @@
 #                                                          ^ source.hydra
 #                                                           ^ source.hydra
 #                                                            ^ source.hydra
-#                                                             ^^ source.hydra
+#                                                             ^ source.hydra
+#                                                              ^ source.hydra
 #                                                               ^^^^ source.hydra variable.other.member.hydra
 #                                                                   ^ source.hydra
 #                                                                    ^ source.hydra keyword.operator.equals.hydra
@@ -11792,7 +11831,8 @@
 #                                                                                     ^ source.hydra
 #                                                                                      ^ source.hydra variable.other.hydra
 #                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                        ^^ source.hydra
+#                                                                                        ^ source.hydra
+#                                                                                         ^ source.hydra
 #                                                                                          ^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                     ^ source.hydra
 #                                                                                                      ^ source.hydra keyword.operator.equals.hydra
@@ -12141,7 +12181,8 @@
 #                                                          ^ source.hydra
 #                                                           ^ source.hydra
 #                                                            ^ source.hydra
-#                                                             ^^ source.hydra
+#                                                             ^ source.hydra
+#                                                              ^ source.hydra
 #                                                               ^^^^ source.hydra variable.other.member.hydra
 #                                                                   ^ source.hydra
 #                                                                    ^ source.hydra keyword.operator.equals.hydra
@@ -12154,7 +12195,8 @@
 #                                                                                     ^ source.hydra
 #                                                                                      ^ source.hydra variable.other.hydra
 #                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                        ^^ source.hydra
+#                                                                                        ^ source.hydra
+#                                                                                         ^ source.hydra
 #                                                                                          ^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                     ^ source.hydra
 #                                                                                                      ^ source.hydra keyword.operator.equals.hydra
@@ -12526,7 +12568,8 @@
 #                                                          ^ source.hydra
 #                                                           ^ source.hydra
 #                                                            ^ source.hydra
-#                                                             ^^ source.hydra
+#                                                             ^ source.hydra
+#                                                              ^ source.hydra
 #                                                               ^^^^ source.hydra variable.other.member.hydra
 #                                                                   ^ source.hydra
 #                                                                    ^ source.hydra keyword.operator.equals.hydra
@@ -12539,7 +12582,8 @@
 #                                                                                     ^ source.hydra
 #                                                                                      ^ source.hydra variable.other.hydra
 #                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                        ^^ source.hydra
+#                                                                                        ^ source.hydra
+#                                                                                         ^ source.hydra
 #                                                                                          ^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                     ^ source.hydra
 #                                                                                                      ^ source.hydra keyword.operator.equals.hydra
@@ -12911,7 +12955,8 @@
 #                                                          ^ source.hydra
 #                                                           ^ source.hydra
 #                                                            ^ source.hydra
-#                                                             ^^ source.hydra
+#                                                             ^ source.hydra
+#                                                              ^ source.hydra
 #                                                               ^^^^ source.hydra variable.other.member.hydra
 #                                                                   ^ source.hydra
 #                                                                    ^ source.hydra keyword.operator.equals.hydra
@@ -12927,7 +12972,8 @@
 #                                                                                      ^ source.hydra
 #                                                                                       ^ source.hydra
 #                                                                                        ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                         ^^ source.hydra
+#                                                                                         ^ source.hydra
+#                                                                                          ^ source.hydra
 #                                                                                           ^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                      ^ source.hydra
 #                                                                                                       ^ source.hydra keyword.operator.equals.hydra
@@ -13212,7 +13258,8 @@
 #                                                          ^ source.hydra
 #                                                           ^ source.hydra
 #                                                            ^ source.hydra
-#                                                             ^^ source.hydra
+#                                                             ^ source.hydra
+#                                                              ^ source.hydra
 #                                                               ^^^^ source.hydra variable.other.member.hydra
 #                                                                   ^ source.hydra
 #                                                                    ^ source.hydra keyword.operator.equals.hydra
@@ -13228,7 +13275,8 @@
 #                                                                                      ^ source.hydra
 #                                                                                       ^ source.hydra
 #                                                                                        ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                         ^^ source.hydra
+#                                                                                         ^ source.hydra
+#                                                                                          ^ source.hydra
 #                                                                                           ^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                      ^ source.hydra
 #                                                                                                       ^ source.hydra keyword.operator.equals.hydra
@@ -13517,7 +13565,8 @@
 #                                                    ^ source.hydra
 #                                                     ^ source.hydra
 #                                                      ^ source.hydra
-#                                                       ^^ source.hydra
+#                                                       ^ source.hydra
+#                                                        ^ source.hydra
 #                                                         ^^^^ source.hydra variable.other.member.hydra
 #                                                             ^ source.hydra
 #                                                              ^ source.hydra keyword.operator.equals.hydra
@@ -13542,7 +13591,8 @@
 #                                                                                                                        ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                                         ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                                          ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                                           ^^ source.hydra
+#                                                                                                                           ^ source.hydra
+#                                                                                                                            ^ source.hydra
 #                                                                                                                             ^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                                                        ^ source.hydra
 #                                                                                                                                         ^ source.hydra keyword.operator.equals.hydra
@@ -13893,7 +13943,8 @@
 #                                                          ^ source.hydra
 #                                                           ^ source.hydra
 #                                                            ^ source.hydra
-#                                                             ^^ source.hydra
+#                                                             ^ source.hydra
+#                                                              ^ source.hydra
 #                                                               ^^^^ source.hydra variable.other.member.hydra
 #                                                                   ^ source.hydra
 #                                                                    ^ source.hydra keyword.operator.equals.hydra
@@ -13906,7 +13957,8 @@
 #                                                                                     ^ source.hydra
 #                                                                                      ^ source.hydra variable.other.hydra
 #                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                        ^^ source.hydra
+#                                                                                        ^ source.hydra
+#                                                                                         ^ source.hydra
 #                                                                                          ^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                     ^ source.hydra
 #                                                                                                      ^ source.hydra keyword.operator.equals.hydra
@@ -14281,7 +14333,8 @@
 #                                                          ^ source.hydra
 #                                                           ^ source.hydra
 #                                                            ^ source.hydra
-#                                                             ^^ source.hydra
+#                                                             ^ source.hydra
+#                                                              ^ source.hydra
 #                                                               ^^^^ source.hydra variable.other.member.hydra
 #                                                                   ^ source.hydra
 #                                                                    ^ source.hydra keyword.operator.equals.hydra
@@ -14294,7 +14347,8 @@
 #                                                                                     ^ source.hydra
 #                                                                                      ^ source.hydra variable.other.hydra
 #                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                        ^^ source.hydra
+#                                                                                        ^ source.hydra
+#                                                                                         ^ source.hydra
 #                                                                                          ^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                     ^ source.hydra
 #                                                                                                      ^ source.hydra keyword.operator.equals.hydra
