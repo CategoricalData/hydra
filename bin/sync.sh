@@ -847,6 +847,15 @@ for L in $LANG_UNION; do
     timed_echo "--- $pkg (Haskell) ---"
     "$HYDRA_HASKELL_DIR/bin/assemble-distribution.sh" "$pkg"
 done
+# #846: the head compiles the dist/haskell copy of every coder package (heads/haskell/package.yaml), not only those
+# of the languages in hosts ∪ targets. Phase 1.5 may just have re-exported a native coder's JSON, so re-assemble each
+# native coder package whose dist/haskell copy no longer matches its dist/json. The change then reaches dist/haskell
+# in this run, instead of waiting for the next sync's seed check. hydra-jvm precedes hydra-java (dependency order).
+for pkg in $(python3 "$HASKELL_SEED_CHECK" stale "$HYDRA_ROOT" hydra-jvm hydra-java hydra-python hydra-scala | cut -f1); do
+    echo ""
+    timed_echo "--- $pkg (Haskell; its dist/json changed, #846) ---"
+    "$HYDRA_HASKELL_DIR/bin/assemble-distribution.sh" "$pkg"
+done
 fi  # end: Haskell-free fast path skips Phases 0–2 (#773)
 
 # #773: On the Haskell-free fast path, Phase 1's `update-json-main` — which
