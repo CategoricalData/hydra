@@ -32,6 +32,8 @@
 #                                              haskell-scoped build-slot guards in test.sh/bootstrap-all.sh)
 #   bin/test-haskell-seed-check.sh            (guards #846/#825, hermetic — per-package dist/haskell
 #                                              seed check: absent, incomplete or stale packages reseed)
+#   bin/test-restore-committed-coders.sh      (guards #846, hermetic — a failed native coder step restores
+#                                              the committed coder JSON so a buggy coder can't block its fix)
 #
 # The first five build their own Haskell executables from current source
 # before exec'ing them, so this script does not require a pre-built stack
@@ -71,6 +73,7 @@ SCRIPTS=(
     "test-inference-cost-guard.sh"
     "test-sources-freshness.sh"
     "test-haskell-seed-check.sh"
+    "test-restore-committed-coders.sh"
 )
 
 declare -a RESULTS=()

@@ -458,6 +458,31 @@ echo "  Targets: $TARGETS"
 echo "  Union:   $LANG_UNION"
 echo ""
 
+# #846: a buggy installed coder can block its own replacement. The native coder drivers compile the new
+# coder source against dist/<lang>/ trees that the INSTALLED coder emitted; when that coder is a broken
+# intermediate version, those trees fail to compile and the corrected coder is never exported. When a
+# native coder step fails, restore the committed (last known-good) coder JSON of every host-native coder
+# package that differs from HEAD and re-run the sync once: the dist/haskell seed check below reseeds the
+# restored coders through the Java host, the generator stamps invalidate whatever the buggy coder emitted,
+# and the native drivers re-export the coders from their current source. See
+# bin/lib/restore-committed-coders.sh. A failure with nothing to restore, or on the re-run, is a real one.
+native_coder_step_failed() {  # native_coder_step_failed <step description>
+    local restored
+    if [ -z "${HYDRA_COMMITTED_CODER_RETRY:-}" ]; then
+        restored="$("$HYDRA_ROOT/bin/lib/restore-committed-coders.sh" "$HYDRA_ROOT")" || die "$1 failed, and restoring the committed coder JSON failed too"
+        if [ -n "$restored" ]; then
+            echo ""
+            echo "$1 failed. The installed coder may be blocking its own replacement (#846)."
+            echo "Restored the committed coder JSON of: $(printf '%s\n' "$restored" | paste -sd' ' -)"
+            echo "Re-running the sync once with the committed coders installed..."
+            echo ""
+            unset HYDRA_IN_SYNC HYDRA_PHASE5_HOST_MODE  # set by Phase 5; the re-run starts clean
+            HYDRA_COMMITTED_CODER_RETRY=1 exec "$0" ${SYNC_ORIG_ARGS[@]+"${SYNC_ORIG_ARGS[@]}"}
+        fi
+    fi
+    die "$1 failed"
+}
+
 if [ "$HASKELL_FREE_FAST_PATH" = "true" ]; then
     banner1 "Phases 0–2 skipped (#773 Haskell-free fast path: haskell ∉ hosts ∪ targets)"
     echo "  No Haskell kernel/coder build this run — Phases 3/4/5 drive the"
@@ -783,7 +808,7 @@ if [ -x "$JP_FRESH_CHECK" ]; then
     if [ "${HYDRA_INCLUDE_JAVA_PYTHON:-0}" = "1" ]; then
         banner1 "Phase 1.5: cold-start native Java/Python/JVM/Scala coder JSON (#346/#505/#632)"
         echo ""
-        heal_java_python_native || exit 1
+        heal_java_python_native || native_coder_step_failed "Phase 1.5 native coder heal"
         "$JP_FRESH_CHECK" "$HYDRA_ROOT" --record || true
         # #505: hydra-jvm JSON was just seeded; re-run update-json-main so that
         # packages whose inference was skipped (e.g. hydra-scala → hydra.jvm.serde)
@@ -794,7 +819,7 @@ if [ -x "$JP_FRESH_CHECK" ]; then
     elif ! "$JP_FRESH_CHECK" "$HYDRA_ROOT"; then
         banner1 "Phase 1.5: re-exporting stale hydra-java/hydra-python/hydra-jvm/hydra-scala coder JSON (#406/#505/#632)"
         echo ""
-        heal_java_python_native || exit 1
+        heal_java_python_native || native_coder_step_failed "Phase 1.5 native coder heal"
         "$JP_FRESH_CHECK" "$HYDRA_ROOT" --record || true
         echo ""
     fi
@@ -1151,7 +1176,7 @@ native_generate_and_report() {
     local snap_dir; snap_dir=$(mktemp -d)
     cp -R "$json_dir"/. "$snap_dir/"
 
-    "$script" "${extra[@]+"${extra[@]}"}"
+    "$script" "${extra[@]+"${extra[@]}"}" || native_coder_step_failed "Phase 5 native $lang DSL -> JSON"
 
     local mismatched=0
     local total=0
@@ -1306,7 +1331,7 @@ if printf '%s\n' $LANG_UNION | grep -qx scala; then
         echo "  skipping: scala host prerequisite not built (missing $SCALA_HOST_SENTINEL)."
         echo "  hydra-scala JSON remains as written by the last native-generator run (or the Haskell DSL pass)."
     else
-        "$HYDRA_ROOT/bin/generate-hydra-scala-from-scala.sh"
+        "$HYDRA_ROOT/bin/generate-hydra-scala-from-scala.sh" || native_coder_step_failed "Phase 5 native scala DSL -> JSON"
     fi
 else
     timed_echo "--- hydra-scala (skipped: scala not in hosts ∪ targets) ---"
