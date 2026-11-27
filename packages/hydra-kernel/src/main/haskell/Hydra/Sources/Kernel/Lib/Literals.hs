@@ -232,7 +232,11 @@ float32ToDecimal :: PrimitiveDefinition
 float32ToDecimal = availableSince "0.15" $ withProvisions [
   requirement "convertsExactlyRepresentableValues"
     "float32ToDecimal returns the exact decimal representation of a binary32 value, for zero and\
-    \ whole-number values."]
+    \ whole-number values.",
+  requirement "convertsToMinimalScale"
+    "float32ToDecimal returns the decimal at minimal scale (no trailing fractional zeros) for\
+    \ every finite value, including exponential-notation magnitudes and subnormals, not only zero\
+    \ and whole numbers."]
   $ define "float32ToDecimal" "Convert a float32 to a decimal." (fn ("x", "the float32 to convert") Types.float32 Types.decimal)
   ["float32ToDecimal(x) returns the exact decimal representation of the binary32 value x. Special\
   \ float32 values (\xB1\x221E, NaN) have a host-defined decimal representation; finite values convert\
@@ -253,7 +257,11 @@ float64ToDecimal :: PrimitiveDefinition
 float64ToDecimal = availableSince "0.15" $ withProvisions [
   requirement "convertsExactlyRepresentableValues"
     "float64ToDecimal returns the exact decimal representation of a binary64 value, for zero and\
-    \ whole-number values."]
+    \ whole-number values.",
+  requirement "convertsToMinimalScale"
+    "float64ToDecimal returns the decimal at minimal scale (no trailing fractional zeros) for\
+    \ every finite value, including exponential-notation magnitudes and subnormals, not only zero\
+    \ and whole numbers."]
   $ define "float64ToDecimal" "Convert a float64 to a decimal." (fn ("x", "the float64 to convert") Types.float64 Types.decimal)
   ["float64ToDecimal(x) returns the exact decimal representation of the binary64 value x. Special\
   \ float64 values (\xB1\x221E, NaN) have a host-defined decimal representation; finite values convert\

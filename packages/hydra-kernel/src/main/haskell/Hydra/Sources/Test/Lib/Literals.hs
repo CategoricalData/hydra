@@ -19,6 +19,7 @@ import qualified Data.Map                     as M
 import Hydra.Core.Testing
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Char8 as BC
+import qualified Data.Scientific as Sci
 import qualified Hydra.Core.Overlay.Haskell.Dsl.Prims as Prims
 import qualified Hydra.Core.Lib.Literals as DefLiterals
 
@@ -242,21 +243,43 @@ literalsDecimalToFloat64 = subgroup "convertsExactlyRepresentableValues" [
   where
     test name segment x result = primCaseWithProvisions name [segment] DefLiterals.decimalToFloat64 [decimal x] (float64 result)
 
+-- Minimal-scale regression cases (#783): a shortest-digit-string implementation that only
+-- strips a cosmetic ".0" suffix (rather than normalizing to minimal scale) passes the "whole
+-- value" cases below but fails every exponential-notation case, since the trailing-zero
+-- coefficient digit never gets stripped there (e.g. "1.0E-5" has no ".0" suffix to strip, so a
+-- naive host emits coefficient 10, scale 6 for 1e-5 instead of coefficient 1, scale 5).
 literalsFloat32ToDecimal :: TypedTerm TestGroup
-literalsFloat32ToDecimal = subgroup "convertsExactlyRepresentableValues" [
-  test "zero (float32 to decimal)" "convertsExactlyRepresentableValues" 0.0 0,
-  test "positive whole (float32 to decimal)" "convertsExactlyRepresentableValues" 2.0 2,
-  test "negative whole (float32 to decimal)" "convertsExactlyRepresentableValues" (-2.0) (-2)]
+literalsFloat32ToDecimal = supergroup "float32ToDecimal" [
+  subgroup "convertsExactlyRepresentableValues" [
+    test "zero (float32 to decimal)" "convertsExactlyRepresentableValues" 0.0 0,
+    test "positive whole (float32 to decimal)" "convertsExactlyRepresentableValues" 2.0 2,
+    test "negative whole (float32 to decimal)" "convertsExactlyRepresentableValues" (-2.0) (-2)],
+  subgroup "convertsToMinimalScale" [
+    scaleDistinctTest "small fraction (float32 to decimal)" 0.1 (decimalOf 1 1),
+    scaleDistinctTest "exponential small (float32 to decimal)" 1e-5 (decimalOf 1 5),
+    scaleDistinctTest "large whole (float32 to decimal)" 1e16 (decimalOf 1 (-16))]]
   where
     test name segment x result = primCaseWithProvisions name [segment] DefLiterals.float32ToDecimal [float32 x] (decimal result)
+    scaleDistinctTest name x result = primCaseWithTagsAndProvisions name [tag_scaleDistinct] ["convertsToMinimalScale"] DefLiterals.float32ToDecimal [float32 x] result
+    decimalOf coefficient scale = decimal (Sci.scientific coefficient (negate scale))
 
 literalsFloat64ToDecimal :: TypedTerm TestGroup
-literalsFloat64ToDecimal = subgroup "convertsExactlyRepresentableValues" [
-  test "zero (float64 to decimal)" "convertsExactlyRepresentableValues" 0.0 0,
-  test "positive whole (float64 to decimal)" "convertsExactlyRepresentableValues" 2.0 2,
-  test "negative whole (float64 to decimal)" "convertsExactlyRepresentableValues" (-2.0) (-2)]
+literalsFloat64ToDecimal = supergroup "float64ToDecimal" [
+  subgroup "convertsExactlyRepresentableValues" [
+    test "zero (float64 to decimal)" "convertsExactlyRepresentableValues" 0.0 0,
+    test "positive whole (float64 to decimal)" "convertsExactlyRepresentableValues" 2.0 2,
+    test "negative whole (float64 to decimal)" "convertsExactlyRepresentableValues" (-2.0) (-2)],
+  subgroup "convertsToMinimalScale" [
+    scaleDistinctTest "exponential small (float64 to decimal)" 1e-5 (decimalOf 1 5),
+    scaleDistinctTest "exponential small 2 (float64 to decimal)" 2e-4 (decimalOf 2 4),
+    scaleDistinctTest "exponential small 3 (float64 to decimal)" 1e-6 (decimalOf 1 6),
+    scaleDistinctTest "large whole (float64 to decimal)" 1e16 (decimalOf 1 (-16)),
+    scaleDistinctTest "whole with trailing zero (float64 to decimal)" 100.0 (decimalOf 1 (-2)),
+    scaleDistinctTest "subnormal (float64 to decimal)" 5e-324 (decimalOf 5 324)]]
   where
     test name segment x result = primCaseWithProvisions name [segment] DefLiterals.float64ToDecimal [float64 x] (decimal result)
+    scaleDistinctTest name x result = primCaseWithTagsAndProvisions name [tag_scaleDistinct] ["convertsToMinimalScale"] DefLiterals.float64ToDecimal [float64 x] result
+    decimalOf coefficient scale = decimal (Sci.scientific coefficient (negate scale))
 
 literalsParseDecimal :: TypedTerm TestGroup
 literalsParseDecimal = supergroup "parseDecimal" [
