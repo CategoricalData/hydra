@@ -30,6 +30,7 @@ term allTests =
     subgroups = [
       annotationRoundtripGroup,
       corpusRoundtripGroup,
+      destructuringSugarGroup,
       doSugarGroup,
       forallMultiBinderGroup,
       lambdaMultiBinderGroup,
@@ -38,6 +39,7 @@ term allTests =
       moduleAliasGroup,
       multiLineDocCommentGroup,
       nominalSugarGroup,
+      operatorSugarGroup,
       parseModulesGroup,
       primitiveProvisionGroup,
       primitiveSignatureSyntaxGroup,
@@ -634,6 +636,177 @@ term corpusRoundtripGroup =
                   (λt2.model.type t2)
                   (parseType (model.type testTypeTimestamp)),
             expected = λ`_`.model.type testTypeTimestamp}},
+        description = none,
+        tags = [],
+        provisions = []}]}
+
+## let/λ destructuring sugar (#811 Wave 3): pair + typed-record, parse-only
+term destructuringSugarGroup =
+  TestGroup{
+    name = "destructuring sugar",
+    description = none,
+    subgroups = [],
+    `cases` = [
+      TestCaseWithMetadata{
+        name = "pair let: let (x,y) := e in x + y",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ`_`.eithers.either
+                  (λe.e)
+                  (λt2.model.term t2)
+                  (parseTerm "let (x, y) := e in x + y"),
+            expected = λ`_`.model.term
+                  Term{
+                    `let` = Let{
+                      bindings = [
+                        Binding{name = Name{"_hydra_destructure_pair"}, `term` = Term{variable = Name{"e"}}, typeScheme = none},
+                        Binding{
+                          name = Name{"x"},
+                          `term` = Term{
+                            application = Application{
+                              function = Term{variable = Name{"hydra.core.lib.pairs.first"}},
+                              argument = Term{variable = Name{"_hydra_destructure_pair"}}}},
+                          typeScheme = none},
+                        Binding{
+                          name = Name{"y"},
+                          `term` = Term{
+                            application = Application{
+                              function = Term{variable = Name{"hydra.core.lib.pairs.second"}},
+                              argument = Term{variable = Name{"_hydra_destructure_pair"}}}},
+                          typeScheme = none}],
+                      body = Term{
+                        application = Application{
+                          function = Term{
+                            application = Application{
+                              function = Term{
+                                variable = Name{"hydra.core.lib.math.add"}},
+                              argument = Term{
+                                variable = Name{"x"}}}},
+                          argument = Term{
+                            variable = Name{"y"}}}}}}}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "pair lambda: λ(x,y). x",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ`_`.eithers.either
+                  (λe.e)
+                  (λt2.model.term t2)
+                  (parseTerm "λ(x, y). x"),
+            expected = λ`_`.model.term
+                  Term{
+                    lambda = Lambda{
+                      parameter = Name{"_hydra_destructure_arg"},
+                      domain = none,
+                      body = Term{
+                        `let` = Let{
+                          bindings = [
+                            Binding{
+                              name = Name{"_hydra_destructure_pair"},
+                              `term` = Term{variable = Name{"_hydra_destructure_arg"}},
+                              typeScheme = none},
+                            Binding{
+                              name = Name{"x"},
+                              `term` = Term{
+                                application = Application{
+                                  function = Term{variable = Name{"hydra.core.lib.pairs.first"}},
+                                  argument = Term{variable = Name{"_hydra_destructure_pair"}}}},
+                              typeScheme = none},
+                            Binding{
+                              name = Name{"y"},
+                              `term` = Term{
+                                application = Application{
+                                  function = Term{variable = Name{"hydra.core.lib.pairs.second"}},
+                                  argument = Term{variable = Name{"_hydra_destructure_pair"}}}},
+                              typeScheme = none}],
+                          body = Term{
+                            variable = Name{"x"}}}}}}}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "typed-record let: let Person{firstName, lastName} := e in firstName",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ`_`.eithers.either
+                  (λe.e)
+                  (λt2.model.term t2)
+                  (parseTerm
+                    "let example.Person{firstName, lastName} := e in firstName"),
+            expected = λ`_`.model.term
+                  Term{
+                    `let` = Let{
+                      bindings = [
+                        Binding{name = Name{"_hydra_destructure_record"}, `term` = Term{variable = Name{"e"}}, typeScheme = none},
+                        Binding{
+                          name = Name{"firstName"},
+                          `term` = Term{
+                            application = Application{
+                              function = Term{
+                                `project` = Projection{
+                                  typeName = Name{"example.Person"},
+                                  fieldName = Name{"firstName"}}},
+                              argument = Term{variable = Name{"_hydra_destructure_record"}}}},
+                          typeScheme = none},
+                        Binding{
+                          name = Name{"lastName"},
+                          `term` = Term{
+                            application = Application{
+                              function = Term{
+                                `project` = Projection{
+                                  typeName = Name{"example.Person"},
+                                  fieldName = Name{"lastName"}}},
+                              argument = Term{variable = Name{"_hydra_destructure_record"}}}},
+                          typeScheme = none}],
+                      body = Term{
+                        variable = Name{"firstName"}}}}}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "typed-record lambda: λPoint{x, y}. x",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ`_`.eithers.either
+                  (λe.e)
+                  (λt2.model.term t2)
+                  (parseTerm "λexample.Point{x, y}. x"),
+            expected = λ`_`.model.term
+                  Term{
+                    lambda = Lambda{
+                      parameter = Name{"_hydra_destructure_arg"},
+                      domain = none,
+                      body = Term{
+                        `let` = Let{
+                          bindings = [
+                            Binding{
+                              name = Name{"_hydra_destructure_record"},
+                              `term` = Term{variable = Name{"_hydra_destructure_arg"}},
+                              typeScheme = none},
+                            Binding{
+                              name = Name{"x"},
+                              `term` = Term{
+                                application = Application{
+                                  function = Term{
+                                    `project` = Projection{
+                                      typeName = Name{"example.Point"},
+                                      fieldName = Name{"x"}}},
+                                  argument = Term{variable = Name{"_hydra_destructure_record"}}}},
+                              typeScheme = none},
+                            Binding{
+                              name = Name{"y"},
+                              `term` = Term{
+                                application = Application{
+                                  function = Term{
+                                    `project` = Projection{
+                                      typeName = Name{"example.Point"},
+                                      fieldName = Name{"y"}}},
+                                  argument = Term{variable = Name{"_hydra_destructure_record"}}}},
+                              typeScheme = none}],
+                          body = Term{
+                            variable = Name{"x"}}}}}}}},
         description = none,
         tags = [],
         provisions = []}]}
@@ -2833,6 +3006,550 @@ term nominalSugarGroup =
                             variable = Name{"f"}},
                           argument = Term{
                             variable = Name{"y"}}}}}}}},
+        description = none,
+        tags = [],
+        provisions = []}]}
+
+## Infix/prefix operator + pipeline sugar (#811 Wave 2): parse-only desugaring to hydra.core.lib.* applications
+term operatorSugarGroup =
+  TestGroup{
+    name = "operator sugar",
+    description = none,
+    subgroups = [],
+    `cases` = [
+      TestCaseWithMetadata{
+        name = "add: a + b -> math.add a b",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ`_`.eithers.either
+                  (λe.e)
+                  (λt2.model.term t2)
+                  (parseTerm "a + b"),
+            expected = λ`_`.model.term
+                  Term{
+                    application = Application{
+                      function = Term{
+                        application = Application{
+                          function = Term{
+                            variable = Name{"hydra.core.lib.math.add"}},
+                          argument = Term{
+                            variable = Name{"a"}}}},
+                      argument = Term{
+                        variable = Name{"b"}}}}}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "sub: a - b -> math.sub a b (binary minus)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ`_`.eithers.either
+                  (λe.e)
+                  (λt2.model.term t2)
+                  (parseTerm "a - b"),
+            expected = λ`_`.model.term
+                  Term{
+                    application = Application{
+                      function = Term{
+                        application = Application{
+                          function = Term{
+                            variable = Name{"hydra.core.lib.math.sub"}},
+                          argument = Term{
+                            variable = Name{"a"}}}},
+                      argument = Term{
+                        variable = Name{"b"}}}}}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "mul: a * b -> math.mul a b",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ`_`.eithers.either
+                  (λe.e)
+                  (λt2.model.term t2)
+                  (parseTerm "a * b"),
+            expected = λ`_`.model.term
+                  Term{
+                    application = Application{
+                      function = Term{
+                        application = Application{
+                          function = Term{
+                            variable = Name{"hydra.core.lib.math.mul"}},
+                          argument = Term{
+                            variable = Name{"a"}}}},
+                      argument = Term{
+                        variable = Name{"b"}}}}}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "div: a / b -> math.divide a b",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ`_`.eithers.either
+                  (λe.e)
+                  (λt2.model.term t2)
+                  (parseTerm "a / b"),
+            expected = λ`_`.model.term
+                  Term{
+                    application = Application{
+                      function = Term{
+                        application = Application{
+                          function = Term{
+                            variable = Name{"hydra.core.lib.math.divide"}},
+                          argument = Term{
+                            variable = Name{"a"}}}},
+                      argument = Term{
+                        variable = Name{"b"}}}}}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "precedence: a + b * c -> math.add a (math.mul b c)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ`_`.eithers.either
+                  (λe.e)
+                  (λt2.model.term t2)
+                  (parseTerm "a + b * c"),
+            expected = λ`_`.model.term
+                  Term{
+                    application = Application{
+                      function = Term{
+                        application = Application{
+                          function = Term{
+                            variable = Name{"hydra.core.lib.math.add"}},
+                          argument = Term{
+                            variable = Name{"a"}}}},
+                      argument = Term{
+                        application = Application{
+                          function = Term{
+                            application = Application{
+                              function = Term{
+                                variable = Name{"hydra.core.lib.math.mul"}},
+                              argument = Term{
+                                variable = Name{"b"}}}},
+                          argument = Term{
+                            variable = Name{"c"}}}}}}}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "left-assoc: a - b - c -> math.sub (math.sub a b) c",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ`_`.eithers.either
+                  (λe.e)
+                  (λt2.model.term t2)
+                  (parseTerm "a - b - c"),
+            expected = λ`_`.model.term
+                  Term{
+                    application = Application{
+                      function = Term{
+                        application = Application{
+                          function = Term{
+                            variable = Name{"hydra.core.lib.math.sub"}},
+                          argument = Term{
+                            application = Application{
+                              function = Term{
+                                application = Application{
+                                  function = Term{
+                                    variable = Name{"hydra.core.lib.math.sub"}},
+                                  argument = Term{
+                                    variable = Name{"a"}}}},
+                              argument = Term{
+                                variable = Name{"b"}}}}}},
+                      argument = Term{
+                        variable = Name{"c"}}}}}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "neg-literal: f -1:int32 is application (tighter than binary minus)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ`_`.eithers.either
+                  (λe.e)
+                  (λt2.model.term t2)
+                  (parseTerm "f -1:int32"),
+            expected = λ`_`.model.term
+                  Term{
+                    application = Application{
+                      function = Term{
+                        variable = Name{"f"}},
+                      argument = Term{
+                        literal = Literal{
+                          integer = IntegerValue{
+                            `int32` = -1:int32}}}}}}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "lt: a < b -> ordering.lt a b",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ`_`.eithers.either
+                  (λe.e)
+                  (λt2.model.term t2)
+                  (parseTerm "a < b"),
+            expected = λ`_`.model.term
+                  Term{
+                    application = Application{
+                      function = Term{
+                        application = Application{
+                          function = Term{
+                            variable = Name{"hydra.core.lib.ordering.lt"}},
+                          argument = Term{
+                            variable = Name{"a"}}}},
+                      argument = Term{
+                        variable = Name{"b"}}}}}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "lte: a <= b -> ordering.lte a b (longer token not shadowed by '<')",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ`_`.eithers.either
+                  (λe.e)
+                  (λt2.model.term t2)
+                  (parseTerm "a <= b"),
+            expected = λ`_`.model.term
+                  Term{
+                    application = Application{
+                      function = Term{
+                        application = Application{
+                          function = Term{
+                            variable = Name{"hydra.core.lib.ordering.lte"}},
+                          argument = Term{
+                            variable = Name{"a"}}}},
+                      argument = Term{
+                        variable = Name{"b"}}}}}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "eq: a == b -> equality.equal a b",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ`_`.eithers.either
+                  (λe.e)
+                  (λt2.model.term t2)
+                  (parseTerm "a == b"),
+            expected = λ`_`.model.term
+                  Term{
+                    application = Application{
+                      function = Term{
+                        application = Application{
+                          function = Term{
+                            variable = Name{"hydra.core.lib.equality.equal"}},
+                          argument = Term{
+                            variable = Name{"a"}}}},
+                      argument = Term{
+                        variable = Name{"b"}}}}}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "gte: a >= b -> ordering.gte a b",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ`_`.eithers.either
+                  (λe.e)
+                  (λt2.model.term t2)
+                  (parseTerm "a >= b"),
+            expected = λ`_`.model.term
+                  Term{
+                    application = Application{
+                      function = Term{
+                        application = Application{
+                          function = Term{
+                            variable = Name{"hydra.core.lib.ordering.gte"}},
+                          argument = Term{
+                            variable = Name{"a"}}}},
+                      argument = Term{
+                        variable = Name{"b"}}}}}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "gt: a > b -> ordering.gt a b",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ`_`.eithers.either
+                  (λe.e)
+                  (λt2.model.term t2)
+                  (parseTerm "a > b"),
+            expected = λ`_`.model.term
+                  Term{
+                    application = Application{
+                      function = Term{
+                        application = Application{
+                          function = Term{
+                            variable = Name{"hydra.core.lib.ordering.gt"}},
+                          argument = Term{
+                            variable = Name{"a"}}}},
+                      argument = Term{
+                        variable = Name{"b"}}}}}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "mixed: a + b < c -> ordering.lt (math.add a b) c",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ`_`.eithers.either
+                  (λe.e)
+                  (λt2.model.term t2)
+                  (parseTerm "a + b < c"),
+            expected = λ`_`.model.term
+                  Term{
+                    application = Application{
+                      function = Term{
+                        application = Application{
+                          function = Term{
+                            variable = Name{"hydra.core.lib.ordering.lt"}},
+                          argument = Term{
+                            application = Application{
+                              function = Term{
+                                application = Application{
+                                  function = Term{
+                                    variable = Name{"hydra.core.lib.math.add"}},
+                                  argument = Term{
+                                    variable = Name{"a"}}}},
+                              argument = Term{
+                                variable = Name{"b"}}}}}},
+                      argument = Term{
+                        variable = Name{"c"}}}}}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "and: a && b -> logic.and a b",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ`_`.eithers.either
+                  (λe.e)
+                  (λt2.model.term t2)
+                  (parseTerm "a && b"),
+            expected = λ`_`.model.term
+                  Term{
+                    application = Application{
+                      function = Term{
+                        application = Application{
+                          function = Term{
+                            variable = Name{"hydra.core.lib.logic.and"}},
+                          argument = Term{
+                            variable = Name{"a"}}}},
+                      argument = Term{
+                        variable = Name{"b"}}}}}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "or: a || b -> logic.or a b",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ`_`.eithers.either
+                  (λe.e)
+                  (λt2.model.term t2)
+                  (parseTerm "a || b"),
+            expected = λ`_`.model.term
+                  Term{
+                    application = Application{
+                      function = Term{
+                        application = Application{
+                          function = Term{
+                            variable = Name{"hydra.core.lib.logic.or"}},
+                          argument = Term{
+                            variable = Name{"a"}}}},
+                      argument = Term{
+                        variable = Name{"b"}}}}}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "and right-assoc: a && b && c -> logic.and a (logic.and b c)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ`_`.eithers.either
+                  (λe.e)
+                  (λt2.model.term t2)
+                  (parseTerm "a && b && c"),
+            expected = λ`_`.model.term
+                  Term{
+                    application = Application{
+                      function = Term{
+                        application = Application{
+                          function = Term{
+                            variable = Name{"hydra.core.lib.logic.and"}},
+                          argument = Term{
+                            variable = Name{"a"}}}},
+                      argument = Term{
+                        application = Application{
+                          function = Term{
+                            application = Application{
+                              function = Term{
+                                variable = Name{"hydra.core.lib.logic.and"}},
+                              argument = Term{
+                                variable = Name{"b"}}}},
+                          argument = Term{
+                            variable = Name{"c"}}}}}}}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "and tighter than or: a && b || c -> logic.or (logic.and a b) c",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ`_`.eithers.either
+                  (λe.e)
+                  (λt2.model.term t2)
+                  (parseTerm "a && b || c"),
+            expected = λ`_`.model.term
+                  Term{
+                    application = Application{
+                      function = Term{
+                        application = Application{
+                          function = Term{
+                            variable = Name{"hydra.core.lib.logic.or"}},
+                          argument = Term{
+                            application = Application{
+                              function = Term{
+                                application = Application{
+                                  function = Term{
+                                    variable = Name{"hydra.core.lib.logic.and"}},
+                                  argument = Term{
+                                    variable = Name{"a"}}}},
+                              argument = Term{
+                                variable = Name{"b"}}}}}},
+                      argument = Term{
+                        variable = Name{"c"}}}}}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "not: !a -> logic.not a",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ`_`.eithers.either
+                  (λe.e)
+                  (λt2.model.term t2)
+                  (parseTerm "!a"),
+            expected = λ`_`.model.term
+                  Term{
+                    application = Application{
+                      function = Term{
+                        variable = Name{"hydra.core.lib.logic.not"}},
+                      argument = Term{
+                        variable = Name{"a"}}}}}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "not unicode: ¬a -> logic.not a",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ`_`.eithers.either
+                  (λe.e)
+                  (λt2.model.term t2)
+                  (parseTerm "¬a"),
+            expected = λ`_`.model.term
+                  Term{
+                    application = Application{
+                      function = Term{
+                        variable = Name{"hydra.core.lib.logic.not"}},
+                      argument = Term{
+                        variable = Name{"a"}}}}}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "pipeline: x |> f -> f x",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ`_`.eithers.either
+                  (λe.e)
+                  (λt2.model.term t2)
+                  (parseTerm "x |> f"),
+            expected = λ`_`.model.term
+                  Term{
+                    application = Application{
+                      function = Term{
+                        variable = Name{"f"}},
+                      argument = Term{
+                        variable = Name{"x"}}}}}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "pipeline chain: x |> f |> g -> g (f x)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ`_`.eithers.either
+                  (λe.e)
+                  (λt2.model.term t2)
+                  (parseTerm "x |> f |> g"),
+            expected = λ`_`.model.term
+                  Term{
+                    application = Application{
+                      function = Term{
+                        variable = Name{"g"}},
+                      argument = Term{
+                        application = Application{
+                          function = Term{
+                            variable = Name{"f"}},
+                          argument = Term{
+                            variable = Name{"x"}}}}}}}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "unspaced div: a/b is not division (#857)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ`_`.eithers.either
+                  (λe."no parse")
+                  (λt2.model.term t2)
+                  (parseTerm "a/b"),
+            expected = λ`_`."no parse"}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "unspaced lt: a<b is not a comparison (#857)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ`_`.eithers.either
+                  (λe."no parse")
+                  (λt2.model.term t2)
+                  (parseTerm "a<b"),
+            expected = λ`_`."no parse"}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "half-spaced: a <b is not a comparison (#857)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ`_`.eithers.either
+                  (λe."no parse")
+                  (λt2.model.term t2)
+                  (parseTerm "a <b"),
+            expected = λ`_`."no parse"}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "half-spaced: a+ b is not addition (#857)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ`_`.eithers.either
+                  (λe."no parse")
+                  (λt2.model.term t2)
+                  (parseTerm "a+ b"),
+            expected = λ`_`."no parse"}},
         description = none,
         tags = [],
         provisions = []}]}

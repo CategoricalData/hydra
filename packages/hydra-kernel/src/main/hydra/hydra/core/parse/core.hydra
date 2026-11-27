@@ -21,6 +21,127 @@ import hydra.core.positions
 import hydra.core.print.model
 import hydra.core.typing
 
+## Parse '+' '-' (left-assoc) over math.add / math.sub
+term additiveLevel =
+  parsers.lazy
+    (λ`_`.parsers.bind
+        multiplicativeLevel
+        (λt0.parsers.map
+            (λrest.lists.foldl
+                (λacc, pr.(λprim, a, b.
+                    let f1 := annotateApplicationSpan
+                        Term{variable = wrap(Name){prim}}
+                        a
+                        Term{
+                          application = Application{
+                            function = Term{
+                              variable = wrap(Name){prim}},
+                            argument = a}}
+                    in annotateApplicationSpan
+                      f1
+                      b
+                      Term{application = Application{function = f1, argument = b}})
+                    (first pr)
+                    acc
+                    (second pr))
+                t0
+                rest)
+            (parsers.many
+              (parsers.bind
+                (parsers.choice
+                  [
+                    parsers.bind
+                      (parsers.try
+                        (parsers.bind
+                          Parser{λinput.ifElse
+                              (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                              ParseResult{success = ParseSuccess{value, remainder = input}}
+                              ParseResult{
+                                failure = ParseError{
+                                  message = "binary operator must be surrounded by whitespace",
+                                  remainder = input}}}
+                          (λ`_`.parsers.bind
+                              (termKeyword "+")
+                              (λs.parsers.bind
+                                  Parser{λinput.ifElse
+                                      (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                                      ParseResult{success = ParseSuccess{value, remainder = input}}
+                                      ParseResult{
+                                        failure = ParseError{
+                                          message = "binary operator must be surrounded by whitespace",
+                                          remainder = input}}}
+                                  (λ`_`.parsers.pure s)))))
+                      (λ`_`.parsers.pure "hydra.core.lib.math.add"),
+                    parsers.bind
+                      (parsers.try
+                        (parsers.bind
+                          Parser{λinput.ifElse
+                              (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                              ParseResult{success = ParseSuccess{value, remainder = input}}
+                              ParseResult{
+                                failure = ParseError{
+                                  message = "binary operator must be surrounded by whitespace",
+                                  remainder = input}}}
+                          (λ`_`.parsers.bind
+                              (termKeyword "-")
+                              (λs.parsers.bind
+                                  Parser{λinput.ifElse
+                                      (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                                      ParseResult{success = ParseSuccess{value, remainder = input}}
+                                      ParseResult{
+                                        failure = ParseError{
+                                          message = "binary operator must be surrounded by whitespace",
+                                          remainder = input}}}
+                                  (λ`_`.parsers.pure s)))))
+                      (λ`_`.parsers.pure "hydra.core.lib.math.sub")])
+                (λprim.parsers.map (λb.(prim, b)) multiplicativeLevel)))))
+
+## Parse '&&' (right-assoc) over logic.and (lazy 2nd operand via #802)
+term andLevel =
+  parsers.lazy
+    (λ`_`.parsers.bind
+        comparisonLevel
+        (λa.parsers.alt
+            (parsers.bind
+              (parsers.try
+                (parsers.bind
+                  Parser{λinput.ifElse
+                      (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                      ParseResult{success = ParseSuccess{value, remainder = input}}
+                      ParseResult{
+                        failure = ParseError{
+                          message = "binary operator must be surrounded by whitespace",
+                          remainder = input}}}
+                  (λ`_`.parsers.bind
+                      (termKeyword "&&")
+                      (λs.parsers.bind
+                          Parser{λinput.ifElse
+                              (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                              ParseResult{success = ParseSuccess{value, remainder = input}}
+                              ParseResult{
+                                failure = ParseError{
+                                  message = "binary operator must be surrounded by whitespace",
+                                  remainder = input}}}
+                          (λ`_`.parsers.pure s)))))
+              (λ`_`.parsers.map
+                  (λb.(λprim, a, b.
+                      let f1 := annotateApplicationSpan
+                          Term{variable = wrap(Name){prim}}
+                          a
+                          Term{
+                            application = Application{
+                              function = Term{variable = wrap(Name){prim}},
+                              argument = a}}
+                      in annotateApplicationSpan
+                        f1
+                        b
+                        Term{application = Application{function = f1, argument = b}})
+                      "hydra.core.lib.logic.and"
+                      a
+                      b)
+                  (parsers.lazy (λ`_`.andLevel))))
+            (parsers.pure a)))
+
 ## Parse a term-level or type-level '@' annotation suffix
 term annot = parsers.bind (lexeme (parsers.char 64:int32)) (λ`_`.postfixTerm)
 
@@ -270,6 +391,147 @@ term caseTermField =
             (λ`_`.parsers.map (λbody.Field{name = Name{"_"}, `term` = body}) (parsers.lazy (λ`_`.`term`)))),
       termField]
 
+## Parse '< <= == >= >' over ordering.* / equality.equal
+term comparisonLevel =
+  parsers.lazy
+    (λ`_`.parsers.bind
+        additiveLevel
+        (λt0.parsers.map
+            (λrest.lists.foldl
+                (λacc, pr.(λprim, a, b.
+                    let f1 := annotateApplicationSpan
+                        Term{variable = wrap(Name){prim}}
+                        a
+                        Term{
+                          application = Application{
+                            function = Term{
+                              variable = wrap(Name){prim}},
+                            argument = a}}
+                    in annotateApplicationSpan
+                      f1
+                      b
+                      Term{application = Application{function = f1, argument = b}})
+                    (first pr)
+                    acc
+                    (second pr))
+                t0
+                rest)
+            (parsers.many
+              (parsers.bind
+                (parsers.choice
+                  [
+                    parsers.bind
+                      (parsers.try
+                        (parsers.bind
+                          Parser{λinput.ifElse
+                              (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                              ParseResult{success = ParseSuccess{value, remainder = input}}
+                              ParseResult{
+                                failure = ParseError{
+                                  message = "binary operator must be surrounded by whitespace",
+                                  remainder = input}}}
+                          (λ`_`.parsers.bind
+                              (termKeyword "<=")
+                              (λs.parsers.bind
+                                  Parser{λinput.ifElse
+                                      (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                                      ParseResult{success = ParseSuccess{value, remainder = input}}
+                                      ParseResult{
+                                        failure = ParseError{
+                                          message = "binary operator must be surrounded by whitespace",
+                                          remainder = input}}}
+                                  (λ`_`.parsers.pure s)))))
+                      (λ`_`.parsers.pure "hydra.core.lib.ordering.lte"),
+                    parsers.bind
+                      (parsers.try
+                        (parsers.bind
+                          Parser{λinput.ifElse
+                              (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                              ParseResult{success = ParseSuccess{value, remainder = input}}
+                              ParseResult{
+                                failure = ParseError{
+                                  message = "binary operator must be surrounded by whitespace",
+                                  remainder = input}}}
+                          (λ`_`.parsers.bind
+                              (termKeyword ">=")
+                              (λs.parsers.bind
+                                  Parser{λinput.ifElse
+                                      (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                                      ParseResult{success = ParseSuccess{value, remainder = input}}
+                                      ParseResult{
+                                        failure = ParseError{
+                                          message = "binary operator must be surrounded by whitespace",
+                                          remainder = input}}}
+                                  (λ`_`.parsers.pure s)))))
+                      (λ`_`.parsers.pure "hydra.core.lib.ordering.gte"),
+                    parsers.bind
+                      (parsers.try
+                        (parsers.bind
+                          Parser{λinput.ifElse
+                              (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                              ParseResult{success = ParseSuccess{value, remainder = input}}
+                              ParseResult{
+                                failure = ParseError{
+                                  message = "binary operator must be surrounded by whitespace",
+                                  remainder = input}}}
+                          (λ`_`.parsers.bind
+                              (termKeyword "==")
+                              (λs.parsers.bind
+                                  Parser{λinput.ifElse
+                                      (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                                      ParseResult{success = ParseSuccess{value, remainder = input}}
+                                      ParseResult{
+                                        failure = ParseError{
+                                          message = "binary operator must be surrounded by whitespace",
+                                          remainder = input}}}
+                                  (λ`_`.parsers.pure s)))))
+                      (λ`_`.parsers.pure "hydra.core.lib.equality.equal"),
+                    parsers.bind
+                      (parsers.try
+                        (parsers.bind
+                          Parser{λinput.ifElse
+                              (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                              ParseResult{success = ParseSuccess{value, remainder = input}}
+                              ParseResult{
+                                failure = ParseError{
+                                  message = "binary operator must be surrounded by whitespace",
+                                  remainder = input}}}
+                          (λ`_`.parsers.bind
+                              (termKeyword "<")
+                              (λs.parsers.bind
+                                  Parser{λinput.ifElse
+                                      (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                                      ParseResult{success = ParseSuccess{value, remainder = input}}
+                                      ParseResult{
+                                        failure = ParseError{
+                                          message = "binary operator must be surrounded by whitespace",
+                                          remainder = input}}}
+                                  (λ`_`.parsers.pure s)))))
+                      (λ`_`.parsers.pure "hydra.core.lib.ordering.lt"),
+                    parsers.bind
+                      (parsers.try
+                        (parsers.bind
+                          Parser{λinput.ifElse
+                              (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                              ParseResult{success = ParseSuccess{value, remainder = input}}
+                              ParseResult{
+                                failure = ParseError{
+                                  message = "binary operator must be surrounded by whitespace",
+                                  remainder = input}}}
+                          (λ`_`.parsers.bind
+                              (termKeyword ">")
+                              (λs.parsers.bind
+                                  Parser{λinput.ifElse
+                                      (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                                      ParseResult{success = ParseSuccess{value, remainder = input}}
+                                      ParseResult{
+                                        failure = ParseError{
+                                          message = "binary operator must be surrounded by whitespace",
+                                          remainder = input}}}
+                                  (λ`_`.parsers.pure s)))))
+                      (λ`_`.parsers.pure "hydra.core.lib.ordering.gt")])
+                (λprim.parsers.map (λb.(prim, b)) additiveLevel)))))
+
 ## Parse a type-class constraint: className typeVariable
 term constraint = parsers.bind name (λcls.parsers.map (λv.(cls, v)) name)
 
@@ -515,34 +777,192 @@ term integerSuffix =
                   (parsers.fail (strings.concat ["invalid ", "uint64", " literal: ", digits]))
                   (λv.parsers.pure IntegerValue{`uint64` = v}))])
 
-## Parse a lambda term: 'λ' lamBinder (',' lamBinder)* '.' term
+## Parse a lambda: 'λ' (pair|record)Pattern '.' term (#811), or 'λ' lamBinder (',' lamBinder)* '.' term (#711)
 term lambdaTerm =
   parsers.bind
     (lexeme (parsers.char 955:int32))
-    (λ`_`.parsers.bind
-        (parsers.sepBy1
-          (parsers.bind
-            binderName
-            (λv.parsers.map (λmt.(v, mt)) (parsers.optional (parsers.bind (lexeme (parsers.char 58:int32)) (λ`_`.`type`)))))
-          (lexeme (parsers.char 44:int32)))
-        (λbinders.parsers.bind
-            (lexeme (parsers.char 46:int32))
-            (λ`_`.parsers.map
-                (λbody.lists.foldl
-                    (λt, b.Term{lambda = Lambda{parameter = first b, domain = second b, body = t}})
-                    body
-                    (lists.reverse binders))
-                (parsers.lazy (λ`_`.`term`)))))
+    (λ`_`.parsers.choice
+        [
+          parsers.try
+            (parsers.bind
+              pairPattern
+              (λpat.parsers.bind
+                  (lexeme (parsers.char 46:int32))
+                  (λ`_`.parsers.map
+                      (λbody.
+                        let pv := Name{"_hydra_destructure_arg"}
+                        in Term{
+                          lambda = Lambda{
+                            parameter = pv,
+                            domain = none,
+                            body = (λxn, yn, scrut, body.
+                                let pvar := Name{"_hydra_destructure_pair"} in
+                                let pref := Term{variable = pvar} in
+                                let bScrut := Binding{
+                                  name = pvar,
+                                  `term` = scrut,
+                                  typeScheme = none} in
+                                let bX := Binding{
+                                  name = xn,
+                                  `term` = Term{
+                                    application = Application{
+                                      function = Term{
+                                        variable = Name{"hydra.core.lib.pairs.first"}},
+                                      argument = pref}},
+                                  typeScheme = none} in
+                                let bY := Binding{
+                                  name = yn,
+                                  `term` = Term{
+                                    application = Application{
+                                      function = Term{
+                                        variable = Name{"hydra.core.lib.pairs.second"}},
+                                      argument = pref}},
+                                  typeScheme = none} in
+                                Term{
+                                  `let` = Let{
+                                    bindings = [bScrut, bX, bY],
+                                    body = body}})
+                                (first pat)
+                                (second pat)
+                                Term{variable = pv}
+                                body}})
+                      (parsers.lazy (λ`_`.`term`))))),
+          parsers.try
+            (parsers.bind
+              recordPattern
+              (λpat.parsers.bind
+                  (lexeme (parsers.char 46:int32))
+                  (λ`_`.parsers.map
+                      (λbody.
+                        let pv := Name{"_hydra_destructure_arg"}
+                        in Term{
+                          lambda = Lambda{
+                            parameter = pv,
+                            domain = none,
+                            body = (λtname, fields, scrut, body.
+                                let rvar := Name{"_hydra_destructure_record"} in
+                                let rref := Term{variable = rvar} in
+                                let bScrut := Binding{
+                                  name = rvar,
+                                  `term` = scrut,
+                                  typeScheme = none} in
+                                let fieldBindings := lists.map
+                                    (λfn.Binding{
+                                        name = fn,
+                                        `term` = Term{
+                                          application = Application{
+                                            function = Term{
+                                              `project` = Projection{
+                                                typeName = tname,
+                                                fieldName = fn}},
+                                            argument = rref}},
+                                        typeScheme = none})
+                                    fields in
+                                Term{
+                                  `let` = Let{
+                                    bindings = lists.cons bScrut fieldBindings,
+                                    body = body}})
+                                (first pat)
+                                (second pat)
+                                Term{variable = pv}
+                                body}})
+                      (parsers.lazy (λ`_`.`term`))))),
+          parsers.bind
+            (parsers.sepBy1
+              (parsers.bind
+                binderName
+                (λv.parsers.map (λmt.(v, mt)) (parsers.optional (parsers.bind (lexeme (parsers.char 58:int32)) (λ`_`.`type`)))))
+              (lexeme (parsers.char 44:int32)))
+            (λbinders.parsers.bind
+                (lexeme (parsers.char 46:int32))
+                (λ`_`.parsers.map
+                    (λbody.lists.foldl
+                        (λt, b.Term{lambda = Lambda{parameter = first b, domain = second b, body = t}})
+                        body
+                        (lists.reverse binders))
+                    (parsers.lazy (λ`_`.`term`))))])
 
-## Parse a let term: 'let' binding (',' binding)* 'in' term
+## Parse a let: 'let' binding (',' binding)* 'in' term, or a pair/typed-record destructuring let (#811 Wave 3)
 term letTerm =
   parsers.bind
     (termKeyword "let")
-    (λ`_`.parsers.bind
-        (parsers.sepBy1 binding (termKeyword ","))
-        (λbs.parsers.bind
-            (termKeyword "in")
-            (λ`_`.parsers.map (λbody.Term{`let` = Let{bindings = bs, body = body}}) (parsers.lazy (λ`_`.`term`)))))
+    (λ`_`.parsers.choice
+        [
+          parsers.try
+            (parsers.bind
+              pairPattern
+              (λpat.parsers.bind
+                  (termKeyword ":=")
+                  (λ`_`.parsers.bind
+                      (parsers.lazy (λ`_`.`term`))
+                      (λscrut.parsers.map
+                          (λbody.(λxn, yn, scrut, body.
+                              let pvar := Name{"_hydra_destructure_pair"} in
+                              let pref := Term{variable = pvar} in
+                              let bScrut := Binding{name = pvar, `term` = scrut, typeScheme = none} in
+                              let bX := Binding{
+                                name = xn,
+                                `term` = Term{
+                                  application = Application{
+                                    function = Term{
+                                      variable = Name{"hydra.core.lib.pairs.first"}},
+                                    argument = pref}},
+                                typeScheme = none} in
+                              let bY := Binding{
+                                name = yn,
+                                `term` = Term{
+                                  application = Application{
+                                    function = Term{
+                                      variable = Name{"hydra.core.lib.pairs.second"}},
+                                    argument = pref}},
+                                typeScheme = none} in
+                              Term{`let` = Let{bindings = [bScrut, bX, bY], body = body}})
+                              (first pat)
+                              (second pat)
+                              scrut
+                              body)
+                          (parsers.bind (termKeyword "in") (λ`_`.parsers.lazy (λ`_`.`term`))))))),
+          parsers.try
+            (parsers.bind
+              recordPattern
+              (λpat.parsers.bind
+                  (termKeyword ":=")
+                  (λ`_`.parsers.bind
+                      (parsers.lazy (λ`_`.`term`))
+                      (λscrut.parsers.map
+                          (λbody.(λtname, fields, scrut, body.
+                              let rvar := Name{"_hydra_destructure_record"} in
+                              let rref := Term{variable = rvar} in
+                              let bScrut := Binding{
+                                name = rvar,
+                                `term` = scrut,
+                                typeScheme = none} in
+                              let fieldBindings := lists.map
+                                  (λfn.Binding{
+                                      name = fn,
+                                      `term` = Term{
+                                        application = Application{
+                                          function = Term{
+                                            `project` = Projection{
+                                              typeName = tname,
+                                              fieldName = fn}},
+                                          argument = rref}},
+                                      typeScheme = none})
+                                  fields in
+                              Term{
+                                `let` = Let{
+                                  bindings = lists.cons bScrut fieldBindings,
+                                  body = body}})
+                              (first pat)
+                              (second pat)
+                              scrut
+                              body)
+                          (parsers.bind (termKeyword "in") (λ`_`.parsers.lazy (λ`_`.`term`))))))),
+          parsers.bind
+            (parsers.sepBy1 binding (termKeyword ","))
+            (λbs.parsers.bind
+                (termKeyword "in")
+                (λ`_`.parsers.map (λbody.Term{`let` = Let{bindings = bs, body = body}}) (parsers.lazy (λ`_`.`term`))))])
 
 ## Parse a token followed by optional trailing whitespace/comments, recording where the token itself ended so that source spans exclude the trailing trivia
 term lexeme =
@@ -591,6 +1011,81 @@ term literalTypeLit =
       parsers.bind (typeKeyword "float32") (λ`_`.parsers.pure LiteralType{float = FloatType{`float32`}}),
       parsers.bind (typeKeyword "float64") (λ`_`.parsers.pure LiteralType{float = FloatType{`float64`}})]
 
+## Parse '*' '/' (left-assoc) over math.mul / math.divide
+term multiplicativeLevel =
+  parsers.lazy
+    (λ`_`.parsers.bind
+        unaryNotLevel
+        (λt0.parsers.map
+            (λrest.lists.foldl
+                (λacc, pr.(λprim, a, b.
+                    let f1 := annotateApplicationSpan
+                        Term{variable = wrap(Name){prim}}
+                        a
+                        Term{
+                          application = Application{
+                            function = Term{
+                              variable = wrap(Name){prim}},
+                            argument = a}}
+                    in annotateApplicationSpan
+                      f1
+                      b
+                      Term{application = Application{function = f1, argument = b}})
+                    (first pr)
+                    acc
+                    (second pr))
+                t0
+                rest)
+            (parsers.many
+              (parsers.bind
+                (parsers.choice
+                  [
+                    parsers.bind
+                      (parsers.try
+                        (parsers.bind
+                          Parser{λinput.ifElse
+                              (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                              ParseResult{success = ParseSuccess{value, remainder = input}}
+                              ParseResult{
+                                failure = ParseError{
+                                  message = "binary operator must be surrounded by whitespace",
+                                  remainder = input}}}
+                          (λ`_`.parsers.bind
+                              (termKeyword "*")
+                              (λs.parsers.bind
+                                  Parser{λinput.ifElse
+                                      (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                                      ParseResult{success = ParseSuccess{value, remainder = input}}
+                                      ParseResult{
+                                        failure = ParseError{
+                                          message = "binary operator must be surrounded by whitespace",
+                                          remainder = input}}}
+                                  (λ`_`.parsers.pure s)))))
+                      (λ`_`.parsers.pure "hydra.core.lib.math.mul"),
+                    parsers.bind
+                      (parsers.try
+                        (parsers.bind
+                          Parser{λinput.ifElse
+                              (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                              ParseResult{success = ParseSuccess{value, remainder = input}}
+                              ParseResult{
+                                failure = ParseError{
+                                  message = "binary operator must be surrounded by whitespace",
+                                  remainder = input}}}
+                          (λ`_`.parsers.bind
+                              (termKeyword "/")
+                              (λs.parsers.bind
+                                  Parser{λinput.ifElse
+                                      (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                                      ParseResult{success = ParseSuccess{value, remainder = input}}
+                                      ParseResult{
+                                        failure = ParseError{
+                                          message = "binary operator must be surrounded by whitespace",
+                                          remainder = input}}}
+                                  (λ`_`.parsers.pure s)))))
+                      (λ`_`.parsers.pure "hydra.core.lib.math.divide")])
+                (λprim.parsers.map (λb.(prim, b)) unaryNotLevel)))))
+
 ## Parse a name: a greedily-read bare dotted name, or a backtick-escaped name
 term name =
   parsers.map
@@ -636,6 +1131,63 @@ term optionalTerm =
             (λ`_`.parsers.bind
                 (parsers.lazy (λ`_`.`term`))
                 (λt.parsers.bind (termKeyword ")") (λ`_`.parsers.pure Term{`optional` = given(t)}))))]
+
+## Parse '||' (right-assoc) over logic.or (lazy 2nd operand via #802)
+term orLevel =
+  parsers.lazy
+    (λ`_`.parsers.bind
+        andLevel
+        (λa.parsers.alt
+            (parsers.bind
+              (parsers.try
+                (parsers.bind
+                  Parser{λinput.ifElse
+                      (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                      ParseResult{success = ParseSuccess{value, remainder = input}}
+                      ParseResult{
+                        failure = ParseError{
+                          message = "binary operator must be surrounded by whitespace",
+                          remainder = input}}}
+                  (λ`_`.parsers.bind
+                      (termKeyword "||")
+                      (λs.parsers.bind
+                          Parser{λinput.ifElse
+                              (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                              ParseResult{success = ParseSuccess{value, remainder = input}}
+                              ParseResult{
+                                failure = ParseError{
+                                  message = "binary operator must be surrounded by whitespace",
+                                  remainder = input}}}
+                          (λ`_`.parsers.pure s)))))
+              (λ`_`.parsers.map
+                  (λb.(λprim, a, b.
+                      let f1 := annotateApplicationSpan
+                          Term{variable = wrap(Name){prim}}
+                          a
+                          Term{
+                            application = Application{
+                              function = Term{variable = wrap(Name){prim}},
+                              argument = a}}
+                      in annotateApplicationSpan
+                        f1
+                        b
+                        Term{application = Application{function = f1, argument = b}})
+                      "hydra.core.lib.logic.or"
+                      a
+                      b)
+                  (parsers.lazy (λ`_`.orLevel))))
+            (parsers.pure a)))
+
+## Parse a pair destructuring pattern: '(' name ',' name ')'
+term pairPattern =
+  parsers.lazy
+    (λ`_`.parsers.bind
+        (termKeyword "(")
+        (λ`_`.parsers.bind
+            name
+            (λxn.parsers.bind
+                (termKeyword ",")
+                (λ`_`.parsers.bind name (λyn.parsers.bind (termKeyword ")") (λ`_`.parsers.pure (xn, yn)))))))
 
 ## Parse a complete term from a string, requiring the parse to consume all input
 term parseTerm =
@@ -729,6 +1281,40 @@ term parseTypeWithSpans =
             (ParseInput[offset] (ParseError[remainder] e))
             (ParseError[message] e))}
       (parsers.runParser (parsers.bind whitespace (λ`_`.`type`)) input)
+
+## Parse '|>' (left-assoc): 'x |> f' = 'f x' (reversed application)
+term pipelineLevel =
+  parsers.lazy
+    (λ`_`.parsers.bind
+        orLevel
+        (λt0.parsers.map
+            (λrest.lists.foldl
+                (λx, f.annotateApplicationSpan f x Term{application = Application{function = f, argument = x}})
+                t0
+                rest)
+            (parsers.many
+              (parsers.bind
+                (parsers.try
+                  (parsers.bind
+                    Parser{λinput.ifElse
+                        (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                        ParseResult{success = ParseSuccess{value, remainder = input}}
+                        ParseResult{
+                          failure = ParseError{
+                            message = "binary operator must be surrounded by whitespace",
+                            remainder = input}}}
+                    (λ`_`.parsers.bind
+                        (termKeyword "|>")
+                        (λs.parsers.bind
+                            Parser{λinput.ifElse
+                                (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                                ParseResult{success = ParseSuccess{value, remainder = input}}
+                                ParseResult{
+                                  failure = ParseError{
+                                    message = "binary operator must be surrounded by whitespace",
+                                    remainder = input}}}
+                            (λ`_`.parsers.pure s)))))
+                (λ`_`.orLevel)))))
 
 ## Parse an atomic term followed by zero or more postfix '@annotation'/'⟨type⟩' suffixes, left-chaining
 term postfixTerm =
@@ -948,6 +1534,17 @@ term rawName =
                 (parsers.satisfy (λc.and (not (equal c 96:int32)) (not (equal c 92:int32))))))
             (λcs.parsers.bind (parsers.char 96:int32) (λ`_`.parsers.pure (strings.fromList cs))))))
 
+## Parse a typed record destructuring pattern: TypeName '{' name (',' name)* '}'
+term recordPattern =
+  parsers.lazy
+    (λ`_`.parsers.bind
+        name
+        (λtname.parsers.bind
+            (termKeyword "{")
+            (λ`_`.parsers.bind
+                (parsers.sepBy1 name (termKeyword ","))
+                (λfields.parsers.bind (termKeyword "}") (λ`_`.parsers.pure (tname, fields))))))
+
 ## Parse a record term: 'record' '(' name ')' '{' [termField (',' termField)*] '}'
 term recordTerm =
   parsers.bind
@@ -986,16 +1583,8 @@ term sugarField =
           (λ`_`.parsers.map (λt.Field{name = fname, `term` = t}) (parsers.lazy (λ`_`.`term`))))
         (parsers.pure Field{name = fname, `term` = Term{`unit`}}))
 
-## Parse a full term: application of postfix-level terms
-term term =
-  parsers.bind
-    postfixTerm
-    (λt0.parsers.map
-        (λrest.lists.foldl
-            (λf, a.annotateApplicationSpan f a Term{application = Application{function = f, argument = a}})
-            t0
-            rest)
-        (parsers.many postfixTerm))
+## Parse a full term: operator-precedence bands down to application of postfix-level terms
+term term = pipelineLevel
 
 ## Parse a single term field: name '=' term
 term termField =
@@ -1458,6 +2047,27 @@ term typeScheme =
     (parsers.map
       (λbody.TypeScheme{variables = [], body = body, constraints = maps.empty})
       (parsers.map (λtyp.stripTypeSpans typ) (parsers.lazy (λ`_`.`type`))))
+
+## Parse a unary-prefix term: optional '!'/'¬' (logic.not) then an application-level term
+term unaryNotLevel =
+  parsers.lazy
+    (λ`_`.parsers.alt
+        (parsers.bind
+          (parsers.alt (termKeyword "!") (termKeyword "¬"))
+          (λ`_`.parsers.map
+              (λx.Term{
+                  application = Application{
+                    function = Term{variable = Name{"hydra.core.lib.logic.not"}},
+                    argument = x}})
+              (parsers.lazy (λ`_`.unaryNotLevel))))
+        (parsers.bind
+          postfixTerm
+          (λt0.parsers.map
+              (λrest.lists.foldl
+                  (λf, a.annotateApplicationSpan f a Term{application = Application{function = f, argument = a}})
+                  t0
+                  rest)
+              (parsers.many postfixTerm))))
 
 ## Parse one or more decimal digits
 term unsignedDigits =
