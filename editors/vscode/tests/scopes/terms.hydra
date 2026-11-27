@@ -43,7 +43,7 @@ term unwr = Meters[]
 #           ^^^^^^ entity.name.type.nominal.hydra
 
 term app = Name {x}
-#          ^^^^ entity.name.type.hydra
+#          ^^^^ entity.name.type.nominal.hydra
 
 term ascribe = x : int32
 #                ^ punctuation.separator.type.hydra

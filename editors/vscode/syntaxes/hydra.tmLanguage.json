@@ -22,13 +22,17 @@
         { "include": "#literals" },
         { "include": "#backtick-name" },
         { "include": "#binder-head" },
+        { "include": "#type-application-ascii" },
+        { "include": "#type-brackets" },
+        { "include": "#projection-path" },
+        { "include": "#case-branch" },
+        { "include": "#field-name-leading" },
         { "include": "#keywords-reserved" },
+        { "include": "#field-name" },
         { "include": "#operators-unicode" },
         { "include": "#operators-reserved" },
         { "include": "#operators-ascii" },
-        { "include": "#type-brackets" },
         { "include": "#nominal-sugar" },
-        { "include": "#field-name" },
         { "include": "#type-reference" },
         { "include": "#qualified-name" }
       ]
@@ -36,7 +40,7 @@
 
     "binder-head": {
       "comment": "§2.4 binder heads: the region between a binder (λ Λ forall ∀) and the dot that terminates it. At bracket depth zero bare names are SINGLE dot-free segments and the terminating '.' is STRUCTURAL (not part of a qualified name). A dotted name here must be backtick-escaped; inside nested <...>/(...)/backticks dots read greedily as usual. This begin/end scope claims the glyph + head so the greedy #qualified-name rule cannot glue 'y.either' (binder name + terminating dot + following keyword) into one token. The head ends at the first depth-zero '.'; nested '<...>' groups and backticks are consumed as inner patterns so their dots do not end the head.",
-      "begin": "(λ)|(Λ)|(∀)|\\b(forall)\\b",
+      "begin": "(λ|\\\\(?=[A-Za-z_`(]))|(Λ|/\\\\(?=[A-Za-z_`(]))|(∀)|\\b(forall)\\b",
       "beginCaptures": {
         "1": { "name": "storage.type.function.lambda.hydra" },
         "2": { "name": "storage.type.function.type-lambda.hydra" },
@@ -64,6 +68,7 @@
           "end": "\\)",
           "patterns": [ { "include": "#expression" } ]
         },
+        { "include": "#operators-unicode" },
         {
           "comment": "The ':' separating a binder name from its domain type (λx:t. / kinded forall).",
           "match": ":",
@@ -144,10 +149,11 @@
       "patterns": [
         {
           "comment": "A 'type' definition line: 'type <localName> = …' (§6.1). The defined name is a TYPE entity, so it is scoped entity.name.type (distinct from term/primitive names below, which are entity.name.function).",
-          "match": "^\\s*(type)\\s+(`(?:[^`\\\\]|\\\\.)*`|[A-Za-z_][A-Za-z0-9_]*)",
+          "match": "^\\s*(type)\\s+(`(?:[^`\\\\]|\\\\.)*`|[A-Za-z_][A-Za-z0-9_]*)(?:((?:\\s+[A-Za-z_][A-Za-z0-9_]*)+)(?=\\s*=))?",
           "captures": {
             "1": { "name": "keyword.other.definition.hydra" },
-            "2": { "name": "entity.name.type.hydra" }
+            "2": { "name": "entity.name.type.hydra" },
+            "3": { "name": "variable.parameter.type.hydra" }
           }
         },
         {
@@ -195,7 +201,7 @@
         },
         {
           "comment": "§2.6 Float literal with mandatory precision suffix, incl. non-finite sentinels: 0.42:float32, 2.5e10:float64, NaN:float64, Infinity:float32, -Infinity:float64.",
-          "match": "(?:[-+]?(?:NaN|Infinity)|[-+]?[0-9][0-9]*(?:\\.[0-9]+)?(?:[eE][-+]?[0-9]+)?)(:)(float32|float64)\\b",
+          "match": "(?:(?:(?<![A-Za-z0-9_)\\]}`\"])[-+])?(?:NaN|Infinity)|(?:(?<![A-Za-z0-9_)\\]}`\"])[-+])?[0-9][0-9]*(?:\\.[0-9]+)?(?:[eE][-+]?[0-9]+)?)(:)(float32|float64)\\b",
           "captures": {
             "0": { "name": "constant.numeric.float.hydra" },
             "1": { "name": "punctuation.separator.type.hydra" },
@@ -204,7 +210,7 @@
         },
         {
           "comment": "§2.6 Integer literal with mandatory width suffix: 42:int32, -7:int64.",
-          "match": "([-+]?[0-9]+)(:)(bigint|int8|int16|int32|int64|uint8|uint16|uint32|uint64)\\b",
+          "match": "((?:(?<![A-Za-z0-9_)\\]}`\"])[-+])?[0-9]+)(:)(bigint|int8|int16|int32|int64|uint8|uint16|uint32|uint64)\\b",
           "captures": {
             "1": { "name": "constant.numeric.integer.hydra" },
             "2": { "name": "punctuation.separator.type.hydra" },
@@ -213,7 +219,7 @@
         },
         {
           "comment": "§2.6 Decimal literal (arbitrary precision): a bare JSON number with NO suffix. Must NOT be followed by ':' + a width/float keyword (those are handled above). Negative lookahead on the suffix avoids double-matching the leading digits of a suffixed literal.",
-          "match": "[-+]?[0-9][0-9]*(?:\\.[0-9]+)?(?:[eE][-+]?[0-9]+)?(?!:(?:bigint|int8|int16|int32|int64|uint8|uint16|uint32|uint64|float32|float64)\\b)",
+          "match": "(?:(?<![A-Za-z0-9_)\\]}`\"])[-+])?[0-9][0-9]*(?:\\.[0-9]+)?(?:[eE][-+]?[0-9]+)?(?!:(?:bigint|int8|int16|int32|int64|uint8|uint16|uint32|uint64|float32|float64)\\b)",
           "name": "constant.numeric.decimal.hydra"
         },
         {
@@ -313,7 +319,7 @@
         },
         {
           "comment": "Term-level keywords: binders, eliminators, let, module/definition keywords (§3, §6). (record/union/wrap are type constructors, scoped above.)",
-          "match": "\\b(as|cases|from|given|import|in|inject|lazy|left|let|module|none|partial|primitive|project|quote|right|term|type|unwrap|impure)\\b",
+          "match": "\\b(as|cases|from|given|import|in|inject|lazy|left|let|module|none|partial|primitive|project|quote|right|term|type|unwrap|impure|case|where|class|instance|kind|with)\\b",
           "name": "keyword.control.hydra"
         },
         {
@@ -335,8 +341,8 @@
         { "match": "λ", "name": "storage.type.function.lambda.hydra" },
         { "match": "Λ", "name": "storage.type.function.type-lambda.hydra" },
         { "match": "∀", "name": "keyword.control.forall.hydra" },
-        { "match": "→", "name": "keyword.control.arrow.hydra" },
-        { "match": "⇒", "name": "keyword.control.constraint-arrow.hydra" },
+        { "match": "→|->", "name": "keyword.control.arrow.hydra" },
+        { "match": "⇒|=>", "name": "keyword.control.constraint-arrow.hydra" },
         { "match": "⟨", "name": "punctuation.definition.typeapp.begin.hydra" },
         { "match": "⟩", "name": "punctuation.definition.typeapp.end.hydra" }
       ]
@@ -354,11 +360,46 @@
 
     "type-brackets": {
       "comment": "§3: '<' '>' are type-argument delimiters (list<t>, map<k,v>, either<a,b>, effect<t>, optional<t>, set<t>) — structural punctuation, NOT operators. The #811 comparison operators share the '<'/'>' glyphs but are forward-looking and parse-only; the pervasive landed role is the delimiter, so single '<'/'>' tokenize as brackets here. The unambiguous 2-char comparison tokens ('<=' '>=' '==') are still tagged as reserved comparison operators in #operators-reserved (which is included before this rule). This is a begin/end block so the CONTENT between the brackets is tokenized in TYPE context (#type-args-content): a bare name there is unambiguously a type reference (there is no term position inside type-argument brackets), so it scopes as entity.name.type rather than falling through to the term-oriented variable.other catch-all. Nested '<...>' recurse.",
-      "begin": "<",
+      "begin": "\\b(list|optional|map|either|set|effect)\\s*(<)",
       "end": ">",
-      "beginCaptures": { "0": { "name": "punctuation.definition.typeargs.begin.hydra" } },
+      "beginCaptures": {
+        "1": { "name": "support.type.hydra" },
+        "2": { "name": "punctuation.definition.typeargs.begin.hydra" }
+      },
       "endCaptures": { "0": { "name": "punctuation.definition.typeargs.end.hydra" } },
       "patterns": [ { "include": "#type-args-content" } ]
+    },
+
+    "type-application-ascii": {
+      "comment": "#857 D2: ASCII term-level type application 'f.<T>', the alternative to 'f⟨T⟩'. '.<' cannot begin anything else, so it is unambiguous; the content is a type.",
+      "begin": "(\\.<)",
+      "end": ">",
+      "beginCaptures": { "1": { "name": "punctuation.definition.typeapp.begin.hydra" } },
+      "endCaptures": { "0": { "name": "punctuation.definition.typeapp.end.hydra" } },
+      "patterns": [ { "include": "#type-args-content" } ]
+    },
+
+    "projection-path": {
+      "comment": "#857 R13: projection 'Person/name', paths 'Person/info/email', and unwrap 'Length/'. Only a capitalised name before the slash makes a projection (lower-case 'a/b' is division); '/\\' is the ASCII Λ, never a projection.",
+      "begin": "\\b((?:[A-Za-z_][A-Za-z0-9_]*\\.)*[A-Z][A-Za-z0-9_]*)(/)(?!\\\\)",
+      "end": "(?![A-Za-z0-9_/])",
+      "beginCaptures": {
+        "1": { "name": "entity.name.type.nominal.hydra" },
+        "2": { "name": "punctuation.definition.projection.hydra" }
+      },
+      "patterns": [
+        { "match": "[A-Za-z_][A-Za-z0-9_]*", "name": "variable.other.member.hydra" },
+        { "match": "/(?!\\\\)", "name": "punctuation.definition.projection.hydra" }
+      ]
+    },
+
+    "case-branch": {
+      "comment": "#857 R3/R4: a match branch with a binder, 'variant x = body' inside 'case T x { … }'. The variant is a member, the binder a parameter. A reserved word is allowed as the variant (R1: field positions need no backticks).",
+      "match": "(?:^|(?<=[{,(]))\\s*\\b(?!(?:let|in|type|term|primitive|case|cases|import|module)\\b)([A-Za-z_][A-Za-z0-9_]*)\\s+([A-Za-z_][A-Za-z0-9_]*)(?=\\s*=(?![=>]))",
+      "captures": {
+        "1": { "name": "variable.other.member.hydra" },
+        "2": { "name": "variable.parameter.hydra" }
+      }
     },
 
     "type-args-content": {
@@ -366,9 +407,9 @@
       "patterns": [
         { "include": "#comments" },
         { "include": "#backtick-name" },
+        { "include": "#type-brackets" },
         { "include": "#keywords-reserved" },
         { "include": "#operators-unicode" },
-        { "include": "#type-brackets" },
         {
           "comment": "Parenthesized type (grouping or a pair type, §3 pairType) inside a type-arg; recurse into the full expression grammar.",
           "begin": "\\(",
@@ -394,7 +435,7 @@
         { "match": "\\|>", "name": "keyword.operator.pipeline.reserved.hydra" },
         { "match": "&&|\\|\\|", "name": "keyword.operator.logical.reserved.hydra" },
         { "match": "\\+\\+", "name": "keyword.operator.concat.reserved.hydra" },
-        { "match": "==|<=|>=", "name": "keyword.operator.comparison.reserved.hydra" },
+        { "match": "==|<=|>=|<|>", "name": "keyword.operator.comparison.reserved.hydra" },
         { "match": "[-+*/]", "name": "keyword.operator.arithmetic.reserved.hydra" },
         { "match": "!|¬", "name": "keyword.operator.negation.reserved.hydra" }
       ]
@@ -422,11 +463,12 @@
         },
         {
           "comment": "Construction/injection/wrap: 'Name{...}' (sugarFields, §3). A begin/end block so a BARE sugarField ('Color{red}', 'Person{a = 1, b}': a bare name abbreviates 'name = unit') scopes as a member, not a variable. Field values ('= term') are their own region (#sugar-field-value), so only depth-zero names outside a value — i.e. field positions — are claimed.",
-          "begin": "([A-Za-z_][A-Za-z0-9_]*(?:\\.[A-Za-z_][A-Za-z0-9_]*)*)(\\{)",
+          "begin": "(?:([A-Za-z_][A-Za-z0-9_]*(?:\\.[A-Za-z_][A-Za-z0-9_]*)*)|((?:[A-Za-z_][A-Za-z0-9_]*\\.)*[A-Z][A-Za-z0-9_]*)\\s+)(\\{)",
           "end": "\\}",
           "beginCaptures": {
             "1": { "name": "entity.name.type.nominal.hydra" },
-            "2": { "name": "punctuation.definition.fields.begin.hydra" }
+            "2": { "name": "entity.name.type.nominal.hydra" },
+            "3": { "name": "punctuation.definition.fields.begin.hydra" }
           },
           "endCaptures": { "0": { "name": "punctuation.definition.fields.end.hydra" } },
           "patterns": [
@@ -445,7 +487,7 @@
 
     "sugar-field-value": {
       "comment": "The '= term' value of a sugarField inside 'Name{...}'. It ends before the next depth-zero ',' or the closing '}'; bracket groups and 'let … in' (whose bindings are comma-separated) are consumed whole by #balanced-groups so their commas do not end it.",
-      "begin": "(?<![:=<>!])=(?!=)",
+      "begin": "(?<![:=<>!])=(?![=>])",
       "end": "(?=[,}])",
       "beginCaptures": { "0": { "name": "keyword.operator.equals.hydra" } },
       "patterns": [ { "include": "#balanced-groups" }, { "include": "#expression" } ]
@@ -471,17 +513,23 @@
       ]
     },
 
+    "field-name-leading": {
+      "comment": "#857 R1: a field name in field position (after '{', ',' or '(' or at the start of a line) needs no backticks even when it is a reserved word ('left = …', 'type: Type', '(e: effect x)'). Runs before #keywords-reserved; anywhere else a reserved word stays a keyword, so ': boolean = …' is unaffected.",
+      "match": "(?:^|(?<=[{,(]))\\s*\\b(?!_\\b)([A-Za-z_][A-Za-z0-9_]*)(?=\\s*(?::(?!=)|=(?![=>])))",
+      "captures": { "1": { "name": "variable.other.member.hydra" } }
+    },
+
     "field-name": {
       "comment": "§3 field / entry / variant names: a single-segment name immediately followed by a field separator — ':' (record/union typeField, §3), or '=' (termField / sugarField / map entry, §3). Scoped as variable.other.member so record/union field names, injection/record construction field names, and map-entry keys are visually distinct from plain variables (a Josh #806 priority). Runs AFTER #binder-head (so 'λx:t.' binder names are not grabbed) and AFTER #literals (so a suffixed literal '42:int32' is not seen as a field). The trailing separator is only looked-ahead, not consumed, so the existing separator rules still scope it.",
       "patterns": [
         {
           "comment": "Field/variant name before ':' (type field) — e.g. 'brackets: Brackets', 'name: string'.",
-          "match": "([A-Za-z_][A-Za-z0-9_]*)(?=\\s*:(?!=))",
+          "match": "\\b(?!_\\b)([A-Za-z_][A-Za-z0-9_]*)(?=\\s*:(?!=))",
           "name": "variable.other.member.hydra"
         },
         {
           "comment": "Field name / map-entry key before '=' (but not ':=' assignment, and not '==' #811 compare) — e.g. 'firstName = ...'.",
-          "match": "([A-Za-z_][A-Za-z0-9_]*)(?=\\s*=(?![=]))",
+          "match": "\\b(?!_\\b)([A-Za-z_][A-Za-z0-9_]*)(?=\\s*=(?![=>]))",
           "name": "variable.other.member.hydra"
         }
       ]

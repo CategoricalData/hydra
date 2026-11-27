@@ -1,0 +1,99 @@
+# SYNTAX TEST "source.hydra" "settled 0.18 syntax (#857): every new form; old forms stay valid"
+
+module hydra.test.syntax857
+
+# R3/R4/R1: applied case, branch binders, reserved words as bare field names, bare _
+term collect = λtyp. case Type typ {
+#                    ^^^^ keyword.control.hydra
+#                         ^^^^ entity.name.type.hydra
+#                              ^^^ variable.other.hydra
+    annotated at = collect (AnnotatedType/body at),
+#   ^^^^^^^^^ variable.other.member.hydra
+#             ^^ variable.parameter.hydra
+#                           ^^^^^^^^^^^^^ entity.name.type.nominal.hydra
+#                                        ^ punctuation.definition.projection.hydra
+#                                         ^^^^ variable.other.member.hydra
+    forall ft = lists.cons (ForallType/parameter ft) [],
+#   ^^^^^^ variable.other.member.hydra
+#          ^^ variable.parameter.hydra
+#                                      ^^^^^^^^^ variable.other.member.hydra
+    left = f,
+#   ^^^^ variable.other.member.hydra
+    _ = []}
+#   ^ keyword.other.wildcard.hydra
+
+# R5/D8: keywords by juxtaposition; bare given/left/right as functions
+term g = lists.map given (right x)
+#                  ^^^^^ keyword.control.hydra
+#                         ^^^^^ keyword.control.hydra
+
+# R9: ASCII lambda, type lambda, arrows
+term h = \x. /\t. x
+#        ^ storage.type.function.lambda.hydra
+#         ^ variable.parameter.hydra
+#            ^^ storage.type.function.type-lambda.hydra
+#              ^ variable.parameter.hydra
+term k : int32 -> boolean => string = f
+#              ^^ keyword.control.arrow.hydra
+#                         ^^ keyword.control.constraint-arrow.hydra
+#                 ^^^^^^^ support.type.hydra
+
+# D2: ASCII type application f.<T>; lone < > are comparisons; operator spacing optional
+term ta = f.<int32> x
+#          ^^ punctuation.definition.typeapp.begin.hydra
+#            ^^^^^ support.type.hydra
+#                 ^ punctuation.definition.typeapp.end.hydra
+term lt = a<b
+#          ^ keyword.operator.comparison.reserved.hydra
+term ops = a+b == c-1
+#           ^ keyword.operator.arithmetic.reserved.hydra
+#                  ^ keyword.operator.arithmetic.reserved.hydra
+#                   ^ constant.numeric.decimal.hydra
+term neg = f -1
+#            ^^ constant.numeric.decimal.hydra
+term dv = a/b
+#          ^ keyword.operator.arithmetic.reserved.hydra
+
+# R13: projection paths and unwrap (capitalised head only)
+term pp = Person/info/email p
+#         ^^^^^^ entity.name.type.nominal.hydra
+#                ^^^^ variable.other.member.hydra
+#                     ^^^^^ variable.other.member.hydra
+#                           ^ variable.other.hydra
+term uw = Length/ len
+#         ^^^^^^ entity.name.type.nominal.hydra
+#               ^ punctuation.definition.projection.hydra
+#                 ^^^ variable.other.hydra
+
+# R6: construction by the type name, with a space; wrap by juxtaposition
+term rc = Shape {circle = r}
+#         ^^^^^ entity.name.type.nominal.hydra
+#                ^^^^^^ variable.other.member.hydra
+term wr = Length 42:int32
+#         ^^^^^^ entity.name.type.hydra
+#                ^^ constant.numeric.integer.hydra
+
+# R7: headed map{} / set{}
+term mp = map{k = v}
+#         ^^^ support.type.hydra
+#             ^ variable.other.member.hydra
+term st = set{a, b}
+#         ^^^ support.type.hydra
+#             ^ variable.other.hydra
+
+# R8 / D3 / D4: type parameters, juxtaposed type arguments, curried primitive signatures, where
+type Pair a b = (a, b)
+#    ^^^^ entity.name.type.hydra
+#        ^^^^ variable.parameter.type.hydra
+primitive bind : ∀x, y. (e: effect x) -> (f: x -> effect y) -> effect y
+#         ^^^^ entity.name.function.hydra
+#                        ^ variable.other.member.hydra
+#                           ^^^^^^ support.type.hydra
+#                                         ^ variable.other.member.hydra
+primitive equal : ∀x. (x: x) -> (y: lazy x) -> boolean where equality x
+#                                   ^^^^ keyword.control.hydra
+#                                                      ^^^^^ keyword.control.hydra
+term old : list<Name> = []
+#          ^^^^ support.type.hydra
+#              ^ punctuation.definition.typeargs.begin.hydra
+#               ^^^^ entity.name.type.hydra

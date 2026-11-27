@@ -22,9 +22,10 @@ term f = Graph[schemaTypes]
 #        ^^^^^ entity.name.type.nominal.hydra
 #              ^^^^^^^^^^^ variable.other.member.hydra
 
-# P1: a bare upper-case name applied to a collection is still a type reference.
+# #857 R6: a capitalised name before braces is construction even with a space.
 term app = Container {x}
-#          ^^^^^^^^^ entity.name.type.hydra
+#          ^^^^^^^^^ entity.name.type.nominal.hydra
+#                     ^ variable.other.member.hydra
 
 # P3: a lower-case qualified name (a primitive/term reference) stays a variable, NOT a type
 # (type-reference only claims upper-case-final names). Primitive-name recognition proper is a
