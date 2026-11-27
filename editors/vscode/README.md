@@ -16,9 +16,13 @@ source — and any `.hydra` you write — proper highlighting on first contact.
   line comments (`#`) and structured doc comments (`##`, with `@key` metadata directives);
   JSON-style strings and escapes; backticked names; width/precision-suffixed literals
   (`42:int32`, `0.42:float32`, `NaN:float64`, `"…":binary`) and unsuffixed decimals; the
-  reserved words of §2.7; the Unicode operators `λ Λ ∀ → ⇒ ⟨ ⟩` and the ASCII tokens
-  `:= = : @`; and greedily-read qualified names, including the special dot handling in
-  binder heads.
+  reserved words of §2.7; the Unicode operators `λ Λ ∀ → ⇒ ⟨ ⟩` and their ASCII spellings
+  `\x.` `/\t.` `forall` `->` `=>` `f.<T>`, plus the tokens `:= = : @`; and greedily-read qualified
+  names, including the special dot handling in binder heads. The 0.18 forms (#857) are
+  covered too: `case T x {variant binder = …}`, projection paths `Person/name` and unwrap
+  `Length/`, construction `Person {…}` with or without a space, `map{…}` / `set{…}`, type
+  parameters `type Pair a b`, curried primitive signatures with a trailing `where`, reserved
+  words as bare field names, name literals `&name` and unquotes `$x` / `$(…)` (#847).
 - **Editing support** via `language-configuration.json`: `#` line-comment toggling, bracket
   matching and auto-closing for `()`, `⟨⟩`, `{}`, `[]`, `<>`, and auto-closing quotes and
   backticks.
@@ -37,8 +41,8 @@ Without the bundle the extension still provides highlighting, snippets and Unico
 
 ## Unicode input
 
-Hydra's grammar is Unicode-only — there are no ASCII synonyms for `λ Λ ∀ → ⇒ ⟨ ⟩`
-(`syntax.md` §2.3). Two ways to type them:
+Every Unicode operator has an ASCII spelling (`\x.`, `/\t.`, `forall`, `->`, `=>`, `f.<T>`;
+#857), but the canonical printer writes the Unicode forms. Two ways to type them:
 
 1. **Abbreviation completion.** Type a backslash followed by a name and accept the
    suggestion:
