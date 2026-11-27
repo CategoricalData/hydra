@@ -27,14 +27,24 @@
 (def hydra_overlay_clojure_lib_literals_decimal_to_float64 (fn [x] (double (.doubleValue (bigdec x)))))
 
 ;; Float conversions
-;; The JDK float string minus a trailing ".0" (as main's Java Float64ToDecimal does), so a whole value converts at
-;; scale 0 (2.0 -> 2, not 2.0): print_decimal is scale-preserving. Float/toString and Double/toString are not
-;; shortest-round-trip before JDK 19 (JDK-4511638), and NaN/Infinity are unguarded: both are open (#783 proposal).
-(defn- float-string-to-decimal [s]
-  (bigdec (if (.endsWith ^String s ".0") (subs s 0 (- (count s) 2)) s)))
-(def hydra_overlay_clojure_lib_literals_float32_to_decimal (fn [x] (float-string-to-decimal (Float/toString (float x)))))
+;; Shortest digit string that round-trips at the given width, at minimal scale (no trailing fractional zeros;
+;; 2.0 -> 2, 1e16 -> scale -16). Not Float/toString or Double/toString: before JDK 19 they are not
+;; shortest-round-trip (JDK-4511638). NaN/Infinity have no decimal form and map to zero (as the Java overlay).
+(defn- shortest-decimal [x max-digits same?]
+  (if (or (Double/isNaN x) (Double/isInfinite x))
+    (bigdec 0)
+    (let [s (some (fn [n] (let [t (String/format java.util.Locale/ROOT (str "%." (dec n) "e") (object-array [x]))]
+                            (when (same? t) t)))
+                  (range 1 (inc max-digits)))
+          d (.stripTrailingZeros (java.math.BigDecimal. ^String s))]
+      (if (zero? (.signum d)) (bigdec 0) d))))
+(def hydra_overlay_clojure_lib_literals_float32_to_decimal
+  (fn [x] (let [f (float x)]
+            (shortest-decimal (double f) 9 (fn [t] (= (Float/floatToIntBits (Float/parseFloat t)) (Float/floatToIntBits f)))))))
 (def hydra_overlay_clojure_lib_literals_float32_to_float64 (fn [x] (double x)))
-(def hydra_overlay_clojure_lib_literals_float64_to_decimal (fn [x] (float-string-to-decimal (Double/toString (double x)))))
+(def hydra_overlay_clojure_lib_literals_float64_to_decimal
+  (fn [x] (let [d (double x)]
+            (shortest-decimal d 17 (fn [t] (= (Double/doubleToLongBits (Double/parseDouble t)) (Double/doubleToLongBits d)))))))
 (def hydra_overlay_clojure_lib_literals_float64_to_float32 (fn [x] (float x)))
 
 ;; Integer to BigInt conversions
