@@ -24,7 +24,11 @@
 # resolution, not because the cold-seed path itself is shimmed.
 #
 # Usage:
-#   heads/java/bin/seed-dist-haskell.sh [--repo-root DIR]
+#   heads/java/bin/seed-dist-haskell.sh [--repo-root DIR] [--packages PKG,PKG,...]
+#
+# --packages seeds only the named packages (default: all). bin/sync.sh passes the packages that
+# bin/lib/check-haskell-seed.py reports as absent, incomplete or stale (#846). Each seeded package
+# gets the seed stamp that check reads.
 #
 # Env:
 #   HYDRA_ROOT_DIR     worktree root (default: derived from this script's path)
@@ -36,10 +40,13 @@ SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 HYDRA_JAVA_HEAD="$( cd "$SCRIPT_DIR/.." && pwd )"
 
 REPO_ROOT="${HYDRA_ROOT_DIR:-}"
+SEED_PACKAGES=""
 while [ $# -gt 0 ]; do
     case "$1" in
         --repo-root) REPO_ROOT="$2"; shift 2 ;;
         --repo-root=*) REPO_ROOT="${1#--repo-root=}"; shift ;;
+        --packages) SEED_PACKAGES="$2"; shift 2 ;;
+        --packages=*) SEED_PACKAGES="${1#--packages=}"; shift ;;
         *) echo "Unknown argument: $1" >&2; exit 2 ;;
     esac
 done
@@ -69,6 +76,15 @@ echo "  host version: $HYDRA_HOST_VERSION"
 echo ""
 
 PACKAGES="$(python3 "$REPO_ROOT/bin/lib/hydra-packages.py" list)"
+if [ -n "$SEED_PACKAGES" ]; then
+    for pkg in ${SEED_PACKAGES//,/ }; do
+        if ! printf '%s\n' $PACKAGES | grep -qx "$pkg"; then
+            echo "Unknown package: $pkg" >&2
+            exit 2
+        fi
+    done
+    PACKAGES="${SEED_PACKAGES//,/ }"
+fi
 
 for pkg in $PACKAGES; do
     # #416: the coder-load decision is promoted data (coder-baseline.json), read via
@@ -112,13 +128,14 @@ done
 # build.py always declares them in extra-source-files). Mirrors the retired
 # cold-seeder's own final step exactly.
 echo ""
-echo "Emitting per-package manifests (all 16)..."
+echo "Emitting per-package manifests..."
 for pkg in $PACKAGES; do
     python3 "$REPO_ROOT/bin/lib/generate-haskell-package-build.py" "$pkg" \
         --repo-root "$REPO_ROOT"
     cp "$REPO_ROOT/heads/haskell/LICENSE" "$REPO_ROOT/dist/haskell/$pkg/LICENSE"
     cp "$REPO_ROOT/CHANGELOG.md" "$REPO_ROOT/dist/haskell/$pkg/CHANGELOG.md"
     cp "$REPO_ROOT/NOTICE" "$REPO_ROOT/dist/haskell/$pkg/NOTICE"
+    python3 "$REPO_ROOT/bin/lib/check-haskell-seed.py" record "$REPO_ROOT" "$pkg"
 done
 
 echo ""

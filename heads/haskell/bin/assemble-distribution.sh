@@ -139,4 +139,10 @@ fi
 # Hydra.Core.Test.TestEnv references directly; see sync-haskell.sh step 5 and
 # docs/recipes/maintenance.md "Known accepted patches".
 
+# #846: dist/haskell/$PACKAGE now reflects dist/json/$PACKAGE; record the seed stamp so bin/sync.sh's
+# per-package seed check does not reseed it. Only for the worktree's own dist/haskell.
+if [ "$DIST_ROOT" = "$HYDRA_ROOT_DIR/dist/haskell" ]; then
+    python3 "$HYDRA_ROOT_DIR/bin/lib/check-haskell-seed.py" record "$HYDRA_ROOT_DIR" "$PACKAGE"
+fi
+
 echo "=== Done. $PACKAGE assembled under $OUT_DIR ==="

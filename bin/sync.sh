@@ -505,8 +505,8 @@ python3 "$HYDRA_ROOT/bin/lib/generate-head-haskell-build.py" --mode "$HASKELL_HO
 # #376/#703: dist/haskell/ is gitignored (untracked), so a genuinely cold checkout
 # has it ABSENT. Everything below — overlay-kernel-runtime.sh, the Phase 0
 # stack build, sync-haskell.sh's own Phase 1 — assumes dist/haskell/hydra-kernel/
-# already exists on disk as a source-dir. Detect cold-start via a sentinel
-# (a generated, non-overlay kernel module) and seed dist/haskell/ from the
+# already exists on disk as a source-dir. Detect cold-start (see the per-package
+# check below) and seed dist/haskell/ from the
 # tracked dist/json/ BEFORE anything tries to compile against it. Mirrors the
 # JAVA_JSON_SENTINEL / HYDRA_INCLUDE_JAVA_PYTHON cold-start pattern below for
 # dist/json/hydra-{java,python}.
@@ -523,33 +523,24 @@ python3 "$HYDRA_ROOT/bin/lib/generate-head-haskell-build.py" --mode "$HASKELL_HO
 # bootstrap patch (Step 8, extending-hydra-core.md) currently known to bridge that
 # gap; it is idempotent and a no-op once a locally-built, current host regenerates
 # this file for real (see the script's own header for the full invariant).
-HASKELL_DIST_SENTINEL="$HYDRA_ROOT/dist/haskell/hydra-kernel/src/main/haskell/Hydra/Core/Adapt.hs"
-# #825: absence is not the only trigger. A rebase past a kernel type/definition change leaves an
-# existing dist/haskell/hydra-kernel STALE against dist/json/hydra-kernel, and the head then fails
-# with "Not in scope". The seeder records a content hash of dist/json/hydra-kernel in a stamp file
-# next to the seeded source; a mismatch (or missing stamp) reseeds. The hash covers tracked JSON only
-# (no digest.json dependency, so it works on a cold tree). The reseed ALWAYS goes through the Java
-# host seeder, never the Haskell host being rebuilt (#459 circular-seed guard). Phase 1's own
-# regeneration refreshes the stamp below so it does not trigger a redundant reseed next time.
-HASKELL_SEED_STAMP="$HYDRA_ROOT/dist/haskell/hydra-kernel/build/seed-input.sha256"
-haskell_kernel_json_hash() {
-    (cd "$HYDRA_ROOT/dist/json/hydra-kernel" && find src -type f -name '*.json' -print0 \
-        | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)
-}
-HASKELL_SEED_REASON=""
-if [ ! -f "$HASKELL_DIST_SENTINEL" ]; then
-    HASKELL_SEED_REASON="missing dist/haskell/hydra-kernel"
-elif [ "$(cat "$HASKELL_SEED_STAMP" 2>/dev/null)" != "$(haskell_kernel_json_hash)" ]; then
-    HASKELL_SEED_REASON="stale dist/haskell/hydra-kernel (differs from dist/json/hydra-kernel)"
-fi
-if [ -n "$HASKELL_SEED_REASON" ]; then
+# #825/#846: absence is not the only trigger, and the kernel is not the only package. A rebase past a
+# JSON change leaves a dist/haskell/<pkg> STALE against dist/json/<pkg> (the head then fails with "Not in
+# scope"), and a deleted generated file such as dist/haskell/hydra-java/.../Coder.hs leaves it INCOMPLETE
+# (the head fails with "Could not find module", and the Haskell regeneration that would restore it needs
+# that same head). bin/lib/check-haskell-seed.py reports each package that is absent, incomplete, or whose
+# seed stamp (a content hash of dist/json/<pkg>, written by the seeder and by heads/haskell's assemblers)
+# is missing or differs. Only those packages are reseeded, and ALWAYS through the Java host seeder, never
+# the Haskell host being rebuilt (#459 circular-seed guard). Phase 1's own regeneration refreshes the
+# kernel stamp below so it does not trigger a redundant reseed next time.
+HASKELL_SEED_CHECK="$HYDRA_ROOT/bin/lib/check-haskell-seed.py"
+HASKELL_SEED_STALE="$(python3 "$HASKELL_SEED_CHECK" stale "$HYDRA_ROOT" $(python3 "$HYDRA_ROOT/bin/lib/hydra-packages.py" list))"
+if [ -n "$HASKELL_SEED_STALE" ]; then
     echo ""
-    echo "Cold-start detected ($HASKELL_SEED_REASON); seeding dist/haskell/"
-    echo "from tracked dist/json/ via the Java-host cold seeder (#703)..."
-    "$HYDRA_ROOT/heads/java/bin/seed-dist-haskell.sh" --repo-root "$HYDRA_ROOT"
+    echo "Seeding dist/haskell/ from tracked dist/json/ via the Java-host cold seeder (#703):"
+    printf '%s\n' "$HASKELL_SEED_STALE" | sed 's/^/  /; s/\t/: /'
+    "$HYDRA_ROOT/heads/java/bin/seed-dist-haskell.sh" --repo-root "$HYDRA_ROOT" \
+        --packages "$(printf '%s\n' "$HASKELL_SEED_STALE" | cut -f1 | paste -sd, -)"
     "$HYDRA_ROOT/heads/java/bin/patch-void-import.sh" --repo-root "$HYDRA_ROOT"
-    mkdir -p "$(dirname "$HASKELL_SEED_STAMP")"
-    haskell_kernel_json_hash > "$HASKELL_SEED_STAMP"
     echo ""
 fi
 
@@ -623,8 +614,7 @@ else
     echo ""
     "$HYDRA_HASKELL_DIR/bin/sync-haskell.sh" --"$HASKELL_HOST_MODE"-host $NO_TESTS_FLAG
     # #825: Phase 1 regenerated dist/haskell/hydra-kernel from the DSL, so it matches the JSON again.
-    mkdir -p "$(dirname "$HASKELL_SEED_STAMP")"
-    haskell_kernel_json_hash > "$HASKELL_SEED_STAMP"
+    python3 "$HASKELL_SEED_CHECK" record "$HYDRA_ROOT" hydra-kernel
 fi
 # #672 (F1): dist/json is now current with packages/** — stamp it for the fast-path gate above.
 python3 "$HYDRA_ROOT/bin/lib/check-sources-fresh.py" "$HYDRA_ROOT" --record

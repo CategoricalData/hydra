@@ -146,6 +146,10 @@ for pkg in $BATCH_PACKAGES; do
             --output-dir "$test_out_set_dir" \
             --output-digest "$test_out_digest"
     fi
+    # #846: record the seed stamp checked by bin/sync.sh (worktree's own dist/haskell only).
+    if [ "$DIST_ROOT" = "$HYDRA_ROOT_DIR/dist/haskell" ]; then
+        python3 "$HYDRA_ROOT_DIR/bin/lib/check-haskell-seed.py" record "$HYDRA_ROOT_DIR" "$pkg"
+    fi
 done
 
 echo ""
