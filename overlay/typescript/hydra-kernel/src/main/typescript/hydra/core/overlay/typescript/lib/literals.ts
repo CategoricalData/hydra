@@ -356,22 +356,25 @@ export const printFloat64 = (f: number): string => _showFloatPrecise(f);
 export const bigintToInt32 = (n: bigint): number => Number(n);
 export const int32ToBigint = (n: number): bigint => BigInt(n);
 
-// float64/float32 -> Decimal is exact: every IEEE 754 double has a finite
-// decimal expansion. Use the shortest round-tripping decimal string
-// (String(f)) and parse that back, rather than expanding the full binary
-// fraction, matching printFloat64's own shortest-round-trip convention.
-export const float64ToDecimal = (f: number): Decimal => {
-  const parsed = parseDecimal(floatDigitString(f));
-  return parsed.tag === "given" ? parsed.value : mkDecimal(0n, 0);
+// float64/float32 -> Decimal: the shortest decimal digit string that round-trips
+// to the same value at the given width, at minimal scale (no trailing fractional
+// zeros; 1e16 is (1, -16), not (10^16, 0)). NaN/Infinity have no decimal form
+// and map to zero.
+const shortestDecimal = (f: number, maxDigits: number, roundTrips: (parsed: number) => boolean): Decimal => {
+  if (!Number.isFinite(f) || f === 0) return mkDecimal(0n, 0);
+  for (let k = 0; k < maxDigits; k++) {
+    const s = f.toExponential(k);
+    if (roundTrips(Number(s))) {
+      const m = /^(-?)(\d)(?:\.(\d+))?e([+-]\d+)$/.exec(s)!;
+      const digits = (m[2] + (m[3] ?? "")).replace(/0+$/, "") || "0";
+      const exp = parseInt(m[4], 10);
+      return mkDecimal(BigInt(m[1] + digits), digits.length - 1 - exp);
+    }
+  }
+  throw new Error(`floatToDecimal: no round-tripping digit string for ${f}`);
 };
+export const float64ToDecimal = (f: number): Decimal => shortestDecimal(f, 17, (p) => p === f);
 export const decimalToFloat64 = decimalToFloat;
-
-// Render a finite float as a plain decimal digit string (no "NaN"/"Infinity"
-// sentinels -- callers only reach here for finite values) suitable for
-// parseDecimal, normalizing String(f)'s exponent spelling to the JSON
-// number grammar ("e+"/"e-", no leading zeros).
-const floatDigitString = (f: number): string =>
-  String(f).replace(/e\+?(-?)0*(\d)/, "e$1$2");
 
 // === Width-specialized parse aliases ===
 //
@@ -421,6 +424,9 @@ export const uint16ToBigint = (n: number): bigint => BigInt(n);
 export const uint32ToBigint = (n: number): bigint => BigInt(n);
 export const uint64ToBigint = (n: bigint): bigint => n;
 export const decimalToFloat32 = (d: Decimal): number => Math.fround(decimalToFloat(d));
-export const float32ToDecimal = (f: number): Decimal => float64ToDecimal(Math.fround(f));
+export const float32ToDecimal = (f: number): Decimal => {
+  const narrowed = Math.fround(f);
+  return shortestDecimal(narrowed, 9, (p) => Math.fround(p) === narrowed);
+};
 export const float32ToFloat64 = (f: number): number => f;
 export const float64ToFloat32 = (f: number): number => Math.fround(f);
