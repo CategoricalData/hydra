@@ -62,6 +62,16 @@ echo "=== Running hydra.updateScalaJson via sbt ==="
 cd "$HYDRA_ROOT/packages/hydra-scala"
 sbt --no-colors "runMain hydra.updateScalaJson"
 
+# #469/#846: Refresh dist/json/hydra-scala/build/main/digest.json so the JSON we just wrote is reflected in the
+# Phase-2 freshness gate, exactly as the Java and Python generators do. Without this, the next
+# 'assemble-distribution.sh hydra-scala' compares the stale input digest against the output digest's recorded
+# inputs (also stale), reports a cache hit, and skips the JSON->Haskell render.
+echo ""
+echo "=== Refreshing per-package input digest for hydra-scala (#469) ==="
+"$HYDRA_ROOT/bin/digest.sh" refresh-input \
+   --package hydra-scala \
+   --dist-json-root "$HYDRA_ROOT/dist/json"
+
 if [ "$DO_COMPARE" = "1" ]; then
     echo ""
     echo "=== Byte-comparing fresh dist against snapshot ==="
