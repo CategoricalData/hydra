@@ -1203,6 +1203,17 @@ termParseTest testName input expectedTerm = universalCase testName actual expect
       (ParseCore.parseTerm @@ Phantoms.string input)
     expected = PrintCore.term @@ expectedTerm
 
+-- | Assert that an input does NOT parse as a term (e.g. an operator lacking its required surrounding
+-- whitespace, #857). A parse failure yields the fixed string "no parse"; an unexpected success yields the
+-- printed term, so a failing case shows what the input was misread as.
+termRejectTest :: String -> String -> TypedTerm TestCaseWithMetadata
+termRejectTest testName input = universalCase testName actual (Phantoms.string "no parse")
+  where
+    actual = Eithers.either
+      (Phantoms.lambda "e" $ Phantoms.string "no parse")
+      (Phantoms.lambda "t2" $ PrintCore.term @@ Phantoms.var "t2")
+      (ParseCore.parseTerm @@ Phantoms.string input)
+
 -- Term builders (shallow DSL) for the sugar fixtures.
 nm :: String -> TypedTerm Name
 nm s = Core.name $ Phantoms.string s
@@ -1442,7 +1453,13 @@ operatorSugarGroup = define "operatorSugarGroup" $
     termParseTest "pipeline: x |> f -> f x"
       "x |> f" (appT (refT "f") (refT "x")),
     termParseTest "pipeline chain: x |> f |> g -> g (f x)"
-      "x |> f |> g" (appT (refT "g") (appT (refT "f") (refT "x")))])
+      "x |> f |> g" (appT (refT "g") (appT (refT "f") (refT "x"))),
+    -- binary operators require surrounding whitespace (#857): abutting '/' is reserved for projection
+    -- ('Person/name') and abutting '<...>' for type application ('f<int32>')
+    termRejectTest "unspaced div: a/b is not division (#857)" "a/b",
+    termRejectTest "unspaced lt: a<b is not a comparison (#857)" "a<b",
+    termRejectTest "half-spaced: a <b is not a comparison (#857)" "a <b",
+    termRejectTest "half-spaced: a+ b is not addition (#857)" "a+ b"])
 
 -- #811 Wave 3 destructuring fixtures ------------------------------------------------------------
 -- Expected terms mirror the parser's desugar EXACTLY (same fresh-var names, same constructors), so

@@ -1269,6 +1269,25 @@ opApply2 = "prim" ~> "a" ~> "b" ~>
   Positions.annotateApplicationSpan @@ var "f1" @@ var "b"
     @@ Core.termApplication (Core.application (var "f1") (var "b"))
 
+-- | Succeed, consuming nothing, iff whitespace or a comment lies between the end of the last completed
+-- token and the current position. 'lexeme' records a token's end (markTokenEnd) BEFORE skipping its
+-- trailing trivia, so the current offset exceeds that recorded end exactly when trivia was skipped.
+afterTrivia :: TypedTerm (Parser ())
+afterTrivia = Parsing.parser ("input" ~>
+  Logic.ifElse (Ordering.gt (Parsing.parseInputOffset $ var "input") (Parsing.parseInputTokenEnd $ var "input"))
+    (Parsing.parseResultSuccess (Parsing.parseSuccess unit (var "input")))
+    (Parsing.parseResultFailure (Parsing.parseError
+      (string "binary operator must be surrounded by whitespace") (var "input"))))
+
+-- | Parse a binary operator token which must be surrounded by whitespace on both sides (#857): abutting
+-- forms are reserved for other syntax ('Person/name' is projection, 'f<int32>' is type application), so
+-- 'a/b' and 'a<b' never parse as operators. Under 'P.try', a token without the required whitespace fails
+-- without consuming input, so the band simply ends there.
+binaryOp :: String -> TypedTerm (Parser String)
+binaryOp tok = P.try @@ (P.bind @@ afterTrivia @@ (constant $
+  P.bind @@ (termKeyword @@ string tok) @@ ("s" ~>
+    P.bind @@ afterTrivia @@ (constant $ P.pure @@ var "s"))))
+
 -- | Parse the unary-prefix level (#811, tightest operator band): optional leading '!' (logical NOT),
 -- then an application-level term. '!x' desugars to 'logic.not x'. A Unicode '¬' is also accepted.
 -- Non-prefixed input falls straight through to applicationLevel.
@@ -1308,7 +1327,7 @@ opLevelLeft next ops =
     -- one (prim, rhs) pair: try each operator token; on match, pair its primitive with the rhs
     opPair = P.bind @@ opToken @@ ("prim" ~> P.map @@ ("b" ~> pair (var "prim") (var "b")) @@ next)
     opToken = P.choice @@ list
-      [ P.bind @@ (termKeyword @@ string tok) @@ (constant $ P.pure @@ string prim) | (tok, prim) <- ops ]
+      [ P.bind @@ binaryOp tok @@ (constant $ P.pure @@ string prim) | (tok, prim) <- ops ]
     applyPair = "acc" ~> "pr" ~> opApply2 @@ (Pairs.first (var "pr")) @@ var "acc" @@ (Pairs.second (var "pr"))
 
 -- | Right-associative binary band builder (for '&&'/'||'): parse 'next' (the next-tighter band),
@@ -1328,7 +1347,7 @@ opLevelRight self next tok prim =
   P.lazy @@ (constant $
     P.bind @@ next @@ ("a" ~>
       P.alt
-        @@ (P.bind @@ (termKeyword @@ string tok) @@ (constant $
+        @@ (P.bind @@ binaryOp tok @@ (constant $
               P.map @@ ("b" ~> opApply2 @@ string prim @@ var "a" @@ var "b")
                 @@ (P.lazy @@ (constant $ asTerm self))))
         @@ (P.pure @@ var "a")))
@@ -1342,8 +1361,9 @@ multiplicativeLevel = define "multiplicativeLevel" $
 
 -- | Additive band: '+' '-' (left-assoc) over math.add / math.sub. Next-tighter: multiplicative.
 -- NOTE on binary '-': a leading '-' abutting digits is part of a numeric literal (§2.6), consumed by
--- applicationLevel as an argument BEFORE this band sees an infix '-'; the lexeme '-' here (whitespace-
--- skipping) is the binary operator. 'f -1:int32' = application; 'a - b' / 'a - 1:int32' = subtraction.
+-- applicationLevel as an argument BEFORE this band sees an infix '-'; like every binary operator, the
+-- '-' here must be surrounded by whitespace (binaryOp). 'f -1:int32' = application; 'a - b' /
+-- 'a - 1:int32' = subtraction.
 additiveLevel :: TypedTermDefinition (Parser Term)
 additiveLevel = define "additiveLevel" $
   doc "Parse '+' '-' (left-assoc) over math.add / math.sub" $
@@ -1385,7 +1405,7 @@ pipelineLevel = define "pipelineLevel" $
       P.map @@ ("rest" ~> Lists.foldl (asTerm applyRev) (var "t0") (var "rest")) @@
         (P.many @@ pipeRhs)))
   where
-    pipeRhs = P.bind @@ (termKeyword @@ string "|>") @@ (constant $ asTerm orLevel)
+    pipeRhs = P.bind @@ binaryOp "|>" @@ (constant $ asTerm orLevel)
     applyRev = "x" ~> "f" ~>
       Positions.annotateApplicationSpan @@ var "f" @@ var "x"
         @@ Core.termApplication (Core.application (var "f") (var "x"))

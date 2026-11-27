@@ -186,11 +186,11 @@ The same kernel code SHOULD serve JSON and textual printing and parsing of strin
   Standard base64 alphabet with padding, exactly as specified by the
   [JSON wire format](json-format.md)'s binary encoding.
 - A `-` immediately abutting digits (no intervening whitespace) is part of a numeric literal
-  (`-7:int64`, `-0.5`). The term grammar also has a binary `-` operator (§3, additive band), but it
-  is a *lexeme* — it skips leading whitespace and is recognized only at an operator boundary, after a
-  complete left operand. So the literal reading wins at the tightest level: in `f -1:int32`, the
-  `-1:int32` is a negative literal consumed as an argument by application (tighter than the additive
-  band), not a subtraction; `a - b` and `a - 1:int32` (with surrounding space) are subtraction.
+  (`-7:int64`, `-0.5`). The term grammar also has a binary `-` operator (§3, additive band), but,
+  like every binary operator, it must be surrounded by whitespace and is recognized only at an
+  operator boundary, after a complete left operand. So the literal reading wins at the tightest level:
+  in `f -1:int32`, the `-1:int32` is a negative literal consumed as an argument by application
+  (tighter than the additive band), not a subtraction; `a - b` and `a - 1:int32` are subtraction.
   (Before #811 there were no infix operators at all and `-` occurred only inside literals; the
   operator sugar of §3 is the parse-only addition.)
 
@@ -232,7 +232,11 @@ Precedence, tightest to loosest:
    parses as `(a + b) → c`. The relative order follows conventional precedence (arithmetic
    tighter than comparison, comparison tighter than boolean, pipeline loosest). `*` `/` `+` `-`
    and `|>` are left-associative; `&&` `||` are right-associative (matching `logic.and`/`or`'s
-   short-circuit nesting). The parser accepts these and desugars immediately to the
+   short-circuit nesting). Every binary operator must be surrounded by whitespace on both sides
+   (`a / b`, `a < b`, `x |> f`): abutting forms are reserved for other syntax (#857 — `Person/name`
+   is projection, `f<int32>` is type application), so `a/b`, `a<b` and `a <b` are not operator
+   expressions. Prefix `!`/`¬` abuts its operand (`!a`).
+   The parser accepts these and desugars immediately to the
    `hydra.core.lib.*` primitive applications below; the printer emits the prefix form (parse-only,
    per §1's carve-out). Concat `++` is NOT yet included — it maps to two primitives
    (`strings.concat2`/`lists.concat2`) and needs type-directed resolution; tracked as a follow-up.
@@ -357,9 +361,10 @@ pattern       ::= '(' name ',' name ')'              -- pair destructuring
 -- Infix/prefix operator sugar (SUGAR, #811, parse-only): the parser desugars each operator
 -- immediately to the primitive-application form shown, and the printer emits only that prefix
 -- form (§1 round-trip carve-out: see the Notes below). Precedence/associativity are in this
--- section's table above. '-' as binary minus desugars to math.sub. '&&'/'||' desugar to
--- logic.and/or, which are lazy in their second operand (#802) — the plain application inherits
--- short-circuit evaluation (no thunk at the call site). Concat '++' is a planned follow-up (it
+-- section's table above. Each binary operator token must be surrounded by whitespace (#857; an
+-- abutting '/' or '<' belongs to projection or type application). '-' as binary minus desugars to
+-- math.sub. '&&'/'||' desugar to logic.and/or, which are lazy in their second operand (#802) — the
+-- plain application inherits short-circuit evaluation (no thunk at the call site). Concat '++' is a planned follow-up (it
 -- maps to strings.concat2 OR lists.concat2 and needs type-directed resolution), so it is not in
 -- this grammar yet.
 operatorTerm  ::= '!' term                      -- prefix NOT; ⇒ 'logic.not x' ('¬' also accepted)
