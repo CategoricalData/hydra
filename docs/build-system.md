@@ -1091,6 +1091,9 @@ rebase past a JSON change). The reseed always goes through the Java host, never 
 (the #459 circular-seed guard). The seeder and `heads/haskell`'s assemblers write the stamp, and Phase 1 refreshes the
 kernel stamp after it regenerates the kernel, so no redundant reseed follows. No manual `rm -rf dist/haskell/<pkg>` is
 needed.
+Phase 2 applies the same check to the native coder packages (`hydra-{jvm,java,python,scala}`) and re-assembles any whose
+`dist/haskell` copy no longer matches its `dist/json`. A coder that Phase 1.5 just re-exported therefore reaches
+`dist/haskell` in the same run, whatever the sync's hosts and targets.
 
 **A buggy installed coder cannot block its own replacement (#846).** The native coder drivers (Phase 1.5 and Phase 5)
 compile a coder's native source against `dist/<lang>/` trees that the *installed* coder emitted. If that coder is a
