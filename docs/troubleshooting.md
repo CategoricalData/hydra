@@ -176,8 +176,9 @@ bin/sync.sh --hosts all --targets all
 The sync rebuilds it from `dist/json/` via the Java-host cold-seed, which is data-driven and
 therefore unaffected by breaking kernel changes.
 
-A stale `dist/haskell/hydra-kernel` (for example after a rebase past a kernel type change) no longer needs this:
-`bin/sync.sh` compares a stamp against `dist/json/hydra-kernel` and reseeds automatically (#825).
+A stale or incomplete `dist/haskell/<pkg>` (for example after a rebase past a kernel type change, or a deleted
+generated `Coder.hs`) no longer needs this: `bin/sync.sh` checks each package against `dist/json/<pkg>` and reseeds
+only those that need it, through the Java host (#825, #846).
 
 ### "No such field: X" during code generation
 

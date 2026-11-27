@@ -1082,12 +1082,15 @@ published Hydra type whose shape might have moved on.** The published Java host'
 logic* (which imports to emit, which primitive names to reference) can still be stale relative to
 not-yet-published kernel/coder changes — see the bootstrap patch below for the one such gap known today.
 
-**Staleness, not just absence (#825).** `bin/sync.sh` runs this seed when `dist/haskell/hydra-kernel` is missing *or*
-stale. After seeding it records a hash of `dist/json/hydra-kernel` in
-`dist/haskell/hydra-kernel/build/seed-input.sha256`; a later sync whose hash differs (typically after a rebase past a
-kernel type change) reseeds through the Java host, never through the Haskell host being rebuilt (the #459 circular-seed
-guard). Phase 1 refreshes the stamp after it regenerates the kernel, so no redundant reseed follows. No manual
-`rm -rf dist/haskell/hydra-kernel` is needed.
+**Staleness and incompleteness, not just absence (#825, #846).** `bin/sync.sh` checks every package before the head is
+built, with `bin/lib/check-haskell-seed.py`, and reseeds only the packages that need it. A package needs reseeding when
+`dist/haskell/<pkg>` is missing, when a module listed in its manifest has no generated `.hs` file (for example a deleted
+`dist/haskell/hydra-java/.../Coder.hs`, which the head imports and so could never regenerate itself), or when its stamp
+`dist/haskell/<pkg>/build/seed-input.sha256` is missing or differs from a hash of `dist/json/<pkg>` (typically after a
+rebase past a JSON change). The reseed always goes through the Java host, never through the Haskell host being rebuilt
+(the #459 circular-seed guard). The seeder and `heads/haskell`'s assemblers write the stamp, and Phase 1 refreshes the
+kernel stamp after it regenerates the kernel, so no redundant reseed follows. No manual `rm -rf dist/haskell/<pkg>` is
+needed.
 
 **Known limitation ([#768](https://github.com/CategoricalData/hydra/issues/768)): the claim above is
 about the *data path* only — the driver itself has its own compiled-type boundary.** The "no
