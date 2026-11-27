@@ -82,7 +82,7 @@
     ;; (coefficient * 10^-scale), represented as a (coefficient . scale) cons pair of native
     ;; Scheme bignums. Mirrors java.math.BigDecimal's (unscaledValue, scale) convention, so
     ;; "1.10" is (110 . 2) and "1.1" is (11 . 1) -- distinct values per the kernel spec
-    ;; (docs/specification/ordering-and-equality.md: 1.1 != 1.10). scale is always >= 0.
+    ;; (docs/specification/ordering-and-equality.md: 1.1 != 1.10). scale may be negative (1e16 is (1 . -16)).
     (define (hydra-make-decimal coefficient scale) (cons coefficient scale))
     (define (hydra-decimal-coefficient d) (car d))
     (define (hydra-decimal-scale d) (cdr d))
@@ -228,7 +228,7 @@
     ;; top-level defines loaded together.
     (define hydra_overlay_scheme_lib_literals_float32_to_decimal
       (lambda (x)
-        (hydra-decimal-from-float x)))
+        (hydra-decimal-from-float x #t)))
 
     ;; float32_to_float64 :: Float -> Double
     ;; Scheme has a single inexact float type; widening is identity.
@@ -442,26 +442,59 @@
              (exp (+ base-exp (- point-pos first-nz 1))))
         (cons sig exp)))
 
-    ;; Build a Decimal from a float's shortest round-tripping significant-digit string and
-    ;; adjusted exponent (via hydra--decimal-digits-and-exponent above). E.g. digits "314" and
-    ;; adjusted-exponent 0 -> the value 3.14, represented as coefficient 314, scale
-    ;; (length digits - 1 - adjusted-exponent) = 2.
-    (define (hydra-decimal-from-float x)
-      (cond
-        ((not (real? x)) (hydra-make-decimal 0 0))
-        ((nan? x) (hydra-make-decimal 0 0))
-        ((infinite? x) (hydra-make-decimal 0 0))
-        ((= x 0.0) (hydra-make-decimal 0 0))
-        (else
-         (let* ((digex (hydra--decimal-digits-and-exponent x))
-                (sig (car digex))
-                (adjusted-exp (cdr digex))
-                (coefficient (string->number sig))
-                (coefficient (if (< x 0) (- coefficient) coefficient))
-                (scale (- (string-length sig) 1 adjusted-exp)))
-           (if (< scale 0)
-               (hydra-make-decimal (* coefficient (expt 10 (- scale))) 0)
-               (hydra-make-decimal coefficient scale))))))
+    ;; Does the exact rational CAND round to the positive float whose exact value is R
+    ;; (round-half-even)? Decided on the exact rounding interval around R, so it needs no
+    ;; correctly-rounding exact->inexact and works for subnormals. SINGLE? selects single precision.
+    (define (hydra--rounds-to-float? cand r single?)
+      (let* ((mbits (if single? 23 52))
+             (min-ex (if single? -149 -1074))
+             (e2 (let loop ((e (exact (floor (/ (log (inexact r)) (log 2.0))))))
+                   (cond ((> (expt 2 e) r) (loop (- e 1)))
+                         ((<= (expt 2 (+ e 1)) r) (loop (+ e 1)))
+                         (else e))))
+             (ex (max (- e2 mbits) min-ex))
+             (ulp (expt 2 ex))
+             (m (/ r ulp))
+             ;; Below a power of two the gap to the predecessor halves (except across the
+             ;; subnormal boundary, where the spacing is constant).
+             (half-down (if (and (= m (expt 2 mbits)) (> ex min-ex)) (/ ulp 4) (/ ulp 2)))
+             (half-up (/ ulp 2))
+             (lo (- r half-down))
+             (hi (+ r half-up)))
+        (or (and (> cand lo) (< cand hi))
+            (and (even? m) (or (= cand lo) (= cand hi))))))
+
+    ;; Build a Decimal from the shortest decimal digit string that round-trips at the given width,
+    ;; at minimal scale (no trailing fractional zeros; 1e16 is coefficient 1, scale -16). Exact
+    ;; rational arithmetic, not number->string: it is not shortest for subnormals on every dialect.
+    ;; SINGLE? first snaps X to float32.
+    (define (hydra-decimal-from-float x . opt)
+      (let ((single? (and (pair? opt) (car opt))))
+        (cond
+          ((not (real? x)) (hydra-make-decimal 0 0))
+          ((nan? x) (hydra-make-decimal 0 0))
+          ((infinite? x) (hydra-make-decimal 0 0))
+          ((= x 0.0) (hydra-make-decimal 0 0))
+          (else
+           (let* ((target (if single? (float32-approx (inexact x)) (inexact x)))
+                  (r (exact (abs target)))
+                  (e10 (let loop ((e (exact (floor (/ (log (inexact r)) (log 10.0))))))
+                         (cond ((> (expt 10 e) r) (loop (- e 1)))
+                               ((<= (expt 10 (+ e 1)) r) (loop (+ e 1)))
+                               (else e)))))
+             (let search ((k 1))
+               (if (> k 17)
+                   (error "float to decimal: no round-tripping digit string" x)
+                   (let* ((unit (expt 10 (- e10 (- k 1))))
+                          (scaled (round (/ r unit))))
+                     (if (hydra--rounds-to-float? (* scaled unit) r single?)
+                         ;; scaled can still end in zeros when r is just under a power of ten
+                         ;; (e.g. 1e-6), so normalize to minimal scale.
+                         (let strip ((c scaled) (scale (- (- k 1) e10)))
+                           (if (zero? (remainder c 10))
+                               (strip (quotient c 10) (- scale 1))
+                               (hydra-make-decimal (if (< target 0) (- c) c) scale)))
+                         (search (+ k 1)))))))))))
 
     (define (haskell-show-float x)
       (cond

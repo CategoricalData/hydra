@@ -138,25 +138,57 @@
     (lambda (x)
       (float x 1.0d0))))
 
-;; Build a Decimal from a float's shortest round-tripping significant-digit string and
-;; adjusted exponent (as derived by hydra--decimal-digits-and-exponent, defined further down
-;; in this file; forward reference is fine since these are all top-level defun/defvar forms
-;; loaded together). E.g. digits "314" and adjusted-exponent 0 -> the value 3.14, represented
-;; as coefficient 314, scale (length digits - 1 - adjusted-exponent) = 2.
-(defun hydra-decimal-from-float (x)
+;; Does the exact rational CAND round to the positive float TARGET (round-half-even)? Decided with
+;; exact arithmetic on the rounding interval around TARGET rather than (float cand ...), which
+;; overflows past the largest float and flushes single-float subnormals to zero on SBCL.
+(defun hydra--rounds-to-float-p (cand target single-p)
+  (multiple-value-bind (m ex) (integer-decode-float target)
+    (let* ((min-ex (if single-p -149 -1074))
+           (min-m (if single-p 8388608 4503599627370496))
+           (half-up (expt 2 (1- ex)))
+           ;; Below a power of two the gap to the predecessor halves (except at the
+           ;; subnormal boundary, where the spacing is constant).
+           (half-down (if (and (= m min-m) (> ex min-ex)) (expt 2 (- ex 2)) half-up))
+           (r (rational target))
+           (lo (- r half-down))
+           (hi (+ r half-up)))
+      (or (and (> cand lo) (< cand hi))
+          (and (evenp m) (or (= cand lo) (= cand hi)))))))
+
+;; Shortest round-tripping decimal digits of a non-zero finite float, as (coefficient . scale) at
+;; minimal scale (no trailing fractional zeros; 1e16 is (1 . -16)). Uses exact rational arithmetic
+;; rather than write-to-string: SBCL's printer is not shortest for subnormals (5d-324 prints as
+;; 4.9406564584124654d-324). SINGLE-P selects single-float round-tripping.
+(defun hydra--shortest-decimal-digits (x single-p)
+  (let* ((neg (minusp x))
+         (target (abs x))
+         (r (rational target))
+         ;; e = floor(log10 r), by correcting an estimate with exact comparisons.
+         (e (let ((est (floor (log (float r 1.0d0) 10))))
+              (loop while (> (expt 10 est) r) do (decf est))
+              (loop while (<= (expt 10 (1+ est)) r) do (incf est))
+              est)))
+    (loop for k from 1 to 17
+          do (let* ((unit (expt 10 (- e (1- k))))
+                    (scaled (round r unit))
+                    (cand (* scaled unit)))
+               (when (hydra--rounds-to-float-p cand target single-p)
+                 ;; scaled can still end in zeros when r is just under a power of ten
+                 ;; (e.g. 1d-6), so normalize to minimal scale.
+                 (let ((scale (- (1- k) e)))
+                   (loop while (zerop (mod scaled 10))
+                         do (setf scaled (/ scaled 10)) (decf scale))
+                   (return-from hydra--shortest-decimal-digits
+                     (cons (if neg (- scaled) scaled) scale))))))
+    (error "float to decimal: no round-tripping digit string for ~A" x)))
+
+(defun hydra-decimal-from-float (x &optional single-p)
   (cond
     ((hydra--float-nan-p x) (hydra-make-decimal 0 0))
     ((hydra--float-inf-p x) (hydra-make-decimal 0 0))
-    ((= x 0.0d0) (hydra-make-decimal 0 0))
-    (t (let* ((digex (hydra--decimal-digits-and-exponent x))
-               (sig (car digex))
-               (adjusted-exp (cdr digex))
-               (coefficient (parse-integer sig))
-               (coefficient (if (minusp x) (- coefficient) coefficient))
-               (scale (- (length sig) 1 adjusted-exp)))
-          (if (< scale 0)
-              (hydra-make-decimal (* coefficient (expt 10 (- scale))) 0)
-              (hydra-make-decimal coefficient scale))))))
+    ((= x 0) (hydra-make-decimal 0 0))
+    (t (let ((cs (hydra--shortest-decimal-digits x single-p)))
+         (hydra-make-decimal (car cs) (cdr cs))))))
 
 ;; float32_to_decimal :: Float -> Decimal
 ;; Exact: every IEEE 754 float has a finite decimal expansion. Derived from the shortest
@@ -166,7 +198,7 @@
 ;; representation as ~15-17 spurious decimal digits instead of the ~7 that actually round-trip.
 (defvar hydra_overlay_common_lisp_lib_literals_float32_to_decimal
   (lambda (x)
-    (hydra-decimal-from-float (float x 1.0f0))))
+    (hydra-decimal-from-float (float x 1.0f0) t)))
 
 ;; float32_to_float64 :: Float -> Double
 ;; Lossless widening from single-float to double-float.

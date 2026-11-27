@@ -7,7 +7,7 @@
 ;; Emacs Lisp bignums (Emacs 27+, GMP-backed). Mirrors java.math.BigDecimal's
 ;; (unscaledValue, scale) convention, so "1.10" is (110 . 2) and "1.1" is (11 . 1) --
 ;; distinct values per the kernel spec (docs/specification/ordering-and-equality.md:
-;; 1.1 != 1.10). scale is always >= 0.
+;; 1.1 != 1.10). scale may be negative (1e16 is (1 . -16)).
 (defun hydra-make-decimal (coefficient scale) (cons coefficient scale))
 (defun hydra-decimal-coefficient (d) (car d))
 (defun hydra-decimal-scale (d) (cdr d))
@@ -133,7 +133,7 @@
 ;; top-level defvar/defun forms loaded together.
 (defvar hydra_overlay_emacs_lisp_lib_literals_float32_to_decimal
   (lambda (x)
-    (hydra-decimal-from-float (float x))))
+    (hydra-decimal-from-float (float x) t)))
 
 ;; float32_to_float64 :: Float -> Double
 ;; EL has a single float type; widening is identity.
@@ -380,25 +380,35 @@ is the power of 10 of the leading significant digit (e.g. 3 for 1234.0,
          (e (+ base-exp (- point-pos first-nz 1))))
     (cons sig e)))
 
-;; Build a Decimal from a float's shortest round-tripping significant-digit string and
-;; adjusted exponent (via hydra--decimal-digits-and-exponent above). E.g. digits "314" and
-;; adjusted-exponent 0 -> the value 3.14, represented as coefficient 314, scale
-;; (length digits - 1 - adjusted-exponent) = 2.
-(defun hydra-decimal-from-float (x)
+;; Build a Decimal from the shortest decimal digit string that round-trips at the given width, at
+;; minimal scale (no trailing fractional zeros; 1e16 is coefficient 1, scale -16). Tries increasing
+;; significant-digit counts with the C library's correctly-rounded %e formatting and accepts the
+;; first whose re-parse equals X (SINGLE-P: after snapping to float32, via round-to-float32).
+;; Not the `%s' printer: it is not shortest for subnormals.
+(defun hydra-decimal-from-float (x &optional single-p)
   (cond
     ((not (numberp x)) (hydra-make-decimal 0 0))
     ((hydra--literals-infinitep x) (hydra-make-decimal 0 0))
     ((/= x x) (hydra-make-decimal 0 0)) ;; NaN is the only value not equal to itself
     ((= x 0.0) (hydra-make-decimal 0 0))
-    (t (let* ((digex (hydra--decimal-digits-and-exponent x))
-              (sig (car digex))
-              (adjusted-exp (cdr digex))
-              (coefficient (string-to-number sig))
-              (coefficient (if (< x 0) (- coefficient) coefficient))
-              (scale (- (length sig) 1 adjusted-exp)))
-         (if (< scale 0)
-             (hydra-make-decimal (* coefficient (expt 10 (- scale))) 0)
-             (hydra-make-decimal coefficient scale))))))
+    (t (let* ((target (if single-p (round-to-float32 (float x)) (float x)))
+              (ax (abs target))
+              (s (cl-loop for n from 1 to (if single-p 9 17)
+                          for c = (format (format "%%.%de" (1- n)) ax)
+                          when (let ((back (string-to-number c)))
+                                 (= (if single-p (round-to-float32 back) back) ax))
+                          return c))
+              (epos (cl-position ?e s))
+              (mant (substring s 0 epos))
+              (ex (string-to-number (substring s (1+ epos))))
+              (dot (cl-position ?. mant))
+              (digits (concat (substring mant 0 1) (if dot (substring mant (1+ dot)) "")))
+              (coefficient (string-to-number digits))
+              (scale (- (length digits) 1 ex)))
+         ;; Strip trailing zeros so the scale is minimal.
+         (while (and (> coefficient 0) (= (% coefficient 10) 0))
+           (setq coefficient (/ coefficient 10) scale (1- scale)))
+         (hydra-make-decimal (if (< target 0) (- coefficient) coefficient) scale)))))
 
 ;; print_decimal :: Decimal -> String
 ;; Representation-faithful decimal rendering: per docs/specification/syntax.md #2.6, prints
