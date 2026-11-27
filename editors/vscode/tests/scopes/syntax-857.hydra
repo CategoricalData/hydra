@@ -60,6 +60,13 @@ term pp = Person/info/email p
 #                ^^^^ variable.other.member.hydra
 #                     ^^^^^ variable.other.member.hydra
 #                           ^ variable.other.hydra
+term bq = lists.map (Length/) xs, Foo/`type` v
+#                          ^ punctuation.definition.projection.hydra
+#                           ^ source.hydra
+#                                     ^^^^^^ variable.other.member.hydra
+term cw : ∀x, y. x -> y -> boolean where equality x, ordering y = f
+#                                                    ^^^^^^^^ variable.other.hydra
+#                                  ^^^^^ keyword.control.hydra
 term uw = Length/ len
 #         ^^^^^^ entity.name.type.nominal.hydra
 #               ^ punctuation.definition.projection.hydra

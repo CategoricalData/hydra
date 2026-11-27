@@ -380,14 +380,15 @@
     },
 
     "projection-path": {
-      "comment": "#857 R13: projection 'Person/name', paths 'Person/info/email', and unwrap 'Length/'. Only a capitalised name before the slash makes a projection (lower-case 'a/b' is division); '/\\' is the ASCII Λ, never a projection.",
+      "comment": "#857 R13: projection 'Person/name', paths 'Person/info/email', and unwrap 'Length/'. Only a capitalised name before the slash makes a projection (lower-case 'a/b' is division). The field may be backticked; with no field after the slash it is unwrap, whatever follows ('(Length/)', 'Length/(x)'); '/\\' is the ASCII Λ, never a projection.",
       "begin": "\\b((?:[A-Za-z_][A-Za-z0-9_]*\\.)*[A-Z][A-Za-z0-9_]*)(/)(?!\\\\)",
-      "end": "(?![A-Za-z0-9_/])",
+      "end": "(?![A-Za-z0-9_/`])",
       "beginCaptures": {
         "1": { "name": "entity.name.type.nominal.hydra" },
         "2": { "name": "punctuation.definition.projection.hydra" }
       },
       "patterns": [
+        { "match": "`(?:[^`\\\\]|\\\\.)*`", "name": "variable.other.member.hydra" },
         { "match": "[A-Za-z_][A-Za-z0-9_]*", "name": "variable.other.member.hydra" },
         { "match": "/(?!\\\\)", "name": "punctuation.definition.projection.hydra" }
       ]
@@ -395,7 +396,7 @@
 
     "case-branch": {
       "comment": "#857 R3/R4: a match branch with a binder, 'variant x = body' inside 'case T x { … }'. The variant is a member, the binder a parameter. A reserved word is allowed as the variant (R1: field positions need no backticks).",
-      "match": "(?:^|(?<=[{,(]))\\s*\\b(?!(?:let|in|type|term|primitive|case|cases|import|module)\\b)([A-Za-z_][A-Za-z0-9_]*)\\s+([A-Za-z_][A-Za-z0-9_]*)(?=\\s*=(?![=>]))",
+      "match": "(?:^|(?<=[{,(]))\\s*\\b(?!(?:let|in|type|term|primitive|case|cases|import|module|where|equality|ordering|numeric)\\b)([A-Za-z_][A-Za-z0-9_]*)\\s+([A-Za-z_][A-Za-z0-9_]*)(?=\\s*=(?![=>]))",
       "captures": {
         "1": { "name": "variable.other.member.hydra" },
         "2": { "name": "variable.parameter.hydra" }
