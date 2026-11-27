@@ -179,6 +179,9 @@ therefore unaffected by breaking kernel changes.
 A stale or incomplete `dist/haskell/<pkg>` (for example after a rebase past a kernel type change, or a deleted
 generated `Coder.hs`) no longer needs this: `bin/sync.sh` checks each package against `dist/json/<pkg>` and reseeds
 only those that need it, through the Java host (#825, #846).
+Likewise, if a coder change installs a broken coder that then breaks its own re-export, `bin/sync.sh` restores the
+committed coder JSON and re-runs once by itself (#846); see
+[build-system.md](build-system.md#the-genuinely-cold-case-seeding-disthaskellhydra-kernel-with-no-host-built-anywhere-yet).
 
 ### "No such field: X" during code generation
 

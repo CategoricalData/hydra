@@ -1092,6 +1092,15 @@ rebase past a JSON change). The reseed always goes through the Java host, never 
 kernel stamp after it regenerates the kernel, so no redundant reseed follows. No manual `rm -rf dist/haskell/<pkg>` is
 needed.
 
+**A buggy installed coder cannot block its own replacement (#846).** The native coder drivers (Phase 1.5 and Phase 5)
+compile a coder's native source against `dist/<lang>/` trees that the *installed* coder emitted. If that coder is a
+broken intermediate version, those trees can fail to compile, and the corrected coder would never be exported. When a
+native coder step fails, `bin/sync.sh` runs `bin/lib/restore-committed-coders.sh`, which restores the committed
+`dist/json/hydra-{jvm,java,python,scala}` of each coder package that differs from `HEAD` and drops the Phase 1.5 and
+Phase 5 freshness records. The sync then re-runs once. The seed check above reseeds the restored coders through the
+Java host, the generator stamps invalidate whatever the buggy coder emitted, and the native drivers re-export each coder
+from its current source. A failure with nothing to restore, or on the re-run, is reported as a real failure.
+
 **Known limitation ([#768](https://github.com/CategoricalData/hydra/issues/768)): the claim above is
 about the *data path* only — the driver itself has its own compiled-type boundary.** The "no
 compiled-type boundary" property holds for how `TransformJsonToTarget` turns a JSON term-AST into
