@@ -20,8 +20,9 @@ import hydra.core.overlay.java.util.Either;
 /**
  * Primitive function which converts a float32 (IEEE 754 single) to a decimal (arbitrary-precision exact decimal).
  * Uses the shortest round-trip digits (in Float.toString format, JDK-independent), stripping the cosmetic trailing
- * ".0" Java always appends to whole values -- the decimal's scale must reflect only the
- * significant digits, not that convention (2.0f is scale-0 "2", not scale-1 "2.0").
+ * ".0" Java always appends to whole values, and normalizing to minimal scale (no trailing fractional zeros) via
+ * stripTrailingZeros -- the decimal's scale reflects only the significant digits (2.0f is scale-0 "2", not scale-1
+ * "2.0"; 1e16 is scale -16).
  */
 public class Float32ToDecimal extends PrimitiveFunction {
     public Name name() {
@@ -40,9 +41,6 @@ public class Float32ToDecimal extends PrimitiveFunction {
 
     public static BigDecimal apply(Float value) {
         String s = ShortestDecimal.toJavaString(value);
-        if (s.endsWith(".0")) {
-            s = s.substring(0, s.length() - 2);
-        }
-        return new BigDecimal(s);
+        return new BigDecimal(s).stripTrailingZeros();
     }
 }
