@@ -176,28 +176,25 @@ def decimal_to_float64(x: Decimal) -> float:
 
 
 def float32_to_decimal(x: float) -> Decimal:
-    """Convert a float32 (Float) to a decimal. Strips the cosmetic trailing ".0"
-    Python's str() always appends to whole values -- the decimal's scale must
-    reflect only the significant digits (2.0 is scale-0 "2", not scale-1 "2.0")."""
-    s = str(x)
-    if s.endswith(".0"):
-        s = s[:-2]
-    return Decimal(s)
+    """Convert a float32 (Float) to a decimal, at minimal scale (no trailing fractional zeros).
+    x is a Python float (64-bit) holding a float32-rounded value, so it must be narrowed via a
+    struct round-trip before formatting -- str(x) on the unnarrowed value gives float64 shortest
+    digits (e.g. "0.10000000149011612" for 0.1f), not float32 shortest digits ("0.1")."""
+    import struct
+    narrowed = struct.unpack('f', struct.pack('f', x))[0]
+    s = _shortest_round_trip_digits(narrowed, 'f')
+    return Decimal(s).normalize()
+
+
+def float64_to_decimal(x: float) -> Decimal:
+    """Convert a float64 (Double) to a decimal, at minimal scale (no trailing fractional zeros)."""
+    s = _shortest_round_trip_digits(x, 'd')
+    return Decimal(s).normalize()
 
 
 def float32_to_float64(x: float) -> float:
     """Convert a float32 to a float64 (lossless widening; Python floats are 64-bit, so this is identity)."""
     return x
-
-
-def float64_to_decimal(x: float) -> Decimal:
-    """Convert a float64 (Double) to a decimal. Strips the cosmetic trailing ".0"
-    Python's str() always appends to whole values -- the decimal's scale must
-    reflect only the significant digits (2.0 is scale-0 "2", not scale-1 "2.0")."""
-    s = str(x)
-    if s.endswith(".0"):
-        s = s[:-2]
-    return Decimal(s)
 
 
 def float64_to_float32(x: float) -> float:
