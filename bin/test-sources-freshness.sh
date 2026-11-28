@@ -4,7 +4,8 @@
 #   F1  bin/lib/check-sources-fresh.py (the #773 fast-path gate in bin/sync.sh) reports a module-source
 #       edit as stale, both on a cold tree (no stamp: compared against the merge-base with origin/main)
 #       and on a warm tree (compared against the stamp recorded after Phase 1). A miss here means a
-#       source edit followed by a non-Haskell sync silently leaves dist/json stale.
+#       source edit followed by a non-Haskell sync silently leaves dist/json stale. After a pull or
+#       rebase (stale stamp, tree as on origin/main) it reports fresh, so the next sync stays Haskell-free.
 #   K10/K11  bin/test.sh and demos/bootstrapping/bin/bootstrap-all.sh take the shared-~/.stack build
 #       slot only when haskell is in scope, and forward the original argv when they do.
 #
@@ -58,6 +59,25 @@ check "cold: source edit committed on the branch is stale" 1 "${FRESH[@]}"
 check "warm: stamp recorded after Phase 1 is fresh" 0 "${FRESH[@]}"
 echo '{"name": "hydra-kernel", "textualSources": "all"}' > "$REPO/packages/hydra-kernel/package.json"
 check "warm: package.json edit after the stamp is stale" 1 "${FRESH[@]}"
+git -C "$REPO" checkout -q -- packages
+# A pull or rebase moves the sources and the committed dist/json together: the stamp goes stale, but the tree
+# matches origin/main, so it is still fresh. A local change to either on top of that is stale.
+mkdir -p "$REPO/dist/json/hydra-kernel"
+echo '{"a": 2}' > "$REPO/dist/json/hydra-kernel/a.json"
+echo "-- upstream" >> "$REPO/packages/hydra-kernel/src/main/hydra/hydra/core/a.hydra"
+git -C "$REPO" -c user.email=t@t -c user.name=t add -A
+git -C "$REPO" -c user.email=t@t -c user.name=t commit -q -m "upstream source + dist/json"
+git -C "$REPO" update-ref refs/remotes/origin/main HEAD
+check "stale stamp: sources and dist/json as on origin/main are fresh" 0 "${FRESH[@]}"
+echo '{"a": 3}' > "$REPO/dist/json/hydra-kernel/a.json"
+check "stale stamp: locally changed dist/json is stale" 1 "${FRESH[@]}"
+git -C "$REPO" checkout -q -- dist
+echo '{}' > "$REPO/dist/json/hydra-kernel/new.json"
+check "stale stamp: untracked dist/json file is stale" 1 "${FRESH[@]}"
+rm "$REPO/dist/json/hydra-kernel/new.json"
+echo "-- local" >> "$REPO/packages/hydra-kernel/src/main/hydra/hydra/core/a.hydra"
+check "stale stamp: locally changed source is stale" 1 "${FRESH[@]}"
+git -C "$REPO" checkout -q -- packages
 
 echo "=== K10/K11: build-slot guards ==="
 T="$TMP/slot"

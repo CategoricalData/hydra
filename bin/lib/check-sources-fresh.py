@@ -20,6 +20,10 @@ Freshness:
     origin/main and the working tree (including untracked files). CI's consistency
     gate guarantees the committed dist/json matches the sources on main, so an
     unmodified source set means the tracked dist/json is current.
+  - Stale stamp: a rebase or pull moves the sources and the committed dist/json together,
+    so a stamp mismatch alone does not mean dist/json is stale. Fresh iff the cold-tree
+    condition holds AND no tracked dist/json path differs from the merge-base either (a
+    dist/json regenerated locally from other sources is not the committed one).
 
 Exit 0 if fresh, 1 if stale (reason on stderr), 2 on usage error.
 
@@ -77,11 +81,12 @@ def git(hydra_root: Path, *args) -> subprocess.CompletedProcess:
     return subprocess.run(["git", "-C", str(hydra_root), *args], capture_output=True, text=True)
 
 
-def cold_tree_fresh(hydra_root: Path) -> bool:
-    """No stamp: fresh iff the source set is unchanged since the merge-base with origin/main."""
+def cold_tree_fresh(hydra_root: Path, why: str = "no stamp", check_dist_json: bool = False) -> bool:
+    """Fresh iff the source set (and, with check_dist_json, the tracked dist/json) is unchanged since the
+    merge-base with origin/main."""
     mb = git(hydra_root, "merge-base", "HEAD", "origin/main")
     if mb.returncode != 0:
-        print("  sources-fresh: no stamp and no merge-base with origin/main; treating as stale",
+        print(f"  sources-fresh: {why} and no merge-base with origin/main; treating as stale",
               file=sys.stderr)
         return False
     base = mb.stdout.strip()
@@ -97,9 +102,15 @@ def cold_tree_fresh(hydra_root: Path) -> bool:
     untracked = git(hydra_root, "ls-files", "--others", "--exclude-standard", "--", "packages")
     changed += [f for f in untracked.stdout.split() if f in relset]
     if changed:
-        print(f"  sources-fresh: no stamp; {len(changed)} source file(s) differ from "
+        print(f"  sources-fresh: {why}; {len(changed)} source file(s) differ from "
               f"merge-base {base[:10]} (e.g. {changed[0]})", file=sys.stderr)
         return False
+    if check_dist_json:
+        dist = git(hydra_root, "diff", "--name-only", base, "--", "dist/json")
+        extra = git(hydra_root, "ls-files", "--others", "--exclude-standard", "--", "dist/json")
+        if dist.returncode != 0 or dist.stdout.strip() or extra.stdout.strip():
+            print(f"  sources-fresh: {why}; dist/json differs from merge-base {base[:10]}", file=sys.stderr)
+            return False
     return True
 
 
@@ -130,9 +141,8 @@ def main() -> int:
     if stamp.is_file():
         if stamp.read_text().strip() == current:
             return 0
-        print("  sources-fresh: module sources changed since dist/json was last regenerated",
-              file=sys.stderr)
-        return 1
+        return 0 if cold_tree_fresh(hydra_root, "module sources changed since dist/json was last regenerated",
+                                    check_dist_json=True) else 1
     return 0 if cold_tree_fresh(hydra_root) else 1
 
 
