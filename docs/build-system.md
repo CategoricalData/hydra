@@ -1104,6 +1104,16 @@ Phase 5 freshness records. The sync then re-runs once. The seed check above rese
 Java host, the generator stamps invalidate whatever the buggy coder emitted, and the native drivers re-export each coder
 from its current source. A failure with nothing to restore, or on the re-run, is reported as a real failure.
 
+**Seeding `hydra-build` (#459, #672).** `hydra-build` is the one self-referential package: the Java generator's local
+build compiles `dist/java/hydra-build`, so it cannot generate that package without already having it.
+`run_layer1_transform` (`bin/lib/assemble-common.sh`) therefore routes `hydra-build` through a seed generator named in
+`hydra.json`: `generators.bootstrapSeedHostByTarget[<target>]` if present, else `generators.bootstrapSeedHost`.
+Hydra's config seeds through `java-published` (`heads/java/bin/transform-json-to-target-published.sh`). That runs the
+published Java target-driver at `hostVersion`, which takes `hydra.build.*` from the published `hydra-build` jar, even
+when `hostOverrides.java` is `local`, and it never falls back to the local build. The Haskell target keeps the Haskell
+generator, since its sync builds the Haskell head anyway. At 0.18.1 the published seed's output is byte-identical to the
+former Haskell seed for Java and Python, in both source sets.
+
 **Known limitation ([#768](https://github.com/CategoricalData/hydra/issues/768)): the claim above is
 about the *data path* only — the driver itself has its own compiled-type boundary.** The "no
 compiled-type boundary" property holds for how `TransformJsonToTarget` turns a JSON term-AST into
