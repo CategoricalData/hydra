@@ -1225,7 +1225,7 @@ This narrows, rather than contradicts, [hard rule #2 in CLAUDE.md](../CLAUDE.md)
 actually touches Haskell source; it no longer means every sync/test/bootstrap
 invocation should include Haskell "just in case." See #773 (`bin/sync.sh`'s own
 Haskell-free fast path) for the deeper mechanism that lets a Java/Python-only sync
-skip the Haskell kernel build entirely on a warm tree, and #747 for a real ordering
+skip the Haskell kernel build entirely, and #747 for a real ordering
 bug this exact area produced when a `hostOverrides["java"]="local"` pin interacted
 with the `#703` cold-seed path's own Haskell dependency.
 
@@ -1234,6 +1234,9 @@ the sources under `packages/` (`.hydra` files, Haskell DSL sources, `package.jso
 `bin/lib/check-sources-fresh.py` decides this (#672): on a warm tree it compares against a stamp recorded after
 Phase 1, and on a cold tree it requires the sources to be unchanged since the merge-base with `origin/main`.
 A source edit therefore sends a non-Haskell sync down the full path instead of leaving `dist/json` stale.
+It no longer also requires a fresh `dist/<lang>/hydra-build` (#797): `hydra-build` seeds through the published Java
+target-driver rather than Haskell (see "Seeding `hydra-build`" under [the genuinely cold case](#the-genuinely-cold-case-seeding-disthaskellhydra-kernel-with-no-host-built-anywhere-yet)), so the
+fast path regenerates it like any other package, on a warm or a cold tree.
 Likewise, `bin/test.sh` and `demos/bootstrapping/bin/bootstrap-all.sh` take the build slot only when Haskell is
 in scope; other work reaches GHC only through `bin/sync.sh`, which decides for itself.
 
