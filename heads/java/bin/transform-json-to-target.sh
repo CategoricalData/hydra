@@ -179,6 +179,11 @@ fi
 # pre-assembles hydra-build again once the kernel is seeded and a real stack
 # build is possible, so the digest gate still applies before anything that
 # matters (the hydra-java rollup compile) runs.
+#
+# #672: hydra-build's Java and Python seeds now go through the published Java target-driver
+# (generators.bootstrapSeedHost = java-published), not the Haskell generator, so the cycle above no
+# longer exists for this freshener's own call. The skip is kept as is: it is conservative, and changing
+# cold-seed behaviour needs a cold-clone CI run to validate.
 freshen_heads_extras_deps() {
     if [ "${HYDRA_COLD_SEED_IN_PROGRESS:-}" != "1" ] && [ -d "$HYDRA_ROOT_DIR/dist/haskell/hydra-kernel" ]; then
         "$HYDRA_JAVA_HEAD/bin/assemble-distribution.sh" hydra-build >&2
@@ -232,6 +237,12 @@ if [ "$FORCE_LOCAL" = "1" ]; then
     JAVA_CP=$(./gradlew --quiet :hydra-java:printHeadsExtrasRuntimeClasspath | tail -1)
 elif ./gradlew --quiet "${GRADLE_HOST_PROP[@]}" -p target-driver classes >/dev/null 2>&1; then
     JAVA_CP=$(./gradlew --quiet "${GRADLE_HOST_PROP[@]}" -p target-driver printRuntimeClasspath | tail -1)
+elif [ "${HYDRA_TRANSFORM_PUBLISHED_ONLY:-0}" = "1" ]; then
+    # Set by transform-json-to-target-published.sh, the hydra-build seed host (#672): the local headsExtras build
+    # compiles dist/java/hydra-build, the very tree being seeded, so falling back to it would be circular.
+    echo "transform-json-to-target.sh: published-host classpath unresolvable (target-driver," \
+         "hostVersion ${HYDRA_HOST_VERSION:-unset}), and this is a published-only seed run; no local fallback." >&2
+    exit 1
 else
     echo "transform-json-to-target.sh: published-host classpath unresolvable" \
          "(target-driver); falling back to local headsExtras build" \

@@ -6,11 +6,17 @@
   },
   "generators": {
     "default": "java",
-    "bootstrapSeedHost": "haskell",
+    "bootstrapSeedHost": "java-published",
+    "bootstrapSeedHostByTarget": {"haskell": "haskell"},
     "hosts": {
       "java": {
         "transform": "heads/java/bin/transform-json-to-target.sh",
         "driverSources": ["heads/java/src/main/java/hydra/TransformJsonToTarget.java"]
+      },
+      "java-published": {
+        "transform": "heads/java/bin/transform-json-to-target-published.sh",
+        "driverSources": ["heads/java/src/main/java/hydra/TransformJsonToTarget.java",
+                          "heads/java/bin/transform-json-to-target-published.sh"]
       },
       "haskell": {
         "transform": "heads/haskell/bin/transform-json-to-target.sh",

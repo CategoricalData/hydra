@@ -79,6 +79,27 @@ printf '%s\n' "$out" | grep -q 'SYNTHETIC_GENERATOR_INVOKED sometarget somepkg' 
     || fail "config-only host was not dispatched to its declared binary; got: $out"
 pass "a host declared only in config is dispatchable with zero script edit"
 
+# hydra-build (the #459 self-referential seed) routes through bootstrapSeedHost, or through its per-target entry in
+# bootstrapSeedHostByTarget (#672); every other package stays on the default host.
+for h in seeda seedb; do
+    mkdir -p "$tmp_root/heads/$h/bin"
+    printf '#!/usr/bin/env bash\necho "%s_INVOKED $*"\n' "$(echo "$h" | tr a-z A-Z)" > "$tmp_root/heads/$h/bin/transform-json-to-target.sh"
+    chmod +x "$tmp_root/heads/$h/bin/transform-json-to-target.sh"
+done
+jq '.generators = {"default":"synthetic","bootstrapSeedHost":"seeda","bootstrapSeedHostByTarget":{"special":"seedb"},
+      "hosts":{"synthetic":{"transform":"heads/synthetic/bin/transform-json-to-target.sh"},
+               "seeda":{"transform":"heads/seeda/bin/transform-json-to-target.sh"},
+               "seedb":{"transform":"heads/seedb/bin/transform-json-to-target.sh"}}}' \
+    hydra.json > "$tmp_root/hydra.json"
+route() { (cd "$tmp_root" && HYDRA_ROOT_DIR="$tmp_root" bash -c 'source "'"$HYDRA_ROOT_DIR"'/bin/lib/assemble-common.sh"; run_layer1_transform "$@"' _ "$@" 2>/dev/null); }
+route sometarget hydra-build | grep -q '^SEEDA_INVOKED sometarget hydra-build' \
+    || fail "hydra-build was not routed through bootstrapSeedHost"
+route special hydra-build | grep -q '^SEEDB_INVOKED special hydra-build' \
+    || fail "hydra-build was not routed through its bootstrapSeedHostByTarget entry"
+route special somepkg | grep -q '^SYNTHETIC_GENERATOR_INVOKED special somepkg' \
+    || fail "a non-seed package left the default host"
+pass "hydra-build routes through bootstrapSeedHost or its per-target override; other packages stay on the default"
+
 # --- 4. languages config: no literal lang->ext / coder-pkg / runtime-dir case in build logic ---
 # The three maps (component_identity ext, compute_generator_stamp coder pkg, runtime_identity dir)
 # must read from the hydra.json "languages" section, not hardcoded case/if on language names.

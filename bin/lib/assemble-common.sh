@@ -527,15 +527,17 @@ language_config() {
     printf '%s' "$val"
 }
 
-# #459 circular-seed guard, now data-driven via generators.bootstrapSeedHost: the Java generator
-# (target-driver) compiles hydra.build.* from dist/java/hydra-build/src, so generating `hydra-build`
-# via the Java driver is circular under the java-default (for ANY target: heal_java_python_native
-# also routes python/hydra-build through the java target-driver). hydra-build is the SOLE
-# non-published, self-referential seed. The config declares a bootstrapSeedHost (a host whose
-# generator srcDirs NEITHER target-driver NOR dist/java/hydra-build — a non-circular seed); this
-# function routes hydra-build's generation through it regardless of GENERATOR_HOST, and keeps the
-# configured default's speed win for every other (non-circular) package. No host name is hardcoded:
-# the seed host is whatever the consumer config declares.
+# #459 circular-seed guard, now data-driven via generators.bootstrapSeedHost: the Java generator's
+# local headsExtras build compiles hydra.build.* from dist/java/hydra-build/src, so generating
+# `hydra-build` with it is circular (for ANY target: heal_java_python_native also routes
+# python/hydra-build through the Java generator). hydra-build is the SOLE self-referential seed. The
+# config declares a bootstrapSeedHost, a non-circular generator, and optionally a per-target override in
+# bootstrapSeedHostByTarget; this function routes hydra-build's generation through it regardless of
+# GENERATOR_HOST, and keeps the configured default's speed win for every other package. No host name is
+# hardcoded: the seed host is whatever the consumer config declares. Hydra's own config (#672) seeds
+# through the published Java target-driver, which takes hydra.build.* from the published hydra-build jar
+# (heads/java/bin/transform-json-to-target-published.sh), and keeps the Haskell generator only for the
+# Haskell target, whose sync builds the Haskell head anyway.
 #
 # GENERATOR_HOST remains a per-invocation override (read fresh each call), so a caller may run one
 # package via one host and another via another in the same sync.sh pass. When unset, the configured
@@ -553,8 +555,10 @@ run_layer1_transform() {
         return 1
     fi
     effective_host="${GENERATOR_HOST:-$default_host}"
-    # Route the self-referential hydra-build seed through the configured non-circular seed host.
-    seed_host="$(generator_config '.bootstrapSeedHost')"
+    # Route the self-referential hydra-build seed through the configured non-circular seed host: the
+    # per-target entry in bootstrapSeedHostByTarget if there is one, else bootstrapSeedHost.
+    seed_host="$(generator_config ".bootstrapSeedHostByTarget[\"$target\"]")"
+    [ -n "$seed_host" ] || seed_host="$(generator_config '.bootstrapSeedHost')"
     if [ -n "$seed_host" ] && [ "$pkg" = "hydra-build" ] && [ "$effective_host" != "$seed_host" ]; then
         echo "run_layer1_transform: seeding $target/hydra-build via '$seed_host' generator (config bootstrapSeedHost, #459 circular-seed guard)" >&2
         effective_host="$seed_host"
