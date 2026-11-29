@@ -498,8 +498,10 @@ encodeType = define "encodeType" $
   cases _Type (Just identityEncoder) [
     _Type_annotated>>: "at" ~>
       encodeType @@ Core.annotatedTypeBody (var "at"),
+    -- See decodeType's _Type_application case (#740) for why the function side needs an
+    -- explicit TypeApplication wrapper carrying encoderFullResultType, not the raw type.
     _Type_application>>: "appType" ~>
-      (encodeType @@ Core.applicationTypeFunction (var "appType"))
+      (MetaTerms.tyapp (encodeType @@ Core.applicationTypeFunction (var "appType")) (encoderFullResultType @@ Core.applicationTypeArgument (var "appType")))
         @@@ (encodeType @@ Core.applicationTypeArgument (var "appType")),
     _Type_effect>>: "elemType" ~>
       -- effect<t> is transparent at the term level (no Term.effect constructor): the encoder for
@@ -546,8 +548,10 @@ encodeTypeNamed = define "encodeTypeNamed" $
   match _Type (var "typ") (Just identityEncoder) [
     _Type_annotated>>: "at" ~>
       encodeTypeNamed @@ var "ename" @@ Core.annotatedTypeBody (var "at"),
+    -- See decodeType's _Type_application case (#740) for why the function side needs an
+    -- explicit TypeApplication wrapper carrying encoderFullResultType, not the raw type.
     _Type_application>>: "appType" ~>
-      (encodeType @@ Core.applicationTypeFunction (var "appType"))
+      (MetaTerms.tyapp (encodeType @@ Core.applicationTypeFunction (var "appType")) (encoderFullResultType @@ Core.applicationTypeArgument (var "appType")))
         @@@ (encodeType @@ Core.applicationTypeArgument (var "appType")),
     _Type_effect>>: "elemType" ~>
       -- effect<t> is transparent at the term level (no Term.effect constructor): the encoder for

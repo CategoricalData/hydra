@@ -579,8 +579,12 @@ term encodeType =
     annotated = λat.encodeType (AnnotatedType[body] at),
     application = λappType.Term{
           application = Application{
-            function = encodeType
-                (ApplicationType[function] appType),
+            function = Term{
+              typeApplication = TypeApplicationTerm{
+                body = encodeType
+                    (ApplicationType[function] appType),
+                `type` = encoderFullResultType
+                    (ApplicationType[argument] appType)}},
             argument = encodeType
                 (ApplicationType[argument] appType)}},
     `effect` = λelemType.encodeType elemType,
@@ -631,8 +635,12 @@ term encodeTypeNamed =
       annotated = λat.encodeTypeNamed ename (AnnotatedType[body] at),
       application = λappType.Term{
             application = Application{
-              function = encodeType
-                  (ApplicationType[function] appType),
+              function = Term{
+                typeApplication = TypeApplicationTerm{
+                  body = encodeType
+                      (ApplicationType[function] appType),
+                  `type` = encoderFullResultType
+                      (ApplicationType[argument] appType)}},
               argument = encodeType
                   (ApplicationType[argument] appType)}},
       `effect` = λelemType.encodeTypeNamed ename elemType,

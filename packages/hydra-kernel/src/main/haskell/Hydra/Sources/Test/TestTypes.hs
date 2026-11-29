@@ -44,6 +44,8 @@ module_ = Module {
       toDefinition setOfStringsType,
       toDefinition stringOrIntName,
       toDefinition stringOrIntType,
+      toDefinition testTypeBox,
+      toDefinition testTypeBoxName,
       toDefinition testTypeBuddyListA,
       toDefinition testTypeBuddyListAName,
       toDefinition testTypeBuddyListB,
@@ -65,6 +67,8 @@ module_ = Module {
       toDefinition testTypeList,
       toDefinition testTypeListName,
       toDefinition testTypeName,
+      toDefinition testTypeNestedTypeApplication,
+      toDefinition testTypeNestedTypeApplicationName,
       toDefinition testTypeNumber,
       toDefinition testTypeNumberName,
       toDefinition testTypePerson,
@@ -180,6 +184,19 @@ stringOrIntType = defineType "stringOrIntType" $
     "left">: T.string,
     "right">: T.int32]
 
+-- | Regression fixture for #740's encoder counterpart: a parametric record whose own
+-- type parameter will be instantiated with a type application (see
+-- testTypeNestedTypeApplication below), so encodeType's _Type_application arm sees a
+-- type application whose ARGUMENT is itself a type application.
+testTypeBox :: TypedTermDefinition Type
+testTypeBox = defineType "testTypeBox" $
+  T.forAll "a" $ T.record testTypeBoxName [
+    "value">: T.variable "a"]
+
+testTypeBoxName :: TypedTermDefinition Name
+testTypeBoxName = define "testTypeBoxName" $
+  testTypesName "Box"
+
 testTypeBuddyListA :: TypedTermDefinition Type
 testTypeBuddyListA = defineType "testTypeBuddyListA" $
   T.forAll "a" $ T.record (testTypeBuddyListAName) [
@@ -288,6 +305,21 @@ testTypeListName = define "testTypeListName" $
 testTypeName :: TypedTermDefinition Name
 testTypeName = define "testTypeName" $
   testTypesName "Test"
+
+-- | Regression fixture for #740's encoder counterpart: a record field whose type is a
+-- type application whose own argument is itself a type application (Box (Box string)),
+-- the minimal repro reported on #740 -- encodeType's/encodeTypeNamed's _Type_application
+-- arm wrapped the recursive encoder reference in a bare Application instead of an
+-- explicit TypeApplication (mirroring the decoder's pre-fix bug), so eta-expansion for a
+-- target lacking partialApplication (Java) padded it with untyped wrapper lambdas.
+testTypeNestedTypeApplication :: TypedTermDefinition Type
+testTypeNestedTypeApplication = defineType "testTypeNestedTypeApplication" $
+  T.record testTypeNestedTypeApplicationName [
+    "nested">: T.apply (Core.typeVariable testTypeBoxName) (T.apply (Core.typeVariable testTypeBoxName) T.string)]
+
+testTypeNestedTypeApplicationName :: TypedTermDefinition Name
+testTypeNestedTypeApplicationName = define "testTypeNestedTypeApplicationName" $
+  testTypesName "NestedTypeApplication"
 
 testTypeNumber :: TypedTermDefinition Type
 testTypeNumber = defineType "testTypeNumber" $
