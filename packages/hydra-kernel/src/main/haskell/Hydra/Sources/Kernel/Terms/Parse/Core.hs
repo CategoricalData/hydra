@@ -3,7 +3,7 @@
 module Hydra.Sources.Kernel.Terms.Parse.Core where
 
 -- Standard imports for kernel terms modules (slightly modified for conflict avoidance)
-import Hydra.Kernel hiding (literalType, map)
+import Hydra.Kernel hiding (fieldName, literalType, map)
 import qualified Hydra.Core.Dsl.Paths    as Paths
 import qualified Hydra.Core.Overlay.Haskell.Dsl.Annotations       as Annotations
 import qualified Hydra.Core.Dsl.Ast          as Ast
@@ -141,6 +141,8 @@ module_ = Module {
      toDefinition rawName,
      toDefinition recordPattern,
      toDefinition recordTerm,
+     toDefinition sepEndBy,
+     toDefinition sepEndBy1,
      toDefinition signedDigits,
      toDefinition stringLit,
      toDefinition sugarField,
@@ -410,9 +412,11 @@ rawName = define "rawName" $
 -- form here too, for the same reason as 'name'.
 binderName :: TypedTermDefinition (Parser Name)
 binderName = define "binderName" $
-  doc "Parse a binder-head name: a single dot-free bare segment, or a backtick-escaped name" $
-  P.map @@ ("s" ~> Core.name (var "s")) @@ (P.alt @@ bareSegment @@ backtickedName)
+  doc "Parse a binder-head name: a single dot-free bare segment, a backtick-escaped name, or the bare wildcard '_' (#857)" $
+  P.map @@ ("s" ~> Core.name (var "s")) @@ (P.alt @@ bareSegment @@ (P.alt @@ backtickedName @@ wildcard))
   where
+    -- #857 R1: a bare '_' binder is the wildcard; it reads as the name '_', as `_` always did.
+    wildcard = P.map @@ (constant $ string "_") @@ (termKeyword @@ string "_")
     bareSegment = lexeme @@ (
       P.bind @@ (P.map @@ ("cs" ~> Strings.fromList (var "cs")) @@
         (P.some @@ (P.satisfy @@ (asTerm bareNameSegmentChar)))) @@ ("s" ~>
@@ -596,11 +600,98 @@ literalTypeLit = define "literalTypeLit" $
   where
     kw s v = P.bind @@ (typeKeyword @@ string s) @@ (constant $ P.pure @@ v)
 
+-- | Parse a name in a FIELD position (#857 R1): a field label in a record/injection/case block, the
+-- field of a projection, or a type field. The position is fixed by its head ('{', '[', ',', or a
+-- keyword argument), so no adjacency hazard exists and reserved words are read bare here, unlike
+-- 'name'. The bare form is a dotted run of name segments, as in 'name'; the backtick form stays valid.
+fieldName :: TypedTerm (Parser Name)
+fieldName = P.map @@ ("s" ~> Core.name (var "s")) @@ (P.alt @@ bareDottedName @@ asTerm backtickedName)
+  where
+    bareDottedName = lexeme @@ (
+      P.map @@ ("segs" ~> Strings.join (string ".") (var "segs")) @@
+        (P.sepBy1 @@ segment @@ (P.char @@ int32 46)))    -- '.'
+    segment = P.map @@ ("cs" ~> Strings.fromList (var "cs")) @@
+      (P.some @@ (P.satisfy @@ (asTerm bareNameSegmentChar)))
+
+-- | Parse a field name with no trailing whitespace, for the abutting projection path 'Name/field' (#857 R13).
+rawFieldName :: TypedTerm (Parser Name)
+rawFieldName = P.map @@ ("s" ~> Core.name (var "s")) @@
+  (P.map @@ ("segs" ~> Strings.join (string ".") (var "segs")) @@ (P.sepBy1 @@ segment @@ (P.char @@ int32 46)))
+  where
+    segment = P.map @@ ("cs" ~> Strings.fromList (var "cs")) @@
+      (P.some @@ (P.satisfy @@ (asTerm bareNameSegmentChar)))
+
+-- | Parse a special symbol or its ASCII alternative, as a lexeme (#857 R9: every non-ASCII token has an
+-- ASCII spelling, accepted forever). The ASCII strings (backslash, '/' backslash, '->', '=>') cannot begin any other
+-- token in the positions where these symbols are parsed.
+symbolOrAscii :: Int -> String -> TypedTerm (Parser String)
+symbolOrAscii code ascii = lexeme @@ (P.alt
+  @@ (P.map @@ (constant $ string ascii) @@ (P.char @@ int32 code))
+  @@ (P.string_ @@ string ascii))
+
+-- | Succeed, consuming nothing, iff no whitespace or comment separates the next input from the end of the
+-- last token (#857 R9/D2: the ASCII type application 'f.<T>' must abut the term it applies to).
+abutting :: TypedTerm (Parser ())
+abutting = Parsing.parser ("input" ~>
+  Logic.ifElse
+    (Equality.equal (Parsing.parseInputOffset $ var "input") (Parsing.parseInputTokenEnd $ var "input"))
+    (Parsing.parseResultSuccess (Parsing.parseSuccess unit (var "input")))
+    (Parsing.parseResultFailure (Parsing.parseError (string "expected no space before '.<'") (var "input"))))
+
+-- | Parse the '∀' that opens a term or primitive signature's scheme header, or its ASCII spelling 'forall'
+-- (#857 R9). Position decides: inside a type, including a type definition's body, 'forall' stays Type.forall.
+schemeHeaderKeyword :: TypedTerm (Parser String)
+schemeHeaderKeyword = P.alt
+  @@ (lexeme @@ (P.map @@ (constant $ string "∀") @@ (P.char @@ int32 8704)))
+  @@ (termKeyword @@ string "forall")
+
+-- | Parse zero or more occurrences separated by a separator, allowing one trailing separator (#857 R10).
+sepEndBy :: TypedTermDefinition (Parser a -> Parser s -> Parser [a])
+sepEndBy = define "sepEndBy" $
+  doc "Parse zero or more occurrences separated by a separator, with an optional trailing separator (#857)" $
+  "p" ~> "sep" ~> P.alt @@ (sepEndBy1 @@ var "p" @@ var "sep") @@ (P.pure @@ list ([] :: [TypedTerm a]))
+
+-- | Parse one or more occurrences separated by a separator, allowing one trailing separator (#857 R10). After a
+-- separator, an element that fails without consuming input ends the list, so a closing bracket may follow a comma.
+sepEndBy1 :: TypedTermDefinition (Parser a -> Parser s -> Parser [a])
+sepEndBy1 = define "sepEndBy1" $
+  doc "Parse one or more occurrences separated by a separator, with an optional trailing separator (#857)" $
+  "p" ~> "sep" ~> P.bind @@ var "p" @@ ("x" ~>
+    P.map @@ ("xs" ~> Lists.cons (var "x") (var "xs")) @@
+      (P.alt
+        @@ (P.bind @@ var "sep" @@ (constant $
+              P.alt
+                @@ (P.lazy @@ (constant $ sepEndBy1 @@ var "p" @@ var "sep"))
+                @@ (P.pure @@ list ([] :: [TypedTerm a]))))
+        @@ (P.pure @@ list ([] :: [TypedTerm a]))))
+
+-- | Parse the parenthesized static argument of an old-style keyword head: '(' name ')'.
+parenNameTail :: TypedTerm (Parser Name)
+parenNameTail =
+  P.bind @@ (termKeyword @@ string "(") @@ (constant $
+    P.bind @@ (asTerm name) @@ ("n" ~>
+      P.bind @@ (termKeyword @@ string ")") @@ (constant $
+        P.pure @@ var "n")))
+
+-- | Parse a parenthesized term '(' term ')', the old-style argument of 'left'/'right'/'given'.
+parenTermTail :: TypedTerm (Parser Term)
+parenTermTail =
+  P.bind @@ (termKeyword @@ string "(") @@ (constant $
+    P.bind @@ (P.lazy @@ (constant $ asTerm term)) @@ ("t" ~>
+      P.bind @@ (termKeyword @@ string ")") @@ (constant $
+        P.pure @@ var "t")))
+
+-- | Parse the argument of a juxtaposition keyword such as 'left'/'given' (#857): the old parenthesized
+-- form '(' term ')' (tried first, so a following '@'/'⟨⟩' suffix still applies to the whole construct),
+-- else a postfix-level term.
+keywordTermArg :: TypedTerm (Parser Term)
+keywordTermArg = P.alt @@ (P.try @@ parenTermTail) @@ (P.lazy @@ (constant $ asTerm postfixTerm))
+
 -- | Parse a '{' name '}' term-fields block of exactly one field, for 'inject'/'unwrap'/'wrap'.
 oneFieldBlock :: TypedTerm (Parser Field)
 oneFieldBlock =
   P.bind @@ (termKeyword @@ string "{") @@ (constant $
-    P.bind @@ (asTerm name) @@ ("fname" ~>
+    P.bind @@ fieldName @@ ("fname" ~>
       P.bind @@ (termKeyword @@ string "=") @@ (constant $
         P.bind @@ (P.lazy @@ (constant $ asTerm term)) @@ ("t" ~>
           P.bind @@ (termKeyword @@ string "}") @@ (constant $
@@ -609,8 +700,8 @@ oneFieldBlock =
 -- | Parse a termField ('name' '=' term) inside a termFields block.
 termField :: TypedTermDefinition (Parser Field)
 termField = define "termField" $
-  doc "Parse a single term field: name '=' term" $
-  P.bind @@ (asTerm name) @@ ("fname" ~>
+  doc "Parse a single term field: name '=' term, where the name may be a reserved word (#857)" $
+  P.bind @@ fieldName @@ ("fname" ~>
     P.bind @@ (termKeyword @@ string "=") @@ (constant $
       P.map @@ ("t" ~> Core.field (var "fname") (var "t")) @@ (P.lazy @@ (constant $ asTerm term))))
 
@@ -619,26 +710,23 @@ termFields :: TypedTermDefinition (Parser [Field])
 termFields = define "termFields" $
   doc "Parse a brace-delimited, comma-separated list of term fields (possibly empty)" $
   P.bind @@ (termKeyword @@ string "{") @@ (constant $
-    P.bind @@ (P.sepBy @@ (asTerm termField) @@ (termKeyword @@ string ",")) @@ ("flds" ~>
+    P.bind @@ (sepEndBy @@ (asTerm termField) @@ (termKeyword @@ string ",")) @@ ("flds" ~>
       P.bind @@ (termKeyword @@ string "}") @@ (constant $
         P.pure @@ var "flds")))
 
--- | Parse a 'name '(' name ')'' construct-head shared by case/inject/project/record/unwrap/wrap:
--- a keyword, then a parenthesized name.
+-- | Parse a construct head shared by cases/inject/record/unwrap: a keyword, then its static type name,
+-- either parenthesized (the old form) or by juxtaposition (#857: 'cases Color {…}', 'unwrap Length').
 parenName :: TypedTerm String -> TypedTerm (Parser Name)
 parenName kw =
   P.bind @@ (termKeyword @@ kw) @@ (constant $
-    P.bind @@ (termKeyword @@ string "(") @@ (constant $
-      P.bind @@ (asTerm name) @@ ("n" ~>
-        P.bind @@ (termKeyword @@ string ")") @@ (constant $
-          P.pure @@ var "n"))))
+    P.alt @@ parenNameTail @@ asTerm name)
 
 -- | Parse a caseTerm: 'case' '(' name ')' termFields, with a trailing '_' field (if present)
 -- extracted as the default handler (syntax.md #3: "the default handler, if present, appears
 -- LAST as the wildcard field '_'").
 caseTerm :: TypedTermDefinition (Parser Term)
 caseTerm = define "caseTerm" $
-  doc "Parse a case term: 'cases' '(' name ')' termFields, splitting off a trailing '_' default field" $
+  doc "Parse a case term: 'cases' ('(' name ')' | name) '{' branches '}', splitting off a trailing '_' default field" $
   P.bind @@ (parenName (string "cases")) @@ ("tname" ~>
     P.map @@ ("flds" ~>
       "isDefault" <~ ("f" ~> Equality.equal (Core.unName (Core.fieldName (var "f"))) (string "_")) $
@@ -648,7 +736,7 @@ caseTerm = define "caseTerm" $
       "alts" <~ Lists.map ("f" ~> Core.caseAlternative (Core.fieldName (var "f")) (Core.fieldTerm (var "f"))) (var "caseFields") $
       Core.termCases (Core.caseStatement (var "tname") (var "mdef") (var "alts"))) @@
     (P.bind @@ (termKeyword @@ string "{") @@ (constant $
-      P.bind @@ (P.sepBy @@ (asTerm caseTermField) @@ (termKeyword @@ string ",")) @@ ("flds" ~>
+      P.bind @@ (sepEndBy @@ (asTerm caseTermField) @@ (termKeyword @@ string ",")) @@ ("flds" ~>
         P.bind @@ (termKeyword @@ string "}") @@ (constant $
           P.pure @@ var "flds")))))
 
@@ -657,13 +745,8 @@ caseTerm = define "caseTerm" $
 -- token (as in caseSugarField) rather than via 'name'; this keeps '_' out of record/other termFields.
 caseTermField :: TypedTermDefinition (Parser Field)
 caseTermField = define "caseTermField" $
-  doc "Parse a raw cases field: '_' '=' term (default handler) or an ordinary term field (#822)" $
-  P.choice @@ list [
-    P.bind @@ (termKeyword @@ string "_") @@ (constant $
-      P.bind @@ (termKeyword @@ string "=") @@ (constant $
-        P.map @@ ("body" ~> Core.field (Core.name $ string "_") (var "body")) @@
-          (P.lazy @@ (constant $ asTerm term)))),
-    asTerm termField ]
+  doc "Parse a raw cases field: '_' '=' term (default handler), or 'name [binder] = term' as in applied case (#822, #857)" $
+  asTerm caseSugarField
 
 -- | Parse one branch of the applied 'case' sugar (#809 Wave 2): 'name [binder] = body', or the
 -- default '_ = body'. A branch with a binder desugars its handler to 'λbinder. body' (binding the
@@ -682,8 +765,8 @@ caseSugarField = define "caseSugarField" $
       P.bind @@ (termKeyword @@ string "=") @@ (constant $
         P.map @@ ("body" ~> Core.field (Core.name $ string "_") (var "body")) @@
           (P.lazy @@ (constant $ asTerm term)))),
-    -- variant branch: 'name [binder] = body'
-    P.bind @@ (asTerm name) @@ ("vname" ~>
+    -- variant branch: 'name [binder] = body'; the variant name may be a reserved word (#857)
+    P.bind @@ fieldName @@ ("vname" ~>
       P.bind @@ (P.optional @@ (asTerm binderName)) @@ ("mbinder" ~>
         P.bind @@ (termKeyword @@ string "=") @@ (constant $
           P.map @@ ("body" ~>
@@ -709,7 +792,7 @@ caseSugarTerm = define "caseSugarTerm" $
     P.bind @@ (asTerm name) @@ ("tname" ~>
       P.bind @@ (asTerm postfixTerm) @@ ("scrutinee" ~>
         P.bind @@ (termKeyword @@ string "{") @@ (constant $
-          P.bind @@ (P.sepBy @@ (asTerm caseSugarField) @@ (termKeyword @@ string ",")) @@ ("flds" ~>
+          P.bind @@ (sepEndBy @@ (asTerm caseSugarField) @@ (termKeyword @@ string ",")) @@ ("flds" ~>
             P.bind @@ (termKeyword @@ string "}") @@ (constant $
               "isDefault" <~ ("f" ~> Equality.equal (Core.unName (Core.fieldName (var "f"))) (string "_")) $
               "defFields" <~ Lists.filter (var "isDefault") (var "flds") $
@@ -749,7 +832,7 @@ doTerm = define "doTerm" $
   P.bind @@ (termKeyword @@ string "do") @@ (constant $
     P.bind @@ monadTag @@ ("bindName" ~>
       P.bind @@ (termKeyword @@ string "{") @@ (constant $
-        P.bind @@ (P.sepBy1 @@ (asTerm doClause) @@ (termKeyword @@ string ",")) @@ ("clauses" ~>
+        P.bind @@ (sepEndBy1 @@ (asTerm doClause) @@ (termKeyword @@ string ",")) @@ ("clauses" ~>
           P.bind @@ (termKeyword @@ string "}") @@ (constant $
             P.pure @@ (
               -- Fold right over ALL clauses with an optional<Term> accumulator, avoiding
@@ -780,22 +863,18 @@ doTerm = define "doTerm" $
 -- | Parse an eitherTerm: 'left' '(' term ')' | 'right' '(' term ')'.
 eitherTerm :: TypedTermDefinition (Parser Term)
 eitherTerm = define "eitherTerm" $
-  doc "Parse an either term: 'left' '(' term ')' or 'right' '(' term ')'" $
+  doc "Parse an either term: 'left' or 'right' followed by '(' term ')' or a postfix-level term (#857)" $
   P.choice @@ list [
     P.map @@ ("t" ~> Core.termEither (asTerm (left (var "t")))) @@ side (string "left"),
     P.map @@ ("t" ~> Core.termEither (asTerm (right (var "t")))) @@ side (string "right")]
   where
     side :: TypedTerm String -> TypedTerm (Parser Term)
-    side kw = P.bind @@ (termKeyword @@ kw) @@ (constant $
-      P.bind @@ (termKeyword @@ string "(") @@ (constant $
-        P.bind @@ (P.lazy @@ (constant $ asTerm term)) @@ ("t" ~>
-          P.bind @@ (termKeyword @@ string ")") @@ (constant $
-            P.pure @@ var "t"))))
+    side kw = P.bind @@ (termKeyword @@ kw) @@ (constant keywordTermArg)
 
 -- | Parse an injectTerm: 'inject' '(' name ')' termFields with exactly one field.
 injectTerm :: TypedTermDefinition (Parser Term)
 injectTerm = define "injectTerm" $
-  doc "Parse an inject term: 'inject' '(' name ')' '{' name '=' term '}'" $
+  doc "Parse an inject term: 'inject' ('(' name ')' | name) '{' name '=' term '}'" $
   P.bind @@ (parenName (string "inject")) @@ ("tname" ~>
     P.map @@ ("f" ~> Core.termInject (Core.injection (var "tname") (var "f"))) @@ oneFieldBlock)
 
@@ -887,8 +966,8 @@ recordPattern = define "recordPattern" $
 -- and destructure it in the body (parse-only).
 lambdaTerm :: TypedTermDefinition (Parser Term)
 lambdaTerm = define "lambdaTerm" $
-  doc "Parse a lambda: 'λ' (pair|record)Pattern '.' term (#811), or 'λ' lamBinder (',' lamBinder)* '.' term (#711)" $
-  P.bind @@ (lexeme @@ (P.char @@ int32 955)) @@ (constant $    -- 'λ'
+  doc "Parse a lambda: 'λ' (or ASCII '\\') (pair|record)Pattern '.' term (#811), or 'λ' lamBinder (',' lamBinder)* '.' term (#711, #857)" $
+  P.bind @@ (symbolOrAscii 955 "\\") @@ (constant $    -- 'λ', or ASCII backslash (#857)
     P.choice @@ list [
       P.try @@ pairLambda,       -- 'λ(x,y). b'  — starts with '(', distinct from a name
       P.try @@ recordLambda,     -- 'λName{a,b}. b' — name then '{'; P.try rewinds if no '{'
@@ -896,7 +975,7 @@ lambdaTerm = define "lambdaTerm" $
   where
     -- 'λp1, p2. body' = 'λp1. λp2. body': comma-separated binders fold to a nested-lambda chain (#711).
     multiBinderLambda =
-      P.bind @@ (P.sepBy1 @@ (asTerm lamBinder) @@ (lexeme @@ (P.char @@ int32 44))) @@ ("binders" ~>    -- ','
+      P.bind @@ (sepEndBy1 @@ (asTerm lamBinder) @@ (lexeme @@ (P.char @@ int32 44))) @@ ("binders" ~>    -- ','
         P.bind @@ (lexeme @@ (P.char @@ int32 46)) @@ (constant $    -- '.'
           P.map @@ ("body" ~>
               Lists.foldl
@@ -959,7 +1038,7 @@ letTerm = define "letTerm" $
   where
     inBody = P.bind @@ (termKeyword @@ string "in") @@ (constant $ P.lazy @@ (constant $ asTerm term))
     plainLet =
-      P.bind @@ (P.sepBy1 @@ (asTerm binding) @@ (termKeyword @@ string ",")) @@ ("bs" ~>
+      P.bind @@ (sepEndBy1 @@ (asTerm binding) @@ (termKeyword @@ string ",")) @@ ("bs" ~>
         P.bind @@ (termKeyword @@ string "in") @@ (constant $
           P.map @@ ("body" ~> Core.termLet (Core.let_ (var "bs") (var "body"))) @@
             (P.lazy @@ (constant $ asTerm term))))
@@ -985,54 +1064,60 @@ listTerm :: TypedTermDefinition (Parser Term)
 listTerm = define "listTerm" $
   doc "Parse a list term: '[' [term (',' term)*] ']'" $
   P.bind @@ (termKeyword @@ string "[") @@ (constant $
-    P.bind @@ (P.sepBy @@ (P.lazy @@ (constant $ asTerm term)) @@ (termKeyword @@ string ",")) @@ ("els" ~>
+    P.bind @@ (sepEndBy @@ (P.lazy @@ (constant $ asTerm term)) @@ (termKeyword @@ string ",")) @@ ("els" ~>
       P.bind @@ (termKeyword @@ string "]") @@ (constant $
         P.pure @@ Core.termList (var "els"))))
 
 -- | Parse an optionalTerm: 'given' '(' term ')' | 'none'.
 optionalTerm :: TypedTermDefinition (Parser Term)
 optionalTerm = define "optionalTerm" $
-  doc "Parse an optional term: 'given' '(' term ')' or 'none'" $
+  doc "Parse an optional term: 'given' followed by '(' term ')' or a postfix-level term (#857), or 'none'" $
   P.choice @@ list [
     P.bind @@ (termKeyword @@ string "none") @@ (constant $ P.pure @@ Core.termOptional nothing),
     P.bind @@ (termKeyword @@ string "given") @@ (constant $
-      P.bind @@ (termKeyword @@ string "(") @@ (constant $
-        P.bind @@ (P.lazy @@ (constant $ asTerm term)) @@ ("t" ~>
-          P.bind @@ (termKeyword @@ string ")") @@ (constant $
-            P.pure @@ Core.termOptional (just (var "t"))))))]
+      P.map @@ ("t" ~> Core.termOptional (just (var "t"))) @@ keywordTermArg)]
 
 -- | Parse a projectTerm: 'project' '(' name ')' '{' name '}'.
 projectTerm :: TypedTermDefinition (Parser Term)
 projectTerm = define "projectTerm" $
-  doc "Parse a project term: 'project' '(' name ')' '{' name '}'" $
-  P.bind @@ (parenName (string "project")) @@ ("tname" ~>
-    P.bind @@ (termKeyword @@ string "{") @@ (constant $
-      P.bind @@ (asTerm name) @@ ("fname" ~>
-        P.bind @@ (termKeyword @@ string "}") @@ (constant $
-          P.pure @@ Core.termProject (Core.projection (var "tname") (var "fname"))))))
+  doc "Parse a project term: 'project' '(' name ')' '{' name '}', or 'project' name name (#857)" $
+  P.bind @@ (termKeyword @@ string "project") @@ (constant $
+    P.alt
+      @@ (P.bind @@ parenNameTail @@ ("tname" ~>
+            P.bind @@ (termKeyword @@ string "{") @@ (constant $
+              P.bind @@ fieldName @@ ("fname" ~>
+                P.bind @@ (termKeyword @@ string "}") @@ (constant $
+                  P.pure @@ Core.termProject (Core.projection (var "tname") (var "fname")))))))
+      @@ (P.bind @@ (asTerm name) @@ ("tname" ~>
+            P.map @@ ("fname" ~> Core.termProject (Core.projection (var "tname") (var "fname"))) @@ fieldName)))
 
 -- | Parse a recordTerm: 'record' '(' name ')' termFields.
 recordTerm :: TypedTermDefinition (Parser Term)
 recordTerm = define "recordTerm" $
-  doc "Parse a record term: 'record' '(' name ')' '{' [termField (',' termField)*] '}'" $
+  doc "Parse a record term: 'record' ('(' name ')' | name) '{' [termField (',' termField)*] '}'" $
   P.bind @@ (parenName (string "record")) @@ ("tname" ~>
     P.map @@ ("flds" ~> Core.termRecord (Core.record (var "tname") (var "flds"))) @@ (asTerm termFields))
 
 -- | Parse an unwrapTerm: 'unwrap' '(' name ')'.
 unwrapTerm :: TypedTermDefinition (Parser Term)
 unwrapTerm = define "unwrapTerm" $
-  doc "Parse an unwrap term: 'unwrap' '(' name ')'" $
+  doc "Parse an unwrap term: 'unwrap' '(' name ')' or 'unwrap' name (#857)" $
   P.map @@ ("n" ~> Core.termUnwrap (var "n")) @@ (parenName (string "unwrap"))
 
 -- | Parse a wrapTerm: 'wrap' '(' name ')' '{' term '}'.
 wrapTerm :: TypedTermDefinition (Parser Term)
 wrapTerm = define "wrapTerm" $
-  doc "Parse a wrap term: 'wrap' '(' name ')' '{' term '}'" $
-  P.bind @@ (parenName (string "wrap")) @@ ("tname" ~>
-    P.bind @@ (termKeyword @@ string "{") @@ (constant $
-      P.bind @@ (P.lazy @@ (constant $ asTerm term)) @@ ("t" ~>
-        P.bind @@ (termKeyword @@ string "}") @@ (constant $
-          P.pure @@ Core.termWrap (Core.wrappedTerm (var "tname") (var "t"))))))
+  doc "Parse a wrap term: 'wrap' '(' name ')' '{' term '}', or 'wrap' name followed by a postfix-level term (#857)" $
+  P.bind @@ (termKeyword @@ string "wrap") @@ (constant $
+    P.alt
+      @@ (P.bind @@ parenNameTail @@ ("tname" ~>
+            P.bind @@ (termKeyword @@ string "{") @@ (constant $
+              P.bind @@ (P.lazy @@ (constant $ asTerm term)) @@ ("t" ~>
+                P.bind @@ (termKeyword @@ string "}") @@ (constant $
+                  P.pure @@ Core.termWrap (Core.wrappedTerm (var "tname") (var "t")))))))
+      @@ (P.bind @@ (asTerm name) @@ ("tname" ~>
+            P.map @@ ("t" ~> Core.termWrap (Core.wrappedTerm (var "tname") (var "t"))) @@
+              (P.lazy @@ (constant $ asTerm postfixTerm)))))
 
 -- | Parse one entry of a nominal-construction-sugar field list (#809): either 'name = term', or a
 -- bare 'name' abbreviating 'name = unit' (the bareword unit-field shorthand). Shared by the record
@@ -1040,12 +1125,16 @@ wrapTerm = define "wrapTerm" $
 -- later, against the schema graph, in the packaging pass).
 sugarField :: TypedTermDefinition (Parser Field)
 sugarField = define "sugarField" $
-  doc "Parse a sugar field: 'name = term', or a bare 'name' abbreviating 'name = unit' (#809)" $
-  P.bind @@ (asTerm name) @@ ("fname" ~>
-    P.alt
-      @@ (P.bind @@ (termKeyword @@ string "=") @@ (constant $
-            P.map @@ ("t" ~> Core.field (var "fname") (var "t")) @@ (P.lazy @@ (constant $ asTerm term))))
-      @@ (P.pure @@ Core.field (var "fname") Core.termUnit))
+  doc "Parse a sugar field: 'name = term' (any field name, #857), or a bare non-reserved 'name' abbreviating 'name = unit' (#809)" $
+  P.alt
+    @@ (P.bind @@ labelAndEquals @@ ("fname" ~>
+          P.map @@ ("t" ~> Core.field (var "fname") (var "t")) @@ (P.lazy @@ (constant $ asTerm term))))
+    @@ (P.map @@ ("fname" ~> Core.field (var "fname") Core.termUnit) @@ asTerm name)
+  where
+    -- A bare unit field keeps the reserved-word guard, so 'Name{none}' still falls through to the wrap
+    -- reading in 'braceConstruct'; only a labeled field ('label = term') may use a reserved word bare.
+    labelAndEquals = P.try @@ (P.bind @@ fieldName @@ ("fname" ~>
+      P.bind @@ (termKeyword @@ string "=") @@ (constant $ P.pure @@ var "fname")))
 
 -- | Parse the nominal CONSTRUCTION sugar (#809): a type name IMMEDIATELY followed by '{' ... '}'
 -- (no intervening whitespace -- see 'rawName'), dropping the 'record('/'inject('/'wrap(' keyword
@@ -1070,7 +1159,7 @@ braceConstruct = define "braceConstruct" $
       P.bind @@ whitespace @@ (constant $    -- resume lexeme-style content parsing
         P.choice @@ list [
           -- field list ⇒ record (⇒ possibly injection, corrected later)
-          P.try @@ (P.bind @@ (P.sepBy @@ (asTerm sugarField) @@ (termKeyword @@ string ",")) @@ ("flds" ~>
+          P.try @@ (P.bind @@ (sepEndBy @@ (asTerm sugarField) @@ (termKeyword @@ string ",")) @@ ("flds" ~>
             P.bind @@ (termKeyword @@ string "}") @@ (constant $
               P.pure @@ Core.termRecord (Core.record (var "tname") (var "flds"))))),
           -- single non-field term ⇒ wrap
@@ -1087,18 +1176,42 @@ braceConstruct = define "braceConstruct" $
 -- directly, with no later correction pass.
 bracketEliminate :: TypedTermDefinition (Parser Term)
 bracketEliminate = define "bracketEliminate" $
-  doc "Parse nominal elimination sugar: 'Name[field]' (projection) or 'Name[]' (unwrap) (#809)" $
+  doc "Parse nominal elimination sugar: 'Name[field]' or 'Name/field' (projection), or 'Name[]' (unwrap) (#809, #857)" $
   P.bind @@ (asTerm rawName) @@ ("tname" ~>
-    P.bind @@ (P.char @@ int32 91) @@ (constant $    -- '[', raw (must abut the name)
+    P.alt @@ slashPath @@
+    (P.bind @@ (P.char @@ int32 91) @@ (constant $    -- '[', raw (must abut the name)
       P.bind @@ whitespace @@ (constant $
         P.choice @@ list [
           -- '[]' ⇒ unwrap
           P.bind @@ (termKeyword @@ string "]") @@ (constant $
             P.pure @@ Core.termUnwrap (var "tname")),
-          -- '[' name ']' ⇒ projection
-          P.bind @@ (asTerm name) @@ ("fname" ~>
+          -- '[' name ']' ⇒ projection; the field may be a reserved word (#857)
+          P.bind @@ fieldName @@ ("fname" ~>
             P.bind @@ (termKeyword @@ string "]") @@ (constant $
-              P.pure @@ Core.termProject (Core.projection (var "tname") (var "fname"))))])))
+              P.pure @@ Core.termProject (Core.projection (var "tname") (var "fname"))))]))))
+  where
+    -- #857 R13: 'Name/field', every token abutting, or 'Name/' (postfix slash) for unwrap, so 'Length/ x' needs
+    -- its space ('Length/x' projects field x). A chained path 'Name/f1/f2' needs each later step's type name from
+    -- the schema; until that resolution pass exists, a chain is rejected with a clear error.
+    -- The path applies only when the name's local part is capitalized, i.e. names a type (#857 D2): default
+    -- validation forbids capitalized variable names, so 'a/b' is left to the division operator.
+    slashPath = Logic.ifElse (startsUpper (Optionals.withDefault (string "")
+          (Lists.last (Strings.splitOn (string ".") (Core.unName (var "tname"))))))
+      (P.bind @@ (P.char @@ int32 47) @@ (constant $    -- '/'
+        P.alt @@ slashField @@
+          (P.bind @@ P.markTokenEnd @@ (constant $
+            P.bind @@ whitespace @@ (constant $
+              P.pure @@ Core.termUnwrap (var "tname"))))))
+      (P.fail @@ string "a projection path 'Name/field' needs a capitalized type name")
+    startsUpper str = Optionals.match (Lists.head (Strings.toList str)) false ("c" ~> Chars.isUpper (var "c"))
+    slashField =
+      P.bind @@ rawFieldName @@ ("fname" ~>
+        P.bind @@ (P.optional @@ (P.char @@ int32 47)) @@ ("more" ~>
+          Optionals.match (var "more")
+            (P.bind @@ P.markTokenEnd @@ (constant $
+              P.bind @@ whitespace @@ (constant $
+                P.pure @@ Core.termProject (Core.projection (var "tname") (var "fname")))))
+            (constant $ P.fail @@ string "chained projection paths (Name/f1/f2) are not supported yet (#857 R13)")))
 
 -- | Parse a braced '{' ... '}' construct that is either a set or a map (syntax.md #3: "nonempty
 -- braces are a map exactly when entries contain a top-level '='"), with one token of lookahead
@@ -1166,6 +1279,8 @@ atomicTerm = define "atomicTerm" $
     P.try @@ (asTerm letTerm),
     asTerm listTerm,
     P.map @@ ("l" ~> Core.termLiteral (var "l")) @@ (asTerm literalLit),
+    P.try @@ mapLiteral,
+    P.try @@ setLiteral,
     asTerm braceContent,
     P.try @@ (asTerm optionalTerm),
     P.try @@ (asTerm projectTerm),
@@ -1185,11 +1300,29 @@ atomicTerm = define "atomicTerm" $
     P.try @@ (asTerm bracketEliminate),
     P.map @@ ("n" ~> Core.termVariable (var "n")) @@ (asTerm name)]
   where
+    -- #857 R7: headed collection literals 'map{k = v, ...}' and 'set{x, ...}' (a space before '{' is
+    -- optional); 'map{}' and 'set{}' are the empty forms. The headless '{...}' and '{=}' stay accepted.
+    mapLiteral =
+      P.bind @@ (termKeyword @@ string "map") @@ (constant $
+        P.bind @@ (termKeyword @@ string "{") @@ (constant $
+          P.bind @@ (sepEndBy @@ mapEntry @@ (termKeyword @@ string ",")) @@ ("entries" ~>
+            P.bind @@ (termKeyword @@ string "}") @@ (constant $
+              P.pure @@ Core.termMap (Maps.fromList (var "entries"))))))
+    mapEntry =
+      P.bind @@ (P.lazy @@ (constant $ asTerm term)) @@ ("k" ~>
+        P.bind @@ (termKeyword @@ string "=") @@ (constant $
+          P.map @@ ("v" ~> pair (var "k") (var "v")) @@ (P.lazy @@ (constant $ asTerm term))))
+    setLiteral =
+      P.bind @@ (termKeyword @@ string "set") @@ (constant $
+        P.bind @@ (termKeyword @@ string "{") @@ (constant $
+          P.bind @@ (sepEndBy @@ (P.lazy @@ (constant $ asTerm term)) @@ (termKeyword @@ string ",")) @@ ("els" ~>
+            P.bind @@ (termKeyword @@ string "}") @@ (constant $
+              P.pure @@ Core.termSet (Sets.fromList (var "els"))))))
     -- 'Λa,b.body' desugars to the same nested-type-lambda chain as 'Λa.Λb.body' (#711, same
     -- multi-binder treatment as λ/forall/∀).
     typeLambdaTermParser =
-      P.bind @@ (lexeme @@ (P.char @@ int32 923)) @@ (constant $    -- 'Λ'
-        P.bind @@ (P.sepBy1 @@ (asTerm binderName) @@ (lexeme @@ (P.char @@ int32 44))) @@ ("vs" ~>    -- ','
+      P.bind @@ (symbolOrAscii 923 "/\\") @@ (constant $    -- 'Λ', or ASCII '/' backslash
+        P.bind @@ (sepEndBy1 @@ (asTerm binderName) @@ (lexeme @@ (P.char @@ int32 44))) @@ ("vs" ~>    -- ','
           P.bind @@ (lexeme @@ (P.char @@ int32 46)) @@ (constant $    -- '.'
             P.map @@ ("body" ~>
                 Lists.foldl
@@ -1467,7 +1600,7 @@ parseTerm = define "parseTerm" $
 typeFieldsBlock :: TypedTerm (Parser [FieldType])
 typeFieldsBlock =
   P.bind @@ (typeFieldsPunct @@ string "{") @@ (constant $
-    P.bind @@ (P.sepBy @@ typeFieldParser @@ (typeFieldsPunct @@ string ",")) @@ ("flds" ~>
+    P.bind @@ (sepEndBy @@ typeFieldParser @@ (typeFieldsPunct @@ string ",")) @@ ("flds" ~>
       P.bind @@ (typeFieldsPunct @@ string "}") @@ (constant $
         P.pure @@ var "flds")))
   where
@@ -1494,7 +1627,7 @@ typeFieldsBlock =
         (Core.termMap (Maps.fromList (list [pair (Core.termVariable (Core.name $ string "description")) (Core.termLiteral $ Core.literalString (var "d"))])))))
     typeFieldParser =
       P.bind @@ fieldDocComment @@ ("mdesc" ~>
-        P.bind @@ (asTerm name) @@ ("fname" ~>
+        P.bind @@ fieldName @@ ("fname" ~>
           P.bind @@ (typeFieldsPunct @@ string ":") @@ (constant $
             P.map @@ ("t" ~> Core.fieldType (var "fname") (withDescription @@ var "mdesc" @@ var "t")) @@ (P.lazy @@ (constant $ asTerm type_)))))
 
@@ -1521,31 +1654,34 @@ typeAtom = define "typeAtom" $
     parenOrPairType,
     P.map @@ ("n" ~> Core.typeVariable (var "n")) @@ (asTerm name)]))
   where
-    effectT = P.bind @@ (typeKeyword @@ string "effect") @@ (constant $ P.map @@ ("t" ~> Core.typeEffect (var "t")) @@ angleType)
-    listT = P.bind @@ (typeKeyword @@ string "list") @@ (constant $ P.map @@ ("t" ~> Core.typeList (var "t")) @@ angleType)
-    optionalT = P.bind @@ (typeKeyword @@ string "optional") @@ (constant $ P.map @@ ("t" ~> Core.typeOptional (var "t")) @@ angleType)
-    setT = P.bind @@ (typeKeyword @@ string "set") @@ (constant $ P.map @@ ("t" ~> Core.typeSet (var "t")) @@ angleType)
-    eitherT = P.bind @@ (typeKeyword @@ string "either") @@ (constant $
-      P.bind @@ (typeKeyword @@ string "<") @@ (constant $
-        P.bind @@ (P.lazy @@ (constant $ asTerm type_)) @@ ("l" ~>
-          P.bind @@ (typeKeyword @@ string ",") @@ (constant $
-            P.bind @@ (P.lazy @@ (constant $ asTerm type_)) @@ ("r" ~>
-              P.bind @@ (typeKeyword @@ string ">") @@ (constant $
-                P.pure @@ Core.typeEither (Core.eitherType (var "l") (var "r"))))))))
-    mapT = P.bind @@ (typeKeyword @@ string "map") @@ (constant $
-      P.bind @@ (typeKeyword @@ string "<") @@ (constant $
-        P.bind @@ (P.lazy @@ (constant $ asTerm type_)) @@ ("k" ~>
-          P.bind @@ (typeKeyword @@ string ",") @@ (constant $
-            P.bind @@ (P.lazy @@ (constant $ asTerm type_)) @@ ("v" ~>
-              P.bind @@ (typeKeyword @@ string ">") @@ (constant $
-                P.pure @@ Core.typeMap (Core.mapType (var "k") (var "v"))))))))
+    -- #857: each type constructor keyword takes its arguments either in angle brackets (the old form,
+    -- 'list<T>', 'map<K, V>') or by juxtaposition at postfix level ('list T', 'map K V').
+    typeArg = P.lazy @@ (constant $ asTerm postfixType)
+    unaryT kw build = P.bind @@ (typeKeyword @@ string kw) @@ (constant $
+      P.map @@ ("t" ~> build (var "t")) @@ (P.alt @@ angleType @@ typeArg))
+    effectT = unaryT "effect" Core.typeEffect
+    listT = unaryT "list" Core.typeList
+    optionalT = unaryT "optional" Core.typeOptional
+    setT = unaryT "set" Core.typeSet
+    binaryT kw build = P.bind @@ (typeKeyword @@ string kw) @@ (constant $
+      P.alt
+        @@ (P.bind @@ (typeKeyword @@ string "<") @@ (constant $
+              P.bind @@ (P.lazy @@ (constant $ asTerm type_)) @@ ("a" ~>
+                P.bind @@ (typeKeyword @@ string ",") @@ (constant $
+                  P.bind @@ (P.lazy @@ (constant $ asTerm type_)) @@ ("b" ~>
+                    P.bind @@ (typeKeyword @@ string ">") @@ (constant $
+                      P.pure @@ build (var "a") (var "b")))))))
+        @@ (P.bind @@ typeArg @@ ("a" ~>
+              P.map @@ ("b" ~> build (var "a") (var "b")) @@ typeArg)))
+    eitherT = binaryT "either" (\l r -> Core.typeEither (Core.eitherType l r))
+    mapT = binaryT "map" (\k v -> Core.typeMap (Core.mapType k v))
     -- 'forall a, b, c. T' desugars to the same nested Type.forall chain as 'forall a. forall b.
     -- forall c. T' (#711, consistent with typeScheme's '∀x,y,z.' multi-binder form); the AST is
     -- unchanged, only the surface syntax gains a comma-separated binder list. The left-fold over
     -- REVERSED binders mirrors 'typeSchemeToFType's identical nested-forall construction
     -- (Scoping.hs), so the leftmost binder ends up outermost.
     forallT = P.bind @@ (typeKeyword @@ string "forall") @@ (constant $
-      P.bind @@ (P.sepBy1 @@ (asTerm binderName) @@ (typeKeyword @@ string ",")) @@ ("vs" ~>
+      P.bind @@ (sepEndBy1 @@ (asTerm binderName) @@ (typeKeyword @@ string ",")) @@ ("vs" ~>
         P.bind @@ (typeKeyword @@ string ".") @@ (constant $
           P.map @@ ("body" ~>
               Lists.foldl
@@ -1555,11 +1691,16 @@ typeAtom = define "typeAtom" $
             (P.lazy @@ (constant $ asTerm type_)))))
     recordT = P.bind @@ (typeKeyword @@ string "record") @@ (constant $ P.map @@ ("flds" ~> Core.typeRecord (var "flds")) @@ typeFieldsBlock)
     unionT = P.bind @@ (typeKeyword @@ string "union") @@ (constant $ P.map @@ ("flds" ~> Core.typeUnion (var "flds")) @@ typeFieldsBlock)
+    -- #857: 'wrap(T)' (old) or 'wrap T'. The parenthesized form is tried first so that a following
+    -- '@' annotation still applies to the wrap type, as before.
     wrapT = P.bind @@ (typeKeyword @@ string "wrap") @@ (constant $
-      P.bind @@ (typeKeyword @@ string "(") @@ (constant $
-        P.bind @@ (P.lazy @@ (constant $ asTerm type_)) @@ ("t" ~>
-          P.bind @@ (typeKeyword @@ string ")") @@ (constant $
-            P.pure @@ Core.typeWrap (var "t")))))
+      P.map @@ ("t" ~> Core.typeWrap (var "t")) @@
+        (P.alt
+          @@ (P.try @@ (P.bind @@ (typeKeyword @@ string "(") @@ (constant $
+                P.bind @@ (P.lazy @@ (constant $ asTerm type_)) @@ ("t" ~>
+                  P.bind @@ (typeKeyword @@ string ")") @@ (constant $
+                    P.pure @@ var "t")))))
+          @@ typeArg))
     parenOrPairType = P.bind @@ (typeKeyword @@ string "(") @@ (constant $
       P.bind @@ (P.lazy @@ (constant $ asTerm type_)) @@ ("t1" ~>
         P.alt
@@ -1610,7 +1751,7 @@ typeFunctionLevel = define "typeFunction" $
   doc "Parse a function type: application-level type, optionally followed by '→' and a recursive right side" $
   P.bind @@ typeApplicationLevel @@ ("dom" ~>
     P.alt
-      @@ (P.bind @@ (lexeme @@ (P.char @@ int32 8594)) @@ (constant $    -- '→'
+      @@ (P.bind @@ (symbolOrAscii 8594 "->") @@ (constant $    -- '→' or '->'
             P.map @@ ("cod" ~> mkFunctionType @@ var "dom" @@ var "cod") @@
               (P.lazy @@ (constant $ asTerm typeFunctionLevel))))
       @@ (P.pure @@ var "dom"))
@@ -1618,16 +1759,24 @@ typeFunctionLevel = define "typeFunction" $
     mkFunctionType = "d" ~> "c" ~>
       Positions.annotateTypeApplicationSpan @@ var "d" @@ var "c" @@ Core.typeFunction (Core.functionType (var "d") (var "c"))
 
--- | Parse a type application suffix on a term: '⟨' type '⟩'. Exposed separately from
+-- | Parse a type application suffix on a term: '⟨' type '⟩', or ASCII 'f.<T>'. Exposed separately from
 -- 'postfixTerm' since the application-term postfix loop needs to try this alongside '@'
 -- annotation at the same precedence level.
 typeApplicationSuffix :: TypedTermDefinition (Parser Type)
 typeApplicationSuffix = define "typeApplicationSuffix" $
-  doc "Parse a term-level type-application suffix: '⟨' type '⟩'" $
-  P.bind @@ (lexeme @@ (P.char @@ int32 10216)) @@ (constant $    -- '⟨'
-    P.bind @@ (P.lazy @@ (constant $ asTerm type_)) @@ ("t" ~>
-      P.bind @@ (lexeme @@ (P.char @@ int32 10217)) @@ (constant $    -- '⟩'
-        P.pure @@ var "t")))
+  doc "Parse a term-level type-application suffix: '⟨' type '⟩', or its ASCII form '.<' type '>' abutting the term (#857)" $
+  P.alt
+    @@ (P.bind @@ (lexeme @@ (P.char @@ int32 10216)) @@ (constant $    -- '⟨'
+          P.bind @@ (P.lazy @@ (constant $ asTerm type_)) @@ ("t" ~>
+            P.bind @@ (lexeme @@ (P.char @@ int32 10217)) @@ (constant $    -- '⟩'
+              P.pure @@ var "t"))))
+    -- ASCII form (#857 D2, Java style): '.<' abutting the term. No term or type begins with '<', and '.' has no
+    -- other meaning after a term, so '<' and '>' are always comparison operators.
+    @@ (P.try @@ (P.bind @@ abutting @@ (constant $
+          P.bind @@ (lexeme @@ (P.string_ @@ string ".<")) @@ (constant $
+            P.bind @@ (P.lazy @@ (constant $ asTerm type_)) @@ ("t" ~>
+              P.bind @@ (lexeme @@ (P.char @@ int32 62)) @@ (constant $    -- '>'
+                P.pure @@ var "t"))))))
 
 -- | Parse an '@' annotation suffix (shared by terms and types): '@' term. The payload is parsed
 -- at the tightest (postfix) level, per syntax.md #3's note that larger payloads must be
@@ -1689,6 +1838,57 @@ constraint = define "constraint" $
   P.bind @@ (asTerm name) @@ ("cls" ~>
     P.map @@ ("v" ~> pair (var "cls") (var "v")) @@ (asTerm name))
 
+-- | The keyword introducing a trailing constraint clause (#857 D4), e.g. '∀x. x → x → boolean where equality x'.
+-- Kept in one place so the spelling can be switched (e.g. to 'with') without touching the grammar.
+constraintClauseKeyword :: String
+constraintClauseKeyword = "where"
+
+-- | Parse an optional trailing constraint clause (#857 D4): the constraint-clause keyword followed by
+-- 'className typeVariable' constraints separated by commas (a trailing comma is allowed). Yields the empty
+-- list when there is no clause. The header form '(constraints) ⇒' stays accepted alongside it.
+trailingConstraints :: TypedTerm (Parser [(Name, Name)])
+trailingConstraints = P.alt
+  @@ (P.bind @@ (termKeyword @@ string constraintClauseKeyword) @@ (constant $
+        sepEndBy1 @@ (asTerm constraint) @@ (termKeyword @@ string ",")))
+  @@ (P.pure @@ list ([] :: [TypedTerm (Name, Name)]))
+
+-- | Succeed with the given value iff every trailing constraint names a type variable bound by the header;
+-- otherwise fail, rather than silently dropping the constraint.
+checkConstraintVars :: TypedTerm ([Name] -> [(Name, Name)] -> a -> Parser a)
+checkConstraintVars = "vars" ~> "cs" ~> "x" ~>
+  Logic.ifElse (Lists.isEmpty (Lists.filter
+      ("p" ~> Logic.not (Sets.member (Pairs.second (var "p")) (Sets.fromList (var "vars")))) (var "cs")))
+    (P.pure @@ var "x")
+    (P.fail @@ (Strings.concat2 (string constraintClauseKeyword)
+      (string " clause constrains a type variable not bound by the signature's header")))
+
+-- | Add trailing constraints (#857 D4) to a term signature's type parameters.
+withSignatureConstraints :: TypedTerm ([(Name, Name)] -> TermSignature -> TermSignature)
+withSignatureConstraints = "cs" ~> "sig" ~> Typing.termSignature
+  (Lists.map ("tp" ~> Typing.typeParameter (Typing.typeParameterName (var "tp"))
+      (Lists.concat2 (Typing.typeParameterConstraints (var "tp"))
+        (Lists.map ("p" ~> Core.typeClassConstraintSimple (Pairs.first (var "p")))
+          (Lists.filter ("p" ~> Equality.equal (Pairs.second (var "p")) (Typing.typeParameterName (var "tp")))
+            (var "cs")))))
+    (Typing.termSignatureTypeParameters (var "sig")))
+  (Typing.termSignatureParameters (var "sig"))
+  (Typing.termSignatureResult (var "sig"))
+
+-- | Add trailing constraints (#857 D4) to a type scheme's constraint map, merging classes per variable.
+withSchemeConstraints :: TypedTerm ([(Name, Name)] -> TypeScheme -> TypeScheme)
+withSchemeConstraints = "cs" ~> "ts" ~> Core.typeScheme
+  (Core.typeSchemeVariables (var "ts"))
+  (Core.typeSchemeBody (var "ts"))
+  (Lists.foldl ("m" ~> "p" ~>
+      Maps.insert (Pairs.second (var "p"))
+        (Core.typeVariableConstraints (Sets.insert (Core.typeClassConstraintSimple (Pairs.first (var "p")))
+          (Optionals.match (Maps.lookup (Pairs.second (var "p")) (var "m"))
+            (Sets.empty :: TypedTerm (S.Set TypeClassConstraint))
+            ("c" ~> Core.typeVariableConstraintsClasses (var "c")))))
+        (var "m"))
+    (Core.typeSchemeConstraints (var "ts"))
+    (var "cs"))
+
 -- | Parse a typeScheme: '∀' [binderName (',' binderName)*] '.' [schemeConstraints '⇒'] type, or
 -- (when there are no type variables) a bare type with no '∀.' header at all -- mirroring
 -- 'termSignature's identical convention (#711): a monomorphic type definition prints without the
@@ -1696,27 +1896,30 @@ constraint = define "constraint" $
 typeScheme :: TypedTermDefinition (Parser TypeScheme)
 typeScheme = define "typeScheme" $
   doc "Parse a type scheme: '∀' [binderName (',' binderName)*] '.' [constraints '⇒'] type, or a bare type with no '∀.' header when there are no type variables" $
-  P.alt
-    @@ (P.bind @@ (lexeme @@ (P.char @@ int32 8704)) @@ (constant $    -- '∀'
-          P.bind @@ (P.sepBy @@ (asTerm binderName) @@ (lexeme @@ (P.char @@ int32 44))) @@ ("vars" ~>    -- ','
-            P.bind @@ (lexeme @@ (P.char @@ int32 46)) @@ (constant $    -- '.'
-              -- constraintsBlock and a parenthesized function-type body share a leading '(':
-              -- wrap in 'try' so a failed constraints-block attempt (e.g. '(a → c) → ...', not a
-              -- constraint list) rewinds cleanly instead of hard-failing the whole typeScheme (#711).
-              P.bind @@ (P.optional @@ (P.try @@ constraintsBlock)) @@ ("mcs" ~>
-                P.map @@ ("body" ~> Core.typeScheme (var "vars") (var "body")
-                    (Maps.fromList (Lists.map (asTerm toConstraintsEntry) (Optionals.withDefault (list ([] :: [TypedTerm (Name, Name)])) (var "mcs"))))) @@
-                  (P.map @@ ("typ" ~> Positions.stripTypeSpans @@ var "typ") @@ (P.lazy @@ (constant $ asTerm type_))))))))
-    -- No '∀' at all: a monomorphic scheme, equivalent to the '∀' branch with no variables and no
-    -- constraints.
-    @@ (P.map @@ ("body" ~> Core.typeScheme (list ([] :: [TypedTerm Name])) (var "body") (Maps.empty :: TypedTerm (M.Map Name TypeVariableConstraints))) @@
-          (P.map @@ ("typ" ~> Positions.stripTypeSpans @@ var "typ") @@ (P.lazy @@ (constant $ asTerm type_))))
+  P.bind @@ (
+    P.alt
+      @@ (P.bind @@ (lexeme @@ (P.char @@ int32 8704)) @@ (constant $    -- '∀'
+            P.bind @@ (sepEndBy @@ (asTerm binderName) @@ (lexeme @@ (P.char @@ int32 44))) @@ ("vars" ~>    -- ','
+              P.bind @@ (lexeme @@ (P.char @@ int32 46)) @@ (constant $    -- '.'
+                -- constraintsBlock and a parenthesized function-type body share a leading '(':
+                -- wrap in 'try' so a failed constraints-block attempt (e.g. '(a → c) → ...', not a
+                -- constraint list) rewinds cleanly instead of hard-failing the whole typeScheme (#711).
+                P.bind @@ (P.optional @@ (P.try @@ constraintsBlock)) @@ ("mcs" ~>
+                  P.map @@ ("body" ~> Core.typeScheme (var "vars") (var "body")
+                      (Maps.fromList (Lists.map (asTerm toConstraintsEntry) (Optionals.withDefault (list ([] :: [TypedTerm (Name, Name)])) (var "mcs"))))) @@
+                    (P.map @@ ("typ" ~> Positions.stripTypeSpans @@ var "typ") @@ (P.lazy @@ (constant $ asTerm type_))))))))
+      -- No '∀' at all: a monomorphic scheme, equivalent to the '∀' branch with no variables and no
+      -- constraints.
+      @@ (P.map @@ ("body" ~> Core.typeScheme (list ([] :: [TypedTerm Name])) (var "body") (Maps.empty :: TypedTerm (M.Map Name TypeVariableConstraints))) @@
+            (P.map @@ ("typ" ~> Positions.stripTypeSpans @@ var "typ") @@ (P.lazy @@ (constant $ asTerm type_)))))
+  @@ ("sig0" ~> P.bind @@ trailingConstraints @@ ("wcs" ~>
+    checkConstraintVars @@ (Core.typeSchemeVariables (var "sig0")) @@ var "wcs" @@ (withSchemeConstraints @@ var "wcs" @@ var "sig0")))
   where
     constraintsBlock =
       P.bind @@ (termKeyword @@ string "(") @@ (constant $
-        P.bind @@ (P.sepBy1 @@ (asTerm constraint) @@ (termKeyword @@ string ",")) @@ ("cs" ~>
+        P.bind @@ (sepEndBy1 @@ (asTerm constraint) @@ (termKeyword @@ string ",")) @@ ("cs" ~>
           P.bind @@ (termKeyword @@ string ")") @@ (constant $
-            P.bind @@ (lexeme @@ (P.char @@ int32 8658)) @@ (constant $    -- '⇒'
+            P.bind @@ (symbolOrAscii 8658 "=>") @@ (constant $    -- '⇒' or '=>'
               P.pure @@ var "cs"))))
     -- Group constraints by type variable: multiple (class, var) pairs sharing a var collapse
     -- into one TypeVariableConstraints with a multi-element classes set.
@@ -1750,7 +1953,7 @@ termSignatureArrowChain = define "termSignatureArrowChain" $
   doc "Parse the arrow chain of a term signature, gathering (isLazy, type) parameter pairs alongside the final result type" $
   P.bind @@ (asTerm lazyTypeApplicationLevel) @@ ("dom" ~>
     P.alt
-      @@ (P.bind @@ (lexeme @@ (P.char @@ int32 8594)) @@ (constant $    -- '→'
+      @@ (P.bind @@ (symbolOrAscii 8594 "->") @@ (constant $    -- '→' or '->'
             P.map @@ ("rest" ~> pair
                 (Lists.cons (var "dom") (Pairs.first (var "rest" :: TypedTerm ([(Bool, Type)], Type))))
                 (Pairs.second (var "rest"))) @@
@@ -1767,19 +1970,22 @@ termSignatureArrowChain = define "termSignatureArrowChain" $
 termSignature :: TypedTermDefinition (Parser TermSignature)
 termSignature = define "termSignature" $
   doc "Parse a term signature: either '∀' [binderName (',' binderName)*] '.' [constraints '⇒'] arrow chain, or (when there are no type variables) a bare arrow chain with no '∀.' header at all" $
-  P.alt
-    @@ (P.bind @@ (lexeme @@ (P.char @@ int32 8704)) @@ (constant $    -- '∀'
-          P.bind @@ (P.sepBy @@ (asTerm binderName) @@ (lexeme @@ (P.char @@ int32 44))) @@ ("vars" ~>    -- ','
-            P.bind @@ (lexeme @@ (P.char @@ int32 46)) @@ (constant $    -- '.'
-              -- 'try' needed here for the same reason as typeScheme's header (#711): a
-              -- constraints block and a parenthesized parameter type (e.g. bimap's
-              -- '(a → c) → ...') share a leading '(', so a failed constraints-block attempt
-              -- must rewind, not hard-fail.
-              P.bind @@ (P.optional @@ (P.try @@ constraintsBlock)) @@ ("mcs" ~>
-                sigFromVarsAndConstraints @@ var "vars" @@ var "mcs")))))
-    -- No '∀' at all: a monomorphic signature, printed without the superfluous header (#711).
-    -- Equivalent to the '∀' branch with no variables and no constraints.
-    @@ (sigFromVarsAndConstraints @@ (list ([] :: [TypedTerm Name])) @@ Phantoms.nothing)
+  P.bind @@ (
+    P.alt
+      @@ (P.bind @@ schemeHeaderKeyword @@ (constant $    -- '∀', or ASCII 'forall' in scheme position (#857)
+            P.bind @@ (sepEndBy @@ (asTerm binderName) @@ (lexeme @@ (P.char @@ int32 44))) @@ ("vars" ~>    -- ','
+              P.bind @@ (lexeme @@ (P.char @@ int32 46)) @@ (constant $    -- '.'
+                -- 'try' needed here for the same reason as typeScheme's header (#711): a
+                -- constraints block and a parenthesized parameter type (e.g. bimap's
+                -- '(a → c) → ...') share a leading '(', so a failed constraints-block attempt
+                -- must rewind, not hard-fail.
+                P.bind @@ (P.optional @@ (P.try @@ constraintsBlock)) @@ ("mcs" ~>
+                  sigFromVarsAndConstraints @@ var "vars" @@ var "mcs")))))
+      -- No '∀' at all: a monomorphic signature, printed without the superfluous header (#711).
+      -- Equivalent to the '∀' branch with no variables and no constraints.
+      @@ (sigFromVarsAndConstraints @@ (list ([] :: [TypedTerm Name])) @@ Phantoms.nothing))
+  @@ ("sig0" ~> P.bind @@ trailingConstraints @@ ("wcs" ~>
+    checkConstraintVars @@ (Lists.map ("tp" ~> Typing.typeParameterName (var "tp")) (Typing.termSignatureTypeParameters (var "sig0"))) @@ var "wcs" @@ (withSignatureConstraints @@ var "wcs" @@ var "sig0")))
   where
     sigFromVarsAndConstraints = "vars" ~> "mcs" ~>
       "typeParams" <~ Lists.map
@@ -1818,9 +2024,9 @@ termSignature = define "termSignature" $
         (asTerm termSignatureArrowChain)
     constraintsBlock =
       P.bind @@ (termKeyword @@ string "(") @@ (constant $
-        P.bind @@ (P.sepBy1 @@ (asTerm constraint) @@ (termKeyword @@ string ",")) @@ ("cs" ~>
+        P.bind @@ (sepEndBy1 @@ (asTerm constraint) @@ (termKeyword @@ string ",")) @@ ("cs" ~>
           P.bind @@ (termKeyword @@ string ")") @@ (constant $
-            P.bind @@ (lexeme @@ (P.char @@ int32 8658)) @@ (constant $    -- '⇒'
+            P.bind @@ (symbolOrAscii 8658 "=>") @@ (constant $    -- '⇒' or '=>'
               P.pure @@ var "cs"))))
     -- Map each type variable to its constraints, keyed by variable name. Mirrors typeScheme's own
     -- toConstraintsEntry/Maps.fromList pattern exactly, including its pre-existing limitation:
@@ -1829,7 +2035,9 @@ termSignature = define "termSignature" $
     toTypeParamConstraintsEntry = "p" ~> pair (Pairs.second (var "p"))
       (list [Core.typeClassConstraintSimple (Pairs.first (var "p"))])
 
--- | Parse a primitive's signature: '[∀vars.[constraints⇒]] (name1: [lazy] type1, ...) : resultType'
+-- | Parse a primitive's signature, in either of two forms. The curried form (#857 D3) is
+-- ': [∀vars.[constraints⇒]] (name1: [lazy] type1) → [lazy] type2 → ... → resultType', where each parameter
+-- may be named or not. The #837 form, still accepted, is '[∀vars.[constraints⇒]] (name1: [lazy] type1, ...) : resultType'
 -- (#837 card 87, option A) -- a NAMED, parenthesized parameter list and an explicit result type,
 -- rather than termSignature's bare arrow chain (which can only synthesize positional arg0/arg1
 -- names). The header (type variables/constraints) parsing is identical to termSignature's; only
@@ -1838,30 +2046,88 @@ termSignature = define "termSignature" $
 -- (attachPrimitiveSignatureDocs in Parse/Packaging.hs fills them in afterward, by name/position).
 primitiveSignature :: TypedTermDefinition (Parser TermSignature)
 primitiveSignature = define "primitiveSignature" $
-  doc "Parse a primitive signature: ['∀' vars '.' [constraints '⇒']] '(' [name ':' ['lazy'] type (',' ...)] ')' ':' resultType (#837)" $
-  P.alt
-    @@ (P.bind @@ (lexeme @@ (P.char @@ int32 8704)) @@ (constant $    -- '∀'
-          P.bind @@ (P.sepBy @@ (asTerm binderName) @@ (lexeme @@ (P.char @@ int32 44))) @@ ("vars" ~>    -- ','
-            P.bind @@ (lexeme @@ (P.char @@ int32 46)) @@ (constant $    -- '.'
-              P.bind @@ (P.optional @@ (P.try @@ constraintsBlock)) @@ ("mcs" ~>
-                sigFromVarsAndConstraints @@ var "vars" @@ var "mcs")))))
-    @@ (sigFromVarsAndConstraints @@ (list ([] :: [TypedTerm Name])) @@ Phantoms.nothing)
+  doc "Parse a primitive signature: ['∀' vars '.' [constraints '⇒']] '(' [name ':' ['lazy'] type (',' ...)] ')' ':' resultType (#837), or ':' ['∀' vars '.' [constraints '⇒']] followed by an arrow chain of named '(name: type)' or unnamed parameter types ending in the result type (#857), with an optional trailing 'where' clause" $
+  -- The #837 form is tried first; the curried form (#857 D3) is introduced by ':' after the primitive's name.
+  P.bind @@ (
+    P.alt
+      @@ (P.try @@ withHeader parenthesizedParams)
+      @@ (P.bind @@ (termKeyword @@ string ":") @@ (constant $ withHeader curriedParams)))
+  @@ ("sig0" ~> P.bind @@ trailingConstraints @@ ("wcs" ~>
+    checkConstraintVars @@ (Lists.map ("tp" ~> Typing.typeParameterName (var "tp")) (Typing.termSignatureTypeParameters (var "sig0"))) @@ var "wcs" @@ (withSignatureConstraints @@ var "wcs" @@ var "sig0")))
   where
-    sigFromVarsAndConstraints = "vars" ~> "mcs" ~>
+    -- The optional '∀vars. [constraints ⇒]' header, followed by the given value-parameter grammar.
+    withHeader :: TypedTerm (Parser ([Parameter], Type)) -> TypedTerm (Parser TermSignature)
+    withHeader valueParams = P.alt
+      @@ (P.bind @@ schemeHeaderKeyword @@ (constant $    -- '∀', or ASCII 'forall' in scheme position (#857)
+            P.bind @@ (sepEndBy @@ (asTerm binderName) @@ (lexeme @@ (P.char @@ int32 44))) @@ ("vars" ~>    -- ','
+              P.bind @@ (lexeme @@ (P.char @@ int32 46)) @@ (constant $    -- '.'
+                P.bind @@ (P.optional @@ (P.try @@ constraintsBlock)) @@ ("mcs" ~>
+                  sigFromVarsAndConstraints valueParams @@ var "vars" @@ var "mcs")))))
+      @@ (sigFromVarsAndConstraints valueParams @@ (list ([] :: [TypedTerm Name])) @@ Phantoms.nothing)
+    sigFromVarsAndConstraints :: TypedTerm (Parser ([Parameter], Type))
+      -> TypedTerm ([Name] -> Maybe [(Name, Name)] -> Parser TermSignature)
+    sigFromVarsAndConstraints valueParams = "vars" ~> "mcs" ~>
       "typeParams" <~ Lists.map
         ("v" ~> Typing.typeParameter (var "v")
           (Optionals.withDefault (list ([] :: [TypedTerm TypeClassConstraint]))
             (Maps.lookup (var "v" :: TypedTerm Name)
               (Maps.fromList (Lists.map (asTerm toTypeParamConstraintsEntry) (Optionals.withDefault (list ([] :: [TypedTerm (Name, Name)])) (var "mcs")))))))
         (var "vars") $
+      P.map @@ ("pr" ~>
+          Typing.termSignature (var "typeParams") (Pairs.first (var "pr" :: TypedTerm ([Parameter], Type)))
+            (Typing.result Phantoms.nothing (Pairs.second (var "pr")))) @@
+        valueParams
+    -- The #837 form: '(' [name ':' [lazy] type (',' ...)] ')' ':' resultType. Still accepted (#857).
+    parenthesizedParams :: TypedTerm (Parser ([Parameter], Type))
+    parenthesizedParams =
       P.bind @@ (termKeyword @@ string "(") @@ (constant $
-        P.bind @@ (P.sepBy @@ (asTerm namedParameter) @@ (termKeyword @@ string ",")) @@ ("params" ~>
+        P.bind @@ (sepEndBy @@ (asTerm namedParameter) @@ (termKeyword @@ string ",")) @@ ("params" ~>
           P.bind @@ (termKeyword @@ string ")") @@ (constant $
             P.bind @@ (termKeyword @@ string ":") @@ (constant $
-              P.map @@ ("resultType" ~>
-                  "result" <~ Typing.result Phantoms.nothing (var "resultType") $
-                  Typing.termSignature (var "typeParams") (var "params") (var "result")) @@
+              P.map @@ ("resultType" ~> pair (var "params") (var "resultType")) @@
                 (P.map @@ ("typ" ~> Positions.stripTypeSpans @@ var "typ") @@ (asTerm topType))))))
+    -- The curried form (#857 D3): positions separated by arrows, each either a named '(name: [lazy] type)'
+    -- or an unnamed '[lazy] type'. The last position is the result, which must be unnamed and strict.
+    -- Unnamed parameters get the synthetic names arg0, arg1, ... by position, as in termSignature.
+    curriedParams :: TypedTerm (Parser ([Parameter], Type))
+    curriedParams =
+      P.bind @@ (P.sepBy1 @@ curriedPosition @@ (symbolOrAscii 8594 "->")) @@ ("positions" ~>    -- '→' or '->'
+        Optionals.match (Lists.uncons (Lists.reverse (var "positions")))
+          (P.fail @@ string "empty primitive signature")
+          ("uc" ~>
+            "res" <~ Pairs.first (var "uc") $
+            Logic.ifElse (Logic.or (Optionals.isGiven (Pairs.first (var "res"))) (Pairs.first (Pairs.second (var "res"))))
+              (P.fail @@ string "the result of a primitive signature cannot be named or lazy")
+              (P.pure @@ pair
+                (Lists.reverse (Pairs.first (Lists.foldl
+                  ("acc" ~> "pos" ~>
+                    "i" <~ Pairs.second (var "acc") $
+                    pair
+                      (Lists.cons
+                        (Typing.parameter
+                          (Optionals.withDefault
+                            (Core.name (Strings.concat2 (string "arg") (Literals.printInt32 (var "i"))))
+                            (Pairs.first (var "pos")))
+                          Phantoms.nothing
+                          (Pairs.second (Pairs.second (var "pos")))
+                          (Pairs.first (Pairs.second (var "pos"))))
+                        (Pairs.first (var "acc")))
+                      (Math.add (var "i") (int32 1)))
+                  (pair (list ([] :: [TypedTerm Parameter])) (int32 0))
+                  (Lists.reverse (Pairs.second (var "uc"))))))
+                (Pairs.second (Pairs.second (var "res"))))))
+    -- One position of the curried form: (optional name, (isLazy, type)).
+    curriedPosition :: TypedTerm (Parser (Maybe Name, (Bool, Type)))
+    curriedPosition = P.alt
+      @@ (P.try @@ (P.bind @@ (termKeyword @@ string "(") @@ (constant $
+            P.bind @@ (asTerm binderName) @@ ("pname" ~>
+              P.bind @@ (termKeyword @@ string ":") @@ (constant $
+                P.bind @@ (P.optional @@ (typeKeyword @@ string "lazy")) @@ ("mlazy" ~>
+                  P.bind @@ (P.map @@ ("typ" ~> Positions.stripTypeSpans @@ var "typ") @@ (asTerm topType)) @@ ("t" ~>
+                    P.bind @@ (termKeyword @@ string ")") @@ (constant $
+                      P.pure @@ pair (Phantoms.just (var "pname"))
+                        (pair (Optionals.isGiven (var "mlazy")) (var "t"))))))))))
+      @@ (P.map @@ ("lt" ~> pair (Phantoms.nothing :: TypedTerm (Maybe Name)) (var "lt")) @@ lazyTypeApplicationLevel)
     -- A single 'name: [lazy] type' entry inside the parenthesized parameter list.
     namedParameter =
       P.bind @@ (asTerm binderName) @@ ("pname" ~>
@@ -1871,9 +2137,9 @@ primitiveSignature = define "primitiveSignature" $
             (asTerm lazyTypeApplicationLevel)))
     constraintsBlock =
       P.bind @@ (termKeyword @@ string "(") @@ (constant $
-        P.bind @@ (P.sepBy1 @@ (asTerm constraint) @@ (termKeyword @@ string ",")) @@ ("cs" ~>
+        P.bind @@ (sepEndBy1 @@ (asTerm constraint) @@ (termKeyword @@ string ",")) @@ ("cs" ~>
           P.bind @@ (termKeyword @@ string ")") @@ (constant $
-            P.bind @@ (lexeme @@ (P.char @@ int32 8658)) @@ (constant $    -- '⇒'
+            P.bind @@ (symbolOrAscii 8658 "=>") @@ (constant $    -- '⇒' or '=>'
               P.pure @@ var "cs"))))
     toTypeParamConstraintsEntry = "p" ~> pair (Pairs.second (var "p"))
       (list [Core.typeClassConstraintSimple (Pairs.first (var "p"))])

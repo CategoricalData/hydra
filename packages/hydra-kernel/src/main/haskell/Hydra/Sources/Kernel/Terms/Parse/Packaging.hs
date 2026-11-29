@@ -1330,13 +1330,20 @@ stripSpansInType = define "stripSpansInType" $
 -- entry that a hand-built (unparsed) type never has, breaking structural comparison (#711).
 typeDefinitionParser :: TypedTermDefinition (ModuleName -> Parser Definition)
 typeDefinitionParser = define "typeDefinitionParser" $
-  doc "Parse a type definition: ['##' doc comment] 'type name = typeScheme'" $
+  doc "Parse a type definition: ['##' doc comment] 'type name [param ...] = typeScheme'; 'type Pair a b = T' means 'type Pair = forall a, b. T' (#857)" $
   "modName" ~>
   P.bind @@ (docCommentBlock @@ var "modName") @@ ("mmeta" ~>
     P.bind @@ (keyword @@ string "type") @@ (constant $
       P.bind @@ identifier @@ ("local" ~>
+        P.bind @@ (P.many @@ (asTerm ParseCore.binderName)) @@ ("params" ~>
         P.bind @@ (keyword @@ string "=") @@ (constant $
-          P.map @@ ("ts" ~>
+          P.map @@ ("ts0" ~>
+              -- Declared parameters become the same nested Type.forall chain that 'forall a, b.' produces.
+              "ts" <~ Core.typeScheme (Core.typeSchemeVariables $ var "ts0")
+                (Lists.foldl ("t" ~> "v" ~> Core.typeForall (Core.forallType (var "v") (var "t")))
+                  (Core.typeSchemeBody $ var "ts0")
+                  (Lists.reverse $ var "params"))
+                (Core.typeSchemeConstraints $ var "ts0") $
               "reattached" <~ (reattachTypeDescriptionToBody @@ var "mmeta" @@ (stripSpansInType @@ (Core.typeSchemeBody $ var "ts"))) $
               Packaging.definitionType
               (Packaging.typeDefinition (qualifyLocalName @@ var "modName" @@ var "local")
@@ -1344,7 +1351,7 @@ typeDefinitionParser = define "typeDefinitionParser" $
                 (Core.typeScheme (Core.typeSchemeVariables $ var "ts")
                   (Pairs.second $ var "reattached")
                   (Core.typeSchemeConstraints $ var "ts")))) @@
-            (token @@ (asTerm ParseCore.typeScheme))))))
+            (token @@ (asTerm ParseCore.typeScheme)))))))
 
 -- | Move a term definition's doc-comment description from its EntityMetadata to a
 -- body-level '@{description=...}' annotation on the term itself (via
@@ -1483,7 +1490,7 @@ requalifyProvisionNamesForPrimitive = define "requalifyProvisionNamesForPrimitiv
 -- 'docCommentLinesToMetadata', exactly as before.
 primitiveDefinitionParser :: TypedTermDefinition (ModuleName -> Parser Definition)
 primitiveDefinitionParser = define "primitiveDefinitionParser" $
-  doc "Parse a primitive definition: ['##' doc comment, incl. '@param'/'@return'] '[impure] [partial] primitive name (param: type, ...) : resultType [= term]'" $
+  doc "Parse a primitive definition: ['##' doc comment, incl. '@param'/'@return'] '[impure] [partial] primitive name (param: type, ...) : resultType [= term]', or the curried form 'primitive name : [∀vars.] (param: type) → ... → resultType [= term]' (#857)" $
   "modName" ~>
   P.bind @@ (asTerm docCommentLines) @@ ("lns" ~>
     "mmeta" <~ Logic.ifElse (Lists.isEmpty (var "lns" :: TypedTerm [String]))

@@ -32,14 +32,14 @@ term attachPrimitiveSignatureDocs =
   λdocs, sig.
     let paramDescs := first docs in
     let returnDesc := second docs in
-    let attachParam := λp.Parameter{
+    let attachParam := λp. Parameter{
           name = Parameter[name] p,
           description = maps.lookup (Parameter[name] p) paramDescs,
-          `type` = Parameter[`type`] p,
+          type = Parameter[type] p,
           isLazy = Parameter[isLazy] p} in
     let newParams := lists.map attachParam (TermSignature[parameters] sig) in
     let oldResult := TermSignature[result] sig in
-    let newResult := Result{description = returnDesc, `type` = Result[`type`] oldResult} in
+    let newResult := Result{description = returnDesc, type = Result[type] oldResult} in
     TermSignature{
       typeParameters = TermSignature[typeParameters] sig,
       parameters = newParams,
@@ -49,106 +49,98 @@ term attachPrimitiveSignatureDocs =
 term correctCrossModuleInjectionsInDefinition =
   λunionNames, def.
     let correct := correctCrossModuleInjectionsInTerm unionNames
-    in cases(Definition){
-      `type` = λ`_`.def,
-      `term` = λtd.Definition{
-            `term` = TermDefinition{
-              name = TermDefinition[name] td,
-              metadata = TermDefinition[metadata] td,
-              signature = TermDefinition[signature] td,
-              body = correct (TermDefinition[body] td)}},
-      `primitive` = λpd.Definition{
-            `primitive` = PrimitiveDefinition{
-              name = PrimitiveDefinition[name] pd,
-              metadata = PrimitiveDefinition[metadata] pd,
-              signature = PrimitiveDefinition[signature] pd,
-              isPure = PrimitiveDefinition[isPure] pd,
-              isTotal = PrimitiveDefinition[isTotal] pd,
-              defaultImplementation = optionals.map
-                  correct
-                  (PrimitiveDefinition[defaultImplementation]
-                    pd)}}}
-      def
+    in case Definition def {
+      type _ = def,
+      term td = Definition{
+        term = TermDefinition{
+          name = TermDefinition[name] td,
+          metadata = TermDefinition[metadata] td,
+          signature = TermDefinition[signature] td,
+          body = correct (TermDefinition[body] td)}},
+      primitive pd = Definition{
+        primitive = PrimitiveDefinition{
+          name = PrimitiveDefinition[name] pd,
+          metadata = PrimitiveDefinition[metadata] pd,
+          signature = PrimitiveDefinition[signature] pd,
+          isPure = PrimitiveDefinition[isPure] pd,
+          isTotal = PrimitiveDefinition[isTotal] pd,
+          defaultImplementation = optionals.map
+              correct
+              (PrimitiveDefinition[defaultImplementation]
+                pd)}}}
 
 ## Rewrite a one-field record over a KNOWN cross-module union type name into an injection (#5/#837)
 term correctCrossModuleInjectionsInTerm =
   λunionNames, t0.
-    let rewrite := λrecurse, `term`.cases(Term){
-          `record` = λr.
-              let tname := Record[typeName] r in
-              let flds := Record[fields] r in
-              ifElse
-                (and
-                  (sets.member tname unionNames)
-                  (equal (lists.length flds) 1:int32))
-                (optionals.match
-                  (lists.head flds)
-                  (recurse `term`)
-                  (λf.recurse
-                      Term{
-                        `inject` = Injection{
-                          typeName = tname,
-                          field = f}}))
-                (recurse `term`),
-          `_` = recurse `term`}
-          `term`
+    let rewrite := λrecurse, `term`. case Term `term` {
+          record r = let tname := Record[typeName] r in
+            let flds := Record[fields] r in
+            ifElse
+              (and
+                (sets.member tname unionNames)
+                (equal (lists.length flds) 1:int32))
+              (optionals.match
+                (lists.head flds)
+                (recurse `term`)
+                (λf. recurse
+                    Term{
+                      inject = Injection{
+                        typeName = tname,
+                        field = f}}))
+              (recurse `term`),
+          _ = recurse `term`}
     in rewriteTerm rewrite t0
 
 ## Apply the record->injection correction to a definition's term bodies, per the type env (#809)
 term correctInjectionsInDefinition =
   λenv, def.
     let correct := correctInjectionsInTerm env
-    in cases(Definition){
-      `type` = λ`_`.def,
-      `term` = λtd.Definition{
-            `term` = TermDefinition{
-              name = TermDefinition[name] td,
-              metadata = TermDefinition[metadata] td,
-              signature = TermDefinition[signature] td,
-              body = correct (TermDefinition[body] td)}},
-      `primitive` = λpd.Definition{
-            `primitive` = PrimitiveDefinition{
-              name = PrimitiveDefinition[name] pd,
-              metadata = PrimitiveDefinition[metadata] pd,
-              signature = PrimitiveDefinition[signature] pd,
-              isPure = PrimitiveDefinition[isPure] pd,
-              isTotal = PrimitiveDefinition[isTotal] pd,
-              defaultImplementation = optionals.map
-                  correct
-                  (PrimitiveDefinition[defaultImplementation]
-                    pd)}}}
-      def
+    in case Definition def {
+      type _ = def,
+      term td = Definition{
+        term = TermDefinition{
+          name = TermDefinition[name] td,
+          metadata = TermDefinition[metadata] td,
+          signature = TermDefinition[signature] td,
+          body = correct (TermDefinition[body] td)}},
+      primitive pd = Definition{
+        primitive = PrimitiveDefinition{
+          name = PrimitiveDefinition[name] pd,
+          metadata = PrimitiveDefinition[metadata] pd,
+          signature = PrimitiveDefinition[signature] pd,
+          isPure = PrimitiveDefinition[isPure] pd,
+          isTotal = PrimitiveDefinition[isTotal] pd,
+          defaultImplementation = optionals.map
+              correct
+              (PrimitiveDefinition[defaultImplementation]
+                pd)}}}
 
 ## Rewrite a one-field record over a union type into an injection, per the type env (#809)
 term correctInjectionsInTerm =
   λenv, t0.
-    let rewrite := λrecurse, `term`.cases(Term){
-          `record` = λr.
-              let tname := Record[typeName] r in
-              let flds := Record[fields] r in
-              optionals.match
-                (maps.lookup tname env)
-                (recurse `term`)
-                (λty.ifElse
-                    (and
-                      (isUnionType ty)
-                      (equal (lists.length flds) 1:int32))
-                    (optionals.match
-                      (lists.head flds)
-                      (recurse `term`)
-                      (λf.recurse
-                          Term{
-                            `inject` = Injection{
-                              typeName = tname,
-                              field = f}}))
-                    (recurse `term`)),
-          `_` = recurse `term`}
-          `term`
+    let rewrite := λrecurse, `term`. case Term `term` {
+          record r = let tname := Record[typeName] r in
+            let flds := Record[fields] r in
+            optionals.match
+              (maps.lookup tname env)
+              (recurse `term`)
+              (λty. ifElse
+                  (and (isUnionType ty) (equal (lists.length flds) 1:int32))
+                  (optionals.match
+                    (lists.head flds)
+                    (recurse `term`)
+                    (λf. recurse
+                        Term{
+                          inject = Injection{
+                            typeName = tname,
+                            field = f}}))
+                  (recurse `term`)),
+          _ = recurse `term`}
     in rewriteTerm rewrite t0
 
 ## Parse a single definition: type, term, or primitive
 term definitionParser =
-  λmodName.parsers.choice
+  λmodName. parsers.choice
       [
         parsers.try (typeDefinitionParser modName),
         parsers.try (termDefinitionParser modName),
@@ -156,28 +148,28 @@ term definitionParser =
 
 ## Parse an optional leading '##' doc-comment block into an EntityMetadata, the inverse of entityMetadataDoc
 term docCommentBlock =
-  λmodName.parsers.bind
+  λmodName. parsers.bind
       (parsers.many
         (parsers.bind
           (parsers.char 35:int32)
-          (λ`_`.parsers.bind
+          (λ_. parsers.bind
               (parsers.char 35:int32)
-              (λ`_`.parsers.bind
+              (λ_. parsers.bind
                   (parsers.optional (parsers.char 32:int32))
-                  (λ`_`.parsers.bind
+                  (λ_. parsers.bind
                       (parsers.map
-                        (λcs.strings.fromList cs)
-                        (parsers.many (parsers.satisfy (λc.not (equal c 10:int32)))))
-                      (λs.parsers.bind
-                          (parsers.map (λ`_`.unit) (parsers.many (parsers.satisfy (λc.isSpace c))))
-                          (λ`_`.parsers.pure s)))))))
-      (λlns.ifElse
+                        (λcs. strings.fromList cs)
+                        (parsers.many (parsers.satisfy (λc. not (equal c 10:int32)))))
+                      (λs. parsers.bind
+                          (parsers.map (λ_. unit) (parsers.many (parsers.satisfy (λc. isSpace c))))
+                          (λ_. parsers.pure s)))))))
+      (λlns. ifElse
           (lists.isEmpty lns)
           (parsers.pure none)
           (parsers.pure
             given((λmodName, lns.
               let sections := (λlns.
-                  let step := λacc, ln.ifElse
+                  let step := λacc, ln. ifElse
                         (strings.isEmpty ln)
                         (lists.concat2 acc [[]])
                         (let i := sub (lists.length acc) 1:int32 in
@@ -188,19 +180,21 @@ term docCommentBlock =
                           (lists.take i acc)
                           [lists.concat2 cur [ln]])
                   in lists.filter
-                    (λsec.not (lists.isEmpty sec))
+                    (λsec. not (lists.isEmpty sec))
                     (lists.foldl step [[]] lns))
                   lns in
-              let isKeySection := λsec.optionals.match
+              let isKeySection := λsec. optionals.match
                     (lists.head sec)
                     false
-                    (λs.optionals.match
+                    (λs. optionals.match
                         (strings.charAt 0:int32 s)
                         false
-                        (λc.equal c 64:int32)) in
+                        (λc. equal c 64:int32)) in
               let keyLines := lists.concat (lists.filter isKeySection sections) in
-              let nonKeySections := lists.filter (λsec.not (isKeySection sec)) sections in
-              let mdesc := optionals.map (λsec.strings.join "\n" sec) (lists.head nonKeySections) in
+              let nonKeySections := lists.filter (λsec. not (isKeySection sec)) sections in
+              let mdesc := optionals.map
+                  (λsec. strings.join "\n" sec)
+                  (lists.head nonKeySections) in
               let comments := optionals.withDefault
                   []
                   (lists.head (lists.drop 1:int32 nonKeySections)) in
@@ -210,7 +204,8 @@ term docCommentBlock =
                       let parts := strings.splitOn " " ln
                       in ifElse
                         (equal (optionals.withDefault "" (lists.head parts)) "@seeAlso")
-                        (parseDocAnnotation (strings.join " " (lists.drop 1:int32 parts)))
+                        (parseDocAnnotation
+                          (strings.join " " (lists.drop 1:int32 parts)))
                         none)
                     keyLines) in
               let avail := optionals.givens
@@ -261,7 +256,8 @@ term docCommentBlock =
                           (equal tag "@recommendation")
                           given(Provision{
                             name = qualifyLocalName modName localName,
-                            kind = ProvisionKind{recommendation},
+                            kind = ProvisionKind{
+                              recommendation},
                             statement = stmt})
                           none))
                       modName)
@@ -284,9 +280,9 @@ term docCommentBlock =
 ## Parse a dotted name (one or more alphanumeric segments joined by '.') as a String
 term dottedIdentifier =
   parsers.map
-    (λsegs.strings.join "." segs)
+    (λsegs. strings.join "." segs)
     (parsers.sepBy1
-      (parsers.map (λxs.strings.fromList xs) (parsers.some (parsers.satisfy (λc.isAlphaNum c))))
+      (parsers.map (λxs. strings.fromList xs) (parsers.some (parsers.satisfy (λc. isAlphaNum c))))
       (parsers.char 46:int32))
 
 ## Expand a name's aliased leading prefix (longest match) to its full module name, per the given alias table
@@ -298,10 +294,10 @@ term expandAliasedName =
     let tryLen := λk.
         let prefix := strings.join "." (lists.take k segs)
         in optionals.map
-          (λmodName.Name{strings.join "." (lists.cons (ModuleName[] modName) (lists.drop k segs))})
+          (λmodName. Name{strings.join "." (lists.cons (ModuleName[] modName) (lists.drop k segs))})
           (maps.lookup prefix aliases) in
     let prefixLens := lists.foldl
-        (λacc, `_seg`.lists.concat2 acc [add (lists.length acc) 1:int32])
+        (λacc, `_seg`. lists.concat2 acc [add (lists.length acc) 1:int32])
         []
         (optionals.withDefault [] (lists.init segs)) in
     let matches := optionals.mapOptional tryLen prefixLens in
@@ -313,7 +309,7 @@ term expandAliasesInDefinition =
     let expandScheme := λts.
         let vars := TypeScheme[variables] ts in
         let boundNames := sets.fromList
-            (lists.map (λv.Name[] v) vars) in
+            (lists.map (λv. Name[] v) vars) in
         TypeScheme{
           variables = vars,
           body = expandAliasesInTypeSelfAware
@@ -323,71 +319,69 @@ term expandAliasesInDefinition =
               aliases
               (TypeScheme[body] ts),
           constraints = TypeScheme[constraints] ts}
-    in cases(Definition){
-      `type` = λtd.Definition{
-            `type` = TypeDefinition{
-              name = TypeDefinition[name] td,
-              metadata = TypeDefinition[metadata] td,
-              body = expandScheme (TypeDefinition[body] td)}},
-      `term` = λtd.Definition{
-            `term` = TermDefinition{
-              name = TermDefinition[name] td,
-              metadata = TermDefinition[metadata] td,
-              signature = optionals.map
-                  (expandAliasesInTermSignature aliases)
-                  (TermDefinition[signature] td),
-              body = expandAliasesInTerm
-                  aliases
-                  (TermDefinition[body] td)}},
-      `primitive` = λpd.Definition{
-            `primitive` = PrimitiveDefinition{
-              name = PrimitiveDefinition[name] pd,
-              metadata = PrimitiveDefinition[metadata] pd,
-              signature = expandAliasesInTermSignature
-                  aliases
-                  (PrimitiveDefinition[signature] pd),
-              isPure = PrimitiveDefinition[isPure] pd,
-              isTotal = PrimitiveDefinition[isTotal] pd,
-              defaultImplementation = optionals.map
-                  (expandAliasesInTerm aliases)
-                  (PrimitiveDefinition[defaultImplementation]
-                    pd)}}}
-      def
+    in case Definition def {
+      type td = Definition{
+        type = TypeDefinition{
+          name = TypeDefinition[name] td,
+          metadata = TypeDefinition[metadata] td,
+          body = expandScheme (TypeDefinition[body] td)}},
+      term td = Definition{
+        term = TermDefinition{
+          name = TermDefinition[name] td,
+          metadata = TermDefinition[metadata] td,
+          signature = optionals.map
+              (expandAliasesInTermSignature aliases)
+              (TermDefinition[signature] td),
+          body = expandAliasesInTerm
+              aliases
+              (TermDefinition[body] td)}},
+      primitive pd = Definition{
+        primitive = PrimitiveDefinition{
+          name = PrimitiveDefinition[name] pd,
+          metadata = PrimitiveDefinition[metadata] pd,
+          signature = expandAliasesInTermSignature
+              aliases
+              (PrimitiveDefinition[signature] pd),
+          isPure = PrimitiveDefinition[isPure] pd,
+          isTotal = PrimitiveDefinition[isTotal] pd,
+          defaultImplementation = optionals.map
+              (expandAliasesInTerm aliases)
+              (PrimitiveDefinition[defaultImplementation]
+                pd)}}}
 
 ## Expand every aliased name reference inside a term, per the given alias table
 term expandAliasesInTerm =
   λaliases, t0.
     let expand := expandAliasedName aliases in
-    let rewrite := λrecurse, `term`.cases(Term){
-          variable = λn.Term{variable = expand n},
-          `project` = λp.Term{
-                `project` = Projection{
-                  typeName = expand (Projection[typeName] p),
-                  fieldName = expand (Projection[fieldName] p)}},
-          `record` = λr.recurse
-                Term{
-                  `record` = Record{
-                    typeName = expand (Record[typeName] r),
-                    fields = Record[fields] r}},
-          `unwrap` = λn.Term{`unwrap` = expand n},
-          `wrap` = λw.recurse
-                Term{
-                  `wrap` = WrappedTerm{
-                    typeName = expand (WrappedTerm[typeName] w),
-                    body = WrappedTerm[body] w}},
-          `cases` = λcs.recurse
-                Term{
-                  `cases` = CaseStatement{
-                    typeName = expand (CaseStatement[typeName] cs),
-                    default = CaseStatement[default] cs,
-                    `cases` = CaseStatement[`cases`] cs}},
-          `inject` = λinj.recurse
-                Term{
-                  `inject` = Injection{
-                    typeName = expand (Injection[typeName] inj),
-                    field = Injection[field] inj}},
-          `_` = recurse `term`}
-          `term` in
+    let rewrite := λrecurse, `term`. case Term `term` {
+          variable n = Term{variable = expand n},
+          project p = Term{
+            project = Projection{
+              typeName = expand (Projection[typeName] p),
+              fieldName = expand (Projection[fieldName] p)}},
+          record r = recurse
+              Term{
+                record = Record{
+                  typeName = expand (Record[typeName] r),
+                  fields = Record[fields] r}},
+          unwrap n = Term{unwrap = expand n},
+          wrap w = recurse
+              Term{
+                wrap = WrappedTerm{
+                  typeName = expand (WrappedTerm[typeName] w),
+                  body = WrappedTerm[body] w}},
+          cases cs = recurse
+              Term{
+                cases = CaseStatement{
+                  typeName = expand (CaseStatement[typeName] cs),
+                  default = CaseStatement[default] cs,
+                  cases = CaseStatement[cases] cs}},
+          inject inj = recurse
+              Term{
+                inject = Injection{
+                  typeName = expand (Injection[typeName] inj),
+                  field = Injection[field] inj}},
+          _ = recurse `term`} in
     rewriteTerm rewrite t0
 
 ## Expand every aliased name reference inside a term signature's parameter and result types
@@ -397,92 +391,87 @@ term expandAliasesInTermSignature =
     in TermSignature{
       typeParameters = TermSignature[typeParameters] sig,
       parameters = lists.map
-          (λp.Parameter{
+          (λp. Parameter{
               name = Parameter[name] p,
               description = Parameter[description] p,
-              `type` = expand (Parameter[`type`] p),
+              type = expand (Parameter[type] p),
               isLazy = Parameter[isLazy] p})
           (TermSignature[parameters] sig),
       result = let r := TermSignature[result] sig
-        in Result{
-          description = Result[description] r,
-          `type` = expand (Result[`type`] r)}}
+        in Result{description = Result[description] r, type = expand (Result[type] r)}}
 
 ## Expand every aliased name reference inside a type, per the given alias table
 term expandAliasesInType =
   λaliases, typ0.
-    let rewrite := λrecurse, typ.cases(Type){
-          variable = λn.Type{variable = expandAliasedName aliases n},
-          `_` = recurse typ}
-          typ
+    let rewrite := λrecurse, typ. case Type typ {
+          variable n = Type{variable = expandAliasedName aliases n},
+          _ = recurse typ}
     in rewriteType rewrite typ0
 
 ## Expand aliased AND bare self-referencing names inside a type, tracking bound type variables and the module's own declared names
 term expandAliasesInTypeSelfAware =
-  λmodName, ownNames, bound0, aliases, typ0.expandAliasesInTypeSelfAwareGo modName aliases ownNames bound0 typ0
+  λmodName, ownNames, bound0, aliases, typ0. expandAliasesInTypeSelfAwareGo modName aliases ownNames bound0 typ0
 
 ## Recursively expand aliased and bare self-referencing names inside a type, tracking bound type variables
 term expandAliasesInTypeSelfAwareGo =
   λmodName, aliases, ownNames, bound, typ.
     let recurse := expandAliasesInTypeSelfAwareGo modName aliases ownNames bound in
-    let forField := λfield.FieldType{
+    let forField := λfield. FieldType{
           name = FieldType[name] field,
-          `type` = recurse (FieldType[`type`] field)} in
-    cases(Type){
-      annotated = λat.Type{
-            annotated = AnnotatedType{
-              body = recurse (AnnotatedType[body] at),
-              annotation = AnnotatedType[annotation] at}},
-      application = λapp.Type{
-            application = ApplicationType{
-              function = recurse (ApplicationType[function] app),
-              argument = recurse (ApplicationType[argument] app)}},
-      `effect` = λt.Type{`effect` = recurse t},
-      `either` = λet.Type{
-            `either` = EitherType{
-              `left` = recurse (EitherType[`left`] et),
-              `right` = recurse (EitherType[`right`] et)}},
-      `forall` = λft.
-          let param := ForallType[parameter] ft in
-          let `bound'` := sets.insert (Name[] param) bound in
-          Type{
-            `forall` = ForallType{
-              parameter = param,
-              body = expandAliasesInTypeSelfAwareGo
-                  modName
-                  aliases
-                  ownNames
-                  `bound'`
-                  (ForallType[body] ft)}},
-      function = λfun.Type{
-            function = FunctionType{
-              domain = recurse (FunctionType[domain] fun),
-              codomain = recurse (FunctionType[codomain] fun)}},
-      `list` = λt.Type{`list` = recurse t},
-      literal = λlt.Type{literal = lt},
-      `map` = λmt.Type{
-            `map` = MapType{
-              keys = recurse (MapType[keys] mt),
-              values = recurse (MapType[values] mt)}},
-      `optional` = λt.Type{`optional` = recurse t},
-      pair = λpt.Type{
-            pair = PairType{
-              first = recurse (PairType[first] pt),
-              second = recurse (PairType[second] pt)}},
-      `record` = λrt.Type{`record` = lists.map forField rt},
-      `set` = λt.Type{`set` = recurse t},
-      `union` = λrt.Type{`union` = lists.map forField rt},
-      `unit` = λ`_`.Type{`unit`},
-      variable = λn.Type{
-            variable = expandTypeNameRefSelfAware
+          type = recurse (FieldType[type] field)} in
+    case Type typ {
+      annotated at = Type{
+        annotated = AnnotatedType{
+          body = recurse (AnnotatedType[body] at),
+          annotation = AnnotatedType[annotation] at}},
+      application app = Type{
+        application = ApplicationType{
+          function = recurse (ApplicationType[function] app),
+          argument = recurse (ApplicationType[argument] app)}},
+      effect t = Type{effect = recurse t},
+      either et = Type{
+        either = EitherType{
+          left = recurse (EitherType[left] et),
+          right = recurse (EitherType[right] et)}},
+      forall ft = let param := ForallType[parameter] ft in
+        let `bound'` := sets.insert (Name[] param) bound in
+        Type{
+          forall = ForallType{
+            parameter = param,
+            body = expandAliasesInTypeSelfAwareGo
                 modName
                 aliases
                 ownNames
-                bound
-                n},
-      `void` = λ`_`.Type{`void`},
-      `wrap` = λwt.Type{`wrap` = recurse wt}}
-      typ
+                `bound'`
+                (ForallType[body] ft)}},
+      function fun = Type{
+        function = FunctionType{
+          domain = recurse (FunctionType[domain] fun),
+          codomain = recurse (FunctionType[codomain] fun)}},
+      list t = Type{list = recurse t},
+      literal lt = Type{literal = lt},
+      map mt = Type{
+        map = MapType{
+          keys = recurse (MapType[keys] mt),
+          values = recurse (MapType[values] mt)}},
+      optional t = Type{optional = recurse t},
+      pair pt = Type{
+        pair = PairType{
+          first = recurse (PairType[first] pt),
+          second = recurse (PairType[second] pt)}},
+      record rt = Type{record = lists.map forField rt},
+      set t = Type{set = recurse t},
+      union rt = Type{union = lists.map forField rt},
+      unit _ = Type{`unit`},
+      variable n = Type{
+        variable = expandTypeNameRefSelfAware
+            modName
+            aliases
+            ownNames
+            bound
+            n},
+      void _ = Type{`void`},
+      wrap wt = Type{wrap = recurse wt}}
 
 ## Expand a single type-level name reference, treating a bare unbound name as a self-reference only when it is one of the module's own declared names
 term expandTypeNameRefSelfAware =
@@ -503,35 +492,34 @@ term expandTypeNameRefSelfAware =
         expanded)
 
 ## Parse a bare dotted name (TODO: backtick-escaped form per syntax.md 2.4)
-term identifier = token (parsers.map (λxs.strings.fromList xs) (parsers.some (parsers.satisfy (λc.isAlphaNum c))))
+term identifier = token (parsers.map (λxs. strings.fromList xs) (parsers.some (parsers.satisfy (λc. isAlphaNum c))))
 
 ## Parse an import declaration, returning its ModuleDependency paired with the optional alias
 term importDecl =
   parsers.bind
     (keyword "import")
-    (λ`_`.parsers.bind
+    (λ_. parsers.bind
         (token moduleName)
-        (λmodName.parsers.bind
-            (parsers.optional (parsers.bind (keyword "as") (λ`_`.token dottedIdentifier)))
-            (λmalias.parsers.bind
+        (λmodName. parsers.bind
+            (parsers.optional (parsers.bind (keyword "as") (λ_. token dottedIdentifier)))
+            (λmalias. parsers.bind
                 (parsers.optional modulePackage)
-                (λmpkg.parsers.pure (ModuleDependency{`module` = modName, package = mpkg}, malias)))))
+                (λmpkg. parsers.pure (ModuleDependency{module = modName, package = mpkg}, malias)))))
 
 ## True iff a type (after stripping foralls/annotations) is a union type (#809)
-term isUnionType =
-  λtyp.cases(Type){`union` = λ`_`.true, `_` = false} (deannotateType (deannotateTypeParameters typ))
+term isUnionType = λtyp. case Type (deannotateType (deannotateTypeParameters typ)) {union _ = true, _ = false}
 
 ## Parse a specific keyword, followed by optional trailing whitespace
-term keyword = λkw.token (parsers.string kw)
+term keyword = λkw. token (parsers.string kw)
 
 ## Parse the module header: 'module' followed by a dotted module name
-term moduleHeader = parsers.bind (keyword "module") (λ`_`.token moduleName)
+term moduleHeader = parsers.bind (keyword "module") (λ_. token moduleName)
 
 ## Parse a dotted module name
-term moduleName = parsers.map (λs.wrap(ModuleName){s}) dottedIdentifier
+term moduleName = parsers.map (λs. wrap(ModuleName){s}) dottedIdentifier
 
 ## Parse a 'from <packageName>' clause
-term modulePackage = parsers.bind (keyword "from") (λ`_`.parsers.map (λs.wrap(PackageName){s}) identifier)
+term modulePackage = parsers.bind (keyword "from") (λ_. parsers.map (λs. wrap(PackageName){s}) identifier)
 
 ## Parse a complete module: ['##' doc comment] header, imports, then definitions. Aliased name references inside definition bodies (per syntax.md #6.3's 'import X as alias' convenience) are expanded to their fully-qualified form after parsing, using the alias table built from this module's own import declarations -- see 'expandAliasesInDefinition'. The module's own leading doc comment is captured as plain lines (via 'docCommentLines') BEFORE 'moduleHeader' runs -- unlike a definition's doc comment ('docCommentBlock'), which already has its enclosing module's name in scope to qualify provision names with, the module-level comment precedes the very 'module ...' line that introduces that name; the lines are captured first and only turned into an 'EntityMetadata' (via 'docCommentLinesToMetadata') once 'modName' is available. After alias expansion, the record/injection sugar ambiguity (#809) is corrected against a type env built from the (now fully-qualified) type definitions.
 term moduleParser =
@@ -539,25 +527,25 @@ term moduleParser =
     (parsers.many
       (parsers.bind
         (parsers.char 35:int32)
-        (λ`_`.parsers.bind
+        (λ_. parsers.bind
             (parsers.char 35:int32)
-            (λ`_`.parsers.bind
+            (λ_. parsers.bind
                 (parsers.optional (parsers.char 32:int32))
-                (λ`_`.parsers.bind
-                    (parsers.map (λcs.strings.fromList cs) (parsers.many (parsers.satisfy (λc.not (equal c 10:int32)))))
-                    (λs.parsers.bind
-                        (parsers.map (λ`_`.unit) (parsers.many (parsers.satisfy (λc.isSpace c))))
-                        (λ`_`.parsers.pure s)))))))
-    (λlns.parsers.bind
+                (λ_. parsers.bind
+                    (parsers.map (λcs. strings.fromList cs) (parsers.many (parsers.satisfy (λc. not (equal c 10:int32)))))
+                    (λs. parsers.bind
+                        (parsers.map (λ_. unit) (parsers.many (parsers.satisfy (λc. isSpace c))))
+                        (λ_. parsers.pure s)))))))
+    (λlns. parsers.bind
         moduleHeader
-        (λmodName.parsers.bind
+        (λmodName. parsers.bind
             (parsers.many importDecl)
             (λimports.
               let aliases := maps.fromList
                   (optionals.givens
                     (lists.map
-                      (λp.optionals.map
-                          (λalias.(alias, ModuleDependency[`module`] (first p)))
+                      (λp. optionals.map
+                          (λalias. (alias, ModuleDependency[module] (first p)))
                           (second p))
                       imports)) in
               let mmeta := ifElse
@@ -565,7 +553,7 @@ term moduleParser =
                   none
                   given((λmodName, lns.
                     let sections := (λlns.
-                        let step := λacc, ln.ifElse
+                        let step := λacc, ln. ifElse
                               (strings.isEmpty ln)
                               (lists.concat2 acc [[]])
                               (let i := sub (lists.length acc) 1:int32 in
@@ -576,37 +564,42 @@ term moduleParser =
                                 (lists.take i acc)
                                 [lists.concat2 cur [ln]])
                         in lists.filter
-                          (λsec.not (lists.isEmpty sec))
+                          (λsec. not (lists.isEmpty sec))
                           (lists.foldl step [[]] lns))
                         lns in
-                    let isKeySection := λsec.optionals.match
+                    let isKeySection := λsec. optionals.match
                           (lists.head sec)
                           false
-                          (λs.optionals.match
+                          (λs. optionals.match
                               (strings.charAt 0:int32 s)
                               false
-                              (λc.equal c 64:int32)) in
+                              (λc. equal c 64:int32)) in
                     let keyLines := lists.concat
                         (lists.filter isKeySection sections) in
                     let nonKeySections := lists.filter
-                        (λsec.not (isKeySection sec))
+                        (λsec. not (isKeySection sec))
                         sections in
                     let mdesc := optionals.map
-                        (λsec.strings.join "\n" sec)
+                        (λsec. strings.join "\n" sec)
                         (lists.head nonKeySections) in
                     let comments := optionals.withDefault
                         []
-                        (lists.head (lists.drop 1:int32 nonKeySections)) in
+                        (lists.head
+                          (lists.drop 1:int32 nonKeySections)) in
                     let seeAlso := optionals.givens
                         (lists.map
                           (λln.
                             let parts := strings.splitOn " " ln
                             in ifElse
                               (equal
-                                (optionals.withDefault "" (lists.head parts))
+                                (optionals.withDefault
+                                  ""
+                                  (lists.head parts))
                                 "@seeAlso")
                               (parseDocAnnotation
-                                (strings.join " " (lists.drop 1:int32 parts)))
+                                (strings.join
+                                  " "
+                                  (lists.drop 1:int32 parts)))
                               none)
                           keyLines) in
                     let avail := optionals.givens
@@ -631,7 +624,9 @@ term moduleParser =
                             let parts := strings.splitOn " " ln
                             in ifElse
                               (equal
-                                (optionals.withDefault "" (lists.head parts))
+                                (optionals.withDefault
+                                  ""
+                                  (lists.head parts))
                                 tag)
                               given(Version{strings.join
                                 " "
@@ -675,7 +670,9 @@ term moduleParser =
                             modName)
                           keyLines) in
                     let mlifecycle := ifElse
-                        (and (lists.isEmpty avail) (lists.isEmpty depr))
+                        (and
+                          (lists.isEmpty avail)
+                          (lists.isEmpty depr))
                         none
                         given(LifecycleInfo{
                           availableSince = lists.head avail,
@@ -692,63 +689,56 @@ term moduleParser =
                 (λdefs.
                   let ownNames := sets.fromList
                       (lists.map
-                        (λdef.localNameOf
-                            (cases(Definition){
-                              `type` = λtd.TypeDefinition[name] td,
-                              `term` = λtd.TermDefinition[name] td,
-                              `primitive` = λpd.PrimitiveDefinition[name] pd}
-                              def))
+                        (λdef. localNameOf
+                            (case Definition def {
+                              type td = TypeDefinition[name] td,
+                              term td = TermDefinition[name] td,
+                              primitive pd = PrimitiveDefinition[name] pd}))
                         defs) in
                   let expanded := lists.map (expandAliasesInDefinition modName ownNames aliases) defs in
                   let env := typeEnvFromDefinitions expanded in
                   Module{
                     name = modName,
                     metadata = mmeta,
-                    dependencies = lists.map (λp.first p) imports,
+                    dependencies = lists.map (λp. first p) imports,
                     definitions = lists.map (correctInjectionsInDefinition env) expanded})
                 (parsers.many (definitionParser modName)))))
 
 ## Parse a complete module from a string, requiring the parse to consume all input
 term parseModule =
-  λinput.cases(ParseResult){
-      success = λs.
-          let remainder := ParseSuccess[remainder] s
-          in ifElse
-            (lists.isEmpty (ParseInput[codepoints] remainder))
-            right(ParseSuccess[value] s)
-            left(formatParseFailure
-              input
-              (ParseInput[offset] remainder)
-              "trailing input after module"),
-      failure = λe.left(formatParseFailure
-            input
-            (ParseInput[offset] (ParseError[remainder] e))
-            (ParseError[message] e))}
-      (parsers.runParser (parsers.bind whitespace (λ`_`.moduleParser)) input)
+  λinput. case ParseResult (parsers.runParser (parsers.bind whitespace (λ_. moduleParser)) input) {
+      success s = let remainder := ParseSuccess[remainder] s
+        in ifElse
+          (lists.isEmpty (ParseInput[codepoints] remainder))
+          right(ParseSuccess[value] s)
+          left(formatParseFailure input (ParseInput[offset] remainder) "trailing input after module"),
+      failure e = left(formatParseFailure
+          input
+          (ParseInput[offset] (ParseError[remainder] e))
+          (ParseError[message] e))}
 
 ## Parse a complete module from a string, resolving bare name references and cross-module union injections against the universe (#5/#711/#837)
 term parseModuleWith =
-  λuniverse, unionTypeNames, input.eithers.bind
+  λuniverse, unionTypeNames, input. eithers.bind
       (parseModule input)
       (λparsed.
         let modName := Module[name] parsed in
         let ownNames := sets.fromList
             (lists.map
-              (λdef.localNameOf
-                  (cases(Definition){
-                    `type` = λtd.TypeDefinition[name] td,
-                    `term` = λtd.TermDefinition[name] td,
-                    `primitive` = λpd.PrimitiveDefinition[name] pd}
-                    def))
+              (λdef. localNameOf
+                  (case Definition def {
+                    type td = TypeDefinition[name] td,
+                    term td = TermDefinition[name] td,
+                    primitive pd = PrimitiveDefinition[name] pd}))
               (Module[definitions] parsed)) in
         let declaredImportModNames := lists.map
-            (λd.ModuleDependency[`module`] d)
+            (λd. ModuleDependency[module] d)
             (Module[dependencies] parsed) in
         let scopedUniverse := maps.fromList
             (optionals.givens
               (lists.map
-                (λnm.optionals.map
-                    (λdeclared.(nm, declared))
+                (λnm. optionals.map
+                    (λdeclared. (nm, declared))
                     (maps.lookup nm universe))
                 declaredImportModNames)) in
         eithers.bind
@@ -772,17 +762,17 @@ term parseModules =
         let path := first pathText in
         let text := second pathText in
         eithers.bimap
-          (λe.strings.concat [path, ": ", e])
-          (λm.m)
+          (λe. strings.concat [path, ": ", e])
+          (λm. m)
           (parseModule text)
     in eithers.bind
       (eithers.mapList parseOne sources)
       (λpass1.
-        let pathsAndMods := lists.zip (lists.map (λp.first p) sources) pass1 in
-        let depNames := sets.fromList (lists.map (λmod.Module[name] mod) depModules) in
+        let pathsAndMods := lists.zip (lists.map (λp. first p) sources) pass1 in
+        let depNames := sets.fromList (lists.map (λmod. Module[name] mod) depModules) in
         let dupError := second
             (lists.foldl
-              (λacc, pathMod.optionals.match
+              (λacc, pathMod. optionals.match
                   (second acc)
                   (let seen := first acc in
                   let path := first pathMod in
@@ -794,7 +784,7 @@ term parseModules =
                       given(strings.concat
                         [path, ": duplicate module name across inputs (or clashing with a dependency module): ", ModuleName[] nm]))
                     (sets.insert nm seen, none))
-                  (λ`_`.acc))
+                  (λ_. acc))
               (sets.empty, none)
               pathsAndMods) in
         optionals.match
@@ -803,12 +793,12 @@ term parseModules =
           let universe := universeNamesOf allMods in
           let unionNames := unionTypeNamesOf allMods in
           eithers.mapList
-            (λpathText.eithers.bimap
-                (λe.strings.concat [first pathText, ": ", e])
-                (λm.m)
+            (λpathText. eithers.bimap
+                (λe. strings.concat [first pathText, ": ", e])
+                (λm. m)
                 (parseModuleWith universe unionNames (second pathText)))
             sources)
-          (λerr.left(err)))
+          (λerr. left(err)))
 
 ## Parse a single '@param <name>: <description>' key line into a (name, description) pair (#837)
 term parseParamLine =
@@ -833,30 +823,30 @@ term parseReturnLine =
       given(strings.join " " (lists.drop 1:int32 parts))
       none
 
-## Parse a primitive definition: ['##' doc comment, incl. '@param'/'@return'] '[impure] [partial] primitive name (param: type, ...) : resultType [= term]'
+## Parse a primitive definition: ['##' doc comment, incl. '@param'/'@return'] '[impure] [partial] primitive name (param: type, ...) : resultType [= term]', or the curried form 'primitive name : [∀vars.] (param: type) → ... → resultType [= term]' (#857)
 term primitiveDefinitionParser =
-  λmodName.parsers.bind
+  λmodName. parsers.bind
       (parsers.many
         (parsers.bind
           (parsers.char 35:int32)
-          (λ`_`.parsers.bind
+          (λ_. parsers.bind
               (parsers.char 35:int32)
-              (λ`_`.parsers.bind
+              (λ_. parsers.bind
                   (parsers.optional (parsers.char 32:int32))
-                  (λ`_`.parsers.bind
+                  (λ_. parsers.bind
                       (parsers.map
-                        (λcs.strings.fromList cs)
-                        (parsers.many (parsers.satisfy (λc.not (equal c 10:int32)))))
-                      (λs.parsers.bind
-                          (parsers.map (λ`_`.unit) (parsers.many (parsers.satisfy (λc.isSpace c))))
-                          (λ`_`.parsers.pure s)))))))
+                        (λcs. strings.fromList cs)
+                        (parsers.many (parsers.satisfy (λc. not (equal c 10:int32)))))
+                      (λs. parsers.bind
+                          (parsers.map (λ_. unit) (parsers.many (parsers.satisfy (λc. isSpace c))))
+                          (λ_. parsers.pure s)))))))
       (λlns.
         let mmeta := ifElse
             (lists.isEmpty lns)
             none
             given((λmodName, lns.
               let sections := (λlns.
-                  let step := λacc, ln.ifElse
+                  let step := λacc, ln. ifElse
                         (strings.isEmpty ln)
                         (lists.concat2 acc [[]])
                         (let i := sub (lists.length acc) 1:int32 in
@@ -867,22 +857,22 @@ term primitiveDefinitionParser =
                           (lists.take i acc)
                           [lists.concat2 cur [ln]])
                   in lists.filter
-                    (λsec.not (lists.isEmpty sec))
+                    (λsec. not (lists.isEmpty sec))
                     (lists.foldl step [[]] lns))
                   lns in
-              let isKeySection := λsec.optionals.match
+              let isKeySection := λsec. optionals.match
                     (lists.head sec)
                     false
-                    (λs.optionals.match
+                    (λs. optionals.match
                         (strings.charAt 0:int32 s)
                         false
-                        (λc.equal c 64:int32)) in
+                        (λc. equal c 64:int32)) in
               let keyLines := lists.concat (lists.filter isKeySection sections) in
               let nonKeySections := lists.filter
-                  (λsec.not (isKeySection sec))
+                  (λsec. not (isKeySection sec))
                   sections in
               let mdesc := optionals.map
-                  (λsec.strings.join "\n" sec)
+                  (λsec. strings.join "\n" sec)
                   (lists.head nonKeySections) in
               let comments := optionals.withDefault
                   []
@@ -984,15 +974,15 @@ term primitiveDefinitionParser =
             let isTotal := second mods in
             parsers.bind
               (keyword "primitive")
-              (λ`_`.parsers.bind
+              (λ_. parsers.bind
                   identifier
-                  (λlocal.parsers.bind
+                  (λlocal. parsers.bind
                       core.primitiveSignature
                       (λsig0.
                         let sig := attachPrimitiveSignatureDocs sigDocs sig0
                         in parsers.map
-                          (λmimpl.Definition{
-                              `primitive` = PrimitiveDefinition{
+                          (λmimpl. Definition{
+                              primitive = PrimitiveDefinition{
                                 name = qualifyLocalName modName local,
                                 metadata = requalifyProvisionNamesForPrimitive
                                     modName
@@ -1003,24 +993,24 @@ term primitiveDefinitionParser =
                                 isTotal = isTotal,
                                 defaultImplementation = mimpl}})
                           (parsers.optional
-                            (parsers.bind (keyword "=") (λ`_`.token (parsers.map stripSpans core.term)))))))))
+                            (parsers.bind (keyword "=") (λ_. token (parsers.map stripSpans core.term)))))))))
 
 ## Extract '@param'/'@return' key lines from a doc-comment block's raw lines (#837)
 term primitiveDocLines =
   λlns.
     let sections := (λlns.
-        let step := λacc, ln.ifElse
+        let step := λacc, ln. ifElse
               (strings.isEmpty ln)
               (lists.concat2 acc [[]])
               (let i := sub (lists.length acc) 1:int32 in
               let cur := optionals.withDefault [] (lists.head (lists.drop i acc)) in
               lists.concat2 (lists.take i acc) [lists.concat2 cur [ln]])
-        in lists.filter (λsec.not (lists.isEmpty sec)) (lists.foldl step [[]] lns))
+        in lists.filter (λsec. not (lists.isEmpty sec)) (lists.foldl step [[]] lns))
         lns in
-    let isKeySection := λsec.optionals.match
+    let isKeySection := λsec. optionals.match
           (lists.head sec)
           false
-          (λs.optionals.match (strings.charAt 0:int32 s) false (λc.equal c 64:int32)) in
+          (λs. optionals.match (strings.charAt 0:int32 s) false (λc. equal c 64:int32)) in
     let keyLines := lists.concat (lists.filter isKeySection sections) in
     let paramPairs := optionals.givens (lists.map parseParamLine keyLines) in
     let returnLines := optionals.givens (lists.map parseReturnLine keyLines) in
@@ -1030,16 +1020,16 @@ term primitiveDocLines =
 term primitiveModifiers =
   parsers.bind
     (parsers.optional (keyword "impure"))
-    (λmimp.parsers.bind
+    (λmimp. parsers.bind
         (parsers.optional (keyword "partial"))
-        (λmpar.parsers.pure (not (optionals.isGiven mimp), not (optionals.isGiven mpar))))
+        (λmpar. parsers.pure (not (optionals.isGiven mimp), not (optionals.isGiven mpar))))
 
 ## Qualify a bare local identifier into a full Name under the given module
-term qualifyLocalName = λmodName, local.unqualifyName QualifiedName{moduleName = given(modName), local = local}
+term qualifyLocalName = λmodName, local. unqualifyName QualifiedName{moduleName = given(modName), local = local}
 
 ## Move a term's doc-comment description from EntityMetadata to a body-level '@{description=...}' annotation, matching the DSL-authoring convention (#837 flip byte-identity)
 term reattachTermDescriptionToBody =
-  λmmeta, t.optionals.match
+  λmmeta, t. optionals.match
       mmeta
       (mmeta, t)
       (λem.
@@ -1071,7 +1061,7 @@ term reattachTermDescriptionToBody =
 
 ## Move a type's doc-comment description from EntityMetadata to a body-level '@{description=...}' annotation, matching the DSL-authoring convention (#837 flip byte-identity)
 term reattachTypeDescriptionToBody =
-  λmmeta, t.optionals.match
+  λmmeta, t. optionals.match
       mmeta
       (mmeta, t)
       (λem.
@@ -1103,7 +1093,7 @@ term reattachTypeDescriptionToBody =
 
 ## Requalify a primitive's provision names to '<module>.<primitive>.<name>' (#711/#837)
 term requalifyProvisionNamesForPrimitive =
-  λmodName, local, mmeta.optionals.map
+  λmodName, local, mmeta. optionals.map
       (λem.
         let oldProvisions := EntityMetadata[provisions] em in
         let requalify := λp.
@@ -1133,7 +1123,7 @@ term resolveNameRefWith =
         (sets.member s ownNames)
         right(qname modName s)
         (let owners := lists.filter
-            (λentry.and
+            (λentry. and
                 (not (equal (first entry) modName))
                 (sets.member s (sets.map localNameOf (second entry))))
             (maps.toList universe)
@@ -1162,9 +1152,9 @@ term resolveNameRefsInDefinitionWith =
     let resolveScheme := λts.
         let vars := TypeScheme[variables] ts in
         let boundNames := sets.fromList
-            (lists.map (λv.Name[] v) vars) in
+            (lists.map (λv. Name[] v) vars) in
         eithers.map
-          (λb.TypeScheme{
+          (λb. TypeScheme{
               variables = vars,
               body = b,
               constraints = TypeScheme[constraints] ts})
@@ -1174,426 +1164,384 @@ term resolveNameRefsInDefinitionWith =
             universe
             boundNames
             (TypeScheme[body] ts))
-    in cases(Definition){
-      `type` = λtd.eithers.map
-            (λts.Definition{
-                `type` = TypeDefinition{
-                  name = TypeDefinition[name] td,
-                  metadata = TypeDefinition[metadata] td,
-                  body = ts}})
-            (resolveScheme (TypeDefinition[body] td)),
-      `term` = λtd.eithers.bind
-            (eithers.mapOptional
-              (resolveNameRefsInTermSignatureWith
+    in case Definition def {
+      type td = eithers.map
+          (λts. Definition{
+              type = TypeDefinition{
+                name = TypeDefinition[name] td,
+                metadata = TypeDefinition[metadata] td,
+                body = ts}})
+          (resolveScheme (TypeDefinition[body] td)),
+      term td = eithers.bind
+          (eithers.mapOptional
+            (resolveNameRefsInTermSignatureWith modName ownNames universe)
+            (TermDefinition[signature] td))
+          (λrsig. eithers.map
+              (λrbody. Definition{
+                  term = TermDefinition{
+                    name = TermDefinition[name] td,
+                    metadata = TermDefinition[metadata] td,
+                    signature = rsig,
+                    body = rbody}})
+              (resolveNameRefsInTermWith
                 modName
                 ownNames
-                universe)
-              (TermDefinition[signature] td))
-            (λrsig.eithers.map
-                (λrbody.Definition{
-                    `term` = TermDefinition{
-                      name = TermDefinition[name] td,
-                      metadata = TermDefinition[metadata] td,
-                      signature = rsig,
-                      body = rbody}})
+                universe
+                sets.empty
+                (TermDefinition[body] td))),
+      primitive pd = eithers.bind
+          (resolveNameRefsInTermSignatureWith
+            modName
+            ownNames
+            universe
+            (PrimitiveDefinition[signature] pd))
+          (λrsig. eithers.map
+              (λrimpl. Definition{
+                  primitive = PrimitiveDefinition{
+                    name = PrimitiveDefinition[name] pd,
+                    metadata = PrimitiveDefinition[metadata] pd,
+                    signature = rsig,
+                    isPure = PrimitiveDefinition[isPure] pd,
+                    isTotal = PrimitiveDefinition[isTotal] pd,
+                    defaultImplementation = rimpl}})
+              (eithers.mapOptional
                 (resolveNameRefsInTermWith
                   modName
                   ownNames
                   universe
-                  sets.empty
-                  (TermDefinition[body] td))),
-      `primitive` = λpd.eithers.bind
-            (resolveNameRefsInTermSignatureWith
-              modName
-              ownNames
-              universe
-              (PrimitiveDefinition[signature] pd))
-            (λrsig.eithers.map
-                (λrimpl.Definition{
-                    `primitive` = PrimitiveDefinition{
-                      name = PrimitiveDefinition[name] pd,
-                      metadata = PrimitiveDefinition[metadata] pd,
-                      signature = rsig,
-                      isPure = PrimitiveDefinition[isPure] pd,
-                      isTotal = PrimitiveDefinition[isTotal] pd,
-                      defaultImplementation = rimpl}})
-                (eithers.mapOptional
-                  (resolveNameRefsInTermWith
-                    modName
-                    ownNames
-                    universe
-                    sets.empty)
-                  (PrimitiveDefinition[defaultImplementation]
-                    pd)))}
-      def
+                  sets.empty)
+                (PrimitiveDefinition[defaultImplementation] pd)))}
 
 ## Resolve bare name references inside a term signature's parameter and result types against the printer's universe
 term resolveNameRefsInTermSignatureWith =
   λmodName, ownNames, universe, sig.
     let boundNames := sets.fromList
         (lists.map
-          (λtp.Name[] (TypeParameter[name] tp))
+          (λtp. Name[] (TypeParameter[name] tp))
           (TermSignature[typeParameters] sig)) in
     let resolveT := resolveNameRefsInTypeWith modName ownNames universe boundNames in
-    let mapParam := λp.eithers.map
-          (λt.Parameter{
+    let mapParam := λp. eithers.map
+          (λt. Parameter{
               name = Parameter[name] p,
               description = Parameter[description] p,
-              `type` = t,
+              type = t,
               isLazy = Parameter[isLazy] p})
-          (resolveT (Parameter[`type`] p)) in
+          (resolveT (Parameter[type] p)) in
     eithers.bind
       (eithers.mapList mapParam (TermSignature[parameters] sig))
       (λrparams.
         let r := TermSignature[result] sig
         in eithers.map
-          (λrt.TermSignature{
+          (λrt. TermSignature{
               typeParameters = TermSignature[typeParameters] sig,
               parameters = rparams,
               result = Result{
                 description = Result[description] r,
-                `type` = rt}})
-          (resolveT (Result[`type`] r)))
+                type = rt}})
+          (resolveT (Result[type] r)))
 
 ## Recursively resolve bare name references inside a term against the printer's universe, tracking bound term variables
 term resolveNameRefsInTermWith =
   λmodName, ownNames, universe, bound, `term`.
     let recurse := resolveNameRefsInTermWith modName ownNames universe in
     let resolveN := resolveNameRefWith modName ownNames universe in
-    let forField := λboundHere, field.eithers.map
-          (λt.Field{
+    let forField := λboundHere, field. eithers.map
+          (λt. Field{
               name = Field[name] field,
-              `term` = t})
-          (recurse boundHere (Field[`term`] field)) in
-    let forCaseAlternative := λboundHere, alt.eithers.map
-          (λh.CaseAlternative{
+              term = t})
+          (recurse boundHere (Field[term] field)) in
+    let forCaseAlternative := λboundHere, alt. eithers.map
+          (λh. CaseAlternative{
               name = CaseAlternative[name] alt,
               handler = h})
           (recurse
             boundHere
             (CaseAlternative[handler] alt)) in
-    cases(Term){
-      annotated = λat.
-          let ann := AnnotatedTerm[annotation] at in
-          let forAnn := λp.eithers.map
-                (λv.(first p, v))
-                (recurse bound (second p)) in
-          eithers.bind
-            (cases(Term){
-              `map` = λm.eithers.map
-                    (λrpairs.Term{
-                        `map` = maps.fromList rpairs})
-                    (eithers.mapList forAnn (maps.toList m)),
-              `_` = right(ann)}
-              ann)
-            (λrann.eithers.map
-                (λb.Term{
-                    annotated = AnnotatedTerm{
-                      body = b,
-                      annotation = rann}})
-                (recurse bound (AnnotatedTerm[body] at))),
-      application = λa.eithers.bind
-            (recurse bound (Application[function] a))
-            (λf.eithers.map
-                (λx.Term{
-                    application = Application{
-                      function = f,
-                      argument = x}})
-                (recurse bound (Application[argument] a))),
-      `cases` = λcs.eithers.bind
-            (resolveN (CaseStatement[typeName] cs))
-            (λtn.eithers.bind
-                (eithers.mapOptional
-                  (recurse bound)
-                  (CaseStatement[default] cs))
-                (λrdflt.eithers.map
-                    (λrcases.Term{
-                        `cases` = CaseStatement{
-                          typeName = tn,
-                          default = rdflt,
-                          `cases` = rcases}})
-                    (eithers.mapList
-                      (forCaseAlternative bound)
-                      (CaseStatement[`cases`] cs)))),
-      `either` = λe.eithers.bind
-            (eithers.either
-              (λl.eithers.map (λx.left(x)) (recurse bound l))
-              (λr.eithers.map (λx.right(x)) (recurse bound r))
-              e)
-            (λre.right(Term{`either` = re})),
-      lambda = λl.
-          let param := Lambda[parameter] l in
-          let `bound'` := sets.insert (Name[] param) bound in
-          eithers.map
-            (λb.Term{
-                lambda = Lambda{
-                  parameter = param,
-                  domain = Lambda[domain] l,
-                  body = b}})
-            (resolveNameRefsInTermWith
-              modName
-              ownNames
-              universe
-              `bound'`
-              (Lambda[body] l)),
-      `let` = λlt.
-          let bindingNames := sets.fromList
-              (lists.map
-                (λb.Name[] (Binding[name] b))
-                (Let[bindings] lt)) in
-          let `bound'` := sets.union bound bindingNames in
-          let mapBinding := λb.eithers.map
-                (λt.Binding{
-                    name = Binding[name] b,
-                    `term` = t,
-                    typeScheme = Binding[typeScheme] b})
-                (resolveNameRefsInTermWith
-                  modName
-                  ownNames
-                  universe
-                  `bound'`
-                  (Binding[`term`] b)) in
-          eithers.bind
-            (eithers.mapList mapBinding (Let[bindings] lt))
-            (λrbindings.eithers.map
-                (λrenv.Term{
-                    `let` = Let{
-                      bindings = rbindings,
-                      body = renv}})
-                (resolveNameRefsInTermWith
-                  modName
-                  ownNames
-                  universe
-                  `bound'`
-                  (Let[body] lt))),
-      `list` = λels.eithers.map
-            (λx.Term{`list` = x})
-            (eithers.mapList (recurse bound) els),
-      literal = λv.right(Term{literal = v}),
-      `map` = λm.
-          let forPair := λp.eithers.bind
-                (recurse bound (first p))
-                (λk.eithers.map
-                    (λv.(k, v))
-                    (recurse bound (second p)))
-          in eithers.map
-            (λrpairs.Term{`map` = maps.fromList rpairs})
-            (eithers.mapList forPair (maps.toList m)),
-      `optional` = λm.eithers.map
-            (λx.Term{`optional` = x})
-            (eithers.mapOptional (recurse bound) m),
-      pair = λp.eithers.bind
-            (recurse bound (first p))
-            (λf.eithers.map
-                (λs.Term{pair = (f, s)})
-                (recurse bound (second p))),
-      `project` = λp.eithers.map
-            (λtn.Term{
-                `project` = Projection{
-                  typeName = tn,
-                  fieldName = Projection[fieldName] p}})
-            (resolveN (Projection[typeName] p)),
-      `record` = λr.eithers.bind
-            (resolveN (Record[typeName] r))
-            (λtn.eithers.map
-                (λrfields.Term{
-                    `record` = Record{
-                      typeName = tn,
-                      fields = rfields}})
-                (eithers.mapList
-                  (forField bound)
-                  (Record[fields] r))),
-      `set` = λs.eithers.map
-            (λrlist.Term{`set` = sets.fromList rlist})
-            (eithers.mapList (recurse bound) (sets.toList s)),
-      typeApplication = λtt.eithers.map
-            (λb.Term{
-                typeApplication = TypeApplicationTerm{
-                  body = b,
-                  `type` = TypeApplicationTerm[`type`] tt}})
-            (recurse
-              bound
-              (TypeApplicationTerm[body] tt)),
-      typeLambda = λta.eithers.map
-            (λb.Term{
-                typeLambda = TypeLambda{
-                  parameter = TypeLambda[parameter] ta,
-                  body = b}})
-            (recurse bound (TypeLambda[body] ta)),
-      `inject` = λinj.eithers.bind
-            (resolveN (Injection[typeName] inj))
-            (λtn.eithers.map
-                (λrfield.Term{
-                    `inject` = Injection{
-                      typeName = tn,
-                      field = rfield}})
-                (forField bound (Injection[field] inj))),
-      `unit` = λ`_`.right(Term{`unit`}),
-      `unwrap` = λn.eithers.map
-            (λx.Term{`unwrap` = x})
-            (resolveN n),
-      variable = λv.ifElse
-            (sets.member (Name[] v) bound)
-            right(Term{variable = v})
-            (eithers.map
-              (λx.Term{variable = x})
-              (resolveN v)),
-      `wrap` = λwt.eithers.bind
-            (resolveN (WrappedTerm[typeName] wt))
-            (λtn.eithers.map
-                (λb.Term{
-                    `wrap` = WrappedTerm{
-                      typeName = tn,
-                      body = b}})
-                (recurse bound (WrappedTerm[body] wt)))}
-      `term`
+    case Term `term` {
+      annotated at = let ann := AnnotatedTerm[annotation] at in
+        let forAnn := λp. eithers.map
+              (λv. (first p, v))
+              (recurse bound (second p)) in
+        eithers.bind
+          (case Term ann {
+            map m = eithers.map
+                (λrpairs. Term{map = maps.fromList rpairs})
+                (eithers.mapList forAnn (maps.toList m)),
+            _ = right(ann)})
+          (λrann. eithers.map
+              (λb. Term{
+                  annotated = AnnotatedTerm{
+                    body = b,
+                    annotation = rann}})
+              (recurse bound (AnnotatedTerm[body] at))),
+      application a = eithers.bind
+          (recurse bound (Application[function] a))
+          (λf. eithers.map
+              (λx. Term{
+                  application = Application{
+                    function = f,
+                    argument = x}})
+              (recurse bound (Application[argument] a))),
+      cases cs = eithers.bind
+          (resolveN (CaseStatement[typeName] cs))
+          (λtn. eithers.bind
+              (eithers.mapOptional
+                (recurse bound)
+                (CaseStatement[default] cs))
+              (λrdflt. eithers.map
+                  (λrcases. Term{
+                      cases = CaseStatement{
+                        typeName = tn,
+                        default = rdflt,
+                        cases = rcases}})
+                  (eithers.mapList
+                    (forCaseAlternative bound)
+                    (CaseStatement[cases] cs)))),
+      either e = eithers.bind
+          (eithers.either
+            (λl. eithers.map (λx. left(x)) (recurse bound l))
+            (λr. eithers.map (λx. right(x)) (recurse bound r))
+            e)
+          (λre. right(Term{either = re})),
+      lambda l = let param := Lambda[parameter] l in
+        let `bound'` := sets.insert (Name[] param) bound in
+        eithers.map
+          (λb. Term{
+              lambda = Lambda{
+                parameter = param,
+                domain = Lambda[domain] l,
+                body = b}})
+          (resolveNameRefsInTermWith
+            modName
+            ownNames
+            universe
+            `bound'`
+            (Lambda[body] l)),
+      let lt = let bindingNames := sets.fromList
+            (lists.map
+              (λb. Name[] (Binding[name] b))
+              (Let[bindings] lt)) in
+        let `bound'` := sets.union bound bindingNames in
+        let mapBinding := λb. eithers.map
+              (λt. Binding{
+                  name = Binding[name] b,
+                  term = t,
+                  typeScheme = Binding[typeScheme] b})
+              (resolveNameRefsInTermWith
+                modName
+                ownNames
+                universe
+                `bound'`
+                (Binding[term] b)) in
+        eithers.bind
+          (eithers.mapList mapBinding (Let[bindings] lt))
+          (λrbindings. eithers.map
+              (λrenv. Term{
+                  let = Let{
+                    bindings = rbindings,
+                    body = renv}})
+              (resolveNameRefsInTermWith
+                modName
+                ownNames
+                universe
+                `bound'`
+                (Let[body] lt))),
+      list els = eithers.map
+          (λx. Term{list = x})
+          (eithers.mapList (recurse bound) els),
+      literal v = right(Term{literal = v}),
+      map m = let forPair := λp. eithers.bind
+              (recurse bound (first p))
+              (λk. eithers.map
+                  (λv. (k, v))
+                  (recurse bound (second p)))
+        in eithers.map
+          (λrpairs. Term{map = maps.fromList rpairs})
+          (eithers.mapList forPair (maps.toList m)),
+      optional m = eithers.map
+          (λx. Term{optional = x})
+          (eithers.mapOptional (recurse bound) m),
+      pair p = eithers.bind
+          (recurse bound (first p))
+          (λf. eithers.map
+              (λs. Term{pair = (f, s)})
+              (recurse bound (second p))),
+      project p = eithers.map
+          (λtn. Term{
+              project = Projection{
+                typeName = tn,
+                fieldName = Projection[fieldName] p}})
+          (resolveN (Projection[typeName] p)),
+      record r = eithers.bind
+          (resolveN (Record[typeName] r))
+          (λtn. eithers.map
+              (λrfields. Term{
+                  record = Record{
+                    typeName = tn,
+                    fields = rfields}})
+              (eithers.mapList (forField bound) (Record[fields] r))),
+      set s = eithers.map
+          (λrlist. Term{set = sets.fromList rlist})
+          (eithers.mapList (recurse bound) (sets.toList s)),
+      typeApplication tt = eithers.map
+          (λb. Term{
+              typeApplication = TypeApplicationTerm{
+                body = b,
+                type = TypeApplicationTerm[type] tt}})
+          (recurse bound (TypeApplicationTerm[body] tt)),
+      typeLambda ta = eithers.map
+          (λb. Term{
+              typeLambda = TypeLambda{
+                parameter = TypeLambda[parameter] ta,
+                body = b}})
+          (recurse bound (TypeLambda[body] ta)),
+      inject inj = eithers.bind
+          (resolveN (Injection[typeName] inj))
+          (λtn. eithers.map
+              (λrfield. Term{
+                  inject = Injection{
+                    typeName = tn,
+                    field = rfield}})
+              (forField bound (Injection[field] inj))),
+      unit _ = right(Term{`unit`}),
+      unwrap n = eithers.map (λx. Term{unwrap = x}) (resolveN n),
+      variable v = ifElse
+          (sets.member (Name[] v) bound)
+          right(Term{variable = v})
+          (eithers.map (λx. Term{variable = x}) (resolveN v)),
+      wrap wt = eithers.bind
+          (resolveN (WrappedTerm[typeName] wt))
+          (λtn. eithers.map
+              (λb. Term{
+                  wrap = WrappedTerm{
+                    typeName = tn,
+                    body = b}})
+              (recurse bound (WrappedTerm[body] wt)))}
 
 ## Recursively resolve bare name references inside a type against the printer's universe, tracking bound type variables
 term resolveNameRefsInTypeWith =
   λmodName, ownNames, universe, bound, typ.
     let recurse := resolveNameRefsInTypeWith modName ownNames universe in
-    let forField := λboundHere, field.eithers.map
-          (λt.FieldType{
+    let forField := λboundHere, field. eithers.map
+          (λt. FieldType{
               name = FieldType[name] field,
-              `type` = t})
-          (recurse boundHere (FieldType[`type`] field)) in
-    cases(Type){
-      annotated = λat.
-          let ann := AnnotatedType[annotation] at in
-          let resolveV := resolveNameRefsInTermWith
-              modName
-              ownNames
-              universe
-              sets.empty in
-          let forAnn := λp.eithers.map
-                (λv.(first p, v))
-                (resolveV (second p)) in
-          eithers.bind
-            (cases(Term){
-              `map` = λm.eithers.map
-                    (λrpairs.Term{
-                        `map` = maps.fromList rpairs})
-                    (eithers.mapList forAnn (maps.toList m)),
-              `_` = right(ann)}
-              ann)
-            (λrann.eithers.map
-                (λb.Type{
-                    annotated = AnnotatedType{
-                      body = b,
-                      annotation = rann}})
-                (recurse bound (AnnotatedType[body] at))),
-      application = λapp.eithers.bind
-            (recurse bound (ApplicationType[function] app))
-            (λf.eithers.map
-                (λa.Type{
-                    application = ApplicationType{
-                      function = f,
-                      argument = a}})
-                (recurse
-                  bound
-                  (ApplicationType[argument] app))),
-      `effect` = λt.eithers.map
-            (λx.Type{`effect` = x})
-            (recurse bound t),
-      `either` = λet.eithers.bind
-            (recurse bound (EitherType[`left`] et))
-            (λl.eithers.map
-                (λr.Type{
-                    `either` = EitherType{
-                      `left` = l,
-                      `right` = r}})
-                (recurse bound (EitherType[`right`] et))),
-      `forall` = λft.
-          let param := ForallType[parameter] ft in
-          let `bound'` := sets.insert (Name[] param) bound in
-          eithers.map
-            (λb.Type{
-                `forall` = ForallType{
-                  parameter = param,
-                  body = b}})
-            (resolveNameRefsInTypeWith
-              modName
-              ownNames
-              universe
-              `bound'`
-              (ForallType[body] ft)),
-      function = λfun.eithers.bind
-            (recurse bound (FunctionType[domain] fun))
-            (λd.eithers.map
-                (λc.Type{
-                    function = FunctionType{
-                      domain = d,
-                      codomain = c}})
-                (recurse bound (FunctionType[codomain] fun))),
-      `list` = λt.eithers.map
-            (λx.Type{`list` = x})
-            (recurse bound t),
-      literal = λlt.right(Type{literal = lt}),
-      `map` = λmt.eithers.bind
-            (recurse bound (MapType[keys] mt))
-            (λk.eithers.map
-                (λv.Type{`map` = MapType{keys = k, values = v}})
-                (recurse bound (MapType[values] mt))),
-      `optional` = λt.eithers.map
-            (λx.Type{`optional` = x})
-            (recurse bound t),
-      pair = λpt.eithers.bind
-            (recurse bound (PairType[first] pt))
-            (λf.eithers.map
-                (λs.Type{pair = PairType{first = f, second = s}})
-                (recurse bound (PairType[second] pt))),
-      `record` = λrt.eithers.map
-            (λx.Type{`record` = x})
-            (eithers.mapList (forField bound) rt),
-      `set` = λt.eithers.map (λx.Type{`set` = x}) (recurse bound t),
-      `union` = λrt.eithers.map
-            (λx.Type{`union` = x})
-            (eithers.mapList (forField bound) rt),
-      `unit` = λ`_`.right(Type{`unit`}),
-      variable = λn.ifElse
-            (sets.member (Name[] n) bound)
-            right(Type{variable = n})
-            (eithers.map
-              (λx.Type{variable = x})
-              (resolveNameRefWith modName ownNames universe n)),
-      `void` = λ`_`.right(Type{`void`}),
-      `wrap` = λwt.eithers.map
-            (λx.Type{`wrap` = x})
-            (recurse bound wt)}
-      typ
+              type = t})
+          (recurse boundHere (FieldType[type] field)) in
+    case Type typ {
+      annotated at = let ann := AnnotatedType[annotation] at in
+        let resolveV := resolveNameRefsInTermWith
+            modName
+            ownNames
+            universe
+            sets.empty in
+        let forAnn := λp. eithers.map
+              (λv. (first p, v))
+              (resolveV (second p)) in
+        eithers.bind
+          (case Term ann {
+            map m = eithers.map
+                (λrpairs. Term{map = maps.fromList rpairs})
+                (eithers.mapList forAnn (maps.toList m)),
+            _ = right(ann)})
+          (λrann. eithers.map
+              (λb. Type{
+                  annotated = AnnotatedType{
+                    body = b,
+                    annotation = rann}})
+              (recurse bound (AnnotatedType[body] at))),
+      application app = eithers.bind
+          (recurse bound (ApplicationType[function] app))
+          (λf. eithers.map
+              (λa. Type{
+                  application = ApplicationType{
+                    function = f,
+                    argument = a}})
+              (recurse bound (ApplicationType[argument] app))),
+      effect t = eithers.map (λx. Type{effect = x}) (recurse bound t),
+      either et = eithers.bind
+          (recurse bound (EitherType[left] et))
+          (λl. eithers.map
+              (λr. Type{either = EitherType{left = l, right = r}})
+              (recurse bound (EitherType[right] et))),
+      forall ft = let param := ForallType[parameter] ft in
+        let `bound'` := sets.insert (Name[] param) bound in
+        eithers.map
+          (λb. Type{forall = ForallType{parameter = param, body = b}})
+          (resolveNameRefsInTypeWith
+            modName
+            ownNames
+            universe
+            `bound'`
+            (ForallType[body] ft)),
+      function fun = eithers.bind
+          (recurse bound (FunctionType[domain] fun))
+          (λd. eithers.map
+              (λc. Type{
+                  function = FunctionType{
+                    domain = d,
+                    codomain = c}})
+              (recurse bound (FunctionType[codomain] fun))),
+      list t = eithers.map (λx. Type{list = x}) (recurse bound t),
+      literal lt = right(Type{literal = lt}),
+      map mt = eithers.bind
+          (recurse bound (MapType[keys] mt))
+          (λk. eithers.map
+              (λv. Type{map = MapType{keys = k, values = v}})
+              (recurse bound (MapType[values] mt))),
+      optional t = eithers.map (λx. Type{optional = x}) (recurse bound t),
+      pair pt = eithers.bind
+          (recurse bound (PairType[first] pt))
+          (λf. eithers.map
+              (λs. Type{pair = PairType{first = f, second = s}})
+              (recurse bound (PairType[second] pt))),
+      record rt = eithers.map
+          (λx. Type{record = x})
+          (eithers.mapList (forField bound) rt),
+      set t = eithers.map (λx. Type{set = x}) (recurse bound t),
+      union rt = eithers.map
+          (λx. Type{union = x})
+          (eithers.mapList (forField bound) rt),
+      unit _ = right(Type{`unit`}),
+      variable n = ifElse
+          (sets.member (Name[] n) bound)
+          right(Type{variable = n})
+          (eithers.map
+            (λx. Type{variable = x})
+            (resolveNameRefWith modName ownNames universe n)),
+      void _ = right(Type{`void`}),
+      wrap wt = eithers.map (λx. Type{wrap = x}) (recurse bound wt)}
 
 ## Remove every span annotation from a type's own annotation payloads
 term stripSpansInType =
   λtyp.
     let remove := λrecurse, typ.
         let rewritten := recurse typ
-        in cases(Type){
-          annotated = λat.Type{
-                annotated = AnnotatedType{
-                  body = AnnotatedType[body] at,
-                  annotation = stripSpans
-                      (AnnotatedType[annotation] at)}},
-          `_` = rewritten}
-          rewritten
+        in case Type rewritten {
+          annotated at = Type{
+            annotated = AnnotatedType{
+              body = AnnotatedType[body] at,
+              annotation = stripSpans
+                  (AnnotatedType[annotation] at)}},
+          _ = rewritten}
     in rewriteType remove typ
 
 ## Parse a term definition: ['##' doc comment] 'term name [: termSignature] = term'
 term termDefinitionParser =
-  λmodName.parsers.bind
+  λmodName. parsers.bind
       (docCommentBlock modName)
-      (λmmeta.parsers.bind
+      (λmmeta. parsers.bind
           (keyword "term")
-          (λ`_`.parsers.bind
+          (λ_. parsers.bind
               identifier
-              (λlocal.parsers.bind
-                  (parsers.optional (parsers.bind (keyword ":") (λ`_`.core.termSignature)))
-                  (λmsig.parsers.bind
+              (λlocal. parsers.bind
+                  (parsers.optional (parsers.bind (keyword ":") (λ_. core.termSignature)))
+                  (λmsig. parsers.bind
                       (keyword "=")
-                      (λ`_`.parsers.map
+                      (λ_. parsers.map
                           (λt.
                             let reattached := reattachTermDescriptionToBody mmeta t
                             in Definition{
-                              `term` = TermDefinition{
+                              term = TermDefinition{
                                 name = qualifyLocalName modName local,
                                 metadata = first reattached,
                                 signature = msig,
@@ -1601,86 +1549,95 @@ term termDefinitionParser =
                           (token (parsers.map stripSpans core.term)))))))
 
 ## Parse a token followed by optional trailing whitespace
-term token = λp.parsers.bind p (λx.parsers.bind whitespace (λ`_`.parsers.pure x))
+term token = λp. parsers.bind p (λx. parsers.bind whitespace (λ_. parsers.pure x))
 
-## Parse a type definition: ['##' doc comment] 'type name = typeScheme'
+## Parse a type definition: ['##' doc comment] 'type name [param ...] = typeScheme'; 'type Pair a b = T' means 'type Pair = forall a, b. T' (#857)
 term typeDefinitionParser =
-  λmodName.parsers.bind
+  λmodName. parsers.bind
       (docCommentBlock modName)
-      (λmmeta.parsers.bind
+      (λmmeta. parsers.bind
           (keyword "type")
-          (λ`_`.parsers.bind
+          (λ_. parsers.bind
               identifier
-              (λlocal.parsers.bind
-                  (keyword "=")
-                  (λ`_`.parsers.map
-                      (λts.
-                        let reattached := reattachTypeDescriptionToBody
-                            mmeta
-                            (stripSpansInType (TypeScheme[body] ts))
-                        in Definition{
-                          `type` = TypeDefinition{
-                            name = qualifyLocalName modName local,
-                            metadata = first reattached,
-                            body = TypeScheme{
-                              variables = TypeScheme[variables] ts,
-                              body = second reattached,
-                              constraints = TypeScheme[constraints] ts}}})
-                      (token core.typeScheme)))))
+              (λlocal. parsers.bind
+                  (parsers.many core.binderName)
+                  (λparams. parsers.bind
+                      (keyword "=")
+                      (λ_. parsers.map
+                          (λts0.
+                            let ts := TypeScheme{
+                              variables = TypeScheme[variables] ts0,
+                              body = lists.foldl
+                                  (λt, v. Type{
+                                      forall = ForallType{
+                                        parameter = v,
+                                        body = t}})
+                                  (TypeScheme[body] ts0)
+                                  (lists.reverse params),
+                              constraints = TypeScheme[constraints] ts0} in
+                            let reattached := reattachTypeDescriptionToBody
+                                mmeta
+                                (stripSpansInType (TypeScheme[body] ts)) in
+                            Definition{
+                              type = TypeDefinition{
+                                name = qualifyLocalName modName local,
+                                metadata = first reattached,
+                                body = TypeScheme{
+                                  variables = TypeScheme[variables] ts,
+                                  body = second reattached,
+                                  constraints = TypeScheme[constraints] ts}}})
+                          (token core.typeScheme))))))
 
 ## Map each of a module's own type definitions to its (deannotated) scheme body (#809)
 term typeEnvFromDefinitions =
-  λdefs.maps.fromList
+  λdefs. maps.fromList
       (optionals.givens
         (lists.map
-          (λdef.cases(Definition){`type` = λtd.given((TypeDefinition[name] td, TypeScheme[body] (TypeDefinition[body] td))), `_` = none}
-              def)
+          (λdef. case Definition def {type td = given((TypeDefinition[name] td, TypeScheme[body] (TypeDefinition[body] td))), _ = none})
           defs))
 
 ## Build the flat set of fully-qualified union type names across a list of modules (#842)
 term unionTypeNamesOf =
-  λmods.sets.fromList
+  λmods. sets.fromList
       (lists.concat
         (lists.map
-          (λmod.optionals.givens
+          (λmod. optionals.givens
               (lists.map
-                (λdef.cases(Definition){
-                    `type` = λtd.ifElse
-                          (isUnionType (TypeScheme[body] (TypeDefinition[body] td)))
-                          given(TypeDefinition[name] td)
-                          none,
-                    `term` = λ`_`.none,
-                    `primitive` = λ`_`.none}
-                    def)
+                (λdef. case Definition def {
+                    type td = ifElse
+                        (isUnionType (TypeScheme[body] (TypeDefinition[body] td)))
+                        given(TypeDefinition[name] td)
+                        none,
+                    term _ = none,
+                    primitive _ = none})
                 (Module[definitions] mod)))
           mods))
 
 ## Build a module's (name, declared-names) universe entry (#842)
 term universeEntryOf =
-  λmod.(
+  λmod. (
       Module[name] mod,
       sets.fromList
         (lists.map
-          (λdef.cases(Definition){
-              `type` = λtd.TypeDefinition[name] td,
-              `term` = λtd.TermDefinition[name] td,
-              `primitive` = λpd.PrimitiveDefinition[name] pd}
-              def)
+          (λdef. case Definition def {
+              type td = TypeDefinition[name] td,
+              term td = TermDefinition[name] td,
+              primitive pd = PrimitiveDefinition[name] pd})
           (Module[definitions] mod)))
 
 ## Build a universe map (module name -> its declared local names) from a list of modules (#842)
-term universeNamesOf = λmods.maps.fromList (lists.map universeEntryOf mods)
+term universeNamesOf = λmods. maps.fromList (lists.map universeEntryOf mods)
 
 ## Skip zero or more whitespace characters and ordinary (non-'##') '#' line comments
 term whitespace =
   parsers.map
-    (λ`_`.unit)
+    (λ_. unit)
     (parsers.many
       (parsers.alt
-        (parsers.map (λ`_`.unit) (parsers.satisfy (λc.isSpace c)))
+        (parsers.map (λ_. unit) (parsers.satisfy (λc. isSpace c)))
         (parsers.try
           (parsers.bind
             (parsers.char 35:int32)
-            (λ`_`.parsers.bind
-                (parsers.alt parsers.eof (parsers.map (λ`_`.unit) (parsers.satisfy (λc.not (equal c 35:int32)))))
-                (λ`_`.parsers.map (λ`_`.unit) (parsers.many (parsers.satisfy (λc.not (equal c 10:int32))))))))))
+            (λ_. parsers.bind
+                (parsers.alt parsers.eof (parsers.map (λ_. unit) (parsers.satisfy (λc. not (equal c 35:int32)))))
+                (λ_. parsers.map (λ_. unit) (parsers.many (parsers.satisfy (λc. not (equal c 10:int32))))))))))
