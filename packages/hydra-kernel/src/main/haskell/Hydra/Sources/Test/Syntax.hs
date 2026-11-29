@@ -66,6 +66,7 @@ module_ = Module {
       Phantoms.toDefinition primitiveSignatureSyntaxGroup,
       Phantoms.toDefinition sourcePositionGroup,
       Phantoms.toDefinition sourceSpanGroup,
+      Phantoms.toDefinition syntaxRevisionGroup,
       Phantoms.toDefinition termDocCommentGroup,
       Phantoms.toDefinition typeSourceSpanGroup,
       Phantoms.toDefinition unqualifiedNamesGroup]
@@ -82,7 +83,8 @@ allTests = define "allTests" $
                  forallMultiBinderGroup, lambdaMultiBinderGroup, lazyParameterRoundtripGroup, mapSetLiteralGroup,
                  moduleAliasGroup, multiLineDocCommentGroup, nominalSugarGroup, operatorSugarGroup,
                  parseModulesGroup, primitiveProvisionGroup, primitiveSignatureSyntaxGroup, sourceSpanGroup,
-                 sourcePositionGroup, termDocCommentGroup, typeSourceSpanGroup, unqualifiedNamesGroup]
+                 sourcePositionGroup, syntaxRevisionGroup, termDocCommentGroup, typeSourceSpanGroup,
+                 unqualifiedNamesGroup]
 
 -- | Print a term signature, then parse the printed text back, and show the round-tripped
 -- signature. Compares against the original signature's own printed form, so the test both
@@ -157,25 +159,25 @@ lazyParameterRoundtripGroup = define "lazyParameterRoundtripGroup" $
   Testing.testGroup (string "lazy parameter syntax") nothing (list ([] :: [TypedTerm TestGroup])) (list [
     signaturePrintTest "ifElse: lazy then/else branches print with 'lazy' keyword"
       ifElseSignature
-      "\8704x.boolean \8594 lazy x \8594 lazy x \8594 x",
+      "\8704x. boolean \8594 lazy x \8594 lazy x \8594 x",
 
     signatureRoundtripTest "ifElse: lazy then/else branches round-trip" ifElseSignature,
 
     signaturePrintTest "findWithDefault: lazy default value prints with 'lazy' keyword"
       findWithDefaultSignature
-      "\8704k, v.lazy v \8594 k \8594 Map k v \8594 v",
+      "\8704k, v. lazy v \8594 k \8594 Map k v \8594 v",
 
     signatureRoundtripTest "findWithDefault: lazy default value round-trips" findWithDefaultSignature,
 
     signaturePrintTest "optionals.match: lazy default value prints with 'lazy' keyword"
       optionalsMatchSignature
-      "\8704x, y.optional<x> \8594 lazy y \8594 (x \8594 y) \8594 y",
+      "\8704x, y. optional<x> \8594 lazy y \8594 (x \8594 y) \8594 y",
 
     signatureRoundtripTest "optionals.match: lazy default value round-trips" optionalsMatchSignature,
 
     signaturePrintTest "no lazy parameters: no 'lazy' keyword appears"
       noLazyParamsSignature
-      "\8704x.boolean \8594 x \8594 x",
+      "\8704x. boolean \8594 x \8594 x",
 
     signatureRoundtripTest "no lazy parameters: round-trips cleanly" noLazyParamsSignature])
 
@@ -613,25 +615,25 @@ lambdaMultiBinderGroup = define "lambdaMultiBinderGroup" $
   Testing.testGroup (string "lambda/type-lambda multi-binder syntax") nothing (list ([] :: [TypedTerm TestGroup])) (list [
     termPrintTest "three directly-nested λ's collapse into one 'λa, b, c.'"
       lambdaTripleNestedTerm
-      "λa, b, c.a",
+      "λa, b, c. a",
 
     termRoundtripTest "three directly-nested λ's round-trip" lambdaTripleNestedTerm,
 
     termPrintTest "typed binders collapse with each binder keeping its own domain type"
       lambdaTypedNestedTerm
-      "λa:int32, b:string.a",
+      "λa:int32, b:string. a",
 
     termRoundtripTest "typed binders round-trip" lambdaTypedNestedTerm,
 
     termPrintTest "λ nested under an annotation does NOT collapse across the annotation"
       lambdaNestedUnderAnnotationTerm
-      "λa.(λb.b)@{description = \"inner\"}",
+      "λa. (λb. b)@{description = \"inner\"}",
 
     termRoundtripTest "λ nested under an annotation round-trips" lambdaNestedUnderAnnotationTerm,
 
     termPrintTest "three directly-nested Λ's collapse into one 'Λa, b, c.'"
       typeLambdaTripleNestedTerm
-      "Λa, b, c.a",
+      "Λa, b, c. a",
 
     termRoundtripTest "three directly-nested Λ's round-trip" typeLambdaTripleNestedTerm])
 
@@ -1876,3 +1878,206 @@ annotationRoundtripGroup = define "annotationRoundtripGroup" $
     typeRoundtripTest "stacked type annotations round-trip (chains left)"
       (T.annot (Maps.fromList $ Phantoms.list [Phantoms.pair (nm "outer") (strT "o")])
         (T.annot (Maps.fromList $ Phantoms.list [Phantoms.pair (nm "inner") (strT "i")]) T.string))])
+
+----------------------------------------------------------------------------------------------
+-- #857: syntax revision. Wave A: the parser accepts the new forms alongside the old ones, with an
+-- unchanged AST; the printer emits the decided forms (R1 field names, R2 binder spacing, R3 'case',
+-- R4 branch binders).
+
+-- | Parse a type from text and compare its printed form to the printed form of an expected type.
+typeParseTest :: String -> String -> TypedTerm Type -> TypedTerm TestCaseWithMetadata
+typeParseTest testName input expectedType = universalCase testName
+  (Eithers.either
+    (Phantoms.lambda "e" $ Phantoms.var "e")
+    (Phantoms.lambda "t2" $ PrintCore.type_ @@ Phantoms.var "t2")
+    (ParseCore.parseType @@ Phantoms.string input))
+  (PrintCore.type_ @@ expectedType)
+
+-- | Parse two term signatures and compare their printed forms (#857 D4: a trailing constraint clause
+-- must parse to the same signature as the header form).
+signatureParseEquivTest :: String -> String -> String -> TypedTerm TestCaseWithMetadata
+signatureParseEquivTest testName input1 input2 = universalCase testName (printParsed input1) (printParsed input2)
+  where
+    printParsed input = Eithers.either
+      (Phantoms.lambda "e" $ Phantoms.var "e")
+      (Phantoms.lambda "sig" $ PrintCore.termSignature @@ Phantoms.var "sig")
+      (ParseCore.parseTermSignature @@ Phantoms.string input)
+
+-- | Parse two type schemes and compare their printed forms.
+schemeParseEquivTest :: String -> String -> String -> TypedTerm TestCaseWithMetadata
+schemeParseEquivTest testName input1 input2 = universalCase testName (printParsed input1) (printParsed input2)
+  where
+    printParsed input = Eithers.either
+      (Phantoms.lambda "e" $ Phantoms.var "e")
+      (Phantoms.lambda "ts" $ PrintCore.typeScheme @@ Phantoms.var "ts")
+      (ParseCore.parseTypeScheme @@ Phantoms.string input)
+
+-- | Parse two one-primitive modules and compare their printed forms (#857 D3: the curried primitive
+-- signature must parse to the same signature as the #837 parenthesized form).
+primitiveFormsEquivTest :: String -> String -> String -> TypedTerm TestCaseWithMetadata
+primitiveFormsEquivTest testName def1 def2 = universalCase testName
+  (textRoundtripText ("module test.prims\n\n" ++ def1))
+  (textRoundtripText ("module test.prims\n\n" ++ def2))
+
+-- | Check only that a term signature fails to parse.
+signatureParseFailsTest :: String -> String -> TypedTerm TestCaseWithMetadata
+signatureParseFailsTest testName input = universalCase testName
+  (Eithers.either
+    (Phantoms.lambda "e" $ Phantoms.string "parse error")
+    (Phantoms.lambda "sig" $ PrintCore.termSignature @@ Phantoms.var "sig")
+    (ParseCore.parseTermSignature @@ Phantoms.string input))
+  (Phantoms.string "parse error")
+
+-- record example.Rec{type = 1:int32, list = "x"}: field labels that are reserved words
+reservedLabelRecordTerm :: TypedTerm Term
+reservedLabelRecordTerm = Core.termRecord (Core.record (nm "example.Rec")
+  (Phantoms.list [fld "type" (i32T 1), fld "list" (strT "x")]))
+
+-- cases(example.Length){meters = λm.m, _ = 0:int32} applied to len
+caseApplicationTerm :: TypedTerm Term
+caseApplicationTerm = appT
+  (casesT "example.Length" [fld "meters" (lamT "m" (varT "m")), fld "feet" (strT "f")] (Just (i32T 0)))
+  (varT "len")
+
+-- An all-ASCII module and its Unicode twin; both must parse to the same module (#857 R9).
+asciiModuleText :: String
+asciiModuleText = L.intercalate "\n" [
+  "module test.ascii",
+  "",
+  "type Pair a b = record{first: a, second: b}",
+  "type Fn = int32 -> list string",
+  "term apply : forall a, b. (a -> b) -> a -> b = \\f, x. f x",
+  "term poly = /\\t. \\x:t. x",
+  "term inst = apply.<int32>.<int32>",
+  "term pick = \\e. case test.ascii.E e {left l = l, right _ = 0:int32}",
+  ""]
+
+unicodeModuleText :: String
+unicodeModuleText = L.intercalate "\n" [
+  "module test.ascii",
+  "",
+  "type Pair = forall a, b. record{first: a, second: b}",
+  "type Fn = int32 → list<string>",
+  "term apply : ∀a, b. (a → b) → a → b = λf, x.f x",
+  "term poly = Λt.λx:t. x",    -- 't.x' would read as a qualified type name, so the body needs its space
+  "term inst = apply⟨int32⟩⟨int32⟩",
+  "term pick = λe.cases(test.ascii.E){left = λl.l, right = λ`_`.0:int32} e",
+  ""]
+
+syntaxRevisionGroup :: TypedTermDefinition TestGroup
+syntaxRevisionGroup = define "syntaxRevisionGroup" $
+  doc "Syntax revision (#857): new forms parse to the same AST as the old ones; the printer emits the decided forms" $
+  Testing.testGroup (string "syntax revision") nothing (list ([] :: [TypedTerm TestGroup])) (list [
+    -- R1: field names are never escaped; '_' is a bare wildcard binder
+    termPrintTest "R1: reserved-word field labels print bare"
+      reservedLabelRecordTerm "example.Rec{type = 1:int32, list = \"x\"}",
+    termRoundtripTest "R1: reserved-word field labels round-trip" reservedLabelRecordTerm,
+    termParseTest "R1: backticked labels still parse"
+      "example.Rec{`type` = 1:int32, `list` = \"x\"}" reservedLabelRecordTerm,
+    termPrintTest "R1: a reserved bare unit field keeps its backticks"
+      (Core.termRecord (Core.record (nm "example.Rec") (Phantoms.list [unitFld "none"]))) "example.Rec{`none`}",
+    termPrintTest "R1: projection of a reserved field name prints bare"
+      (Core.termProject (Core.projection (nm "example.Rec") (nm "type"))) "example.Rec[type]",
+    termParseTest "R1: bare '_' binder" "λ_. x" (lamT "_" (varT "x")),
+    termPrintTest "R1: '_' binder prints bare" (lamT "_" (varT "x")) "λ_. x",
+
+    -- R2: a space after the binder dot
+    termPrintTest "R2: lambda" (lamT "x" (appT (varT "f") (varT "x"))) "λx. f x",
+    termPrintTest "R2: type lambda"
+      (Core.termTypeLambda (Core.typeLambda (nm "t") (varT "x"))) "Λt. x",
+
+    -- R3 + R4: an applied cases prints as 'case T x {...}', with branch binders
+    termPrintTest "R3/R4: applied cases prints in case form with branch binders"
+      caseApplicationTerm "case example.Length len {meters m = m, feet = \"f\", _ = 0:int32}",
+    termRoundtripTest "R3/R4: case form round-trips" caseApplicationTerm,
+    termParseTest "R4: branch binders in raw cases"
+      "cases(example.Length){meters m = m, feet = \"f\", _ = 0:int32} len" caseApplicationTerm,
+    termPrintTest "R3: a further argument follows the case form"
+      (appT caseApplicationTerm (varT "y")) "case example.Length len {meters m = m, feet = \"f\", _ = 0:int32} y",
+
+    -- R5: keyword arguments by juxtaposition
+    termParseTest "R5: cases by juxtaposition"
+      "cases example.Length {meters m = m, feet = \"f\", _ = 0:int32} len" caseApplicationTerm,
+    termParseTest "R5: left by juxtaposition" "left x" (Core.termEither (asTerm (left (varT "x")))),
+    termParseTest "R5: right by juxtaposition, compound argument"
+      "right (f x)" (Core.termEither (asTerm (right (appT (varT "f") (varT "x"))))),
+    termParseTest "R5: given by juxtaposition" "given x" (Core.termOptional (just (varT "x"))),
+    termParseTest "R5: left(...) still parses" "left(x)" (Core.termEither (asTerm (left (varT "x")))),
+    termParseTest "R5: project by juxtaposition" "project example.Person firstName" projectTermVal,
+    termParseTest "R5: unwrap by juxtaposition" "unwrap example.Meters" unwrapTermVal,
+    termParseTest "R5: inject by juxtaposition" "inject example.Length {meters = 1:int32}" injectDataTerm,
+    termParseTest "R5: record by juxtaposition"
+      "record example.Person {firstName = \"Alice\", age = 30:int32}" recordPersonTerm,
+    termParseTest "R5: wrap by juxtaposition" "wrap example.Meters 100:int32" wrapLiteralTerm,
+    termParseTest "R5: wrap(...){...} still parses" "wrap(example.Meters){100:int32}" wrapLiteralTerm,
+
+    -- R8: type application by juxtaposition for built-in type constructors
+    typeParseTest "R8: list T" "list int32" (T.list T.int32),
+    typeParseTest "R8: map K V" "map string (list int32)" (T.map T.string (T.list T.int32)),
+    typeParseTest "R8: either L R" "either string int32" (T.either_ T.string T.int32),
+    typeParseTest "R8: optional (set T)" "optional (set string)" (T.optional (T.set T.string)),
+    typeParseTest "R8: wrap T" "wrap int32" (Core.typeWrap T.int32),
+    typeParseTest "R8: list<T> still parses" "list<int32>" (T.list T.int32),
+
+    -- R9: ASCII alternatives
+    termParseTest "R9: backslash for λ" "\\x. f x" (lamT "x" (appT (varT "f") (varT "x"))),
+    termParseTest "R9: /\\ for Λ" "/\\t. x" (Core.termTypeLambda (Core.typeLambda (nm "t") (varT "x"))),
+    termParseTest "R9: abutting .<T> for ⟨T⟩" "f.<int32>"
+      (Core.termTypeApplication (Core.typeApplicationTerm (varT "f") T.int32)),
+    termParseTest "D2: .<T> after a qualified name" "lists.map.<int32>"
+      (Core.termTypeApplication (Core.typeApplicationTerm (varT "lists.map") T.int32)),
+    termParseTest "D2: .<T> with an old-form angle type inside" "f.<list<int32>>"
+      (Core.termTypeApplication (Core.typeApplicationTerm (varT "f") (T.list T.int32))),
+    typeParseTest "R9: -> for →" "int32 -> string" (T.function T.int32 T.string),
+    universalCase "R9: an all-ASCII module parses to the same module as its Unicode twin"
+      (parseModulesResultText [] [("ascii.hydra", asciiModuleText)])
+      (parseModulesResultText [] [("unicode.hydra", unicodeModuleText)]),
+
+    -- R7: headed collection literals
+    termParseTest "R7: map{...}" "map{\"a\" = 1:int32}"
+      (Core.termMap (Maps.fromList (Phantoms.list [Phantoms.pair (strT "a") (i32T 1)]))),
+    termParseTest "R7: empty map{}" "map{}"
+      (Core.termMap (Maps.fromList (Phantoms.list ([] :: [TypedTerm (Term, Term)])))),
+    termParseTest "R7: set {...} with a space" "set {1:int32}"
+      (Core.termSet (Sets.fromList (Phantoms.list [i32T 1]))),
+
+    -- R10: trailing commas
+    termParseTest "R10: trailing comma in a list" "[1:int32, 2:int32,]"
+      (Core.termList (Phantoms.list [i32T 1, i32T 2])),
+    termParseTest "R10: trailing comma in record sugar"
+      "example.Person{firstName = \"Alice\", age = 30:int32,}" recordPersonTerm,
+    termParseTest "R10: trailing comma in case branches"
+      "case example.Length len {meters m = m, feet = \"f\", _ = 0:int32,}" caseApplicationTerm,
+
+    -- R13: 'Name/field' projection and 'Name/' unwrap
+    termParseTest "R13: Name/field" "example.Person/firstName" projectTermVal,
+    termParseTest "R13: Name/ unwrap" "example.Meters/" unwrapTermVal,
+    termParseTest "R13: Name/ applied needs a space" "example.Meters/ x" (appT unwrapTermVal (varT "x")),
+
+    -- D4: trailing constraint clause
+    signatureParseEquivTest "D4: trailing where in a term signature"
+      "forall x. x -> x -> boolean where equality x" "\8704x. (equality x) \8658 x \8594 x \8594 boolean",
+    signatureParseEquivTest "D4: several trailing constraints, trailing comma"
+      "forall k, v. k -> v -> boolean where ordering k, equality v,"
+      "\8704k, v. (ordering k, equality v) \8658 k \8594 v \8594 boolean",
+    schemeParseEquivTest "D4: trailing where in a type scheme"
+      "\8704x. list x where ordering x" "\8704x. (ordering x) \8658 list x",
+    signatureParseFailsTest "D4: a trailing constraint on an unbound variable is an error"
+      "forall x. x -> boolean where equality y",
+
+    -- D3: curried primitive signatures with optionally named parameters (the printer still writes the #837 form)
+    primitiveFormsEquivTest "D3: curried named primitive signature"
+      "primitive add : (x: int32) -> (y: int32) -> int32"
+      "primitive add (x: int32, y: int32) : int32",
+    primitiveFormsEquivTest "D3: partial naming gives unnamed parameters positional names"
+      "primitive add : (x: int32) -> int32 -> int32"
+      "primitive add (x: int32, arg1: int32) : int32",
+    primitiveFormsEquivTest "D3: header and a function-typed parameter"
+      "primitive bind : forall x, y. (e: effect x) -> (f: x -> effect y) -> effect y"
+      "primitive bind \8704x, y. (e: effect x, f: (x \8594 effect y)) : effect y",
+    primitiveFormsEquivTest "D3: lazy parameters"
+      "primitive pick : forall x. boolean -> (t: lazy x) -> (f: lazy x) -> x"
+      "primitive pick \8704x. (arg0: boolean, t: lazy x, f: lazy x) : x",
+    primitiveFormsEquivTest "D3 + D4: curried signature with a trailing where clause"
+      "primitive same : forall x. (a: x) -> (b: x) -> boolean where equality x"
+      "primitive same \8704x. (equality x) \8658 (a: x, b: x) : boolean"])
