@@ -447,6 +447,48 @@
             "annotation": {"map": [{"key": {"variable": "firstClassType"}, "value": {"literal": {"boolean": true}}}]}}}}},
     {
       "term": {
+        "name": "hydra.core.test.testTypes.testTypeBox",
+        "signature": {"typeParameters": [], "parameters": [], "result": {"type": {"variable": "hydra.core.model.Type"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "inject": {
+                "typeName": "hydra.core.model.Type",
+                "field": {
+                  "name": "forall",
+                  "term": {
+                    "record": {
+                      "typeName": "hydra.core.model.ForallType",
+                      "fields": [
+                        {"name": "parameter", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "a"}}}}},
+                        {
+                          "name": "body",
+                          "term": {
+                            "inject": {
+                              "typeName": "hydra.core.model.Type",
+                              "field": {
+                                "name": "record",
+                                "term": {
+                                  "list": [
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.model.FieldType",
+                                        "fields": [
+                                          {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "value"}}}}},
+                                          {
+                                            "name": "type",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.model.Type",
+                                                "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "a"}}}}}}}}]}}]}}}}}]}}}}},
+            "annotation": {"map": [{"key": {"variable": "firstClassType"}, "value": {"literal": {"boolean": true}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.core.test.testTypes.testTypeBoxName",
+        "signature": {"typeParameters": [], "parameters": [], "result": {"type": {"variable": "hydra.core.model.Name"}}},
+        "body": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "Box"}}}}}},
+    {
+      "term": {
         "name": "hydra.core.test.testTypes.testTypeBuddyListA",
         "signature": {"typeParameters": [], "parameters": [], "result": {"type": {"variable": "hydra.core.model.Type"}}},
         "body": {
@@ -1026,6 +1068,72 @@
         "name": "hydra.core.test.testTypes.testTypeName",
         "signature": {"typeParameters": [], "parameters": [], "result": {"type": {"variable": "hydra.core.model.Name"}}},
         "body": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "Test"}}}}}},
+    {
+      "term": {
+        "name": "hydra.core.test.testTypes.testTypeNestedTypeApplication",
+        "signature": {"typeParameters": [], "parameters": [], "result": {"type": {"variable": "hydra.core.model.Type"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "inject": {
+                "typeName": "hydra.core.model.Type",
+                "field": {
+                  "name": "record",
+                  "term": {
+                    "list": [
+                      {
+                        "record": {
+                          "typeName": "hydra.core.model.FieldType",
+                          "fields": [
+                            {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "nested"}}}}},
+                            {
+                              "name": "type",
+                              "term": {
+                                "inject": {
+                                  "typeName": "hydra.core.model.Type",
+                                  "field": {
+                                    "name": "application",
+                                    "term": {
+                                      "record": {
+                                        "typeName": "hydra.core.model.ApplicationType",
+                                        "fields": [
+                                          {
+                                            "name": "function",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.model.Type",
+                                                "field": {"name": "variable", "term": {"variable": "hydra.core.test.testTypes.testTypeBoxName"}}}}},
+                                          {
+                                            "name": "argument",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.model.Type",
+                                                "field": {
+                                                  "name": "application",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.model.ApplicationType",
+                                                      "fields": [
+                                                        {
+                                                          "name": "function",
+                                                          "term": {
+                                                            "inject": {
+                                                              "typeName": "hydra.core.model.Type",
+                                                              "field": {"name": "variable", "term": {"variable": "hydra.core.test.testTypes.testTypeBoxName"}}}}},
+                                                        {
+                                                          "name": "argument",
+                                                          "term": {
+                                                            "inject": {
+                                                              "typeName": "hydra.core.model.Type",
+                                                              "field": {
+                                                                "name": "literal",
+                                                                "term": {"inject": {"typeName": "hydra.core.model.LiteralType", "field": {"name": "string", "term": "unit"}}}}}}}]}}}}}}]}}}}}}]}}]}}}},
+            "annotation": {"map": [{"key": {"variable": "firstClassType"}, "value": {"literal": {"boolean": true}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.core.test.testTypes.testTypeNestedTypeApplicationName",
+        "signature": {"typeParameters": [], "parameters": [], "result": {"type": {"variable": "hydra.core.model.Name"}}},
+        "body": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "NestedTypeApplication"}}}}}},
     {
       "term": {
         "name": "hydra.core.test.testTypes.testTypeNumber",

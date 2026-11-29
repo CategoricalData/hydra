@@ -67,7 +67,10 @@
                                               "name": "term",
                                               "term": {
                                                 "application": {
-                                                  "function": {"application": {"function": {"variable": "hydra.core.encode.typed.typedTerm"}, "argument": {"variable": "a"}}},
+                                                  "function": {
+                                                    "application": {
+                                                      "function": {"typeApplication": {"body": {"variable": "hydra.core.encode.typed.typedTerm"}, "type": {"variable": "a"}}},
+                                                      "argument": {"variable": "a"}}},
                                                   "argument": {
                                                     "application": {
                                                       "function": {"project": {"typeName": "hydra.core.typed.TypedBinding", "fieldName": "term"}},
@@ -228,7 +231,10 @@
                                               "name": "term",
                                               "term": {
                                                 "application": {
-                                                  "function": {"application": {"function": {"variable": "hydra.core.encode.typed.typedTerm"}, "argument": {"variable": "a"}}},
+                                                  "function": {
+                                                    "application": {
+                                                      "function": {"typeApplication": {"body": {"variable": "hydra.core.encode.typed.typedTerm"}, "type": {"variable": "a"}}},
+                                                      "argument": {"variable": "a"}}},
                                                   "argument": {
                                                     "application": {
                                                       "function": {"project": {"typeName": "hydra.core.typed.TypedTermDefinition", "fieldName": "term"}},

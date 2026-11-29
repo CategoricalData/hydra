@@ -647,30 +647,30 @@ term destructuringSugarGroup =
     name = "destructuring sugar",
     description = none,
     subgroups = [],
-    `cases` = [
+    cases = [
       TestCaseWithMetadata{
         name = "pair let: let (x,y) := e in x + y",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt2.model.term t2)
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
                   (parseTerm "let (x, y) := e in x + y"),
-            expected = λ`_`.model.term
+            expected = λ_. model.term
                   Term{
-                    `let` = Let{
+                    let = Let{
                       bindings = [
-                        Binding{name = Name{"_hydra_destructure_pair"}, `term` = Term{variable = Name{"e"}}, typeScheme = none},
+                        Binding{name = Name{"_hydra_destructure_pair"}, term = Term{variable = Name{"e"}}, typeScheme = none},
                         Binding{
                           name = Name{"x"},
-                          `term` = Term{
+                          term = Term{
                             application = Application{
                               function = Term{variable = Name{"hydra.core.lib.pairs.first"}},
                               argument = Term{variable = Name{"_hydra_destructure_pair"}}}},
                           typeScheme = none},
                         Binding{
                           name = Name{"y"},
-                          `term` = Term{
+                          term = Term{
                             application = Application{
                               function = Term{variable = Name{"hydra.core.lib.pairs.second"}},
                               argument = Term{variable = Name{"_hydra_destructure_pair"}}}},
@@ -692,32 +692,32 @@ term destructuringSugarGroup =
         name = "pair lambda: λ(x,y). x",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt2.model.term t2)
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
                   (parseTerm "λ(x, y). x"),
-            expected = λ`_`.model.term
+            expected = λ_. model.term
                   Term{
                     lambda = Lambda{
                       parameter = Name{"_hydra_destructure_arg"},
                       domain = none,
                       body = Term{
-                        `let` = Let{
+                        let = Let{
                           bindings = [
                             Binding{
                               name = Name{"_hydra_destructure_pair"},
-                              `term` = Term{variable = Name{"_hydra_destructure_arg"}},
+                              term = Term{variable = Name{"_hydra_destructure_arg"}},
                               typeScheme = none},
                             Binding{
                               name = Name{"x"},
-                              `term` = Term{
+                              term = Term{
                                 application = Application{
                                   function = Term{variable = Name{"hydra.core.lib.pairs.first"}},
                                   argument = Term{variable = Name{"_hydra_destructure_pair"}}}},
                               typeScheme = none},
                             Binding{
                               name = Name{"y"},
-                              `term` = Term{
+                              term = Term{
                                 application = Application{
                                   function = Term{variable = Name{"hydra.core.lib.pairs.second"}},
                                   argument = Term{variable = Name{"_hydra_destructure_pair"}}}},
@@ -731,32 +731,32 @@ term destructuringSugarGroup =
         name = "typed-record let: let Person{firstName, lastName} := e in firstName",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt2.model.term t2)
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
                   (parseTerm
                     "let example.Person{firstName, lastName} := e in firstName"),
-            expected = λ`_`.model.term
+            expected = λ_. model.term
                   Term{
-                    `let` = Let{
+                    let = Let{
                       bindings = [
-                        Binding{name = Name{"_hydra_destructure_record"}, `term` = Term{variable = Name{"e"}}, typeScheme = none},
+                        Binding{name = Name{"_hydra_destructure_record"}, term = Term{variable = Name{"e"}}, typeScheme = none},
                         Binding{
                           name = Name{"firstName"},
-                          `term` = Term{
+                          term = Term{
                             application = Application{
                               function = Term{
-                                `project` = Projection{
+                                project = Projection{
                                   typeName = Name{"example.Person"},
                                   fieldName = Name{"firstName"}}},
                               argument = Term{variable = Name{"_hydra_destructure_record"}}}},
                           typeScheme = none},
                         Binding{
                           name = Name{"lastName"},
-                          `term` = Term{
+                          term = Term{
                             application = Application{
                               function = Term{
-                                `project` = Projection{
+                                project = Projection{
                                   typeName = Name{"example.Person"},
                                   fieldName = Name{"lastName"}}},
                               argument = Term{variable = Name{"_hydra_destructure_record"}}}},
@@ -770,38 +770,38 @@ term destructuringSugarGroup =
         name = "typed-record lambda: λPoint{x, y}. x",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt2.model.term t2)
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
                   (parseTerm "λexample.Point{x, y}. x"),
-            expected = λ`_`.model.term
+            expected = λ_. model.term
                   Term{
                     lambda = Lambda{
                       parameter = Name{"_hydra_destructure_arg"},
                       domain = none,
                       body = Term{
-                        `let` = Let{
+                        let = Let{
                           bindings = [
                             Binding{
                               name = Name{"_hydra_destructure_record"},
-                              `term` = Term{variable = Name{"_hydra_destructure_arg"}},
+                              term = Term{variable = Name{"_hydra_destructure_arg"}},
                               typeScheme = none},
                             Binding{
                               name = Name{"x"},
-                              `term` = Term{
+                              term = Term{
                                 application = Application{
                                   function = Term{
-                                    `project` = Projection{
+                                    project = Projection{
                                       typeName = Name{"example.Point"},
                                       fieldName = Name{"x"}}},
                                   argument = Term{variable = Name{"_hydra_destructure_record"}}}},
                               typeScheme = none},
                             Binding{
                               name = Name{"y"},
-                              `term` = Term{
+                              term = Term{
                                 application = Application{
                                   function = Term{
-                                    `project` = Projection{
+                                    project = Projection{
                                       typeName = Name{"example.Point"},
                                       fieldName = Name{"y"}}},
                                   argument = Term{variable = Name{"_hydra_destructure_record"}}}},
@@ -2971,16 +2971,16 @@ term operatorSugarGroup =
     name = "operator sugar",
     description = none,
     subgroups = [],
-    `cases` = [
+    cases = [
       TestCaseWithMetadata{
         name = "add: a + b -> math.add a b",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt2.model.term t2)
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
                   (parseTerm "a + b"),
-            expected = λ`_`.model.term
+            expected = λ_. model.term
                   Term{
                     application = Application{
                       function = Term{
@@ -2998,11 +2998,11 @@ term operatorSugarGroup =
         name = "sub: a - b -> math.sub a b (binary minus)",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt2.model.term t2)
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
                   (parseTerm "a - b"),
-            expected = λ`_`.model.term
+            expected = λ_. model.term
                   Term{
                     application = Application{
                       function = Term{
@@ -3020,11 +3020,11 @@ term operatorSugarGroup =
         name = "mul: a * b -> math.mul a b",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt2.model.term t2)
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
                   (parseTerm "a * b"),
-            expected = λ`_`.model.term
+            expected = λ_. model.term
                   Term{
                     application = Application{
                       function = Term{
@@ -3042,11 +3042,11 @@ term operatorSugarGroup =
         name = "div: a / b -> math.divide a b",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt2.model.term t2)
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
                   (parseTerm "a / b"),
-            expected = λ`_`.model.term
+            expected = λ_. model.term
                   Term{
                     application = Application{
                       function = Term{
@@ -3064,11 +3064,11 @@ term operatorSugarGroup =
         name = "precedence: a + b * c -> math.add a (math.mul b c)",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt2.model.term t2)
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
                   (parseTerm "a + b * c"),
-            expected = λ`_`.model.term
+            expected = λ_. model.term
                   Term{
                     application = Application{
                       function = Term{
@@ -3094,11 +3094,11 @@ term operatorSugarGroup =
         name = "left-assoc: a - b - c -> math.sub (math.sub a b) c",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt2.model.term t2)
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
                   (parseTerm "a - b - c"),
-            expected = λ`_`.model.term
+            expected = λ_. model.term
                   Term{
                     application = Application{
                       function = Term{
@@ -3124,11 +3124,11 @@ term operatorSugarGroup =
         name = "neg-literal: f -1:int32 is application (tighter than binary minus)",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt2.model.term t2)
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
                   (parseTerm "f -1:int32"),
-            expected = λ`_`.model.term
+            expected = λ_. model.term
                   Term{
                     application = Application{
                       function = Term{
@@ -3136,7 +3136,7 @@ term operatorSugarGroup =
                       argument = Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = -1:int32}}}}}}},
+                            int32 = -1:int32}}}}}}},
         description = none,
         tags = [],
         provisions = []},
@@ -3144,11 +3144,11 @@ term operatorSugarGroup =
         name = "lt: a < b -> ordering.lt a b",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt2.model.term t2)
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
                   (parseTerm "a < b"),
-            expected = λ`_`.model.term
+            expected = λ_. model.term
                   Term{
                     application = Application{
                       function = Term{
@@ -3166,11 +3166,11 @@ term operatorSugarGroup =
         name = "lte: a <= b -> ordering.lte a b (longer token not shadowed by '<')",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt2.model.term t2)
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
                   (parseTerm "a <= b"),
-            expected = λ`_`.model.term
+            expected = λ_. model.term
                   Term{
                     application = Application{
                       function = Term{
@@ -3188,11 +3188,11 @@ term operatorSugarGroup =
         name = "eq: a == b -> equality.equal a b",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt2.model.term t2)
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
                   (parseTerm "a == b"),
-            expected = λ`_`.model.term
+            expected = λ_. model.term
                   Term{
                     application = Application{
                       function = Term{
@@ -3210,11 +3210,11 @@ term operatorSugarGroup =
         name = "gte: a >= b -> ordering.gte a b",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt2.model.term t2)
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
                   (parseTerm "a >= b"),
-            expected = λ`_`.model.term
+            expected = λ_. model.term
                   Term{
                     application = Application{
                       function = Term{
@@ -3232,11 +3232,11 @@ term operatorSugarGroup =
         name = "gt: a > b -> ordering.gt a b",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt2.model.term t2)
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
                   (parseTerm "a > b"),
-            expected = λ`_`.model.term
+            expected = λ_. model.term
                   Term{
                     application = Application{
                       function = Term{
@@ -3254,11 +3254,11 @@ term operatorSugarGroup =
         name = "mixed: a + b < c -> ordering.lt (math.add a b) c",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt2.model.term t2)
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
                   (parseTerm "a + b < c"),
-            expected = λ`_`.model.term
+            expected = λ_. model.term
                   Term{
                     application = Application{
                       function = Term{
@@ -3284,11 +3284,11 @@ term operatorSugarGroup =
         name = "and: a && b -> logic.and a b",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt2.model.term t2)
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
                   (parseTerm "a && b"),
-            expected = λ`_`.model.term
+            expected = λ_. model.term
                   Term{
                     application = Application{
                       function = Term{
@@ -3306,11 +3306,11 @@ term operatorSugarGroup =
         name = "or: a || b -> logic.or a b",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt2.model.term t2)
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
                   (parseTerm "a || b"),
-            expected = λ`_`.model.term
+            expected = λ_. model.term
                   Term{
                     application = Application{
                       function = Term{
@@ -3328,11 +3328,11 @@ term operatorSugarGroup =
         name = "and right-assoc: a && b && c -> logic.and a (logic.and b c)",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt2.model.term t2)
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
                   (parseTerm "a && b && c"),
-            expected = λ`_`.model.term
+            expected = λ_. model.term
                   Term{
                     application = Application{
                       function = Term{
@@ -3358,11 +3358,11 @@ term operatorSugarGroup =
         name = "and tighter than or: a && b || c -> logic.or (logic.and a b) c",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt2.model.term t2)
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
                   (parseTerm "a && b || c"),
-            expected = λ`_`.model.term
+            expected = λ_. model.term
                   Term{
                     application = Application{
                       function = Term{
@@ -3388,11 +3388,11 @@ term operatorSugarGroup =
         name = "not: !a -> logic.not a",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt2.model.term t2)
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
                   (parseTerm "!a"),
-            expected = λ`_`.model.term
+            expected = λ_. model.term
                   Term{
                     application = Application{
                       function = Term{
@@ -3406,11 +3406,11 @@ term operatorSugarGroup =
         name = "not unicode: ¬a -> logic.not a",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt2.model.term t2)
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
                   (parseTerm "¬a"),
-            expected = λ`_`.model.term
+            expected = λ_. model.term
                   Term{
                     application = Application{
                       function = Term{
@@ -3424,11 +3424,11 @@ term operatorSugarGroup =
         name = "pipeline: x |> f -> f x",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt2.model.term t2)
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
                   (parseTerm "x |> f"),
-            expected = λ`_`.model.term
+            expected = λ_. model.term
                   Term{
                     application = Application{
                       function = Term{
@@ -3442,11 +3442,11 @@ term operatorSugarGroup =
         name = "pipeline chain: x |> f |> g -> g (f x)",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt2.model.term t2)
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
                   (parseTerm "x |> f |> g"),
-            expected = λ`_`.model.term
+            expected = λ_. model.term
                   Term{
                     application = Application{
                       function = Term{
@@ -3464,11 +3464,11 @@ term operatorSugarGroup =
         name = "unspaced div: a/b is not division (#857)",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."no parse")
-                  (λt2.model.term t2)
+            actual = λ_. eithers.either
+                  (λe. "no parse")
+                  (λt2. model.term t2)
                   (parseTerm "a/b"),
-            expected = λ`_`."no parse"}},
+            expected = λ_. "no parse"}},
         description = none,
         tags = [],
         provisions = []},
@@ -3476,11 +3476,11 @@ term operatorSugarGroup =
         name = "unspaced lt: a<b is not a comparison (#857)",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."no parse")
-                  (λt2.model.term t2)
+            actual = λ_. eithers.either
+                  (λe. "no parse")
+                  (λt2. model.term t2)
                   (parseTerm "a<b"),
-            expected = λ`_`."no parse"}},
+            expected = λ_. "no parse"}},
         description = none,
         tags = [],
         provisions = []},
@@ -3488,11 +3488,11 @@ term operatorSugarGroup =
         name = "half-spaced: a <b is not a comparison (#857)",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."no parse")
-                  (λt2.model.term t2)
+            actual = λ_. eithers.either
+                  (λe. "no parse")
+                  (λt2. model.term t2)
                   (parseTerm "a <b"),
-            expected = λ`_`."no parse"}},
+            expected = λ_. "no parse"}},
         description = none,
         tags = [],
         provisions = []},
@@ -3500,11 +3500,11 @@ term operatorSugarGroup =
         name = "half-spaced: a+ b is not addition (#857)",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."no parse")
-                  (λt2.model.term t2)
+            actual = λ_. eithers.either
+                  (λe. "no parse")
+                  (λt2. model.term t2)
                   (parseTerm "a+ b"),
-            expected = λ`_`."no parse"}},
+            expected = λ_. "no parse"}},
         description = none,
         tags = [],
         provisions = []}]}
@@ -5836,20 +5836,20 @@ term typeSourceSpanGroup =
     name = "type source spans",
     description = none,
     subgroups = [],
-    `cases` = [
+    cases = [
       TestCaseWithMetadata{
         name = "variable",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt.match
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt. match
                       (spanAtTypePath SubtypePath{[]} t)
                       "none"
-                      (λsp.strings.concat
+                      (λsp. strings.concat
                           ["[", printInt32 (SourceSpan[start] sp), ",", printInt32 (SourceSpan[end] sp), ")"]))
                   (parseTypeWithSpans "a"),
-            expected = λ`_`."[0,1)"}},
+            expected = λ_. "[0,1)"}},
         description = none,
         tags = [],
         provisions = []},
@@ -5857,15 +5857,15 @@ term typeSourceSpanGroup =
         name = "span excludes leading whitespace",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt.match
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt. match
                       (spanAtTypePath SubtypePath{[]} t)
                       "none"
-                      (λsp.strings.concat
+                      (λsp. strings.concat
                           ["[", printInt32 (SourceSpan[start] sp), ",", printInt32 (SourceSpan[end] sp), ")"]))
                   (parseTypeWithSpans "  a"),
-            expected = λ`_`."[2,3)"}},
+            expected = λ_. "[2,3)"}},
         description = none,
         tags = [],
         provisions = []},
@@ -5873,15 +5873,15 @@ term typeSourceSpanGroup =
         name = "span excludes trailing whitespace",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt.match
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt. match
                       (spanAtTypePath SubtypePath{[]} t)
                       "none"
-                      (λsp.strings.concat
+                      (λsp. strings.concat
                           ["[", printInt32 (SourceSpan[start] sp), ",", printInt32 (SourceSpan[end] sp), ")"]))
                   (parseTypeWithSpans "a   "),
-            expected = λ`_`."[0,1)"}},
+            expected = λ_. "[0,1)"}},
         description = none,
         tags = [],
         provisions = []},
@@ -5889,15 +5889,15 @@ term typeSourceSpanGroup =
         name = "span excludes trailing comment",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt.match
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt. match
                       (spanAtTypePath SubtypePath{[]} t)
                       "none"
-                      (λsp.strings.concat
+                      (λsp. strings.concat
                           ["[", printInt32 (SourceSpan[start] sp), ",", printInt32 (SourceSpan[end] sp), ")"]))
                   (parseTypeWithSpans "a # note\n"),
-            expected = λ`_`."[0,1)"}},
+            expected = λ_. "[0,1)"}},
         description = none,
         tags = [],
         provisions = []},
@@ -5905,15 +5905,15 @@ term typeSourceSpanGroup =
         name = "function type spans domain through codomain",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt.match
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt. match
                       (spanAtTypePath SubtypePath{[]} t)
                       "none"
-                      (λsp.strings.concat
+                      (λsp. strings.concat
                           ["[", printInt32 (SourceSpan[start] sp), ",", printInt32 (SourceSpan[end] sp), ")"]))
                   (parseTypeWithSpans "a → list<b>"),
-            expected = λ`_`."[0,11)"}},
+            expected = λ_. "[0,11)"}},
         description = none,
         tags = [],
         provisions = []},
@@ -5921,17 +5921,17 @@ term typeSourceSpanGroup =
         name = "function domain",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt.match
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt. match
                       (spanAtTypePath
                         SubtypePath{[SubtypeStep{functionDomain}]}
                         t)
                       "none"
-                      (λsp.strings.concat
+                      (λsp. strings.concat
                           ["[", printInt32 (SourceSpan[start] sp), ",", printInt32 (SourceSpan[end] sp), ")"]))
                   (parseTypeWithSpans "a → list<b>"),
-            expected = λ`_`."[0,1)"}},
+            expected = λ_. "[0,1)"}},
         description = none,
         tags = [],
         provisions = []},
@@ -5939,17 +5939,17 @@ term typeSourceSpanGroup =
         name = "function codomain",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt.match
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt. match
                       (spanAtTypePath
                         SubtypePath{[SubtypeStep{functionCodomain}]}
                         t)
                       "none"
-                      (λsp.strings.concat
+                      (λsp. strings.concat
                           ["[", printInt32 (SourceSpan[start] sp), ",", printInt32 (SourceSpan[end] sp), ")"]))
                   (parseTypeWithSpans "a → list<b>"),
-            expected = λ`_`."[4,11)"}},
+            expected = λ_. "[4,11)"}},
         description = none,
         tags = [],
         provisions = []},
@@ -5957,17 +5957,17 @@ term typeSourceSpanGroup =
         name = "list element within codomain",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt.match
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt. match
                       (spanAtTypePath
                         SubtypePath{[SubtypeStep{functionCodomain}, SubtypeStep{listElement}]}
                         t)
                       "none"
-                      (λsp.strings.concat
+                      (λsp. strings.concat
                           ["[", printInt32 (SourceSpan[start] sp), ",", printInt32 (SourceSpan[end] sp), ")"]))
                   (parseTypeWithSpans "a → list<b>"),
-            expected = λ`_`."[9,10)"}},
+            expected = λ_. "[9,10)"}},
         description = none,
         tags = [],
         provisions = []},
@@ -5975,17 +5975,17 @@ term typeSourceSpanGroup =
         name = "path that cannot be followed yields the last type reached",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt.match
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt. match
                       (spanAtTypePath
                         SubtypePath{[SubtypeStep{functionDomain}, SubtypeStep{listElement}]}
                         t)
                       "none"
-                      (λsp.strings.concat
+                      (λsp. strings.concat
                           ["[", printInt32 (SourceSpan[start] sp), ",", printInt32 (SourceSpan[end] sp), ")"]))
                   (parseTypeWithSpans "a → list<b>"),
-            expected = λ`_`."[0,1)"}},
+            expected = λ_. "[0,1)"}},
         description = none,
         tags = [],
         provisions = []},
@@ -5993,15 +5993,15 @@ term typeSourceSpanGroup =
         name = "type application spans function through argument",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt.match
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt. match
                       (spanAtTypePath SubtypePath{[]} t)
                       "none"
-                      (λsp.strings.concat
+                      (λsp. strings.concat
                           ["[", printInt32 (SourceSpan[start] sp), ",", printInt32 (SourceSpan[end] sp), ")"]))
                   (parseTypeWithSpans "f x"),
-            expected = λ`_`."[0,3)"}},
+            expected = λ_. "[0,3)"}},
         description = none,
         tags = [],
         provisions = []},
@@ -6009,17 +6009,17 @@ term typeSourceSpanGroup =
         name = "type application argument",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt.match
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt. match
                       (spanAtTypePath
                         SubtypePath{[SubtypeStep{applicationArgument}]}
                         t)
                       "none"
-                      (λsp.strings.concat
+                      (λsp. strings.concat
                           ["[", printInt32 (SourceSpan[start] sp), ",", printInt32 (SourceSpan[end] sp), ")"]))
                   (parseTypeWithSpans "f x"),
-            expected = λ`_`."[2,3)"}},
+            expected = λ_. "[2,3)"}},
         description = none,
         tags = [],
         provisions = []},
@@ -6027,13 +6027,13 @@ term typeSourceSpanGroup =
         name = "strip type spans: function",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt.model.type (stripTypeSpans t))
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt. model.type (stripTypeSpans t))
                   (parseTypeWithSpans "a → list<b>"),
-            expected = λ`_`.eithers.either
-                  (λe.e)
-                  (λt.model.type t)
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λt. model.type t)
                   (parseType "a → list<b>")}},
         description = none,
         tags = [],
@@ -6042,13 +6042,13 @@ term typeSourceSpanGroup =
         name = "strip type spans: application",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt.model.type (stripTypeSpans t))
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt. model.type (stripTypeSpans t))
                   (parseTypeWithSpans "f x y"),
-            expected = λ`_`.eithers.either
-                  (λe.e)
-                  (λt.model.type t)
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λt. model.type t)
                   (parseType "f x y")}},
         description = none,
         tags = [],
@@ -6057,14 +6057,14 @@ term typeSourceSpanGroup =
         name = "strip type spans: record",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt.model.type (stripTypeSpans t))
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt. model.type (stripTypeSpans t))
                   (parseTypeWithSpans
                     "record{x: int32, y: list<string>}"),
-            expected = λ`_`.eithers.either
-                  (λe.e)
-                  (λt.model.type t)
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λt. model.type t)
                   (parseType
                     "record{x: int32, y: list<string>}")}},
         description = none,
@@ -6074,13 +6074,13 @@ term typeSourceSpanGroup =
         name = "plain type parse records no spans",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt.model.type t)
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt. model.type t)
                   (parseType "a → list<b>"),
-            expected = λ`_`.eithers.either
-                  (λe.e)
-                  (λt.model.type (stripTypeSpans t))
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λt. model.type (stripTypeSpans t))
                   (parseType "a → list<b>")}},
         description = none,
         tags = [],
@@ -6089,13 +6089,13 @@ term typeSourceSpanGroup =
         name = "plain type parse records no spans in nested types",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt.model.type t)
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt. model.type t)
                   (parseType "record{x: list<a → b>}"),
-            expected = λ`_`.eithers.either
-                  (λe.e)
-                  (λt.model.type (stripTypeSpans t))
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λt. model.type (stripTypeSpans t))
                   (parseType "record{x: list<a → b>}")}},
         description = none,
         tags = [],
@@ -6104,13 +6104,13 @@ term typeSourceSpanGroup =
         name = "strip spans: lambda domain",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt.model.term (stripSpans t))
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt. model.term (stripSpans t))
                   (parseTermWithSpans "λx:list<int32>.x"),
-            expected = λ`_`.eithers.either
-                  (λe.e)
-                  (λt.model.term t)
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λt. model.term t)
                   (parseTerm "λx:list<int32>.x")}},
         description = none,
         tags = [],
@@ -6119,13 +6119,13 @@ term typeSourceSpanGroup =
         name = "strip spans: type application",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt.model.term (stripSpans t))
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt. model.term (stripSpans t))
                   (parseTermWithSpans "f⟨int32 → int32⟩"),
-            expected = λ`_`.eithers.either
-                  (λe.e)
-                  (λt.model.term t)
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λt. model.term t)
                   (parseTerm "f⟨int32 → int32⟩")}},
         description = none,
         tags = [],
@@ -6134,13 +6134,13 @@ term typeSourceSpanGroup =
         name = "plain term parse records no spans in a lambda domain",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt.model.term t)
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt. model.term t)
                   (parseTerm "λx:list<int32>.x"),
-            expected = λ`_`.eithers.either
-                  (λe.e)
-                  (λt.model.term (stripSpans t))
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λt. model.term (stripSpans t))
                   (parseTerm "λx:list<int32>.x")}},
         description = none,
         tags = [],
@@ -6149,13 +6149,13 @@ term typeSourceSpanGroup =
         name = "plain term parse records no spans in a type application",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt.model.term t)
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt. model.term t)
                   (parseTerm "f⟨int32 → int32⟩"),
-            expected = λ`_`.eithers.either
-                  (λe.e)
-                  (λt.model.term (stripSpans t))
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λt. model.term (stripSpans t))
                   (parseTerm "f⟨int32 → int32⟩")}},
         description = none,
         tags = [],
@@ -6164,14 +6164,14 @@ term typeSourceSpanGroup =
         name = "plain term parse records no spans in a binding type scheme",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.e)
-                  (λt.model.term t)
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt. model.term t)
                   (parseTerm
                     "let x:(int32) := 1:int32 in x"),
-            expected = λ`_`.eithers.either
-                  (λe.e)
-                  (λt.model.term (stripSpans t))
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λt. model.term (stripSpans t))
                   (parseTerm
                     "let x:(int32) := 1:int32 in x")}},
         description = none,

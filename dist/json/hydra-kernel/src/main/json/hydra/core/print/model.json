@@ -324,6 +324,415 @@
                       "string": "Show a binding as a line-layout expression, shortening nominal references via the given import-alias map (#803)"}}}]}}}}},
     {
       "term": {
+        "name": "hydra.core.print.model.caseApplicationExprAliased",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [
+            {"name": "arg0", "type": {"literal": {"integer": "int32"}}, "isLazy": false},
+            {
+              "name": "arg1",
+              "type": {"map": {"keys": {"variable": "hydra.core.packaging.ModuleName"}, "values": {"literal": "string"}}},
+              "isLazy": false},
+            {"name": "arg2", "type": {"variable": "hydra.core.model.CaseStatement"}, "isLazy": false},
+            {"name": "arg3", "type": {"variable": "hydra.core.model.Term"}, "isLazy": false}],
+          "result": {"type": {"variable": "hydra.core.ast.Expr"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "budget",
+                "domain": {"literal": {"integer": "int32"}},
+                "body": {
+                  "lambda": {
+                    "parameter": "aliases",
+                    "domain": {"map": {"keys": {"variable": "hydra.core.packaging.ModuleName"}, "values": {"literal": "string"}}},
+                    "body": {
+                      "lambda": {
+                        "parameter": "cs",
+                        "domain": {"variable": "hydra.core.model.CaseStatement"},
+                        "body": {
+                          "lambda": {
+                            "parameter": "scrutinee",
+                            "domain": {"variable": "hydra.core.model.Term"},
+                            "body": {
+                              "let": {
+                                "bindings": [
+                                  {
+                                    "name": "tname",
+                                    "term": {
+                                      "application": {
+                                        "function": {
+                                          "application": {"function": {"variable": "hydra.core.print.model.printNameAliased"}, "argument": {"variable": "aliases"}}},
+                                        "argument": {
+                                          "application": {
+                                            "function": {"project": {"typeName": "hydra.core.model.CaseStatement", "fieldName": "typeName"}},
+                                            "argument": {"variable": "cs"}}}}},
+                                    "typeScheme": {"variables": [], "body": {"literal": "string"}, "constraints": []}}],
+                                "body": {
+                                  "let": {
+                                    "bindings": [
+                                      {
+                                        "name": "mdef",
+                                        "term": {
+                                          "application": {
+                                            "function": {"project": {"typeName": "hydra.core.model.CaseStatement", "fieldName": "default"}},
+                                            "argument": {"variable": "cs"}}},
+                                        "typeScheme": {"variables": [], "body": {"optional": {"variable": "hydra.core.model.Term"}}, "constraints": []}}],
+                                    "body": {
+                                      "let": {
+                                        "bindings": [
+                                          {
+                                            "name": "caseFields",
+                                            "term": {
+                                              "application": {
+                                                "function": {
+                                                  "application": {
+                                                    "function": {
+                                                      "typeApplication": {
+                                                        "body": {
+                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.lists.map"}, "type": {"variable": "hydra.core.model.CaseAlternative"}}},
+                                                        "type": {"variable": "hydra.core.model.Field"}}},
+                                                    "argument": {
+                                                      "lambda": {
+                                                        "parameter": "alt",
+                                                        "domain": {"variable": "hydra.core.model.CaseAlternative"},
+                                                        "body": {
+                                                          "record": {
+                                                            "typeName": "hydra.core.model.Field",
+                                                            "fields": [
+                                                              {
+                                                                "name": "name",
+                                                                "term": {
+                                                                  "application": {
+                                                                    "function": {"project": {"typeName": "hydra.core.model.CaseAlternative", "fieldName": "name"}},
+                                                                    "argument": {"variable": "alt"}}}},
+                                                              {
+                                                                "name": "term",
+                                                                "term": {
+                                                                  "application": {
+                                                                    "function": {"project": {"typeName": "hydra.core.model.CaseAlternative", "fieldName": "handler"}},
+                                                                    "argument": {"variable": "alt"}}}}]}}}}}},
+                                                "argument": {
+                                                  "application": {
+                                                    "function": {"project": {"typeName": "hydra.core.model.CaseStatement", "fieldName": "cases"}},
+                                                    "argument": {"variable": "cs"}}}}},
+                                            "typeScheme": {"variables": [], "body": {"list": {"variable": "hydra.core.model.Field"}}, "constraints": []}}],
+                                        "body": {
+                                          "let": {
+                                            "bindings": [
+                                              {
+                                                "name": "defaultField",
+                                                "term": {
+                                                  "application": {
+                                                    "function": {
+                                                      "application": {
+                                                        "function": {
+                                                          "application": {
+                                                            "function": {
+                                                              "typeApplication": {
+                                                                "body": {
+                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.optionals.match"}, "type": {"variable": "hydra.core.model.Term"}}},
+                                                                "type": {"list": {"variable": "hydra.core.model.Field"}}}},
+                                                            "argument": {"variable": "mdef"}}},
+                                                        "argument": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Field"}}}}},
+                                                    "argument": {
+                                                      "lambda": {
+                                                        "parameter": "d",
+                                                        "domain": {"variable": "hydra.core.model.Term"},
+                                                        "body": {
+                                                          "list": [
+                                                            {
+                                                              "record": {
+                                                                "typeName": "hydra.core.model.Field",
+                                                                "fields": [
+                                                                  {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "_"}}}}},
+                                                                  {"name": "term", "term": {"variable": "d"}}]}}]}}}}},
+                                                "typeScheme": {"variables": [], "body": {"list": {"variable": "hydra.core.model.Field"}}, "constraints": []}}],
+                                            "body": {
+                                              "let": {
+                                                "bindings": [
+                                                  {
+                                                    "name": "allFields",
+                                                    "term": {
+                                                      "application": {
+                                                        "function": {
+                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.lists.concat"}, "type": {"variable": "hydra.core.model.Field"}}},
+                                                        "argument": {"list": [{"variable": "caseFields"}, {"variable": "defaultField"}]}}},
+                                                    "typeScheme": {"variables": [], "body": {"list": {"variable": "hydra.core.model.Field"}}, "constraints": []}}],
+                                                "body": {
+                                                  "let": {
+                                                    "bindings": [
+                                                      {
+                                                        "name": "headStr",
+                                                        "term": {
+                                                          "application": {
+                                                            "function": {"variable": "hydra.core.lib.strings.concat"},
+                                                            "argument": {"list": [{"literal": {"string": "case "}}, {"variable": "tname"}]}}},
+                                                        "typeScheme": {"variables": [], "body": {"literal": "string"}, "constraints": []}}],
+                                                    "body": {
+                                                      "let": {
+                                                        "bindings": [
+                                                          {
+                                                            "name": "scrutineeExpr",
+                                                            "term": {
+                                                              "application": {
+                                                                "function": {
+                                                                  "application": {
+                                                                    "function": {
+                                                                      "application": {
+                                                                        "function": {
+                                                                          "application": {
+                                                                            "function": {"variable": "hydra.core.print.model.termExprAtPrecBudget"},
+                                                                            "argument": {
+                                                                              "application": {
+                                                                                "function": {
+                                                                                  "application": {
+                                                                                    "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.math.sub"}, "type": {"literal": {"integer": "int32"}}}},
+                                                                                    "argument": {"variable": "budget"}}},
+                                                                                "argument": {"application": {"function": {"variable": "hydra.core.lib.strings.length"}, "argument": {"variable": "headStr"}}}}}}},
+                                                                        "argument": {"variable": "aliases"}}},
+                                                                    "argument": {"literal": {"integer": {"int32": 3}}}}},
+                                                                "argument": {"variable": "scrutinee"}}},
+                                                            "typeScheme": {"variables": [], "body": {"variable": "hydra.core.ast.Expr"}, "constraints": []}}],
+                                                        "body": {
+                                                          "let": {
+                                                            "bindings": [
+                                                              {
+                                                                "name": "fieldBudget",
+                                                                "term": {
+                                                                  "application": {
+                                                                    "function": {
+                                                                      "application": {
+                                                                        "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.math.sub"}, "type": {"literal": {"integer": "int32"}}}},
+                                                                        "argument": {"variable": "budget"}}},
+                                                                    "argument": {"literal": {"integer": {"int32": 4}}}}},
+                                                                "typeScheme": {"variables": [], "body": {"literal": {"integer": "int32"}}, "constraints": []}}],
+                                                            "body": {
+                                                              "let": {
+                                                                "bindings": [
+                                                                  {
+                                                                    "name": "fieldExprs",
+                                                                    "term": {
+                                                                      "application": {
+                                                                        "function": {
+                                                                          "application": {
+                                                                            "function": {
+                                                                              "typeApplication": {
+                                                                                "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.map"}, "type": {"variable": "hydra.core.model.Field"}}},
+                                                                                "type": {"variable": "hydra.core.ast.Expr"}}},
+                                                                            "argument": {
+                                                                              "application": {
+                                                                                "function": {
+                                                                                  "application": {"function": {"variable": "hydra.core.print.model.fieldExprAliased"}, "argument": {"variable": "fieldBudget"}}},
+                                                                                "argument": {"variable": "aliases"}}}}},
+                                                                        "argument": {"variable": "allFields"}}},
+                                                                    "typeScheme": {"variables": [], "body": {"list": {"variable": "hydra.core.ast.Expr"}}, "constraints": []}}],
+                                                                "body": {
+                                                                  "application": {
+                                                                    "function": {
+                                                                      "application": {
+                                                                        "function": {
+                                                                          "application": {
+                                                                            "function": {"variable": "hydra.core.serialization.ifx"},
+                                                                            "argument": {
+                                                                              "record": {
+                                                                                "typeName": "hydra.core.ast.Op",
+                                                                                "fields": [
+                                                                                  {
+                                                                                    "name": "symbol",
+                                                                                    "term": {"application": {"function": {"variable": "hydra.core.serialization.sym"}, "argument": {"literal": {"string": " "}}}}},
+                                                                                  {
+                                                                                    "name": "padding",
+                                                                                    "term": {
+                                                                                      "record": {
+                                                                                        "typeName": "hydra.core.ast.Padding",
+                                                                                        "fields": [
+                                                                                          {"name": "left", "term": {"inject": {"typeName": "hydra.core.ast.Ws", "field": {"name": "none", "term": "unit"}}}},
+                                                                                          {"name": "right", "term": {"inject": {"typeName": "hydra.core.ast.Ws", "field": {"name": "none", "term": "unit"}}}}]}}},
+                                                                                  {
+                                                                                    "name": "precedence",
+                                                                                    "term": {"wrap": {"typeName": "hydra.core.ast.Precedence", "body": {"literal": {"integer": {"int32": 0}}}}}},
+                                                                                  {
+                                                                                    "name": "associativity",
+                                                                                    "term": {"inject": {"typeName": "hydra.core.ast.Associativity", "field": {"name": "none", "term": "unit"}}}}]}}}},
+                                                                        "argument": {
+                                                                          "application": {
+                                                                            "function": {"variable": "hydra.core.serialization.spaceSep"},
+                                                                            "argument": {
+                                                                              "list": [
+                                                                                {"application": {"function": {"variable": "hydra.core.serialization.cst"}, "argument": {"variable": "headStr"}}},
+                                                                                {"variable": "scrutineeExpr"}]}}}}},
+                                                                    "argument": {
+                                                                      "application": {
+                                                                        "function": {
+                                                                          "application": {
+                                                                            "function": {"application": {"function": {"variable": "hydra.core.serialization.chooseLayout"}, "argument": {"variable": "budget"}}},
+                                                                            "argument": {
+                                                                              "application": {
+                                                                                "function": {
+                                                                                  "application": {
+                                                                                    "function": {
+                                                                                      "application": {
+                                                                                        "function": {"variable": "hydra.core.serialization.curlyBracesList"},
+                                                                                        "argument": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}}},
+                                                                                    "argument": {"variable": "hydra.core.serialization.inlineStyle"}}},
+                                                                                "argument": {"variable": "fieldExprs"}}}}},
+                                                                        "argument": {
+                                                                          "application": {
+                                                                            "function": {
+                                                                              "application": {
+                                                                                "function": {
+                                                                                  "application": {
+                                                                                    "function": {"variable": "hydra.core.serialization.curlyBracesList"},
+                                                                                    "argument": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}}},
+                                                                                "argument": {"variable": "hydra.core.serialization.halfBlockStyle"}}},
+                                                                            "argument": {"variable": "fieldExprs"}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}},
+            "annotation": {
+              "map": [
+                {
+                  "key": {"variable": "description"},
+                  "value": {
+                    "literal": {
+                      "string": "Show a case statement applied to a scrutinee as 'case T x {...}', shortening nominal references via the given import-alias map (#857)"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.core.print.model.caseBranch",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [{"name": "arg0", "type": {"variable": "hydra.core.model.Field"}, "isLazy": false}],
+          "result": {"type": {"pair": {"first": {"literal": "string"}, "second": {"variable": "hydra.core.model.Term"}}}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "field",
+                "domain": {"variable": "hydra.core.model.Field"},
+                "body": {
+                  "let": {
+                    "bindings": [
+                      {
+                        "name": "fname",
+                        "term": {
+                          "application": {
+                            "function": {"project": {"typeName": "hydra.core.model.Field", "fieldName": "name"}},
+                            "argument": {"variable": "field"}}},
+                        "typeScheme": {"variables": [], "body": {"variable": "hydra.core.model.Name"}, "constraints": []}}],
+                    "body": {
+                      "let": {
+                        "bindings": [
+                          {
+                            "name": "handler",
+                            "term": {
+                              "application": {
+                                "function": {"project": {"typeName": "hydra.core.model.Field", "fieldName": "term"}},
+                                "argument": {"variable": "field"}}},
+                            "typeScheme": {"variables": [], "body": {"variable": "hydra.core.model.Term"}, "constraints": []}}],
+                        "body": {
+                          "application": {
+                            "function": {
+                              "application": {
+                                "function": {
+                                  "application": {
+                                    "function": {
+                                      "typeApplication": {
+                                        "body": {"variable": "hydra.core.lib.logic.ifElse"},
+                                        "type": {"pair": {"first": {"literal": "string"}, "second": {"variable": "hydra.core.model.Term"}}}}},
+                                    "argument": {
+                                      "application": {
+                                        "function": {
+                                          "application": {
+                                            "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.equality.equal"}, "type": {"literal": "string"}}},
+                                            "argument": {"application": {"function": {"unwrap": "hydra.core.model.Name"}, "argument": {"variable": "fname"}}}}},
+                                        "argument": {"literal": {"string": "_"}}}}}},
+                                "argument": {
+                                  "typeApplication": {
+                                    "body": {
+                                      "typeApplication": {
+                                        "body": {"pair": {"first": {"literal": {"string": "_"}}, "second": {"variable": "handler"}}},
+                                        "type": {"literal": "string"}}},
+                                    "type": {"variable": "hydra.core.model.Term"}}}}},
+                            "argument": {
+                              "application": {
+                                "function": {
+                                  "cases": {
+                                    "typeName": "hydra.core.model.Term",
+                                    "default": {
+                                      "typeApplication": {
+                                        "body": {
+                                          "typeApplication": {
+                                            "body": {
+                                              "pair": {
+                                                "first": {"application": {"function": {"variable": "hydra.core.print.model.printFieldName"}, "argument": {"variable": "fname"}}},
+                                                "second": {"variable": "handler"}}},
+                                            "type": {"literal": "string"}}},
+                                        "type": {"variable": "hydra.core.model.Term"}}},
+                                    "cases": [
+                                      {
+                                        "name": "lambda",
+                                        "handler": {
+                                          "lambda": {
+                                            "parameter": "l",
+                                            "domain": {"variable": "hydra.core.model.Lambda"},
+                                            "body": {
+                                              "application": {
+                                                "function": {
+                                                  "application": {
+                                                    "function": {
+                                                      "application": {
+                                                        "function": {
+                                                          "typeApplication": {
+                                                            "body": {
+                                                              "typeApplication": {"body": {"variable": "hydra.core.lib.optionals.match"}, "type": {"variable": "hydra.core.model.Type"}}},
+                                                            "type": {"pair": {"first": {"literal": "string"}, "second": {"variable": "hydra.core.model.Term"}}}}},
+                                                        "argument": {
+                                                          "application": {"function": {"project": {"typeName": "hydra.core.model.Lambda", "fieldName": "domain"}}, "argument": {"variable": "l"}}}}},
+                                                    "argument": {
+                                                      "typeApplication": {
+                                                        "body": {
+                                                          "typeApplication": {
+                                                            "body": {
+                                                              "pair": {
+                                                                "first": {
+                                                                  "application": {
+                                                                    "function": {"variable": "hydra.core.lib.strings.concat"},
+                                                                    "argument": {
+                                                                      "list": [
+                                                                        {"application": {"function": {"variable": "hydra.core.print.model.printFieldName"}, "argument": {"variable": "fname"}}},
+                                                                        {"literal": {"string": " "}},
+                                                                        {
+                                                                          "application": {
+                                                                            "function": {"variable": "hydra.core.print.model.printBinderName"},
+                                                                            "argument": {
+                                                                              "application": {
+                                                                                "function": {"project": {"typeName": "hydra.core.model.Lambda", "fieldName": "parameter"}},
+                                                                                "argument": {"variable": "l"}}}}}]}}},
+                                                                "second": {
+                                                                  "application": {"function": {"project": {"typeName": "hydra.core.model.Lambda", "fieldName": "body"}}, "argument": {"variable": "l"}}}}},
+                                                            "type": {"literal": "string"}}},
+                                                        "type": {"variable": "hydra.core.model.Term"}}}}},
+                                                "argument": {
+                                                  "lambda": {
+                                                    "parameter": "_",
+                                                    "domain": {"variable": "hydra.core.model.Type"},
+                                                    "body": {
+                                                      "typeApplication": {
+                                                        "body": {
+                                                          "typeApplication": {
+                                                            "body": {
+                                                              "pair": {
+                                                                "first": {"application": {"function": {"variable": "hydra.core.print.model.printFieldName"}, "argument": {"variable": "fname"}}},
+                                                                "second": {"variable": "handler"}}},
+                                                            "type": {"literal": "string"}}},
+                                                        "type": {"variable": "hydra.core.model.Term"}}}}}}}}}}]}},
+                                "argument": {"variable": "handler"}}}}}}}}}}},
+            "annotation": {
+              "map": [
+                {
+                  "key": {"variable": "description"},
+                  "value": {
+                    "literal": {"string": "Split a case branch into its label ('name', 'name binder', or '_') and the term after '=' (#857)"}}}]}}}}},
+    {
+      "term": {
         "name": "hydra.core.print.model.caseStatement",
         "signature": {
           "typeParameters": [],
@@ -1089,36 +1498,35 @@
                       "let": {
                         "bindings": [
                           {
-                            "name": "fname",
-                            "term": {
-                              "application": {
-                                "function": {"variable": "hydra.core.print.model.printName"},
-                                "argument": {
-                                  "application": {
-                                    "function": {"project": {"typeName": "hydra.core.model.Field", "fieldName": "name"}},
-                                    "argument": {"variable": "field"}}}}},
-                            "typeScheme": {"variables": [], "body": {"literal": "string"}, "constraints": []}}],
+                            "name": "branch",
+                            "term": {"application": {"function": {"variable": "hydra.core.print.model.caseBranch"}, "argument": {"variable": "field"}}},
+                            "typeScheme": {
+                              "variables": [],
+                              "body": {"pair": {"first": {"literal": "string"}, "second": {"variable": "hydra.core.model.Term"}}},
+                              "constraints": []}}],
                         "body": {
-                          "let": {
-                            "bindings": [
-                              {
-                                "name": "fterm",
-                                "term": {
+                          "application": {
+                            "function": {"variable": "hydra.core.lib.strings.concat"},
+                            "argument": {
+                              "list": [
+                                {
                                   "application": {
-                                    "function": {"project": {"typeName": "hydra.core.model.Field", "fieldName": "term"}},
-                                    "argument": {"variable": "field"}}},
-                                "typeScheme": {"variables": [], "body": {"variable": "hydra.core.model.Term"}, "constraints": []}}],
-                            "body": {
-                              "application": {
-                                "function": {"variable": "hydra.core.lib.strings.concat"},
-                                "argument": {
-                                  "list": [
-                                    {"variable": "fname"},
-                                    {"literal": {"string": " = "}},
-                                    {
+                                    "function": {
+                                      "typeApplication": {
+                                        "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.pairs.first"}, "type": {"literal": "string"}}},
+                                        "type": {"variable": "hydra.core.model.Term"}}},
+                                    "argument": {"variable": "branch"}}},
+                                {"literal": {"string": " = "}},
+                                {
+                                  "application": {
+                                    "function": {"application": {"function": {"variable": "hydra.core.print.model.termAliased"}, "argument": {"variable": "aliases"}}},
+                                    "argument": {
                                       "application": {
-                                        "function": {"application": {"function": {"variable": "hydra.core.print.model.termAliased"}, "argument": {"variable": "aliases"}}},
-                                        "argument": {"variable": "fterm"}}}]}}}}}}}}}}},
+                                        "function": {
+                                          "typeApplication": {
+                                            "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.pairs.second"}, "type": {"literal": "string"}}},
+                                            "type": {"variable": "hydra.core.model.Term"}}},
+                                        "argument": {"variable": "branch"}}}}}]}}}}}}}}},
             "annotation": {
               "map": [
                 {
@@ -1156,116 +1564,129 @@
                           "let": {
                             "bindings": [
                               {
-                                "name": "fname",
-                                "term": {
-                                  "application": {
-                                    "function": {"variable": "hydra.core.print.model.printName"},
-                                    "argument": {
-                                      "application": {
-                                        "function": {"project": {"typeName": "hydra.core.model.Field", "fieldName": "name"}},
-                                        "argument": {"variable": "field"}}}}},
-                                "typeScheme": {"variables": [], "body": {"literal": "string"}, "constraints": []}}],
+                                "name": "branch",
+                                "term": {"application": {"function": {"variable": "hydra.core.print.model.caseBranch"}, "argument": {"variable": "field"}}},
+                                "typeScheme": {
+                                  "variables": [],
+                                  "body": {"pair": {"first": {"literal": "string"}, "second": {"variable": "hydra.core.model.Term"}}},
+                                  "constraints": []}}],
                             "body": {
                               "let": {
                                 "bindings": [
                                   {
-                                    "name": "fterm",
+                                    "name": "fname",
                                     "term": {
                                       "application": {
-                                        "function": {"project": {"typeName": "hydra.core.model.Field", "fieldName": "term"}},
-                                        "argument": {"variable": "field"}}},
-                                    "typeScheme": {"variables": [], "body": {"variable": "hydra.core.model.Term"}, "constraints": []}}],
+                                        "function": {
+                                          "typeApplication": {
+                                            "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.pairs.first"}, "type": {"literal": "string"}}},
+                                            "type": {"variable": "hydra.core.model.Term"}}},
+                                        "argument": {"variable": "branch"}}},
+                                    "typeScheme": {"variables": [], "body": {"literal": "string"}, "constraints": []}}],
                                 "body": {
                                   "let": {
                                     "bindings": [
                                       {
-                                        "name": "valueBudget",
+                                        "name": "fterm",
                                         "term": {
                                           "application": {
                                             "function": {
-                                              "application": {
-                                                "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.math.sub"}, "type": {"literal": {"integer": "int32"}}}},
-                                                "argument": {"variable": "budget"}}},
-                                            "argument": {
-                                              "application": {
-                                                "function": {
-                                                  "application": {
-                                                    "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.math.add"}, "type": {"literal": {"integer": "int32"}}}},
-                                                    "argument": {"application": {"function": {"variable": "hydra.core.lib.strings.length"}, "argument": {"variable": "fname"}}}}},
-                                                "argument": {"literal": {"integer": {"int32": 3}}}}}}},
-                                        "typeScheme": {"variables": [], "body": {"literal": {"integer": "int32"}}, "constraints": []}}],
+                                              "typeApplication": {
+                                                "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.pairs.second"}, "type": {"literal": "string"}}},
+                                                "type": {"variable": "hydra.core.model.Term"}}},
+                                            "argument": {"variable": "branch"}}},
+                                        "typeScheme": {"variables": [], "body": {"variable": "hydra.core.model.Term"}, "constraints": []}}],
                                     "body": {
                                       "let": {
                                         "bindings": [
                                           {
-                                            "name": "valueExpr",
+                                            "name": "valueBudget",
                                             "term": {
                                               "application": {
                                                 "function": {
                                                   "application": {
-                                                    "function": {
-                                                      "application": {
-                                                        "function": {
-                                                          "application": {"function": {"variable": "hydra.core.print.model.termExprAtPrecBudget"}, "argument": {"variable": "valueBudget"}}},
-                                                        "argument": {"variable": "aliases"}}},
-                                                    "argument": {"literal": {"integer": {"int32": 0}}}}},
-                                                "argument": {"variable": "fterm"}}},
-                                            "typeScheme": {"variables": [], "body": {"variable": "hydra.core.ast.Expr"}, "constraints": []}}],
-                                        "body": {
-                                          "let": {
-                                            "bindings": [
-                                              {
-                                                "name": "eqOp",
-                                                "term": {
-                                                  "record": {
-                                                    "typeName": "hydra.core.ast.Op",
-                                                    "fields": [
-                                                      {
-                                                        "name": "symbol",
-                                                        "term": {"application": {"function": {"variable": "hydra.core.serialization.sym"}, "argument": {"literal": {"string": "="}}}}},
-                                                      {
-                                                        "name": "padding",
-                                                        "term": {
-                                                          "record": {
-                                                            "typeName": "hydra.core.ast.Padding",
-                                                            "fields": [
-                                                              {"name": "left", "term": {"inject": {"typeName": "hydra.core.ast.Ws", "field": {"name": "space", "term": "unit"}}}},
-                                                              {"name": "right", "term": {"inject": {"typeName": "hydra.core.ast.Ws", "field": {"name": "space", "term": "unit"}}}}]}}},
-                                                      {
-                                                        "name": "precedence",
-                                                        "term": {"wrap": {"typeName": "hydra.core.ast.Precedence", "body": {"literal": {"integer": {"int32": 0}}}}}},
-                                                      {
-                                                        "name": "associativity",
-                                                        "term": {"inject": {"typeName": "hydra.core.ast.Associativity", "field": {"name": "none", "term": "unit"}}}}]}},
-                                                "typeScheme": {"variables": [], "body": {"variable": "hydra.core.ast.Op"}, "constraints": []}}],
-                                            "body": {
-                                              "application": {
-                                                "function": {
-                                                  "application": {
-                                                    "function": {
-                                                      "application": {
-                                                        "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"variable": "hydra.core.ast.Expr"}}},
-                                                        "argument": {"application": {"function": {"variable": "hydra.core.print.model.isBracketedTerm"}, "argument": {"variable": "fterm"}}}}},
-                                                    "argument": {
-                                                      "application": {
-                                                        "function": {
-                                                          "application": {
-                                                            "function": {"application": {"function": {"variable": "hydra.core.serialization.ifx"}, "argument": {"variable": "eqOp"}}},
-                                                            "argument": {"application": {"function": {"variable": "hydra.core.serialization.cst"}, "argument": {"variable": "fname"}}}}},
-                                                        "argument": {"variable": "valueExpr"}}}}},
+                                                    "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.math.sub"}, "type": {"literal": {"integer": "int32"}}}},
+                                                    "argument": {"variable": "budget"}}},
                                                 "argument": {
                                                   "application": {
                                                     "function": {
                                                       "application": {
-                                                        "function": {"variable": "hydra.core.serialization.indentSubsequentLines"},
-                                                        "argument": {"variable": "hydra.core.serialization.doubleSpace"}}},
+                                                        "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.math.add"}, "type": {"literal": {"integer": "int32"}}}},
+                                                        "argument": {"application": {"function": {"variable": "hydra.core.lib.strings.length"}, "argument": {"variable": "fname"}}}}},
+                                                    "argument": {"literal": {"integer": {"int32": 3}}}}}}},
+                                            "typeScheme": {"variables": [], "body": {"literal": {"integer": "int32"}}, "constraints": []}}],
+                                        "body": {
+                                          "let": {
+                                            "bindings": [
+                                              {
+                                                "name": "valueExpr",
+                                                "term": {
+                                                  "application": {
+                                                    "function": {
+                                                      "application": {
+                                                        "function": {
+                                                          "application": {
+                                                            "function": {
+                                                              "application": {"function": {"variable": "hydra.core.print.model.termExprAtPrecBudget"}, "argument": {"variable": "valueBudget"}}},
+                                                            "argument": {"variable": "aliases"}}},
+                                                        "argument": {"literal": {"integer": {"int32": 0}}}}},
+                                                    "argument": {"variable": "fterm"}}},
+                                                "typeScheme": {"variables": [], "body": {"variable": "hydra.core.ast.Expr"}, "constraints": []}}],
+                                            "body": {
+                                              "let": {
+                                                "bindings": [
+                                                  {
+                                                    "name": "eqOp",
+                                                    "term": {
+                                                      "record": {
+                                                        "typeName": "hydra.core.ast.Op",
+                                                        "fields": [
+                                                          {
+                                                            "name": "symbol",
+                                                            "term": {"application": {"function": {"variable": "hydra.core.serialization.sym"}, "argument": {"literal": {"string": "="}}}}},
+                                                          {
+                                                            "name": "padding",
+                                                            "term": {
+                                                              "record": {
+                                                                "typeName": "hydra.core.ast.Padding",
+                                                                "fields": [
+                                                                  {"name": "left", "term": {"inject": {"typeName": "hydra.core.ast.Ws", "field": {"name": "space", "term": "unit"}}}},
+                                                                  {"name": "right", "term": {"inject": {"typeName": "hydra.core.ast.Ws", "field": {"name": "space", "term": "unit"}}}}]}}},
+                                                          {
+                                                            "name": "precedence",
+                                                            "term": {"wrap": {"typeName": "hydra.core.ast.Precedence", "body": {"literal": {"integer": {"int32": 0}}}}}},
+                                                          {
+                                                            "name": "associativity",
+                                                            "term": {"inject": {"typeName": "hydra.core.ast.Associativity", "field": {"name": "none", "term": "unit"}}}}]}},
+                                                    "typeScheme": {"variables": [], "body": {"variable": "hydra.core.ast.Op"}, "constraints": []}}],
+                                                "body": {
+                                                  "application": {
+                                                    "function": {
+                                                      "application": {
+                                                        "function": {
+                                                          "application": {
+                                                            "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"variable": "hydra.core.ast.Expr"}}},
+                                                            "argument": {"application": {"function": {"variable": "hydra.core.print.model.isBracketedTerm"}, "argument": {"variable": "fterm"}}}}},
+                                                        "argument": {
+                                                          "application": {
+                                                            "function": {
+                                                              "application": {
+                                                                "function": {"application": {"function": {"variable": "hydra.core.serialization.ifx"}, "argument": {"variable": "eqOp"}}},
+                                                                "argument": {"application": {"function": {"variable": "hydra.core.serialization.cst"}, "argument": {"variable": "fname"}}}}},
+                                                            "argument": {"variable": "valueExpr"}}}}},
                                                     "argument": {
                                                       "application": {
                                                         "function": {
                                                           "application": {
-                                                            "function": {"application": {"function": {"variable": "hydra.core.serialization.ifx"}, "argument": {"variable": "eqOp"}}},
-                                                            "argument": {"application": {"function": {"variable": "hydra.core.serialization.cst"}, "argument": {"variable": "fname"}}}}},
-                                                        "argument": {"variable": "valueExpr"}}}}}}}}}}}}}}}}}}}}}}},
+                                                            "function": {"variable": "hydra.core.serialization.indentSubsequentLines"},
+                                                            "argument": {"variable": "hydra.core.serialization.doubleSpace"}}},
+                                                        "argument": {
+                                                          "application": {
+                                                            "function": {
+                                                              "application": {
+                                                                "function": {"application": {"function": {"variable": "hydra.core.serialization.ifx"}, "argument": {"variable": "eqOp"}}},
+                                                                "argument": {"application": {"function": {"variable": "hydra.core.serialization.cst"}, "argument": {"variable": "fname"}}}}},
+                                                            "argument": {"variable": "valueExpr"}}}}}}}}}}}}}}}}}}}}}}}}},
             "annotation": {
               "map": [
                 {
@@ -1328,7 +1749,7 @@
                             "name": "fname",
                             "term": {
                               "application": {
-                                "function": {"variable": "hydra.core.print.model.printName"},
+                                "function": {"variable": "hydra.core.print.model.printFieldName"},
                                 "argument": {
                                   "application": {
                                     "function": {"project": {"typeName": "hydra.core.model.FieldType", "fieldName": "name"}},
@@ -1441,7 +1862,7 @@
                                         "name": "fname",
                                         "term": {
                                           "application": {
-                                            "function": {"variable": "hydra.core.print.model.printName"},
+                                            "function": {"variable": "hydra.core.print.model.printFieldName"},
                                             "argument": {
                                               "application": {
                                                 "function": {"project": {"typeName": "hydra.core.model.FieldType", "fieldName": "name"}},
@@ -2545,7 +2966,9 @@
                             {"literal": {"string": "bigint"}},
                             {"literal": {"string": "binary"}},
                             {"literal": {"string": "boolean"}},
+                            {"literal": {"string": "case"}},
                             {"literal": {"string": "cases"}},
+                            {"literal": {"string": "class"}},
                             {"literal": {"string": "decimal"}},
                             {"literal": {"string": "do"}},
                             {"literal": {"string": "effect"}},
@@ -2560,10 +2983,12 @@
                             {"literal": {"string": "in"}},
                             {"literal": {"string": "import"}},
                             {"literal": {"string": "inject"}},
+                            {"literal": {"string": "instance"}},
                             {"literal": {"string": "int8"}},
                             {"literal": {"string": "int16"}},
                             {"literal": {"string": "int32"}},
                             {"literal": {"string": "int64"}},
+                            {"literal": {"string": "kind"}},
                             {"literal": {"string": "left"}},
                             {"literal": {"string": "let"}},
                             {"literal": {"string": "list"}},
@@ -2589,6 +3014,8 @@
                             {"literal": {"string": "unit"}},
                             {"literal": {"string": "unwrap"}},
                             {"literal": {"string": "void"}},
+                            {"literal": {"string": "where"}},
+                            {"literal": {"string": "with"}},
                             {"literal": {"string": "wrap"}},
                             {"literal": {"string": "NaN"}},
                             {"literal": {"string": "Infinity"}}]}}}}}}},
@@ -2814,7 +3241,7 @@
                                                             "type": {"literal": "string"}}},
                                                         "argument": {"variable": "binderStr"}}},
                                                     "argument": {"variable": "binders"}}}}},
-                                            {"literal": {"string": "."}},
+                                            {"literal": {"string": ". "}},
                                             {
                                               "application": {
                                                 "function": {"application": {"function": {"variable": "hydra.core.print.model.termAliased"}, "argument": {"variable": "aliases"}}},
@@ -3035,7 +3462,13 @@
                                                           "application": {
                                                             "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.math.sub"}, "type": {"literal": {"integer": "int32"}}}},
                                                             "argument": {"variable": "budget"}}},
-                                                        "argument": {"application": {"function": {"variable": "hydra.core.lib.strings.length"}, "argument": {"variable": "headStr"}}}}},
+                                                        "argument": {
+                                                          "application": {
+                                                            "function": {
+                                                              "application": {
+                                                                "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.math.add"}, "type": {"literal": {"integer": "int32"}}}},
+                                                                "argument": {"application": {"function": {"variable": "hydra.core.lib.strings.length"}, "argument": {"variable": "headStr"}}}}},
+                                                            "argument": {"literal": {"integer": {"int32": 1}}}}}}},
                                                     "typeScheme": {"variables": [], "body": {"literal": {"integer": "int32"}}, "constraints": []}}],
                                                 "body": {
                                                   "let": {
@@ -3153,7 +3586,7 @@
                                                                                         "typeName": "hydra.core.ast.Padding",
                                                                                         "fields": [
                                                                                           {"name": "left", "term": {"inject": {"typeName": "hydra.core.ast.Ws", "field": {"name": "none", "term": "unit"}}}},
-                                                                                          {"name": "right", "term": {"inject": {"typeName": "hydra.core.ast.Ws", "field": {"name": "none", "term": "unit"}}}}]}}},
+                                                                                          {"name": "right", "term": {"inject": {"typeName": "hydra.core.ast.Ws", "field": {"name": "space", "term": "unit"}}}}]}}},
                                                                                   {
                                                                                     "name": "precedence",
                                                                                     "term": {"wrap": {"typeName": "hydra.core.ast.Precedence", "body": {"literal": {"integer": {"int32": 0}}}}}},
@@ -4958,7 +5391,7 @@
                                                                                   "application": {
                                                                                     "function": {"application": {"function": {"variable": "hydra.core.lib.strings.join"}, "argument": {"literal": {"string": ", "}}}},
                                                                                     "argument": {"variable": "varNames"}}},
-                                                                                {"literal": {"string": "."}},
+                                                                                {"literal": {"string": ". "}},
                                                                                 {
                                                                                   "application": {
                                                                                     "function": {
@@ -5072,19 +5505,70 @@
                                   "application": {
                                     "function": {
                                       "application": {
-                                        "function": {"variable": "hydra.core.lib.logic.and"},
-                                        "argument": {"application": {"function": {"variable": "hydra.core.print.model.isBareSegment"}, "argument": {"variable": "s"}}}}},
+                                        "function": {"variable": "hydra.core.lib.logic.or"},
+                                        "argument": {
+                                          "application": {
+                                            "function": {
+                                              "application": {
+                                                "function": {"variable": "hydra.core.lib.logic.and"},
+                                                "argument": {"application": {"function": {"variable": "hydra.core.print.model.isBareSegment"}, "argument": {"variable": "s"}}}}},
+                                            "argument": {
+                                              "application": {
+                                                "function": {"variable": "hydra.core.lib.logic.not"},
+                                                "argument": {"application": {"function": {"variable": "hydra.core.print.model.isReservedWord"}, "argument": {"variable": "s"}}}}}}}}},
                                     "argument": {
                                       "application": {
-                                        "function": {"variable": "hydra.core.lib.logic.not"},
-                                        "argument": {"application": {"function": {"variable": "hydra.core.print.model.isReservedWord"}, "argument": {"variable": "s"}}}}}}}}},
+                                        "function": {
+                                          "application": {
+                                            "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.equality.equal"}, "type": {"literal": "string"}}},
+                                            "argument": {"variable": "s"}}},
+                                        "argument": {"literal": {"string": "_"}}}}}}}},
                             "argument": {"variable": "s"}}},
                         "argument": {"application": {"function": {"variable": "hydra.core.print.model.printBacktickedName"}, "argument": {"variable": "s"}}}}}}}}},
             "annotation": {
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show a binder-head name as a string; a dot forces backtick-escaping here (#2.4 case 3)."}}}]}}}}},
+                  "value": {
+                    "literal": {
+                      "string": "Show a binder-head name as a string; a dot forces backtick-escaping here (#2.4 case 3), and '_' is the bare wildcard (#857)."}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.core.print.model.printFieldName",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [{"name": "arg0", "type": {"variable": "hydra.core.model.Name"}, "isLazy": false}],
+          "result": {"type": {"literal": "string"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "n",
+                "domain": {"variable": "hydra.core.model.Name"},
+                "body": {
+                  "let": {
+                    "bindings": [
+                      {
+                        "name": "s",
+                        "term": {"application": {"function": {"unwrap": "hydra.core.model.Name"}, "argument": {"variable": "n"}}},
+                        "typeScheme": {"variables": [], "body": {"literal": "string"}, "constraints": []}}],
+                    "body": {
+                      "application": {
+                        "function": {
+                          "application": {
+                            "function": {
+                              "application": {
+                                "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"literal": "string"}}},
+                                "argument": {"application": {"function": {"variable": "hydra.core.print.model.isBareName"}, "argument": {"variable": "s"}}}}},
+                            "argument": {"variable": "s"}}},
+                        "argument": {"application": {"function": {"variable": "hydra.core.print.model.printBacktickedName"}, "argument": {"variable": "s"}}}}}}}}},
+            "annotation": {
+              "map": [
+                {
+                  "key": {"variable": "description"},
+                  "value": {
+                    "literal": {
+                      "string": "Show a name in field position, backtick-escaping only if it is not a bare name; reserved words stay bare (#857)."}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.printName",
@@ -5381,11 +5865,35 @@
                                 "term": {
                                   "application": {
                                     "function": {
-                                      "application": {"function": {"variable": "hydra.core.print.model.printNameAliased"}, "argument": {"variable": "aliases"}}},
+                                      "application": {
+                                        "function": {
+                                          "application": {
+                                            "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"literal": "string"}}},
+                                            "argument": {
+                                              "application": {
+                                                "function": {"variable": "hydra.core.print.model.isBareSegment"},
+                                                "argument": {
+                                                  "application": {
+                                                    "function": {"unwrap": "hydra.core.model.Name"},
+                                                    "argument": {
+                                                      "application": {
+                                                        "function": {"project": {"typeName": "hydra.core.model.Projection", "fieldName": "fieldName"}},
+                                                        "argument": {"variable": "proj"}}}}}}}}},
+                                        "argument": {
+                                          "application": {
+                                            "function": {"unwrap": "hydra.core.model.Name"},
+                                            "argument": {
+                                              "application": {
+                                                "function": {"project": {"typeName": "hydra.core.model.Projection", "fieldName": "fieldName"}},
+                                                "argument": {"variable": "proj"}}}}}}},
                                     "argument": {
                                       "application": {
-                                        "function": {"project": {"typeName": "hydra.core.model.Projection", "fieldName": "fieldName"}},
-                                        "argument": {"variable": "proj"}}}}},
+                                        "function": {
+                                          "application": {"function": {"variable": "hydra.core.print.model.printNameAliased"}, "argument": {"variable": "aliases"}}},
+                                        "argument": {
+                                          "application": {
+                                            "function": {"project": {"typeName": "hydra.core.model.Projection", "fieldName": "fieldName"}},
+                                            "argument": {"variable": "proj"}}}}}}},
                                 "typeScheme": {"variables": [], "body": {"literal": "string"}, "constraints": []}}],
                             "body": {
                               "application": {
@@ -5485,45 +5993,44 @@
                       "let": {
                         "bindings": [
                           {
-                            "name": "fname",
+                            "name": "fterm",
                             "term": {
                               "application": {
-                                "function": {"variable": "hydra.core.print.model.printName"},
-                                "argument": {
-                                  "application": {
-                                    "function": {"project": {"typeName": "hydra.core.model.Field", "fieldName": "name"}},
-                                    "argument": {"variable": "field"}}}}},
-                            "typeScheme": {"variables": [], "body": {"literal": "string"}, "constraints": []}}],
+                                "function": {"project": {"typeName": "hydra.core.model.Field", "fieldName": "term"}},
+                                "argument": {"variable": "field"}}},
+                            "typeScheme": {"variables": [], "body": {"variable": "hydra.core.model.Term"}, "constraints": []}}],
                         "body": {
-                          "let": {
-                            "bindings": [
-                              {
-                                "name": "fterm",
-                                "term": {
-                                  "application": {
-                                    "function": {"project": {"typeName": "hydra.core.model.Field", "fieldName": "term"}},
-                                    "argument": {"variable": "field"}}},
-                                "typeScheme": {"variables": [], "body": {"variable": "hydra.core.model.Term"}, "constraints": []}}],
-                            "body": {
+                          "application": {
+                            "function": {
                               "application": {
                                 "function": {
                                   "application": {
-                                    "function": {
-                                      "application": {
-                                        "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"literal": "string"}}},
-                                        "argument": {"application": {"function": {"variable": "hydra.core.print.model.fieldTermIsUnit"}, "argument": {"variable": "fterm"}}}}},
-                                    "argument": {"variable": "fname"}}},
+                                    "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"literal": "string"}}},
+                                    "argument": {"application": {"function": {"variable": "hydra.core.print.model.fieldTermIsUnit"}, "argument": {"variable": "fterm"}}}}},
                                 "argument": {
                                   "application": {
-                                    "function": {"variable": "hydra.core.lib.strings.concat"},
+                                    "function": {"variable": "hydra.core.print.model.printName"},
                                     "argument": {
-                                      "list": [
-                                        {"variable": "fname"},
-                                        {"literal": {"string": " = "}},
-                                        {
+                                      "application": {
+                                        "function": {"project": {"typeName": "hydra.core.model.Field", "fieldName": "name"}},
+                                        "argument": {"variable": "field"}}}}}}},
+                            "argument": {
+                              "application": {
+                                "function": {"variable": "hydra.core.lib.strings.concat"},
+                                "argument": {
+                                  "list": [
+                                    {
+                                      "application": {
+                                        "function": {"variable": "hydra.core.print.model.printFieldName"},
+                                        "argument": {
                                           "application": {
-                                            "function": {"application": {"function": {"variable": "hydra.core.print.model.termAliased"}, "argument": {"variable": "aliases"}}},
-                                            "argument": {"variable": "fterm"}}}]}}}}}}}}}}}}},
+                                            "function": {"project": {"typeName": "hydra.core.model.Field", "fieldName": "name"}},
+                                            "argument": {"variable": "field"}}}}},
+                                    {"literal": {"string": " = "}},
+                                    {
+                                      "application": {
+                                        "function": {"application": {"function": {"variable": "hydra.core.print.model.termAliased"}, "argument": {"variable": "aliases"}}},
+                                        "argument": {"variable": "fterm"}}}]}}}}}}}}}}},
             "annotation": {
               "map": [
                 {
@@ -5564,7 +6071,7 @@
                                 "name": "fname",
                                 "term": {
                                   "application": {
-                                    "function": {"variable": "hydra.core.print.model.printName"},
+                                    "function": {"variable": "hydra.core.print.model.printFieldName"},
                                     "argument": {
                                       "application": {
                                         "function": {"project": {"typeName": "hydra.core.model.Field", "fieldName": "name"}},
@@ -5588,7 +6095,16 @@
                                           "application": {
                                             "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"variable": "hydra.core.ast.Expr"}}},
                                             "argument": {"application": {"function": {"variable": "hydra.core.print.model.fieldTermIsUnit"}, "argument": {"variable": "fterm"}}}}},
-                                        "argument": {"application": {"function": {"variable": "hydra.core.serialization.cst"}, "argument": {"variable": "fname"}}}}},
+                                        "argument": {
+                                          "application": {
+                                            "function": {"variable": "hydra.core.serialization.cst"},
+                                            "argument": {
+                                              "application": {
+                                                "function": {"variable": "hydra.core.print.model.printName"},
+                                                "argument": {
+                                                  "application": {
+                                                    "function": {"project": {"typeName": "hydra.core.model.Field", "fieldName": "name"}},
+                                                    "argument": {"variable": "field"}}}}}}}}},
                                     "argument": {
                                       "let": {
                                         "bindings": [
@@ -6277,49 +6793,272 @@
                                                       "let": {
                                                         "bindings": [
                                                           {
-                                                            "name": "termExprs",
+                                                            "name": "printArg",
                                                             "term": {
-                                                              "application": {
-                                                                "function": {
+                                                              "lambda": {
+                                                                "parameter": "e",
+                                                                "domain": {"variable": "hydra.core.model.Term"},
+                                                                "body": {
                                                                   "application": {
                                                                     "function": {
-                                                                      "typeApplication": {
-                                                                        "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.map"}, "type": {"variable": "hydra.core.model.Term"}}},
-                                                                        "type": {"variable": "hydra.core.ast.Expr"}}},
+                                                                      "application": {
+                                                                        "function": {
+                                                                          "application": {
+                                                                            "function": {
+                                                                              "application": {"function": {"variable": "hydra.core.print.model.termExprAtPrecBudget"}, "argument": {"variable": "budget"}}},
+                                                                            "argument": {"variable": "aliases"}}},
+                                                                        "argument": {"literal": {"integer": {"int32": 3}}}}},
+                                                                    "argument": {"variable": "e"}}}}},
+                                                            "typeScheme": {
+                                                              "variables": [],
+                                                              "body": {"function": {"domain": {"variable": "hydra.core.model.Term"}, "codomain": {"variable": "hydra.core.ast.Expr"}}},
+                                                              "constraints": []}}],
+                                                        "body": {
+                                                          "let": {
+                                                            "bindings": [
+                                                              {
+                                                                "name": "caseHead",
+                                                                "term": {
+                                                                  "application": {
+                                                                    "function": {
+                                                                      "application": {
+                                                                        "function": {
+                                                                          "application": {
+                                                                            "function": {
+                                                                              "typeApplication": {
+                                                                                "body": {
+                                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.optionals.match"}, "type": {"variable": "hydra.core.model.Term"}}},
+                                                                                "type": {"optional": {"variable": "hydra.core.ast.Expr"}}}},
+                                                                            "argument": {
+                                                                              "application": {
+                                                                                "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.head"}, "type": {"variable": "hydra.core.model.Term"}}},
+                                                                                "argument": {"variable": "terms"}}}}},
+                                                                        "argument": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "hydra.core.ast.Expr"}}}}},
                                                                     "argument": {
                                                                       "lambda": {
-                                                                        "parameter": "e",
+                                                                        "parameter": "h",
                                                                         "domain": {"variable": "hydra.core.model.Term"},
                                                                         "body": {
                                                                           "application": {
                                                                             "function": {
+                                                                              "cases": {
+                                                                                "typeName": "hydra.core.model.Term",
+                                                                                "default": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "hydra.core.ast.Expr"}}},
+                                                                                "cases": [
+                                                                                  {
+                                                                                    "name": "cases",
+                                                                                    "handler": {
+                                                                                      "lambda": {
+                                                                                        "parameter": "cs",
+                                                                                        "domain": {"variable": "hydra.core.model.CaseStatement"},
+                                                                                        "body": {
+                                                                                          "application": {
+                                                                                            "function": {
+                                                                                              "application": {
+                                                                                                "function": {
+                                                                                                  "application": {
+                                                                                                    "function": {
+                                                                                                      "typeApplication": {
+                                                                                                        "body": {
+                                                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.optionals.match"}, "type": {"variable": "hydra.core.model.Term"}}},
+                                                                                                        "type": {"optional": {"variable": "hydra.core.ast.Expr"}}}},
+                                                                                                    "argument": {
+                                                                                                      "application": {
+                                                                                                        "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.head"}, "type": {"variable": "hydra.core.model.Term"}}},
+                                                                                                        "argument": {
+                                                                                                          "application": {
+                                                                                                            "function": {
+                                                                                                              "application": {
+                                                                                                                "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.drop"}, "type": {"variable": "hydra.core.model.Term"}}},
+                                                                                                                "argument": {"literal": {"integer": {"int32": 1}}}}},
+                                                                                                            "argument": {"variable": "terms"}}}}}}},
+                                                                                                "argument": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "hydra.core.ast.Expr"}}}}},
+                                                                                            "argument": {
+                                                                                              "lambda": {
+                                                                                                "parameter": "x",
+                                                                                                "domain": {"variable": "hydra.core.model.Term"},
+                                                                                                "body": {
+                                                                                                  "optional": {
+                                                                                                    "application": {
+                                                                                                      "function": {
+                                                                                                        "application": {
+                                                                                                          "function": {
+                                                                                                            "application": {
+                                                                                                              "function": {
+                                                                                                                "application": {"function": {"variable": "hydra.core.print.model.caseApplicationExprAliased"}, "argument": {"variable": "budget"}}},
+                                                                                                              "argument": {"variable": "aliases"}}},
+                                                                                                          "argument": {"variable": "cs"}}},
+                                                                                                      "argument": {"variable": "x"}}}}}}}}}}}]}},
+                                                                            "argument": {"variable": "h"}}}}}}},
+                                                                "typeScheme": {"variables": [], "body": {"optional": {"variable": "hydra.core.ast.Expr"}}, "constraints": []}}],
+                                                            "body": {
+                                                              "let": {
+                                                                "bindings": [
+                                                                  {
+                                                                    "name": "termExprs",
+                                                                    "term": {
+                                                                      "application": {
+                                                                        "function": {
+                                                                          "application": {
+                                                                            "function": {
+                                                                              "application": {
+                                                                                "function": {
+                                                                                  "typeApplication": {
+                                                                                    "body": {
+                                                                                      "typeApplication": {"body": {"variable": "hydra.core.lib.optionals.match"}, "type": {"variable": "hydra.core.ast.Expr"}}},
+                                                                                    "type": {"list": {"variable": "hydra.core.ast.Expr"}}}},
+                                                                                "argument": {"variable": "caseHead"}}},
+                                                                            "argument": {
                                                                               "application": {
                                                                                 "function": {
                                                                                   "application": {
                                                                                     "function": {
-                                                                                      "application": {"function": {"variable": "hydra.core.print.model.termExprAtPrecBudget"}, "argument": {"variable": "budget"}}},
-                                                                                    "argument": {"variable": "aliases"}}},
-                                                                                "argument": {"literal": {"integer": {"int32": 3}}}}},
-                                                                            "argument": {"variable": "e"}}}}}}},
-                                                                "argument": {"variable": "terms"}}},
-                                                            "typeScheme": {"variables": [], "body": {"list": {"variable": "hydra.core.ast.Expr"}}, "constraints": []}}],
-                                                        "body": {
-                                                          "application": {
-                                                            "function": {
-                                                              "application": {
-                                                                "function": {
+                                                                                      "typeApplication": {
+                                                                                        "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.map"}, "type": {"variable": "hydra.core.model.Term"}}},
+                                                                                        "type": {"variable": "hydra.core.ast.Expr"}}},
+                                                                                    "argument": {"variable": "printArg"}}},
+                                                                                "argument": {"variable": "terms"}}}}},
+                                                                        "argument": {
+                                                                          "lambda": {
+                                                                            "parameter": "ce",
+                                                                            "domain": {"variable": "hydra.core.ast.Expr"},
+                                                                            "body": {
+                                                                              "application": {
+                                                                                "function": {
+                                                                                  "application": {
+                                                                                    "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.cons"}, "type": {"variable": "hydra.core.ast.Expr"}}},
+                                                                                    "argument": {"variable": "ce"}}},
+                                                                                "argument": {
+                                                                                  "application": {
+                                                                                    "function": {
+                                                                                      "application": {
+                                                                                        "function": {
+                                                                                          "typeApplication": {
+                                                                                            "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.map"}, "type": {"variable": "hydra.core.model.Term"}}},
+                                                                                            "type": {"variable": "hydra.core.ast.Expr"}}},
+                                                                                        "argument": {"variable": "printArg"}}},
+                                                                                    "argument": {
+                                                                                      "application": {
+                                                                                        "function": {
+                                                                                          "application": {
+                                                                                            "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.drop"}, "type": {"variable": "hydra.core.model.Term"}}},
+                                                                                            "argument": {"literal": {"integer": {"int32": 2}}}}},
+                                                                                        "argument": {"variable": "terms"}}}}}}}}}}},
+                                                                    "typeScheme": {"variables": [], "body": {"list": {"variable": "hydra.core.ast.Expr"}}, "constraints": []}}],
+                                                                "body": {
                                                                   "application": {
-                                                                    "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"variable": "hydra.core.ast.Expr"}}},
-                                                                    "argument": {
+                                                                    "function": {
                                                                       "application": {
                                                                         "function": {
                                                                           "application": {
-                                                                            "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.ordering.lt"}, "type": {"literal": {"integer": "int32"}}}},
-                                                                            "argument": {"literal": {"integer": {"int32": 2}}}}},
-                                                                        "argument": {"variable": "ctx"}}}}},
-                                                                "argument": {
-                                                                  "application": {
-                                                                    "function": {"variable": "hydra.core.serialization.parens"},
+                                                                            "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"variable": "hydra.core.ast.Expr"}}},
+                                                                            "argument": {
+                                                                              "application": {
+                                                                                "function": {
+                                                                                  "application": {
+                                                                                    "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.ordering.lt"}, "type": {"literal": {"integer": "int32"}}}},
+                                                                                    "argument": {"literal": {"integer": {"int32": 2}}}}},
+                                                                                "argument": {"variable": "ctx"}}}}},
+                                                                        "argument": {
+                                                                          "application": {
+                                                                            "function": {"variable": "hydra.core.serialization.parens"},
+                                                                            "argument": {
+                                                                              "let": {
+                                                                                "bindings": [
+                                                                                  {
+                                                                                    "name": "headExpr",
+                                                                                    "term": {
+                                                                                      "application": {
+                                                                                        "function": {
+                                                                                          "application": {
+                                                                                            "function": {
+                                                                                              "typeApplication": {"body": {"variable": "hydra.core.lib.optionals.withDefault"}, "type": {"variable": "hydra.core.ast.Expr"}}},
+                                                                                            "argument": {"application": {"function": {"variable": "hydra.core.serialization.cst"}, "argument": {"literal": {"string": ""}}}}}},
+                                                                                        "argument": {
+                                                                                          "application": {
+                                                                                            "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.head"}, "type": {"variable": "hydra.core.ast.Expr"}}},
+                                                                                            "argument": {"variable": "termExprs"}}}}},
+                                                                                    "typeScheme": {"variables": [], "body": {"variable": "hydra.core.ast.Expr"}, "constraints": []}}],
+                                                                                "body": {
+                                                                                  "let": {
+                                                                                    "bindings": [
+                                                                                      {
+                                                                                        "name": "argExprs",
+                                                                                        "term": {
+                                                                                          "application": {
+                                                                                            "function": {
+                                                                                              "application": {
+                                                                                                "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.drop"}, "type": {"variable": "hydra.core.ast.Expr"}}},
+                                                                                                "argument": {"literal": {"integer": {"int32": 1}}}}},
+                                                                                            "argument": {"variable": "termExprs"}}},
+                                                                                        "typeScheme": {"variables": [], "body": {"list": {"variable": "hydra.core.ast.Expr"}}, "constraints": []}}],
+                                                                                    "body": {
+                                                                                      "let": {
+                                                                                        "bindings": [
+                                                                                          {
+                                                                                            "name": "effectiveBudget",
+                                                                                            "term": {
+                                                                                              "application": {
+                                                                                                "function": {
+                                                                                                  "application": {
+                                                                                                    "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.ordering.max"}, "type": {"literal": {"integer": "int32"}}}},
+                                                                                                    "argument": {"variable": "budget"}}},
+                                                                                                "argument": {"literal": {"integer": {"int32": 40}}}}},
+                                                                                            "typeScheme": {"variables": [], "body": {"literal": {"integer": "int32"}}, "constraints": []}}],
+                                                                                        "body": {
+                                                                                          "application": {
+                                                                                            "function": {
+                                                                                              "application": {
+                                                                                                "function": {
+                                                                                                  "application": {
+                                                                                                    "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"variable": "hydra.core.ast.Expr"}}},
+                                                                                                    "argument": {
+                                                                                                      "application": {
+                                                                                                        "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.isEmpty"}, "type": {"variable": "hydra.core.ast.Expr"}}},
+                                                                                                        "argument": {"variable": "argExprs"}}}}},
+                                                                                                "argument": {"variable": "headExpr"}}},
+                                                                                            "argument": {
+                                                                                              "application": {
+                                                                                                "function": {
+                                                                                                  "application": {
+                                                                                                    "function": {
+                                                                                                      "application": {"function": {"variable": "hydra.core.serialization.chooseLayout"}, "argument": {"variable": "effectiveBudget"}}},
+                                                                                                    "argument": {"application": {"function": {"variable": "hydra.core.serialization.spaceSep"}, "argument": {"variable": "termExprs"}}}}},
+                                                                                                "argument": {
+                                                                                                  "application": {
+                                                                                                    "function": {
+                                                                                                      "application": {
+                                                                                                        "function": {
+                                                                                                          "application": {
+                                                                                                            "function": {"variable": "hydra.core.serialization.ifx"},
+                                                                                                            "argument": {
+                                                                                                              "record": {
+                                                                                                                "typeName": "hydra.core.ast.Op",
+                                                                                                                "fields": [
+                                                                                                                  {
+                                                                                                                    "name": "symbol",
+                                                                                                                    "term": {"application": {"function": {"variable": "hydra.core.serialization.sym"}, "argument": {"literal": {"string": ""}}}}},
+                                                                                                                  {
+                                                                                                                    "name": "padding",
+                                                                                                                    "term": {
+                                                                                                                      "record": {
+                                                                                                                        "typeName": "hydra.core.ast.Padding",
+                                                                                                                        "fields": [
+                                                                                                                          {"name": "left", "term": {"inject": {"typeName": "hydra.core.ast.Ws", "field": {"name": "none", "term": "unit"}}}},
+                                                                                                                          {
+                                                                                                                            "name": "right",
+                                                                                                                            "term": {
+                                                                                                                              "inject": {
+                                                                                                                                "typeName": "hydra.core.ast.Ws",
+                                                                                                                                "field": {"name": "breakAndIndent", "term": {"variable": "hydra.core.serialization.doubleSpace"}}}}}]}}},
+                                                                                                                  {
+                                                                                                                    "name": "precedence",
+                                                                                                                    "term": {"wrap": {"typeName": "hydra.core.ast.Precedence", "body": {"literal": {"integer": {"int32": 0}}}}}},
+                                                                                                                  {
+                                                                                                                    "name": "associativity",
+                                                                                                                    "term": {"inject": {"typeName": "hydra.core.ast.Associativity", "field": {"name": "none", "term": "unit"}}}}]}}}},
+                                                                                                        "argument": {"variable": "headExpr"}}},
+                                                                                                    "argument": {"application": {"function": {"variable": "hydra.core.serialization.newlineSep"}, "argument": {"variable": "argExprs"}}}}}}}}}}}}}}}}}}},
                                                                     "argument": {
                                                                       "let": {
                                                                         "bindings": [
@@ -6416,104 +7155,7 @@
                                                                                                             "name": "associativity",
                                                                                                             "term": {"inject": {"typeName": "hydra.core.ast.Associativity", "field": {"name": "none", "term": "unit"}}}}]}}}},
                                                                                                 "argument": {"variable": "headExpr"}}},
-                                                                                            "argument": {"application": {"function": {"variable": "hydra.core.serialization.newlineSep"}, "argument": {"variable": "argExprs"}}}}}}}}}}}}}}}}}}},
-                                                            "argument": {
-                                                              "let": {
-                                                                "bindings": [
-                                                                  {
-                                                                    "name": "headExpr",
-                                                                    "term": {
-                                                                      "application": {
-                                                                        "function": {
-                                                                          "application": {
-                                                                            "function": {
-                                                                              "typeApplication": {"body": {"variable": "hydra.core.lib.optionals.withDefault"}, "type": {"variable": "hydra.core.ast.Expr"}}},
-                                                                            "argument": {"application": {"function": {"variable": "hydra.core.serialization.cst"}, "argument": {"literal": {"string": ""}}}}}},
-                                                                        "argument": {
-                                                                          "application": {
-                                                                            "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.head"}, "type": {"variable": "hydra.core.ast.Expr"}}},
-                                                                            "argument": {"variable": "termExprs"}}}}},
-                                                                    "typeScheme": {"variables": [], "body": {"variable": "hydra.core.ast.Expr"}, "constraints": []}}],
-                                                                "body": {
-                                                                  "let": {
-                                                                    "bindings": [
-                                                                      {
-                                                                        "name": "argExprs",
-                                                                        "term": {
-                                                                          "application": {
-                                                                            "function": {
-                                                                              "application": {
-                                                                                "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.drop"}, "type": {"variable": "hydra.core.ast.Expr"}}},
-                                                                                "argument": {"literal": {"integer": {"int32": 1}}}}},
-                                                                            "argument": {"variable": "termExprs"}}},
-                                                                        "typeScheme": {"variables": [], "body": {"list": {"variable": "hydra.core.ast.Expr"}}, "constraints": []}}],
-                                                                    "body": {
-                                                                      "let": {
-                                                                        "bindings": [
-                                                                          {
-                                                                            "name": "effectiveBudget",
-                                                                            "term": {
-                                                                              "application": {
-                                                                                "function": {
-                                                                                  "application": {
-                                                                                    "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.ordering.max"}, "type": {"literal": {"integer": "int32"}}}},
-                                                                                    "argument": {"variable": "budget"}}},
-                                                                                "argument": {"literal": {"integer": {"int32": 40}}}}},
-                                                                            "typeScheme": {"variables": [], "body": {"literal": {"integer": "int32"}}, "constraints": []}}],
-                                                                        "body": {
-                                                                          "application": {
-                                                                            "function": {
-                                                                              "application": {
-                                                                                "function": {
-                                                                                  "application": {
-                                                                                    "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"variable": "hydra.core.ast.Expr"}}},
-                                                                                    "argument": {
-                                                                                      "application": {
-                                                                                        "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.isEmpty"}, "type": {"variable": "hydra.core.ast.Expr"}}},
-                                                                                        "argument": {"variable": "argExprs"}}}}},
-                                                                                "argument": {"variable": "headExpr"}}},
-                                                                            "argument": {
-                                                                              "application": {
-                                                                                "function": {
-                                                                                  "application": {
-                                                                                    "function": {
-                                                                                      "application": {"function": {"variable": "hydra.core.serialization.chooseLayout"}, "argument": {"variable": "effectiveBudget"}}},
-                                                                                    "argument": {"application": {"function": {"variable": "hydra.core.serialization.spaceSep"}, "argument": {"variable": "termExprs"}}}}},
-                                                                                "argument": {
-                                                                                  "application": {
-                                                                                    "function": {
-                                                                                      "application": {
-                                                                                        "function": {
-                                                                                          "application": {
-                                                                                            "function": {"variable": "hydra.core.serialization.ifx"},
-                                                                                            "argument": {
-                                                                                              "record": {
-                                                                                                "typeName": "hydra.core.ast.Op",
-                                                                                                "fields": [
-                                                                                                  {
-                                                                                                    "name": "symbol",
-                                                                                                    "term": {"application": {"function": {"variable": "hydra.core.serialization.sym"}, "argument": {"literal": {"string": ""}}}}},
-                                                                                                  {
-                                                                                                    "name": "padding",
-                                                                                                    "term": {
-                                                                                                      "record": {
-                                                                                                        "typeName": "hydra.core.ast.Padding",
-                                                                                                        "fields": [
-                                                                                                          {"name": "left", "term": {"inject": {"typeName": "hydra.core.ast.Ws", "field": {"name": "none", "term": "unit"}}}},
-                                                                                                          {
-                                                                                                            "name": "right",
-                                                                                                            "term": {
-                                                                                                              "inject": {
-                                                                                                                "typeName": "hydra.core.ast.Ws",
-                                                                                                                "field": {"name": "breakAndIndent", "term": {"variable": "hydra.core.serialization.doubleSpace"}}}}}]}}},
-                                                                                                  {
-                                                                                                    "name": "precedence",
-                                                                                                    "term": {"wrap": {"typeName": "hydra.core.ast.Precedence", "body": {"literal": {"integer": {"int32": 0}}}}}},
-                                                                                                  {
-                                                                                                    "name": "associativity",
-                                                                                                    "term": {"inject": {"typeName": "hydra.core.ast.Associativity", "field": {"name": "none", "term": "unit"}}}}]}}}},
-                                                                                        "argument": {"variable": "headExpr"}}},
-                                                                                    "argument": {"application": {"function": {"variable": "hydra.core.serialization.newlineSep"}, "argument": {"variable": "argExprs"}}}}}}}}}}}}}}}}}}}}}}}},
+                                                                                            "argument": {"application": {"function": {"variable": "hydra.core.serialization.newlineSep"}, "argument": {"variable": "argExprs"}}}}}}}}}}}}}}}}}}}}}}}}}}}},
                                           {
                                             "name": "cases",
                                             "handler": {
@@ -7197,7 +7839,13 @@
                                                                                                   "application": {
                                                                                                     "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.math.sub"}, "type": {"literal": {"integer": "int32"}}}},
                                                                                                     "argument": {"variable": "budget"}}},
-                                                                                                "argument": {"application": {"function": {"variable": "hydra.core.lib.strings.length"}, "argument": {"variable": "headStr"}}}}}}},
+                                                                                                "argument": {
+                                                                                                  "application": {
+                                                                                                    "function": {
+                                                                                                      "application": {
+                                                                                                        "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.math.add"}, "type": {"literal": {"integer": "int32"}}}},
+                                                                                                        "argument": {"application": {"function": {"variable": "hydra.core.lib.strings.length"}, "argument": {"variable": "headStr"}}}}},
+                                                                                                    "argument": {"literal": {"integer": {"int32": 1}}}}}}}}},
                                                                                         "argument": {"variable": "aliases"}}},
                                                                                     "argument": {"literal": {"integer": {"int32": 0}}}}},
                                                                                 "argument": {"variable": "body"}}},
@@ -7246,7 +7894,7 @@
                                                                                                                 "typeName": "hydra.core.ast.Padding",
                                                                                                                 "fields": [
                                                                                                                   {"name": "left", "term": {"inject": {"typeName": "hydra.core.ast.Ws", "field": {"name": "none", "term": "unit"}}}},
-                                                                                                                  {"name": "right", "term": {"inject": {"typeName": "hydra.core.ast.Ws", "field": {"name": "none", "term": "unit"}}}}]}}},
+                                                                                                                  {"name": "right", "term": {"inject": {"typeName": "hydra.core.ast.Ws", "field": {"name": "space", "term": "unit"}}}}]}}},
                                                                                                           {
                                                                                                             "name": "precedence",
                                                                                                             "term": {"wrap": {"typeName": "hydra.core.ast.Precedence", "body": {"literal": {"integer": {"int32": 0}}}}}},
@@ -7282,7 +7930,7 @@
                                                                                                         "typeName": "hydra.core.ast.Padding",
                                                                                                         "fields": [
                                                                                                           {"name": "left", "term": {"inject": {"typeName": "hydra.core.ast.Ws", "field": {"name": "none", "term": "unit"}}}},
-                                                                                                          {"name": "right", "term": {"inject": {"typeName": "hydra.core.ast.Ws", "field": {"name": "none", "term": "unit"}}}}]}}},
+                                                                                                          {"name": "right", "term": {"inject": {"typeName": "hydra.core.ast.Ws", "field": {"name": "space", "term": "unit"}}}}]}}},
                                                                                                   {
                                                                                                     "name": "precedence",
                                                                                                     "term": {"wrap": {"typeName": "hydra.core.ast.Precedence", "body": {"literal": {"integer": {"int32": 0}}}}}},
@@ -7953,7 +8601,7 @@
                                                                               "application": {
                                                                                 "function": {"application": {"function": {"variable": "hydra.core.lib.strings.join"}, "argument": {"literal": {"string": ", "}}}},
                                                                                 "argument": {"variable": "varNames"}}},
-                                                                            {"literal": {"string": "."}},
+                                                                            {"literal": {"string": ". "}},
                                                                             {
                                                                               "application": {
                                                                                 "function": {
@@ -9353,7 +10001,7 @@
                                                                   "application": {
                                                                     "function": {"application": {"function": {"variable": "hydra.core.lib.strings.join"}, "argument": {"literal": {"string": ", "}}}},
                                                                     "argument": {"variable": "varNames"}}},
-                                                                {"literal": {"string": "."}},
+                                                                {"literal": {"string": ". "}},
                                                                 {
                                                                   "application": {
                                                                     "function": {

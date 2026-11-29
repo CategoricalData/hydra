@@ -356,7 +356,11 @@
             {
               "name": "hydra.core.lib.literals.float32ToDecimal.convertsExactlyRepresentableValues",
               "kind": "requirement",
-              "statement": "float32ToDecimal returns the exact decimal representation of a binary32 value, for zero and whole-number values."}]},
+              "statement": "float32ToDecimal returns the exact decimal representation of a binary32 value, for zero and whole-number values."},
+            {
+              "name": "hydra.core.lib.literals.float32ToDecimal.convertsToMinimalScale",
+              "kind": "requirement",
+              "statement": "float32ToDecimal returns the decimal at minimal scale (no trailing fractional zeros) for every finite value, including exponential-notation magnitudes and subnormals, not only zero and whole numbers."}]},
         "signature": {
           "typeParameters": [],
           "parameters": [{"name": "x", "description": "the float32 to convert", "type": {"literal": {"float": "float32"}}, "isLazy": false}],
@@ -398,7 +402,11 @@
             {
               "name": "hydra.core.lib.literals.float64ToDecimal.convertsExactlyRepresentableValues",
               "kind": "requirement",
-              "statement": "float64ToDecimal returns the exact decimal representation of a binary64 value, for zero and whole-number values."}]},
+              "statement": "float64ToDecimal returns the exact decimal representation of a binary64 value, for zero and whole-number values."},
+            {
+              "name": "hydra.core.lib.literals.float64ToDecimal.convertsToMinimalScale",
+              "kind": "requirement",
+              "statement": "float64ToDecimal returns the decimal at minimal scale (no trailing fractional zeros) for every finite value, including exponential-notation magnitudes and subnormals, not only zero and whole numbers."}]},
         "signature": {
           "typeParameters": [],
           "parameters": [{"name": "x", "description": "the float64 to convert", "type": {"literal": {"float": "float64"}}, "isLazy": false}],

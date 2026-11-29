@@ -197,7 +197,13 @@
                                                                                 "type": {"variable": "hydra.core.model.Term"}}},
                                                                             "argument": {
                                                                               "application": {
-                                                                                "function": {"application": {"function": {"variable": "hydra.core.encode.diff.stepEdit"}, "argument": {"variable": "a"}}},
+                                                                                "function": {
+                                                                                  "typeApplication": {
+                                                                                    "body": {
+                                                                                      "application": {
+                                                                                        "function": {"typeApplication": {"body": {"variable": "hydra.core.encode.diff.stepEdit"}, "type": {"variable": "a"}}},
+                                                                                        "argument": {"variable": "a"}}},
+                                                                                    "type": {"variable": "s"}}},
                                                                                 "argument": {"variable": "s"}}}}},
                                                                         "argument": {"variable": "xs"}}}}}}}},
                                                           "argument": {"variable": "y"}}}}]}}}]}}}}}}}}]}}}}}},
@@ -478,7 +484,13 @@
                                                             "application": {
                                                               "function": {
                                                                 "application": {
-                                                                  "function": {"application": {"function": {"variable": "hydra.core.encode.diff.hole"}, "argument": {"variable": "t"}}},
+                                                                  "function": {
+                                                                    "typeApplication": {
+                                                                      "body": {
+                                                                        "application": {
+                                                                          "function": {"typeApplication": {"body": {"variable": "hydra.core.encode.diff.hole"}, "type": {"variable": "t"}}},
+                                                                          "argument": {"variable": "t"}}},
+                                                                      "type": {"variable": "s"}}},
                                                                   "argument": {"variable": "s"}}},
                                                               "argument": {"variable": "y"}}}}]}}}]}}}}}}}},
                               {
@@ -517,7 +529,13 @@
                                                             "application": {
                                                               "function": {
                                                                 "application": {
-                                                                  "function": {"application": {"function": {"variable": "hydra.core.encode.diff.hole"}, "argument": {"variable": "t"}}},
+                                                                  "function": {
+                                                                    "typeApplication": {
+                                                                      "body": {
+                                                                        "application": {
+                                                                          "function": {"typeApplication": {"body": {"variable": "hydra.core.encode.diff.hole"}, "type": {"variable": "t"}}},
+                                                                          "argument": {"variable": "t"}}},
+                                                                      "type": {"variable": "s"}}},
                                                                   "argument": {"variable": "s"}}},
                                                               "argument": {"variable": "y"}}}}]}}}]}}}}}}}},
                               {
@@ -732,7 +750,13 @@
                                                             "application": {
                                                               "function": {
                                                                 "application": {
-                                                                  "function": {"application": {"function": {"variable": "hydra.core.encode.diff.mistyped"}, "argument": {"variable": "t"}}},
+                                                                  "function": {
+                                                                    "typeApplication": {
+                                                                      "body": {
+                                                                        "application": {
+                                                                          "function": {"typeApplication": {"body": {"variable": "hydra.core.encode.diff.mistyped"}, "type": {"variable": "t"}}},
+                                                                          "argument": {"variable": "t"}}},
+                                                                      "type": {"variable": "v"}}},
                                                                   "argument": {"variable": "v"}}},
                                                               "argument": {"variable": "y"}}}}]}}}]}}}}}}}},
                               {
@@ -771,7 +795,13 @@
                                                             "application": {
                                                               "function": {
                                                                 "application": {
-                                                                  "function": {"application": {"function": {"variable": "hydra.core.encode.diff.hole"}, "argument": {"variable": "t"}}},
+                                                                  "function": {
+                                                                    "typeApplication": {
+                                                                      "body": {
+                                                                        "application": {
+                                                                          "function": {"typeApplication": {"body": {"variable": "hydra.core.encode.diff.hole"}, "type": {"variable": "t"}}},
+                                                                          "argument": {"variable": "t"}}},
+                                                                      "type": {"variable": "s"}}},
                                                                   "argument": {"variable": "s"}}},
                                                               "argument": {"variable": "y"}}}}]}}}]}}}}}}}}]}}}}}}}},
             "annotation": {
@@ -888,7 +918,13 @@
                                                                                 "argument": {"variable": "n"}}},
                                                                             "argument": {
                                                                               "application": {
-                                                                                "function": {"application": {"function": {"variable": "hydra.core.encode.diff.edit"}, "argument": {"variable": "t"}}},
+                                                                                "function": {
+                                                                                  "typeApplication": {
+                                                                                    "body": {
+                                                                                      "application": {
+                                                                                        "function": {"typeApplication": {"body": {"variable": "hydra.core.encode.diff.edit"}, "type": {"variable": "t"}}},
+                                                                                        "argument": {"variable": "t"}}},
+                                                                                    "type": {"variable": "s"}}},
                                                                                 "argument": {"variable": "s"}}}}},
                                                                         "argument": {"variable": "m"}}}}}}}},
                                                           "argument": {
@@ -940,9 +976,18 @@
                                                                             "argument": {
                                                                               "application": {
                                                                                 "function": {
-                                                                                  "application": {
-                                                                                    "function": {"application": {"function": {"variable": "hydra.core.encode.diff.schemaHole"}, "argument": {"variable": "n"}}},
-                                                                                    "argument": {"variable": "t"}}},
+                                                                                  "typeApplication": {
+                                                                                    "body": {
+                                                                                      "application": {
+                                                                                        "function": {
+                                                                                          "typeApplication": {
+                                                                                            "body": {
+                                                                                              "application": {
+                                                                                                "function": {"typeApplication": {"body": {"variable": "hydra.core.encode.diff.schemaHole"}, "type": {"variable": "n"}}},
+                                                                                                "argument": {"variable": "n"}}},
+                                                                                            "type": {"variable": "t"}}},
+                                                                                        "argument": {"variable": "t"}}},
+                                                                                    "type": {"variable": "s"}}},
                                                                                 "argument": {"variable": "s"}}}}},
                                                                         "argument": {"variable": "xs"}}}}}}}},
                                                           "argument": {
@@ -1117,7 +1162,13 @@
                                                         "application": {
                                                           "function": {
                                                             "application": {
-                                                              "function": {"application": {"function": {"variable": "hydra.core.encode.diff.hole"}, "argument": {"variable": "t"}}},
+                                                              "function": {
+                                                                "typeApplication": {
+                                                                  "body": {
+                                                                    "application": {
+                                                                      "function": {"typeApplication": {"body": {"variable": "hydra.core.encode.diff.hole"}, "type": {"variable": "t"}}},
+                                                                      "argument": {"variable": "t"}}},
+                                                                  "type": {"variable": "s"}}},
                                                               "argument": {"variable": "s"}}},
                                                           "argument": {
                                                             "application": {
@@ -1200,7 +1251,13 @@
                                                     "application": {
                                                       "function": {
                                                         "application": {
-                                                          "function": {"application": {"function": {"variable": "hydra.core.encode.diff.edit"}, "argument": {"variable": "a"}}},
+                                                          "function": {
+                                                            "typeApplication": {
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {"typeApplication": {"body": {"variable": "hydra.core.encode.diff.edit"}, "type": {"variable": "a"}}},
+                                                                  "argument": {"variable": "a"}}},
+                                                              "type": {"variable": "s"}}},
                                                           "argument": {"variable": "s"}}},
                                                       "argument": {
                                                         "application": {"function": {"project": {"typeName": "hydra.core.diff.StepEdit", "fieldName": "edit"}}, "argument": {"variable": "x"}}}}}}]}}]}}]}}}}}}}}}}},

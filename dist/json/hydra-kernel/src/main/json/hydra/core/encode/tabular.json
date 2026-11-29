@@ -306,7 +306,10 @@
                                                                             "body": {"variable": "hydra.core.lib.lists.map"},
                                                                             "type": {"application": {"function": {"variable": "hydra.core.tabular.DataRow"}, "argument": {"variable": "v"}}}}},
                                                                         "type": {"variable": "hydra.core.model.Term"}}},
-                                                                    "argument": {"application": {"function": {"variable": "hydra.core.encode.tabular.dataRow"}, "argument": {"variable": "v"}}}}},
+                                                                    "argument": {
+                                                                      "application": {
+                                                                        "function": {"typeApplication": {"body": {"variable": "hydra.core.encode.tabular.dataRow"}, "type": {"variable": "v"}}},
+                                                                        "argument": {"variable": "v"}}}}},
                                                                 "argument": {"variable": "xs"}}}}}}}},
                                                   "argument": {
                                                     "application": {"function": {"project": {"typeName": "hydra.core.tabular.Table", "fieldName": "data"}}, "argument": {"variable": "x"}}}}}}]}}]}}]}}}}}}}}},

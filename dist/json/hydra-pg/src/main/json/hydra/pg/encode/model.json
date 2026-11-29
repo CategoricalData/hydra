@@ -573,7 +573,10 @@
                                                                             "body": {"variable": "hydra.core.lib.lists.map"},
                                                                             "type": {"application": {"function": {"variable": "hydra.pg.model.PropertyType"}, "argument": {"variable": "t"}}}}},
                                                                         "type": {"variable": "hydra.core.model.Term"}}},
-                                                                    "argument": {"application": {"function": {"variable": "hydra.pg.encode.model.propertyType"}, "argument": {"variable": "t"}}}}},
+                                                                    "argument": {
+                                                                      "application": {
+                                                                        "function": {"typeApplication": {"body": {"variable": "hydra.pg.encode.model.propertyType"}, "type": {"variable": "t"}}},
+                                                                        "argument": {"variable": "t"}}}}},
                                                                 "argument": {"variable": "xs"}}}}}}}},
                                                   "argument": {
                                                     "application": {
@@ -634,7 +637,10 @@
                                                   "name": "term",
                                                   "term": {
                                                     "application": {
-                                                      "function": {"application": {"function": {"variable": "hydra.pg.encode.model.vertex"}, "argument": {"variable": "v"}}},
+                                                      "function": {
+                                                        "application": {
+                                                          "function": {"typeApplication": {"body": {"variable": "hydra.pg.encode.model.vertex"}, "type": {"variable": "v"}}},
+                                                          "argument": {"variable": "v"}}},
                                                       "argument": {"variable": "y"}}}}]}}}]}}}}}}}},
                       {
                         "name": "edge",
@@ -665,7 +671,10 @@
                                                   "name": "term",
                                                   "term": {
                                                     "application": {
-                                                      "function": {"application": {"function": {"variable": "hydra.pg.encode.model.edge"}, "argument": {"variable": "v"}}},
+                                                      "function": {
+                                                        "application": {
+                                                          "function": {"typeApplication": {"body": {"variable": "hydra.pg.encode.model.edge"}, "type": {"variable": "v"}}},
+                                                          "argument": {"variable": "v"}}},
                                                       "argument": {"variable": "y"}}}}]}}}]}}}}}}}}]}}}},
             "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Encoder for hydra.pg.model.Element"}}}]}}}}},
     {
@@ -803,7 +812,10 @@
                                               "name": "term",
                                               "term": {
                                                 "application": {
-                                                  "function": {"application": {"function": {"variable": "hydra.pg.encode.model.element"}, "argument": {"variable": "v"}}},
+                                                  "function": {
+                                                    "application": {
+                                                      "function": {"typeApplication": {"body": {"variable": "hydra.pg.encode.model.element"}, "type": {"variable": "v"}}},
+                                                      "argument": {"variable": "v"}}},
                                                   "argument": {
                                                     "application": {
                                                       "function": {"project": {"typeName": "hydra.pg.model.ElementTree", "fieldName": "self"}},
@@ -839,7 +851,10 @@
                                                                             "body": {"variable": "hydra.core.lib.lists.map"},
                                                                             "type": {"application": {"function": {"variable": "hydra.pg.model.ElementTree"}, "argument": {"variable": "v"}}}}},
                                                                         "type": {"variable": "hydra.core.model.Term"}}},
-                                                                    "argument": {"application": {"function": {"variable": "hydra.pg.encode.model.elementTree"}, "argument": {"variable": "v"}}}}},
+                                                                    "argument": {
+                                                                      "application": {
+                                                                        "function": {"typeApplication": {"body": {"variable": "hydra.pg.encode.model.elementTree"}, "type": {"variable": "v"}}},
+                                                                        "argument": {"variable": "v"}}}}},
                                                                 "argument": {"variable": "xs"}}}}}}}},
                                                   "argument": {
                                                     "application": {
@@ -901,7 +916,10 @@
                                                   "name": "term",
                                                   "term": {
                                                     "application": {
-                                                      "function": {"application": {"function": {"variable": "hydra.pg.encode.model.vertexType"}, "argument": {"variable": "t"}}},
+                                                      "function": {
+                                                        "application": {
+                                                          "function": {"typeApplication": {"body": {"variable": "hydra.pg.encode.model.vertexType"}, "type": {"variable": "t"}}},
+                                                          "argument": {"variable": "t"}}},
                                                       "argument": {"variable": "y"}}}}]}}}]}}}}}}}},
                       {
                         "name": "edge",
@@ -932,7 +950,10 @@
                                                   "name": "term",
                                                   "term": {
                                                     "application": {
-                                                      "function": {"application": {"function": {"variable": "hydra.pg.encode.model.edgeType"}, "argument": {"variable": "t"}}},
+                                                      "function": {
+                                                        "application": {
+                                                          "function": {"typeApplication": {"body": {"variable": "hydra.pg.encode.model.edgeType"}, "type": {"variable": "t"}}},
+                                                          "argument": {"variable": "t"}}},
                                                       "argument": {"variable": "y"}}}}]}}}]}}}}}}}}]}}}},
             "annotation": {
               "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Encoder for hydra.pg.model.ElementType"}}}]}}}}},
@@ -986,7 +1007,10 @@
                                               "name": "term",
                                               "term": {
                                                 "application": {
-                                                  "function": {"application": {"function": {"variable": "hydra.pg.encode.model.elementType"}, "argument": {"variable": "t"}}},
+                                                  "function": {
+                                                    "application": {
+                                                      "function": {"typeApplication": {"body": {"variable": "hydra.pg.encode.model.elementType"}, "type": {"variable": "t"}}},
+                                                      "argument": {"variable": "t"}}},
                                                   "argument": {
                                                     "application": {
                                                       "function": {"project": {"typeName": "hydra.pg.model.ElementTypeTree", "fieldName": "self"}},
@@ -1022,7 +1046,10 @@
                                                                             "body": {"variable": "hydra.core.lib.lists.map"},
                                                                             "type": {"application": {"function": {"variable": "hydra.pg.model.ElementTypeTree"}, "argument": {"variable": "t"}}}}},
                                                                         "type": {"variable": "hydra.core.model.Term"}}},
-                                                                    "argument": {"application": {"function": {"variable": "hydra.pg.encode.model.elementTypeTree"}, "argument": {"variable": "t"}}}}},
+                                                                    "argument": {
+                                                                      "application": {
+                                                                        "function": {"typeApplication": {"body": {"variable": "hydra.pg.encode.model.elementTypeTree"}, "type": {"variable": "t"}}},
+                                                                        "argument": {"variable": "t"}}}}},
                                                                 "argument": {"variable": "xs"}}}}}}}},
                                                   "argument": {
                                                     "application": {
@@ -1109,7 +1136,10 @@
                                                                                 "type": {"application": {"function": {"variable": "hydra.pg.model.Vertex"}, "argument": {"variable": "v"}}}}},
                                                                             "type": {"variable": "hydra.core.model.Term"}}},
                                                                         "argument": {"variable": "v"}}},
-                                                                    "argument": {"application": {"function": {"variable": "hydra.pg.encode.model.vertex"}, "argument": {"variable": "v"}}}}},
+                                                                    "argument": {
+                                                                      "application": {
+                                                                        "function": {"typeApplication": {"body": {"variable": "hydra.pg.encode.model.vertex"}, "type": {"variable": "v"}}},
+                                                                        "argument": {"variable": "v"}}}}},
                                                                 "argument": {"variable": "m"}}}}}}}},
                                                   "argument": {
                                                     "application": {"function": {"project": {"typeName": "hydra.pg.model.Graph", "fieldName": "vertices"}}, "argument": {"variable": "x"}}}}}}]}},
@@ -1151,7 +1181,10 @@
                                                                                 "type": {"application": {"function": {"variable": "hydra.pg.model.Edge"}, "argument": {"variable": "v"}}}}},
                                                                             "type": {"variable": "hydra.core.model.Term"}}},
                                                                         "argument": {"variable": "v"}}},
-                                                                    "argument": {"application": {"function": {"variable": "hydra.pg.encode.model.edge"}, "argument": {"variable": "v"}}}}},
+                                                                    "argument": {
+                                                                      "application": {
+                                                                        "function": {"typeApplication": {"body": {"variable": "hydra.pg.encode.model.edge"}, "type": {"variable": "v"}}},
+                                                                        "argument": {"variable": "v"}}}}},
                                                                 "argument": {"variable": "m"}}}}}}}},
                                                   "argument": {
                                                     "application": {"function": {"project": {"typeName": "hydra.pg.model.Graph", "fieldName": "edges"}}, "argument": {"variable": "x"}}}}}}]}}]}}]}}}}}}}}},
@@ -1236,7 +1269,10 @@
                                                                                 "type": {"application": {"function": {"variable": "hydra.pg.model.VertexType"}, "argument": {"variable": "t"}}}}},
                                                                             "type": {"variable": "hydra.core.model.Term"}}},
                                                                         "argument": {"variable": "hydra.pg.encode.model.vertexLabel"}}},
-                                                                    "argument": {"application": {"function": {"variable": "hydra.pg.encode.model.vertexType"}, "argument": {"variable": "t"}}}}},
+                                                                    "argument": {
+                                                                      "application": {
+                                                                        "function": {"typeApplication": {"body": {"variable": "hydra.pg.encode.model.vertexType"}, "type": {"variable": "t"}}},
+                                                                        "argument": {"variable": "t"}}}}},
                                                                 "argument": {"variable": "m"}}}}}}}},
                                                   "argument": {
                                                     "application": {
@@ -1281,7 +1317,10 @@
                                                                                 "type": {"application": {"function": {"variable": "hydra.pg.model.EdgeType"}, "argument": {"variable": "t"}}}}},
                                                                             "type": {"variable": "hydra.core.model.Term"}}},
                                                                         "argument": {"variable": "hydra.pg.encode.model.edgeLabel"}}},
-                                                                    "argument": {"application": {"function": {"variable": "hydra.pg.encode.model.edgeType"}, "argument": {"variable": "t"}}}}},
+                                                                    "argument": {
+                                                                      "application": {
+                                                                        "function": {"typeApplication": {"body": {"variable": "hydra.pg.encode.model.edgeType"}, "type": {"variable": "t"}}},
+                                                                        "argument": {"variable": "t"}}}}},
                                                                 "argument": {"variable": "m"}}}}}}}},
                                                   "argument": {
                                                     "application": {
@@ -1429,7 +1468,10 @@
                                                                             "body": {"variable": "hydra.core.lib.lists.map"},
                                                                             "type": {"application": {"function": {"variable": "hydra.pg.model.Vertex"}, "argument": {"variable": "v"}}}}},
                                                                         "type": {"variable": "hydra.core.model.Term"}}},
-                                                                    "argument": {"application": {"function": {"variable": "hydra.pg.encode.model.vertex"}, "argument": {"variable": "v"}}}}},
+                                                                    "argument": {
+                                                                      "application": {
+                                                                        "function": {"typeApplication": {"body": {"variable": "hydra.pg.encode.model.vertex"}, "type": {"variable": "v"}}},
+                                                                        "argument": {"variable": "v"}}}}},
                                                                 "argument": {"variable": "xs"}}}}}}}},
                                                   "argument": {
                                                     "application": {
@@ -1464,7 +1506,10 @@
                                                                             "body": {"variable": "hydra.core.lib.lists.map"},
                                                                             "type": {"application": {"function": {"variable": "hydra.pg.model.Edge"}, "argument": {"variable": "v"}}}}},
                                                                         "type": {"variable": "hydra.core.model.Term"}}},
-                                                                    "argument": {"application": {"function": {"variable": "hydra.pg.encode.model.edge"}, "argument": {"variable": "v"}}}}},
+                                                                    "argument": {
+                                                                      "application": {
+                                                                        "function": {"typeApplication": {"body": {"variable": "hydra.pg.encode.model.edge"}, "type": {"variable": "v"}}},
+                                                                        "argument": {"variable": "v"}}}}},
                                                                 "argument": {"variable": "xs"}}}}}}}},
                                                   "argument": {
                                                     "application": {"function": {"project": {"typeName": "hydra.pg.model.LazyGraph", "fieldName": "edges"}}, "argument": {"variable": "x"}}}}}}]}}]}}]}}}}}}}}},
@@ -1918,7 +1963,10 @@
                                                                             "body": {"variable": "hydra.core.lib.lists.map"},
                                                                             "type": {"application": {"function": {"variable": "hydra.pg.model.PropertyType"}, "argument": {"variable": "t"}}}}},
                                                                         "type": {"variable": "hydra.core.model.Term"}}},
-                                                                    "argument": {"application": {"function": {"variable": "hydra.pg.encode.model.propertyType"}, "argument": {"variable": "t"}}}}},
+                                                                    "argument": {
+                                                                      "application": {
+                                                                        "function": {"typeApplication": {"body": {"variable": "hydra.pg.encode.model.propertyType"}, "type": {"variable": "t"}}},
+                                                                        "argument": {"variable": "t"}}}}},
                                                                 "argument": {"variable": "xs"}}}}}}}},
                                                   "argument": {
                                                     "application": {
@@ -1977,7 +2025,10 @@
                                               "name": "term",
                                               "term": {
                                                 "application": {
-                                                  "function": {"application": {"function": {"variable": "hydra.pg.encode.model.vertex"}, "argument": {"variable": "v"}}},
+                                                  "function": {
+                                                    "application": {
+                                                      "function": {"typeApplication": {"body": {"variable": "hydra.pg.encode.model.vertex"}, "type": {"variable": "v"}}},
+                                                      "argument": {"variable": "v"}}},
                                                   "argument": {
                                                     "application": {
                                                       "function": {"project": {"typeName": "hydra.pg.model.VertexWithAdjacentEdges", "fieldName": "vertex"}},
@@ -2011,7 +2062,10 @@
                                                                             "body": {"variable": "hydra.core.lib.lists.map"},
                                                                             "type": {"application": {"function": {"variable": "hydra.pg.model.AdjacentEdge"}, "argument": {"variable": "v"}}}}},
                                                                         "type": {"variable": "hydra.core.model.Term"}}},
-                                                                    "argument": {"application": {"function": {"variable": "hydra.pg.encode.model.adjacentEdge"}, "argument": {"variable": "v"}}}}},
+                                                                    "argument": {
+                                                                      "application": {
+                                                                        "function": {"typeApplication": {"body": {"variable": "hydra.pg.encode.model.adjacentEdge"}, "type": {"variable": "v"}}},
+                                                                        "argument": {"variable": "v"}}}}},
                                                                 "argument": {"variable": "xs"}}}}}}}},
                                                   "argument": {
                                                     "application": {
@@ -2046,7 +2100,10 @@
                                                                             "body": {"variable": "hydra.core.lib.lists.map"},
                                                                             "type": {"application": {"function": {"variable": "hydra.pg.model.AdjacentEdge"}, "argument": {"variable": "v"}}}}},
                                                                         "type": {"variable": "hydra.core.model.Term"}}},
-                                                                    "argument": {"application": {"function": {"variable": "hydra.pg.encode.model.adjacentEdge"}, "argument": {"variable": "v"}}}}},
+                                                                    "argument": {
+                                                                      "application": {
+                                                                        "function": {"typeApplication": {"body": {"variable": "hydra.pg.encode.model.adjacentEdge"}, "type": {"variable": "v"}}},
+                                                                        "argument": {"variable": "v"}}}}},
                                                                 "argument": {"variable": "xs"}}}}}}}},
                                                   "argument": {
                                                     "application": {

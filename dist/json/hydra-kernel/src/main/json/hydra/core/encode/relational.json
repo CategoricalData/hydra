@@ -320,7 +320,10 @@
                                                                 "body": {"variable": "hydra.core.lib.lists.map"},
                                                                 "type": {"application": {"function": {"variable": "hydra.core.relational.Row"}, "argument": {"variable": "v"}}}}},
                                                             "type": {"variable": "hydra.core.model.Term"}}},
-                                                        "argument": {"application": {"function": {"variable": "hydra.core.encode.relational.row"}, "argument": {"variable": "v"}}}}},
+                                                        "argument": {
+                                                          "application": {
+                                                            "function": {"typeApplication": {"body": {"variable": "hydra.core.encode.relational.row"}, "type": {"variable": "v"}}},
+                                                            "argument": {"variable": "v"}}}}},
                                                     "argument": {"variable": "xs"}}}}}}}},
                                       "argument": {"application": {"function": {"unwrap": "hydra.core.relational.Relation"}, "argument": {"variable": "x"}}}}}}]}}}}}}}}},
             "annotation": {
@@ -453,7 +456,10 @@
                                                                             "body": {"variable": "hydra.core.lib.lists.map"},
                                                                             "type": {"application": {"function": {"variable": "hydra.core.relational.ColumnSchema"}, "argument": {"variable": "t"}}}}},
                                                                         "type": {"variable": "hydra.core.model.Term"}}},
-                                                                    "argument": {"application": {"function": {"variable": "hydra.core.encode.relational.columnSchema"}, "argument": {"variable": "t"}}}}},
+                                                                    "argument": {
+                                                                      "application": {
+                                                                        "function": {"typeApplication": {"body": {"variable": "hydra.core.encode.relational.columnSchema"}, "type": {"variable": "t"}}},
+                                                                        "argument": {"variable": "t"}}}}},
                                                                 "argument": {"variable": "xs"}}}}}}}},
                                                   "argument": {
                                                     "application": {
