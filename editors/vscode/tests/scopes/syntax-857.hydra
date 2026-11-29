@@ -104,3 +104,17 @@ term old : list<Name> = []
 #          ^^^^ support.type.hydra
 #              ^ punctuation.definition.typeargs.begin.hydra
 #               ^^^^ entity.name.type.hydra
+
+# Reserved words as variants in an indented branch, and 'forall' as a field (reprinted kernel samples).
+term rv = λd. case Definition d {
+  type td = 1,
+# ^^^^ variable.other.member.hydra
+#      ^^ variable.parameter.hydra
+  forall ft = Type{forall = ForallType{parameter = v, body = t}},
+# ^^^^^^ variable.other.member.hydra
+#        ^^ variable.parameter.hydra
+#                  ^^^^^^ variable.other.member.hydra
+#                           ^^^^^^^^^^ entity.name.type.nominal.hydra
+  primitive pd = 2}
+# ^^^^^^^^^ variable.other.member.hydra
+#           ^^ variable.parameter.hydra

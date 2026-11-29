@@ -40,7 +40,7 @@
 
     "binder-head": {
       "comment": "§2.4 binder heads: the region between a binder (λ Λ forall ∀) and the dot that terminates it. At bracket depth zero bare names are SINGLE dot-free segments and the terminating '.' is STRUCTURAL (not part of a qualified name). A dotted name here must be backtick-escaped; inside nested <...>/(...)/backticks dots read greedily as usual. This begin/end scope claims the glyph + head so the greedy #qualified-name rule cannot glue 'y.either' (binder name + terminating dot + following keyword) into one token. The head ends at the first depth-zero '.'; nested '<...>' groups and backticks are consumed as inner patterns so their dots do not end the head.",
-      "begin": "(λ|\\\\(?=[A-Za-z_`(]))|(Λ|/\\\\(?=[A-Za-z_`(]))|(∀)|\\b(forall)\\b",
+      "begin": "(λ|\\\\(?=[A-Za-z_`(]))|(Λ|/\\\\(?=[A-Za-z_`(]))|(∀)|\\b(forall)\\b(?!\\s*(?::(?!=)|=(?![=>]))|\\s+[A-Za-z_][A-Za-z0-9_]*\\s*=(?![=>]))",
       "beginCaptures": {
         "1": { "name": "storage.type.function.lambda.hydra" },
         "2": { "name": "storage.type.function.type-lambda.hydra" },
@@ -149,7 +149,7 @@
       "patterns": [
         {
           "comment": "A 'type' definition line: 'type <localName> = …' (§6.1). The defined name is a TYPE entity, so it is scoped entity.name.type (distinct from term/primitive names below, which are entity.name.function).",
-          "match": "^\\s*(type)\\s+(`(?:[^`\\\\]|\\\\.)*`|[A-Za-z_][A-Za-z0-9_]*)(?:((?:\\s+[A-Za-z_][A-Za-z0-9_]*)+)(?=\\s*=))?",
+          "match": "^(type)\\s+(`(?:[^`\\\\]|\\\\.)*`|[A-Za-z_][A-Za-z0-9_]*)(?:((?:\\s+[A-Za-z_][A-Za-z0-9_]*)+)(?=\\s*=))?",
           "captures": {
             "1": { "name": "keyword.other.definition.hydra" },
             "2": { "name": "entity.name.type.hydra" },
@@ -158,7 +158,7 @@
         },
         {
           "comment": "A 'term'/'primitive' definition line: '[impure] [partial] (term|primitive) <localName>' (§6.1). The defined name is a term/function entity.",
-          "match": "^\\s*(?:(impure)\\s+)?(?:(partial)\\s+)?(term|primitive)\\s+(`(?:[^`\\\\]|\\\\.)*`|[A-Za-z_][A-Za-z0-9_]*)",
+          "match": "^(?:(impure)\\s+)?(?:(partial)\\s+)?(term|primitive)\\s+(`(?:[^`\\\\]|\\\\.)*`|[A-Za-z_][A-Za-z0-9_]*)",
           "captures": {
             "1": { "name": "storage.modifier.impure.hydra" },
             "2": { "name": "storage.modifier.partial.hydra" },
@@ -395,8 +395,8 @@
     },
 
     "case-branch": {
-      "comment": "#857 R3/R4: a match branch with a binder, 'variant x = body' inside 'case T x { … }'. The variant is a member, the binder a parameter. A reserved word is allowed as the variant (R1: field positions need no backticks).",
-      "match": "(?:^|(?<=[{,(]))\\s*\\b(?!(?:let|in|type|term|primitive|case|cases|import|module|where|equality|ordering|numeric)\\b)([A-Za-z_][A-Za-z0-9_]*)\\s+([A-Za-z_][A-Za-z0-9_]*)(?=\\s*=(?![=>]))",
+      "comment": "#857 R3/R4: a match branch with a binder, 'variant x = body' inside 'case T x { … }'. The variant is a member, the binder a parameter. A reserved word is allowed as the variant (R1: field positions need no backticks), so an indented 'type td = …' or 'forall ft = …' is a branch. Definitions start in column 0.",
+      "match": "(?:^(?=\\s)|(?<=[{,(]))\\s*\\b(?!(?:in|case|import|module|where|equality|ordering|numeric)\\b)([A-Za-z_][A-Za-z0-9_]*)\\s+([A-Za-z_][A-Za-z0-9_]*)(?=\\s*=(?![=>]))",
       "captures": {
         "1": { "name": "variable.other.member.hydra" },
         "2": { "name": "variable.parameter.hydra" }
