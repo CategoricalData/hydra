@@ -299,6 +299,8 @@ LANG_UNION=$(printf '%s\n' $HOSTS $TARGETS | awk '!seen[$0]++' | xargs)
 #     require every dist/<L>/hydra-build to be fresh (#797). Its non-Haskell targets now seed through
 #     the published Java target-driver (generators.bootstrapSeedHost), so the fast path regenerates
 #     it like any other package.
+#   - if the Java host is local (hostOverrides["java"] = "local"), dist/java already holds the kernel
+#     and coder trees that host's build compiles (see the check below).
 #
 # When taken, we skip Phase 0 (the stack build + cold Haskell seed + overlay),
 # Phase 1 (sync-haskell.sh), Phase 1.5's heal + update-json-main (its outputs
@@ -321,6 +323,20 @@ if [ "$HOST_MODE" != "local" ] \
     # bin/digest.sh (the fast path's input-digest seeding below) resolves paths via $HYDRA_ROOT_DIR.
     export HYDRA_ROOT_DIR="$HYDRA_ROOT"
     HASKELL_FREE_FAST_PATH=true
+    # The fast path generates through the Java host (generators.default). When that host has no published version
+    # (hostOverrides["java"] = "local"), it is the local build, which compiles the dist/java kernel and coder trees
+    # themselves (packages/hydra-java/build.gradle, main source set), so it cannot regenerate them from nothing. A
+    # cold or partial dist/java then takes the normal path, where the Haskell host seeds it (#672).
+    if ! python3 "$HYDRA_ROOT/bin/lib/hydra-packages.py" host-version hydra-java >/dev/null 2>&1; then
+        for _pkg in hydra-kernel hydra-haskell hydra-jvm hydra-java hydra-python hydra-scala hydra-lisp \
+                    hydra-typescript hydra-build; do
+            if [ -z "$(find "$HYDRA_ROOT/dist/java/$_pkg/src/main/java" -name '*.java' -print -quit 2>/dev/null)" ]; then
+                echo "dist/java/$_pkg is missing and the Java host is local: not taking the Haskell-free fast path."
+                HASKELL_FREE_FAST_PATH=false
+                break
+            fi
+        done
+    fi
 fi
 
 # --- #730 build-slot guard: serialize shared-~/.stack GHC builds fleet-wide. ---
