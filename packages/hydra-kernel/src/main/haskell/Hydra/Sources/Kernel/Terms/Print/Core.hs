@@ -72,6 +72,8 @@ module_ = Module {
      toDefinition binding,
      toDefinition bindingAliased,
      toDefinition bindingExprAliased,
+     toDefinition caseApplicationExprAliased,
+     toDefinition caseBranch,
      toDefinition caseStatement,
      toDefinition caseStatementExprAliased,
      toDefinition either_,
@@ -115,6 +117,7 @@ module_ = Module {
      toDefinition primitiveSignatureAliased,
      toDefinition printBacktickedName,
      toDefinition printBinderName,
+     toDefinition printFieldName,
      toDefinition printName,
      toDefinition printNameAliased,
      toDefinition printStringLit,
@@ -239,6 +242,51 @@ bindingExprAliased = define "bindingExprAliased" $
     (Serialization.indentSubsequentLines @@ Serialization.doubleSpace @@
       (Serialization.ifx @@ var "headOp" @@ (Serialization.cst @@ var "headStr") @@ var "valueExpr"))
 
+-- | Split a case branch into its printed label and the term printed after '='. The label is a field name
+-- (#857 R1: never escaped for being a reserved word; the default label '_' is bare). When the handler is an
+-- unannotated lambda with no domain type, its first binder moves into the label (#857 R4): 'variant x = body'.
+caseBranch :: TypedTermDefinition (Field -> (String, Term))
+caseBranch = define "caseBranch" $
+  doc "Split a case branch into its label ('name', 'name binder', or '_') and the term after '=' (#857)" $
+  "field" ~>
+  "fname" <~ Core.fieldName (var "field") $
+  "handler" <~ Core.fieldTerm (var "field") $
+  Logic.ifElse (Equality.equal (Core.unName $ var "fname") (string "_"))
+    (pair (string "_") (var "handler"))
+    (match _Term (var "handler") (Just $ pair (printFieldName @@ var "fname") (var "handler")) [
+      _Term_lambda>>: "l" ~> Optionals.match (Core.lambdaDomain $ var "l")
+        (pair
+          (Strings.concat $ list [printFieldName @@ var "fname", string " ", printBinderName @@ (Core.lambdaParameter $ var "l")])
+          (Core.lambdaBody $ var "l"))
+        (constant $ pair (printFieldName @@ var "fname") (var "handler"))])
+
+-- | Show a case statement applied to a scrutinee in the 'case' form (#857 R3): 'case T x {branches}'. The
+-- scrutinee prints at postfix precedence, so a compound scrutinee is parenthesized. This is the exact
+-- inverse of the parser's 'caseSugarTerm', which desugars the form to 'application(cases, x)'.
+caseApplicationExprAliased :: TypedTermDefinition (Int -> M.Map ModuleName String -> CaseStatement -> Term -> Expr)
+caseApplicationExprAliased = define "caseApplicationExprAliased" $
+  doc "Show a case statement applied to a scrutinee as 'case T x {...}', shortening nominal references via the given import-alias map (#857)" $
+  "budget" ~> "aliases" ~> "cs" ~> "scrutinee" ~>
+  "tname" <~ printNameAliased @@ var "aliases" @@ (Core.caseStatementTypeName $ var "cs") $
+  "mdef" <~ Core.caseStatementDefault (var "cs") $
+  "caseFields" <~ Lists.map
+    ("alt" ~> Core.field (Core.caseAlternativeName $ var "alt") (Core.caseAlternativeHandler $ var "alt"))
+    (Core.caseStatementCases $ var "cs") $
+  "defaultField" <~ Optionals.match (var "mdef") (list ([] :: [TypedTerm Field])) ("d" ~> list [Core.field (Core.name $ string "_") (var "d")]) $
+  "allFields" <~ Lists.concat (list [var "caseFields", var "defaultField"]) $
+  "headStr" <~ Strings.concat (list [string "case ", var "tname"]) $
+  "scrutineeExpr" <~ termExprAtPrecBudget @@ (Math.sub (var "budget") (Strings.length $ var "headStr")) @@ var "aliases" @@ int32 precPostfix @@ var "scrutinee" $
+  "fieldBudget" <~ Math.sub (var "budget") (int32 4) $
+  "fieldExprs" <~ Lists.map (fieldExprAliased @@ var "fieldBudget" @@ var "aliases") (var "allFields") $
+  Serialization.ifx @@ (Ast.op
+    (Serialization.sym @@ string " ")
+    (Ast.padding Ast.wsNone Ast.wsNone)
+    (Ast.precedence $ int32 0)
+    Ast.associativityNone) @@ (Serialization.spaceSep @@ list [Serialization.cst @@ var "headStr", var "scrutineeExpr"]) @@
+    (Serialization.chooseLayout @@ var "budget"
+      @@ (Serialization.curlyBracesList @@ nothing @@ Serialization.inlineStyle @@ var "fieldExprs")
+      @@ (Serialization.curlyBracesList @@ nothing @@ Serialization.halfBlockStyle @@ var "fieldExprs"))
+
 caseStatement :: TypedTermDefinition (M.Map ModuleName String -> CaseStatement -> String)
 caseStatement = define "caseStatement" $
   doc "Show a case statement as a string, shortening nominal references via the given import-alias map (#803)" $
@@ -299,9 +347,8 @@ field :: TypedTermDefinition (M.Map ModuleName String -> Field -> String)
 field = define "field" $
   doc "Show a field as a string, shortening nominal references in its term via the given alias map (#803)" $
   "aliases" ~> "field" ~>
-  "fname" <~ printName @@ (Core.fieldName $ var "field") $
-  "fterm" <~ Core.fieldTerm (var "field") $
-  Strings.concat $ list [var "fname", string " = ", termAliased @@ var "aliases" @@ var "fterm"]
+  "branch" <~ caseBranch @@ var "field" $
+  Strings.concat $ list [Pairs.first (var "branch"), string " = ", termAliased @@ var "aliases" @@ Pairs.second (var "branch")]
 
 -- | Like 'field', but builds an 'Expr' (#711 line-layout pass) so a long term value can break
 -- onto following lines, indented. 'budget' is the number of columns already consumed on the
@@ -327,8 +374,9 @@ fieldExprAliased :: TypedTermDefinition (Int -> M.Map ModuleName String -> Field
 fieldExprAliased = define "fieldExprAliased" $
   doc "Show a field as a line-layout expression, shortening nominal references in its term via the given alias map (#803)" $
   "budget" ~> "aliases" ~> "field" ~>
-  "fname" <~ printName @@ (Core.fieldName $ var "field") $
-  "fterm" <~ Core.fieldTerm (var "field") $
+  "branch" <~ caseBranch @@ var "field" $
+  "fname" <~ Pairs.first (var "branch") $
+  "fterm" <~ Pairs.second (var "branch") $
   "valueBudget" <~ Math.sub (var "budget") (Math.add (Strings.length $ var "fname") (int32 3)) $
   "valueExpr" <~ termExprAtPrecBudget @@ var "valueBudget" @@ var "aliases" @@ int32 precMin @@ var "fterm" $
   "eqOp" <~ Ast.op
@@ -411,7 +459,7 @@ fieldType :: TypedTermDefinition (M.Map ModuleName String -> FieldType -> String
 fieldType = define "fieldType" $
   doc "Show a field type as a string, shortening nominal references in its type via the given alias map (#803)" $
   "aliases" ~> "ft" ~>
-  "fname" <~ printName @@ (Core.fieldTypeName $ var "ft") $
+  "fname" <~ printFieldName @@ (Core.fieldTypeName $ var "ft") $
   "ftyp" <~ Core.fieldTypeType (var "ft") $
   "peeled" <~ peelDescriptionAnnotation @@ var "ftyp" $
   Strings.concat $ list [
@@ -430,7 +478,7 @@ fieldTypeExpr = define "fieldTypeExpr" $
   "ftyp" <~ Core.fieldTypeType (var "ft") $
   "peeled" <~ peelDescriptionAnnotation @@ var "ftyp" $
   "mdesc" <~ Pairs.first (var "peeled") $
-  "fname" <~ printName @@ (Core.fieldTypeName $ var "ft") $
+  "fname" <~ printFieldName @@ (Core.fieldTypeName $ var "ft") $
   "declLine" <~ Strings.concat (list [
     var "fname",
     string ": ",
@@ -501,11 +549,11 @@ sugarField :: TypedTermDefinition (M.Map ModuleName String -> Field -> String)
 sugarField = define "sugarField" $
   doc "Show a single field in sugar form: bareword 'name' for a unit value, else 'name = term' (#809)" $
   "aliases" ~> "field" ~>
-  "fname" <~ printName @@ (Core.fieldName $ var "field") $
   "fterm" <~ Core.fieldTerm (var "field") $
+  -- A bare unit field keeps the reserved-word escape: 'Name{none}' would otherwise reparse as a wrap (#857).
   Logic.ifElse (fieldTermIsUnit @@ var "fterm")
-    (var "fname")
-    (Strings.concat $ list [var "fname", string " = ", termAliased @@ var "aliases" @@ var "fterm"])
+    (printName @@ (Core.fieldName $ var "field"))
+    (Strings.concat $ list [printFieldName @@ (Core.fieldName $ var "field"), string " = ", termAliased @@ var "aliases" @@ var "fterm"])
 
 -- | Like 'sugarField', but builds an 'Expr' (#711 line-layout pass) so a long term value can
 -- break onto following lines, indented. 'budget' is the number of columns already consumed on
@@ -514,10 +562,11 @@ sugarFieldExprAliased :: TypedTermDefinition (Int -> M.Map ModuleName String -> 
 sugarFieldExprAliased = define "sugarFieldExprAliased" $
   doc "Show a single field as a line-layout sugar expression: bareword 'name' for a unit value, else 'name = term' (#809)" $
   "budget" ~> "aliases" ~> "field" ~>
-  "fname" <~ printName @@ (Core.fieldName $ var "field") $
+  "fname" <~ printFieldName @@ (Core.fieldName $ var "field") $
   "fterm" <~ Core.fieldTerm (var "field") $
+  -- A bare unit field keeps the reserved-word escape: 'Name{none}' would otherwise reparse as a wrap (#857).
   Logic.ifElse (fieldTermIsUnit @@ var "fterm")
-    (Serialization.cst @@ var "fname")
+    (Serialization.cst @@ (printName @@ (Core.fieldName $ var "field")))
     ("valueBudget" <~ Math.sub (var "budget") (Math.add (Strings.length $ var "fname") (int32 3)) $
      "valueExpr" <~ termExprAtPrecBudget @@ var "valueBudget" @@ var "aliases" @@ int32 precMin @@ var "fterm" $
      "eqOp" <~ Ast.op
@@ -608,18 +657,19 @@ integerType = define "integerType" $
 -- primitive's result type followed by a blank line and the next 'primitive' keyword parses, with
 -- no reservation, as a 3-way type application swallowing 'primitive' and the next identifier as
 -- adjacency arguments -- confirmed via #711's round-trip harness). A bare name matching one of
--- these must be backtick-escaped.
+-- these must be backtick-escaped. #857 R11 adds 'class', 'instance', 'kind', 'where' and 'with', reserved for
+-- forward compatibility (type classes, kinds, constraint clauses).
 reservedWords :: TypedTerm (S.Set String)
 reservedWords = Sets.fromList $ list [
-  string "_", string "as", string "bigint", string "binary", string "boolean", string "cases",
-  string "decimal", string "do", string "effect", string "either", string "false", string "float32",
-  string "float64", string "forall", string "from", string "given", string "impure", string "in",
-  string "import", string "inject", string "int8", string "int16", string "int32", string "int64",
-  string "left", string "let", string "list", string "map", string "module", string "none",
-  string "optional", string "partial", string "primitive", string "project", string "record",
-  string "right", string "set", string "string", string "term", string "true", string "type",
+  string "_", string "as", string "bigint", string "binary", string "boolean", string "case", string "cases",
+  string "class", string "decimal", string "do", string "effect", string "either", string "false",
+  string "float32", string "float64", string "forall", string "from", string "given", string "impure",
+  string "in", string "import", string "inject", string "instance", string "int8", string "int16",
+  string "int32", string "int64", string "kind", string "left", string "let", string "list", string "map",
+  string "module", string "none", string "optional", string "partial", string "primitive", string "project",
+  string "record", string "right", string "set", string "string", string "term", string "true", string "type",
   string "uint8", string "uint16", string "uint32", string "uint64", string "union", string "unit",
-  string "unwrap", string "void", string "wrap", string "NaN", string "Infinity"]
+  string "unwrap", string "void", string "where", string "with", string "wrap", string "NaN", string "Infinity"]
 
 -- | True iff a name is bare: a nonempty, dot-separated sequence of bare segments (#2.4).
 isBareName :: TypedTermDefinition (String -> Bool)
@@ -748,10 +798,24 @@ printBacktickedName = define "printBacktickedName" $
 -- single dot-free segment (interference case 3 of #2.4), in addition to cases 1 and 2.
 printBinderName :: TypedTermDefinition (Name -> String)
 printBinderName = define "printBinderName" $
-  doc "Show a binder-head name as a string; a dot forces backtick-escaping here (#2.4 case 3)." $
+  doc "Show a binder-head name as a string; a dot forces backtick-escaping here (#2.4 case 3), and '_' is the bare wildcard (#857)." $
   "n" ~>
   "s" <~ Core.unName (var "n") $
-  Logic.ifElse (Logic.and (isBareSegment @@ var "s") (Logic.not (isReservedWord @@ var "s")))
+  Logic.ifElse (Logic.or
+      (Logic.and (isBareSegment @@ var "s") (Logic.not (isReservedWord @@ var "s")))
+      (Equality.equal (var "s") (string "_")))
+    (var "s")
+    (printBacktickedName @@ var "s")
+
+-- | Render a name in a FIELD position (#857 R1): a record/injection/case label, a projected field, or a
+-- type field. The head fixes the position, so reserved words are not escaped here; only names that are not
+-- bare (dotted) names need backticks.
+printFieldName :: TypedTermDefinition (Name -> String)
+printFieldName = define "printFieldName" $
+  doc "Show a name in field position, backtick-escaping only if it is not a bare name; reserved words stay bare (#857)." $
+  "n" ~>
+  "s" <~ Core.unName (var "n") $
+  Logic.ifElse (isBareName @@ var "s")
     (var "s")
     (printBacktickedName @@ var "s")
 
@@ -838,7 +902,7 @@ lambda = define "lambda" $
   Strings.concat $ list [
     string "λ",
     Strings.join (string ", ") (Lists.map (var "binderStr") (var "binders")),
-    string ".",
+    string ". ",
     termAliased @@ var "aliases" @@ var "body"]
 
 -- | Like 'lambda', but builds an 'Expr' (#711 line-layout pass): the binder list stays on the
@@ -877,7 +941,7 @@ lambdaExprAliased = define "lambdaExprAliased" $
     string "λ",
     Strings.join (string ", ") (Lists.map (var "binderStr") (var "binders")),
     string "."]) $
-  "bodyBudget" <~ Math.sub (var "budget") (Strings.length $ var "headStr") $
+  "bodyBudget" <~ Math.sub (var "budget") (Math.add (Strings.length $ var "headStr") (int32 1)) $
   "bodyExpr" <~ termExprAtPrecBudget @@ var "bodyBudget" @@ var "aliases" @@ int32 precMin @@ var "body" $
   -- When the body is itself another binder chain (let/lambda) AND the chain as a whole does not
   -- fit on one line, force a break right after this lambda's own '.' rather than gluing the next
@@ -895,7 +959,7 @@ lambdaExprAliased = define "lambdaExprAliased" $
     (Serialization.indentSubsequentLines @@ Serialization.doubleSpace @@
       (Serialization.ifx @@ (Ast.op
         (Serialization.sym @@ string "")
-        (Ast.padding Ast.wsNone Ast.wsNone)
+        (Ast.padding Ast.wsNone Ast.wsSpace)
         (Ast.precedence $ int32 0)
         Ast.associativityNone) @@ (Serialization.cst @@ var "headStr") @@ var "bodyExpr"))
 
@@ -1069,7 +1133,9 @@ projection = define "projection" $
   doc "Show a projection as a string, shortening the type name via the given import-alias map (#803)" $
   "aliases" ~> "proj" ~>
   "tname" <~ printNameAliased @@ var "aliases" @@ (Core.projectionTypeName $ var "proj") $
-  "fname" <~ printNameAliased @@ var "aliases" @@ (Core.projectionFieldName $ var "proj") $
+  "fname" <~ Logic.ifElse (isBareSegment @@ (Core.unName $ Core.projectionFieldName $ var "proj"))
+    (Core.unName $ Core.projectionFieldName $ var "proj")    -- #857 R1: a field name is never escaped
+    (printNameAliased @@ var "aliases" @@ (Core.projectionFieldName $ var "proj")) $
   -- #809: projection elimination sugar 'Name[field]'. Reparses directly to Term.project.
   Strings.concat $ list [
     var "tname",
@@ -1188,7 +1254,15 @@ termExprAtPrecBudget = define "termExprAtPrecBudget" $
     -- reads worse than a few extra columns on an otherwise-short line.
     _Term_application>>: "app" ~>
       "terms" <~ var "gatherTerms" @@ (list ([] :: [TypedTerm Term])) @@ var "app" $
-      "termExprs" <~ Lists.map ("e" ~> termExprAtPrecBudget @@ var "budget" @@ var "aliases" @@ int32 precPostfix @@ var "e") (var "terms") $
+      "printArg" <~ ("e" ~> termExprAtPrecBudget @@ var "budget" @@ var "aliases" @@ int32 precPostfix @@ var "e") $
+      -- #857 R3: 'cases(T){...} x' prints as 'case T x {...}', followed by any further arguments.
+      "caseHead" <~ Optionals.match (Lists.head $ var "terms") nothing ("h" ~>
+        match _Term (var "h") (Just nothing) [
+          _Term_cases>>: "cs" ~> Optionals.match (Lists.head $ Lists.drop (int32 1) (var "terms")) nothing
+            ("x" ~> just (caseApplicationExprAliased @@ var "budget" @@ var "aliases" @@ var "cs" @@ var "x"))]) $
+      "termExprs" <~ Optionals.match (var "caseHead")
+        (Lists.map (var "printArg") (var "terms"))
+        ("ce" ~> Lists.cons (var "ce") (Lists.map (var "printArg") (Lists.drop (int32 2) (var "terms")))) $
       parenthesizeIfNeededExpr precApp (var "ctx") $
         "headExpr" <~ (Optionals.withDefault (Serialization.cst @@ string "") (Lists.head $ var "termExprs")) $
         "argExprs" <~ Lists.drop (int32 1) (var "termExprs") $
@@ -1269,12 +1343,12 @@ termExprAtPrecBudget = define "termExprAtPrecBudget" $
         string "Λ",
         Strings.join (string ", ") (var "vNames"),
         string "."]) $
-      "bodyExpr" <~ termExprAtPrecBudget @@ (Math.sub (var "budget") (Strings.length $ var "headStr")) @@ var "aliases" @@ int32 precMin @@ var "body" $
+      "bodyExpr" <~ termExprAtPrecBudget @@ (Math.sub (var "budget") (Math.add (Strings.length $ var "headStr") (int32 1))) @@ var "aliases" @@ int32 precMin @@ var "body" $
       parenthesizeIfNeededExpr precMin (var "ctx") $
         Serialization.indentSubsequentLines @@ Serialization.doubleSpace @@
           (Serialization.ifx @@ (Ast.op
             (Serialization.sym @@ string "")
-            (Ast.padding Ast.wsNone Ast.wsNone)
+            (Ast.padding Ast.wsNone Ast.wsSpace)
             (Ast.precedence $ int32 0)
             Ast.associativityNone) @@ (Serialization.cst @@ var "headStr") @@ var "bodyExpr"),
     _Term_typeApplication>>: "tt" ~>
@@ -1497,7 +1571,7 @@ typeSchemeAliased = define "typeSchemeAliased" $
     (Strings.concat $ list [
       string "∀",
       Strings.join (string ", ") (var "varNames"),
-      string ".",
+      string ". ",
       Logic.ifElse (Lists.isEmpty $ var "tc")
         (string "")
         (Strings.concat $ list [
@@ -1543,7 +1617,7 @@ primitiveSignatureAliased = define "primitiveSignatureAliased" $
     (Strings.concat $ list [
       string "∀",
       Strings.join (string ", ") (var "varNames"),
-      string ".",
+      string ". ",
       Logic.ifElse (Lists.isEmpty $ var "tc")
         (string "")
         (Strings.concat $ list [
@@ -1602,7 +1676,7 @@ termSignatureAliased = define "termSignatureAliased" $
     (Strings.concat $ list [
       string "∀",
       Strings.join (string ", ") (var "varNames"),
-      string ".",
+      string ". ",
       Logic.ifElse (Lists.isEmpty $ var "tc")
         (string "")
         (Strings.concat $ list [
