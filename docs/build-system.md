@@ -1238,7 +1238,10 @@ When the stamp no longer matches, as after a pull or rebase, it still accepts a 
 A source edit therefore sends a non-Haskell sync down the full path instead of leaving `dist/json` stale.
 It no longer also requires a fresh `dist/<lang>/hydra-build` (#797): `hydra-build` seeds through the published Java
 target-driver rather than Haskell (see "Seeding `hydra-build`" under [the genuinely cold case](#the-genuinely-cold-case-seeding-disthaskellhydra-kernel-with-no-host-built-anywhere-yet)), so the
-fast path regenerates it like any other package, on a warm or a cold tree.
+fast path regenerates it like any other package.
+One cold case still takes the full path: while the Java host is built locally (`hostOverrides["java"]` is
+`"local"`), the fast path requires every `dist/java` kernel and coder tree that build compiles.
+The local build compiles those trees itself, so it cannot regenerate them from nothing; the Haskell host seeds them.
 Likewise, `bin/test.sh` and `demos/bootstrapping/bin/bootstrap-all.sh` take the build slot only when Haskell is
 in scope; other work reaches GHC only through `bin/sync.sh`, which decides for itself.
 
