@@ -188,6 +188,7 @@ primitive decimalToFloat64 (x: decimal) : float64
 ##
 ## @availableSince 0.15
 ## @requirement convertsExactlyRepresentableValues: float32ToDecimal returns the exact decimal representation of a binary32 value, for zero and whole-number values.
+## @requirement convertsToMinimalScale: float32ToDecimal returns the decimal at minimal scale (no trailing fractional zeros) for every finite value, including exponential-notation magnitudes and subnormals, not only zero and whole numbers.
 ##
 ## @param x: the float32 to convert
 primitive float32ToDecimal (x: float32) : decimal
@@ -210,6 +211,7 @@ primitive float32ToFloat64 (x: float32) : float64
 ##
 ## @availableSince 0.15
 ## @requirement convertsExactlyRepresentableValues: float64ToDecimal returns the exact decimal representation of a binary64 value, for zero and whole-number values.
+## @requirement convertsToMinimalScale: float64ToDecimal returns the decimal at minimal scale (no trailing fractional zeros) for every finite value, including exponential-notation magnitudes and subnormals, not only zero and whole numbers.
 ##
 ## @param x: the float64 to convert
 primitive float64ToDecimal (x: float64) : decimal

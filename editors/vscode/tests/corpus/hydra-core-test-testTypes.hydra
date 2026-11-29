@@ -70,6 +70,16 @@ term stringOrIntType =
       FieldType{name = Name{"left"}, `type` = Type{literal = LiteralType{`string`}}},
       FieldType{name = Name{"right"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]}@{firstClassType = true}
 
+term testTypeBox =
+  Type{
+    `forall` = ForallType{
+      parameter = Name{"a"},
+      body = Type{
+        `record` = [
+          FieldType{name = Name{"value"}, `type` = Type{variable = Name{"a"}}}]}}}@{firstClassType = true}
+
+term testTypeBoxName = Name{"Box"}
+
 term testTypeBuddyListA =
   Type{
     `forall` = ForallType{
@@ -191,6 +201,23 @@ term testTypeList =
 term testTypeListName = Name{"List"}
 
 term testTypeName = Name{"Test"}
+
+term testTypeNestedTypeApplication =
+  Type{
+    `record` = [
+      FieldType{
+        name = Name{"nested"},
+        `type` = Type{
+          application = ApplicationType{
+            function = Type{
+              variable = testTypeBoxName},
+            argument = Type{
+              application = ApplicationType{
+                function = Type{
+                  variable = testTypeBoxName},
+                argument = Type{literal = LiteralType{`string`}}}}}}}]}@{firstClassType = true}
+
+term testTypeNestedTypeApplicationName = Name{"NestedTypeApplication"}
 
 term testTypeNumber =
   Type{

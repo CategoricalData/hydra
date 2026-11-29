@@ -1825,171 +1825,427 @@ term allTests =
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.decimalToFloat64.convertsExactlyRepresentableValues"}]}]},
       TestGroup{
-        name = "convertsExactlyRepresentableValues",
+        name = "float32ToDecimal",
         description = none,
-        subgroups = [],
-        `cases` = [
-          TestCaseWithMetadata{
-            name = "zero (float32 to decimal)",
-            case = TestCase{
-              universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
-                      (reduceTerm
-                        testContext
-                        testGraph
-                        true
-                        Term{
-                          application = Application{
-                            function = Term{
-                              variable = Name{"hydra.core.lib.literals.float32ToDecimal"}},
-                            argument = Term{
-                              literal = Literal{
-                                float = FloatValue{
-                                  `float32` = 0.0:float32}}}}}),
-                expected = λ`_`.`term`
-                      Term{
-                        literal = Literal{
-                          `decimal` = 0}}}},
+        subgroups = [
+          TestGroup{
+            name = "convertsExactlyRepresentableValues",
             description = none,
-            tags = [],
-            provisions = [Name{"hydra.core.lib.literals.float32ToDecimal.convertsExactlyRepresentableValues"}]},
-          TestCaseWithMetadata{
-            name = "positive whole (float32 to decimal)",
-            case = TestCase{
-              universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
-                      (reduceTerm
-                        testContext
-                        testGraph
-                        true
-                        Term{
-                          application = Application{
-                            function = Term{
-                              variable = Name{"hydra.core.lib.literals.float32ToDecimal"}},
-                            argument = Term{
-                              literal = Literal{
-                                float = FloatValue{
-                                  `float32` = 2.0:float32}}}}}),
-                expected = λ`_`.`term`
-                      Term{
-                        literal = Literal{
-                          `decimal` = 2}}}},
+            subgroups = [],
+            `cases` = [
+              TestCaseWithMetadata{
+                name = "zero (float32 to decimal)",
+                case = TestCase{
+                  universal = UniversalTestCase{
+                    actual = λ`_`.eithers.either
+                          (λe."<<eval error>>")
+                          (λt.`term` t)
+                          (reduceTerm
+                            testContext
+                            testGraph
+                            true
+                            Term{
+                              application = Application{
+                                function = Term{
+                                  variable = Name{"hydra.core.lib.literals.float32ToDecimal"}},
+                                argument = Term{
+                                  literal = Literal{
+                                    float = FloatValue{
+                                      `float32` = 0.0:float32}}}}}),
+                    expected = λ`_`.`term`
+                          Term{
+                            literal = Literal{
+                              `decimal` = 0}}}},
+                description = none,
+                tags = [],
+                provisions = [Name{"hydra.core.lib.literals.float32ToDecimal.convertsExactlyRepresentableValues"}]},
+              TestCaseWithMetadata{
+                name = "positive whole (float32 to decimal)",
+                case = TestCase{
+                  universal = UniversalTestCase{
+                    actual = λ`_`.eithers.either
+                          (λe."<<eval error>>")
+                          (λt.`term` t)
+                          (reduceTerm
+                            testContext
+                            testGraph
+                            true
+                            Term{
+                              application = Application{
+                                function = Term{
+                                  variable = Name{"hydra.core.lib.literals.float32ToDecimal"}},
+                                argument = Term{
+                                  literal = Literal{
+                                    float = FloatValue{
+                                      `float32` = 2.0:float32}}}}}),
+                    expected = λ`_`.`term`
+                          Term{
+                            literal = Literal{
+                              `decimal` = 2}}}},
+                description = none,
+                tags = [],
+                provisions = [Name{"hydra.core.lib.literals.float32ToDecimal.convertsExactlyRepresentableValues"}]},
+              TestCaseWithMetadata{
+                name = "negative whole (float32 to decimal)",
+                case = TestCase{
+                  universal = UniversalTestCase{
+                    actual = λ`_`.eithers.either
+                          (λe."<<eval error>>")
+                          (λt.`term` t)
+                          (reduceTerm
+                            testContext
+                            testGraph
+                            true
+                            Term{
+                              application = Application{
+                                function = Term{
+                                  variable = Name{"hydra.core.lib.literals.float32ToDecimal"}},
+                                argument = Term{
+                                  literal = Literal{
+                                    float = FloatValue{
+                                      `float32` = -2.0:float32}}}}}),
+                    expected = λ`_`.`term`
+                          Term{
+                            literal = Literal{
+                              `decimal` = -2}}}},
+                description = none,
+                tags = [],
+                provisions = [Name{"hydra.core.lib.literals.float32ToDecimal.convertsExactlyRepresentableValues"}]}]},
+          TestGroup{
+            name = "convertsToMinimalScale",
             description = none,
-            tags = [],
-            provisions = [Name{"hydra.core.lib.literals.float32ToDecimal.convertsExactlyRepresentableValues"}]},
-          TestCaseWithMetadata{
-            name = "negative whole (float32 to decimal)",
-            case = TestCase{
-              universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
-                      (reduceTerm
-                        testContext
-                        testGraph
-                        true
-                        Term{
-                          application = Application{
-                            function = Term{
-                              variable = Name{"hydra.core.lib.literals.float32ToDecimal"}},
-                            argument = Term{
-                              literal = Literal{
-                                float = FloatValue{
-                                  `float32` = -2.0:float32}}}}}),
-                expected = λ`_`.`term`
-                      Term{
-                        literal = Literal{
-                          `decimal` = -2}}}},
-            description = none,
-            tags = [],
-            provisions = [Name{"hydra.core.lib.literals.float32ToDecimal.convertsExactlyRepresentableValues"}]}]},
+            subgroups = [],
+            `cases` = [
+              TestCaseWithMetadata{
+                name = "small fraction (float32 to decimal)",
+                case = TestCase{
+                  universal = UniversalTestCase{
+                    actual = λ`_`.eithers.either
+                          (λe."<<eval error>>")
+                          (λt.`term` t)
+                          (reduceTerm
+                            testContext
+                            testGraph
+                            true
+                            Term{
+                              application = Application{
+                                function = Term{
+                                  variable = Name{"hydra.core.lib.literals.float32ToDecimal"}},
+                                argument = Term{
+                                  literal = Literal{
+                                    float = FloatValue{
+                                      `float32` = 0.1:float32}}}}}),
+                    expected = λ`_`.`term`
+                          Term{
+                            literal = Literal{
+                              `decimal` = 0.1}}}},
+                description = none,
+                tags = [Tag{"scaleDistinct"}],
+                provisions = [Name{"hydra.core.lib.literals.float32ToDecimal.convertsToMinimalScale"}]},
+              TestCaseWithMetadata{
+                name = "exponential small (float32 to decimal)",
+                case = TestCase{
+                  universal = UniversalTestCase{
+                    actual = λ`_`.eithers.either
+                          (λe."<<eval error>>")
+                          (λt.`term` t)
+                          (reduceTerm
+                            testContext
+                            testGraph
+                            true
+                            Term{
+                              application = Application{
+                                function = Term{
+                                  variable = Name{"hydra.core.lib.literals.float32ToDecimal"}},
+                                argument = Term{
+                                  literal = Literal{
+                                    float = FloatValue{
+                                      `float32` = 1.0e-5:float32}}}}}),
+                    expected = λ`_`.`term`
+                          Term{
+                            literal = Literal{
+                              `decimal` = 0.00001}}}},
+                description = none,
+                tags = [Tag{"scaleDistinct"}],
+                provisions = [Name{"hydra.core.lib.literals.float32ToDecimal.convertsToMinimalScale"}]},
+              TestCaseWithMetadata{
+                name = "large whole (float32 to decimal)",
+                case = TestCase{
+                  universal = UniversalTestCase{
+                    actual = λ`_`.eithers.either
+                          (λe."<<eval error>>")
+                          (λt.`term` t)
+                          (reduceTerm
+                            testContext
+                            testGraph
+                            true
+                            Term{
+                              application = Application{
+                                function = Term{
+                                  variable = Name{"hydra.core.lib.literals.float32ToDecimal"}},
+                                argument = Term{
+                                  literal = Literal{
+                                    float = FloatValue{
+                                      `float32` = 1.0e16:float32}}}}}),
+                    expected = λ`_`.`term`
+                          Term{
+                            literal = Literal{
+                              `decimal` = 10000000000000000}}}},
+                description = none,
+                tags = [Tag{"scaleDistinct"}],
+                provisions = [Name{"hydra.core.lib.literals.float32ToDecimal.convertsToMinimalScale"}]}]}
+        ],
+        `cases` = []},
       TestGroup{
-        name = "convertsExactlyRepresentableValues",
+        name = "float64ToDecimal",
         description = none,
-        subgroups = [],
-        `cases` = [
-          TestCaseWithMetadata{
-            name = "zero (float64 to decimal)",
-            case = TestCase{
-              universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
-                      (reduceTerm
-                        testContext
-                        testGraph
-                        true
-                        Term{
-                          application = Application{
-                            function = Term{
-                              variable = Name{"hydra.core.lib.literals.float64ToDecimal"}},
-                            argument = Term{
-                              literal = Literal{
-                                float = FloatValue{
-                                  `float64` = 0.0:float64}}}}}),
-                expected = λ`_`.`term`
-                      Term{
-                        literal = Literal{
-                          `decimal` = 0}}}},
+        subgroups = [
+          TestGroup{
+            name = "convertsExactlyRepresentableValues",
             description = none,
-            tags = [],
-            provisions = [Name{"hydra.core.lib.literals.float64ToDecimal.convertsExactlyRepresentableValues"}]},
-          TestCaseWithMetadata{
-            name = "positive whole (float64 to decimal)",
-            case = TestCase{
-              universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
-                      (reduceTerm
-                        testContext
-                        testGraph
-                        true
-                        Term{
-                          application = Application{
-                            function = Term{
-                              variable = Name{"hydra.core.lib.literals.float64ToDecimal"}},
-                            argument = Term{
-                              literal = Literal{
-                                float = FloatValue{
-                                  `float64` = 2.0:float64}}}}}),
-                expected = λ`_`.`term`
-                      Term{
-                        literal = Literal{
-                          `decimal` = 2}}}},
+            subgroups = [],
+            `cases` = [
+              TestCaseWithMetadata{
+                name = "zero (float64 to decimal)",
+                case = TestCase{
+                  universal = UniversalTestCase{
+                    actual = λ`_`.eithers.either
+                          (λe."<<eval error>>")
+                          (λt.`term` t)
+                          (reduceTerm
+                            testContext
+                            testGraph
+                            true
+                            Term{
+                              application = Application{
+                                function = Term{
+                                  variable = Name{"hydra.core.lib.literals.float64ToDecimal"}},
+                                argument = Term{
+                                  literal = Literal{
+                                    float = FloatValue{
+                                      `float64` = 0.0:float64}}}}}),
+                    expected = λ`_`.`term`
+                          Term{
+                            literal = Literal{
+                              `decimal` = 0}}}},
+                description = none,
+                tags = [],
+                provisions = [Name{"hydra.core.lib.literals.float64ToDecimal.convertsExactlyRepresentableValues"}]},
+              TestCaseWithMetadata{
+                name = "positive whole (float64 to decimal)",
+                case = TestCase{
+                  universal = UniversalTestCase{
+                    actual = λ`_`.eithers.either
+                          (λe."<<eval error>>")
+                          (λt.`term` t)
+                          (reduceTerm
+                            testContext
+                            testGraph
+                            true
+                            Term{
+                              application = Application{
+                                function = Term{
+                                  variable = Name{"hydra.core.lib.literals.float64ToDecimal"}},
+                                argument = Term{
+                                  literal = Literal{
+                                    float = FloatValue{
+                                      `float64` = 2.0:float64}}}}}),
+                    expected = λ`_`.`term`
+                          Term{
+                            literal = Literal{
+                              `decimal` = 2}}}},
+                description = none,
+                tags = [],
+                provisions = [Name{"hydra.core.lib.literals.float64ToDecimal.convertsExactlyRepresentableValues"}]},
+              TestCaseWithMetadata{
+                name = "negative whole (float64 to decimal)",
+                case = TestCase{
+                  universal = UniversalTestCase{
+                    actual = λ`_`.eithers.either
+                          (λe."<<eval error>>")
+                          (λt.`term` t)
+                          (reduceTerm
+                            testContext
+                            testGraph
+                            true
+                            Term{
+                              application = Application{
+                                function = Term{
+                                  variable = Name{"hydra.core.lib.literals.float64ToDecimal"}},
+                                argument = Term{
+                                  literal = Literal{
+                                    float = FloatValue{
+                                      `float64` = -2.0:float64}}}}}),
+                    expected = λ`_`.`term`
+                          Term{
+                            literal = Literal{
+                              `decimal` = -2}}}},
+                description = none,
+                tags = [],
+                provisions = [Name{"hydra.core.lib.literals.float64ToDecimal.convertsExactlyRepresentableValues"}]}]},
+          TestGroup{
+            name = "convertsToMinimalScale",
             description = none,
-            tags = [],
-            provisions = [Name{"hydra.core.lib.literals.float64ToDecimal.convertsExactlyRepresentableValues"}]},
-          TestCaseWithMetadata{
-            name = "negative whole (float64 to decimal)",
-            case = TestCase{
-              universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
-                      (reduceTerm
-                        testContext
-                        testGraph
-                        true
-                        Term{
-                          application = Application{
-                            function = Term{
-                              variable = Name{"hydra.core.lib.literals.float64ToDecimal"}},
-                            argument = Term{
-                              literal = Literal{
-                                float = FloatValue{
-                                  `float64` = -2.0:float64}}}}}),
-                expected = λ`_`.`term`
-                      Term{
-                        literal = Literal{
-                          `decimal` = -2}}}},
-            description = none,
-            tags = [],
-            provisions = [Name{"hydra.core.lib.literals.float64ToDecimal.convertsExactlyRepresentableValues"}]}]},
+            subgroups = [],
+            `cases` = [
+              TestCaseWithMetadata{
+                name = "exponential small (float64 to decimal)",
+                case = TestCase{
+                  universal = UniversalTestCase{
+                    actual = λ`_`.eithers.either
+                          (λe."<<eval error>>")
+                          (λt.`term` t)
+                          (reduceTerm
+                            testContext
+                            testGraph
+                            true
+                            Term{
+                              application = Application{
+                                function = Term{
+                                  variable = Name{"hydra.core.lib.literals.float64ToDecimal"}},
+                                argument = Term{
+                                  literal = Literal{
+                                    float = FloatValue{
+                                      `float64` = 1.0e-5:float64}}}}}),
+                    expected = λ`_`.`term`
+                          Term{
+                            literal = Literal{
+                              `decimal` = 0.00001}}}},
+                description = none,
+                tags = [Tag{"scaleDistinct"}],
+                provisions = [Name{"hydra.core.lib.literals.float64ToDecimal.convertsToMinimalScale"}]},
+              TestCaseWithMetadata{
+                name = "exponential small 2 (float64 to decimal)",
+                case = TestCase{
+                  universal = UniversalTestCase{
+                    actual = λ`_`.eithers.either
+                          (λe."<<eval error>>")
+                          (λt.`term` t)
+                          (reduceTerm
+                            testContext
+                            testGraph
+                            true
+                            Term{
+                              application = Application{
+                                function = Term{
+                                  variable = Name{"hydra.core.lib.literals.float64ToDecimal"}},
+                                argument = Term{
+                                  literal = Literal{
+                                    float = FloatValue{
+                                      `float64` = 2.0e-4:float64}}}}}),
+                    expected = λ`_`.`term`
+                          Term{
+                            literal = Literal{
+                              `decimal` = 0.0002}}}},
+                description = none,
+                tags = [Tag{"scaleDistinct"}],
+                provisions = [Name{"hydra.core.lib.literals.float64ToDecimal.convertsToMinimalScale"}]},
+              TestCaseWithMetadata{
+                name = "exponential small 3 (float64 to decimal)",
+                case = TestCase{
+                  universal = UniversalTestCase{
+                    actual = λ`_`.eithers.either
+                          (λe."<<eval error>>")
+                          (λt.`term` t)
+                          (reduceTerm
+                            testContext
+                            testGraph
+                            true
+                            Term{
+                              application = Application{
+                                function = Term{
+                                  variable = Name{"hydra.core.lib.literals.float64ToDecimal"}},
+                                argument = Term{
+                                  literal = Literal{
+                                    float = FloatValue{
+                                      `float64` = 1.0e-6:float64}}}}}),
+                    expected = λ`_`.`term`
+                          Term{
+                            literal = Literal{
+                              `decimal` = 0.000001}}}},
+                description = none,
+                tags = [Tag{"scaleDistinct"}],
+                provisions = [Name{"hydra.core.lib.literals.float64ToDecimal.convertsToMinimalScale"}]},
+              TestCaseWithMetadata{
+                name = "large whole (float64 to decimal)",
+                case = TestCase{
+                  universal = UniversalTestCase{
+                    actual = λ`_`.eithers.either
+                          (λe."<<eval error>>")
+                          (λt.`term` t)
+                          (reduceTerm
+                            testContext
+                            testGraph
+                            true
+                            Term{
+                              application = Application{
+                                function = Term{
+                                  variable = Name{"hydra.core.lib.literals.float64ToDecimal"}},
+                                argument = Term{
+                                  literal = Literal{
+                                    float = FloatValue{
+                                      `float64` = 1.0e16:float64}}}}}),
+                    expected = λ`_`.`term`
+                          Term{
+                            literal = Literal{
+                              `decimal` = 10000000000000000}}}},
+                description = none,
+                tags = [Tag{"scaleDistinct"}],
+                provisions = [Name{"hydra.core.lib.literals.float64ToDecimal.convertsToMinimalScale"}]},
+              TestCaseWithMetadata{
+                name = "whole with trailing zero (float64 to decimal)",
+                case = TestCase{
+                  universal = UniversalTestCase{
+                    actual = λ`_`.eithers.either
+                          (λe."<<eval error>>")
+                          (λt.`term` t)
+                          (reduceTerm
+                            testContext
+                            testGraph
+                            true
+                            Term{
+                              application = Application{
+                                function = Term{
+                                  variable = Name{"hydra.core.lib.literals.float64ToDecimal"}},
+                                argument = Term{
+                                  literal = Literal{
+                                    float = FloatValue{
+                                      `float64` = 100.0:float64}}}}}),
+                    expected = λ`_`.`term`
+                          Term{
+                            literal = Literal{
+                              `decimal` = 100}}}},
+                description = none,
+                tags = [Tag{"scaleDistinct"}],
+                provisions = [Name{"hydra.core.lib.literals.float64ToDecimal.convertsToMinimalScale"}]},
+              TestCaseWithMetadata{
+                name = "subnormal (float64 to decimal)",
+                case = TestCase{
+                  universal = UniversalTestCase{
+                    actual = λ`_`.eithers.either
+                          (λe."<<eval error>>")
+                          (λt.`term` t)
+                          (reduceTerm
+                            testContext
+                            testGraph
+                            true
+                            Term{
+                              application = Application{
+                                function = Term{
+                                  variable = Name{"hydra.core.lib.literals.float64ToDecimal"}},
+                                argument = Term{
+                                  literal = Literal{
+                                    float = FloatValue{
+                                      `float64` = 5.0e-324:float64}}}}}),
+                    expected = λ`_`.`term`
+                          Term{
+                            literal = Literal{
+                              `decimal` = 5.0e-324}}}},
+                description = none,
+                tags = [Tag{"scaleDistinct"}],
+                provisions = [Name{"hydra.core.lib.literals.float64ToDecimal.convertsToMinimalScale"}]}]}
+        ],
+        `cases` = []},
       TestGroup{
         name = "rendersCanonicalDecimal",
         description = none,
