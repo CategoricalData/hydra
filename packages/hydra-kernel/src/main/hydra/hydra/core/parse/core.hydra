@@ -1928,7 +1928,7 @@ term sugarField =
     (parsers.map (λfname. Field{name = fname, term = Term{`unit`}}) name)
 
 ## Parse a full term: operator-precedence bands down to application of postfix-level terms
-term term = pipelineLevel
+term term = parsers.lazy (λ_. pipelineLevel)
 
 ## Parse a single term field: name '=' term, where the name may be a reserved word (#857)
 term termField =

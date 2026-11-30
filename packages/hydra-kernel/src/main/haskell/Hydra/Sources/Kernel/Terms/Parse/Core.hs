@@ -1549,7 +1549,7 @@ pipelineLevel = define "pipelineLevel" $
 term :: TypedTermDefinition (Parser Term)
 term = define "term" $
   doc "Parse a full term: operator-precedence bands down to application of postfix-level terms" $
-  asTerm pipelineLevel
+  P.lazy @@ (constant $ asTerm pipelineLevel)
 
 -- | Like 'parseTerm', but keeps the source spans: every parsed node is wrapped in a span-only annotation layer
 -- (see hydra.core.positions) recording the codepoint range [start, end) it was parsed from.
