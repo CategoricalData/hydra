@@ -16676,7 +16676,10 @@
               "application": {"function": {"variable": "hydra.core.parsing.Parser"}, "argument": {"variable": "hydra.core.model.Term"}}}}},
         "body": {
           "annotated": {
-            "body": {"variable": "hydra.core.parse.core.pipelineLevel"},
+            "body": {
+              "application": {
+                "function": {"typeApplication": {"body": {"variable": "hydra.core.parsers.lazy"}, "type": {"variable": "hydra.core.model.Term"}}},
+                "argument": {"lambda": {"parameter": "_", "domain": "unit", "body": {"variable": "hydra.core.parse.core.pipelineLevel"}}}}},
             "annotation": {
               "map": [
                 {
