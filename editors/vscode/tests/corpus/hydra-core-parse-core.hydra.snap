@@ -17186,14 +17186,21 @@
 >## Parse a full term: operator-precedence bands down to application of postfix-level terms
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term term = pipelineLevel
+>term term = parsers.lazy (λ_. pipelineLevel)
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^ source.hydra entity.name.function.hydra
 #         ^ source.hydra
 #          ^ source.hydra keyword.operator.equals.hydra
 #           ^ source.hydra
-#            ^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#            ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                        ^^ source.hydra
+#                          ^ source.hydra storage.type.function.lambda.hydra
+#                           ^ source.hydra variable.parameter.hydra
+#                            ^ source.hydra punctuation.separator.binder.hydra
+#                             ^ source.hydra
+#                              ^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                           ^^ source.hydra
 >
 >## Parse a single term field: name '=' term, where the name may be a reserved word (#857)
 #^^ source.hydra comment.block.documentation.hydra
