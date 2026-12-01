@@ -114,7 +114,8 @@ rules are the kernel's house style.
 ### 4.1 MUST-class (define conformance)
 
 **Terms.** undefinedTermVariable (every variable resolves to a binding, lambda parameter, or
-primitive) · unresolvedNominalType · nominalTypeKindMismatch (resolved type is record/union/wrapper as
+primitive; this includes variables in the annotation terms of types, resolved in the environment of the
+enclosing term — [data-model.md](data-model.md) §10) · unresolvedNominalType · nominalTypeKindMismatch (resolved type is record/union/wrapper as
 the site requires) · missing/extraRecordFields (record fields exactly match the declared type) ·
 undeclaredVariant · unknownProjectedField · unknownCaseAlternative · missingCaseBranches (a defaultless
 case covers every variant) · duplicateBinding · duplicate record/case fields · literalTypeMismatch ·

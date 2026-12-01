@@ -213,6 +213,27 @@ to terms. The falsifiable content:
   and the total order, at every depth of a compared value. An implementation for which an annotation changes
   any of these does not conform. Map keys and set elements are therefore stored without annotations
   ([ordering-and-equality.md](ordering-and-equality.md#values-and-terms)).
+- **[HYDRA-DM-ANNOTATION-ENV-TERM]** The annotation of an `annotated` term is a subterm of the annotated
+  term and inherits its lexical environment: a variable in the annotation refers to whatever it would refer
+  to in the annotated term.
+- **[HYDRA-DM-ANNOTATION-ENV-TYPE]** The annotation of an `annotated` type is a term that inherits the lexical
+  environment of the term in which the type occurs: a variable in the annotation refers to whatever it would refer
+  to at that point in the enclosing term.
+  The environment is the one enclosing the node that carries the type, as for a type in any typed lambda calculus:
+  a lambda's domain type does not see the lambda's own parameter,
+  a let binding's type scheme does not see the let's own bindings,
+  and a type application's argument sees the environment of the application.
+  A type in a schema definition has only the graph's global environment.
+  Nothing in a type binds a term variable, so no environment is threaded through the type itself;
+  within an annotation term, ordinary lexical scoping applies,
+  so the rule holds at every nesting depth (an annotation inside a lambda inside an annotation, and so on).
+  The environment is part of the graph that is already threaded through traversal.
+  Consequently, tooling that flattens terms or computes paths treats a type's annotation as an opaque leaf,
+  serialized whole.
+  Enforced by validation: an unbound variable in a type annotation is an ordinary
+  unbound-variable error ([validation.md](validation.md) §4.1).
+  The location of an error found inside an annotation term is relative to the root of that annotation term,
+  since the annotation is an opaque leaf of the enclosing term's path structure.
 - **[HYDRA-DM-ANNOTATION-PRESERVED]** Annotations are preserved across the wire and across transformations
   that do not deliberately rewrite them: documentation and provenance survive code generation.
 - **[HYDRA-DM-ANNOTATION-ROUNDTRIP]** Annotations round-trip through the textual syntax, including when
