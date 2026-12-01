@@ -94,6 +94,7 @@ module_ = Module {
             moduleMetadata = Bootstrap.descriptionMetadata (Just "Validation functions for core terms and types")}
   where
    definitions = [
+     toDefinition annotationsInType,
      toDefinition appendFinding,
      toDefinition appendFindingType,
      toDefinition checkDuplicateBindings,
@@ -102,6 +103,7 @@ module_ = Module {
      toDefinition checkLiteral,
      toDefinition checkShadowing,
      toDefinition checkTerm,
+     toDefinition checkTypeAnnotations,
      toDefinition checkUndefinedTypeVariablesInType,
      toDefinition checkUndefinedTypeVariablesInTypeScheme,
      toDefinition checkVoid,
@@ -114,15 +116,31 @@ module_ = Module {
      toDefinition firstTypeError,
      toDefinition isValidName,
      toDefinition kernelDefaultCoreProfile,
+     toDefinition mergeResults,
      toDefinition resolveNominalType,
      toDefinition resolveRecordFields,
      toDefinition resolveUnionFields,
      toDefinition term,
      toDefinition type_,
+     toDefinition typeAnnotations,
      toDefinition validateTypeNode]
 
 define :: String -> TypedTerm a -> TypedTermDefinition a
 define = definitionInModule module_
+
+-- | Collect the annotation terms of the annotated types within a type
+annotationsInType :: TypedTermDefinition (Type -> [Term])
+annotationsInType = define "annotationsInType" $
+  doc "Collect the annotation payload terms of every annotated type within a type, outermost first. The keys of a map-term annotation are names, not variable references, so only the values of such a map are payloads" $
+  "typ" ~>
+  "nested" <~ Lists.concat (Lists.map ("t" ~> annotationsInType @@ var "t") (Rewriting.subtypes @@ var "typ")) $
+  match _Type (var "typ") (Just $ var "nested") [
+    _Type_annotated>>: "at" ~>
+      "ann" <~ Core.annotatedTypeAnnotation (var "at") $
+      Lists.concat2
+        (match _Term (var "ann") (Just $ Lists.singleton $ var "ann") [
+          _Term_map>>: "m" ~> Maps.elems (var "m")])
+        (var "nested")]
 
 -- | Classify a rule-tagged 'Maybe (Name, InvalidTermError)' finding against
 -- the active profile and append the payload (without its rule tag) to the
@@ -826,6 +844,35 @@ checkTerm = define "checkTerm" $
             ("typ" ~> match _Type (var "typ") (Just $ nominalTypeKindMismatch (var "path") (var "tname") Variants.typeVariantWrap (var "typ")) [
               _Type_wrap>>: constant noError]))]]
 
+-- | Validate the annotation terms of the types occurring directly at a term node (#715). An annotation term
+-- on a type inherits the lexical environment of the term in which the type occurs, so it is validated like any
+-- other term. The environment passed in is the one ENCLOSING the node (before the node's own binders), so a
+-- lambda's domain annotation does not see the lambda's parameter and a binding's type scheme does not see the let's
+-- own bindings. Nothing in a type binds a term variable, so no further environment is threaded.
+checkTypeAnnotations :: TypedTermDefinition (
+  ValidationProfile -> Bool -> Graph -> ValidationResult InvalidTermError -> Term
+  -> ValidationResult InvalidTermError)
+checkTypeAnnotations = define "checkTypeAnnotations" $
+  doc "Validate the annotation terms of the types at a term node against the environment enclosing that node" $
+  "p" ~> "typed" ~> "cx" ~> "acc" ~> "trm" ~>
+  "validateIn" <~ ("env" ~> "typ" ~> "a" ~>
+    mergeResults @@ var "a" @@ (typeAnnotations @@ var "p" @@ var "typed" @@ var "env" @@ var "typ")) $
+  match _Term (var "trm") (Just $ var "acc") [
+    _Term_lambda>>: "l" ~>
+      Optionals.match (Core.lambdaDomain $ var "l")
+        (var "acc")
+        ("dom" ~> var "validateIn" @@ var "cx" @@ var "dom" @@ var "acc"),
+    _Term_let>>: "lt" ~>
+      Lists.foldl
+        ("a" ~> "b" ~>
+          Optionals.match (Core.bindingTypeScheme $ var "b")
+            (var "a")
+            ("ts" ~> var "validateIn" @@ var "cx" @@ (Core.typeSchemeBody $ var "ts") @@ var "a"))
+        (var "acc")
+        (Core.letBindings $ var "lt"),
+    _Term_typeApplication>>: "ta" ~>
+      var "validateIn" @@ var "cx" @@ (Core.typeApplicationTermType $ var "ta") @@ var "acc"]
+
 -- | Check a list of names for shadowing against the current graph scope
 -- | Check a type for undefined type variables against the current graph scope.
 -- Takes a path, graph, type, and a handler function that receives the first undefined variable name
@@ -1158,6 +1205,16 @@ noTypeError = TypedTerm $ TermOptional Nothing
 qualifiedRule :: Name -> Name -> Name
 qualifiedRule (Name u) (Name v) = Name (L.concat [u, ".", v])
 
+-- | Concatenate the errors and the warnings of two validation results
+mergeResults :: TypedTermDefinition (
+  ValidationResult InvalidTermError -> ValidationResult InvalidTermError -> ValidationResult InvalidTermError)
+mergeResults = define "mergeResults" $
+  doc "Concatenate the errors and the warnings of two validation results" $
+  "a" ~> "b" ~>
+  Validation.validationResult
+    (Lists.concat2 (Validation.validationResultErrors $ var "a") (Validation.validationResultErrors $ var "b"))
+    (Lists.concat2 (Validation.validationResultWarnings $ var "a") (Validation.validationResultWarnings $ var "b"))
+
 -- | Resolve a type name to the (annotation-stripped) type it names in the
 -- current graph scope, if any. Looks the name up in schema types first,
 -- falling back to bound types. This is the shared Layer-1 "does this
@@ -1243,9 +1300,18 @@ term = define "term" $
               (Lists.length $ Validation.validationResultErrors $ var "acc1")
               (Validation.validationProfileMaxErrors $ var "p"))
             (var "acc1")
-            (var "recurse" @@ var "acc1" @@ var "trm")))
+            -- The environment of a type's annotation terms is the one ENCLOSING the node that carries the type (a
+            -- lambda's own parameter and a let's own bindings are not in scope there). The graph threaded to this node
+            -- ("cx") is exactly the enclosing environment of each immediate child, so check the children's types here.
+            (var "recurse"
+              @@ (Lists.foldl
+                ("a" ~> "child" ~> checkTypeAnnotations @@ var "p" @@ var "typed" @@ var "cx" @@ var "a" @@ var "child")
+                (var "acc1")
+                (Rewriting.subterms @@ var "trm"))
+              @@ var "trm")))
     @@ var "g"
-    @@ emptyResult
+    -- The root has no parent: its own types are checked against the graph the traversal starts from.
+    @@ (checkTypeAnnotations @@ var "p" @@ var "typed" @@ var "g" @@ emptyResult @@ var "t")
     @@ var "t"
 
 -- | Validate a type against a profile, accumulating findings into a
@@ -1331,6 +1397,18 @@ type_ = define "type" $
               (var "fields"),
           _Type_wrap>>: "wt" ~>
             type_ @@ var "p" @@ var "schema" @@ var "acc1" @@ var "boundVars" @@ var "wt"]))
+
+-- | Validate the annotation terms of the annotated types within a type against a graph (#715). Intended for
+-- schema-level types (type definitions), whose annotations see only the graph's global environment.
+typeAnnotations :: TypedTermDefinition (
+  ValidationProfile -> Bool -> Graph -> Type -> ValidationResult InvalidTermError)
+typeAnnotations = define "typeAnnotations" $
+  doc "Validate the annotation term of every annotated type within a type against the environment of the given graph" $
+  "p" ~> "typed" ~> "g" ~> "typ" ~>
+  Lists.foldl
+    ("r" ~> "ann" ~> mergeResults @@ var "r" @@ (term @@ var "p" @@ var "typed" @@ var "g" @@ var "ann"))
+    emptyResult
+    (annotationsInType @@ var "typ")
 
 -- | Check if a type is TypeVoid and return a VoidInNonBottomPositionError if so
 -- | Check a single type node for validation errors (without recursing into subtypes).
