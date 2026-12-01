@@ -3,6 +3,7 @@ module hydra.core.test.validate.model
 
 import hydra.core.error.model
 import hydra.core.lib.lists as lists
+import hydra.core.lib.maps
 import hydra.core.lib.optionals
 import hydra.core.lib.sets as sets
 import hydra.core.lib.strings as strings
@@ -21,6 +22,7 @@ term allTests =
     description = none,
     subgroups = [
       annotationTests,
+      typeAnnotationEnvironmentTests,
       duplicateBindingsTests,
       duplicateFieldsTests,
       emptyLetBindingsTests,
@@ -1007,6 +1009,286 @@ term profileBehaviourTests =
                               errors = [InvalidTermError{emptyLetBindings = EmptyLetBindingsError{location = SubtermPath{[]}}}],
                               warnings = []})))
                       "]"))}},
+        description = none,
+        tags = [],
+        provisions = []}]}
+
+term typeAnnotationEnvironmentTests =
+  TestGroup{
+    name = "type annotation environment",
+    description = none,
+    subgroups = [],
+    cases = [
+      TestCaseWithMetadata{
+        name = "type annotation referring to an enclosing lambda variable is valid",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. match
+                  (lists.head
+                    (ValidationResult[errors]
+                      (`term`
+                        kernelDefaultCoreProfile
+                        false
+                        testGraph
+                        Term{
+                          lambda = Lambda{
+                            parameter = Name{"y"},
+                            domain = none,
+                            body = Term{
+                              lambda = Lambda{
+                                parameter = Name{"x"},
+                                domain = given(Type{
+                                    annotated = AnnotatedType{
+                                      body = Type{
+                                        literal = LiteralType{
+                                          integer = IntegerType{
+                                            `int32`}}},
+                                      annotation = Term{
+                                        map = mapKeys
+                                            (λn. Term{
+                                                variable = n})
+                                            {
+                                              Name{"k"} = Term{variable = Name{"y"}}}}}}),
+                                body = Term{
+                                  variable = Name{"x"}}}}}})))
+                  "valid"
+                  (λe. invalidTermError e),
+            expected = λ_. match
+                  none
+                  "valid"
+                  (λe. invalidTermError e)}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "type annotation referring to an unbound variable",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. match
+                  (lists.head
+                    (ValidationResult[errors]
+                      (`term`
+                        kernelDefaultCoreProfile
+                        false
+                        testGraph
+                        Term{
+                          lambda = Lambda{
+                            parameter = Name{"x"},
+                            domain = given(Type{
+                                annotated = AnnotatedType{
+                                  body = Type{
+                                    literal = LiteralType{
+                                      integer = IntegerType{
+                                        `int32`}}},
+                                  annotation = Term{
+                                    map = mapKeys
+                                        (λn. Term{
+                                            variable = n})
+                                        {
+                                          Name{"k"} = Term{variable = Name{"unbound"}}}}}}),
+                            body = Term{
+                              lambda = Lambda{
+                                parameter = Name{"z"},
+                                domain = none,
+                                body = Term{
+                                  variable = Name{"z"}}}}}})))
+                  "valid"
+                  (λe. invalidTermError e),
+            expected = λ_. match
+                  given(InvalidTermError{
+                    undefinedTermVariable = UndefinedTermVariableError{
+                      location = SubtermPath{[]},
+                      name = Name{"unbound"}}})
+                  "valid"
+                  (λe. invalidTermError e)}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "the lambda's own parameter is not in scope in its domain annotation",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. match
+                  (lists.head
+                    (ValidationResult[errors]
+                      (`term`
+                        kernelDefaultCoreProfile
+                        false
+                        testGraph
+                        Term{
+                          lambda = Lambda{
+                            parameter = Name{"x"},
+                            domain = given(Type{
+                                annotated = AnnotatedType{
+                                  body = Type{
+                                    literal = LiteralType{
+                                      integer = IntegerType{
+                                        `int32`}}},
+                                  annotation = Term{
+                                    map = mapKeys
+                                        (λn. Term{
+                                            variable = n})
+                                        {
+                                          Name{"k"} = Term{variable = Name{"x"}}}}}}),
+                            body = Term{
+                              variable = Name{"x"}}}})))
+                  "valid"
+                  (λe. invalidTermError e),
+            expected = λ_. match
+                  given(InvalidTermError{
+                    undefinedTermVariable = UndefinedTermVariableError{
+                      location = SubtermPath{[]},
+                      name = Name{"x"}}})
+                  "valid"
+                  (λe. invalidTermError e)}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "a let binding's own name is not in scope in its type scheme annotation",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. match
+                  (lists.head
+                    (ValidationResult[errors]
+                      (`term`
+                        kernelDefaultCoreProfile
+                        false
+                        testGraph
+                        Term{
+                          let = Let{
+                            bindings = [
+                              Binding{
+                                name = Name{"a"},
+                                term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                                typeScheme = given(TypeScheme{
+                                    variables = [],
+                                    body = Type{
+                                      annotated = AnnotatedType{
+                                        body = Type{
+                                          literal = LiteralType{
+                                            integer = IntegerType{
+                                              `int32`}}},
+                                        annotation = Term{
+                                          map = mapKeys
+                                              (λn. Term{
+                                                  variable = n})
+                                              {
+                                                Name{"k"} = Term{variable = Name{"a"}}}}}},
+                                    constraints = {=}})}],
+                            body = Term{
+                              variable = Name{"a"}}}})))
+                  "valid"
+                  (λe. invalidTermError e),
+            expected = λ_. match
+                  given(InvalidTermError{
+                    undefinedTermVariable = UndefinedTermVariableError{
+                      location = SubtermPath{[]},
+                      name = Name{"a"}}})
+                  "valid"
+                  (λe. invalidTermError e)}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "a type scheme annotation referring to an enclosing lambda variable is valid",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. match
+                  (lists.head
+                    (ValidationResult[errors]
+                      (`term`
+                        kernelDefaultCoreProfile
+                        false
+                        testGraph
+                        Term{
+                          lambda = Lambda{
+                            parameter = Name{"y"},
+                            domain = none,
+                            body = Term{
+                              let = Let{
+                                bindings = [
+                                  Binding{
+                                    name = Name{"a"},
+                                    term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                                    typeScheme = given(TypeScheme{
+                                        variables = [],
+                                        body = Type{
+                                          annotated = AnnotatedType{
+                                            body = Type{
+                                              literal = LiteralType{
+                                                integer = IntegerType{
+                                                  `int32`}}},
+                                            annotation = Term{
+                                              map = mapKeys
+                                                  (λn. Term{
+                                                      variable = n})
+                                                  {
+                                                    Name{"k"} = Term{variable = Name{"y"}}}}}},
+                                        constraints = {=}})}],
+                                body = Term{
+                                  variable = Name{"a"}}}}}})))
+                  "valid"
+                  (λe. invalidTermError e),
+            expected = λ_. match
+                  none
+                  "valid"
+                  (λe. invalidTermError e)}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "nested annotation terms are validated at every depth",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. match
+                  (lists.head
+                    (ValidationResult[errors]
+                      (`term`
+                        kernelDefaultCoreProfile
+                        false
+                        testGraph
+                        Term{
+                          lambda = Lambda{
+                            parameter = Name{"y"},
+                            domain = none,
+                            body = Term{
+                              lambda = Lambda{
+                                parameter = Name{"x"},
+                                domain = given(Type{
+                                    annotated = AnnotatedType{
+                                      body = Type{
+                                        literal = LiteralType{
+                                          integer = IntegerType{
+                                            `int32`}}},
+                                      annotation = Term{
+                                        map = mapKeys
+                                            (λn. Term{
+                                                variable = n})
+                                            {
+                                              Name{"k"} = Term{
+                                                lambda = Lambda{
+                                                  parameter = Name{"w"},
+                                                  domain = given(Type{
+                                                      annotated = AnnotatedType{
+                                                        body = Type{
+                                                          literal = LiteralType{
+                                                            integer = IntegerType{
+                                                              `int32`}}},
+                                                        annotation = Term{
+                                                          map = mapKeys
+                                                              (λn. Term{variable = n})
+                                                              {
+                                                                Name{"k"} = Term{variable = Name{"y"}}}}}}),
+                                                  body = Term{variable = Name{"w"}}}}}}}}),
+                                body = Term{
+                                  variable = Name{"x"}}}}}})))
+                  "valid"
+                  (λe. invalidTermError e),
+            expected = λ_. match
+                  none
+                  "valid"
+                  (λe. invalidTermError e)}},
         description = none,
         tags = [],
         provisions = []}]}
