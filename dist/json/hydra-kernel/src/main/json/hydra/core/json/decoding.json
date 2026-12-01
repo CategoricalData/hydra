@@ -36,34 +36,41 @@
                         "domain": {"variable": "hydra.core.json.model.Value"},
                         "codomain": {"either": {"left": {"literal": "string"}, "right": {"variable": "t0"}}}}},
                     "body": {
-                      "cases": {
-                        "typeName": "hydra.core.json.model.Value",
-                        "default": {
-                          "typeApplication": {
-                            "body": {
-                              "typeApplication": {"body": {"either": {"left": {"literal": {"string": "expected an array"}}}}, "type": {"literal": "string"}}},
-                            "type": {"list": {"variable": "t0"}}}},
-                        "cases": [
-                          {
-                            "name": "array",
-                            "handler": {
-                              "lambda": {
-                                "parameter": "a",
-                                "domain": {"list": {"variable": "hydra.core.json.model.Value"}},
-                                "body": {
-                                  "application": {
-                                    "function": {
-                                      "application": {
-                                        "function": {
-                                          "typeApplication": {
-                                            "body": {
-                                              "typeApplication": {
-                                                "body": {
-                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.eithers.mapList"}, "type": {"variable": "hydra.core.json.model.Value"}}},
-                                                "type": {"variable": "t0"}}},
-                                            "type": {"literal": "string"}}},
-                                        "argument": {"variable": "decodeElem"}}},
-                                    "argument": {"variable": "a"}}}}}}]}}}},
+                      "lambda": {
+                        "parameter": "v",
+                        "domain": {"variable": "hydra.core.json.model.Value"},
+                        "body": {
+                          "application": {
+                            "function": {
+                              "cases": {
+                                "typeName": "hydra.core.json.model.Value",
+                                "default": {
+                                  "typeApplication": {
+                                    "body": {
+                                      "typeApplication": {"body": {"either": {"left": {"literal": {"string": "expected an array"}}}}, "type": {"literal": "string"}}},
+                                    "type": {"list": {"variable": "t0"}}}},
+                                "cases": [
+                                  {
+                                    "name": "array",
+                                    "handler": {
+                                      "lambda": {
+                                        "parameter": "a",
+                                        "domain": {"list": {"variable": "hydra.core.json.model.Value"}},
+                                        "body": {
+                                          "application": {
+                                            "function": {
+                                              "application": {
+                                                "function": {
+                                                  "typeApplication": {
+                                                    "body": {
+                                                      "typeApplication": {
+                                                        "body": {
+                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.eithers.mapList"}, "type": {"variable": "hydra.core.json.model.Value"}}},
+                                                        "type": {"variable": "t0"}}},
+                                                    "type": {"literal": "string"}}},
+                                                "argument": {"variable": "decodeElem"}}},
+                                            "argument": {"variable": "a"}}}}}}]}},
+                            "argument": {"variable": "v"}}}}}}},
                 "annotation": {
                   "map": [
                     {
@@ -79,24 +86,31 @@
         "body": {
           "annotated": {
             "body": {
-              "cases": {
-                "typeName": "hydra.core.json.model.Value",
-                "default": {
-                  "typeApplication": {
-                    "body": {
-                      "typeApplication": {"body": {"either": {"left": {"literal": {"string": "expected a boolean"}}}}, "type": {"literal": "string"}}},
-                    "type": {"literal": "boolean"}}},
-                "cases": [
-                  {
-                    "name": "boolean",
-                    "handler": {
-                      "lambda": {
-                        "parameter": "b",
-                        "domain": {"literal": "boolean"},
-                        "body": {
+              "lambda": {
+                "parameter": "v",
+                "domain": {"variable": "hydra.core.json.model.Value"},
+                "body": {
+                  "application": {
+                    "function": {
+                      "cases": {
+                        "typeName": "hydra.core.json.model.Value",
+                        "default": {
                           "typeApplication": {
-                            "body": {"typeApplication": {"body": {"either": {"right": {"variable": "b"}}}, "type": {"literal": "string"}}},
-                            "type": {"literal": "boolean"}}}}}}]}},
+                            "body": {
+                              "typeApplication": {"body": {"either": {"left": {"literal": {"string": "expected a boolean"}}}}, "type": {"literal": "string"}}},
+                            "type": {"literal": "boolean"}}},
+                        "cases": [
+                          {
+                            "name": "boolean",
+                            "handler": {
+                              "lambda": {
+                                "parameter": "b",
+                                "domain": {"literal": "boolean"},
+                                "body": {
+                                  "typeApplication": {
+                                    "body": {"typeApplication": {"body": {"either": {"right": {"variable": "b"}}}, "type": {"literal": "string"}}},
+                                    "type": {"literal": "boolean"}}}}}}]}},
+                    "argument": {"variable": "v"}}}}},
             "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Decode a JSON boolean value"}}}]}}}}},
     {
       "term": {
@@ -215,35 +229,42 @@
         "body": {
           "annotated": {
             "body": {
-              "cases": {
-                "typeName": "hydra.core.json.model.Value",
-                "default": {
-                  "typeApplication": {
-                    "body": {
-                      "typeApplication": {"body": {"either": {"left": {"literal": {"string": "expected an object"}}}}, "type": {"literal": "string"}}},
-                    "type": {"map": {"keys": {"literal": "string"}, "values": {"variable": "hydra.core.json.model.Value"}}}}},
-                "cases": [
-                  {
-                    "name": "object",
-                    "handler": {
-                      "lambda": {
-                        "parameter": "o",
-                        "domain": {"list": {"pair": {"first": {"literal": "string"}, "second": {"variable": "hydra.core.json.model.Value"}}}},
-                        "body": {
+              "lambda": {
+                "parameter": "v",
+                "domain": {"variable": "hydra.core.json.model.Value"},
+                "body": {
+                  "application": {
+                    "function": {
+                      "cases": {
+                        "typeName": "hydra.core.json.model.Value",
+                        "default": {
                           "typeApplication": {
                             "body": {
-                              "typeApplication": {
+                              "typeApplication": {"body": {"either": {"left": {"literal": {"string": "expected an object"}}}}, "type": {"literal": "string"}}},
+                            "type": {"map": {"keys": {"literal": "string"}, "values": {"variable": "hydra.core.json.model.Value"}}}}},
+                        "cases": [
+                          {
+                            "name": "object",
+                            "handler": {
+                              "lambda": {
+                                "parameter": "o",
+                                "domain": {"list": {"pair": {"first": {"literal": "string"}, "second": {"variable": "hydra.core.json.model.Value"}}}},
                                 "body": {
-                                  "either": {
-                                    "right": {
-                                      "application": {
-                                        "function": {
-                                          "typeApplication": {
-                                            "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.maps.fromList"}, "type": {"literal": "string"}}},
-                                            "type": {"variable": "hydra.core.json.model.Value"}}},
-                                        "argument": {"variable": "o"}}}}},
-                                "type": {"literal": "string"}}},
-                            "type": {"map": {"keys": {"literal": "string"}, "values": {"variable": "hydra.core.json.model.Value"}}}}}}}}]}},
+                                  "typeApplication": {
+                                    "body": {
+                                      "typeApplication": {
+                                        "body": {
+                                          "either": {
+                                            "right": {
+                                              "application": {
+                                                "function": {
+                                                  "typeApplication": {
+                                                    "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.maps.fromList"}, "type": {"literal": "string"}}},
+                                                    "type": {"variable": "hydra.core.json.model.Value"}}},
+                                                "argument": {"variable": "o"}}}}},
+                                        "type": {"literal": "string"}}},
+                                    "type": {"map": {"keys": {"literal": "string"}, "values": {"variable": "hydra.core.json.model.Value"}}}}}}}}]}},
+                    "argument": {"variable": "v"}}}}},
             "annotation": {
               "map": [
                 {
@@ -352,22 +373,29 @@
         "body": {
           "annotated": {
             "body": {
-              "cases": {
-                "typeName": "hydra.core.json.model.Value",
-                "default": {
-                  "typeApplication": {
-                    "body": {
-                      "typeApplication": {"body": {"either": {"left": {"literal": {"string": "expected a string"}}}}, "type": {"literal": "string"}}},
-                    "type": {"literal": "string"}}},
-                "cases": [
-                  {
-                    "name": "string",
-                    "handler": {
-                      "lambda": {
-                        "parameter": "s",
-                        "domain": {"literal": "string"},
-                        "body": {
+              "lambda": {
+                "parameter": "v",
+                "domain": {"variable": "hydra.core.json.model.Value"},
+                "body": {
+                  "application": {
+                    "function": {
+                      "cases": {
+                        "typeName": "hydra.core.json.model.Value",
+                        "default": {
                           "typeApplication": {
-                            "body": {"typeApplication": {"body": {"either": {"right": {"variable": "s"}}}, "type": {"literal": "string"}}},
-                            "type": {"literal": "string"}}}}}}]}},
+                            "body": {
+                              "typeApplication": {"body": {"either": {"left": {"literal": {"string": "expected a string"}}}}, "type": {"literal": "string"}}},
+                            "type": {"literal": "string"}}},
+                        "cases": [
+                          {
+                            "name": "string",
+                            "handler": {
+                              "lambda": {
+                                "parameter": "s",
+                                "domain": {"literal": "string"},
+                                "body": {
+                                  "typeApplication": {
+                                    "body": {"typeApplication": {"body": {"either": {"right": {"variable": "s"}}}, "type": {"literal": "string"}}},
+                                    "type": {"literal": "string"}}}}}}]}},
+                    "argument": {"variable": "v"}}}}},
             "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Decode a JSON string value"}}}]}}}}}]}

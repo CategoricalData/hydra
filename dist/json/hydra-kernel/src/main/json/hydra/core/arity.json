@@ -51,91 +51,98 @@
         "body": {
           "annotated": {
             "body": {
-              "cases": {
-                "typeName": "hydra.core.model.Term",
-                "default": {"literal": {"integer": {"int32": 0}}},
-                "cases": [
-                  {
-                    "name": "application",
-                    "handler": {
-                      "lambda": {
-                        "parameter": "arg_",
-                        "domain": {"variable": "hydra.core.model.Application"},
-                        "body": {
-                          "application": {
-                            "function": {
+              "lambda": {
+                "parameter": "t",
+                "domain": {"variable": "hydra.core.model.Term"},
+                "body": {
+                  "application": {
+                    "function": {
+                      "cases": {
+                        "typeName": "hydra.core.model.Term",
+                        "default": {"literal": {"integer": {"int32": 0}}},
+                        "cases": [
+                          {
+                            "name": "application",
+                            "handler": {
                               "lambda": {
                                 "parameter": "arg_",
-                                "domain": {"variable": "hydra.core.model.Term"},
+                                "domain": {"variable": "hydra.core.model.Application"},
                                 "body": {
                                   "application": {
                                     "function": {
                                       "lambda": {
-                                        "parameter": "xapp",
+                                        "parameter": "arg_",
+                                        "domain": {"variable": "hydra.core.model.Term"},
+                                        "body": {
+                                          "application": {
+                                            "function": {
+                                              "lambda": {
+                                                "parameter": "xapp",
+                                                "domain": {"literal": {"integer": "int32"}},
+                                                "body": {
+                                                  "application": {
+                                                    "function": {
+                                                      "application": {
+                                                        "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.math.sub"}, "type": {"literal": {"integer": "int32"}}}},
+                                                        "argument": {"variable": "xapp"}}},
+                                                    "argument": {"literal": {"integer": {"int32": 1}}}}}}},
+                                            "argument": {"application": {"function": {"variable": "hydra.core.arity.termArity"}, "argument": {"variable": "arg_"}}}}}}},
+                                    "argument": {
+                                      "application": {
+                                        "function": {"project": {"typeName": "hydra.core.model.Application", "fieldName": "function"}},
+                                        "argument": {"variable": "arg_"}}}}}}}},
+                          {
+                            "name": "cases",
+                            "handler": {
+                              "lambda": {
+                                "parameter": "_",
+                                "domain": {"variable": "hydra.core.model.CaseStatement"},
+                                "body": {"literal": {"integer": {"int32": 1}}}}}},
+                          {
+                            "name": "lambda",
+                            "handler": {
+                              "lambda": {
+                                "parameter": "arg_",
+                                "domain": {"variable": "hydra.core.model.Lambda"},
+                                "body": {
+                                  "application": {
+                                    "function": {
+                                      "lambda": {
+                                        "parameter": "i",
                                         "domain": {"literal": {"integer": "int32"}},
                                         "body": {
                                           "application": {
                                             "function": {
                                               "application": {
-                                                "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.math.sub"}, "type": {"literal": {"integer": "int32"}}}},
-                                                "argument": {"variable": "xapp"}}},
-                                            "argument": {"literal": {"integer": {"int32": 1}}}}}}},
-                                    "argument": {"application": {"function": {"variable": "hydra.core.arity.termArity"}, "argument": {"variable": "arg_"}}}}}}},
-                            "argument": {
-                              "application": {
-                                "function": {"project": {"typeName": "hydra.core.model.Application", "fieldName": "function"}},
-                                "argument": {"variable": "arg_"}}}}}}}},
-                  {
-                    "name": "cases",
-                    "handler": {
-                      "lambda": {
-                        "parameter": "_",
-                        "domain": {"variable": "hydra.core.model.CaseStatement"},
-                        "body": {"literal": {"integer": {"int32": 1}}}}}},
-                  {
-                    "name": "lambda",
-                    "handler": {
-                      "lambda": {
-                        "parameter": "arg_",
-                        "domain": {"variable": "hydra.core.model.Lambda"},
-                        "body": {
-                          "application": {
-                            "function": {
+                                                "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.math.add"}, "type": {"literal": {"integer": "int32"}}}},
+                                                "argument": {"literal": {"integer": {"int32": 1}}}}},
+                                            "argument": {"variable": "i"}}}}},
+                                    "argument": {
+                                      "application": {
+                                        "function": {
+                                          "lambda": {
+                                            "parameter": "arg_",
+                                            "domain": {"variable": "hydra.core.model.Lambda"},
+                                            "body": {
+                                              "application": {
+                                                "function": {"variable": "hydra.core.arity.termArity"},
+                                                "argument": {
+                                                  "application": {
+                                                    "function": {"project": {"typeName": "hydra.core.model.Lambda", "fieldName": "body"}},
+                                                    "argument": {"variable": "arg_"}}}}}}},
+                                        "argument": {"variable": "arg_"}}}}}}}},
+                          {
+                            "name": "project",
+                            "handler": {
                               "lambda": {
-                                "parameter": "i",
-                                "domain": {"literal": {"integer": "int32"}},
-                                "body": {
-                                  "application": {
-                                    "function": {
-                                      "application": {
-                                        "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.math.add"}, "type": {"literal": {"integer": "int32"}}}},
-                                        "argument": {"literal": {"integer": {"int32": 1}}}}},
-                                    "argument": {"variable": "i"}}}}},
-                            "argument": {
-                              "application": {
-                                "function": {
-                                  "lambda": {
-                                    "parameter": "arg_",
-                                    "domain": {"variable": "hydra.core.model.Lambda"},
-                                    "body": {
-                                      "application": {
-                                        "function": {"variable": "hydra.core.arity.termArity"},
-                                        "argument": {
-                                          "application": {
-                                            "function": {"project": {"typeName": "hydra.core.model.Lambda", "fieldName": "body"}},
-                                            "argument": {"variable": "arg_"}}}}}}},
-                                "argument": {"variable": "arg_"}}}}}}}},
-                  {
-                    "name": "project",
-                    "handler": {
-                      "lambda": {
-                        "parameter": "_",
-                        "domain": {"variable": "hydra.core.model.Projection"},
-                        "body": {"literal": {"integer": {"int32": 1}}}}}},
-                  {
-                    "name": "unwrap",
-                    "handler": {
-                      "lambda": {"parameter": "_", "domain": {"variable": "hydra.core.model.Name"}, "body": {"literal": {"integer": {"int32": 1}}}}}}]}},
+                                "parameter": "_",
+                                "domain": {"variable": "hydra.core.model.Projection"},
+                                "body": {"literal": {"integer": {"int32": 1}}}}}},
+                          {
+                            "name": "unwrap",
+                            "handler": {
+                              "lambda": {"parameter": "_", "domain": {"variable": "hydra.core.model.Name"}, "body": {"literal": {"integer": {"int32": 1}}}}}}]}},
+                    "argument": {"variable": "t"}}}}},
             "annotation": {
               "map": [
                 {
@@ -151,75 +158,82 @@
         "body": {
           "annotated": {
             "body": {
-              "cases": {
-                "typeName": "hydra.core.model.Type",
-                "default": {"literal": {"integer": {"int32": 0}}},
-                "cases": [
-                  {
-                    "name": "annotated",
-                    "handler": {
-                      "lambda": {
-                        "parameter": "arg_",
-                        "domain": {"variable": "hydra.core.model.AnnotatedType"},
-                        "body": {
-                          "application": {
-                            "function": {"variable": "hydra.core.arity.typeArity"},
-                            "argument": {
-                              "application": {
-                                "function": {"project": {"typeName": "hydra.core.model.AnnotatedType", "fieldName": "body"}},
-                                "argument": {"variable": "arg_"}}}}}}}},
-                  {
-                    "name": "application",
-                    "handler": {
-                      "lambda": {
-                        "parameter": "arg_",
-                        "domain": {"variable": "hydra.core.model.ApplicationType"},
-                        "body": {
-                          "application": {
-                            "function": {"variable": "hydra.core.arity.typeArity"},
-                            "argument": {
-                              "application": {
-                                "function": {"project": {"typeName": "hydra.core.model.ApplicationType", "fieldName": "function"}},
-                                "argument": {"variable": "arg_"}}}}}}}},
-                  {
-                    "name": "forall",
-                    "handler": {
-                      "lambda": {
-                        "parameter": "arg_",
-                        "domain": {"variable": "hydra.core.model.ForallType"},
-                        "body": {
-                          "application": {
-                            "function": {"variable": "hydra.core.arity.typeArity"},
-                            "argument": {
-                              "application": {
-                                "function": {"project": {"typeName": "hydra.core.model.ForallType", "fieldName": "body"}},
-                                "argument": {"variable": "arg_"}}}}}}}},
-                  {
-                    "name": "function",
-                    "handler": {
-                      "lambda": {
-                        "parameter": "f",
-                        "domain": {"variable": "hydra.core.model.FunctionType"},
-                        "body": {
-                          "application": {
-                            "function": {
-                              "application": {
-                                "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.math.add"}, "type": {"literal": {"integer": "int32"}}}},
-                                "argument": {"literal": {"integer": {"int32": 1}}}}},
-                            "argument": {
-                              "application": {
-                                "function": {
-                                  "lambda": {
-                                    "parameter": "arg_",
-                                    "domain": {"variable": "hydra.core.model.FunctionType"},
-                                    "body": {
+              "lambda": {
+                "parameter": "typ",
+                "domain": {"variable": "hydra.core.model.Type"},
+                "body": {
+                  "application": {
+                    "function": {
+                      "cases": {
+                        "typeName": "hydra.core.model.Type",
+                        "default": {"literal": {"integer": {"int32": 0}}},
+                        "cases": [
+                          {
+                            "name": "annotated",
+                            "handler": {
+                              "lambda": {
+                                "parameter": "arg_",
+                                "domain": {"variable": "hydra.core.model.AnnotatedType"},
+                                "body": {
+                                  "application": {
+                                    "function": {"variable": "hydra.core.arity.typeArity"},
+                                    "argument": {
                                       "application": {
-                                        "function": {"variable": "hydra.core.arity.typeArity"},
-                                        "argument": {
-                                          "application": {
-                                            "function": {"project": {"typeName": "hydra.core.model.FunctionType", "fieldName": "codomain"}},
-                                            "argument": {"variable": "arg_"}}}}}}},
-                                "argument": {"variable": "f"}}}}}}}}]}},
+                                        "function": {"project": {"typeName": "hydra.core.model.AnnotatedType", "fieldName": "body"}},
+                                        "argument": {"variable": "arg_"}}}}}}}},
+                          {
+                            "name": "application",
+                            "handler": {
+                              "lambda": {
+                                "parameter": "arg_",
+                                "domain": {"variable": "hydra.core.model.ApplicationType"},
+                                "body": {
+                                  "application": {
+                                    "function": {"variable": "hydra.core.arity.typeArity"},
+                                    "argument": {
+                                      "application": {
+                                        "function": {"project": {"typeName": "hydra.core.model.ApplicationType", "fieldName": "function"}},
+                                        "argument": {"variable": "arg_"}}}}}}}},
+                          {
+                            "name": "forall",
+                            "handler": {
+                              "lambda": {
+                                "parameter": "arg_",
+                                "domain": {"variable": "hydra.core.model.ForallType"},
+                                "body": {
+                                  "application": {
+                                    "function": {"variable": "hydra.core.arity.typeArity"},
+                                    "argument": {
+                                      "application": {
+                                        "function": {"project": {"typeName": "hydra.core.model.ForallType", "fieldName": "body"}},
+                                        "argument": {"variable": "arg_"}}}}}}}},
+                          {
+                            "name": "function",
+                            "handler": {
+                              "lambda": {
+                                "parameter": "f",
+                                "domain": {"variable": "hydra.core.model.FunctionType"},
+                                "body": {
+                                  "application": {
+                                    "function": {
+                                      "application": {
+                                        "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.math.add"}, "type": {"literal": {"integer": "int32"}}}},
+                                        "argument": {"literal": {"integer": {"int32": 1}}}}},
+                                    "argument": {
+                                      "application": {
+                                        "function": {
+                                          "lambda": {
+                                            "parameter": "arg_",
+                                            "domain": {"variable": "hydra.core.model.FunctionType"},
+                                            "body": {
+                                              "application": {
+                                                "function": {"variable": "hydra.core.arity.typeArity"},
+                                                "argument": {
+                                                  "application": {
+                                                    "function": {"project": {"typeName": "hydra.core.model.FunctionType", "fieldName": "codomain"}},
+                                                    "argument": {"variable": "arg_"}}}}}}},
+                                        "argument": {"variable": "f"}}}}}}}}]}},
+                    "argument": {"variable": "typ"}}}}},
             "annotation": {
               "map": [
                 {

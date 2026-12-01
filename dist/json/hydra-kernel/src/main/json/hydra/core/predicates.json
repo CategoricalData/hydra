@@ -1411,10 +1411,17 @@
         "body": {
           "annotated": {
             "body": {
-              "cases": {
-                "typeName": "hydra.core.model.Term",
-                "default": {"literal": {"boolean": false}},
-                "cases": [{"name": "unit", "handler": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"boolean": true}}}}}]}},
+              "lambda": {
+                "parameter": "t",
+                "domain": {"variable": "hydra.core.model.Term"},
+                "body": {
+                  "application": {
+                    "function": {
+                      "cases": {
+                        "typeName": "hydra.core.model.Term",
+                        "default": {"literal": {"boolean": false}},
+                        "cases": [{"name": "unit", "handler": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"boolean": true}}}}}]}},
+                    "argument": {"variable": "t"}}}}},
             "annotation": {
               "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Check whether a term is the unit term"}}}]}}}}},
     {
@@ -1427,10 +1434,17 @@
         "body": {
           "annotated": {
             "body": {
-              "cases": {
-                "typeName": "hydra.core.model.Type",
-                "default": {"literal": {"boolean": false}},
-                "cases": [{"name": "unit", "handler": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"boolean": true}}}}}]}},
+              "lambda": {
+                "parameter": "typ",
+                "domain": {"variable": "hydra.core.model.Type"},
+                "body": {
+                  "application": {
+                    "function": {
+                      "cases": {
+                        "typeName": "hydra.core.model.Type",
+                        "default": {"literal": {"boolean": false}},
+                        "cases": [{"name": "unit", "handler": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"boolean": true}}}}}]}},
+                    "argument": {"variable": "typ"}}}}},
             "annotation": {
               "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Check whether a type is the unit type"}}}]}}}}},
     {

@@ -19,30 +19,37 @@
         "body": {
           "annotated": {
             "body": {
-              "cases": {
-                "typeName": "hydra.core.packaging.DefinitionReference",
-                "cases": [
-                  {
-                    "name": "primitive",
-                    "handler": {
-                      "lambda": {
-                        "parameter": "n",
-                        "domain": {"variable": "hydra.core.model.Name"},
-                        "body": {"application": {"function": {"unwrap": "hydra.core.model.Name"}, "argument": {"variable": "n"}}}}}},
-                  {
-                    "name": "term",
-                    "handler": {
-                      "lambda": {
-                        "parameter": "n",
-                        "domain": {"variable": "hydra.core.model.Name"},
-                        "body": {"application": {"function": {"unwrap": "hydra.core.model.Name"}, "argument": {"variable": "n"}}}}}},
-                  {
-                    "name": "type",
-                    "handler": {
-                      "lambda": {
-                        "parameter": "n",
-                        "domain": {"variable": "hydra.core.model.Name"},
-                        "body": {"application": {"function": {"unwrap": "hydra.core.model.Name"}, "argument": {"variable": "n"}}}}}}]}},
+              "lambda": {
+                "parameter": "ref",
+                "domain": {"variable": "hydra.core.packaging.DefinitionReference"},
+                "body": {
+                  "application": {
+                    "function": {
+                      "cases": {
+                        "typeName": "hydra.core.packaging.DefinitionReference",
+                        "cases": [
+                          {
+                            "name": "primitive",
+                            "handler": {
+                              "lambda": {
+                                "parameter": "n",
+                                "domain": {"variable": "hydra.core.model.Name"},
+                                "body": {"application": {"function": {"unwrap": "hydra.core.model.Name"}, "argument": {"variable": "n"}}}}}},
+                          {
+                            "name": "term",
+                            "handler": {
+                              "lambda": {
+                                "parameter": "n",
+                                "domain": {"variable": "hydra.core.model.Name"},
+                                "body": {"application": {"function": {"unwrap": "hydra.core.model.Name"}, "argument": {"variable": "n"}}}}}},
+                          {
+                            "name": "type",
+                            "handler": {
+                              "lambda": {
+                                "parameter": "n",
+                                "domain": {"variable": "hydra.core.model.Name"},
+                                "body": {"application": {"function": {"unwrap": "hydra.core.model.Name"}, "argument": {"variable": "n"}}}}}}]}},
+                    "argument": {"variable": "ref"}}}}},
             "annotation": {
               "map": [
                 {
@@ -92,17 +99,24 @@
                 "parameter": "render",
                 "domain": {"function": {"domain": {"variable": "hydra.core.packaging.EntityReference"}, "codomain": {"literal": "string"}}},
                 "body": {
-                  "cases": {
-                    "typeName": "hydra.core.docs.DocSegment",
-                    "cases": [
-                      {
-                        "name": "ref",
-                        "handler": {
-                          "lambda": {
-                            "parameter": "r",
-                            "domain": {"variable": "hydra.core.packaging.EntityReference"},
-                            "body": {"application": {"function": {"variable": "render"}, "argument": {"variable": "r"}}}}}},
-                      {"name": "text", "handler": {"lambda": {"parameter": "s", "domain": {"literal": "string"}, "body": {"variable": "s"}}}}]}}}},
+                  "lambda": {
+                    "parameter": "seg",
+                    "domain": {"variable": "hydra.core.docs.DocSegment"},
+                    "body": {
+                      "application": {
+                        "function": {
+                          "cases": {
+                            "typeName": "hydra.core.docs.DocSegment",
+                            "cases": [
+                              {
+                                "name": "ref",
+                                "handler": {
+                                  "lambda": {
+                                    "parameter": "r",
+                                    "domain": {"variable": "hydra.core.packaging.EntityReference"},
+                                    "body": {"application": {"function": {"variable": "render"}, "argument": {"variable": "r"}}}}}},
+                              {"name": "text", "handler": {"lambda": {"parameter": "s", "domain": {"literal": "string"}, "body": {"variable": "s"}}}}]}},
+                        "argument": {"variable": "seg"}}}}}}},
             "annotation": {
               "map": [
                 {
@@ -193,85 +207,92 @@
         "body": {
           "annotated": {
             "body": {
-              "cases": {
-                "typeName": "hydra.core.packaging.EntityReference",
-                "cases": [
-                  {
-                    "name": "definition",
-                    "handler": {
-                      "lambda": {
-                        "parameter": "d",
-                        "domain": {"variable": "hydra.core.packaging.DefinitionReference"},
-                        "body": {
-                          "application": {
-                            "function": {
-                              "application": {
-                                "function": {"variable": "hydra.core.lib.strings.concat2"},
-                                "argument": {
+              "lambda": {
+                "parameter": "ref",
+                "domain": {"variable": "hydra.core.packaging.EntityReference"},
+                "body": {
+                  "application": {
+                    "function": {
+                      "cases": {
+                        "typeName": "hydra.core.packaging.EntityReference",
+                        "cases": [
+                          {
+                            "name": "definition",
+                            "handler": {
+                              "lambda": {
+                                "parameter": "d",
+                                "domain": {"variable": "hydra.core.packaging.DefinitionReference"},
+                                "body": {
                                   "application": {
                                     "function": {
-                                      "cases": {
-                                        "typeName": "hydra.core.packaging.DefinitionReference",
-                                        "cases": [
-                                          {
-                                            "name": "primitive",
-                                            "handler": {
-                                              "lambda": {"parameter": "_", "domain": {"variable": "hydra.core.model.Name"}, "body": {"literal": {"string": "primitive"}}}}},
-                                          {
-                                            "name": "term",
-                                            "handler": {"lambda": {"parameter": "_", "domain": {"variable": "hydra.core.model.Name"}, "body": {"literal": {"string": "term"}}}}},
-                                          {
-                                            "name": "type",
-                                            "handler": {"lambda": {"parameter": "_", "domain": {"variable": "hydra.core.model.Name"}, "body": {"literal": {"string": "type"}}}}}]}},
-                                    "argument": {"variable": "d"}}}}},
-                            "argument": {
-                              "application": {
-                                "function": {"application": {"function": {"variable": "hydra.core.lib.strings.concat2"}, "argument": {"literal": {"string": " "}}}},
-                                "argument": {"application": {"function": {"variable": "hydra.core.print.docs.definitionReference"}, "argument": {"variable": "d"}}}}}}}}}},
-                  {
-                    "name": "module",
-                    "handler": {
-                      "lambda": {
-                        "parameter": "m",
-                        "domain": {"variable": "hydra.core.packaging.ModuleName"},
-                        "body": {
-                          "application": {
-                            "function": {
-                              "application": {"function": {"variable": "hydra.core.lib.strings.concat2"}, "argument": {"literal": {"string": "module "}}}},
-                            "argument": {"application": {"function": {"unwrap": "hydra.core.packaging.ModuleName"}, "argument": {"variable": "m"}}}}}}}},
-                  {
-                    "name": "package",
-                    "handler": {
-                      "lambda": {
-                        "parameter": "p",
-                        "domain": {"variable": "hydra.core.packaging.PackageName"},
-                        "body": {
-                          "application": {
-                            "function": {
-                              "application": {"function": {"variable": "hydra.core.lib.strings.concat2"}, "argument": {"literal": {"string": "package "}}}},
-                            "argument": {"application": {"function": {"unwrap": "hydra.core.packaging.PackageName"}, "argument": {"variable": "p"}}}}}}}},
-                  {
-                    "name": "termExpr",
-                    "handler": {
-                      "lambda": {
-                        "parameter": "s",
-                        "domain": {"literal": "string"},
-                        "body": {
-                          "application": {
-                            "function": {
-                              "application": {"function": {"variable": "hydra.core.lib.strings.concat2"}, "argument": {"literal": {"string": "term-expr "}}}},
-                            "argument": {"variable": "s"}}}}}},
-                  {
-                    "name": "typeExpr",
-                    "handler": {
-                      "lambda": {
-                        "parameter": "s",
-                        "domain": {"literal": "string"},
-                        "body": {
-                          "application": {
-                            "function": {
-                              "application": {"function": {"variable": "hydra.core.lib.strings.concat2"}, "argument": {"literal": {"string": "type-expr "}}}},
-                            "argument": {"variable": "s"}}}}}}]}},
+                                      "application": {
+                                        "function": {"variable": "hydra.core.lib.strings.concat2"},
+                                        "argument": {
+                                          "application": {
+                                            "function": {
+                                              "cases": {
+                                                "typeName": "hydra.core.packaging.DefinitionReference",
+                                                "cases": [
+                                                  {
+                                                    "name": "primitive",
+                                                    "handler": {
+                                                      "lambda": {"parameter": "_", "domain": {"variable": "hydra.core.model.Name"}, "body": {"literal": {"string": "primitive"}}}}},
+                                                  {
+                                                    "name": "term",
+                                                    "handler": {"lambda": {"parameter": "_", "domain": {"variable": "hydra.core.model.Name"}, "body": {"literal": {"string": "term"}}}}},
+                                                  {
+                                                    "name": "type",
+                                                    "handler": {"lambda": {"parameter": "_", "domain": {"variable": "hydra.core.model.Name"}, "body": {"literal": {"string": "type"}}}}}]}},
+                                            "argument": {"variable": "d"}}}}},
+                                    "argument": {
+                                      "application": {
+                                        "function": {"application": {"function": {"variable": "hydra.core.lib.strings.concat2"}, "argument": {"literal": {"string": " "}}}},
+                                        "argument": {"application": {"function": {"variable": "hydra.core.print.docs.definitionReference"}, "argument": {"variable": "d"}}}}}}}}}},
+                          {
+                            "name": "module",
+                            "handler": {
+                              "lambda": {
+                                "parameter": "m",
+                                "domain": {"variable": "hydra.core.packaging.ModuleName"},
+                                "body": {
+                                  "application": {
+                                    "function": {
+                                      "application": {"function": {"variable": "hydra.core.lib.strings.concat2"}, "argument": {"literal": {"string": "module "}}}},
+                                    "argument": {"application": {"function": {"unwrap": "hydra.core.packaging.ModuleName"}, "argument": {"variable": "m"}}}}}}}},
+                          {
+                            "name": "package",
+                            "handler": {
+                              "lambda": {
+                                "parameter": "p",
+                                "domain": {"variable": "hydra.core.packaging.PackageName"},
+                                "body": {
+                                  "application": {
+                                    "function": {
+                                      "application": {"function": {"variable": "hydra.core.lib.strings.concat2"}, "argument": {"literal": {"string": "package "}}}},
+                                    "argument": {"application": {"function": {"unwrap": "hydra.core.packaging.PackageName"}, "argument": {"variable": "p"}}}}}}}},
+                          {
+                            "name": "termExpr",
+                            "handler": {
+                              "lambda": {
+                                "parameter": "s",
+                                "domain": {"literal": "string"},
+                                "body": {
+                                  "application": {
+                                    "function": {
+                                      "application": {"function": {"variable": "hydra.core.lib.strings.concat2"}, "argument": {"literal": {"string": "term-expr "}}}},
+                                    "argument": {"variable": "s"}}}}}},
+                          {
+                            "name": "typeExpr",
+                            "handler": {
+                              "lambda": {
+                                "parameter": "s",
+                                "domain": {"literal": "string"},
+                                "body": {
+                                  "application": {
+                                    "function": {
+                                      "application": {"function": {"variable": "hydra.core.lib.strings.concat2"}, "argument": {"literal": {"string": "type-expr "}}}},
+                                    "argument": {"variable": "s"}}}}}}]}},
+                    "argument": {"variable": "ref"}}}}},
             "annotation": {
               "map": [
                 {
