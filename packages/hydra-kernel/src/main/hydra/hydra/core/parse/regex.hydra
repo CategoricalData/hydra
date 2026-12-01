@@ -14,9 +14,9 @@ import hydra.core.regex
 ## Parse an alternation of sequences separated by |. When there is more than one branch, each branch must be non-empty; empty branches (a|, |b, a||b, and the nested (a|)) are rejected at every level. A single empty branch is the legal empty case (empty whole pattern / empty group).
 term alternation =
   parsers.bind
-    (parsers.sepBy1 (parsers.lazy (λ`_`.regexSequence)) (parsers.char 124:int32))
+    (parsers.sepBy1 (parsers.lazy (λ_. regexSequence)) (parsers.char 124:int32))
     (λbranches.
-      let hasEmpty := foldl (λacc, b.or acc (isEmpty b)) false branches, multi := gt (length branches) 1:int32
+      let hasEmpty := foldl (λacc, b. or acc (isEmpty b)) false branches, multi := gt (length branches) 1:int32
       in ifElse (and hasEmpty multi) (parsers.fail "empty alternation branch") (parsers.pure branches))
 
 ## Parse a single atom: a group ( ... ), a class [ ... ], ., an anchor ^ or $, or a literal.
@@ -24,45 +24,45 @@ term atom =
   parsers.choice
     [
       parsers.map
-        (λg.Atom{group = g})
-        (parsers.between (parsers.char 40:int32) (parsers.char 41:int32) (parsers.lazy (λ`_`.alternation))),
+        (λg. Atom{group = g})
+        (parsers.between (parsers.char 40:int32) (parsers.char 41:int32) (parsers.lazy (λ_. alternation))),
       characterClass,
-      parsers.bind (parsers.char 46:int32) (λ`_`.parsers.pure Atom{any}),
-      parsers.bind (parsers.char 94:int32) (λ`_`.parsers.pure Atom{anchorStart}),
-      parsers.bind (parsers.char 36:int32) (λ`_`.parsers.pure Atom{anchorEnd}),
+      parsers.bind (parsers.char 46:int32) (λ_. parsers.pure Atom{any}),
+      parsers.bind (parsers.char 94:int32) (λ_. parsers.pure Atom{anchorStart}),
+      parsers.bind (parsers.char 36:int32) (λ_. parsers.pure Atom{anchorEnd}),
       literalAtom]
 
 ## Parse a character class [ ... ] or [^ ... ]; the class must be non-empty.
 term characterClass =
   parsers.bind
     (parsers.char 91:int32)
-    (λ`_`.parsers.bind
+    (λ_. parsers.bind
         (parsers.optional (parsers.char 94:int32))
-        (λneg.parsers.bind
+        (λneg. parsers.bind
             (parsers.some classItem)
-            (λitems.parsers.bind
+            (λitems. parsers.bind
                 (parsers.char 93:int32)
-                (λ`_`.parsers.pure
-                    Atom{class = CharacterClass{negated = match neg false (λ`_`.true), items = items}}))))
+                (λ_. parsers.pure
+                    Atom{class = CharacterClass{negated = match neg false (λ_. true), items = items}}))))
 
 ## Parse one member of a character class: a range like a-z, or a single character (escapes allowed).
 term classItem =
-  let classChar := parsers.alt escapedChar (parsers.satisfy (λc.and (not (equal c 93:int32)) (not (equal c 92:int32))))
+  let classChar := parsers.alt escapedChar (parsers.satisfy (λc. and (not (equal c 93:int32)) (not (equal c 92:int32))))
   in parsers.bind
     classChar
-    (λ`from`.parsers.alt
+    (λ`from`. parsers.alt
         (parsers.bind
           (parsers.char 45:int32)
-          (λ`_`.parsers.map (λto.ClassItem{range = CharacterRange{`from` = `from`, to = to}}) classChar))
+          (λ_. parsers.map (λto. ClassItem{range = CharacterRange{from = `from`, to = to}}) classChar))
         (parsers.pure ClassItem{character = `from`}))
 
 ## Parse a backslash followed by any character; yields that character's codepoint (the escape is consumed).
-term escapedChar = parsers.bind (parsers.char 92:int32) (λ`_`.parsers.anyChar)
+term escapedChar = parsers.bind (parsers.char 92:int32) (λ_. parsers.anyChar)
 
 ## True if the codepoint is a top-level regex metacharacter that must be escaped to match literally.
 term isMetachar =
-  λc.foldl
-      (λacc, m.or acc (equal c m))
+  λc. foldl
+      (λacc, m. or acc (equal c m))
       false
       [
         46:int32,
@@ -82,46 +82,45 @@ term isMetachar =
 
 ## Parse a literal character (an escaped metacharacter, or any ordinary non-metacharacter) into an Atom.
 term literalAtom =
-  parsers.map (λc.Atom{literal = c}) (parsers.alt escapedChar (parsers.satisfy (λc.not (isMetachar c))))
+  parsers.map (λc. Atom{literal = c}) (parsers.alt escapedChar (parsers.satisfy (λc. not (isMetachar c))))
 
 ## Parse a full regex pattern string into a hydra.core.regex AST. Returns nothing if the pattern is ill-formed or does not consume all input; a well-formed pattern is exactly one that parses here, so 'well-formed' is portable across all hosts.
 term parseRegex =
-  λinput.cases(ParseResult){
-      success = λs.ifElse
-            (isEmpty (ParseInput[codepoints] (ParseSuccess[remainder] s)))
-            given(ParseSuccess[value] s)
-            none,
-      failure = λe.none}
-      (parsers.runParser regex input)
+  λinput. case ParseResult (parsers.runParser regex input) {
+      success s = ifElse
+          (isEmpty (ParseInput[codepoints] (ParseSuccess[remainder] s)))
+          given(ParseSuccess[value] s)
+          none,
+      failure e = none}
 
 ## Parse an atom followed by an optional quantifier.
-term quantified = parsers.bind atom (λa.parsers.map (λq.Quantified{atom = a, quantifier = q}) quantifier)
+term quantified = parsers.bind atom (λa. parsers.map (λq. Quantified{atom = a, quantifier = q}) quantifier)
 
 ## Parse an optional quantifier following an atom; yields 'one' when no quantifier is present.
 term quantifier =
   parsers.alt
     (parsers.choice
       [
-        parsers.bind (parsers.char 42:int32) (λ`_`.parsers.pure Quantifier{zeroOrMore}),
-        parsers.bind (parsers.char 43:int32) (λ`_`.parsers.pure Quantifier{oneOrMore}),
-        parsers.bind (parsers.char 63:int32) (λ`_`.parsers.pure Quantifier{zeroOrOne}),
+        parsers.bind (parsers.char 42:int32) (λ_. parsers.pure Quantifier{zeroOrMore}),
+        parsers.bind (parsers.char 43:int32) (λ_. parsers.pure Quantifier{oneOrMore}),
+        parsers.bind (parsers.char 63:int32) (λ_. parsers.pure Quantifier{zeroOrOne}),
         parsers.bind
           (parsers.char 123:int32)
-          (λ`_`.parsers.bind
+          (λ_. parsers.bind
               unsignedInt
-              (λn.parsers.bind
+              (λn. parsers.bind
                   (parsers.optional (parsers.char 44:int32))
-                  (λcomma.match
+                  (λcomma. match
                       comma
-                      (parsers.bind (parsers.char 125:int32) (λ`_`.parsers.pure Quantifier{exactly = n}))
-                      (λ`_`.parsers.bind
+                      (parsers.bind (parsers.char 125:int32) (λ_. parsers.pure Quantifier{exactly = n}))
+                      (λ_. parsers.bind
                           (parsers.optional unsignedInt)
-                          (λmm.parsers.bind
+                          (λmm. parsers.bind
                               (parsers.char 125:int32)
-                              (λ`_`.match
+                              (λ_. match
                                   mm
                                   (parsers.pure Quantifier{atLeast = n})
-                                  (λm.parsers.pure Quantifier{range = Range{min = n, max = m}})))))))])
+                                  (λm. parsers.pure Quantifier{range = Range{min = n, max = m}})))))))])
     (parsers.pure Quantifier{one})
 
 ## Parse a complete regex (an alternation). The empty pattern parses to a single empty sequence.
@@ -133,5 +132,5 @@ term regexSequence = parsers.many quantified
 ## Parse a non-negative decimal integer (one or more digits).
 term unsignedInt =
   parsers.map
-    (λdigits.foldl (λacc, d.add (mul acc 10:int32) (sub d 48:int32)) 0:int32 digits)
-    (parsers.some (parsers.satisfy (λc.and (gte c 48:int32) (lte c 57:int32))))
+    (λdigits. foldl (λacc, d. add (mul acc 10:int32) (sub d 48:int32)) 0:int32 digits)
+    (parsers.some (parsers.satisfy (λc. and (gte c 48:int32) (lte c 57:int32))))

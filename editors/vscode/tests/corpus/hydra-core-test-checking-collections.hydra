@@ -12,40 +12,40 @@ import hydra.core.test.testTypes
 import hydra.core.testing
 
 term allTests =
-  TestGroup{name = "Collections", description = none, subgroups = [listsTests, setsTests, mapsTests], `cases` = []}
+  TestGroup{name = "Collections", description = none, subgroups = [listsTests, setsTests, mapsTests], cases = []}
 
 term listsTests =
   TestGroup{
     name = "Lists",
     description = none,
     subgroups = [listsOfLiteralsTests, emptyListsTests, polymorphicListsTests, nestedListsTests, listsInComplexContextsTests],
-    `cases` = []}
+    cases = []}
 
 term listsOfLiteralsTests =
   TestGroup{
     name = "Lists of literals",
     description = none,
     subgroups = [],
-    `cases` = [
+    cases = [
       TestCaseWithMetadata{
         name = "int list",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
                     testContext
                     testGraph
                     Term{
-                      `list` = [
-                        Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                        Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}}]}),
-            expected = λ`_`.`type`
+                      list = [
+                        Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                        Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]}),
+            expected = λ_. `type`
                   Type{
-                    `list` = Type{
+                    list = Type{
                       literal = LiteralType{
                         integer = IntegerType{
                           `int32`}}}}}},
@@ -56,19 +56,19 @@ term listsOfLiteralsTests =
         name = "string list",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
                     testContext
                     testGraph
                     Term{
-                      `list` = [Term{literal = Literal{`string` = "hello"}}, Term{literal = Literal{`string` = "world"}}]}),
-            expected = λ`_`.`type`
+                      list = [Term{literal = Literal{string = "hello"}}, Term{literal = Literal{string = "world"}}]}),
+            expected = λ_. `type`
                   Type{
-                    `list` = Type{
+                    list = Type{
                       literal = LiteralType{
                         `string`}}}}},
         description = none,
@@ -78,19 +78,19 @@ term listsOfLiteralsTests =
         name = "single element list",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
                     testContext
                     testGraph
                     Term{
-                      `list` = [Term{literal = Literal{integer = IntegerValue{`bigint` = 42:bigint}}}]}),
-            expected = λ`_`.`type`
+                      list = [Term{literal = Literal{integer = IntegerValue{bigint = 42:bigint}}}]}),
+            expected = λ_. `type`
                   Type{
-                    `list` = Type{
+                    list = Type{
                       literal = LiteralType{
                         integer = IntegerType{
                           `bigint`}}}}}},
@@ -101,22 +101,22 @@ term listsOfLiteralsTests =
         name = "mixed numeric types",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
                     testContext
                     testGraph
                     Term{
-                      `list` = [
-                        Term{literal = Literal{float = FloatValue{`float32` = 1.0:float32}}},
-                        Term{literal = Literal{float = FloatValue{`float32` = 2.5:float32}}},
-                        Term{literal = Literal{float = FloatValue{`float32` = 3.14:float32}}}]}),
-            expected = λ`_`.`type`
+                      list = [
+                        Term{literal = Literal{float = FloatValue{float32 = 1.0:float32}}},
+                        Term{literal = Literal{float = FloatValue{float32 = 2.5:float32}}},
+                        Term{literal = Literal{float = FloatValue{float32 = 3.14:float32}}}]}),
+            expected = λ_. `type`
                   Type{
-                    `list` = Type{
+                    list = Type{
                       literal = LiteralType{
                         float = FloatType{
                           `float32`}}}}}},
@@ -129,26 +129,26 @@ term emptyListsTests =
     name = "Empty lists",
     description = none,
     subgroups = [],
-    `cases` = [
+    cases = [
       TestCaseWithMetadata{
         name = "empty list",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
                     testContext
                     testGraph
-                    Term{`list` = []}),
-            expected = λ`_`.`type`
+                    Term{list = []}),
+            expected = λ_. `type`
                   Type{
-                    `forall` = ForallType{
+                    forall = ForallType{
                       parameter = Name{"t0"},
                       body = Type{
-                        `list` = Type{
+                        list = Type{
                           variable = Name{"t0"}}}}}}},
         description = none,
         tags = [],
@@ -157,30 +157,30 @@ term emptyListsTests =
         name = "pair of empty lists",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
                     testContext
                     testGraph
                     Term{
-                      pair = (Term{`list` = []}, Term{`list` = []})}),
-            expected = λ`_`.`type`
+                      pair = (Term{list = []}, Term{list = []})}),
+            expected = λ_. `type`
                   Type{
-                    `forall` = ForallType{
+                    forall = ForallType{
                       parameter = Name{"t0"},
                       body = Type{
-                        `forall` = ForallType{
+                        forall = ForallType{
                           parameter = Name{"t1"},
                           body = Type{
                             pair = PairType{
                               first = Type{
-                                `list` = Type{
+                                list = Type{
                                   variable = Name{"t0"}}},
                               second = Type{
-                                `list` = Type{
+                                list = Type{
                                   variable = Name{"t1"}}}}}}}}}}},
         description = none,
         tags = [],
@@ -189,24 +189,24 @@ term emptyListsTests =
         name = "empty list in tuple",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
                     testContext
                     testGraph
                     Term{
-                      pair = (Term{`list` = []}, Term{literal = Literal{`string` = "context"}})}),
-            expected = λ`_`.`type`
+                      pair = (Term{list = []}, Term{literal = Literal{string = "context"}})}),
+            expected = λ_. `type`
                   Type{
-                    `forall` = ForallType{
+                    forall = ForallType{
                       parameter = Name{"t0"},
                       body = Type{
                         pair = PairType{
                           first = Type{
-                            `list` = Type{
+                            list = Type{
                               variable = Name{"t0"}}},
                           second = Type{
                             literal = LiteralType{
@@ -220,14 +220,14 @@ term polymorphicListsTests =
     name = "Polymorphic lists",
     description = none,
     subgroups = [],
-    `cases` = [
+    cases = [
       TestCaseWithMetadata{
         name = "list from lambda",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
@@ -238,17 +238,17 @@ term polymorphicListsTests =
                         parameter = Name{"x"},
                         domain = none,
                         body = Term{
-                          `list` = [Term{variable = Name{"x"}}]}}}),
-            expected = λ`_`.`type`
+                          list = [Term{variable = Name{"x"}}]}}}),
+            expected = λ_. `type`
                   Type{
-                    `forall` = ForallType{
+                    forall = ForallType{
                       parameter = Name{"t0"},
                       body = Type{
                         function = FunctionType{
                           domain = Type{
                             variable = Name{"t0"}},
                           codomain = Type{
-                            `list` = Type{
+                            list = Type{
                               variable = Name{"t0"}}}}}}}}},
         description = none,
         tags = [],
@@ -257,9 +257,9 @@ term polymorphicListsTests =
         name = "list with repeated var",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
@@ -270,17 +270,17 @@ term polymorphicListsTests =
                         parameter = Name{"x"},
                         domain = none,
                         body = Term{
-                          `list` = [Term{variable = Name{"x"}}, Term{variable = Name{"x"}}]}}}),
-            expected = λ`_`.`type`
+                          list = [Term{variable = Name{"x"}}, Term{variable = Name{"x"}}]}}}),
+            expected = λ_. `type`
                   Type{
-                    `forall` = ForallType{
+                    forall = ForallType{
                       parameter = Name{"t0"},
                       body = Type{
                         function = FunctionType{
                           domain = Type{
                             variable = Name{"t0"}},
                           codomain = Type{
-                            `list` = Type{
+                            list = Type{
                               variable = Name{"t0"}}}}}}}}},
         description = none,
         tags = [],
@@ -289,9 +289,9 @@ term polymorphicListsTests =
         name = "list from two lambdas",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
@@ -306,10 +306,10 @@ term polymorphicListsTests =
                             parameter = Name{"y"},
                             domain = none,
                             body = Term{
-                              `list` = [Term{variable = Name{"x"}}, Term{variable = Name{"y"}}]}}}}}),
-            expected = λ`_`.`type`
+                              list = [Term{variable = Name{"x"}}, Term{variable = Name{"y"}}]}}}}}),
+            expected = λ_. `type`
                   Type{
-                    `forall` = ForallType{
+                    forall = ForallType{
                       parameter = Name{"t0"},
                       body = Type{
                         function = FunctionType{
@@ -320,7 +320,7 @@ term polymorphicListsTests =
                               domain = Type{
                                 variable = Name{"t0"}},
                               codomain = Type{
-                                `list` = Type{
+                                list = Type{
                                   variable = Name{"t0"}}}}}}}}}}},
         description = none,
         tags = [],
@@ -331,30 +331,30 @@ term nestedListsTests =
     name = "Nested lists",
     description = none,
     subgroups = [],
-    `cases` = [
+    cases = [
       TestCaseWithMetadata{
         name = "list of lists",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
                     testContext
                     testGraph
                     Term{
-                      `list` = [
-                        Term{`list` = [Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}}]},
+                      list = [
+                        Term{list = [Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}]},
                         Term{
-                          `list` = [
-                            Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                            Term{literal = Literal{integer = IntegerValue{`int32` = 3:int32}}}]}]}),
-            expected = λ`_`.`type`
+                          list = [
+                            Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                            Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}]}),
+            expected = λ_. `type`
                   Type{
-                    `list` = Type{
-                      `list` = Type{
+                    list = Type{
+                      list = Type{
                         literal = LiteralType{
                           integer = IntegerType{
                             `int32`}}}}}}},
@@ -365,23 +365,23 @@ term nestedListsTests =
         name = "empty nested lists",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
                     testContext
                     testGraph
                     Term{
-                      `list` = [Term{`list` = []}, Term{`list` = []}]}),
-            expected = λ`_`.`type`
+                      list = [Term{list = []}, Term{list = []}]}),
+            expected = λ_. `type`
                   Type{
-                    `forall` = ForallType{
+                    forall = ForallType{
                       parameter = Name{"t0"},
                       body = Type{
-                        `list` = Type{
-                          `list` = Type{
+                        list = Type{
+                          list = Type{
                             variable = Name{"t0"}}}}}}}},
         description = none,
         tags = [],
@@ -390,9 +390,9 @@ term nestedListsTests =
         name = "nested polymorphic",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
@@ -403,18 +403,18 @@ term nestedListsTests =
                         parameter = Name{"x"},
                         domain = none,
                         body = Term{
-                          `list` = [Term{`list` = [Term{variable = Name{"x"}}]}]}}}),
-            expected = λ`_`.`type`
+                          list = [Term{list = [Term{variable = Name{"x"}}]}]}}}),
+            expected = λ_. `type`
                   Type{
-                    `forall` = ForallType{
+                    forall = ForallType{
                       parameter = Name{"t0"},
                       body = Type{
                         function = FunctionType{
                           domain = Type{
                             variable = Name{"t0"}},
                           codomain = Type{
-                            `list` = Type{
-                              `list` = Type{
+                            list = Type{
+                              list = Type{
                                 variable = Name{"t0"}}}}}}}}}},
         description = none,
         tags = [],
@@ -425,14 +425,14 @@ term listsInComplexContextsTests =
     name = "Lists in complex contexts",
     description = none,
     subgroups = [],
-    `cases` = [
+    cases = [
       TestCaseWithMetadata{
         name = "multiple lists in tuple",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
@@ -441,20 +441,20 @@ term listsInComplexContextsTests =
                     Term{
                       pair = (
                           Term{
-                            `list` = [
-                              Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                              Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}}]},
-                          Term{`list` = [Term{literal = Literal{`string` = "a"}}, Term{literal = Literal{`string` = "b"}}]})}),
-            expected = λ`_`.`type`
+                            list = [
+                              Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                              Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]},
+                          Term{list = [Term{literal = Literal{string = "a"}}, Term{literal = Literal{string = "b"}}]})}),
+            expected = λ_. `type`
                   Type{
                     pair = PairType{
                       first = Type{
-                        `list` = Type{
+                        list = Type{
                           literal = LiteralType{
                             integer = IntegerType{
                               `int32`}}}},
                       second = Type{
-                        `list` = Type{
+                        list = Type{
                           literal = LiteralType{
                             `string`}}}}}}},
         description = none,
@@ -466,36 +466,36 @@ term mapsTests =
     name = "Maps",
     description = none,
     subgroups = [monomorphicMapsTests, polymorphicMapsTests, mapsInComplexContextsTests, mapsWithComplexTypesTests],
-    `cases` = []}
+    cases = []}
 
 term monomorphicMapsTests =
   TestGroup{
     name = "Monomorphic maps",
     description = none,
     subgroups = [],
-    `cases` = [
+    cases = [
       TestCaseWithMetadata{
         name = "empty map",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
                     testContext
                     testGraph
-                    Term{`map` = {=}}),
-            expected = λ`_`.`type`
+                    Term{map = {=}}),
+            expected = λ_. `type`
                   Type{
-                    `forall` = ForallType{
+                    forall = ForallType{
                       parameter = Name{"t0"},
                       body = Type{
-                        `forall` = ForallType{
+                        forall = ForallType{
                           parameter = Name{"t1"},
                           body = Type{
-                            `map` = MapType{
+                            map = MapType{
                               keys = Type{
                                 variable = Name{"t0"}},
                               values = Type{
@@ -507,21 +507,21 @@ term monomorphicMapsTests =
         name = "int to string map",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
                     testContext
                     testGraph
                     Term{
-                      `map` = {
-                        Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}} = Term{literal = Literal{`string` = "one"}},
-                        Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}} = Term{literal = Literal{`string` = "two"}}}}),
-            expected = λ`_`.`type`
+                      map = {
+                        Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{literal = Literal{string = "one"}},
+                        Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}} = Term{literal = Literal{string = "two"}}}}),
+            expected = λ_. `type`
                   Type{
-                    `map` = MapType{
+                    map = MapType{
                       keys = Type{
                         literal = LiteralType{
                           integer = IntegerType{
@@ -536,21 +536,21 @@ term monomorphicMapsTests =
         name = "string to int map",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
                     testContext
                     testGraph
                     Term{
-                      `map` = {
-                        Term{literal = Literal{`string` = "a"}} = Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                        Term{literal = Literal{`string` = "b"}} = Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}}}}),
-            expected = λ`_`.`type`
+                      map = {
+                        Term{literal = Literal{string = "a"}} = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                        Term{literal = Literal{string = "b"}} = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}}),
+            expected = λ_. `type`
                   Type{
-                    `map` = MapType{
+                    map = MapType{
                       keys = Type{
                         literal = LiteralType{
                           `string`}},
@@ -565,20 +565,20 @@ term monomorphicMapsTests =
         name = "single entry map",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
                     testContext
                     testGraph
                     Term{
-                      `map` = {
-                        Term{literal = Literal{integer = IntegerValue{`bigint` = 42:bigint}}} = Term{literal = Literal{`boolean` = true}}}}),
-            expected = λ`_`.`type`
+                      map = {
+                        Term{literal = Literal{integer = IntegerValue{bigint = 42:bigint}}} = Term{literal = Literal{boolean = true}}}}),
+            expected = λ_. `type`
                   Type{
-                    `map` = MapType{
+                    map = MapType{
                       keys = Type{
                         literal = LiteralType{
                           integer = IntegerType{
@@ -595,14 +595,14 @@ term polymorphicMapsTests =
     name = "Polymorphic maps",
     description = none,
     subgroups = [],
-    `cases` = [
+    cases = [
       TestCaseWithMetadata{
         name = "map from lambda keys",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
@@ -613,18 +613,18 @@ term polymorphicMapsTests =
                         parameter = Name{"k"},
                         domain = none,
                         body = Term{
-                          `map` = {
-                            Term{variable = Name{"k"}} = Term{literal = Literal{`string` = "value"}}}}}}),
-            expected = λ`_`.`type`
+                          map = {
+                            Term{variable = Name{"k"}} = Term{literal = Literal{string = "value"}}}}}}),
+            expected = λ_. `type`
                   Type{
-                    `forall` = ForallType{
+                    forall = ForallType{
                       parameter = Name{"t0"},
                       body = Type{
                         function = FunctionType{
                           domain = Type{
                             variable = Name{"t0"}},
                           codomain = Type{
-                            `map` = MapType{
+                            map = MapType{
                               keys = Type{
                                 variable = Name{"t0"}},
                               values = Type{
@@ -637,9 +637,9 @@ term polymorphicMapsTests =
         name = "map from lambda values",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
@@ -650,18 +650,18 @@ term polymorphicMapsTests =
                         parameter = Name{"v"},
                         domain = none,
                         body = Term{
-                          `map` = {
-                            Term{literal = Literal{`string` = "key"}} = Term{variable = Name{"v"}}}}}}),
-            expected = λ`_`.`type`
+                          map = {
+                            Term{literal = Literal{string = "key"}} = Term{variable = Name{"v"}}}}}}),
+            expected = λ_. `type`
                   Type{
-                    `forall` = ForallType{
+                    forall = ForallType{
                       parameter = Name{"t0"},
                       body = Type{
                         function = FunctionType{
                           domain = Type{
                             variable = Name{"t0"}},
                           codomain = Type{
-                            `map` = MapType{
+                            map = MapType{
                               keys = Type{
                                 literal = LiteralType{
                                   `string`}},
@@ -674,9 +674,9 @@ term polymorphicMapsTests =
         name = "map from lambda both",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
@@ -691,14 +691,14 @@ term polymorphicMapsTests =
                             parameter = Name{"v"},
                             domain = none,
                             body = Term{
-                              `map` = {
+                              map = {
                                 Term{variable = Name{"k"}} = Term{variable = Name{"v"}}}}}}}}),
-            expected = λ`_`.`type`
+            expected = λ_. `type`
                   Type{
-                    `forall` = ForallType{
+                    forall = ForallType{
                       parameter = Name{"t0"},
                       body = Type{
-                        `forall` = ForallType{
+                        forall = ForallType{
                           parameter = Name{"t1"},
                           body = Type{
                             function = FunctionType{
@@ -709,7 +709,7 @@ term polymorphicMapsTests =
                                   domain = Type{
                                     variable = Name{"t1"}},
                                   codomain = Type{
-                                    `map` = MapType{
+                                    map = MapType{
                                       keys = Type{
                                         variable = Name{"t0"}},
                                       values = Type{
@@ -721,9 +721,9 @@ term polymorphicMapsTests =
         name = "map with repeated variables",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
@@ -734,18 +734,18 @@ term polymorphicMapsTests =
                         parameter = Name{"x"},
                         domain = none,
                         body = Term{
-                          `map` = {
+                          map = {
                             Term{variable = Name{"x"}} = Term{variable = Name{"x"}}}}}}),
-            expected = λ`_`.`type`
+            expected = λ_. `type`
                   Type{
-                    `forall` = ForallType{
+                    forall = ForallType{
                       parameter = Name{"t0"},
                       body = Type{
                         function = FunctionType{
                           domain = Type{
                             variable = Name{"t0"}},
                           codomain = Type{
-                            `map` = MapType{
+                            map = MapType{
                               keys = Type{
                                 variable = Name{"t0"}},
                               values = Type{
@@ -759,14 +759,14 @@ term mapsInComplexContextsTests =
     name = "Maps in complex contexts",
     description = none,
     subgroups = [],
-    `cases` = [
+    cases = [
       TestCaseWithMetadata{
         name = "map in tuple",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
@@ -775,14 +775,14 @@ term mapsInComplexContextsTests =
                     Term{
                       pair = (
                           Term{
-                            `map` = {
-                              Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}} = Term{literal = Literal{`string` = "one"}}}},
-                          Term{literal = Literal{`string` = "context"}})}),
-            expected = λ`_`.`type`
+                            map = {
+                              Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{literal = Literal{string = "one"}}}},
+                          Term{literal = Literal{string = "context"}})}),
+            expected = λ_. `type`
                   Type{
                     pair = PairType{
                       first = Type{
-                        `map` = MapType{
+                        map = MapType{
                           keys = Type{
                             literal = LiteralType{
                               integer = IntegerType{
@@ -800,27 +800,27 @@ term mapsInComplexContextsTests =
         name = "nested maps",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
                     testContext
                     testGraph
                     Term{
-                      `map` = {
-                        Term{literal = Literal{`string` = "outer"}} = Term{
-                          `map` = {
-                            Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}} = Term{literal = Literal{`boolean` = true}}}}}}),
-            expected = λ`_`.`type`
+                      map = {
+                        Term{literal = Literal{string = "outer"}} = Term{
+                          map = {
+                            Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{literal = Literal{boolean = true}}}}}}),
+            expected = λ_. `type`
                   Type{
-                    `map` = MapType{
+                    map = MapType{
                       keys = Type{
                         literal = LiteralType{
                           `string`}},
                       values = Type{
-                        `map` = MapType{
+                        map = MapType{
                           keys = Type{
                             literal = LiteralType{
                               integer = IntegerType{
@@ -835,29 +835,29 @@ term mapsInComplexContextsTests =
         name = "map in let binding",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
                     testContext
                     testGraph
                     Term{
-                      `let` = Let{
+                      let = Let{
                         bindings = [
                           Binding{
                             name = Name{"lookup"},
-                            `term` = Term{
-                              `map` = {
-                                Term{literal = Literal{`string` = "key1"}} = Term{literal = Literal{integer = IntegerValue{`int32` = 100:int32}}},
-                                Term{literal = Literal{`string` = "key2"}} = Term{literal = Literal{integer = IntegerValue{`int32` = 200:int32}}}}},
+                            term = Term{
+                              map = {
+                                Term{literal = Literal{string = "key1"}} = Term{literal = Literal{integer = IntegerValue{int32 = 100:int32}}},
+                                Term{literal = Literal{string = "key2"}} = Term{literal = Literal{integer = IntegerValue{int32 = 200:int32}}}}},
                             typeScheme = none}],
                         body = Term{
                           variable = Name{"lookup"}}}}),
-            expected = λ`_`.`type`
+            expected = λ_. `type`
                   Type{
-                    `map` = MapType{
+                    map = MapType{
                       keys = Type{
                         literal = LiteralType{
                           `string`}},
@@ -874,31 +874,31 @@ term mapsWithComplexTypesTests =
     name = "Maps with complex types",
     description = none,
     subgroups = [],
-    `cases` = [
+    cases = [
       TestCaseWithMetadata{
         name = "map of records",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
                     testContext
                     testGraph
                     Term{
-                      `map` = {
-                        Term{literal = Literal{`string` = "person1"}} = Term{
-                          `record` = Record{
+                      map = {
+                        Term{literal = Literal{string = "person1"}} = Term{
+                          record = Record{
                             typeName = testTypePersonName,
                             fields = [
-                              Field{name = Name{"firstName"}, `term` = Term{literal = Literal{`string` = "Alice"}}},
-                              Field{name = Name{"lastName"}, `term` = Term{literal = Literal{`string` = "Smith"}}},
-                              Field{name = Name{"age"}, `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 25:int32}}}}]}}}}),
-            expected = λ`_`.`type`
+                              Field{name = Name{"firstName"}, term = Term{literal = Literal{string = "Alice"}}},
+                              Field{name = Name{"lastName"}, term = Term{literal = Literal{string = "Smith"}}},
+                              Field{name = Name{"age"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 25:int32}}}}]}}}}),
+            expected = λ_. `type`
                   Type{
-                    `map` = MapType{
+                    map = MapType{
                       keys = Type{
                         literal = LiteralType{
                           `string`}},
@@ -911,27 +911,27 @@ term mapsWithComplexTypesTests =
         name = "map of lists",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
                     testContext
                     testGraph
                     Term{
-                      `map` = {
-                        Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}} = Term{`list` = [Term{literal = Literal{`string` = "a"}}, Term{literal = Literal{`string` = "b"}}]},
-                        Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}} = Term{`list` = [Term{literal = Literal{`string` = "c"}}, Term{literal = Literal{`string` = "d"}}]}}}),
-            expected = λ`_`.`type`
+                      map = {
+                        Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{list = [Term{literal = Literal{string = "a"}}, Term{literal = Literal{string = "b"}}]},
+                        Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}} = Term{list = [Term{literal = Literal{string = "c"}}, Term{literal = Literal{string = "d"}}]}}}),
+            expected = λ_. `type`
                   Type{
-                    `map` = MapType{
+                    map = MapType{
                       keys = Type{
                         literal = LiteralType{
                           integer = IntegerType{
                             `int32`}}},
                       values = Type{
-                        `list` = Type{
+                        list = Type{
                           literal = LiteralType{
                             `string`}}}}}}},
         description = none,
@@ -941,23 +941,23 @@ term mapsWithComplexTypesTests =
         name = "map of tuples",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
                     testContext
                     testGraph
                     Term{
-                      `map` = {
-                        Term{literal = Literal{`string` = "coords"}} = Term{
+                      map = {
+                        Term{literal = Literal{string = "coords"}} = Term{
                           pair = (
-                              Term{literal = Literal{integer = IntegerValue{`int32` = 10:int32}}},
-                              Term{literal = Literal{integer = IntegerValue{`int32` = 20:int32}}})}}}),
-            expected = λ`_`.`type`
+                              Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}},
+                              Term{literal = Literal{integer = IntegerValue{int32 = 20:int32}}})}}}),
+            expected = λ_. `type`
                   Type{
-                    `map` = MapType{
+                    map = MapType{
                       keys = Type{
                         literal = LiteralType{
                           `string`}},
@@ -980,33 +980,33 @@ term setsTests =
     name = "Sets",
     description = none,
     subgroups = [monomorphicSetsTests, polymorphicSetsTests, setsInComplexContextsTests, nestedSetsTests, setsWithComplexTypesTests],
-    `cases` = []}
+    cases = []}
 
 term monomorphicSetsTests =
   TestGroup{
     name = "Monomorphic sets",
     description = none,
     subgroups = [],
-    `cases` = [
+    cases = [
       TestCaseWithMetadata{
         name = "empty set",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
                     testContext
                     testGraph
-                    Term{`set` = {}}),
-            expected = λ`_`.`type`
+                    Term{set = {}}),
+            expected = λ_. `type`
                   Type{
-                    `forall` = ForallType{
+                    forall = ForallType{
                       parameter = Name{"t0"},
                       body = Type{
-                        `set` = Type{
+                        set = Type{
                           variable = Name{"t0"}}}}}}},
         description = none,
         tags = [],
@@ -1015,22 +1015,22 @@ term monomorphicSetsTests =
         name = "int set",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
                     testContext
                     testGraph
                     Term{
-                      `set` = {
-                        Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                        Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                        Term{literal = Literal{integer = IntegerValue{`int32` = 3:int32}}}}}),
-            expected = λ`_`.`type`
+                      set = {
+                        Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                        Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                        Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}}}),
+            expected = λ_. `type`
                   Type{
-                    `set` = Type{
+                    set = Type{
                       literal = LiteralType{
                         integer = IntegerType{
                           `int32`}}}}}},
@@ -1041,22 +1041,22 @@ term monomorphicSetsTests =
         name = "string set",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
                     testContext
                     testGraph
                     Term{
-                      `set` = {
-                        Term{literal = Literal{`string` = "apple"}},
-                        Term{literal = Literal{`string` = "banana"}},
-                        Term{literal = Literal{`string` = "cherry"}}}}),
-            expected = λ`_`.`type`
+                      set = {
+                        Term{literal = Literal{string = "apple"}},
+                        Term{literal = Literal{string = "banana"}},
+                        Term{literal = Literal{string = "cherry"}}}}),
+            expected = λ_. `type`
                   Type{
-                    `set` = Type{
+                    set = Type{
                       literal = LiteralType{
                         `string`}}}}},
         description = none,
@@ -1066,20 +1066,20 @@ term monomorphicSetsTests =
         name = "single element set",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
                     testContext
                     testGraph
                     Term{
-                      `set` = {
-                        Term{literal = Literal{`boolean` = true}}}}),
-            expected = λ`_`.`type`
+                      set = {
+                        Term{literal = Literal{boolean = true}}}}),
+            expected = λ_. `type`
                   Type{
-                    `set` = Type{
+                    set = Type{
                       literal = LiteralType{
                         `boolean`}}}}},
         description = none,
@@ -1091,14 +1091,14 @@ term polymorphicSetsTests =
     name = "Polymorphic sets",
     description = none,
     subgroups = [],
-    `cases` = [
+    cases = [
       TestCaseWithMetadata{
         name = "set from lambda",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
@@ -1109,18 +1109,18 @@ term polymorphicSetsTests =
                         parameter = Name{"x"},
                         domain = none,
                         body = Term{
-                          `set` = {
+                          set = {
                             Term{variable = Name{"x"}}}}}}),
-            expected = λ`_`.`type`
+            expected = λ_. `type`
                   Type{
-                    `forall` = ForallType{
+                    forall = ForallType{
                       parameter = Name{"t0"},
                       body = Type{
                         function = FunctionType{
                           domain = Type{
                             variable = Name{"t0"}},
                           codomain = Type{
-                            `set` = Type{
+                            set = Type{
                               variable = Name{"t0"}}}}}}}}},
         description = none,
         tags = [],
@@ -1129,9 +1129,9 @@ term polymorphicSetsTests =
         name = "set with repeated variable",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
@@ -1142,18 +1142,18 @@ term polymorphicSetsTests =
                         parameter = Name{"x"},
                         domain = none,
                         body = Term{
-                          `set` = {
+                          set = {
                             Term{variable = Name{"x"}}}}}}),
-            expected = λ`_`.`type`
+            expected = λ_. `type`
                   Type{
-                    `forall` = ForallType{
+                    forall = ForallType{
                       parameter = Name{"t0"},
                       body = Type{
                         function = FunctionType{
                           domain = Type{
                             variable = Name{"t0"}},
                           codomain = Type{
-                            `set` = Type{
+                            set = Type{
                               variable = Name{"t0"}}}}}}}}},
         description = none,
         tags = [],
@@ -1162,9 +1162,9 @@ term polymorphicSetsTests =
         name = "set from two variables",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
@@ -1179,12 +1179,12 @@ term polymorphicSetsTests =
                             parameter = Name{"y"},
                             domain = none,
                             body = Term{
-                              `set` = {
+                              set = {
                                 Term{variable = Name{"x"}},
                                 Term{variable = Name{"y"}}}}}}}}),
-            expected = λ`_`.`type`
+            expected = λ_. `type`
                   Type{
-                    `forall` = ForallType{
+                    forall = ForallType{
                       parameter = Name{"t0"},
                       body = Type{
                         function = FunctionType{
@@ -1195,7 +1195,7 @@ term polymorphicSetsTests =
                               domain = Type{
                                 variable = Name{"t0"}},
                               codomain = Type{
-                                `set` = Type{
+                                set = Type{
                                   variable = Name{"t0"}}}}}}}}}}},
         description = none,
         tags = [],
@@ -1206,14 +1206,14 @@ term setsInComplexContextsTests =
     name = "Sets in complex contexts",
     description = none,
     subgroups = [],
-    `cases` = [
+    cases = [
       TestCaseWithMetadata{
         name = "set in tuple",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
@@ -1222,15 +1222,15 @@ term setsInComplexContextsTests =
                     Term{
                       pair = (
                           Term{
-                            `set` = {
-                              Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                              Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}}}},
-                          Term{literal = Literal{`string` = "context"}})}),
-            expected = λ`_`.`type`
+                            set = {
+                              Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                              Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}},
+                          Term{literal = Literal{string = "context"}})}),
+            expected = λ_. `type`
                   Type{
                     pair = PairType{
                       first = Type{
-                        `set` = Type{
+                        set = Type{
                           literal = LiteralType{
                             integer = IntegerType{
                               `int32`}}}},
@@ -1244,30 +1244,30 @@ term setsInComplexContextsTests =
         name = "set in let binding",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
                     testContext
                     testGraph
                     Term{
-                      `let` = Let{
+                      let = Let{
                         bindings = [
                           Binding{
                             name = Name{"numbers"},
-                            `term` = Term{
-                              `set` = {
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 10:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 20:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 30:int32}}}}},
+                            term = Term{
+                              set = {
+                                Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}},
+                                Term{literal = Literal{integer = IntegerValue{int32 = 20:int32}}},
+                                Term{literal = Literal{integer = IntegerValue{int32 = 30:int32}}}}},
                             typeScheme = none}],
                         body = Term{
                           variable = Name{"numbers"}}}}),
-            expected = λ`_`.`type`
+            expected = λ_. `type`
                   Type{
-                    `set` = Type{
+                    set = Type{
                       literal = LiteralType{
                         integer = IntegerType{
                           `int32`}}}}}},
@@ -1280,27 +1280,27 @@ term nestedSetsTests =
     name = "Nested sets",
     description = none,
     subgroups = [],
-    `cases` = [
+    cases = [
       TestCaseWithMetadata{
         name = "set of lists",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
                     testContext
                     testGraph
                     Term{
-                      `set` = {
-                        Term{`list` = [Term{literal = Literal{`string` = "a"}}, Term{literal = Literal{`string` = "b"}}]},
-                        Term{`list` = [Term{literal = Literal{`string` = "c"}}, Term{literal = Literal{`string` = "d"}}]}}}),
-            expected = λ`_`.`type`
+                      set = {
+                        Term{list = [Term{literal = Literal{string = "a"}}, Term{literal = Literal{string = "b"}}]},
+                        Term{list = [Term{literal = Literal{string = "c"}}, Term{literal = Literal{string = "d"}}]}}}),
+            expected = λ_. `type`
                   Type{
-                    `set` = Type{
-                      `list` = Type{
+                    set = Type{
+                      list = Type{
                         literal = LiteralType{
                           `string`}}}}}},
         description = none,
@@ -1310,27 +1310,27 @@ term nestedSetsTests =
         name = "set of tuples",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
                     testContext
                     testGraph
                     Term{
-                      `set` = {
+                      set = {
                         Term{
                           pair = (
-                              Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                              Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}})},
+                              Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                              Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}})},
                         Term{
                           pair = (
-                              Term{literal = Literal{integer = IntegerValue{`int32` = 3:int32}}},
-                              Term{literal = Literal{integer = IntegerValue{`int32` = 4:int32}}})}}}),
-            expected = λ`_`.`type`
+                              Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}},
+                              Term{literal = Literal{integer = IntegerValue{int32 = 4:int32}}})}}}),
+            expected = λ_. `type`
                   Type{
-                    `set` = Type{
+                    set = Type{
                       pair = PairType{
                         first = Type{
                           literal = LiteralType{
@@ -1347,21 +1347,21 @@ term nestedSetsTests =
         name = "set of sets",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
                     testContext
                     testGraph
                     Term{
-                      `set` = {
-                        Term{`set` = {Term{literal = Literal{`string` = "nested"}}}}}}),
-            expected = λ`_`.`type`
+                      set = {
+                        Term{set = {Term{literal = Literal{string = "nested"}}}}}}),
+            expected = λ_. `type`
                   Type{
-                    `set` = Type{
-                      `set` = Type{
+                    set = Type{
+                      set = Type{
                         literal = LiteralType{
                           `string`}}}}}},
         description = none,
@@ -1373,31 +1373,31 @@ term setsWithComplexTypesTests =
     name = "Sets with complex types",
     description = none,
     subgroups = [],
-    `cases` = [
+    cases = [
       TestCaseWithMetadata{
         name = "set of records",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
                     testContext
                     testGraph
                     Term{
-                      `set` = {
+                      set = {
                         Term{
-                          `record` = Record{
+                          record = Record{
                             typeName = testTypePersonName,
                             fields = [
-                              Field{name = Name{"firstName"}, `term` = Term{literal = Literal{`string` = "Alice"}}},
-                              Field{name = Name{"lastName"}, `term` = Term{literal = Literal{`string` = "Smith"}}},
-                              Field{name = Name{"age"}, `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 30:int32}}}}]}}}}),
-            expected = λ`_`.`type`
+                              Field{name = Name{"firstName"}, term = Term{literal = Literal{string = "Alice"}}},
+                              Field{name = Name{"lastName"}, term = Term{literal = Literal{string = "Smith"}}},
+                              Field{name = Name{"age"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 30:int32}}}}]}}}}),
+            expected = λ_. `type`
                   Type{
-                    `set` = Type{
+                    set = Type{
                       variable = testTypePersonName}}}},
         description = none,
         tags = [],
@@ -1406,22 +1406,22 @@ term setsWithComplexTypesTests =
         name = "set of optionals",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
                     testContext
                     testGraph
                     Term{
-                      `set` = {
-                        Term{`optional` = none},
-                        Term{`optional` = given(Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}})}}}),
-            expected = λ`_`.`type`
+                      set = {
+                        Term{optional = none},
+                        Term{optional = given(Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}})}}}),
+            expected = λ_. `type`
                   Type{
-                    `set` = Type{
-                      `optional` = Type{
+                    set = Type{
+                      optional = Type{
                         literal = LiteralType{
                           integer = IntegerType{
                             `int32`}}}}}}},
@@ -1432,23 +1432,23 @@ term setsWithComplexTypesTests =
         name = "set of maps",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
                     testContext
                     testGraph
                     Term{
-                      `set` = {
+                      set = {
                         Term{
-                          `map` = {
-                            Term{literal = Literal{`string` = "key"}} = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}}}}}}),
-            expected = λ`_`.`type`
+                          map = {
+                            Term{literal = Literal{string = "key"}} = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}}}}),
+            expected = λ_. `type`
                   Type{
-                    `set` = Type{
-                      `map` = MapType{
+                    set = Type{
+                      map = MapType{
                         keys = Type{
                           literal = LiteralType{
                             `string`}},

@@ -96,15 +96,13 @@
 #                    ^ source.hydra
 #                     ^ source.hydra
 #                      ^^ source.hydra
->        `cases` = [
+>        cases = [
 #^^^^^^^^ source.hydra
-#        ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#         ^^^^^ source.hydra variable.other.escaped.hydra
-#              ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#        ^^^^^ source.hydra variable.other.member.hydra
+#             ^ source.hydra
+#              ^ source.hydra keyword.operator.equals.hydra
 #               ^ source.hydra
-#                ^ source.hydra keyword.operator.equals.hydra
-#                 ^ source.hydra
-#                  ^ source.hydra
+#                ^ source.hydra
 >          TestCaseWithMetadata{
 #^^^^^^^^^^ source.hydra
 #          ^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
@@ -135,21 +133,21 @@
 #                         ^ source.hydra
 #                          ^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                           ^ source.hydra punctuation.definition.fields.begin.hydra
->                actual = λ`_`.(λs.s)
+>                actual = λ_. (λs. s)
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^ source.hydra variable.other.member.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra keyword.operator.equals.hydra
 #                        ^ source.hydra
 #                         ^ source.hydra storage.type.function.lambda.hydra
-#                          ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                           ^ source.hydra variable.other.escaped.hydra
-#                            ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                             ^ source.hydra punctuation.separator.binder.hydra
-#                              ^ source.hydra
-#                               ^ source.hydra storage.type.function.lambda.hydra
-#                                ^ source.hydra variable.parameter.hydra
-#                                 ^ source.hydra punctuation.separator.binder.hydra
+#                          ^ source.hydra variable.parameter.hydra
+#                           ^ source.hydra punctuation.separator.binder.hydra
+#                            ^ source.hydra
+#                             ^ source.hydra
+#                              ^ source.hydra storage.type.function.lambda.hydra
+#                               ^ source.hydra variable.parameter.hydra
+#                                ^ source.hydra punctuation.separator.binder.hydra
+#                                 ^ source.hydra
 #                                  ^ source.hydra variable.other.hydra
 #                                   ^ source.hydra
 >                      (binaryToBase64 (sha256 (encodeUtf8 ""))),
@@ -169,21 +167,21 @@
 #                                                             ^ source.hydra
 #                                                              ^ source.hydra
 #                                                               ^^ source.hydra
->                expected = λ`_`.(λs.s)
+>                expected = λ_. (λs. s)
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^ source.hydra variable.other.member.hydra
 #                        ^ source.hydra
 #                         ^ source.hydra keyword.operator.equals.hydra
 #                          ^ source.hydra
 #                           ^ source.hydra storage.type.function.lambda.hydra
-#                            ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                             ^ source.hydra variable.other.escaped.hydra
-#                              ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                               ^ source.hydra punctuation.separator.binder.hydra
-#                                ^ source.hydra
-#                                 ^ source.hydra storage.type.function.lambda.hydra
-#                                  ^ source.hydra variable.parameter.hydra
-#                                   ^ source.hydra punctuation.separator.binder.hydra
+#                            ^ source.hydra variable.parameter.hydra
+#                             ^ source.hydra punctuation.separator.binder.hydra
+#                              ^ source.hydra
+#                               ^ source.hydra
+#                                ^ source.hydra storage.type.function.lambda.hydra
+#                                 ^ source.hydra variable.parameter.hydra
+#                                  ^ source.hydra punctuation.separator.binder.hydra
+#                                   ^ source.hydra
 #                                    ^ source.hydra variable.other.hydra
 #                                     ^ source.hydra
 >                      "47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU="}},
@@ -257,21 +255,21 @@
 #                         ^ source.hydra
 #                          ^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                           ^ source.hydra punctuation.definition.fields.begin.hydra
->                actual = λ`_`.(λs.s)
+>                actual = λ_. (λs. s)
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^ source.hydra variable.other.member.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra keyword.operator.equals.hydra
 #                        ^ source.hydra
 #                         ^ source.hydra storage.type.function.lambda.hydra
-#                          ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                           ^ source.hydra variable.other.escaped.hydra
-#                            ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                             ^ source.hydra punctuation.separator.binder.hydra
-#                              ^ source.hydra
-#                               ^ source.hydra storage.type.function.lambda.hydra
-#                                ^ source.hydra variable.parameter.hydra
-#                                 ^ source.hydra punctuation.separator.binder.hydra
+#                          ^ source.hydra variable.parameter.hydra
+#                           ^ source.hydra punctuation.separator.binder.hydra
+#                            ^ source.hydra
+#                             ^ source.hydra
+#                              ^ source.hydra storage.type.function.lambda.hydra
+#                               ^ source.hydra variable.parameter.hydra
+#                                ^ source.hydra punctuation.separator.binder.hydra
+#                                 ^ source.hydra
 #                                  ^ source.hydra variable.other.hydra
 #                                   ^ source.hydra
 >                      (binaryToBase64
@@ -293,21 +291,21 @@
 #                                                  ^ source.hydra
 #                                                   ^ source.hydra
 #                                                    ^^ source.hydra
->                expected = λ`_`.(λs.s)
+>                expected = λ_. (λs. s)
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^ source.hydra variable.other.member.hydra
 #                        ^ source.hydra
 #                         ^ source.hydra keyword.operator.equals.hydra
 #                          ^ source.hydra
 #                           ^ source.hydra storage.type.function.lambda.hydra
-#                            ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                             ^ source.hydra variable.other.escaped.hydra
-#                              ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                               ^ source.hydra punctuation.separator.binder.hydra
-#                                ^ source.hydra
-#                                 ^ source.hydra storage.type.function.lambda.hydra
-#                                  ^ source.hydra variable.parameter.hydra
-#                                   ^ source.hydra punctuation.separator.binder.hydra
+#                            ^ source.hydra variable.parameter.hydra
+#                             ^ source.hydra punctuation.separator.binder.hydra
+#                              ^ source.hydra
+#                               ^ source.hydra
+#                                ^ source.hydra storage.type.function.lambda.hydra
+#                                 ^ source.hydra variable.parameter.hydra
+#                                  ^ source.hydra punctuation.separator.binder.hydra
+#                                   ^ source.hydra
 #                                    ^ source.hydra variable.other.hydra
 #                                     ^ source.hydra
 >                      "ungWv48Bz+pBQUDeXa4iI7ADYaOWF3qctBD/YfIAFa0="}},
@@ -413,15 +411,13 @@
 #                        ^ source.hydra
 #                         ^ source.hydra
 #                          ^^ source.hydra
->            `cases` = [
+>            cases = [
 #^^^^^^^^^^^^ source.hydra
-#            ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#             ^^^^^ source.hydra variable.other.escaped.hydra
-#                  ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#            ^^^^^ source.hydra variable.other.member.hydra
+#                 ^ source.hydra
+#                  ^ source.hydra keyword.operator.equals.hydra
 #                   ^ source.hydra
-#                    ^ source.hydra keyword.operator.equals.hydra
-#                     ^ source.hydra
-#                      ^ source.hydra
+#                    ^ source.hydra
 >              TestCaseWithMetadata{
 #^^^^^^^^^^^^^^ source.hydra
 #              ^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
@@ -452,21 +448,21 @@
 #                             ^ source.hydra
 #                              ^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                               ^ source.hydra punctuation.definition.fields.begin.hydra
->                    actual = λ`_`.(λs.s) (sha256Hex (encodeUtf8 "")),
+>                    actual = λ_. (λs. s) (sha256Hex (encodeUtf8 "")),
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^ source.hydra variable.other.member.hydra
 #                          ^ source.hydra
 #                           ^ source.hydra keyword.operator.equals.hydra
 #                            ^ source.hydra
 #                             ^ source.hydra storage.type.function.lambda.hydra
-#                              ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                               ^ source.hydra variable.other.escaped.hydra
-#                                ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                                 ^ source.hydra punctuation.separator.binder.hydra
-#                                  ^ source.hydra
-#                                   ^ source.hydra storage.type.function.lambda.hydra
-#                                    ^ source.hydra variable.parameter.hydra
-#                                     ^ source.hydra punctuation.separator.binder.hydra
+#                              ^ source.hydra variable.parameter.hydra
+#                               ^ source.hydra punctuation.separator.binder.hydra
+#                                ^ source.hydra
+#                                 ^ source.hydra
+#                                  ^ source.hydra storage.type.function.lambda.hydra
+#                                   ^ source.hydra variable.parameter.hydra
+#                                    ^ source.hydra punctuation.separator.binder.hydra
+#                                     ^ source.hydra
 #                                      ^ source.hydra variable.other.hydra
 #                                       ^ source.hydra
 #                                        ^ source.hydra
@@ -481,21 +477,21 @@
 #                                                                  ^ source.hydra
 #                                                                   ^ source.hydra
 #                                                                    ^^ source.hydra
->                    expected = λ`_`.(λs.s)
+>                    expected = λ_. (λs. s)
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^ source.hydra variable.other.member.hydra
 #                            ^ source.hydra
 #                             ^ source.hydra keyword.operator.equals.hydra
 #                              ^ source.hydra
 #                               ^ source.hydra storage.type.function.lambda.hydra
-#                                ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                                 ^ source.hydra variable.other.escaped.hydra
-#                                  ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                                   ^ source.hydra punctuation.separator.binder.hydra
-#                                    ^ source.hydra
-#                                     ^ source.hydra storage.type.function.lambda.hydra
-#                                      ^ source.hydra variable.parameter.hydra
-#                                       ^ source.hydra punctuation.separator.binder.hydra
+#                                ^ source.hydra variable.parameter.hydra
+#                                 ^ source.hydra punctuation.separator.binder.hydra
+#                                  ^ source.hydra
+#                                   ^ source.hydra
+#                                    ^ source.hydra storage.type.function.lambda.hydra
+#                                     ^ source.hydra variable.parameter.hydra
+#                                      ^ source.hydra punctuation.separator.binder.hydra
+#                                       ^ source.hydra
 #                                        ^ source.hydra variable.other.hydra
 #                                         ^ source.hydra
 >                          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}},
@@ -569,21 +565,21 @@
 #                             ^ source.hydra
 #                              ^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                               ^ source.hydra punctuation.definition.fields.begin.hydra
->                    actual = λ`_`.(λs.s) (sha256Hex (encodeUtf8 "abc")),
+>                    actual = λ_. (λs. s) (sha256Hex (encodeUtf8 "abc")),
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^ source.hydra variable.other.member.hydra
 #                          ^ source.hydra
 #                           ^ source.hydra keyword.operator.equals.hydra
 #                            ^ source.hydra
 #                             ^ source.hydra storage.type.function.lambda.hydra
-#                              ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                               ^ source.hydra variable.other.escaped.hydra
-#                                ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                                 ^ source.hydra punctuation.separator.binder.hydra
-#                                  ^ source.hydra
-#                                   ^ source.hydra storage.type.function.lambda.hydra
-#                                    ^ source.hydra variable.parameter.hydra
-#                                     ^ source.hydra punctuation.separator.binder.hydra
+#                              ^ source.hydra variable.parameter.hydra
+#                               ^ source.hydra punctuation.separator.binder.hydra
+#                                ^ source.hydra
+#                                 ^ source.hydra
+#                                  ^ source.hydra storage.type.function.lambda.hydra
+#                                   ^ source.hydra variable.parameter.hydra
+#                                    ^ source.hydra punctuation.separator.binder.hydra
+#                                     ^ source.hydra
 #                                      ^ source.hydra variable.other.hydra
 #                                       ^ source.hydra
 #                                        ^ source.hydra
@@ -599,21 +595,21 @@
 #                                                                     ^ source.hydra
 #                                                                      ^ source.hydra
 #                                                                       ^^ source.hydra
->                    expected = λ`_`.(λs.s)
+>                    expected = λ_. (λs. s)
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^ source.hydra variable.other.member.hydra
 #                            ^ source.hydra
 #                             ^ source.hydra keyword.operator.equals.hydra
 #                              ^ source.hydra
 #                               ^ source.hydra storage.type.function.lambda.hydra
-#                                ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                                 ^ source.hydra variable.other.escaped.hydra
-#                                  ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                                   ^ source.hydra punctuation.separator.binder.hydra
-#                                    ^ source.hydra
-#                                     ^ source.hydra storage.type.function.lambda.hydra
-#                                      ^ source.hydra variable.parameter.hydra
-#                                       ^ source.hydra punctuation.separator.binder.hydra
+#                                ^ source.hydra variable.parameter.hydra
+#                                 ^ source.hydra punctuation.separator.binder.hydra
+#                                  ^ source.hydra
+#                                   ^ source.hydra
+#                                    ^ source.hydra storage.type.function.lambda.hydra
+#                                     ^ source.hydra variable.parameter.hydra
+#                                      ^ source.hydra punctuation.separator.binder.hydra
+#                                       ^ source.hydra
 #                                        ^ source.hydra variable.other.hydra
 #                                         ^ source.hydra
 >                          "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"}},
@@ -687,21 +683,21 @@
 #                             ^ source.hydra
 #                              ^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                               ^ source.hydra punctuation.definition.fields.begin.hydra
->                    actual = λ`_`.(λs.s)
+>                    actual = λ_. (λs. s)
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^ source.hydra variable.other.member.hydra
 #                          ^ source.hydra
 #                           ^ source.hydra keyword.operator.equals.hydra
 #                            ^ source.hydra
 #                             ^ source.hydra storage.type.function.lambda.hydra
-#                              ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                               ^ source.hydra variable.other.escaped.hydra
-#                                ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                                 ^ source.hydra punctuation.separator.binder.hydra
-#                                  ^ source.hydra
-#                                   ^ source.hydra storage.type.function.lambda.hydra
-#                                    ^ source.hydra variable.parameter.hydra
-#                                     ^ source.hydra punctuation.separator.binder.hydra
+#                              ^ source.hydra variable.parameter.hydra
+#                               ^ source.hydra punctuation.separator.binder.hydra
+#                                ^ source.hydra
+#                                 ^ source.hydra
+#                                  ^ source.hydra storage.type.function.lambda.hydra
+#                                   ^ source.hydra variable.parameter.hydra
+#                                    ^ source.hydra punctuation.separator.binder.hydra
+#                                     ^ source.hydra
 #                                      ^ source.hydra variable.other.hydra
 #                                       ^ source.hydra
 >                          (sha256Hex
@@ -720,21 +716,21 @@
 #                                                                                                                     ^ source.hydra
 #                                                                                                                      ^ source.hydra
 #                                                                                                                       ^^ source.hydra
->                    expected = λ`_`.(λs.s)
+>                    expected = λ_. (λs. s)
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^ source.hydra variable.other.member.hydra
 #                            ^ source.hydra
 #                             ^ source.hydra keyword.operator.equals.hydra
 #                              ^ source.hydra
 #                               ^ source.hydra storage.type.function.lambda.hydra
-#                                ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                                 ^ source.hydra variable.other.escaped.hydra
-#                                  ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                                   ^ source.hydra punctuation.separator.binder.hydra
-#                                    ^ source.hydra
-#                                     ^ source.hydra storage.type.function.lambda.hydra
-#                                      ^ source.hydra variable.parameter.hydra
-#                                       ^ source.hydra punctuation.separator.binder.hydra
+#                                ^ source.hydra variable.parameter.hydra
+#                                 ^ source.hydra punctuation.separator.binder.hydra
+#                                  ^ source.hydra
+#                                   ^ source.hydra
+#                                    ^ source.hydra storage.type.function.lambda.hydra
+#                                     ^ source.hydra variable.parameter.hydra
+#                                      ^ source.hydra punctuation.separator.binder.hydra
+#                                       ^ source.hydra
 #                                        ^ source.hydra variable.other.hydra
 #                                         ^ source.hydra
 >                          "d51712a8d1852b5acf942c19caddf168f80120d2f3a72c2d917227fd37f22788"}},
@@ -811,15 +807,13 @@
 #                        ^ source.hydra
 #                         ^ source.hydra
 #                          ^^ source.hydra
->            `cases` = [
+>            cases = [
 #^^^^^^^^^^^^ source.hydra
-#            ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#             ^^^^^ source.hydra variable.other.escaped.hydra
-#                  ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#            ^^^^^ source.hydra variable.other.member.hydra
+#                 ^ source.hydra
+#                  ^ source.hydra keyword.operator.equals.hydra
 #                   ^ source.hydra
-#                    ^ source.hydra keyword.operator.equals.hydra
-#                     ^ source.hydra
-#                      ^ source.hydra
+#                    ^ source.hydra
 >              TestCaseWithMetadata{
 #^^^^^^^^^^^^^^ source.hydra
 #              ^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
@@ -850,21 +844,21 @@
 #                             ^ source.hydra
 #                              ^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                               ^ source.hydra punctuation.definition.fields.begin.hydra
->                    actual = λ`_`.(λs.s)
+>                    actual = λ_. (λs. s)
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^ source.hydra variable.other.member.hydra
 #                          ^ source.hydra
 #                           ^ source.hydra keyword.operator.equals.hydra
 #                            ^ source.hydra
 #                             ^ source.hydra storage.type.function.lambda.hydra
-#                              ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                               ^ source.hydra variable.other.escaped.hydra
-#                                ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                                 ^ source.hydra punctuation.separator.binder.hydra
-#                                  ^ source.hydra
-#                                   ^ source.hydra storage.type.function.lambda.hydra
-#                                    ^ source.hydra variable.parameter.hydra
-#                                     ^ source.hydra punctuation.separator.binder.hydra
+#                              ^ source.hydra variable.parameter.hydra
+#                               ^ source.hydra punctuation.separator.binder.hydra
+#                                ^ source.hydra
+#                                 ^ source.hydra
+#                                  ^ source.hydra storage.type.function.lambda.hydra
+#                                   ^ source.hydra variable.parameter.hydra
+#                                    ^ source.hydra punctuation.separator.binder.hydra
+#                                     ^ source.hydra
 #                                      ^ source.hydra variable.other.hydra
 #                                       ^ source.hydra
 >                          (sha256Hex
@@ -883,21 +877,21 @@
 #                                                                                       ^ source.hydra
 #                                                                                        ^ source.hydra
 #                                                                                         ^^ source.hydra
->                    expected = λ`_`.(λs.s)
+>                    expected = λ_. (λs. s)
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^ source.hydra variable.other.member.hydra
 #                            ^ source.hydra
 #                             ^ source.hydra keyword.operator.equals.hydra
 #                              ^ source.hydra
 #                               ^ source.hydra storage.type.function.lambda.hydra
-#                                ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                                 ^ source.hydra variable.other.escaped.hydra
-#                                  ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                                   ^ source.hydra punctuation.separator.binder.hydra
-#                                    ^ source.hydra
-#                                     ^ source.hydra storage.type.function.lambda.hydra
-#                                      ^ source.hydra variable.parameter.hydra
-#                                       ^ source.hydra punctuation.separator.binder.hydra
+#                                ^ source.hydra variable.parameter.hydra
+#                                 ^ source.hydra punctuation.separator.binder.hydra
+#                                  ^ source.hydra
+#                                   ^ source.hydra
+#                                    ^ source.hydra storage.type.function.lambda.hydra
+#                                     ^ source.hydra variable.parameter.hydra
+#                                      ^ source.hydra punctuation.separator.binder.hydra
+#                                       ^ source.hydra
 #                                        ^ source.hydra variable.other.hydra
 #                                         ^ source.hydra
 >                          "9f4390f8d30c2dd92ec9f095b65e2b9ae9b0a925a5258e241c9f1e910f734318"}},
@@ -971,21 +965,21 @@
 #                             ^ source.hydra
 #                              ^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                               ^ source.hydra punctuation.definition.fields.begin.hydra
->                    actual = λ`_`.(λs.s)
+>                    actual = λ_. (λs. s)
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^ source.hydra variable.other.member.hydra
 #                          ^ source.hydra
 #                           ^ source.hydra keyword.operator.equals.hydra
 #                            ^ source.hydra
 #                             ^ source.hydra storage.type.function.lambda.hydra
-#                              ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                               ^ source.hydra variable.other.escaped.hydra
-#                                ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                                 ^ source.hydra punctuation.separator.binder.hydra
-#                                  ^ source.hydra
-#                                   ^ source.hydra storage.type.function.lambda.hydra
-#                                    ^ source.hydra variable.parameter.hydra
-#                                     ^ source.hydra punctuation.separator.binder.hydra
+#                              ^ source.hydra variable.parameter.hydra
+#                               ^ source.hydra punctuation.separator.binder.hydra
+#                                ^ source.hydra
+#                                 ^ source.hydra
+#                                  ^ source.hydra storage.type.function.lambda.hydra
+#                                   ^ source.hydra variable.parameter.hydra
+#                                    ^ source.hydra punctuation.separator.binder.hydra
+#                                     ^ source.hydra
 #                                      ^ source.hydra variable.other.hydra
 #                                       ^ source.hydra
 >                          (sha256Hex
@@ -1004,21 +998,21 @@
 #                                                                                        ^ source.hydra
 #                                                                                         ^ source.hydra
 #                                                                                          ^^ source.hydra
->                    expected = λ`_`.(λs.s)
+>                    expected = λ_. (λs. s)
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^ source.hydra variable.other.member.hydra
 #                            ^ source.hydra
 #                             ^ source.hydra keyword.operator.equals.hydra
 #                              ^ source.hydra
 #                               ^ source.hydra storage.type.function.lambda.hydra
-#                                ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                                 ^ source.hydra variable.other.escaped.hydra
-#                                  ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                                   ^ source.hydra punctuation.separator.binder.hydra
-#                                    ^ source.hydra
-#                                     ^ source.hydra storage.type.function.lambda.hydra
-#                                      ^ source.hydra variable.parameter.hydra
-#                                       ^ source.hydra punctuation.separator.binder.hydra
+#                                ^ source.hydra variable.parameter.hydra
+#                                 ^ source.hydra punctuation.separator.binder.hydra
+#                                  ^ source.hydra
+#                                   ^ source.hydra
+#                                    ^ source.hydra storage.type.function.lambda.hydra
+#                                     ^ source.hydra variable.parameter.hydra
+#                                      ^ source.hydra punctuation.separator.binder.hydra
+#                                       ^ source.hydra
 #                                        ^ source.hydra variable.other.hydra
 #                                         ^ source.hydra
 >                          "b35439a4ac6f0948b6d6f9e3c6af0f5f590ce20f1bde7090ef7970686ec6738a"}},
@@ -1092,21 +1086,21 @@
 #                             ^ source.hydra
 #                              ^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                               ^ source.hydra punctuation.definition.fields.begin.hydra
->                    actual = λ`_`.(λs.s)
+>                    actual = λ_. (λs. s)
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^ source.hydra variable.other.member.hydra
 #                          ^ source.hydra
 #                           ^ source.hydra keyword.operator.equals.hydra
 #                            ^ source.hydra
 #                             ^ source.hydra storage.type.function.lambda.hydra
-#                              ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                               ^ source.hydra variable.other.escaped.hydra
-#                                ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                                 ^ source.hydra punctuation.separator.binder.hydra
-#                                  ^ source.hydra
-#                                   ^ source.hydra storage.type.function.lambda.hydra
-#                                    ^ source.hydra variable.parameter.hydra
-#                                     ^ source.hydra punctuation.separator.binder.hydra
+#                              ^ source.hydra variable.parameter.hydra
+#                               ^ source.hydra punctuation.separator.binder.hydra
+#                                ^ source.hydra
+#                                 ^ source.hydra
+#                                  ^ source.hydra storage.type.function.lambda.hydra
+#                                   ^ source.hydra variable.parameter.hydra
+#                                    ^ source.hydra punctuation.separator.binder.hydra
+#                                     ^ source.hydra
 #                                      ^ source.hydra variable.other.hydra
 #                                       ^ source.hydra
 >                          (sha256Hex
@@ -1125,21 +1119,21 @@
 #                                                                                               ^ source.hydra
 #                                                                                                ^ source.hydra
 #                                                                                                 ^^ source.hydra
->                    expected = λ`_`.(λs.s)
+>                    expected = λ_. (λs. s)
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^ source.hydra variable.other.member.hydra
 #                            ^ source.hydra
 #                             ^ source.hydra keyword.operator.equals.hydra
 #                              ^ source.hydra
 #                               ^ source.hydra storage.type.function.lambda.hydra
-#                                ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                                 ^ source.hydra variable.other.escaped.hydra
-#                                  ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                                   ^ source.hydra punctuation.separator.binder.hydra
-#                                    ^ source.hydra
-#                                     ^ source.hydra storage.type.function.lambda.hydra
-#                                      ^ source.hydra variable.parameter.hydra
-#                                       ^ source.hydra punctuation.separator.binder.hydra
+#                                ^ source.hydra variable.parameter.hydra
+#                                 ^ source.hydra punctuation.separator.binder.hydra
+#                                  ^ source.hydra
+#                                   ^ source.hydra
+#                                    ^ source.hydra storage.type.function.lambda.hydra
+#                                     ^ source.hydra variable.parameter.hydra
+#                                      ^ source.hydra punctuation.separator.binder.hydra
+#                                       ^ source.hydra
 #                                        ^ source.hydra variable.other.hydra
 #                                         ^ source.hydra
 >                          "7d3e74a05d7db15bce4ad9ec0658ea98e3f06eeecf16b4c6fff2da457ddc2f34"}},
@@ -1213,21 +1207,21 @@
 #                             ^ source.hydra
 #                              ^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                               ^ source.hydra punctuation.definition.fields.begin.hydra
->                    actual = λ`_`.(λs.s)
+>                    actual = λ_. (λs. s)
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^ source.hydra variable.other.member.hydra
 #                          ^ source.hydra
 #                           ^ source.hydra keyword.operator.equals.hydra
 #                            ^ source.hydra
 #                             ^ source.hydra storage.type.function.lambda.hydra
-#                              ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                               ^ source.hydra variable.other.escaped.hydra
-#                                ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                                 ^ source.hydra punctuation.separator.binder.hydra
-#                                  ^ source.hydra
-#                                   ^ source.hydra storage.type.function.lambda.hydra
-#                                    ^ source.hydra variable.parameter.hydra
-#                                     ^ source.hydra punctuation.separator.binder.hydra
+#                              ^ source.hydra variable.parameter.hydra
+#                               ^ source.hydra punctuation.separator.binder.hydra
+#                                ^ source.hydra
+#                                 ^ source.hydra
+#                                  ^ source.hydra storage.type.function.lambda.hydra
+#                                   ^ source.hydra variable.parameter.hydra
+#                                    ^ source.hydra punctuation.separator.binder.hydra
+#                                     ^ source.hydra
 #                                      ^ source.hydra variable.other.hydra
 #                                       ^ source.hydra
 >                          (sha256Hex
@@ -1246,21 +1240,21 @@
 #                                                                                                ^ source.hydra
 #                                                                                                 ^ source.hydra
 #                                                                                                  ^^ source.hydra
->                    expected = λ`_`.(λs.s)
+>                    expected = λ_. (λs. s)
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^ source.hydra variable.other.member.hydra
 #                            ^ source.hydra
 #                             ^ source.hydra keyword.operator.equals.hydra
 #                              ^ source.hydra
 #                               ^ source.hydra storage.type.function.lambda.hydra
-#                                ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                                 ^ source.hydra variable.other.escaped.hydra
-#                                  ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                                   ^ source.hydra punctuation.separator.binder.hydra
-#                                    ^ source.hydra
-#                                     ^ source.hydra storage.type.function.lambda.hydra
-#                                      ^ source.hydra variable.parameter.hydra
-#                                       ^ source.hydra punctuation.separator.binder.hydra
+#                                ^ source.hydra variable.parameter.hydra
+#                                 ^ source.hydra punctuation.separator.binder.hydra
+#                                  ^ source.hydra
+#                                   ^ source.hydra
+#                                    ^ source.hydra storage.type.function.lambda.hydra
+#                                     ^ source.hydra variable.parameter.hydra
+#                                      ^ source.hydra punctuation.separator.binder.hydra
+#                                       ^ source.hydra
 #                                        ^ source.hydra variable.other.hydra
 #                                         ^ source.hydra
 >                          "ffe054fe7ae0cb6dc65c3af9b61d5209f439851db43d0ba5997337df154668eb"}},
@@ -1307,27 +1301,23 @@
 #                                                                                                           ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                            ^ source.hydra
 #                                                                                                             ^^ source.hydra
->        `cases` = []}],
+>        cases = []}],
 #^^^^^^^^ source.hydra
-#        ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#         ^^^^^ source.hydra variable.other.escaped.hydra
-#              ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#               ^ source.hydra
-#                ^ source.hydra keyword.operator.equals.hydra
-#                 ^ source.hydra
-#                  ^ source.hydra
-#                   ^ source.hydra
-#                    ^ source.hydra punctuation.definition.fields.end.hydra
-#                     ^ source.hydra
-#                      ^^ source.hydra
->    `cases` = []}
-#^^^^ source.hydra
-#    ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#     ^^^^^ source.hydra variable.other.escaped.hydra
-#          ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#           ^ source.hydra
-#            ^ source.hydra keyword.operator.equals.hydra
+#        ^^^^^ source.hydra variable.other.member.hydra
 #             ^ source.hydra
-#              ^ source.hydra
+#              ^ source.hydra keyword.operator.equals.hydra
 #               ^ source.hydra
-#                ^ source.hydra punctuation.definition.fields.end.hydra
+#                ^ source.hydra
+#                 ^ source.hydra
+#                  ^ source.hydra punctuation.definition.fields.end.hydra
+#                   ^ source.hydra
+#                    ^^ source.hydra
+>    cases = []}
+#^^^^ source.hydra
+#    ^^^^^ source.hydra variable.other.member.hydra
+#         ^ source.hydra
+#          ^ source.hydra keyword.operator.equals.hydra
+#           ^ source.hydra
+#            ^ source.hydra
+#             ^ source.hydra
+#              ^ source.hydra punctuation.definition.fields.end.hydra

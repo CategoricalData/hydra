@@ -40,7 +40,7 @@ import hydra.core.strip
 import hydra.core.typing
 
 ## Build a schema map (Name -> Type) from a graph's schema types
-term buildSchemaMap = λg.maps.map (λts.deannotateType (TypeScheme[body] ts)) (Graph[schemaTypes] g)
+term buildSchemaMap = λg. maps.map (λts. deannotateType (TypeScheme[body] ts)) (Graph[schemaTypes] g)
 
 ## Decode a single module from a JSON value
 term decodeModuleFromJson =
@@ -49,25 +49,25 @@ term decodeModuleFromJson =
     let schemaMap := buildSchemaMap graph in
     let modType := Type{variable = Name{"hydra.core.packaging.Module"}} in
     eithers.either
-      (λerr.left(Error{other = wrap(OtherError){err}}))
-      (λ`term`.eithers.either
-          (λdecErr.left(Error{decoding = decErr}))
-          (λmod.right(mod))
+      (λerr. left(Error{other = wrap(OtherError){err}}))
+      (λ`term`. eithers.either
+          (λdecErr. left(Error{decoding = decErr}))
+          (λmod. right(mod))
           (decode.packaging.module graph `term`))
       (fromJson schemaMap false Name{"hydra.core.packaging.Module"} modType jsonVal)
 
 ## Escape unescaped control characters inside JSON string literals
 term escapeControlCharsInJson =
   λinput.
-    let hexDigit := λn.ifElse (lt n 10:int32) (math.add 48:int32 n) (math.add 97:int32 (math.sub n 10:int32)) in
-    let escapeToUnicode := λb.[
+    let hexDigit := λn. ifElse (lt n 10:int32) (math.add 48:int32 n) (math.add 97:int32 (math.sub n 10:int32)) in
+    let escapeToUnicode := λb. [
           92:int32,
           117:int32,
           48:int32,
           48:int32,
           hexDigit (optionals.withDefault 0:int32 (math.div b 16:int32)),
           hexDigit (optionals.withDefault 0:int32 (math.mod b 16:int32))] in
-    let go := λinStr, esc, bytes.optionals.match
+    let go := λinStr, esc, bytes. optionals.match
           (lists.uncons bytes)
           []
           (λuc.
@@ -96,12 +96,12 @@ term formatPrimitive =
       "  "
       (let typeParams := TermSignature[typeParameters] (PrimitiveDefinition[signature] (Primitive[definition] prim)) in
       let params := TermSignature[parameters] (PrimitiveDefinition[signature] (Primitive[definition] prim)) in
-      let varNames := lists.map (λtp.printBinderName (TypeParameter[name] tp)) typeParams in
-      let constraintClassName := λc.cases(TypeClassConstraint){simple = λn.Name[] n} c in
+      let varNames := lists.map (λtp. printBinderName (TypeParameter[name] tp)) typeParams in
+      let constraintClassName := λc. case TypeClassConstraint c {simple n = Name[] n} in
       let constraintsOf := λtp.
           let v := TypeParameter[name] tp
           in lists.map
-            (λc.strings.concat [constraintClassName c, " ", Name[] v])
+            (λc. strings.concat [constraintClassName c, " ", Name[] v])
             (lists.sortBy constraintClassName (TypeParameter[constraints] tp)) in
       let tc := lists.concat (lists.map constraintsOf typeParams) in
       let header := ifElse
@@ -113,10 +113,10 @@ term formatPrimitive =
               strings.join ", " varNames,
               ".",
               ifElse (lists.isEmpty tc) "" (strings.concat ["(", strings.join ", " tc, ") ⇒ "])]) in
-      let paramStr := λp.strings.concat
-            [Name[] (Parameter[name] p), ": ", ifElse (Parameter[isLazy] p) "lazy " "", `type` (Parameter[`type`] p)] in
+      let paramStr := λp. strings.concat
+            [Name[] (Parameter[name] p), ": ", ifElse (Parameter[isLazy] p) "lazy " "", `type` (Parameter[type] p)] in
       let resultStr := `type`
-          (Result[`type`]
+          (Result[type]
             (TermSignature[result] (PrimitiveDefinition[signature] (Primitive[definition] prim)))) in
       ifElse
         (lists.isEmpty params)
@@ -127,17 +127,17 @@ term formatPrimitive =
 term formatTermBinding =
   λbinding.
     let name := Name[] (Binding[name] binding) in
-    let typeStr := optionals.match (Binding[typeScheme] binding) "?" (λscheme.typeScheme scheme) in
+    let typeStr := optionals.match (Binding[typeScheme] binding) "?" (λscheme. typeScheme scheme) in
     strings.concat2 (strings.concat2 (strings.concat2 "  " name) " : ") typeStr
 
 ## Format a type binding for the lexicon
 term formatTypeBinding =
-  λgraph, binding.eithers.bind
+  λgraph, binding. eithers.bind
       (eithers.bimap
-        (λ`_e`.Error{decoding = `_e`})
-        (λ`_a`.`_a`)
-        (decode.model.type graph (Binding[`term`] binding)))
-      (λtyp.right(strings.concat2
+        (λ`_e`. Error{decoding = `_e`})
+        (λ`_a`. `_a`)
+        (decode.model.type graph (Binding[term] binding)))
+      (λtyp. right(strings.concat2
           (strings.concat2 (strings.concat2 "  " (Name[] (Binding[name] binding))) " = ")
           (`type` typ)))
 
@@ -146,80 +146,78 @@ term generateCoderModules =
   λcodec, bsGraph, universeModules, typeModules, cx.
     let universe := maps.fromList
         (lists.map
-          (λm.(Module[name] m, m))
+          (λm. (Module[name] m, m))
           (lists.concat2 universeModules universeModules)) in
     let closureModules := moduleDepsTransitive universe universeModules in
     let schemaElements := lists.concat
         (lists.map
-          (λm.optionals.givens
+          (λm. optionals.givens
               (lists.map
-                (λd.cases(Definition){
-                    `type` = λtd.given((λname, typ.
-                          let schemaTerm := Term{
-                            variable = Name{"hydra.core.model.Type"}} in
-                          let dataTerm := normalizeTermAnnotations
-                              Term{
-                                annotated = AnnotatedTerm{
-                                  body = encode.model.type typ,
-                                  annotation = wrapAnnotationMap
-                                      (maps.fromList [(keyType, schemaTerm)])}} in
-                          Binding{
-                            name = name,
-                            `term` = dataTerm,
-                            typeScheme = given(TypeScheme{
-                                variables = [],
-                                body = Type{
-                                  variable = Name{"hydra.core.model.Type"}},
-                                constraints = maps.empty})})
-                          (TypeDefinition[name] td)
-                          (TypeScheme[body]
-                            (TypeDefinition[body] td))),
-                    `_` = none}
-                    d)
+                (λd. case Definition d {
+                    type td = given((λname, typ.
+                        let schemaTerm := Term{
+                          variable = Name{"hydra.core.model.Type"}} in
+                        let dataTerm := normalizeTermAnnotations
+                            Term{
+                              annotated = AnnotatedTerm{
+                                body = encode.model.type typ,
+                                annotation = wrapAnnotationMap
+                                    (maps.fromList [(keyType, schemaTerm)])}} in
+                        Binding{
+                          name = name,
+                          term = dataTerm,
+                          typeScheme = given(TypeScheme{
+                              variables = [],
+                              body = Type{
+                                variable = Name{"hydra.core.model.Type"}},
+                              constraints = maps.empty})})
+                        (TypeDefinition[name] td)
+                        (TypeScheme[body]
+                          (TypeDefinition[body] td))),
+                    _ = none})
                 (Module[definitions] m)))
           closureModules) in
     let dataElements := lists.concat
         (lists.map
-          (λm.optionals.givens
+          (λm. optionals.givens
               (lists.map
-                (λd.cases(Definition){
-                    `term` = λtd.given(Binding{
-                          name = TermDefinition[name] td,
-                          `term` = TermDefinition[body] td,
-                          typeScheme = optionals.map
-                              termSignatureToTypeScheme
-                              (TermDefinition[signature] td)}),
-                    `_` = none}
-                    d)
+                (λd. case Definition d {
+                    term td = given(Binding{
+                        name = TermDefinition[name] td,
+                        term = TermDefinition[body] td,
+                        typeScheme = optionals.map
+                            termSignatureToTypeScheme
+                            (TermDefinition[signature] td)}),
+                    _ = none})
                 (Module[definitions] m)))
           closureModules) in
     let schemaGraph := elementsToGraph bsGraph maps.empty schemaElements in
     let schemaTypes := eithers.either
-        (λ`_`.maps.empty)
-        (λ`_r`.`_r`)
+        (λ_. maps.empty)
+        (λ`_r`. `_r`)
         (schemaGraphToTypingEnvironment schemaGraph) in
     let allElements := lists.concat2 schemaElements dataElements in
     let graph := elementsToGraph bsGraph schemaTypes allElements in
     eithers.map
-      (λresults.optionals.givens results)
-      (eithers.mapList (λm.codec cx graph m) typeModules)
+      (λresults. optionals.givens results)
+      (eithers.mapList (λm. codec cx graph m) typeModules)
 
 ## Generate the lexicon content from a graph
 term generateLexicon =
   λgraph.
     let bindings := graphToBindings graph in
     let primitives := maps.elems (Graph[primitives] graph) in
-    let partitioned := lists.partition (λb.isNativeType b) bindings in
+    let partitioned := lists.partition (λb. isNativeType b) bindings in
     let typeBindings := first partitioned in
     let termBindings := second partitioned in
-    let sortedPrimitives := lists.sortBy (λp.PrimitiveDefinition[name] (Primitive[definition] p)) primitives in
-    let sortedTypes := lists.sortBy (λb.Binding[name] b) typeBindings in
-    let sortedTerms := lists.sortBy (λb.Binding[name] b) termBindings in
+    let sortedPrimitives := lists.sortBy (λp. PrimitiveDefinition[name] (Primitive[definition] p)) primitives in
+    let sortedTypes := lists.sortBy (λb. Binding[name] b) typeBindings in
+    let sortedTerms := lists.sortBy (λb. Binding[name] b) termBindings in
     eithers.bind
-      (eithers.mapList (λb.formatTypeBinding graph b) sortedTypes)
+      (eithers.mapList (λb. formatTypeBinding graph b) sortedTypes)
       (λtypeLines.
-        let termLines := lists.map (λb.formatTermBinding b) sortedTerms in
-        let primitiveLines := lists.map (λp.formatPrimitive p) sortedPrimitives in
+        let termLines := lists.map (λb. formatTermBinding b) sortedTerms in
+        let primitiveLines := lists.map (λp. formatPrimitive p) sortedPrimitives in
         right(strings.concat2
           (strings.concat2
             (strings.concat2
@@ -232,417 +230,395 @@ term generateLexicon =
 term generateModuleDoc =
   λmod.
     let sections := lists.map
-        (λd.cases(Definition){
-            `primitive` = λpd.
-                let mdoc := optionals.bind
-                    (PrimitiveDefinition[metadata] pd)
-                    (λem.EntityMetadata[description] em) in
-                let psig := PrimitiveDefinition[signature] pd in
-                let sig := let typeParams := TermSignature[typeParameters] psig in
-                  let params := TermSignature[parameters] psig in
-                  let varNames := lists.map
-                      (λtp.printBinderName (TypeParameter[name] tp))
-                      typeParams in
-                  let constraintClassName := λc.cases(TypeClassConstraint){
-                        simple = λn.Name[] n}
-                        c in
-                  let constraintsOf := λtp.
-                      let v := TypeParameter[name] tp
-                      in lists.map
-                        (λc.strings.concat
-                            [constraintClassName c, " ", Name[] v])
-                        (lists.sortBy
-                          constraintClassName
-                          (TypeParameter[constraints] tp)) in
-                  let tc := lists.concat
-                      (lists.map constraintsOf typeParams) in
-                  let header := ifElse
-                      (lists.isEmpty varNames)
-                      ""
-                      (strings.concat
-                        [
-                          "∀",
-                          strings.join ", " varNames,
-                          ".",
-                          ifElse (lists.isEmpty tc) "" (strings.concat ["(", strings.join ", " tc, ") ⇒ "])]) in
-                  let paramStr := λp.strings.concat
-                        [Name[] (Parameter[name] p), ": ", ifElse (Parameter[isLazy] p) "lazy " "", `type` (Parameter[`type`] p)] in
-                  let resultStr := `type`
-                      (Result[`type`]
-                        (TermSignature[result] psig)) in
-                  ifElse
-                    (lists.isEmpty params)
-                    (strings.concat
-                      [header, localNameOf (PrimitiveDefinition[name] pd), " : ", resultStr])
+        (λd. case Definition d {
+            primitive pd = let mdoc := optionals.bind
+                  (PrimitiveDefinition[metadata] pd)
+                  (λem. EntityMetadata[description] em) in
+              let psig := PrimitiveDefinition[signature] pd in
+              let sig := let typeParams := TermSignature[typeParameters] psig in
+                let params := TermSignature[parameters] psig in
+                let varNames := lists.map
+                    (λtp. printBinderName (TypeParameter[name] tp))
+                    typeParams in
+                let constraintClassName := λc. case TypeClassConstraint c {simple n = Name[] n} in
+                let constraintsOf := λtp.
+                    let v := TypeParameter[name] tp
+                    in lists.map
+                      (λc. strings.concat
+                          [constraintClassName c, " ", Name[] v])
+                      (lists.sortBy
+                        constraintClassName
+                        (TypeParameter[constraints] tp)) in
+                let tc := lists.concat (lists.map constraintsOf typeParams) in
+                let header := ifElse
+                    (lists.isEmpty varNames)
+                    ""
                     (strings.concat
                       [
-                        header,
-                        localNameOf (PrimitiveDefinition[name] pd),
-                        "(",
-                        strings.join ", " (lists.map paramStr params),
-                        ") → ",
-                        resultStr]) in
-                let provisions := optionals.withDefault
-                    []
-                    (optionals.map
-                      (λem.EntityMetadata[provisions] em)
-                      (PrimitiveDefinition[metadata] pd)) in
-                let comments := optionals.withDefault
-                    []
-                    (optionals.map
-                      (λem.EntityMetadata[comments] em)
-                      (PrimitiveDefinition[metadata] pd)) in
-                let mlifecycle := optionals.bind
-                    (PrimitiveDefinition[metadata] pd)
-                    (λem.EntityMetadata[lifecycle] em) in
-                Section{
-                  heading = Heading{
-                    level = 2:int32,
-                    content = [Inline{text = localNameOf (PrimitiveDefinition[name] pd)}],
-                    anchor = none},
-                  content = lists.concat
-                      [
-                        [
-                          Block{
-                            paragraph = Paragraph{
-                              content = [Inline{text = optionals.withDefault "*(undocumented)*" mdoc}],
-                              anchor = none}},
-                          Block{paragraph = Paragraph{content = [Inline{code = sig}], anchor = none}}],
-                        let params := TermSignature[parameters] psig in
-                        let result := TermSignature[result] psig in
-                        let returns := Block{
-                          paragraph = Paragraph{
-                            content = lists.concat2
-                                [Inline{strong = [Inline{text = "Returns"}]}, Inline{text = " "}, Inline{code = `type` (Result[`type`] result)}]
-                                (optionals.toList
-                                  (optionals.map
-                                    (λd.Inline{text = strings.concat2 ": " d})
-                                    (Result[description] result))),
-                            anchor = none}} in
-                        ifElse
-                          (lists.isEmpty params)
-                          (ifElse (optionals.isGiven (Result[description] result)) [returns] [])
-                          [
-                            Block{paragraph = Paragraph{content = [Inline{strong = [Inline{text = "Parameters"}]}], anchor = none}},
-                            Block{
-                              `list` = List{
-                                ordered = false,
-                                items = lists.map
-                                    (λc.ListItem{[Block{paragraph = Paragraph{content = c, anchor = none}}]})
-                                    (lists.map
-                                      (λp.lists.concat2
-                                          [
-                                            Inline{code = Name[] (Parameter[name] p)},
-                                            Inline{text = " ("},
-                                            Inline{code = `type` (Parameter[`type`] p)},
-                                            Inline{text = ")"}]
-                                          (optionals.toList
-                                            (optionals.map (λd.Inline{text = strings.concat2 ": " d}) (Parameter[description] p))))
-                                      params)}},
-                            returns],
-                        lists.map
-                          (λlc.Block{
-                              paragraph = let mavail := LifecycleInfo[availableSince] lc in
-                                let mdepr := LifecycleInfo[deprecatedSince] lc in
-                                let availText := optionals.map
-                                    (λv.strings.concat2 (strings.concat2 "Since: " (Version[] v)) ".")
-                                    mavail in
-                                let deprText := optionals.map
-                                    (λv.strings.concat2 (strings.concat2 "Deprecated since: " (Version[] v)) ".")
-                                    mdepr in
-                                let parts := lists.concat2 (optionals.toList availText) (optionals.toList deprText) in
-                                Paragraph{
-                                  content = [Inline{emphasis = [Inline{text = strings.join " " parts}]}],
-                                  anchor = none}})
-                          (optionals.toList mlifecycle),
-                        lists.map (λc.Block{paragraph = Paragraph{content = [Inline{text = c}], anchor = none}}) comments,
-                        lists.map
-                          (λp.Block{
-                              paragraph = let pname := Provision[name] p in
-                                let pkind := Provision[kind] p in
-                                let pstatement := Provision[statement] p in
-                                let kindStr := cases(ProvisionKind){requirement = λ`_`."requirement", recommendation = λ`_`."recommendation"}
-                                    pkind in
-                                let upperDashed := nameToUpperDashed pname in
-                                Paragraph{
-                                  content = [
-                                    Inline{
-                                      strong = [
-                                        Inline{text = strings.concat2 (strings.concat2 (strings.concat2 (strings.concat2 "[" upperDashed) "] (") kindStr) ")"}]},
-                                    Inline{text = strings.concat2 " " pstatement}],
-                                  anchor = given(upperDashed)}})
-                          provisions],
+                        "∀",
+                        strings.join ", " varNames,
+                        ".",
+                        ifElse (lists.isEmpty tc) "" (strings.concat ["(", strings.join ", " tc, ") ⇒ "])]) in
+                let paramStr := λp. strings.concat
+                      [Name[] (Parameter[name] p), ": ", ifElse (Parameter[isLazy] p) "lazy " "", `type` (Parameter[type] p)] in
+                let resultStr := `type`
+                    (Result[type] (TermSignature[result] psig)) in
+                ifElse
+                  (lists.isEmpty params)
+                  (strings.concat
+                    [header, localNameOf (PrimitiveDefinition[name] pd), " : ", resultStr])
+                  (strings.concat
+                    [
+                      header,
+                      localNameOf (PrimitiveDefinition[name] pd),
+                      "(",
+                      strings.join ", " (lists.map paramStr params),
+                      ") → ",
+                      resultStr]) in
+              let provisions := optionals.withDefault
+                  []
+                  (optionals.map
+                    (λem. EntityMetadata[provisions] em)
+                    (PrimitiveDefinition[metadata] pd)) in
+              let comments := optionals.withDefault
+                  []
+                  (optionals.map
+                    (λem. EntityMetadata[comments] em)
+                    (PrimitiveDefinition[metadata] pd)) in
+              let mlifecycle := optionals.bind
+                  (PrimitiveDefinition[metadata] pd)
+                  (λem. EntityMetadata[lifecycle] em) in
+              Section{
+                heading = Heading{
+                  level = 2:int32,
+                  content = [Inline{text = localNameOf (PrimitiveDefinition[name] pd)}],
                   anchor = none},
-            `term` = λtd.
-                let mdoc := optionals.bind
-                    (TermDefinition[metadata] td)
-                    (λem.EntityMetadata[description] em) in
-                let msig := TermDefinition[signature] td in
-                let sig := optionals.match
-                    msig
-                    "?"
-                    (λts.
-                      let typeParams := TermSignature[typeParameters] ts in
-                      let params := TermSignature[parameters] ts in
-                      let varNames := lists.map
-                          (λtp.printBinderName (TypeParameter[name] tp))
-                          typeParams in
-                      let constraintClassName := λc.cases(TypeClassConstraint){
-                            simple = λn.Name[] n}
-                            c in
-                      let constraintsOf := λtp.
-                          let v := TypeParameter[name] tp
-                          in lists.map
-                            (λc.strings.concat
-                                [constraintClassName c, " ", Name[] v])
-                            (lists.sortBy
-                              constraintClassName
-                              (TypeParameter[constraints] tp)) in
-                      let tc := lists.concat
-                          (lists.map constraintsOf typeParams) in
-                      let header := ifElse
-                          (lists.isEmpty varNames)
-                          ""
-                          (strings.concat
-                            [
-                              "∀",
-                              strings.join ", " varNames,
-                              ".",
-                              ifElse (lists.isEmpty tc) "" (strings.concat ["(", strings.join ", " tc, ") ⇒ "])]) in
-                      let paramStr := λp.strings.concat
-                            [Name[] (Parameter[name] p), ": ", ifElse (Parameter[isLazy] p) "lazy " "", `type` (Parameter[`type`] p)] in
-                      let resultStr := `type`
-                          (Result[`type`]
-                            (TermSignature[result] ts)) in
-                      ifElse
-                        (lists.isEmpty params)
-                        (strings.concat
-                          [header, localNameOf (TermDefinition[name] td), " : ", resultStr])
-                        (strings.concat
-                          [header, localNameOf (TermDefinition[name] td), "(", strings.join ", " (lists.map paramStr params), ") → ", resultStr])) in
-                let extra := optionals.match
-                    msig
-                    []
-                    (λts.
-                      let params := TermSignature[parameters] ts in
-                      let result := TermSignature[result] ts in
+                content = lists.concat
+                    [
+                      [
+                        Block{
+                          paragraph = Paragraph{
+                            content = [Inline{text = optionals.withDefault "*(undocumented)*" mdoc}],
+                            anchor = none}},
+                        Block{paragraph = Paragraph{content = [Inline{code = sig}], anchor = none}}],
+                      let params := TermSignature[parameters] psig in
+                      let result := TermSignature[result] psig in
                       let returns := Block{
                         paragraph = Paragraph{
                           content = lists.concat2
-                              [Inline{strong = [Inline{text = "Returns"}]}, Inline{text = " "}, Inline{code = `type` (Result[`type`] result)}]
+                              [Inline{strong = [Inline{text = "Returns"}]}, Inline{text = " "}, Inline{code = `type` (Result[type] result)}]
                               (optionals.toList
                                 (optionals.map
-                                  (λd.Inline{
-                                      text = strings.concat2 ": " d})
+                                  (λd. Inline{text = strings.concat2 ": " d})
                                   (Result[description] result))),
                           anchor = none}} in
                       ifElse
                         (lists.isEmpty params)
-                        (ifElse
-                          (optionals.isGiven (Result[description] result))
-                          [returns]
-                          [])
+                        (ifElse (optionals.isGiven (Result[description] result)) [returns] [])
                         [
                           Block{paragraph = Paragraph{content = [Inline{strong = [Inline{text = "Parameters"}]}], anchor = none}},
                           Block{
-                            `list` = List{
+                            list = List{
                               ordered = false,
                               items = lists.map
-                                  (λc.ListItem{[Block{paragraph = Paragraph{content = c, anchor = none}}]})
+                                  (λc. ListItem{[Block{paragraph = Paragraph{content = c, anchor = none}}]})
                                   (lists.map
-                                    (λp.lists.concat2
+                                    (λp. lists.concat2
                                         [
                                           Inline{code = Name[] (Parameter[name] p)},
                                           Inline{text = " ("},
-                                          Inline{code = `type` (Parameter[`type`] p)},
+                                          Inline{code = `type` (Parameter[type] p)},
                                           Inline{text = ")"}]
                                         (optionals.toList
-                                          (optionals.map (λd.Inline{text = strings.concat2 ": " d}) (Parameter[description] p))))
+                                          (optionals.map (λd. Inline{text = strings.concat2 ": " d}) (Parameter[description] p))))
                                     params)}},
-                          returns]) in
-                let provisions := optionals.withDefault
-                    []
-                    (optionals.map
-                      (λem.EntityMetadata[provisions] em)
-                      (TermDefinition[metadata] td)) in
-                let comments := optionals.withDefault
-                    []
-                    (optionals.map
-                      (λem.EntityMetadata[comments] em)
-                      (TermDefinition[metadata] td)) in
-                let mlifecycle := optionals.bind
-                    (TermDefinition[metadata] td)
-                    (λem.EntityMetadata[lifecycle] em) in
-                Section{
-                  heading = Heading{
-                    level = 2:int32,
-                    content = [Inline{text = localNameOf (TermDefinition[name] td)}],
-                    anchor = none},
-                  content = lists.concat
+                          returns],
+                      lists.map
+                        (λlc. Block{
+                            paragraph = let mavail := LifecycleInfo[availableSince] lc in
+                              let mdepr := LifecycleInfo[deprecatedSince] lc in
+                              let availText := optionals.map
+                                  (λv. strings.concat2 (strings.concat2 "Since: " (Version[] v)) ".")
+                                  mavail in
+                              let deprText := optionals.map
+                                  (λv. strings.concat2 (strings.concat2 "Deprecated since: " (Version[] v)) ".")
+                                  mdepr in
+                              let parts := lists.concat2 (optionals.toList availText) (optionals.toList deprText) in
+                              Paragraph{
+                                content = [Inline{emphasis = [Inline{text = strings.join " " parts}]}],
+                                anchor = none}})
+                        (optionals.toList mlifecycle),
+                      lists.map (λc. Block{paragraph = Paragraph{content = [Inline{text = c}], anchor = none}}) comments,
+                      lists.map
+                        (λp. Block{
+                            paragraph = let pname := Provision[name] p in
+                              let pkind := Provision[kind] p in
+                              let pstatement := Provision[statement] p in
+                              let kindStr := case ProvisionKind pkind {requirement _ = "requirement", recommendation _ = "recommendation"} in
+                              let upperDashed := nameToUpperDashed pname in
+                              Paragraph{
+                                content = [
+                                  Inline{
+                                    strong = [
+                                      Inline{text = strings.concat2 (strings.concat2 (strings.concat2 (strings.concat2 "[" upperDashed) "] (") kindStr) ")"}]},
+                                  Inline{text = strings.concat2 " " pstatement}],
+                                anchor = given(upperDashed)}})
+                        provisions],
+                anchor = none},
+            term td = let mdoc := optionals.bind
+                  (TermDefinition[metadata] td)
+                  (λem. EntityMetadata[description] em) in
+              let msig := TermDefinition[signature] td in
+              let sig := optionals.match
+                  msig
+                  "?"
+                  (λts.
+                    let typeParams := TermSignature[typeParameters] ts in
+                    let params := TermSignature[parameters] ts in
+                    let varNames := lists.map
+                        (λtp. printBinderName (TypeParameter[name] tp))
+                        typeParams in
+                    let constraintClassName := λc. case TypeClassConstraint c {simple n = Name[] n} in
+                    let constraintsOf := λtp.
+                        let v := TypeParameter[name] tp
+                        in lists.map
+                          (λc. strings.concat
+                              [constraintClassName c, " ", Name[] v])
+                          (lists.sortBy
+                            constraintClassName
+                            (TypeParameter[constraints] tp)) in
+                    let tc := lists.concat (lists.map constraintsOf typeParams) in
+                    let header := ifElse
+                        (lists.isEmpty varNames)
+                        ""
+                        (strings.concat
+                          [
+                            "∀",
+                            strings.join ", " varNames,
+                            ".",
+                            ifElse (lists.isEmpty tc) "" (strings.concat ["(", strings.join ", " tc, ") ⇒ "])]) in
+                    let paramStr := λp. strings.concat
+                          [Name[] (Parameter[name] p), ": ", ifElse (Parameter[isLazy] p) "lazy " "", `type` (Parameter[type] p)] in
+                    let resultStr := `type`
+                        (Result[type] (TermSignature[result] ts)) in
+                    ifElse
+                      (lists.isEmpty params)
+                      (strings.concat
+                        [header, localNameOf (TermDefinition[name] td), " : ", resultStr])
+                      (strings.concat
+                        [header, localNameOf (TermDefinition[name] td), "(", strings.join ", " (lists.map paramStr params), ") → ", resultStr])) in
+              let extra := optionals.match
+                  msig
+                  []
+                  (λts.
+                    let params := TermSignature[parameters] ts in
+                    let result := TermSignature[result] ts in
+                    let returns := Block{
+                      paragraph = Paragraph{
+                        content = lists.concat2
+                            [Inline{strong = [Inline{text = "Returns"}]}, Inline{text = " "}, Inline{code = `type` (Result[type] result)}]
+                            (optionals.toList
+                              (optionals.map
+                                (λd. Inline{
+                                    text = strings.concat2 ": " d})
+                                (Result[description] result))),
+                        anchor = none}} in
+                    ifElse
+                      (lists.isEmpty params)
+                      (ifElse
+                        (optionals.isGiven (Result[description] result))
+                        [returns]
+                        [])
                       [
-                        [
-                          Block{
-                            paragraph = Paragraph{
-                              content = [Inline{text = optionals.withDefault "*(undocumented)*" mdoc}],
-                              anchor = none}},
-                          Block{paragraph = Paragraph{content = [Inline{code = sig}], anchor = none}}],
-                        extra,
-                        lists.map
-                          (λlc.Block{
-                              paragraph = let mavail := LifecycleInfo[availableSince] lc in
-                                let mdepr := LifecycleInfo[deprecatedSince] lc in
-                                let availText := optionals.map
-                                    (λv.strings.concat2 (strings.concat2 "Since: " (Version[] v)) ".")
-                                    mavail in
-                                let deprText := optionals.map
-                                    (λv.strings.concat2 (strings.concat2 "Deprecated since: " (Version[] v)) ".")
-                                    mdepr in
-                                let parts := lists.concat2 (optionals.toList availText) (optionals.toList deprText) in
-                                Paragraph{
-                                  content = [Inline{emphasis = [Inline{text = strings.join " " parts}]}],
-                                  anchor = none}})
-                          (optionals.toList mlifecycle),
-                        lists.map (λc.Block{paragraph = Paragraph{content = [Inline{text = c}], anchor = none}}) comments,
-                        lists.map
-                          (λp.Block{
-                              paragraph = let pname := Provision[name] p in
-                                let pkind := Provision[kind] p in
-                                let pstatement := Provision[statement] p in
-                                let kindStr := cases(ProvisionKind){requirement = λ`_`."requirement", recommendation = λ`_`."recommendation"}
-                                    pkind in
-                                let upperDashed := nameToUpperDashed pname in
-                                Paragraph{
-                                  content = [
-                                    Inline{
-                                      strong = [
-                                        Inline{text = strings.concat2 (strings.concat2 (strings.concat2 (strings.concat2 "[" upperDashed) "] (") kindStr) ")"}]},
-                                    Inline{text = strings.concat2 " " pstatement}],
-                                  anchor = given(upperDashed)}})
-                          provisions],
+                        Block{paragraph = Paragraph{content = [Inline{strong = [Inline{text = "Parameters"}]}], anchor = none}},
+                        Block{
+                          list = List{
+                            ordered = false,
+                            items = lists.map
+                                (λc. ListItem{[Block{paragraph = Paragraph{content = c, anchor = none}}]})
+                                (lists.map
+                                  (λp. lists.concat2
+                                      [
+                                        Inline{code = Name[] (Parameter[name] p)},
+                                        Inline{text = " ("},
+                                        Inline{code = `type` (Parameter[type] p)},
+                                        Inline{text = ")"}]
+                                      (optionals.toList
+                                        (optionals.map (λd. Inline{text = strings.concat2 ": " d}) (Parameter[description] p))))
+                                  params)}},
+                        returns]) in
+              let provisions := optionals.withDefault
+                  []
+                  (optionals.map
+                    (λem. EntityMetadata[provisions] em)
+                    (TermDefinition[metadata] td)) in
+              let comments := optionals.withDefault
+                  []
+                  (optionals.map
+                    (λem. EntityMetadata[comments] em)
+                    (TermDefinition[metadata] td)) in
+              let mlifecycle := optionals.bind
+                  (TermDefinition[metadata] td)
+                  (λem. EntityMetadata[lifecycle] em) in
+              Section{
+                heading = Heading{
+                  level = 2:int32,
+                  content = [Inline{text = localNameOf (TermDefinition[name] td)}],
                   anchor = none},
-            `type` = λtyd.
-                let tbody := TypeDefinition[body] tyd in
-                let mdoc := optionals.match
-                    (optionals.bind
-                      (TypeDefinition[metadata] tyd)
-                      (λem.EntityMetadata[description] em))
-                    (optionals.bind
-                      (maps.lookup
-                        keyDescription
-                        (typeAnnotationInternal (TypeScheme[body] tbody)))
-                      (λdt.cases(Term){
-                          literal = λlit.cases(Literal){
-                                `string` = λds.given(ds),
-                                `_` = none}
-                                lit,
-                          `_` = none}
-                          dt))
-                    (λd.given(d)) in
-                let sig := typeScheme (deannotateTypeSchemeRecursive tbody) in
-                let provisions := optionals.withDefault
-                    []
-                    (optionals.map
-                      (λem.EntityMetadata[provisions] em)
-                      (TypeDefinition[metadata] tyd)) in
-                let comments := optionals.withDefault
-                    []
-                    (optionals.map
-                      (λem.EntityMetadata[comments] em)
-                      (TypeDefinition[metadata] tyd)) in
-                let mlifecycle := optionals.bind
-                    (TypeDefinition[metadata] tyd)
-                    (λem.EntityMetadata[lifecycle] em) in
-                Section{
-                  heading = Heading{
-                    level = 2:int32,
-                    content = [Inline{text = localNameOf (TypeDefinition[name] tyd)}],
-                    anchor = none},
-                  content = lists.concat
+                content = lists.concat
+                    [
                       [
-                        [
-                          Block{
-                            paragraph = Paragraph{
-                              content = [Inline{text = optionals.withDefault "*(undocumented)*" mdoc}],
-                              anchor = none}},
-                          Block{paragraph = Paragraph{content = [Inline{code = sig}], anchor = none}}],
-                        let fieldList := λlabel, fields.[
-                              Block{paragraph = Paragraph{content = [Inline{strong = [Inline{text = label}]}], anchor = none}},
-                              Block{
-                                `list` = List{
-                                  ordered = false,
-                                  items = lists.map
-                                      (λc.ListItem{[Block{paragraph = Paragraph{content = c, anchor = none}}]})
-                                      (lists.map
-                                        (λft.lists.concat2
-                                            [
-                                              Inline{code = Name[] (FieldType[name] ft)},
-                                              Inline{text = " ("},
-                                              Inline{code = `type` (deannotateTypeRecursive (FieldType[`type`] ft))},
-                                              Inline{text = ")"}]
-                                            (optionals.toList
-                                              (optionals.map
-                                                (λd.Inline{text = strings.concat2 ": " d})
-                                                (optionals.bind
-                                                  (maps.lookup keyDescription (typeAnnotationInternal (FieldType[`type`] ft)))
-                                                  (λdt.cases(Term){
-                                                      literal = λlit.cases(Literal){`string` = λds.given(ds), `_` = none}
-                                                            lit,
-                                                      `_` = none}
-                                                      dt)))))
-                                        fields)}}]
-                        in cases(Type){`record` = λfts.fieldList "Fields" fts, `union` = λfts.fieldList "Variants" fts, `_` = []}
-                          (deannotateType (TypeScheme[body] tbody)),
-                        lists.map
-                          (λlc.Block{
-                              paragraph = let mavail := LifecycleInfo[availableSince] lc in
-                                let mdepr := LifecycleInfo[deprecatedSince] lc in
-                                let availText := optionals.map
-                                    (λv.strings.concat2 (strings.concat2 "Since: " (Version[] v)) ".")
-                                    mavail in
-                                let deprText := optionals.map
-                                    (λv.strings.concat2 (strings.concat2 "Deprecated since: " (Version[] v)) ".")
-                                    mdepr in
-                                let parts := lists.concat2 (optionals.toList availText) (optionals.toList deprText) in
-                                Paragraph{
-                                  content = [Inline{emphasis = [Inline{text = strings.join " " parts}]}],
-                                  anchor = none}})
-                          (optionals.toList mlifecycle),
-                        lists.map (λc.Block{paragraph = Paragraph{content = [Inline{text = c}], anchor = none}}) comments,
-                        lists.map
-                          (λp.Block{
-                              paragraph = let pname := Provision[name] p in
-                                let pkind := Provision[kind] p in
-                                let pstatement := Provision[statement] p in
-                                let kindStr := cases(ProvisionKind){requirement = λ`_`."requirement", recommendation = λ`_`."recommendation"}
-                                    pkind in
-                                let upperDashed := nameToUpperDashed pname in
-                                Paragraph{
-                                  content = [
-                                    Inline{
-                                      strong = [
-                                        Inline{text = strings.concat2 (strings.concat2 (strings.concat2 (strings.concat2 "[" upperDashed) "] (") kindStr) ")"}]},
-                                    Inline{text = strings.concat2 " " pstatement}],
-                                  anchor = given(upperDashed)}})
-                          provisions],
-                  anchor = none}}
-            d)
+                        Block{
+                          paragraph = Paragraph{
+                            content = [Inline{text = optionals.withDefault "*(undocumented)*" mdoc}],
+                            anchor = none}},
+                        Block{paragraph = Paragraph{content = [Inline{code = sig}], anchor = none}}],
+                      extra,
+                      lists.map
+                        (λlc. Block{
+                            paragraph = let mavail := LifecycleInfo[availableSince] lc in
+                              let mdepr := LifecycleInfo[deprecatedSince] lc in
+                              let availText := optionals.map
+                                  (λv. strings.concat2 (strings.concat2 "Since: " (Version[] v)) ".")
+                                  mavail in
+                              let deprText := optionals.map
+                                  (λv. strings.concat2 (strings.concat2 "Deprecated since: " (Version[] v)) ".")
+                                  mdepr in
+                              let parts := lists.concat2 (optionals.toList availText) (optionals.toList deprText) in
+                              Paragraph{
+                                content = [Inline{emphasis = [Inline{text = strings.join " " parts}]}],
+                                anchor = none}})
+                        (optionals.toList mlifecycle),
+                      lists.map (λc. Block{paragraph = Paragraph{content = [Inline{text = c}], anchor = none}}) comments,
+                      lists.map
+                        (λp. Block{
+                            paragraph = let pname := Provision[name] p in
+                              let pkind := Provision[kind] p in
+                              let pstatement := Provision[statement] p in
+                              let kindStr := case ProvisionKind pkind {requirement _ = "requirement", recommendation _ = "recommendation"} in
+                              let upperDashed := nameToUpperDashed pname in
+                              Paragraph{
+                                content = [
+                                  Inline{
+                                    strong = [
+                                      Inline{text = strings.concat2 (strings.concat2 (strings.concat2 (strings.concat2 "[" upperDashed) "] (") kindStr) ")"}]},
+                                  Inline{text = strings.concat2 " " pstatement}],
+                                anchor = given(upperDashed)}})
+                        provisions],
+                anchor = none},
+            type tyd = let tbody := TypeDefinition[body] tyd in
+              let mdoc := optionals.match
+                  (optionals.bind
+                    (TypeDefinition[metadata] tyd)
+                    (λem. EntityMetadata[description] em))
+                  (optionals.bind
+                    (maps.lookup
+                      keyDescription
+                      (typeAnnotationInternal (TypeScheme[body] tbody)))
+                    (λdt. case Term dt {
+                        literal lit = case Literal lit {string ds = given(ds), _ = none},
+                        _ = none}))
+                  (λd. given(d)) in
+              let sig := typeScheme (deannotateTypeSchemeRecursive tbody) in
+              let provisions := optionals.withDefault
+                  []
+                  (optionals.map
+                    (λem. EntityMetadata[provisions] em)
+                    (TypeDefinition[metadata] tyd)) in
+              let comments := optionals.withDefault
+                  []
+                  (optionals.map
+                    (λem. EntityMetadata[comments] em)
+                    (TypeDefinition[metadata] tyd)) in
+              let mlifecycle := optionals.bind
+                  (TypeDefinition[metadata] tyd)
+                  (λem. EntityMetadata[lifecycle] em) in
+              Section{
+                heading = Heading{
+                  level = 2:int32,
+                  content = [Inline{text = localNameOf (TypeDefinition[name] tyd)}],
+                  anchor = none},
+                content = lists.concat
+                    [
+                      [
+                        Block{
+                          paragraph = Paragraph{
+                            content = [Inline{text = optionals.withDefault "*(undocumented)*" mdoc}],
+                            anchor = none}},
+                        Block{paragraph = Paragraph{content = [Inline{code = sig}], anchor = none}}],
+                      let fieldList := λlabel, fields. [
+                            Block{paragraph = Paragraph{content = [Inline{strong = [Inline{text = label}]}], anchor = none}},
+                            Block{
+                              list = List{
+                                ordered = false,
+                                items = lists.map
+                                    (λc. ListItem{[Block{paragraph = Paragraph{content = c, anchor = none}}]})
+                                    (lists.map
+                                      (λft. lists.concat2
+                                          [
+                                            Inline{code = Name[] (FieldType[name] ft)},
+                                            Inline{text = " ("},
+                                            Inline{code = `type` (deannotateTypeRecursive (FieldType[type] ft))},
+                                            Inline{text = ")"}]
+                                          (optionals.toList
+                                            (optionals.map
+                                              (λd. Inline{text = strings.concat2 ": " d})
+                                              (optionals.bind
+                                                (maps.lookup keyDescription (typeAnnotationInternal (FieldType[type] ft)))
+                                                (λdt. case Term dt {
+                                                    literal lit = case Literal lit {string ds = given(ds), _ = none},
+                                                    _ = none})))))
+                                      fields)}}]
+                      in case Type (deannotateType (TypeScheme[body] tbody)) {record fts = fieldList "Fields" fts, union fts = fieldList "Variants" fts, _ = []},
+                      lists.map
+                        (λlc. Block{
+                            paragraph = let mavail := LifecycleInfo[availableSince] lc in
+                              let mdepr := LifecycleInfo[deprecatedSince] lc in
+                              let availText := optionals.map
+                                  (λv. strings.concat2 (strings.concat2 "Since: " (Version[] v)) ".")
+                                  mavail in
+                              let deprText := optionals.map
+                                  (λv. strings.concat2 (strings.concat2 "Deprecated since: " (Version[] v)) ".")
+                                  mdepr in
+                              let parts := lists.concat2 (optionals.toList availText) (optionals.toList deprText) in
+                              Paragraph{
+                                content = [Inline{emphasis = [Inline{text = strings.join " " parts}]}],
+                                anchor = none}})
+                        (optionals.toList mlifecycle),
+                      lists.map (λc. Block{paragraph = Paragraph{content = [Inline{text = c}], anchor = none}}) comments,
+                      lists.map
+                        (λp. Block{
+                            paragraph = let pname := Provision[name] p in
+                              let pkind := Provision[kind] p in
+                              let pstatement := Provision[statement] p in
+                              let kindStr := case ProvisionKind pkind {requirement _ = "requirement", recommendation _ = "recommendation"} in
+                              let upperDashed := nameToUpperDashed pname in
+                              Paragraph{
+                                content = [
+                                  Inline{
+                                    strong = [
+                                      Inline{text = strings.concat2 (strings.concat2 (strings.concat2 (strings.concat2 "[" upperDashed) "] (") kindStr) ")"}]},
+                                  Inline{text = strings.concat2 " " pstatement}],
+                                anchor = given(upperDashed)}})
+                        provisions],
+                anchor = none}})
         (Module[definitions] mod) in
     let introBlocks := let comments := optionals.withDefault
           []
-          (optionals.map (λem.EntityMetadata[comments] em) (Module[metadata] mod))
+          (optionals.map (λem. EntityMetadata[comments] em) (Module[metadata] mod))
       in lists.map
-        (λc.Block{paragraph = Paragraph{content = [Inline{text = c}], anchor = none}})
+        (λc. Block{paragraph = Paragraph{content = [Inline{text = c}], anchor = none}})
         comments in
     Document{
       title = ModuleName[] (Module[name] mod),
-      content = lists.concat2 introBlocks (lists.map (λs.Block{section = s}) sections)}
+      content = lists.concat2 introBlocks (lists.map (λs. Block{section = s}) sections)}
 
 ## Pure core of code generation: given a coder, language, infer flag, bootstrap graph, universe, and modules to generate, produce a list of (filePath, content) pairs. Emission flags doExpand/doHoistCaseStatements/doHoistPolymorphicLetBindings are derived from the absence of the matching LanguageFeature in lang.supportedFeatures: a target that lacks partialApplication needs eta expansion (doExpand=true), and so on.
 term generateSourceFiles =
   λprintDefinitions, lang, doInfer, bsGraph, universeModules, modsToGenerate, cx.
     let namespaceMap := maps.fromList
         (lists.map
-          (λm.(Module[name] m, m))
+          (λm. (Module[name] m, m))
           (lists.concat2
             universeModules
             modsToGenerate)) in
@@ -664,62 +640,12 @@ term generateSourceFiles =
             nestedPolymorphicLetBindings}
           features) in
     let typeModulesToGenerate := lists.filter
-        (λmod.not
+        (λmod. not
             (lists.isEmpty
               (optionals.givens
                 (lists.map
-                  (λd.cases(Definition){
-                      `type` = λtd.given((λname, typ.
-                            let schemaTerm := Term{
-                              variable = Name{"hydra.core.model.Type"}} in
-                            let dataTerm := normalizeTermAnnotations
-                                Term{
-                                  annotated = AnnotatedTerm{
-                                    body = encode.model.type typ,
-                                    annotation = wrapAnnotationMap
-                                        (maps.fromList [(keyType, schemaTerm)])}} in
-                            Binding{
-                              name = name,
-                              `term` = dataTerm,
-                              typeScheme = given(TypeScheme{
-                                  variables = [],
-                                  body = Type{
-                                    variable = Name{"hydra.core.model.Type"}},
-                                  constraints = maps.empty})})
-                            (TypeDefinition[name] td)
-                            (TypeScheme[body]
-                              (TypeDefinition[body] td))),
-                      `_` = none}
-                      d)
-                  (Module[definitions] mod)))))
-        modsToGenerate in
-    let termModulesToGenerate := lists.filter
-        (λmod.not
-            (lists.isEmpty
-              (optionals.givens
-                (lists.map
-                  (λd.cases(Definition){
-                      `term` = λtd.given(Binding{
-                            name = TermDefinition[name] td,
-                            `term` = TermDefinition[body] td,
-                            typeScheme = optionals.map
-                                termSignatureToTypeScheme
-                                (TermDefinition[signature] td)}),
-                      `_` = none}
-                      d)
-                  (Module[definitions] mod)))))
-        modsToGenerate in
-    let closureMods := moduleDepsTransitive
-        namespaceMap
-        (lists.concat2
-          universeModules
-          modsToGenerate) in
-    let schemaElements := lists.concat
-        (lists.map
-          (λm.optionals.givens
-              (lists.map
-                (λd.cases(Definition){
-                    `type` = λtd.given((λname, typ.
+                  (λd. case Definition d {
+                      type td = given((λname, typ.
                           let schemaTerm := Term{
                             variable = Name{"hydra.core.model.Type"}} in
                           let dataTerm := normalizeTermAnnotations
@@ -730,7 +656,7 @@ term generateSourceFiles =
                                       (maps.fromList [(keyType, schemaTerm)])}} in
                           Binding{
                             name = name,
-                            `term` = dataTerm,
+                            term = dataTerm,
                             typeScheme = given(TypeScheme{
                                 variables = [],
                                 body = Type{
@@ -739,23 +665,69 @@ term generateSourceFiles =
                           (TypeDefinition[name] td)
                           (TypeScheme[body]
                             (TypeDefinition[body] td))),
-                    `_` = none}
-                    d)
+                      _ = none})
+                  (Module[definitions] mod)))))
+        modsToGenerate in
+    let termModulesToGenerate := lists.filter
+        (λmod. not
+            (lists.isEmpty
+              (optionals.givens
+                (lists.map
+                  (λd. case Definition d {
+                      term td = given(Binding{
+                          name = TermDefinition[name] td,
+                          term = TermDefinition[body] td,
+                          typeScheme = optionals.map
+                              termSignatureToTypeScheme
+                              (TermDefinition[signature] td)}),
+                      _ = none})
+                  (Module[definitions] mod)))))
+        modsToGenerate in
+    let closureMods := moduleDepsTransitive
+        namespaceMap
+        (lists.concat2
+          universeModules
+          modsToGenerate) in
+    let schemaElements := lists.concat
+        (lists.map
+          (λm. optionals.givens
+              (lists.map
+                (λd. case Definition d {
+                    type td = given((λname, typ.
+                        let schemaTerm := Term{
+                          variable = Name{"hydra.core.model.Type"}} in
+                        let dataTerm := normalizeTermAnnotations
+                            Term{
+                              annotated = AnnotatedTerm{
+                                body = encode.model.type typ,
+                                annotation = wrapAnnotationMap
+                                    (maps.fromList [(keyType, schemaTerm)])}} in
+                        Binding{
+                          name = name,
+                          term = dataTerm,
+                          typeScheme = given(TypeScheme{
+                              variables = [],
+                              body = Type{
+                                variable = Name{"hydra.core.model.Type"}},
+                              constraints = maps.empty})})
+                        (TypeDefinition[name] td)
+                        (TypeScheme[body]
+                          (TypeDefinition[body] td))),
+                    _ = none})
                 (Module[definitions] m)))
           closureMods) in
     let dataElements := lists.concat
         (lists.map
-          (λm.optionals.givens
+          (λm. optionals.givens
               (lists.map
-                (λd.cases(Definition){
-                    `term` = λtd.given(Binding{
-                          name = TermDefinition[name] td,
-                          `term` = TermDefinition[body] td,
-                          typeScheme = optionals.map
-                              termSignatureToTypeScheme
-                              (TermDefinition[signature] td)}),
-                    `_` = none}
-                    d)
+                (λd. case Definition d {
+                    term td = given(Binding{
+                        name = TermDefinition[name] td,
+                        term = TermDefinition[body] td,
+                        typeScheme = optionals.map
+                            termSignatureToTypeScheme
+                            (TermDefinition[signature] td)}),
+                    _ = none})
                 (Module[definitions] m)))
           closureMods) in
     let schemaGraph := elementsToGraph
@@ -763,8 +735,8 @@ term generateSourceFiles =
         maps.empty
         schemaElements in
     let schemaTypes2 := eithers.either
-        (λ`_`.maps.empty)
-        (λ`_r`.`_r`)
+        (λ_. maps.empty)
+        (λ`_r`. `_r`)
         (schemaGraphToTypingEnvironment
           schemaGraph) in
     let dataGraph := elementsToGraph
@@ -776,12 +748,11 @@ term generateSourceFiles =
         (lists.isEmpty typeModulesToGenerate)
         right([])
         (let nameLists := lists.map
-            (λm.optionals.givens
+            (λm. optionals.givens
                 (lists.map
-                  (λd.cases(Definition){
-                      `type` = λtd.given(TypeDefinition[name] td),
-                      `_` = none}
-                      d)
+                  (λd. case Definition d {
+                      type td = given(TypeDefinition[name] td),
+                      _ = none})
                   (Module[definitions] m)))
             typeModulesToGenerate
         in eithers.bind
@@ -802,28 +773,28 @@ term generateSourceFiles =
               schemaTypes = schemaTypes2,
               typeVariables = Graph[typeVariables] schemaGraph} in
             eithers.map
-              (λxs.lists.concat xs)
+              (λxs. lists.concat xs)
               (eithers.mapList
                 (λp.
                   let mod := first p in
                   let defs := second p in
                   eithers.map
-                    (λm.maps.toList m)
+                    (λm. maps.toList m)
                     (printDefinitions
                       mod
                       (lists.map
-                        (λd.Definition{
-                            `type` = d})
+                        (λd. Definition{
+                            type = d})
                         defs)
                       cx
                       schemaGraphWithTypes))
                 (lists.zip typeModulesToGenerate defLists)))))
-      (λschemaFiles.eithers.bind
+      (λschemaFiles. eithers.bind
           (ifElse
             (lists.isEmpty termModulesToGenerate)
             right([])
             (let namespaces := lists.map
-                (λm.Module[name] m)
+                (λm. Module[name] m)
                 termModulesToGenerate
             in eithers.bind
               (dataGraphToDefinitions
@@ -839,48 +810,45 @@ term generateSourceFiles =
               (λdataResult.
                 let g1 := first dataResult in
                 let defLists := second dataResult in
-                let defName := λd.cases(Definition){
-                      `term` = λtd.TermDefinition[name] td,
-                      `type` = λtd.TypeDefinition[name] td,
-                      `primitive` = λpd.PrimitiveDefinition[name] pd}
-                      d in
-                let refreshModule := λels, m.Module{
+                let defName := λd. case Definition d {
+                      term td = TermDefinition[name] td,
+                      type td = TypeDefinition[name] td,
+                      primitive pd = PrimitiveDefinition[name] pd} in
+                let refreshModule := λels, m. Module{
                       name = Module[name] m,
                       metadata = Module[metadata] m,
                       dependencies = Module[dependencies] m,
                       definitions = optionals.givens
                           (lists.map
-                            (λd.cases(Definition){
-                                `type` = λtd.given(Definition{
-                                      `type` = td}),
-                                `term` = λtd.optionals.map
-                                      (λb.Definition{
-                                          `term` = TermDefinition{
-                                            name = Binding[name] b,
-                                            metadata = none,
-                                            signature = optionals.map
-                                                typeSchemeToTermSignature
-                                                (Binding[typeScheme] b),
-                                            body = Binding[`term`] b}})
-                                      (lists.find
-                                        (λb.equal
-                                            (Binding[name] b)
-                                            (TermDefinition[name] td))
-                                        els),
-                                `primitive` = λpd.given(Definition{
-                                      `primitive` = pd})}
-                                d)
+                            (λd. case Definition d {
+                                type td = given(Definition{
+                                    type = td}),
+                                term td = optionals.map
+                                    (λb. Definition{
+                                        term = TermDefinition{
+                                          name = Binding[name] b,
+                                          metadata = none,
+                                          signature = optionals.map
+                                              typeSchemeToTermSignature
+                                              (Binding[typeScheme] b),
+                                          body = Binding[term] b}})
+                                    (lists.find
+                                      (λb. equal
+                                          (Binding[name] b)
+                                          (TermDefinition[name] td))
+                                      els),
+                                primitive pd = given(Definition{
+                                    primitive = pd})})
                             (Module[definitions] m))} in
                 let allBindings := graphToBindings g1 in
                 let refreshedMods := lists.map
-                    (λm.refreshModule allBindings m)
+                    (λm. refreshModule allBindings m)
                     termModulesToGenerate in
-                let termDefNames := λm.optionals.givens
+                let termDefNames := λm. optionals.givens
                       (lists.map
-                        (λd.cases(Definition){
-                            `term` = λtd.given(TermDefinition[name] td),
-                            `_` = none}
-                            d)
+                        (λd. case Definition d {
+                            term td = given(TermDefinition[name] td),
+                            _ = none})
                         (Module[definitions] m)) in
                 let g1Primitives := Graph[primitives] g1 in
                 eithers.bind
@@ -891,7 +859,7 @@ term generateSourceFiles =
                       let origNames := termDefNames original in
                       let refreshedNames := sets.fromList (termDefNames refreshed) in
                       let missing := lists.filter
-                          (λn.and
+                          (λn. and
                               (not (sets.member n refreshedNames))
                               (not (maps.member n g1Primitives)))
                           origNames in
@@ -912,27 +880,27 @@ term generateSourceFiles =
                       termModulesToGenerate
                       refreshedMods))
                   (λrefreshedModsChecked.
-                    let dedupDefs := λdefs.lists.sortBy
-                          (λd.TermDefinition[name] d)
+                    let dedupDefs := λdefs. lists.sortBy
+                          (λd. TermDefinition[name] d)
                           (maps.elems
                             (maps.fromList
                               (lists.map
-                                (λd.(TermDefinition[name] d, d))
+                                (λd. (TermDefinition[name] d, d))
                                 defs))) in
                     let dedupedDefLists := lists.map dedupDefs defLists in
                     eithers.map
-                      (λxs.lists.concat xs)
+                      (λxs. lists.concat xs)
                       (eithers.mapList
                         (λp.
                           let mod := first p in
                           let defs := second p in
                           eithers.map
-                            (λm.maps.toList m)
+                            (λm. maps.toList m)
                             (printDefinitions
                               mod
                               (lists.map
-                                (λd.Definition{
-                                    `term` = d})
+                                (λd. Definition{
+                                    term = d})
                                 defs)
                               cx
                               g1))
@@ -940,11 +908,11 @@ term generateSourceFiles =
                           refreshedModsChecked
                           dedupedDefLists))))))
           (λtermFiles.
-            let mergeFileEntry := λacc, p.maps.alter
-                  (λmv.given(optionals.match
+            let mergeFileEntry := λacc, p. maps.alter
+                  (λmv. given(optionals.match
                       mv
                       (second p)
-                      (λexisting.strings.concat2
+                      (λexisting. strings.concat2
                           existing
                           (strings.concat2 "\n" (second p)))))
                   (first p)
@@ -961,17 +929,16 @@ term inferAndGenerateLexicon =
     let g0 := modulesToGraph bsGraph kernelModules kernelModules in
     let dataElements := lists.concat
         (lists.map
-          (λm.optionals.givens
+          (λm. optionals.givens
               (lists.map
-                (λd.cases(Definition){
-                    `term` = λtd.given(Binding{
-                          name = TermDefinition[name] td,
-                          `term` = TermDefinition[body] td,
-                          typeScheme = optionals.map
-                              termSignatureToTypeScheme
-                              (TermDefinition[signature] td)}),
-                    `_` = none}
-                    d)
+                (λd. case Definition d {
+                    term td = given(Binding{
+                        name = TermDefinition[name] td,
+                        term = TermDefinition[body] td,
+                        typeScheme = optionals.map
+                            termSignatureToTypeScheme
+                            (TermDefinition[signature] td)}),
+                    _ = none})
                 (Module[definitions] m)))
           kernelModules) in
     eithers.bind
@@ -980,42 +947,41 @@ term inferAndGenerateLexicon =
         let g1 := first (first inferResultWithCx) in
         let schemaElements := lists.concat
             (lists.map
-              (λm.optionals.givens
+              (λm. optionals.givens
                   (lists.map
-                    (λd.cases(Definition){
-                        `type` = λtd.given((λname, typ.
-                              let schemaTerm := Term{
-                                variable = Name{"hydra.core.model.Type"}} in
-                              let dataTerm := normalizeTermAnnotations
-                                  Term{
-                                    annotated = AnnotatedTerm{
-                                      body = encode.model.type typ,
-                                      annotation = wrapAnnotationMap
-                                          (maps.fromList [(keyType, schemaTerm)])}} in
-                              Binding{
-                                name = name,
-                                `term` = dataTerm,
-                                typeScheme = given(TypeScheme{
-                                    variables = [],
-                                    body = Type{
-                                      variable = Name{"hydra.core.model.Type"}},
-                                    constraints = maps.empty})})
-                              (TypeDefinition[name] td)
-                              (TypeScheme[body]
-                                (TypeDefinition[body] td))),
-                        `_` = none}
-                        d)
+                    (λd. case Definition d {
+                        type td = given((λname, typ.
+                            let schemaTerm := Term{
+                              variable = Name{"hydra.core.model.Type"}} in
+                            let dataTerm := normalizeTermAnnotations
+                                Term{
+                                  annotated = AnnotatedTerm{
+                                    body = encode.model.type typ,
+                                    annotation = wrapAnnotationMap
+                                        (maps.fromList [(keyType, schemaTerm)])}} in
+                            Binding{
+                              name = name,
+                              term = dataTerm,
+                              typeScheme = given(TypeScheme{
+                                  variables = [],
+                                  body = Type{
+                                    variable = Name{"hydra.core.model.Type"}},
+                                  constraints = maps.empty})})
+                            (TypeDefinition[name] td)
+                            (TypeScheme[body]
+                              (TypeDefinition[body] td))),
+                        _ = none})
                     (Module[definitions] m)))
               kernelModules) in
         let typeBoundTerms := maps.fromList
             (lists.map
-              (λb.(Binding[name] b, Binding[`term`] b))
+              (λb. (Binding[name] b, Binding[term] b))
               schemaElements) in
         let typeBoundTypes := maps.fromList
             (optionals.givens
               (lists.map
-                (λb.optionals.map
-                    (λts.(Binding[name] b, ts))
+                (λb. optionals.map
+                    (λts. (Binding[name] b, ts))
                     (Binding[typeScheme] b))
                 schemaElements)) in
         let g2 := Graph{
@@ -1048,17 +1014,16 @@ term inferModules =
     let g0 := modulesToGraph bsGraph universeMods targetMods in
     let dataElements := lists.concat
         (lists.map
-          (λm.optionals.givens
+          (λm. optionals.givens
               (lists.map
-                (λd.cases(Definition){
-                    `term` = λtd.given(Binding{
-                          name = TermDefinition[name] td,
-                          `term` = TermDefinition[body] td,
-                          typeScheme = optionals.map
-                              termSignatureToTypeScheme
-                              (TermDefinition[signature] td)}),
-                    `_` = none}
-                    d)
+                (λd. case Definition d {
+                    term td = given(Binding{
+                        name = TermDefinition[name] td,
+                        term = TermDefinition[body] td,
+                        typeScheme = optionals.map
+                            termSignatureToTypeScheme
+                            (TermDefinition[signature] td)}),
+                    _ = none})
                 (Module[definitions] m)))
           (lists.concat2 universeMods targetMods)) in
     eithers.bind
@@ -1074,7 +1039,7 @@ term inferModulesGiven =
     let g0 := modulesToGraph bsGraph universeMods targetMods in
     let nsMap := maps.fromList
         (lists.map
-          (λm.(Module[name] m, m))
+          (λm. (Module[name] m, m))
           (lists.concat2 universeMods targetMods)) in
     let closureMods := moduleDepsTransitive nsMap targetMods in
     let targetNamespaces := sets.fromList (lists.map Module[name] targetMods) in
@@ -1086,21 +1051,20 @@ term inferModulesGiven =
                 targetNamespaces in
             let bs := optionals.givens
                 (lists.map
-                  (λd.cases(Definition){
-                      `term` = λtd.given(Binding{
-                            name = TermDefinition[name] td,
-                            `term` = TermDefinition[body] td,
-                            typeScheme = optionals.map
-                                termSignatureToTypeScheme
-                                (TermDefinition[signature] td)}),
-                      `_` = none}
-                      d)
+                  (λd. case Definition d {
+                      term td = given(Binding{
+                          name = TermDefinition[name] td,
+                          term = TermDefinition[body] td,
+                          typeScheme = optionals.map
+                              termSignatureToTypeScheme
+                              (TermDefinition[signature] td)}),
+                      _ = none})
                   (Module[definitions] m)) in
             ifElse
               isTarget
               bs
               (lists.filter
-                (λb.optionals.isNone (Binding[typeScheme] b))
+                (λb. optionals.isNone (Binding[typeScheme] b))
                 bs))
           closureMods) in
     let primitiveBindings := lists.concat
@@ -1111,17 +1075,16 @@ term inferModulesGiven =
                 targetNamespaces in
             let bs := optionals.givens
                 (lists.map
-                  (λd.cases(Definition){
-                      `primitive` = λpd.optionals.map
-                            (λimpl.Binding{
-                                name = PrimitiveDefinition[name] pd,
-                                `term` = impl,
-                                typeScheme = given(termSignatureToTypeScheme
-                                    (PrimitiveDefinition[signature] pd))})
-                            (PrimitiveDefinition[defaultImplementation]
-                              pd),
-                      `_` = none}
-                      d)
+                  (λd. case Definition d {
+                      primitive pd = optionals.map
+                          (λimpl. Binding{
+                              name = PrimitiveDefinition[name] pd,
+                              term = impl,
+                              typeScheme = given(termSignatureToTypeScheme
+                                  (PrimitiveDefinition[signature] pd))})
+                          (PrimitiveDefinition[defaultImplementation]
+                            pd),
+                      _ = none})
                   (Module[definitions] m)) in
             ifElse isTarget bs [])
           closureMods) in
@@ -1134,21 +1097,20 @@ term inferModulesGiven =
                 targetNamespaces in
             let bs := optionals.givens
                 (lists.map
-                  (λd.cases(Definition){
-                      `term` = λtd.given(Binding{
-                            name = TermDefinition[name] td,
-                            `term` = TermDefinition[body] td,
-                            typeScheme = optionals.map
-                                termSignatureToTypeScheme
-                                (TermDefinition[signature] td)}),
-                      `_` = none}
-                      d)
+                  (λd. case Definition d {
+                      term td = given(Binding{
+                          name = TermDefinition[name] td,
+                          term = TermDefinition[body] td,
+                          typeScheme = optionals.map
+                              termSignatureToTypeScheme
+                              (TermDefinition[signature] td)}),
+                      _ = none})
                   (Module[definitions] m)) in
             ifElse
               isTarget
               []
               (lists.filter
-                (λb.optionals.isGiven (Binding[typeScheme] b))
+                (λb. optionals.isGiven (Binding[typeScheme] b))
                 bs))
           closureMods) in
     eithers.bind
@@ -1159,7 +1121,9 @@ term inferModulesGiven =
         let allInferredBindings := lists.concat2
             newlyInferredBindings
             untouchedTypedBindings in
-        right(lists.map (refreshModule allInferredBindings) targetMods))
+        right(lists.map
+          (refreshModule allInferredBindings)
+          targetMods))
 
 ## Lower Definition.primitive arms to Definition.term arms with term-encoded PrimitiveDefinition
 term lowerPrimitiveDefinitions =
@@ -1173,32 +1137,31 @@ term lowerPrimitiveDefinitions =
           constraints = maps.empty} in
     let origDefs := Module[definitions] m in
     let hasPrim := lists.foldl
-        (λacc, d.or acc (cases(Definition){`primitive` = λ`_`.true, `_` = false} d))
+        (λacc, d. or acc (case Definition d {primitive _ = true, _ = false}))
         false
         origDefs in
     ifElse
       (not hasPrim)
       m
       (let newDefs := lists.map
-          (λd.cases(Definition){
-              `primitive` = λpd.Definition{
-                    `term` = TermDefinition{
-                      name = PrimitiveDefinition[name] pd,
-                      metadata = none,
-                      signature = given(primDefSig),
-                      body = encode.packaging.primitiveDefinition pd}},
-              `_` = d}
-              d)
+          (λd. case Definition d {
+              primitive pd = Definition{
+                term = TermDefinition{
+                  name = PrimitiveDefinition[name] pd,
+                  metadata = none,
+                  signature = given(primDefSig),
+                  body = encode.packaging.primitiveDefinition pd}},
+              _ = d})
           origDefs in
       let currentDeps := Module[dependencies] m in
       let filteredDeps := lists.filter
-          (λdep.and
-              (not (equal (ModuleDependency[`module`] dep) pkgNs))
-              (not (equal (ModuleDependency[`module`] dep) coreNs)))
+          (λdep. and
+              (not (equal (ModuleDependency[module] dep) pkgNs))
+              (not (equal (ModuleDependency[module] dep) coreNs)))
           currentDeps in
       let newDeps := lists.concat2
           filteredDeps
-          [ModuleDependency{`module` = pkgNs, package = none}, ModuleDependency{`module` = coreNs, package = none}] in
+          [ModuleDependency{module = pkgNs, package = none}, ModuleDependency{module = coreNs, package = none}] in
       Module{name = Module[name] m, metadata = Module[metadata] m, dependencies = newDeps, definitions = newDefs})
 
 ## Compute transitive closure of dependencies for a set of modules
@@ -1206,14 +1169,14 @@ term moduleDepsTransitive =
   λnsMap, modules.
     let closure := sets.union
         (transitiveDeps
-          (λm.lists.map (λdep.ModuleDependency[`module`] dep) (Module[dependencies] m))
+          (λm. lists.map (λdep. ModuleDependency[module] dep) (Module[dependencies] m))
           nsMap
           modules)
-        (sets.fromList (lists.map (λm.Module[name] m) modules))
-    in optionals.givens (lists.map (λn.maps.lookup n nsMap) (sets.toList closure))
+        (sets.fromList (lists.map (λm. Module[name] m) modules))
+    in optionals.givens (lists.map (λn. maps.lookup n nsMap) (sets.toList closure))
 
 ## Convert a module name to a file path (e.g., hydra.core.model -> hydra/core)
-term moduleNameToPath = λns.strings.join "/" (strings.splitOn "." (ModuleName[] ns))
+term moduleNameToPath = λns. strings.join "/" (strings.splitOn "." (ModuleName[] ns))
 
 ## Convert a Module to a JSON string
 term moduleToJson =
@@ -1221,10 +1184,10 @@ term moduleToJson =
     let `term` := encode.packaging.module m in
     let modType := Type{variable = Name{"hydra.core.packaging.Module"}} in
     eithers.map
-      (λjson.printJson json)
+      (λjson. printJson json)
       (eithers.bimap
-        (λ`_e`.Error{other = wrap(OtherError){`_e`}})
-        (λ`_a`.`_a`)
+        (λ`_e`. Error{other = wrap(OtherError){`_e`}})
+        (λ`_a`. `_a`)
         (toJson schemaMap false Name{"hydra.core.packaging.Module"} modType `term`))
 
 ## Convert a generated Module into a Source module
@@ -1237,7 +1200,7 @@ term moduleToSourceModule =
         (lists.drop 1:int32 (strings.splitOn "." (ModuleName[] (Module[name] m)))))} in
     let modTypeNs := ModuleName{"hydra.core.packaging"} in
     let moduleDef := Definition{
-      `term` = TermDefinition{
+      term = TermDefinition{
         name = Name{strings.concat2 (ModuleName[] sourceNs) ".module_"},
         metadata = none,
         signature = given(typeSchemeToTermSignature
@@ -1257,7 +1220,7 @@ term moduleToSourceModule =
           seeAlso = [],
           lifecycle = none,
           provisions = []}),
-      dependencies = [ModuleDependency{`module` = modTypeNs, package = none}],
+      dependencies = [ModuleDependency{module = modTypeNs, package = none}],
       definitions = [moduleDef]}
 
 ## Build a graph from universe modules and working modules, using an explicit bootstrap graph
@@ -1265,81 +1228,78 @@ term modulesToGraph =
   λbsGraph, universeModules, modules.
     let universe := maps.fromList
         (lists.map
-          (λm.(Module[name] m, m))
+          (λm. (Module[name] m, m))
           (lists.concat2 universeModules modules)) in
     let closureModules := moduleDepsTransitive
         universe
         (lists.concat2 universeModules modules) in
     let schemaElements := lists.concat
         (lists.map
-          (λm.optionals.givens
+          (λm. optionals.givens
               (lists.map
-                (λd.cases(Definition){
-                    `type` = λtd.given((λname, typ.
-                          let schemaTerm := Term{
-                            variable = Name{"hydra.core.model.Type"}} in
-                          let dataTerm := normalizeTermAnnotations
-                              Term{
-                                annotated = AnnotatedTerm{
-                                  body = encode.model.type typ,
-                                  annotation = wrapAnnotationMap
-                                      (maps.fromList [(keyType, schemaTerm)])}} in
-                          Binding{
-                            name = name,
-                            `term` = dataTerm,
-                            typeScheme = given(TypeScheme{
-                                variables = [],
-                                body = Type{
-                                  variable = Name{"hydra.core.model.Type"}},
-                                constraints = maps.empty})})
-                          (TypeDefinition[name] td)
-                          (TypeScheme[body]
-                            (TypeDefinition[body] td))),
-                    `_` = none}
-                    d)
+                (λd. case Definition d {
+                    type td = given((λname, typ.
+                        let schemaTerm := Term{
+                          variable = Name{"hydra.core.model.Type"}} in
+                        let dataTerm := normalizeTermAnnotations
+                            Term{
+                              annotated = AnnotatedTerm{
+                                body = encode.model.type typ,
+                                annotation = wrapAnnotationMap
+                                    (maps.fromList [(keyType, schemaTerm)])}} in
+                        Binding{
+                          name = name,
+                          term = dataTerm,
+                          typeScheme = given(TypeScheme{
+                              variables = [],
+                              body = Type{
+                                variable = Name{"hydra.core.model.Type"}},
+                              constraints = maps.empty})})
+                        (TypeDefinition[name] td)
+                        (TypeScheme[body]
+                          (TypeDefinition[body] td))),
+                    _ = none})
                 (Module[definitions] m)))
           closureModules) in
     let dataElements := lists.concat
         (lists.map
-          (λm.optionals.givens
+          (λm. optionals.givens
               (lists.map
-                (λd.cases(Definition){
-                    `term` = λtd.given(Binding{
-                          name = TermDefinition[name] td,
-                          `term` = TermDefinition[body] td,
-                          typeScheme = optionals.map
-                              termSignatureToTypeScheme
-                              (TermDefinition[signature] td)}),
-                    `_` = none}
-                    d)
+                (λd. case Definition d {
+                    term td = given(Binding{
+                        name = TermDefinition[name] td,
+                        term = TermDefinition[body] td,
+                        typeScheme = optionals.map
+                            termSignatureToTypeScheme
+                            (TermDefinition[signature] td)}),
+                    _ = none})
                 (Module[definitions] m)))
           closureModules) in
     let schemaGraph := elementsToGraph bsGraph maps.empty schemaElements in
     let schemaTypes := eithers.either
-        (λ`_`.maps.empty)
-        (λ`_r`.`_r`)
+        (λ_. maps.empty)
+        (λ`_r`. `_r`)
         (schemaGraphToTypingEnvironment schemaGraph) in
     let baseGraph := elementsToGraph bsGraph schemaTypes dataElements in
     let universeDataElements := lists.concat
         (lists.map
-          (λm.optionals.givens
+          (λm. optionals.givens
               (lists.map
-                (λd.cases(Definition){
-                    `term` = λtd.given(Binding{
-                          name = TermDefinition[name] td,
-                          `term` = TermDefinition[body] td,
-                          typeScheme = optionals.map
-                              termSignatureToTypeScheme
-                              (TermDefinition[signature] td)}),
-                    `_` = none}
-                    d)
+                (λd. case Definition d {
+                    term td = given(Binding{
+                        name = TermDefinition[name] td,
+                        term = TermDefinition[body] td,
+                        typeScheme = optionals.map
+                            termSignatureToTypeScheme
+                            (TermDefinition[signature] td)}),
+                    _ = none})
                 (Module[definitions] m)))
           universeModules) in
     let universeBoundTypes := maps.fromList
         (optionals.givens
           (lists.map
-            (λb.optionals.map
-                (λts.(Binding[name] b, ts))
+            (λb. optionals.map
+                (λts. (Binding[name] b, ts))
                 (Binding[typeScheme] b))
             universeDataElements)) in
     Graph{
@@ -1354,21 +1314,20 @@ term modulesToGraph =
 
 ## Rebuild a module's term definitions using freshly inferred bindings
 term refreshModule =
-  λinferredElements, m.ifElse
+  λinferredElements, m. ifElse
       (not
         (not
           (lists.isEmpty
             (optionals.givens
               (lists.map
-                (λd.cases(Definition){
-                    `term` = λtd.given(Binding{
-                          name = TermDefinition[name] td,
-                          `term` = TermDefinition[body] td,
-                          typeScheme = optionals.map
-                              termSignatureToTypeScheme
-                              (TermDefinition[signature] td)}),
-                    `_` = none}
-                    d)
+                (λd. case Definition d {
+                    term td = given(Binding{
+                        name = TermDefinition[name] td,
+                        term = TermDefinition[body] td,
+                        typeScheme = optionals.map
+                            termSignatureToTypeScheme
+                            (TermDefinition[signature] td)}),
+                    _ = none})
                 (Module[definitions] m))))))
       m
       Module{
@@ -1377,24 +1336,21 @@ term refreshModule =
         dependencies = Module[dependencies] m,
         definitions = optionals.givens
             (lists.map
-              (λd.cases(Definition){
-                  `type` = λtd.given(Definition{`type` = td}),
-                  `term` = λtd.optionals.map
-                        (λb.Definition{
-                            `term` = TermDefinition{
-                              name = Binding[name] b,
-                              metadata = none,
-                              signature = optionals.map
-                                  typeSchemeToTermSignature
-                                  (Binding[typeScheme] b),
-                              body = Binding[`term`] b}})
-                        (lists.find
-                          (λb.equal
-                              (Binding[name] b)
-                              (TermDefinition[name] td))
-                          inferredElements),
-                  `primitive` = λpd.given(Definition{`primitive` = pd})}
-                  d)
+              (λd. case Definition d {
+                  type td = given(Definition{type = td}),
+                  term td = optionals.map
+                      (λb. Definition{
+                          term = TermDefinition{
+                            name = Binding[name] b,
+                            metadata = none,
+                            signature = optionals.map
+                                typeSchemeToTermSignature
+                                (Binding[typeScheme] b),
+                            body = Binding[term] b}})
+                      (lists.find
+                        (λb. equal (Binding[name] b) (TermDefinition[name] td))
+                        inferredElements),
+                  primitive pd = given(Definition{primitive = pd})})
               (Module[definitions] m))}
 
 ## Compute transitive closure of module dependencies
@@ -1403,19 +1359,19 @@ term transitiveDeps =
     let initialDeps := sets.fromList
         (lists.concat
           (lists.map
-            (λm.lists.filter (λdep.not (equal dep (Module[name] m))) (getDeps m))
+            (λm. lists.filter (λdep. not (equal dep (Module[name] m))) (getDeps m))
             startMods)) in
-    let go := λpending, visited.ifElse
+    let go := λpending, visited. ifElse
           (sets.isEmpty pending)
           visited
           (let newVisited := sets.union visited pending in
           let nextDeps := sets.fromList
               (lists.concat
                 (lists.map
-                  (λnsv.optionals.match
+                  (λnsv. optionals.match
                       (maps.lookup nsv nsMap)
                       []
-                      (λdepMod.getDeps depMod))
+                      (λdepMod. getDeps depMod))
                   (sets.toList pending))) in
           let newPending := sets.difference nextDeps newVisited in
           go newPending newVisited) in

@@ -339,29 +339,25 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  `module`: CaseConvention,
+>  module: CaseConvention,
 #^^ source.hydra
-#  ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#   ^^^^^^ source.hydra variable.other.escaped.hydra
-#         ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#          ^ source.hydra punctuation.separator.type.hydra
-#           ^ source.hydra
-#            ^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                          ^^ source.hydra
+#  ^^^^^^ source.hydra variable.other.member.hydra
+#        ^ source.hydra punctuation.separator.type.hydra
+#         ^ source.hydra
+#          ^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
+#                        ^^ source.hydra
 >
 >  ## Convention for top-level term definitions (functions, module-level values)
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  `term`: CaseConvention,
+>  term: CaseConvention,
 #^^ source.hydra
-#  ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#   ^^^^ source.hydra variable.other.escaped.hydra
-#       ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#        ^ source.hydra punctuation.separator.type.hydra
-#         ^ source.hydra
-#          ^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                        ^^ source.hydra
+#  ^^^^ source.hydra variable.other.member.hydra
+#      ^ source.hydra punctuation.separator.type.hydra
+#       ^ source.hydra
+#        ^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
+#                      ^^ source.hydra
 >
 >  ## Convention for locally-bound term names (lambda parameters, let-bindings)
 #^^ source.hydra
@@ -379,15 +375,13 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  `type`: CaseConvention,
+>  type: CaseConvention,
 #^^ source.hydra
-#  ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#   ^^^^ source.hydra variable.other.escaped.hydra
-#       ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#        ^ source.hydra punctuation.separator.type.hydra
-#         ^ source.hydra
-#          ^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                        ^^ source.hydra
+#  ^^^^ source.hydra variable.other.member.hydra
+#      ^ source.hydra punctuation.separator.type.hydra
+#       ^ source.hydra
+#        ^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
+#                      ^^ source.hydra
 >
 >  ## Convention for type-level variable names
 #^^ source.hydra
@@ -802,15 +796,13 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  `term`: Term,
+>  term: Term,
 #^^ source.hydra
-#  ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#   ^^^^ source.hydra variable.other.escaped.hydra
-#       ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#        ^ source.hydra punctuation.separator.type.hydra
-#         ^ source.hydra
-#          ^^^^ source.hydra entity.name.type.hydra
-#              ^^ source.hydra
+#  ^^^^ source.hydra variable.other.member.hydra
+#      ^ source.hydra punctuation.separator.type.hydra
+#       ^ source.hydra
+#        ^^^^ source.hydra entity.name.type.hydra
+#            ^^ source.hydra
 >
 >  ## The optional type scheme of the binding, needed to declare its own type parameters
 #^^ source.hydra
@@ -932,18 +924,16 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  `cases`: list<TcoCaseAlternative>}
+>  cases: list<TcoCaseAlternative>}
 #^^ source.hydra
-#  ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#   ^^^^^ source.hydra variable.other.escaped.hydra
-#        ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#         ^ source.hydra punctuation.separator.type.hydra
-#          ^ source.hydra
-#           ^^^^ source.hydra support.type.hydra
-#               ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                ^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                  ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                   ^^ source.hydra
+#  ^^^^^ source.hydra variable.other.member.hydra
+#       ^ source.hydra punctuation.separator.type.hydra
+#        ^ source.hydra
+#         ^^^^ source.hydra support.type.hydra
+#             ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#              ^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
+#                                ^ source.hydra punctuation.definition.typeargs.end.hydra
+#                                 ^^ source.hydra
 >
 >## A set of 'let' bindings together with a lowered body, mirroring Core.Let
 #^^ source.hydra comment.block.documentation.hydra
@@ -1069,15 +1059,13 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  `cases`: TcoCaseStatement,
+>  cases: TcoCaseStatement,
 #^^ source.hydra
-#  ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#   ^^^^^ source.hydra variable.other.escaped.hydra
-#        ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#         ^ source.hydra punctuation.separator.type.hydra
-#          ^ source.hydra
-#           ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                           ^^ source.hydra
+#  ^^^^^ source.hydra variable.other.member.hydra
+#       ^ source.hydra punctuation.separator.type.hydra
+#        ^ source.hydra
+#         ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
+#                         ^^ source.hydra
 >
 >  ## Bindings that must be recomputed on every iteration, mirroring Core.Let
 #^^ source.hydra

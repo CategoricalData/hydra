@@ -13,39 +13,33 @@ import hydra.core.yaml.model
 term fromYaml =
   λtypes, tname, typ, node.
     let jsonResult := yamlToJson node
-    in eithers.either (λerr.left(err)) (λjson.fromJson types false tname typ json) jsonResult
+    in eithers.either (λerr. left(err)) (λjson. fromJson types false tname typ json) jsonResult
 
 ## Convert a YAML node to a JSON value. Fails for non-JSON YAML features (e.g. non-string mapping keys).
 term yamlToJson =
-  λnode.cases(Node){
-      mapping = λm.
-          let convertEntry := λkv.
-              let keyNode := first kv in
-              let valNode := second kv in
-              let keyResult := cases(Node){
-                  scalar = λs.cases(Scalar){
-                        str = λstr.right(str),
-                        `_` = left("non-string YAML mapping key")}
-                        s,
-                  `_` = left("non-scalar YAML mapping key")}
-                  keyNode in
-              eithers.either
-                (λerr.left(err))
-                (λkey.
-                  let valResult := yamlToJson valNode
-                  in eithers.map (λv.(key, v)) valResult)
-                keyResult in
-          let entries := eithers.mapList convertEntry (toList m) in
-          eithers.map (λes.Value{object = es}) entries,
-      scalar = λs.cases(Scalar){
-            bool = λb.right(Value{`boolean` = b}),
-            `decimal` = λd.right(Value{number = d}),
-            float = λf.right(Value{number = float64ToDecimal f}),
-            int = λi.right(Value{number = bigintToDecimal i}),
-            null = λ`_`.right(Value{null}),
-            str = λstr.right(Value{`string` = str})}
-            s,
-      sequence = λnodes.
-          let results := eithers.mapList (λn.yamlToJson n) nodes
-          in eithers.map (λvs.Value{array = vs}) results}
-      node
+  λnode. case Node node {
+      mapping m = let convertEntry := λkv.
+            let keyNode := first kv in
+            let valNode := second kv in
+            let keyResult := case Node keyNode {
+                scalar s = case Scalar s {
+                    str str = right(str),
+                    _ = left("non-string YAML mapping key")},
+                _ = left("non-scalar YAML mapping key")} in
+            eithers.either
+              (λerr. left(err))
+              (λkey.
+                let valResult := yamlToJson valNode
+                in eithers.map (λv. (key, v)) valResult)
+              keyResult in
+        let entries := eithers.mapList convertEntry (toList m) in
+        eithers.map (λes. Value{object = es}) entries,
+      scalar s = case Scalar s {
+          bool b = right(Value{boolean = b}),
+          decimal d = right(Value{number = d}),
+          float f = right(Value{number = float64ToDecimal f}),
+          int i = right(Value{number = bigintToDecimal i}),
+          null _ = right(Value{null}),
+          str str = right(Value{string = str})},
+      sequence nodes = let results := eithers.mapList (λn. yamlToJson n) nodes
+        in eithers.map (λvs. Value{array = vs}) results}

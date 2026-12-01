@@ -8,25 +8,25 @@ import hydra.core.typing
 type Definition = union{
 
   ## A primitive definition
-  `primitive`: PrimitiveDefinition,
+  primitive: PrimitiveDefinition,
 
   ## A term definition
-  `term`: TermDefinition,
+  term: TermDefinition,
 
   ## A type definition
-  `type`: TypeDefinition}
+  type: TypeDefinition}
 
 ## A typed reference to a definition: a type, a term, or a primitive, identified by name
 type DefinitionReference = union{
 
   ## A reference to a primitive definition, by name
-  `primitive`: Name,
+  primitive: Name,
 
   ## A reference to a term definition, by name
-  `term`: Name,
+  term: Name,
 
   ## A reference to a type definition, by name
-  `type`: Name}
+  type: Name}
 
 ## The scope in which a package dependency is required. Relevant mainly to dependencies on third-party (non-Hydra) artifacts, where build systems distinguish compile-time, runtime, test-only, and build-tool-only dependencies. Hydra inter-package dependencies normally leave the scope unspecified.
 type DependencyScope = union{
@@ -68,7 +68,7 @@ type EntityReference = union{
   definition: DefinitionReference,
 
   ## A reference to a module, by name
-  `module`: ModuleName,
+  module: ModuleName,
 
   ## A reference to a package, by name
   package: PackageName,
@@ -107,7 +107,7 @@ type Module = record{
 type ModuleDependency = record{
 
   ## The name of the depended-on module
-  `module`: ModuleName,
+  module: ModuleName,
 
   ## The package providing the depended-on module, if disambiguation is required
   package: optional<PackageName>}

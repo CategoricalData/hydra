@@ -52,36 +52,39 @@
 #     ^^^^^^^^^^ source.hydra entity.name.function.hydra
 #               ^ source.hydra
 #                ^ source.hydra keyword.operator.equals.hydra
->  λvalue.cases(Value){
+>  λvalue. case Value value {
 #^^ source.hydra
 #  ^ source.hydra storage.type.function.lambda.hydra
 #   ^^^^^ source.hydra variable.parameter.hydra
 #        ^ source.hydra punctuation.separator.binder.hydra
-#         ^^^^^ source.hydra keyword.control.hydra
+#         ^ source.hydra
+#          ^^^^ source.hydra keyword.control.hydra
 #              ^ source.hydra
 #               ^^^^^ source.hydra entity.name.type.hydra
-#                    ^^^ source.hydra
->      array = λarr.Node{sequence = lists.map (λv.jsonToYaml v) arr},
+#                    ^ source.hydra
+#                     ^^^^^ source.hydra variable.other.hydra
+#                          ^^^ source.hydra
+>      array arr = Node{sequence = lists.map (λv. jsonToYaml v) arr},
 #^^^^^^ source.hydra
 #      ^^^^^ source.hydra variable.other.member.hydra
 #           ^ source.hydra
-#            ^ source.hydra keyword.operator.equals.hydra
-#             ^ source.hydra
-#              ^ source.hydra storage.type.function.lambda.hydra
-#               ^^^ source.hydra variable.parameter.hydra
-#                  ^ source.hydra punctuation.separator.binder.hydra
-#                   ^^^^ source.hydra entity.name.type.nominal.hydra
-#                       ^ source.hydra punctuation.definition.fields.begin.hydra
-#                        ^^^^^^^^ source.hydra variable.other.member.hydra
-#                                ^ source.hydra
-#                                 ^ source.hydra keyword.operator.equals.hydra
-#                                  ^ source.hydra
-#                                   ^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#            ^^^ source.hydra variable.parameter.hydra
+#               ^ source.hydra
+#                ^ source.hydra keyword.operator.equals.hydra
+#                 ^ source.hydra
+#                  ^^^^ source.hydra entity.name.type.nominal.hydra
+#                      ^ source.hydra punctuation.definition.fields.begin.hydra
+#                       ^^^^^^^^ source.hydra variable.other.member.hydra
+#                               ^ source.hydra
+#                                ^ source.hydra keyword.operator.equals.hydra
+#                                 ^ source.hydra
+#                                  ^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                           ^ source.hydra
 #                                            ^ source.hydra
-#                                             ^ source.hydra
-#                                              ^ source.hydra storage.type.function.lambda.hydra
-#                                               ^ source.hydra variable.parameter.hydra
-#                                                ^ source.hydra punctuation.separator.binder.hydra
+#                                             ^ source.hydra storage.type.function.lambda.hydra
+#                                              ^ source.hydra variable.parameter.hydra
+#                                               ^ source.hydra punctuation.separator.binder.hydra
+#                                                ^ source.hydra
 #                                                 ^^^^^^^^^^ source.hydra variable.other.hydra
 #                                                           ^ source.hydra
 #                                                            ^ source.hydra variable.other.hydra
@@ -90,44 +93,14 @@
 #                                                               ^^^ source.hydra variable.other.hydra
 #                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                   ^^ source.hydra
->      `boolean` = λb.Node{scalar = Scalar{bool = b}},
+>      boolean b = Node{scalar = Scalar{bool = b}},
 #^^^^^^ source.hydra
-#      ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#       ^^^^^^^ source.hydra variable.other.escaped.hydra
-#              ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#      ^^^^^^^ source.hydra variable.other.member.hydra
+#             ^ source.hydra
+#              ^ source.hydra variable.parameter.hydra
 #               ^ source.hydra
 #                ^ source.hydra keyword.operator.equals.hydra
 #                 ^ source.hydra
-#                  ^ source.hydra storage.type.function.lambda.hydra
-#                   ^ source.hydra variable.parameter.hydra
-#                    ^ source.hydra punctuation.separator.binder.hydra
-#                     ^^^^ source.hydra entity.name.type.nominal.hydra
-#                         ^ source.hydra punctuation.definition.fields.begin.hydra
-#                          ^^^^^^ source.hydra variable.other.member.hydra
-#                                ^ source.hydra
-#                                 ^ source.hydra keyword.operator.equals.hydra
-#                                  ^ source.hydra
-#                                   ^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                         ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                          ^^^^ source.hydra variable.other.member.hydra
-#                                              ^ source.hydra
-#                                               ^ source.hydra keyword.operator.equals.hydra
-#                                                ^ source.hydra
-#                                                 ^ source.hydra variable.other.hydra
-#                                                  ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                   ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                    ^^ source.hydra
->      null = λ`_`.Node{scalar = Scalar{null}},
-#^^^^^^ source.hydra
-#      ^^^^ source.hydra variable.other.member.hydra
-#          ^ source.hydra
-#           ^ source.hydra keyword.operator.equals.hydra
-#            ^ source.hydra
-#             ^ source.hydra storage.type.function.lambda.hydra
-#              ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#               ^ source.hydra variable.other.escaped.hydra
-#                ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                 ^ source.hydra punctuation.separator.binder.hydra
 #                  ^^^^ source.hydra entity.name.type.nominal.hydra
 #                      ^ source.hydra punctuation.definition.fields.begin.hydra
 #                       ^^^^^^ source.hydra variable.other.member.hydra
@@ -137,133 +110,148 @@
 #                                ^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                      ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                       ^^^^ source.hydra variable.other.member.hydra
-#                                           ^ source.hydra punctuation.definition.fields.end.hydra
-#                                            ^ source.hydra punctuation.definition.fields.end.hydra
-#                                             ^^ source.hydra
->      number = λn.Node{scalar = Scalar{`decimal` = n}},
+#                                           ^ source.hydra
+#                                            ^ source.hydra keyword.operator.equals.hydra
+#                                             ^ source.hydra
+#                                              ^ source.hydra variable.other.hydra
+#                                               ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                 ^^ source.hydra
+>      null _ = Node{scalar = Scalar{null}},
 #^^^^^^ source.hydra
-#      ^^^^^^ source.hydra variable.other.member.hydra
+#      ^^^^ source.hydra variable.other.member.hydra
+#          ^ source.hydra
+#           ^ source.hydra variable.parameter.hydra
 #            ^ source.hydra
 #             ^ source.hydra keyword.operator.equals.hydra
 #              ^ source.hydra
-#               ^ source.hydra storage.type.function.lambda.hydra
-#                ^ source.hydra variable.parameter.hydra
-#                 ^ source.hydra punctuation.separator.binder.hydra
-#                  ^^^^ source.hydra entity.name.type.nominal.hydra
-#                      ^ source.hydra punctuation.definition.fields.begin.hydra
-#                       ^^^^^^ source.hydra variable.other.member.hydra
-#                             ^ source.hydra
-#                              ^ source.hydra keyword.operator.equals.hydra
-#                               ^ source.hydra
-#                                ^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                      ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                       ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                                        ^^^^^^^ source.hydra variable.other.escaped.hydra
-#                                               ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                                                ^ source.hydra
-#                                                 ^ source.hydra keyword.operator.equals.hydra
-#                                                  ^ source.hydra
-#                                                   ^ source.hydra variable.other.hydra
-#                                                    ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                     ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                      ^^ source.hydra
->      object = λobj.Node{
+#               ^^^^ source.hydra entity.name.type.nominal.hydra
+#                   ^ source.hydra punctuation.definition.fields.begin.hydra
+#                    ^^^^^^ source.hydra variable.other.member.hydra
+#                          ^ source.hydra
+#                           ^ source.hydra keyword.operator.equals.hydra
+#                            ^ source.hydra
+#                             ^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                   ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                    ^^^^ source.hydra variable.other.member.hydra
+#                                        ^ source.hydra punctuation.definition.fields.end.hydra
+#                                         ^ source.hydra punctuation.definition.fields.end.hydra
+#                                          ^^ source.hydra
+>      number n = Node{scalar = Scalar{decimal = n}},
 #^^^^^^ source.hydra
 #      ^^^^^^ source.hydra variable.other.member.hydra
 #            ^ source.hydra
-#             ^ source.hydra keyword.operator.equals.hydra
-#              ^ source.hydra
-#               ^ source.hydra storage.type.function.lambda.hydra
-#                ^^^ source.hydra variable.parameter.hydra
-#                   ^ source.hydra punctuation.separator.binder.hydra
-#                    ^^^^ source.hydra entity.name.type.nominal.hydra
-#                        ^ source.hydra punctuation.definition.fields.begin.hydra
->            mapping = fromList
-#^^^^^^^^^^^^ source.hydra
-#            ^^^^^^^ source.hydra variable.other.member.hydra
-#                   ^ source.hydra
-#                    ^ source.hydra keyword.operator.equals.hydra
-#                     ^ source.hydra
-#                      ^^^^^^^^ source.hydra variable.other.hydra
->                (lists.map
-#^^^^^^^^^^^^^^^^ source.hydra
-#                ^ source.hydra
-#                 ^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                  (λkv.(Node{scalar = Scalar{str = first kv}}, jsonToYaml (second kv)))
-#^^^^^^^^^^^^^^^^^^ source.hydra
-#                  ^ source.hydra
-#                   ^ source.hydra storage.type.function.lambda.hydra
-#                    ^^ source.hydra variable.parameter.hydra
-#                      ^ source.hydra punctuation.separator.binder.hydra
-#                       ^ source.hydra
-#                        ^^^^ source.hydra entity.name.type.nominal.hydra
-#                            ^ source.hydra punctuation.definition.fields.begin.hydra
-#                             ^^^^^^ source.hydra variable.other.member.hydra
-#                                   ^ source.hydra
-#                                    ^ source.hydra keyword.operator.equals.hydra
-#                                     ^ source.hydra
-#                                      ^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                            ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                             ^^^ source.hydra variable.other.member.hydra
-#                                                ^ source.hydra
-#                                                 ^ source.hydra keyword.operator.equals.hydra
-#                                                  ^ source.hydra
-#                                                   ^^^^^ source.hydra variable.other.hydra
-#                                                        ^ source.hydra
-#                                                         ^^ source.hydra variable.other.hydra
-#                                                           ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                            ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                             ^^ source.hydra
-#                                                               ^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                         ^ source.hydra
-#                                                                          ^ source.hydra
-#                                                                           ^^^^^^ source.hydra variable.other.hydra
-#                                                                                 ^ source.hydra
-#                                                                                  ^^ source.hydra variable.other.hydra
-#                                                                                    ^ source.hydra
-#                                                                                     ^ source.hydra
-#                                                                                      ^ source.hydra
->                  obj)},
-#^^^^^^^^^^^^^^^^^^ source.hydra
-#                  ^^^ source.hydra variable.other.hydra
-#                     ^ source.hydra
-#                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                       ^^ source.hydra
->      `string` = λs.Node{scalar = Scalar{str = s}}}
-#^^^^^^ source.hydra
-#      ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#       ^^^^^^ source.hydra variable.other.escaped.hydra
-#             ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#             ^ source.hydra variable.parameter.hydra
 #              ^ source.hydra
 #               ^ source.hydra keyword.operator.equals.hydra
 #                ^ source.hydra
-#                 ^ source.hydra storage.type.function.lambda.hydra
-#                  ^ source.hydra variable.parameter.hydra
-#                   ^ source.hydra punctuation.separator.binder.hydra
-#                    ^^^^ source.hydra entity.name.type.nominal.hydra
-#                        ^ source.hydra punctuation.definition.fields.begin.hydra
-#                         ^^^^^^ source.hydra variable.other.member.hydra
-#                               ^ source.hydra
-#                                ^ source.hydra keyword.operator.equals.hydra
-#                                 ^ source.hydra
-#                                  ^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                        ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                         ^^^ source.hydra variable.other.member.hydra
-#                                            ^ source.hydra
-#                                             ^ source.hydra keyword.operator.equals.hydra
-#                                              ^ source.hydra
-#                                               ^ source.hydra variable.other.hydra
-#                                                ^ source.hydra punctuation.definition.fields.end.hydra
+#                 ^^^^ source.hydra entity.name.type.nominal.hydra
+#                     ^ source.hydra punctuation.definition.fields.begin.hydra
+#                      ^^^^^^ source.hydra variable.other.member.hydra
+#                            ^ source.hydra
+#                             ^ source.hydra keyword.operator.equals.hydra
+#                              ^ source.hydra
+#                               ^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                     ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                      ^^^^^^^ source.hydra variable.other.member.hydra
+#                                             ^ source.hydra
+#                                              ^ source.hydra keyword.operator.equals.hydra
+#                                               ^ source.hydra
+#                                                ^ source.hydra variable.other.hydra
 #                                                 ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                  ^^ source.hydra
->      value
+#                                                  ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                   ^^ source.hydra
+>      object obj = Node{
 #^^^^^^ source.hydra
-#      ^^^^^ source.hydra variable.other.hydra
+#      ^^^^^^ source.hydra variable.other.member.hydra
+#            ^ source.hydra
+#             ^^^ source.hydra variable.parameter.hydra
+#                ^ source.hydra
+#                 ^ source.hydra keyword.operator.equals.hydra
+#                  ^ source.hydra
+#                   ^^^^ source.hydra entity.name.type.nominal.hydra
+#                       ^ source.hydra punctuation.definition.fields.begin.hydra
+>        mapping = fromList
+#^^^^^^^^ source.hydra
+#        ^^^^^^^ source.hydra variable.other.member.hydra
+#               ^ source.hydra
+#                ^ source.hydra keyword.operator.equals.hydra
+#                 ^ source.hydra
+#                  ^^^^^^^^ source.hydra variable.other.hydra
+>            (lists.map
+#^^^^^^^^^^^^ source.hydra
+#            ^ source.hydra
+#             ^^^^^^^^^ source.hydra variable.other.qualified.hydra
+>              (λkv. (Node{scalar = Scalar{str = first kv}}, jsonToYaml (second kv)))
+#^^^^^^^^^^^^^^ source.hydra
+#              ^ source.hydra
+#               ^ source.hydra storage.type.function.lambda.hydra
+#                ^^ source.hydra variable.parameter.hydra
+#                  ^ source.hydra punctuation.separator.binder.hydra
+#                   ^ source.hydra
+#                    ^ source.hydra
+#                     ^^^^ source.hydra entity.name.type.nominal.hydra
+#                         ^ source.hydra punctuation.definition.fields.begin.hydra
+#                          ^^^^^^ source.hydra variable.other.member.hydra
+#                                ^ source.hydra
+#                                 ^ source.hydra keyword.operator.equals.hydra
+#                                  ^ source.hydra
+#                                   ^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                         ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                          ^^^ source.hydra variable.other.member.hydra
+#                                             ^ source.hydra
+#                                              ^ source.hydra keyword.operator.equals.hydra
+#                                               ^ source.hydra
+#                                                ^^^^^ source.hydra variable.other.hydra
+#                                                     ^ source.hydra
+#                                                      ^^ source.hydra variable.other.hydra
+#                                                        ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                         ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                          ^^ source.hydra
+#                                                            ^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                      ^ source.hydra
+#                                                                       ^ source.hydra
+#                                                                        ^^^^^^ source.hydra variable.other.hydra
+#                                                                              ^ source.hydra
+#                                                                               ^^ source.hydra variable.other.hydra
+#                                                                                 ^ source.hydra
+#                                                                                  ^ source.hydra
+#                                                                                   ^ source.hydra
+>              obj)},
+#^^^^^^^^^^^^^^ source.hydra
+#              ^^^ source.hydra variable.other.hydra
+#                 ^ source.hydra
+#                  ^ source.hydra punctuation.definition.fields.end.hydra
+#                   ^^ source.hydra
+>      string s = Node{scalar = Scalar{str = s}}}
+#^^^^^^ source.hydra
+#      ^^^^^^ source.hydra variable.other.member.hydra
+#            ^ source.hydra
+#             ^ source.hydra variable.parameter.hydra
+#              ^ source.hydra
+#               ^ source.hydra keyword.operator.equals.hydra
+#                ^ source.hydra
+#                 ^^^^ source.hydra entity.name.type.nominal.hydra
+#                     ^ source.hydra punctuation.definition.fields.begin.hydra
+#                      ^^^^^^ source.hydra variable.other.member.hydra
+#                            ^ source.hydra
+#                             ^ source.hydra keyword.operator.equals.hydra
+#                              ^ source.hydra
+#                               ^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                     ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                      ^^^ source.hydra variable.other.member.hydra
+#                                         ^ source.hydra
+#                                          ^ source.hydra keyword.operator.equals.hydra
+#                                           ^ source.hydra
+#                                            ^ source.hydra variable.other.hydra
+#                                             ^ source.hydra punctuation.definition.fields.end.hydra
+#                                              ^ source.hydra punctuation.definition.fields.end.hydra
+#                                               ^^ source.hydra
 >
 >## Encode a Hydra term to a YAML node via JSON encoding.
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term toYaml = λtypes, tname, typ, `term`.eithers.map (λv.jsonToYaml v) (toJson types false tname typ `term`)
+>term toYaml = λtypes, tname, typ, `term`. eithers.map (λv. jsonToYaml v) (toJson types false tname typ `term`)
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^ source.hydra entity.name.function.hydra
@@ -284,26 +272,28 @@
 #                                   ^^^^ source.hydra variable.other.escaped.hydra
 #                                       ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
 #                                        ^ source.hydra punctuation.separator.binder.hydra
-#                                         ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                                    ^^ source.hydra
-#                                                      ^ source.hydra storage.type.function.lambda.hydra
-#                                                       ^ source.hydra variable.parameter.hydra
-#                                                        ^ source.hydra punctuation.separator.binder.hydra
-#                                                         ^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                   ^ source.hydra
-#                                                                    ^ source.hydra variable.other.hydra
-#                                                                     ^^^ source.hydra
-#                                                                        ^^^^^^ source.hydra variable.other.hydra
-#                                                                              ^ source.hydra
-#                                                                               ^^^^^ source.hydra variable.other.hydra
-#                                                                                    ^ source.hydra
-#                                                                                     ^^^^^ source.hydra constant.language.boolean.hydra
-#                                                                                          ^ source.hydra
-#                                                                                           ^^^^^ source.hydra variable.other.hydra
-#                                                                                                ^ source.hydra
-#                                                                                                 ^^^ source.hydra variable.other.hydra
-#                                                                                                    ^ source.hydra
-#                                                                                                     ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                                                                                                      ^^^^ source.hydra variable.other.escaped.hydra
-#                                                                                                          ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                                                                                                           ^^ source.hydra
+#                                         ^ source.hydra
+#                                          ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                                     ^^ source.hydra
+#                                                       ^ source.hydra storage.type.function.lambda.hydra
+#                                                        ^ source.hydra variable.parameter.hydra
+#                                                         ^ source.hydra punctuation.separator.binder.hydra
+#                                                          ^ source.hydra
+#                                                           ^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                     ^ source.hydra
+#                                                                      ^ source.hydra variable.other.hydra
+#                                                                       ^^^ source.hydra
+#                                                                          ^^^^^^ source.hydra variable.other.hydra
+#                                                                                ^ source.hydra
+#                                                                                 ^^^^^ source.hydra variable.other.hydra
+#                                                                                      ^ source.hydra
+#                                                                                       ^^^^^ source.hydra constant.language.boolean.hydra
+#                                                                                            ^ source.hydra
+#                                                                                             ^^^^^ source.hydra variable.other.hydra
+#                                                                                                  ^ source.hydra
+#                                                                                                   ^^^ source.hydra variable.other.hydra
+#                                                                                                      ^ source.hydra
+#                                                                                                       ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
+#                                                                                                        ^^^^ source.hydra variable.other.escaped.hydra
+#                                                                                                            ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#                                                                                                             ^^ source.hydra

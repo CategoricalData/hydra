@@ -20,12 +20,12 @@ term capitalize = mapFirstLetter strings.toUpper
 ## Convert a string from one case convention to another
 term convertCase =
   λ`from`, to, original.
-    let parts := let byCaps := let splitOnUppercase := λacc, c.lists.concat2
+    let parts := let byCaps := let splitOnUppercase := λacc, c. lists.concat2
               (ifElse (isUpper c) [[]] [])
               (optionals.withDefault
                 acc
                 (optionals.map
-                  (λuc.lists.cons
+                  (λuc. lists.cons
                       (lists.cons c (first uc))
                       (second uc))
                   (lists.uncons acc)))
@@ -35,33 +35,25 @@ term convertCase =
             splitOnUppercase
             [[]]
             (lists.reverse (strings.toList (decapitalize original)))), byUnderscores := strings.splitOn "_" original, byDashes := strings.splitOn "-" original
-      in cases(CaseConvention){
-        camel = λ`_`.byCaps,
-        pascal = λ`_`.byCaps,
-        lowerSnake = λ`_`.byUnderscores,
-        upperSnake = λ`_`.byUnderscores,
-        upperDashed = λ`_`.byDashes}
-        `from`
-    in cases(CaseConvention){
-      camel = λ`_`.decapitalize
-            (strings.concat
-              (lists.map
-                (λ`arg_`.capitalize (strings.toLower `arg_`))
-                parts)),
-      pascal = λ`_`.strings.concat
-            (lists.map
-              (λ`arg_`.capitalize (strings.toLower `arg_`))
-              parts),
-      lowerSnake = λ`_`.strings.join "_" (lists.map strings.toLower parts),
-      upperSnake = λ`_`.strings.join "_" (lists.map strings.toUpper parts),
-      upperDashed = λ`_`.strings.join "-" (lists.map strings.toUpper parts)}
-      to
+      in case CaseConvention `from` {
+        camel _ = byCaps,
+        pascal _ = byCaps,
+        lowerSnake _ = byUnderscores,
+        upperSnake _ = byUnderscores,
+        upperDashed _ = byDashes}
+    in case CaseConvention to {
+      camel _ = decapitalize
+          (strings.concat (lists.map (λ`arg_`. capitalize (strings.toLower `arg_`)) parts)),
+      pascal _ = strings.concat (lists.map (λ`arg_`. capitalize (strings.toLower `arg_`)) parts),
+      lowerSnake _ = strings.join "_" (lists.map strings.toLower parts),
+      upperSnake _ = strings.join "_" (lists.map strings.toUpper parts),
+      upperDashed _ = strings.join "-" (lists.map strings.toUpper parts)}
 
 ## Convert a string from camel case (possibly with underscores) to lower snake case. Splits on underscores first, then converts each part from camel case.
 term convertCaseCamelOrUnderscoreToLowerSnake =
   λs.
     let parts := strings.splitOn "_" s in
-    let snakeParts := lists.map (λp.convertCaseCamelToLowerSnake p) parts in
+    let snakeParts := lists.map (λp. convertCaseCamelToLowerSnake p) parts in
     strings.join "_" snakeParts
 
 ## Convert a string from camel case to lower snake case
@@ -77,29 +69,29 @@ term convertCasePascalToUpperSnake = convertCase CaseConvention{pascal} CaseConv
 term decapitalize = mapFirstLetter strings.toLower
 
 ## Escape reserved words by appending an underscore
-term escapeWithUnderscore = λreserved, s.ifElse (sets.member s reserved) (strings.concat2 s "_") s
+term escapeWithUnderscore = λreserved, s. ifElse (sets.member s reserved) (strings.concat2 s "_") s
 
 ## Indent each line of a string with four spaces
-term indentLines = λs.let indent := λl.strings.concat2 "    " l in unlines (lists.map indent (lines s))
+term indentLines = λs. let indent := λl. strings.concat2 "    " l in unlines (lists.map indent (lines s))
 
 ## Format a string as a Java-style block comment
-term javaStyleComment = λs.strings.concat2 (strings.concat2 (strings.concat2 "/**\n" " * ") s) "\n */"
+term javaStyleComment = λs. strings.concat2 (strings.concat2 (strings.concat2 "/**\n" " * ") s) "\n */"
 
 ## Split a string into lines on newline (U+000A); a trailing newline is consumed without producing an empty trailing element, and the empty string yields the empty list.
 term lines =
-  λs.ifElse
+  λs. ifElse
       (strings.isEmpty s)
       []
       (let parts := strings.splitOn "\n" s
       in optionals.withDefault
         parts
         (optionals.map
-          (λlst.ifElse (strings.isEmpty lst) (optionals.withDefault parts (lists.init parts)) parts)
+          (λlst. ifElse (strings.isEmpty lst) (optionals.withDefault parts (lists.init parts)) parts)
           (lists.last parts)))
 
 ## A helper which maps the first letter of a string to another string
 term mapFirstLetter =
-  λmapping, s.ifElse
+  λmapping, s. ifElse
       (strings.isEmpty s)
       s
       (let `list` := strings.toList s
@@ -114,7 +106,7 @@ term mapFirstLetter =
 ## Replace sequences of non-alphanumeric characters with single underscores
 term nonAlnumToUnderscores =
   λinput.
-    let isAlnum := λc.or
+    let isAlnum := λc. or
           (and (gte c 65:int32) (lte c 90:int32))
           (or (and (gte c 97:int32) (lte c 122:int32)) (and (gte c 48:int32) (lte c 57:int32))) in
     let replace := λp, c.
@@ -139,21 +131,21 @@ term normalizeComment =
       optionals.match
         (strings.charAt lastIdx stripped)
         appended
-        (λlastChar.ifElse (equal lastChar 46:int32) stripped appended))
+        (λlastChar. ifElse (equal lastChar 46:int32) stripped appended))
 
 ## Sanitize a string by replacing non-alphanumeric characters and escaping reserved words
-term sanitizeWithUnderscores = λreserved, s.escapeWithUnderscore reserved (nonAlnumToUnderscores s)
+term sanitizeWithUnderscores = λreserved, s. escapeWithUnderscore reserved (nonAlnumToUnderscores s)
 
 ## Format a list of elements as a bracketed, comma-separated string
-term showList = λf, els.strings.concat ["[", strings.join ", " (lists.map f els), "]"]
+term showList = λf, els. strings.concat ["[", strings.join ", " (lists.map f els), "]"]
 
 ## Remove leading and trailing whitespace from a string
 term stripLeadingAndTrailingWhitespace =
-  λs.strings.fromList
+  λs. strings.fromList
       (lists.dropWhile isSpace (lists.reverse (lists.dropWhile isSpace (lists.reverse (strings.toList s)))))
 
 ## Join a list of strings with newlines (U+000A), appending a newline after each element including the last; the empty list yields the empty string.
-term unlines = λxs.strings.concat (lists.map (λl.strings.concat2 l "\n") xs)
+term unlines = λxs. strings.concat (lists.map (λl. strings.concat2 l "\n") xs)
 
 ## Replace special characters with their alphanumeric aliases
 term withCharacterAliases =
@@ -192,7 +184,7 @@ term withCharacterAliases =
           (123:int32, "lcub"),
           (124:int32, "verbar"),
           (125:int32, "rcub"),
-          (126:int32, "tilde")], alias := λc.optionals.withDefault
+          (126:int32, "tilde")], alias := λc. optionals.withDefault
           (lists.singleton c)
           (optionals.map strings.toList (maps.lookup c aliases))
     in strings.fromList (lists.filter isAlphaNum (lists.concat (lists.map alias (strings.toList original))))
@@ -202,7 +194,7 @@ term wrapLine =
   λmaxlen, input.
     let helper := λprev, rem.
         let trunc := lists.take maxlen rem, spanResult := lists.span
-            (λc.and (not (equal c 32:int32)) (not (equal c 9:int32)))
+            (λc. and (not (equal c 32:int32)) (not (equal c 9:int32)))
             (lists.reverse trunc), prefix := lists.reverse (second spanResult), suffix := lists.reverse (first spanResult)
         in ifElse
           (lte (lists.length rem) maxlen)
@@ -213,7 +205,7 @@ term wrapLine =
             (optionals.withDefault
               (helper (lists.cons trunc prev) (lists.drop maxlen rem))
               (optionals.map
-                (λpfxInit.helper
+                (λpfxInit. helper
                     (lists.cons pfxInit prev)
                     (lists.concat2 suffix (lists.drop maxlen rem)))
                 (lists.init prefix))))

@@ -68,7 +68,7 @@
 #      ^ source.hydra
 #       ^^ source.hydra variable.parameter.hydra
 #         ^ source.hydra punctuation.separator.binder.hydra
->    let parse := λinput.cases(ParseResult){
+>    let parse := λinput. case ParseResult (Parser[] p1 input) {
 #^^^^ source.hydra
 #    ^^^ source.hydra keyword.control.hydra
 #       ^ source.hydra
@@ -79,95 +79,92 @@
 #                 ^ source.hydra storage.type.function.lambda.hydra
 #                  ^^^^^ source.hydra variable.parameter.hydra
 #                       ^ source.hydra punctuation.separator.binder.hydra
-#                        ^^^^^ source.hydra keyword.control.hydra
+#                        ^ source.hydra
+#                         ^^^^ source.hydra keyword.control.hydra
 #                             ^ source.hydra
 #                              ^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                         ^^^ source.hydra
->          success = λs.ParseResult{success = s},
-#^^^^^^^^^^ source.hydra
-#          ^^^^^^^ source.hydra variable.other.member.hydra
-#                 ^ source.hydra
-#                  ^ source.hydra keyword.operator.equals.hydra
-#                   ^ source.hydra
-#                    ^ source.hydra storage.type.function.lambda.hydra
-#                     ^ source.hydra variable.parameter.hydra
-#                      ^ source.hydra punctuation.separator.binder.hydra
-#                       ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                  ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                   ^^^^^^^ source.hydra variable.other.member.hydra
-#                                          ^ source.hydra
-#                                           ^ source.hydra keyword.operator.equals.hydra
-#                                            ^ source.hydra
-#                                             ^ source.hydra variable.other.hydra
-#                                              ^ source.hydra punctuation.definition.fields.end.hydra
-#                                               ^^ source.hydra
->          failure = λe.ifElse
-#^^^^^^^^^^ source.hydra
-#          ^^^^^^^ source.hydra variable.other.member.hydra
-#                 ^ source.hydra
-#                  ^ source.hydra keyword.operator.equals.hydra
-#                   ^ source.hydra
-#                    ^ source.hydra storage.type.function.lambda.hydra
-#                     ^ source.hydra variable.parameter.hydra
-#                      ^ source.hydra punctuation.separator.binder.hydra
-#                       ^^^^^^ source.hydra variable.other.hydra
->                (equal
-#^^^^^^^^^^^^^^^^^ source.hydra
-#                 ^^^^^ source.hydra variable.other.hydra
->                  (ParseInput[offset] (ParseError[remainder] e))
-#^^^^^^^^^^^^^^^^^^^ source.hydra
-#                   ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                             ^ source.hydra punctuation.definition.projection.begin.hydra
-#                              ^^^^^^ source.hydra variable.other.member.hydra
-#                                    ^ source.hydra punctuation.definition.projection.end.hydra
-#                                     ^^ source.hydra
-#                                       ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                         ^^ source.hydra
+#                                           ^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                 ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                  ^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                           ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                            ^ source.hydra
-#                                                             ^ source.hydra variable.other.hydra
-#                                                              ^^^ source.hydra
->                  (ParseInput[offset] input))
-#^^^^^^^^^^^^^^^^^^^ source.hydra
-#                   ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                             ^ source.hydra punctuation.definition.projection.begin.hydra
-#                              ^^^^^^ source.hydra variable.other.member.hydra
-#                                    ^ source.hydra punctuation.definition.projection.end.hydra
-#                                     ^ source.hydra
-#                                      ^^^^^ source.hydra variable.other.hydra
-#                                           ^^^ source.hydra
->                (Parser[] p2 input)
-#^^^^^^^^^^^^^^^^^ source.hydra
-#                 ^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                       ^ source.hydra punctuation.definition.projection.begin.hydra
-#                        ^ source.hydra punctuation.definition.projection.end.hydra
-#                         ^ source.hydra
-#                          ^^ source.hydra variable.other.hydra
-#                            ^ source.hydra
-#                             ^^^^^ source.hydra variable.other.hydra
-#                                  ^^ source.hydra
->                ParseResult{failure = e}}
-#^^^^^^^^^^^^^^^^ source.hydra
-#                ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                           ^ source.hydra punctuation.definition.fields.begin.hydra
-#                            ^^^^^^^ source.hydra variable.other.member.hydra
-#                                   ^ source.hydra
-#                                    ^ source.hydra keyword.operator.equals.hydra
-#                                     ^ source.hydra
-#                                      ^ source.hydra variable.other.hydra
-#                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                        ^^ source.hydra
->          (Parser[] p1 input)
-#^^^^^^^^^^^ source.hydra
-#           ^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                 ^ source.hydra punctuation.definition.projection.begin.hydra
-#                  ^ source.hydra punctuation.definition.projection.end.hydra
+#                                                  ^ source.hydra punctuation.definition.projection.end.hydra
+#                                                   ^ source.hydra
+#                                                    ^^ source.hydra variable.other.hydra
+#                                                      ^ source.hydra
+#                                                       ^^^^^ source.hydra variable.other.hydra
+#                                                            ^^^^ source.hydra
+>          success s = ParseResult{success = s},
+#^^^^^^^^^^ source.hydra
+#          ^^^^^^^ source.hydra variable.other.member.hydra
+#                 ^ source.hydra
+#                  ^ source.hydra variable.parameter.hydra
 #                   ^ source.hydra
-#                    ^^ source.hydra variable.other.hydra
-#                      ^ source.hydra
-#                       ^^^^^ source.hydra variable.other.hydra
-#                            ^^ source.hydra
+#                    ^ source.hydra keyword.operator.equals.hydra
+#                     ^ source.hydra
+#                      ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                 ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                  ^^^^^^^ source.hydra variable.other.member.hydra
+#                                         ^ source.hydra
+#                                          ^ source.hydra keyword.operator.equals.hydra
+#                                           ^ source.hydra
+#                                            ^ source.hydra variable.other.hydra
+#                                             ^ source.hydra punctuation.definition.fields.end.hydra
+#                                              ^^ source.hydra
+>          failure e = ifElse
+#^^^^^^^^^^ source.hydra
+#          ^^^^^^^ source.hydra variable.other.member.hydra
+#                 ^ source.hydra
+#                  ^ source.hydra variable.parameter.hydra
+#                   ^ source.hydra
+#                    ^ source.hydra keyword.operator.equals.hydra
+#                     ^ source.hydra
+#                      ^^^^^^ source.hydra variable.other.hydra
+>              (equal
+#^^^^^^^^^^^^^^^ source.hydra
+#               ^^^^^ source.hydra variable.other.hydra
+>                (ParseInput[offset] (ParseError[remainder] e))
+#^^^^^^^^^^^^^^^^^ source.hydra
+#                 ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                           ^ source.hydra punctuation.definition.projection.begin.hydra
+#                            ^^^^^^ source.hydra variable.other.member.hydra
+#                                  ^ source.hydra punctuation.definition.projection.end.hydra
+#                                   ^^ source.hydra
+#                                     ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                               ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                                ^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                         ^ source.hydra punctuation.definition.projection.end.hydra
+#                                                          ^ source.hydra
+#                                                           ^ source.hydra variable.other.hydra
+#                                                            ^^^ source.hydra
+>                (ParseInput[offset] input))
+#^^^^^^^^^^^^^^^^^ source.hydra
+#                 ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                           ^ source.hydra punctuation.definition.projection.begin.hydra
+#                            ^^^^^^ source.hydra variable.other.member.hydra
+#                                  ^ source.hydra punctuation.definition.projection.end.hydra
+#                                   ^ source.hydra
+#                                    ^^^^^ source.hydra variable.other.hydra
+#                                         ^^^ source.hydra
+>              (Parser[] p2 input)
+#^^^^^^^^^^^^^^^ source.hydra
+#               ^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                     ^ source.hydra punctuation.definition.projection.begin.hydra
+#                      ^ source.hydra punctuation.definition.projection.end.hydra
+#                       ^ source.hydra
+#                        ^^ source.hydra variable.other.hydra
+#                          ^ source.hydra
+#                           ^^^^^ source.hydra variable.other.hydra
+#                                ^^ source.hydra
+>              ParseResult{failure = e}}
+#^^^^^^^^^^^^^^ source.hydra
+#              ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                         ^ source.hydra punctuation.definition.fields.begin.hydra
+#                          ^^^^^^^ source.hydra variable.other.member.hydra
+#                                 ^ source.hydra
+#                                  ^ source.hydra keyword.operator.equals.hydra
+#                                   ^ source.hydra
+#                                    ^ source.hydra variable.other.hydra
+#                                     ^ source.hydra punctuation.definition.fields.end.hydra
+#                                      ^^ source.hydra
 >    in wrap(Parser){parse}
 #^^^^ source.hydra
 #    ^^ source.hydra keyword.control.hydra
@@ -182,7 +179,7 @@
 >## Parse any single character (codepoint)
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term anyChar = satisfy (λ`_`.true)
+>term anyChar = satisfy (λ_. true)
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^ source.hydra entity.name.function.hydra
@@ -192,12 +189,11 @@
 #               ^^^^^^^ source.hydra variable.other.hydra
 #                      ^^ source.hydra
 #                        ^ source.hydra storage.type.function.lambda.hydra
-#                         ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                          ^ source.hydra variable.other.escaped.hydra
-#                           ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                            ^ source.hydra punctuation.separator.binder.hydra
-#                             ^^^^ source.hydra constant.language.boolean.hydra
-#                                 ^^ source.hydra
+#                         ^ source.hydra variable.parameter.hydra
+#                          ^ source.hydra punctuation.separator.binder.hydra
+#                           ^ source.hydra
+#                            ^^^^ source.hydra constant.language.boolean.hydra
+#                                ^^ source.hydra
 >
 >## Apply a parser containing a function to a parser containing a value
 #^^ source.hydra comment.block.documentation.hydra
@@ -216,7 +212,7 @@
 #      ^ source.hydra
 #       ^^ source.hydra variable.parameter.hydra
 #         ^ source.hydra punctuation.separator.binder.hydra
->    let parse := λinput.cases(ParseResult){
+>    let parse := λinput. case ParseResult (Parser[] pf input) {
 #^^^^ source.hydra
 #    ^^^ source.hydra keyword.control.hydra
 #       ^ source.hydra
@@ -227,144 +223,135 @@
 #                 ^ source.hydra storage.type.function.lambda.hydra
 #                  ^^^^^ source.hydra variable.parameter.hydra
 #                       ^ source.hydra punctuation.separator.binder.hydra
-#                        ^^^^^ source.hydra keyword.control.hydra
+#                        ^ source.hydra
+#                         ^^^^ source.hydra keyword.control.hydra
 #                             ^ source.hydra
 #                              ^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                         ^^^ source.hydra
->          success = λsf.cases(ParseResult){
+#                                         ^^ source.hydra
+#                                           ^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                 ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                                  ^ source.hydra punctuation.definition.projection.end.hydra
+#                                                   ^ source.hydra
+#                                                    ^^ source.hydra variable.other.hydra
+#                                                      ^ source.hydra
+#                                                       ^^^^^ source.hydra variable.other.hydra
+#                                                            ^^^^ source.hydra
+>          success sf = case ParseResult (Parser[] pa (ParseSuccess[remainder] sf)) {
 #^^^^^^^^^^ source.hydra
 #          ^^^^^^^ source.hydra variable.other.member.hydra
 #                 ^ source.hydra
-#                  ^ source.hydra keyword.operator.equals.hydra
-#                   ^ source.hydra
-#                    ^ source.hydra storage.type.function.lambda.hydra
-#                     ^^ source.hydra variable.parameter.hydra
-#                       ^ source.hydra punctuation.separator.binder.hydra
-#                        ^^^^^ source.hydra keyword.control.hydra
-#                             ^ source.hydra
-#                              ^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                         ^^^ source.hydra
->                success = λsa.ParseResult{
-#^^^^^^^^^^^^^^^^ source.hydra
-#                ^^^^^^^ source.hydra variable.other.member.hydra
-#                       ^ source.hydra
-#                        ^ source.hydra keyword.operator.equals.hydra
-#                         ^ source.hydra
-#                          ^ source.hydra storage.type.function.lambda.hydra
-#                           ^^ source.hydra variable.parameter.hydra
-#                             ^ source.hydra punctuation.separator.binder.hydra
-#                              ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                         ^ source.hydra punctuation.definition.fields.begin.hydra
->                      success = ParseSuccess{
-#^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                      ^^^^^^^ source.hydra variable.other.member.hydra
-#                             ^ source.hydra
-#                              ^ source.hydra keyword.operator.equals.hydra
-#                               ^ source.hydra
-#                                ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                            ^ source.hydra punctuation.definition.fields.begin.hydra
->                        value = ParseSuccess[value]
-#^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                        ^^^^^ source.hydra variable.other.member.hydra
-#                             ^ source.hydra
-#                              ^ source.hydra keyword.operator.equals.hydra
-#                               ^ source.hydra
-#                                ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                            ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                             ^^^^^ source.hydra variable.other.member.hydra
-#                                                  ^ source.hydra punctuation.definition.projection.end.hydra
->                            sf
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                            ^^ source.hydra variable.other.hydra
->                            (ParseSuccess[value] sa),
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                            ^ source.hydra
-#                             ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                         ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                          ^^^^^ source.hydra variable.other.member.hydra
-#                                               ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                ^ source.hydra
-#                                                 ^^ source.hydra variable.other.hydra
-#                                                   ^ source.hydra
+#                  ^^ source.hydra variable.parameter.hydra
+#                    ^ source.hydra
+#                     ^ source.hydra keyword.operator.equals.hydra
+#                      ^ source.hydra
+#                       ^^^^ source.hydra keyword.control.hydra
+#                           ^ source.hydra
+#                            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
+#                                       ^^ source.hydra
+#                                         ^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                               ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                                ^ source.hydra punctuation.definition.projection.end.hydra
+#                                                 ^ source.hydra
+#                                                  ^^ source.hydra variable.other.hydra
 #                                                    ^^ source.hydra
->                        remainder = ParseSuccess[remainder] sa}},
-#^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                        ^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                 ^ source.hydra
-#                                  ^ source.hydra keyword.operator.equals.hydra
-#                                   ^ source.hydra
-#                                    ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                 ^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                          ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                           ^ source.hydra
-#                                                            ^^ source.hydra variable.other.hydra
-#                                                              ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                               ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                ^^ source.hydra
->                failure = λe.ParseResult{
+#                                                      ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                                  ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                                                   ^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                                            ^ source.hydra punctuation.definition.projection.end.hydra
+#                                                                             ^ source.hydra
+#                                                                              ^^ source.hydra variable.other.hydra
+#                                                                                ^^^^^ source.hydra
+>              success sa = ParseResult{
+#^^^^^^^^^^^^^^ source.hydra
+#              ^^^^^^^ source.hydra variable.other.member.hydra
+#                     ^ source.hydra
+#                      ^^ source.hydra variable.parameter.hydra
+#                        ^ source.hydra
+#                         ^ source.hydra keyword.operator.equals.hydra
+#                          ^ source.hydra
+#                           ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                      ^ source.hydra punctuation.definition.fields.begin.hydra
+>                success = ParseSuccess{
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^ source.hydra variable.other.member.hydra
 #                       ^ source.hydra
 #                        ^ source.hydra keyword.operator.equals.hydra
 #                         ^ source.hydra
-#                          ^ source.hydra storage.type.function.lambda.hydra
-#                           ^ source.hydra variable.parameter.hydra
-#                            ^ source.hydra punctuation.separator.binder.hydra
-#                             ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                        ^ source.hydra punctuation.definition.fields.begin.hydra
->                      failure = e}}
-#^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                      ^^^^^^^ source.hydra variable.other.member.hydra
-#                             ^ source.hydra
-#                              ^ source.hydra keyword.operator.equals.hydra
-#                               ^ source.hydra
-#                                ^ source.hydra variable.other.hydra
-#                                 ^ source.hydra punctuation.definition.fields.end.hydra
-#                                  ^^ source.hydra
->                (Parser[] pa (ParseSuccess[remainder] sf)),
-#^^^^^^^^^^^^^^^^^ source.hydra
-#                 ^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                       ^ source.hydra punctuation.definition.projection.begin.hydra
-#                        ^ source.hydra punctuation.definition.projection.end.hydra
+#                          ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                      ^ source.hydra punctuation.definition.fields.begin.hydra
+>                  value = ParseSuccess[value]
+#^^^^^^^^^^^^^^^^^^ source.hydra
+#                  ^^^^^ source.hydra variable.other.member.hydra
+#                       ^ source.hydra
+#                        ^ source.hydra keyword.operator.equals.hydra
 #                         ^ source.hydra
-#                          ^^ source.hydra variable.other.hydra
-#                            ^^ source.hydra
+#                          ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                      ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                       ^^^^^ source.hydra variable.other.member.hydra
+#                                            ^ source.hydra punctuation.definition.projection.end.hydra
+>                      sf
+#^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                      ^^ source.hydra variable.other.hydra
+>                      (ParseSuccess[value] sa),
+#^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                      ^ source.hydra
+#                       ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                   ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                    ^^^^^ source.hydra variable.other.member.hydra
+#                                         ^ source.hydra punctuation.definition.projection.end.hydra
+#                                          ^ source.hydra
+#                                           ^^ source.hydra variable.other.hydra
+#                                             ^ source.hydra
+#                                              ^^ source.hydra
+>                  remainder = ParseSuccess[remainder] sa}},
+#^^^^^^^^^^^^^^^^^^ source.hydra
+#                  ^^^^^^^^^ source.hydra variable.other.member.hydra
+#                           ^ source.hydra
+#                            ^ source.hydra keyword.operator.equals.hydra
+#                             ^ source.hydra
 #                              ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                          ^ source.hydra punctuation.definition.projection.begin.hydra
 #                                           ^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                    ^ source.hydra punctuation.definition.projection.end.hydra
 #                                                     ^ source.hydra
 #                                                      ^^ source.hydra variable.other.hydra
-#                                                        ^^^^ source.hydra
->          failure = λe.ParseResult{failure = e}}
+#                                                        ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                         ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                          ^^ source.hydra
+>              failure e = ParseResult{failure = e}},
+#^^^^^^^^^^^^^^ source.hydra
+#              ^^^^^^^ source.hydra variable.other.member.hydra
+#                     ^ source.hydra
+#                      ^ source.hydra variable.parameter.hydra
+#                       ^ source.hydra
+#                        ^ source.hydra keyword.operator.equals.hydra
+#                         ^ source.hydra
+#                          ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                     ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                      ^^^^^^^ source.hydra variable.other.member.hydra
+#                                             ^ source.hydra
+#                                              ^ source.hydra keyword.operator.equals.hydra
+#                                               ^ source.hydra
+#                                                ^ source.hydra variable.other.hydra
+#                                                 ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                  ^^^ source.hydra
+>          failure e = ParseResult{failure = e}}
 #^^^^^^^^^^ source.hydra
 #          ^^^^^^^ source.hydra variable.other.member.hydra
 #                 ^ source.hydra
-#                  ^ source.hydra keyword.operator.equals.hydra
+#                  ^ source.hydra variable.parameter.hydra
 #                   ^ source.hydra
-#                    ^ source.hydra storage.type.function.lambda.hydra
-#                     ^ source.hydra variable.parameter.hydra
-#                      ^ source.hydra punctuation.separator.binder.hydra
-#                       ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                  ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                   ^^^^^^^ source.hydra variable.other.member.hydra
-#                                          ^ source.hydra
-#                                           ^ source.hydra keyword.operator.equals.hydra
-#                                            ^ source.hydra
-#                                             ^ source.hydra variable.other.hydra
-#                                              ^ source.hydra punctuation.definition.fields.end.hydra
-#                                               ^^ source.hydra
->          (Parser[] pf input)
-#^^^^^^^^^^^ source.hydra
-#           ^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                 ^ source.hydra punctuation.definition.projection.begin.hydra
-#                  ^ source.hydra punctuation.definition.projection.end.hydra
-#                   ^ source.hydra
-#                    ^^ source.hydra variable.other.hydra
-#                      ^ source.hydra
-#                       ^^^^^ source.hydra variable.other.hydra
-#                            ^^ source.hydra
+#                    ^ source.hydra keyword.operator.equals.hydra
+#                     ^ source.hydra
+#                      ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                 ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                  ^^^^^^^ source.hydra variable.other.member.hydra
+#                                         ^ source.hydra
+#                                          ^ source.hydra keyword.operator.equals.hydra
+#                                           ^ source.hydra
+#                                            ^ source.hydra variable.other.hydra
+#                                             ^ source.hydra punctuation.definition.fields.end.hydra
+#                                              ^^ source.hydra
 >    in wrap(Parser){parse}
 #^^^^ source.hydra
 #    ^^ source.hydra keyword.control.hydra
@@ -379,7 +366,7 @@
 >## Parse something between an opening and closing parser
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term between = λopen, close, p.bind open (λ`_`.bind p (λx.bind close (λ`_`.pure x)))
+>term between = λopen, close, p. bind open (λ_. bind p (λx. bind close (λ_. pure x)))
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^ source.hydra entity.name.function.hydra
@@ -395,15 +382,15 @@
 #                            ^ source.hydra
 #                             ^ source.hydra variable.parameter.hydra
 #                              ^ source.hydra punctuation.separator.binder.hydra
-#                               ^^^^ source.hydra variable.other.hydra
-#                                   ^ source.hydra
-#                                    ^^^^ source.hydra variable.other.hydra
-#                                        ^^ source.hydra
-#                                          ^ source.hydra storage.type.function.lambda.hydra
-#                                           ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                                            ^ source.hydra variable.other.escaped.hydra
-#                                             ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                                              ^ source.hydra punctuation.separator.binder.hydra
+#                               ^ source.hydra
+#                                ^^^^ source.hydra variable.other.hydra
+#                                    ^ source.hydra
+#                                     ^^^^ source.hydra variable.other.hydra
+#                                         ^^ source.hydra
+#                                           ^ source.hydra storage.type.function.lambda.hydra
+#                                            ^ source.hydra variable.parameter.hydra
+#                                             ^ source.hydra punctuation.separator.binder.hydra
+#                                              ^ source.hydra
 #                                               ^^^^ source.hydra variable.other.hydra
 #                                                   ^ source.hydra
 #                                                    ^ source.hydra variable.other.hydra
@@ -411,15 +398,15 @@
 #                                                       ^ source.hydra storage.type.function.lambda.hydra
 #                                                        ^ source.hydra variable.parameter.hydra
 #                                                         ^ source.hydra punctuation.separator.binder.hydra
-#                                                          ^^^^ source.hydra variable.other.hydra
-#                                                              ^ source.hydra
-#                                                               ^^^^^ source.hydra variable.other.hydra
-#                                                                    ^^ source.hydra
-#                                                                      ^ source.hydra storage.type.function.lambda.hydra
-#                                                                       ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                                                                        ^ source.hydra variable.other.escaped.hydra
-#                                                                         ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                                                                          ^ source.hydra punctuation.separator.binder.hydra
+#                                                          ^ source.hydra
+#                                                           ^^^^ source.hydra variable.other.hydra
+#                                                               ^ source.hydra
+#                                                                ^^^^^ source.hydra variable.other.hydra
+#                                                                     ^^ source.hydra
+#                                                                       ^ source.hydra storage.type.function.lambda.hydra
+#                                                                        ^ source.hydra variable.parameter.hydra
+#                                                                         ^ source.hydra punctuation.separator.binder.hydra
+#                                                                          ^ source.hydra
 #                                                                           ^^^^ source.hydra variable.other.hydra
 #                                                                               ^ source.hydra
 #                                                                                ^ source.hydra variable.other.hydra
@@ -442,7 +429,7 @@
 #      ^ source.hydra
 #       ^ source.hydra variable.parameter.hydra
 #        ^ source.hydra punctuation.separator.binder.hydra
->    let parse := λinput.cases(ParseResult){
+>    let parse := λinput. case ParseResult (Parser[] pa input) {
 #^^^^ source.hydra
 #    ^^^ source.hydra keyword.control.hydra
 #       ^ source.hydra
@@ -453,70 +440,64 @@
 #                 ^ source.hydra storage.type.function.lambda.hydra
 #                  ^^^^^ source.hydra variable.parameter.hydra
 #                       ^ source.hydra punctuation.separator.binder.hydra
-#                        ^^^^^ source.hydra keyword.control.hydra
+#                        ^ source.hydra
+#                         ^^^^ source.hydra keyword.control.hydra
 #                             ^ source.hydra
 #                              ^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                         ^^^ source.hydra
->          success = λs.Parser[]
+#                                         ^^ source.hydra
+#                                           ^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                 ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                                  ^ source.hydra punctuation.definition.projection.end.hydra
+#                                                   ^ source.hydra
+#                                                    ^^ source.hydra variable.other.hydra
+#                                                      ^ source.hydra
+#                                                       ^^^^^ source.hydra variable.other.hydra
+#                                                            ^^^^ source.hydra
+>          success s = Parser[] (f (ParseSuccess[value] s)) (ParseSuccess[remainder] s),
 #^^^^^^^^^^ source.hydra
 #          ^^^^^^^ source.hydra variable.other.member.hydra
 #                 ^ source.hydra
-#                  ^ source.hydra keyword.operator.equals.hydra
+#                  ^ source.hydra variable.parameter.hydra
 #                   ^ source.hydra
-#                    ^ source.hydra storage.type.function.lambda.hydra
-#                     ^ source.hydra variable.parameter.hydra
-#                      ^ source.hydra punctuation.separator.binder.hydra
-#                       ^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                             ^ source.hydra punctuation.definition.projection.begin.hydra
-#                              ^ source.hydra punctuation.definition.projection.end.hydra
->                (f (ParseSuccess[value] s))
-#^^^^^^^^^^^^^^^^^ source.hydra
-#                 ^ source.hydra variable.other.hydra
-#                  ^^ source.hydra
-#                    ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                 ^^^^^ source.hydra variable.other.member.hydra
-#                                      ^ source.hydra punctuation.definition.projection.end.hydra
-#                                       ^ source.hydra
-#                                        ^ source.hydra variable.other.hydra
-#                                         ^^^ source.hydra
->                (ParseSuccess[remainder] s),
-#^^^^^^^^^^^^^^^^^ source.hydra
-#                 ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                             ^ source.hydra punctuation.definition.projection.begin.hydra
-#                              ^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                       ^ source.hydra punctuation.definition.projection.end.hydra
-#                                        ^ source.hydra
-#                                         ^ source.hydra variable.other.hydra
-#                                          ^^^ source.hydra
->          failure = λe.ParseResult{failure = e}}
+#                    ^ source.hydra keyword.operator.equals.hydra
+#                     ^ source.hydra
+#                      ^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                            ^ source.hydra punctuation.definition.projection.begin.hydra
+#                             ^ source.hydra punctuation.definition.projection.end.hydra
+#                              ^^ source.hydra
+#                                ^ source.hydra variable.other.hydra
+#                                 ^^ source.hydra
+#                                   ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                               ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                                ^^^^^ source.hydra variable.other.member.hydra
+#                                                     ^ source.hydra punctuation.definition.projection.end.hydra
+#                                                      ^ source.hydra
+#                                                       ^ source.hydra variable.other.hydra
+#                                                        ^^^^ source.hydra
+#                                                            ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                                        ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                                                         ^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                                                  ^ source.hydra punctuation.definition.projection.end.hydra
+#                                                                                   ^ source.hydra
+#                                                                                    ^ source.hydra variable.other.hydra
+#                                                                                     ^^^ source.hydra
+>          failure e = ParseResult{failure = e}}
 #^^^^^^^^^^ source.hydra
 #          ^^^^^^^ source.hydra variable.other.member.hydra
 #                 ^ source.hydra
-#                  ^ source.hydra keyword.operator.equals.hydra
+#                  ^ source.hydra variable.parameter.hydra
 #                   ^ source.hydra
-#                    ^ source.hydra storage.type.function.lambda.hydra
-#                     ^ source.hydra variable.parameter.hydra
-#                      ^ source.hydra punctuation.separator.binder.hydra
-#                       ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                  ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                   ^^^^^^^ source.hydra variable.other.member.hydra
-#                                          ^ source.hydra
-#                                           ^ source.hydra keyword.operator.equals.hydra
-#                                            ^ source.hydra
-#                                             ^ source.hydra variable.other.hydra
-#                                              ^ source.hydra punctuation.definition.fields.end.hydra
-#                                               ^^ source.hydra
->          (Parser[] pa input)
-#^^^^^^^^^^^ source.hydra
-#           ^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                 ^ source.hydra punctuation.definition.projection.begin.hydra
-#                  ^ source.hydra punctuation.definition.projection.end.hydra
-#                   ^ source.hydra
-#                    ^^ source.hydra variable.other.hydra
-#                      ^ source.hydra
-#                       ^^^^^ source.hydra variable.other.hydra
-#                            ^^ source.hydra
+#                    ^ source.hydra keyword.operator.equals.hydra
+#                     ^ source.hydra
+#                      ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                 ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                  ^^^^^^^ source.hydra variable.other.member.hydra
+#                                         ^ source.hydra
+#                                          ^ source.hydra keyword.operator.equals.hydra
+#                                           ^ source.hydra
+#                                            ^ source.hydra variable.other.hydra
+#                                             ^ source.hydra punctuation.definition.fields.end.hydra
+#                                              ^^ source.hydra
 >    in wrap(Parser){parse}
 #^^^^ source.hydra
 #    ^^ source.hydra keyword.control.hydra
@@ -531,7 +512,7 @@
 >## Parse a specific character (codepoint)
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term char = λc.satisfy (λx.equal x c)
+>term char = λc. satisfy (λx. equal x c)
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^ source.hydra entity.name.function.hydra
@@ -541,22 +522,24 @@
 #            ^ source.hydra storage.type.function.lambda.hydra
 #             ^ source.hydra variable.parameter.hydra
 #              ^ source.hydra punctuation.separator.binder.hydra
-#               ^^^^^^^ source.hydra variable.other.hydra
-#                      ^^ source.hydra
-#                        ^ source.hydra storage.type.function.lambda.hydra
-#                         ^ source.hydra variable.parameter.hydra
-#                          ^ source.hydra punctuation.separator.binder.hydra
-#                           ^^^^^ source.hydra variable.other.hydra
-#                                ^ source.hydra
-#                                 ^ source.hydra variable.other.hydra
+#               ^ source.hydra
+#                ^^^^^^^ source.hydra variable.other.hydra
+#                       ^^ source.hydra
+#                         ^ source.hydra storage.type.function.lambda.hydra
+#                          ^ source.hydra variable.parameter.hydra
+#                           ^ source.hydra punctuation.separator.binder.hydra
+#                            ^ source.hydra
+#                             ^^^^^ source.hydra variable.other.hydra
 #                                  ^ source.hydra
 #                                   ^ source.hydra variable.other.hydra
-#                                    ^^ source.hydra
+#                                    ^ source.hydra
+#                                     ^ source.hydra variable.other.hydra
+#                                      ^^ source.hydra
 >
 >## Try each parser in the list until one succeeds
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term choice = λps.lists.foldl alt (fail "no choice matched") ps
+>term choice = λps. lists.foldl alt (fail "no choice matched") ps
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^ source.hydra entity.name.function.hydra
@@ -566,17 +549,18 @@
 #              ^ source.hydra storage.type.function.lambda.hydra
 #               ^^ source.hydra variable.parameter.hydra
 #                 ^ source.hydra punctuation.separator.binder.hydra
-#                  ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                             ^ source.hydra
-#                              ^^^ source.hydra variable.other.hydra
-#                                 ^^ source.hydra
-#                                   ^^^^ source.hydra variable.other.hydra
-#                                       ^ source.hydra
-#                                        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                         ^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                          ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                           ^^ source.hydra
-#                                                             ^^ source.hydra variable.other.hydra
+#                  ^ source.hydra
+#                   ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                              ^ source.hydra
+#                               ^^^ source.hydra variable.other.hydra
+#                                  ^^ source.hydra
+#                                    ^^^^ source.hydra variable.other.hydra
+#                                        ^ source.hydra
+#                                         ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                          ^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                           ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                            ^^ source.hydra
+#                                                              ^^ source.hydra variable.other.hydra
 >
 >## A parser that succeeds only at the end of input
 #^^ source.hydra comment.block.documentation.hydra
@@ -587,14 +571,15 @@
 #     ^^^ source.hydra entity.name.function.hydra
 #        ^ source.hydra
 #         ^ source.hydra keyword.operator.equals.hydra
->  Parser{λinput.ifElse
+>  Parser{λinput. ifElse
 #^^ source.hydra
 #  ^^^^^^ source.hydra entity.name.type.nominal.hydra
 #        ^ source.hydra punctuation.definition.fields.begin.hydra
 #         ^ source.hydra storage.type.function.lambda.hydra
 #          ^^^^^ source.hydra variable.parameter.hydra
 #               ^ source.hydra punctuation.separator.binder.hydra
-#                ^^^^^^ source.hydra variable.other.hydra
+#                ^ source.hydra
+#                 ^^^^^^ source.hydra variable.other.hydra
 >      (lists.isEmpty (ParseInput[codepoints] input))
 #^^^^^^^ source.hydra
 #       ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -657,7 +642,7 @@
 >## A parser that always fails with the given error message
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term fail = λmsg.Parser{λinput.ParseResult{failure = ParseError{message = msg, remainder = input}}}
+>term fail = λmsg. Parser{λinput. ParseResult{failure = ParseError{message = msg, remainder = input}}}
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^ source.hydra entity.name.function.hydra
@@ -667,39 +652,41 @@
 #            ^ source.hydra storage.type.function.lambda.hydra
 #             ^^^ source.hydra variable.parameter.hydra
 #                ^ source.hydra punctuation.separator.binder.hydra
-#                 ^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                       ^ source.hydra punctuation.definition.fields.begin.hydra
-#                        ^ source.hydra storage.type.function.lambda.hydra
-#                         ^^^^^ source.hydra variable.parameter.hydra
-#                              ^ source.hydra punctuation.separator.binder.hydra
-#                               ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                          ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                           ^^^^^^^ source.hydra variable.other.member.hydra
-#                                                  ^ source.hydra
-#                                                   ^ source.hydra keyword.operator.equals.hydra
+#                 ^ source.hydra
+#                  ^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                        ^ source.hydra punctuation.definition.fields.begin.hydra
+#                         ^ source.hydra storage.type.function.lambda.hydra
+#                          ^^^^^ source.hydra variable.parameter.hydra
+#                               ^ source.hydra punctuation.separator.binder.hydra
+#                                ^ source.hydra
+#                                 ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                            ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                             ^^^^^^^ source.hydra variable.other.member.hydra
 #                                                    ^ source.hydra
-#                                                     ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                               ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                                                ^^^^^^^ source.hydra variable.other.member.hydra
-#                                                                       ^ source.hydra
-#                                                                        ^ source.hydra keyword.operator.equals.hydra
+#                                                     ^ source.hydra keyword.operator.equals.hydra
+#                                                      ^ source.hydra
+#                                                       ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                                 ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                                                  ^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                         ^ source.hydra
-#                                                                          ^^^ source.hydra variable.other.hydra
-#                                                                             ^ source.hydra
-#                                                                              ^ source.hydra
-#                                                                               ^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                                                        ^ source.hydra
-#                                                                                         ^ source.hydra keyword.operator.equals.hydra
+#                                                                          ^ source.hydra keyword.operator.equals.hydra
+#                                                                           ^ source.hydra
+#                                                                            ^^^ source.hydra variable.other.hydra
+#                                                                               ^ source.hydra
+#                                                                                ^ source.hydra
+#                                                                                 ^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                          ^ source.hydra
-#                                                                                           ^^^^^ source.hydra variable.other.hydra
-#                                                                                                ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                           ^ source.hydra keyword.operator.equals.hydra
+#                                                                                            ^ source.hydra
+#                                                                                             ^^^^^ source.hydra variable.other.hydra
 #                                                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 >
 >## Create a parser that defers construction of another parser until parsing time. This is essential for breaking recursive parser definitions.
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term lazy = λf.Parser{λinput.Parser[] (f unit) input}
+>term lazy = λf. Parser{λinput. Parser[] (f unit) input}
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^ source.hydra entity.name.function.hydra
@@ -709,26 +696,28 @@
 #            ^ source.hydra storage.type.function.lambda.hydra
 #             ^ source.hydra variable.parameter.hydra
 #              ^ source.hydra punctuation.separator.binder.hydra
-#               ^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                     ^ source.hydra punctuation.definition.fields.begin.hydra
-#                      ^ source.hydra storage.type.function.lambda.hydra
-#                       ^^^^^ source.hydra variable.parameter.hydra
-#                            ^ source.hydra punctuation.separator.binder.hydra
-#                             ^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                   ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                    ^ source.hydra punctuation.definition.projection.end.hydra
-#                                     ^^ source.hydra
-#                                       ^ source.hydra variable.other.hydra
-#                                        ^ source.hydra
-#                                         ^^^^ source.hydra support.type.hydra
-#                                             ^^ source.hydra
-#                                               ^^^^^ source.hydra variable.other.hydra
-#                                                    ^ source.hydra punctuation.definition.fields.end.hydra
+#               ^ source.hydra
+#                ^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                      ^ source.hydra punctuation.definition.fields.begin.hydra
+#                       ^ source.hydra storage.type.function.lambda.hydra
+#                        ^^^^^ source.hydra variable.parameter.hydra
+#                             ^ source.hydra punctuation.separator.binder.hydra
+#                              ^ source.hydra
+#                               ^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                     ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                      ^ source.hydra punctuation.definition.projection.end.hydra
+#                                       ^^ source.hydra
+#                                         ^ source.hydra variable.other.hydra
+#                                          ^ source.hydra
+#                                           ^^^^ source.hydra support.type.hydra
+#                                               ^^ source.hydra
+#                                                 ^^^^^ source.hydra variable.other.hydra
+#                                                      ^ source.hydra punctuation.definition.fields.end.hydra
 >
 >## Parse zero or more occurrences of the given parser
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term many = λp.let parse := λinput.manyLoop p input [] in wrap(Parser){parse}
+>term many = λp. let parse := λinput. manyLoop p input [] in wrap(Parser){parse}
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^ source.hydra entity.name.function.hydra
@@ -738,29 +727,31 @@
 #            ^ source.hydra storage.type.function.lambda.hydra
 #             ^ source.hydra variable.parameter.hydra
 #              ^ source.hydra punctuation.separator.binder.hydra
-#               ^^^ source.hydra keyword.control.hydra
-#                  ^ source.hydra
-#                   ^^^^^ source.hydra variable.other.hydra
-#                        ^ source.hydra
-#                         ^^ source.hydra keyword.operator.assignment.hydra
-#                           ^ source.hydra
-#                            ^ source.hydra storage.type.function.lambda.hydra
-#                             ^^^^^ source.hydra variable.parameter.hydra
-#                                  ^ source.hydra punctuation.separator.binder.hydra
-#                                   ^^^^^^^^ source.hydra variable.other.hydra
-#                                           ^ source.hydra
-#                                            ^ source.hydra variable.other.hydra
+#               ^ source.hydra
+#                ^^^ source.hydra keyword.control.hydra
+#                   ^ source.hydra
+#                    ^^^^^ source.hydra variable.other.hydra
+#                         ^ source.hydra
+#                          ^^ source.hydra keyword.operator.assignment.hydra
+#                            ^ source.hydra
+#                             ^ source.hydra storage.type.function.lambda.hydra
+#                              ^^^^^ source.hydra variable.parameter.hydra
+#                                   ^ source.hydra punctuation.separator.binder.hydra
+#                                    ^ source.hydra
+#                                     ^^^^^^^^ source.hydra variable.other.hydra
 #                                             ^ source.hydra
-#                                              ^^^^^ source.hydra variable.other.hydra
-#                                                   ^^^^ source.hydra
-#                                                       ^^ source.hydra keyword.control.hydra
-#                                                         ^ source.hydra
-#                                                          ^^^^ source.hydra support.type.hydra
-#                                                              ^ source.hydra
-#                                                               ^^^^^^ source.hydra entity.name.type.hydra
-#                                                                     ^^ source.hydra
-#                                                                       ^^^^^ source.hydra variable.other.hydra
-#                                                                            ^^ source.hydra
+#                                              ^ source.hydra variable.other.hydra
+#                                               ^ source.hydra
+#                                                ^^^^^ source.hydra variable.other.hydra
+#                                                     ^^^^ source.hydra
+#                                                         ^^ source.hydra keyword.control.hydra
+#                                                           ^ source.hydra
+#                                                            ^^^^ source.hydra support.type.hydra
+#                                                                ^ source.hydra
+#                                                                 ^^^^^^ source.hydra entity.name.type.hydra
+#                                                                       ^^ source.hydra
+#                                                                         ^^^^^ source.hydra variable.other.hydra
+#                                                                              ^^ source.hydra
 >
 >## Repeatedly apply a parser, accumulating results, until it fails
 #^^ source.hydra comment.block.documentation.hydra
@@ -771,7 +762,7 @@
 #     ^^^^^^^^ source.hydra entity.name.function.hydra
 #             ^ source.hydra
 #              ^ source.hydra keyword.operator.equals.hydra
->  λp, input, acc.cases(ParseResult){
+>  λp, input, acc. case ParseResult (Parser[] p input) {
 #^^ source.hydra
 #  ^ source.hydra storage.type.function.lambda.hydra
 #   ^ source.hydra variable.parameter.hydra
@@ -782,96 +773,82 @@
 #            ^ source.hydra
 #             ^^^ source.hydra variable.parameter.hydra
 #                ^ source.hydra punctuation.separator.binder.hydra
-#                 ^^^^^ source.hydra keyword.control.hydra
+#                 ^ source.hydra
+#                  ^^^^ source.hydra keyword.control.hydra
 #                      ^ source.hydra
 #                       ^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                  ^^^ source.hydra
->      success = λs.manyLoop
-#^^^^^^ source.hydra
-#      ^^^^^^^ source.hydra variable.other.member.hydra
-#             ^ source.hydra
-#              ^ source.hydra keyword.operator.equals.hydra
-#               ^ source.hydra
-#                ^ source.hydra storage.type.function.lambda.hydra
-#                 ^ source.hydra variable.parameter.hydra
-#                  ^ source.hydra punctuation.separator.binder.hydra
-#                   ^^^^^^^^ source.hydra variable.other.hydra
->            p
-#^^^^^^^^^^^^ source.hydra
-#            ^ source.hydra variable.other.hydra
->            (ParseSuccess[remainder] s)
-#^^^^^^^^^^^^^ source.hydra
-#             ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                         ^ source.hydra punctuation.definition.projection.begin.hydra
-#                          ^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                   ^ source.hydra punctuation.definition.projection.end.hydra
-#                                    ^ source.hydra
-#                                     ^ source.hydra variable.other.hydra
-#                                      ^^ source.hydra
->            (lists.cons (ParseSuccess[value] s) acc),
-#^^^^^^^^^^^^^ source.hydra
-#             ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                       ^^ source.hydra
-#                         ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                     ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                      ^^^^^ source.hydra variable.other.member.hydra
+#                                  ^^ source.hydra
+#                                    ^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                          ^ source.hydra punctuation.definition.projection.begin.hydra
 #                                           ^ source.hydra punctuation.definition.projection.end.hydra
 #                                            ^ source.hydra
 #                                             ^ source.hydra variable.other.hydra
-#                                              ^^ source.hydra
-#                                                ^^^ source.hydra variable.other.hydra
-#                                                   ^^^ source.hydra
->      failure = λ`_`.ParseResult{
+#                                              ^ source.hydra
+#                                               ^^^^^ source.hydra variable.other.hydra
+#                                                    ^^^^ source.hydra
+>      success s = manyLoop p (ParseSuccess[remainder] s) (lists.cons (ParseSuccess[value] s) acc),
 #^^^^^^ source.hydra
 #      ^^^^^^^ source.hydra variable.other.member.hydra
 #             ^ source.hydra
-#              ^ source.hydra keyword.operator.equals.hydra
+#              ^ source.hydra variable.parameter.hydra
 #               ^ source.hydra
-#                ^ source.hydra storage.type.function.lambda.hydra
-#                 ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                  ^ source.hydra variable.other.escaped.hydra
-#                   ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                    ^ source.hydra punctuation.separator.binder.hydra
-#                     ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                ^ source.hydra punctuation.definition.fields.begin.hydra
->            success = ParseSuccess{
-#^^^^^^^^^^^^ source.hydra
-#            ^^^^^^^ source.hydra variable.other.member.hydra
-#                   ^ source.hydra
-#                    ^ source.hydra keyword.operator.equals.hydra
-#                     ^ source.hydra
-#                      ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                  ^ source.hydra punctuation.definition.fields.begin.hydra
->              value = lists.reverse acc,
-#^^^^^^^^^^^^^^ source.hydra
-#              ^^^^^ source.hydra variable.other.member.hydra
-#                   ^ source.hydra
-#                    ^ source.hydra keyword.operator.equals.hydra
-#                     ^ source.hydra
-#                      ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                   ^ source.hydra
-#                                    ^^^ source.hydra variable.other.hydra
-#                                       ^^ source.hydra
->              remainder = input}}}
-#^^^^^^^^^^^^^^ source.hydra
-#              ^^^^^^^^^ source.hydra variable.other.member.hydra
-#                       ^ source.hydra
-#                        ^ source.hydra keyword.operator.equals.hydra
-#                         ^ source.hydra
-#                          ^^^^^ source.hydra variable.other.hydra
-#                               ^ source.hydra punctuation.definition.fields.end.hydra
-#                                ^ source.hydra punctuation.definition.fields.end.hydra
-#                                 ^^ source.hydra
->      (Parser[] p input)
-#^^^^^^^ source.hydra
-#       ^^^^^^ source.hydra entity.name.type.nominal.hydra
-#             ^ source.hydra punctuation.definition.projection.begin.hydra
-#              ^ source.hydra punctuation.definition.projection.end.hydra
-#               ^ source.hydra
-#                ^ source.hydra variable.other.hydra
+#                ^ source.hydra keyword.operator.equals.hydra
 #                 ^ source.hydra
-#                  ^^^^^ source.hydra variable.other.hydra
-#                       ^^ source.hydra
+#                  ^^^^^^^^ source.hydra variable.other.hydra
+#                          ^ source.hydra
+#                           ^ source.hydra variable.other.hydra
+#                            ^^ source.hydra
+#                              ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                          ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                           ^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                    ^ source.hydra punctuation.definition.projection.end.hydra
+#                                                     ^ source.hydra
+#                                                      ^ source.hydra variable.other.hydra
+#                                                       ^^^ source.hydra
+#                                                          ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                                                    ^^ source.hydra
+#                                                                      ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                                                  ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                                                                   ^^^^^ source.hydra variable.other.member.hydra
+#                                                                                        ^ source.hydra punctuation.definition.projection.end.hydra
+#                                                                                         ^ source.hydra
+#                                                                                          ^ source.hydra variable.other.hydra
+#                                                                                           ^^ source.hydra
+#                                                                                             ^^^ source.hydra variable.other.hydra
+#                                                                                                ^^^ source.hydra
+>      failure _ = ParseResult{success = ParseSuccess{value = lists.reverse acc, remainder = input}}}
+#^^^^^^ source.hydra
+#      ^^^^^^^ source.hydra variable.other.member.hydra
+#             ^ source.hydra
+#              ^ source.hydra variable.parameter.hydra
+#               ^ source.hydra
+#                ^ source.hydra keyword.operator.equals.hydra
+#                 ^ source.hydra
+#                  ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                             ^ source.hydra punctuation.definition.fields.begin.hydra
+#                              ^^^^^^^ source.hydra variable.other.member.hydra
+#                                     ^ source.hydra
+#                                      ^ source.hydra keyword.operator.equals.hydra
+#                                       ^ source.hydra
+#                                        ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                    ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                                     ^^^^^ source.hydra variable.other.member.hydra
+#                                                          ^ source.hydra
+#                                                           ^ source.hydra keyword.operator.equals.hydra
+#                                                            ^ source.hydra
+#                                                             ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                                                          ^ source.hydra
+#                                                                           ^^^ source.hydra variable.other.hydra
+#                                                                              ^ source.hydra
+#                                                                               ^ source.hydra
+#                                                                                ^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                                                         ^ source.hydra
+#                                                                                          ^ source.hydra keyword.operator.equals.hydra
+#                                                                                           ^ source.hydra
+#                                                                                            ^^^^^ source.hydra variable.other.hydra
+#                                                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                                   ^^ source.hydra
 >
 >## Apply a function to the result of a parser
 #^^ source.hydra comment.block.documentation.hydra
@@ -890,7 +867,7 @@
 #     ^ source.hydra
 #      ^^ source.hydra variable.parameter.hydra
 #        ^ source.hydra punctuation.separator.binder.hydra
->    let parse := λinput.cases(ParseResult){
+>    let parse := λinput. case ParseResult (Parser[] pa input) {
 #^^^^ source.hydra
 #    ^^^ source.hydra keyword.control.hydra
 #       ^ source.hydra
@@ -901,89 +878,86 @@
 #                 ^ source.hydra storage.type.function.lambda.hydra
 #                  ^^^^^ source.hydra variable.parameter.hydra
 #                       ^ source.hydra punctuation.separator.binder.hydra
-#                        ^^^^^ source.hydra keyword.control.hydra
+#                        ^ source.hydra
+#                         ^^^^ source.hydra keyword.control.hydra
 #                             ^ source.hydra
 #                              ^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                         ^^^ source.hydra
->          success = λs.ParseResult{
+#                                         ^^ source.hydra
+#                                           ^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                 ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                                  ^ source.hydra punctuation.definition.projection.end.hydra
+#                                                   ^ source.hydra
+#                                                    ^^ source.hydra variable.other.hydra
+#                                                      ^ source.hydra
+#                                                       ^^^^^ source.hydra variable.other.hydra
+#                                                            ^^^^ source.hydra
+>          success s = ParseResult{
 #^^^^^^^^^^ source.hydra
 #          ^^^^^^^ source.hydra variable.other.member.hydra
 #                 ^ source.hydra
-#                  ^ source.hydra keyword.operator.equals.hydra
+#                  ^ source.hydra variable.parameter.hydra
 #                   ^ source.hydra
-#                    ^ source.hydra storage.type.function.lambda.hydra
-#                     ^ source.hydra variable.parameter.hydra
-#                      ^ source.hydra punctuation.separator.binder.hydra
-#                       ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                    ^ source.hydra keyword.operator.equals.hydra
+#                     ^ source.hydra
+#                      ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                 ^ source.hydra punctuation.definition.fields.begin.hydra
+>            success = ParseSuccess{
+#^^^^^^^^^^^^ source.hydra
+#            ^^^^^^^ source.hydra variable.other.member.hydra
+#                   ^ source.hydra
+#                    ^ source.hydra keyword.operator.equals.hydra
+#                     ^ source.hydra
+#                      ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                  ^ source.hydra punctuation.definition.fields.begin.hydra
->                success = ParseSuccess{
-#^^^^^^^^^^^^^^^^ source.hydra
-#                ^^^^^^^ source.hydra variable.other.member.hydra
+>              value = f (ParseSuccess[value] s),
+#^^^^^^^^^^^^^^ source.hydra
+#              ^^^^^ source.hydra variable.other.member.hydra
+#                   ^ source.hydra
+#                    ^ source.hydra keyword.operator.equals.hydra
+#                     ^ source.hydra
+#                      ^ source.hydra variable.other.hydra
+#                       ^ source.hydra
+#                        ^ source.hydra
+#                         ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                     ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                      ^^^^^ source.hydra variable.other.member.hydra
+#                                           ^ source.hydra punctuation.definition.projection.end.hydra
+#                                            ^ source.hydra
+#                                             ^ source.hydra variable.other.hydra
+#                                              ^ source.hydra
+#                                               ^^ source.hydra
+>              remainder = ParseSuccess[remainder] s}},
+#^^^^^^^^^^^^^^ source.hydra
+#              ^^^^^^^^^ source.hydra variable.other.member.hydra
 #                       ^ source.hydra
 #                        ^ source.hydra keyword.operator.equals.hydra
 #                         ^ source.hydra
 #                          ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                      ^ source.hydra punctuation.definition.fields.begin.hydra
->                  value = f (ParseSuccess[value] s),
-#^^^^^^^^^^^^^^^^^^ source.hydra
-#                  ^^^^^ source.hydra variable.other.member.hydra
-#                       ^ source.hydra
-#                        ^ source.hydra keyword.operator.equals.hydra
-#                         ^ source.hydra
-#                          ^ source.hydra variable.other.hydra
-#                           ^ source.hydra
-#                            ^ source.hydra
-#                             ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                         ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                          ^^^^^ source.hydra variable.other.member.hydra
-#                                               ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                ^ source.hydra
-#                                                 ^ source.hydra variable.other.hydra
-#                                                  ^ source.hydra
-#                                                   ^^ source.hydra
->                  remainder = ParseSuccess[remainder] s}},
-#^^^^^^^^^^^^^^^^^^ source.hydra
-#                  ^^^^^^^^^ source.hydra variable.other.member.hydra
-#                           ^ source.hydra
-#                            ^ source.hydra keyword.operator.equals.hydra
-#                             ^ source.hydra
-#                              ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                          ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                           ^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                    ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                     ^ source.hydra
-#                                                      ^ source.hydra variable.other.hydra
-#                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                        ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                         ^^ source.hydra
->          failure = λe.ParseResult{failure = e}}
+#                                      ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                       ^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                ^ source.hydra punctuation.definition.projection.end.hydra
+#                                                 ^ source.hydra
+#                                                  ^ source.hydra variable.other.hydra
+#                                                   ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                    ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                     ^^ source.hydra
+>          failure e = ParseResult{failure = e}}
 #^^^^^^^^^^ source.hydra
 #          ^^^^^^^ source.hydra variable.other.member.hydra
 #                 ^ source.hydra
-#                  ^ source.hydra keyword.operator.equals.hydra
+#                  ^ source.hydra variable.parameter.hydra
 #                   ^ source.hydra
-#                    ^ source.hydra storage.type.function.lambda.hydra
-#                     ^ source.hydra variable.parameter.hydra
-#                      ^ source.hydra punctuation.separator.binder.hydra
-#                       ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                  ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                   ^^^^^^^ source.hydra variable.other.member.hydra
-#                                          ^ source.hydra
-#                                           ^ source.hydra keyword.operator.equals.hydra
-#                                            ^ source.hydra
-#                                             ^ source.hydra variable.other.hydra
-#                                              ^ source.hydra punctuation.definition.fields.end.hydra
-#                                               ^^ source.hydra
->          (Parser[] pa input)
-#^^^^^^^^^^^ source.hydra
-#           ^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                 ^ source.hydra punctuation.definition.projection.begin.hydra
-#                  ^ source.hydra punctuation.definition.projection.end.hydra
-#                   ^ source.hydra
-#                    ^^ source.hydra variable.other.hydra
-#                      ^ source.hydra
-#                       ^^^^^ source.hydra variable.other.hydra
-#                            ^^ source.hydra
+#                    ^ source.hydra keyword.operator.equals.hydra
+#                     ^ source.hydra
+#                      ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                 ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                  ^^^^^^^ source.hydra variable.other.member.hydra
+#                                         ^ source.hydra
+#                                          ^ source.hydra keyword.operator.equals.hydra
+#                                           ^ source.hydra
+#                                            ^ source.hydra variable.other.hydra
+#                                             ^ source.hydra punctuation.definition.fields.end.hydra
+#                                              ^^ source.hydra
 >    in wrap(Parser){parse}
 #^^^^ source.hydra
 #    ^^ source.hydra keyword.control.hydra
@@ -1004,15 +978,16 @@
 #     ^^^^^^^^^^^^ source.hydra entity.name.function.hydra
 #                 ^ source.hydra
 #                  ^ source.hydra keyword.operator.equals.hydra
->  Parser{λinput.ParseResult{
+>  Parser{λinput. ParseResult{
 #^^ source.hydra
 #  ^^^^^^ source.hydra entity.name.type.nominal.hydra
 #        ^ source.hydra punctuation.definition.fields.begin.hydra
 #         ^ source.hydra storage.type.function.lambda.hydra
 #          ^^^^^ source.hydra variable.parameter.hydra
 #               ^ source.hydra punctuation.separator.binder.hydra
-#                ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                           ^ source.hydra punctuation.definition.fields.begin.hydra
+#                ^ source.hydra
+#                 ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                            ^ source.hydra punctuation.definition.fields.begin.hydra
 >      success = ParseSuccess{
 #^^^^^^ source.hydra
 #      ^^^^^^^ source.hydra variable.other.member.hydra
@@ -1079,7 +1054,7 @@
 >## Optionally parse something, returning Nothing if it fails
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term optional = λp.alt (`map` `given` p) (pure none)
+>term optional = λp. alt (`map` `given` p) (pure none)
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^ source.hydra entity.name.function.hydra
@@ -1089,27 +1064,28 @@
 #                ^ source.hydra storage.type.function.lambda.hydra
 #                 ^ source.hydra variable.parameter.hydra
 #                  ^ source.hydra punctuation.separator.binder.hydra
-#                   ^^^ source.hydra variable.other.hydra
-#                      ^^ source.hydra
-#                        ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                         ^^^ source.hydra variable.other.escaped.hydra
-#                            ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                             ^ source.hydra
-#                              ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                               ^^^^^ source.hydra variable.other.escaped.hydra
-#                                    ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                                     ^ source.hydra
-#                                      ^ source.hydra variable.other.hydra
-#                                       ^^^ source.hydra
-#                                          ^^^^ source.hydra variable.other.hydra
-#                                              ^ source.hydra
-#                                               ^^^^ source.hydra keyword.control.hydra
-#                                                   ^^ source.hydra
+#                   ^ source.hydra
+#                    ^^^ source.hydra variable.other.hydra
+#                       ^^ source.hydra
+#                         ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
+#                          ^^^ source.hydra variable.other.escaped.hydra
+#                             ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#                              ^ source.hydra
+#                               ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
+#                                ^^^^^ source.hydra variable.other.escaped.hydra
+#                                     ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#                                      ^ source.hydra
+#                                       ^ source.hydra variable.other.hydra
+#                                        ^^^ source.hydra
+#                                           ^^^^ source.hydra variable.other.hydra
+#                                               ^ source.hydra
+#                                                ^^^^ source.hydra keyword.control.hydra
+#                                                    ^^ source.hydra
 >
 >## A parser that always succeeds with the given value without consuming input
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term pure = λa.Parser{λinput.ParseResult{success = ParseSuccess{value = a, remainder = input}}}
+>term pure = λa. Parser{λinput. ParseResult{success = ParseSuccess{value = a, remainder = input}}}
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^ source.hydra entity.name.function.hydra
@@ -1119,34 +1095,36 @@
 #            ^ source.hydra storage.type.function.lambda.hydra
 #             ^ source.hydra variable.parameter.hydra
 #              ^ source.hydra punctuation.separator.binder.hydra
-#               ^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                     ^ source.hydra punctuation.definition.fields.begin.hydra
-#                      ^ source.hydra storage.type.function.lambda.hydra
-#                       ^^^^^ source.hydra variable.parameter.hydra
-#                            ^ source.hydra punctuation.separator.binder.hydra
-#                             ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                        ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                         ^^^^^^^ source.hydra variable.other.member.hydra
-#                                                ^ source.hydra
-#                                                 ^ source.hydra keyword.operator.equals.hydra
+#               ^ source.hydra
+#                ^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                      ^ source.hydra punctuation.definition.fields.begin.hydra
+#                       ^ source.hydra storage.type.function.lambda.hydra
+#                        ^^^^^ source.hydra variable.parameter.hydra
+#                             ^ source.hydra punctuation.separator.binder.hydra
+#                              ^ source.hydra
+#                               ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                          ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                           ^^^^^^^ source.hydra variable.other.member.hydra
 #                                                  ^ source.hydra
-#                                                   ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                               ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                                                ^^^^^ source.hydra variable.other.member.hydra
-#                                                                     ^ source.hydra
-#                                                                      ^ source.hydra keyword.operator.equals.hydra
+#                                                   ^ source.hydra keyword.operator.equals.hydra
+#                                                    ^ source.hydra
+#                                                     ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                                 ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                                                  ^^^^^ source.hydra variable.other.member.hydra
 #                                                                       ^ source.hydra
-#                                                                        ^ source.hydra variable.other.hydra
+#                                                                        ^ source.hydra keyword.operator.equals.hydra
 #                                                                         ^ source.hydra
-#                                                                          ^ source.hydra
-#                                                                           ^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                                                    ^ source.hydra
-#                                                                                     ^ source.hydra keyword.operator.equals.hydra
+#                                                                          ^ source.hydra variable.other.hydra
+#                                                                           ^ source.hydra
+#                                                                            ^ source.hydra
+#                                                                             ^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                      ^ source.hydra
-#                                                                                       ^^^^^ source.hydra variable.other.hydra
-#                                                                                            ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                             ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                       ^ source.hydra keyword.operator.equals.hydra
+#                                                                                        ^ source.hydra
+#                                                                                         ^^^^^ source.hydra variable.other.hydra
 #                                                                                              ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                               ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                                ^ source.hydra punctuation.definition.fields.end.hydra
 >
 >## Run a parser on the given input string. The string is converted to a codepoint list once, up front, so that the parser itself can consume characters in constant time.
 #^^ source.hydra comment.block.documentation.hydra
@@ -1157,7 +1135,7 @@
 #     ^^^^^^^^^ source.hydra entity.name.function.hydra
 #              ^ source.hydra
 #               ^ source.hydra keyword.operator.equals.hydra
->  λp, input.Parser[] p ParseInput{offset = 0:int32, tokenEnd = 0:int32, codepoints = strings.toList input}
+>  λp, input. Parser[] p ParseInput{offset = 0:int32, tokenEnd = 0:int32, codepoints = strings.toList input}
 #^^ source.hydra
 #  ^ source.hydra storage.type.function.lambda.hydra
 #   ^ source.hydra variable.parameter.hydra
@@ -1165,40 +1143,41 @@
 #     ^ source.hydra
 #      ^^^^^ source.hydra variable.parameter.hydra
 #           ^ source.hydra punctuation.separator.binder.hydra
-#            ^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                  ^ source.hydra punctuation.definition.projection.begin.hydra
-#                   ^ source.hydra punctuation.definition.projection.end.hydra
-#                    ^ source.hydra
-#                     ^ source.hydra variable.other.hydra
-#                      ^ source.hydra
-#                       ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                 ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                  ^^^^^^ source.hydra variable.other.member.hydra
-#                                        ^ source.hydra
-#                                         ^ source.hydra keyword.operator.equals.hydra
-#                                          ^ source.hydra
-#                                           ^ source.hydra constant.numeric.integer.hydra
-#                                            ^ source.hydra punctuation.separator.type.hydra
-#                                             ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                  ^ source.hydra
+#            ^ source.hydra
+#             ^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                   ^ source.hydra punctuation.definition.projection.begin.hydra
+#                    ^ source.hydra punctuation.definition.projection.end.hydra
+#                     ^ source.hydra
+#                      ^ source.hydra variable.other.hydra
+#                       ^ source.hydra
+#                        ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                  ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                   ^^^^^^ source.hydra variable.other.member.hydra
+#                                         ^ source.hydra
+#                                          ^ source.hydra keyword.operator.equals.hydra
+#                                           ^ source.hydra
+#                                            ^ source.hydra constant.numeric.integer.hydra
+#                                             ^ source.hydra punctuation.separator.type.hydra
+#                                              ^^^^^ source.hydra support.type.literal.integer.hydra
 #                                                   ^ source.hydra
-#                                                    ^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                            ^ source.hydra
-#                                                             ^ source.hydra keyword.operator.equals.hydra
-#                                                              ^ source.hydra
-#                                                               ^ source.hydra constant.numeric.integer.hydra
-#                                                                ^ source.hydra punctuation.separator.type.hydra
-#                                                                 ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                                      ^ source.hydra
+#                                                    ^ source.hydra
+#                                                     ^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                             ^ source.hydra
+#                                                              ^ source.hydra keyword.operator.equals.hydra
+#                                                               ^ source.hydra
+#                                                                ^ source.hydra constant.numeric.integer.hydra
+#                                                                 ^ source.hydra punctuation.separator.type.hydra
+#                                                                  ^^^^^ source.hydra support.type.literal.integer.hydra
 #                                                                       ^ source.hydra
-#                                                                        ^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                                                  ^ source.hydra
-#                                                                                   ^ source.hydra keyword.operator.equals.hydra
-#                                                                                    ^ source.hydra
-#                                                                                     ^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                                                                                   ^ source.hydra
-#                                                                                                    ^^^^^ source.hydra variable.other.hydra
-#                                                                                                         ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                        ^ source.hydra
+#                                                                         ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                                                   ^ source.hydra
+#                                                                                    ^ source.hydra keyword.operator.equals.hydra
+#                                                                                     ^ source.hydra
+#                                                                                      ^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                                                                                    ^ source.hydra
+#                                                                                                     ^^^^^ source.hydra variable.other.hydra
+#                                                                                                          ^ source.hydra punctuation.definition.fields.end.hydra
 >
 >## Parse a character (codepoint) that satisfies the given predicate
 #^^ source.hydra comment.block.documentation.hydra
@@ -1214,7 +1193,7 @@
 #  ^ source.hydra storage.type.function.lambda.hydra
 #   ^^^^ source.hydra variable.parameter.hydra
 #       ^ source.hydra punctuation.separator.binder.hydra
->    let parse := λinput.match
+>    let parse := λinput. match
 #^^^^ source.hydra
 #    ^^^ source.hydra keyword.control.hydra
 #       ^ source.hydra
@@ -1225,7 +1204,8 @@
 #                 ^ source.hydra storage.type.function.lambda.hydra
 #                  ^^^^^ source.hydra variable.parameter.hydra
 #                       ^ source.hydra punctuation.separator.binder.hydra
-#                        ^^^^^ source.hydra variable.other.hydra
+#                        ^ source.hydra
+#                         ^^^^^ source.hydra variable.other.hydra
 >          (lists.uncons (ParseInput[codepoints] input))
 #^^^^^^^^^^^ source.hydra
 #           ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -1237,32 +1217,37 @@
 #                                               ^ source.hydra
 #                                                ^^^^^ source.hydra variable.other.hydra
 #                                                     ^^^ source.hydra
->          ParseResult{failure = ParseError{message = "unexpected end of input", remainder = input}}
+>          ParseResult{
 #^^^^^^^^^^ source.hydra
 #          ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                     ^ source.hydra punctuation.definition.fields.begin.hydra
-#                      ^^^^^^^ source.hydra variable.other.member.hydra
-#                             ^ source.hydra
-#                              ^ source.hydra keyword.operator.equals.hydra
-#                               ^ source.hydra
-#                                ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                          ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                           ^^^^^^^ source.hydra variable.other.member.hydra
-#                                                  ^ source.hydra
-#                                                   ^ source.hydra keyword.operator.equals.hydra
-#                                                    ^ source.hydra
-#                                                     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                      ^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                                             ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                                              ^ source.hydra
-#                                                                               ^ source.hydra
-#                                                                                ^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                                                         ^ source.hydra
-#                                                                                          ^ source.hydra keyword.operator.equals.hydra
-#                                                                                           ^ source.hydra
-#                                                                                            ^^^^^ source.hydra variable.other.hydra
-#                                                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
+>            failure = ParseError{
+#^^^^^^^^^^^^ source.hydra
+#            ^^^^^^^ source.hydra variable.other.member.hydra
+#                   ^ source.hydra
+#                    ^ source.hydra keyword.operator.equals.hydra
+#                     ^ source.hydra
+#                      ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                ^ source.hydra punctuation.definition.fields.begin.hydra
+>              message = "unexpected end of input",
+#^^^^^^^^^^^^^^ source.hydra
+#              ^^^^^^^ source.hydra variable.other.member.hydra
+#                     ^ source.hydra
+#                      ^ source.hydra keyword.operator.equals.hydra
+#                       ^ source.hydra
+#                        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                         ^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                 ^^ source.hydra
+>              remainder = input}}
+#^^^^^^^^^^^^^^ source.hydra
+#              ^^^^^^^^^ source.hydra variable.other.member.hydra
+#                       ^ source.hydra
+#                        ^ source.hydra keyword.operator.equals.hydra
+#                         ^ source.hydra
+#                          ^^^^^ source.hydra variable.other.hydra
+#                               ^ source.hydra punctuation.definition.fields.end.hydra
+#                                ^ source.hydra punctuation.definition.fields.end.hydra
 >          (λuc.
 #^^^^^^^^^^^ source.hydra
 #           ^ source.hydra storage.type.function.lambda.hydra
@@ -1421,7 +1406,7 @@
 >## Parse zero or more occurrences separated by a separator
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term sepBy = λp, sep.alt (sepBy1 p sep) (pure [])
+>term sepBy = λp, sep. alt (sepBy1 p sep) (pure [])
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^ source.hydra entity.name.function.hydra
@@ -1434,21 +1419,22 @@
 #                ^ source.hydra
 #                 ^^^ source.hydra variable.parameter.hydra
 #                    ^ source.hydra punctuation.separator.binder.hydra
-#                     ^^^ source.hydra variable.other.hydra
-#                        ^^ source.hydra
-#                          ^^^^^^ source.hydra variable.other.hydra
-#                                ^ source.hydra
-#                                 ^ source.hydra variable.other.hydra
-#                                  ^ source.hydra
-#                                   ^^^ source.hydra variable.other.hydra
-#                                      ^^^ source.hydra
-#                                         ^^^^ source.hydra variable.other.hydra
-#                                             ^^^^^ source.hydra
+#                     ^ source.hydra
+#                      ^^^ source.hydra variable.other.hydra
+#                         ^^ source.hydra
+#                           ^^^^^^ source.hydra variable.other.hydra
+#                                 ^ source.hydra
+#                                  ^ source.hydra variable.other.hydra
+#                                   ^ source.hydra
+#                                    ^^^ source.hydra variable.other.hydra
+#                                       ^^^ source.hydra
+#                                          ^^^^ source.hydra variable.other.hydra
+#                                              ^^^^^ source.hydra
 >
 >## Parse one or more occurrences separated by a separator
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term sepBy1 = λp, sep.bind p (λx.bind (many (bind sep (λ`_`.p))) (λxs.pure (lists.cons x xs)))
+>term sepBy1 = λp, sep. bind p (λx. bind (many (bind sep (λ_. p))) (λxs. pure (lists.cons x xs)))
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^ source.hydra entity.name.function.hydra
@@ -1461,44 +1447,46 @@
 #                 ^ source.hydra
 #                  ^^^ source.hydra variable.parameter.hydra
 #                     ^ source.hydra punctuation.separator.binder.hydra
-#                      ^^^^ source.hydra variable.other.hydra
-#                          ^ source.hydra
-#                           ^ source.hydra variable.other.hydra
-#                            ^^ source.hydra
-#                              ^ source.hydra storage.type.function.lambda.hydra
-#                               ^ source.hydra variable.parameter.hydra
-#                                ^ source.hydra punctuation.separator.binder.hydra
-#                                 ^^^^ source.hydra variable.other.hydra
-#                                     ^^ source.hydra
-#                                       ^^^^ source.hydra variable.other.hydra
-#                                           ^^ source.hydra
-#                                             ^^^^ source.hydra variable.other.hydra
-#                                                 ^ source.hydra
-#                                                  ^^^ source.hydra variable.other.hydra
-#                                                     ^^ source.hydra
-#                                                       ^ source.hydra storage.type.function.lambda.hydra
-#                                                        ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                                                         ^ source.hydra variable.other.escaped.hydra
-#                                                          ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#                      ^ source.hydra
+#                       ^^^^ source.hydra variable.other.hydra
+#                           ^ source.hydra
+#                            ^ source.hydra variable.other.hydra
+#                             ^^ source.hydra
+#                               ^ source.hydra storage.type.function.lambda.hydra
+#                                ^ source.hydra variable.parameter.hydra
+#                                 ^ source.hydra punctuation.separator.binder.hydra
+#                                  ^ source.hydra
+#                                   ^^^^ source.hydra variable.other.hydra
+#                                       ^^ source.hydra
+#                                         ^^^^ source.hydra variable.other.hydra
+#                                             ^^ source.hydra
+#                                               ^^^^ source.hydra variable.other.hydra
+#                                                   ^ source.hydra
+#                                                    ^^^ source.hydra variable.other.hydra
+#                                                       ^^ source.hydra
+#                                                         ^ source.hydra storage.type.function.lambda.hydra
+#                                                          ^ source.hydra variable.parameter.hydra
 #                                                           ^ source.hydra punctuation.separator.binder.hydra
-#                                                            ^ source.hydra variable.other.hydra
-#                                                             ^^^^^ source.hydra
-#                                                                  ^ source.hydra storage.type.function.lambda.hydra
-#                                                                   ^^ source.hydra variable.parameter.hydra
-#                                                                     ^ source.hydra punctuation.separator.binder.hydra
-#                                                                      ^^^^ source.hydra variable.other.hydra
-#                                                                          ^^ source.hydra
-#                                                                            ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                                                                      ^ source.hydra
-#                                                                                       ^ source.hydra variable.other.hydra
+#                                                            ^ source.hydra
+#                                                             ^ source.hydra variable.other.hydra
+#                                                              ^^^^^ source.hydra
+#                                                                   ^ source.hydra storage.type.function.lambda.hydra
+#                                                                    ^^ source.hydra variable.parameter.hydra
+#                                                                      ^ source.hydra punctuation.separator.binder.hydra
+#                                                                       ^ source.hydra
+#                                                                        ^^^^ source.hydra variable.other.hydra
+#                                                                            ^^ source.hydra
+#                                                                              ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                                                                                        ^ source.hydra
-#                                                                                         ^^ source.hydra variable.other.hydra
-#                                                                                           ^^^^ source.hydra
+#                                                                                         ^ source.hydra variable.other.hydra
+#                                                                                          ^ source.hydra
+#                                                                                           ^^ source.hydra variable.other.hydra
+#                                                                                             ^^^^ source.hydra
 >
 >## Parse one or more occurrences of the given parser
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term some = λp.bind p (λx.bind (many p) (λxs.pure (lists.cons x xs)))
+>term some = λp. bind p (λx. bind (many p) (λxs. pure (lists.cons x xs)))
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^ source.hydra entity.name.function.hydra
@@ -1508,30 +1496,33 @@
 #            ^ source.hydra storage.type.function.lambda.hydra
 #             ^ source.hydra variable.parameter.hydra
 #              ^ source.hydra punctuation.separator.binder.hydra
-#               ^^^^ source.hydra variable.other.hydra
-#                   ^ source.hydra
-#                    ^ source.hydra variable.other.hydra
-#                     ^^ source.hydra
-#                       ^ source.hydra storage.type.function.lambda.hydra
-#                        ^ source.hydra variable.parameter.hydra
-#                         ^ source.hydra punctuation.separator.binder.hydra
-#                          ^^^^ source.hydra variable.other.hydra
-#                              ^^ source.hydra
-#                                ^^^^ source.hydra variable.other.hydra
-#                                    ^ source.hydra
-#                                     ^ source.hydra variable.other.hydra
-#                                      ^^^ source.hydra
-#                                         ^ source.hydra storage.type.function.lambda.hydra
-#                                          ^^ source.hydra variable.parameter.hydra
-#                                            ^ source.hydra punctuation.separator.binder.hydra
-#                                             ^^^^ source.hydra variable.other.hydra
-#                                                 ^^ source.hydra
-#                                                   ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                                             ^ source.hydra
-#                                                              ^ source.hydra variable.other.hydra
-#                                                               ^ source.hydra
-#                                                                ^^ source.hydra variable.other.hydra
-#                                                                  ^^^^ source.hydra
+#               ^ source.hydra
+#                ^^^^ source.hydra variable.other.hydra
+#                    ^ source.hydra
+#                     ^ source.hydra variable.other.hydra
+#                      ^^ source.hydra
+#                        ^ source.hydra storage.type.function.lambda.hydra
+#                         ^ source.hydra variable.parameter.hydra
+#                          ^ source.hydra punctuation.separator.binder.hydra
+#                           ^ source.hydra
+#                            ^^^^ source.hydra variable.other.hydra
+#                                ^^ source.hydra
+#                                  ^^^^ source.hydra variable.other.hydra
+#                                      ^ source.hydra
+#                                       ^ source.hydra variable.other.hydra
+#                                        ^^^ source.hydra
+#                                           ^ source.hydra storage.type.function.lambda.hydra
+#                                            ^^ source.hydra variable.parameter.hydra
+#                                              ^ source.hydra punctuation.separator.binder.hydra
+#                                               ^ source.hydra
+#                                                ^^^^ source.hydra variable.other.hydra
+#                                                    ^^ source.hydra
+#                                                      ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                                                ^ source.hydra
+#                                                                 ^ source.hydra variable.other.hydra
+#                                                                  ^ source.hydra
+#                                                                   ^^ source.hydra variable.other.hydra
+#                                                                     ^^^^ source.hydra
 >
 >## Run a parser and pair its result with the source span it consumed. The span starts at the first codepoint the parser consumed and ends at the end of the last token it completed (see markTokenEnd), so trailing whitespace and comments are excluded.
 #^^ source.hydra comment.block.documentation.hydra
@@ -1547,7 +1538,7 @@
 #  ^ source.hydra storage.type.function.lambda.hydra
 #   ^ source.hydra variable.parameter.hydra
 #    ^ source.hydra punctuation.separator.binder.hydra
->    let parse := λinput.cases(ParseResult){
+>    let parse := λinput. case ParseResult (Parser[] p input) {
 #^^^^ source.hydra
 #    ^^^ source.hydra keyword.control.hydra
 #       ^ source.hydra
@@ -1558,148 +1549,141 @@
 #                 ^ source.hydra storage.type.function.lambda.hydra
 #                  ^^^^^ source.hydra variable.parameter.hydra
 #                       ^ source.hydra punctuation.separator.binder.hydra
-#                        ^^^^^ source.hydra keyword.control.hydra
+#                        ^ source.hydra
+#                         ^^^^ source.hydra keyword.control.hydra
 #                             ^ source.hydra
 #                              ^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                         ^^^ source.hydra
->          success = λs.
+#                                         ^^ source.hydra
+#                                           ^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                 ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                                  ^ source.hydra punctuation.definition.projection.end.hydra
+#                                                   ^ source.hydra
+#                                                    ^ source.hydra variable.other.hydra
+#                                                     ^ source.hydra
+#                                                      ^^^^^ source.hydra variable.other.hydra
+#                                                           ^^^^ source.hydra
+>          success s = let start := ParseInput[offset] input in
 #^^^^^^^^^^ source.hydra
 #          ^^^^^^^ source.hydra variable.other.member.hydra
 #                 ^ source.hydra
-#                  ^ source.hydra keyword.operator.equals.hydra
+#                  ^ source.hydra variable.parameter.hydra
 #                   ^ source.hydra
-#                    ^ source.hydra storage.type.function.lambda.hydra
-#                     ^ source.hydra variable.parameter.hydra
-#                      ^ source.hydra punctuation.separator.binder.hydra
->              let start := ParseInput[offset] input in
-#^^^^^^^^^^^^^^ source.hydra
-#              ^^^ source.hydra keyword.control.hydra
-#                 ^ source.hydra
-#                  ^^^^^ source.hydra variable.other.hydra
-#                       ^ source.hydra
-#                        ^^ source.hydra keyword.operator.assignment.hydra
-#                          ^ source.hydra
-#                           ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                     ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                      ^^^^^^ source.hydra variable.other.member.hydra
-#                                            ^ source.hydra punctuation.definition.projection.end.hydra
-#                                             ^ source.hydra
-#                                              ^^^^^ source.hydra variable.other.hydra
-#                                                   ^ source.hydra
-#                                                    ^^ source.hydra keyword.control.hydra
->              let end := max
-#^^^^^^^^^^^^^^ source.hydra
-#              ^^^ source.hydra keyword.control.hydra
-#                 ^ source.hydra
-#                  ^^^ source.hydra variable.other.hydra
+#                    ^ source.hydra keyword.operator.equals.hydra
 #                     ^ source.hydra
-#                      ^^ source.hydra keyword.operator.assignment.hydra
-#                        ^ source.hydra
-#                         ^^^ source.hydra variable.other.hydra
->                  start
-#^^^^^^^^^^^^^^^^^^ source.hydra
-#                  ^^^^^ source.hydra variable.other.hydra
->                  (ParseInput[tokenEnd] (ParseSuccess[remainder] s)) in
-#^^^^^^^^^^^^^^^^^^^ source.hydra
-#                   ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                             ^ source.hydra punctuation.definition.projection.begin.hydra
-#                              ^^^^^^^^ source.hydra variable.other.member.hydra
-#                                      ^ source.hydra punctuation.definition.projection.end.hydra
-#                                       ^^ source.hydra
-#                                         ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                     ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                      ^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                               ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                                ^ source.hydra
-#                                                                 ^ source.hydra variable.other.hydra
-#                                                                  ^^^ source.hydra
-#                                                                     ^^ source.hydra keyword.control.hydra
->              ParseResult{
-#^^^^^^^^^^^^^^ source.hydra
-#              ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                         ^ source.hydra punctuation.definition.fields.begin.hydra
->                success = ParseSuccess{
-#^^^^^^^^^^^^^^^^ source.hydra
-#                ^^^^^^^ source.hydra variable.other.member.hydra
-#                       ^ source.hydra
-#                        ^ source.hydra keyword.operator.equals.hydra
+#                      ^^^ source.hydra keyword.control.hydra
 #                         ^ source.hydra
-#                          ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                      ^ source.hydra punctuation.definition.fields.begin.hydra
->                  value = (ParseSuccess[value] s, SourceSpan{start = start, end = end}),
-#^^^^^^^^^^^^^^^^^^ source.hydra
-#                  ^^^^^ source.hydra variable.other.member.hydra
-#                       ^ source.hydra
-#                        ^ source.hydra keyword.operator.equals.hydra
-#                         ^ source.hydra
-#                          ^ source.hydra
-#                           ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                       ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                        ^^^^^ source.hydra variable.other.member.hydra
-#                                             ^ source.hydra punctuation.definition.projection.end.hydra
-#                                              ^ source.hydra
-#                                               ^ source.hydra variable.other.hydra
-#                                                ^^ source.hydra
-#                                                  ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                            ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                                             ^^^^^ source.hydra variable.other.member.hydra
-#                                                                  ^ source.hydra
-#                                                                   ^ source.hydra keyword.operator.equals.hydra
-#                                                                    ^ source.hydra
-#                                                                     ^^^^^ source.hydra variable.other.hydra
-#                                                                          ^ source.hydra
-#                                                                           ^ source.hydra
-#                                                                            ^^^ source.hydra variable.other.member.hydra
-#                                                                               ^ source.hydra
-#                                                                                ^ source.hydra keyword.operator.equals.hydra
-#                                                                                 ^ source.hydra
-#                                                                                  ^^^ source.hydra variable.other.hydra
-#                                                                                     ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                      ^ source.hydra
-#                                                                                       ^^ source.hydra
->                  remainder = ParseSuccess[remainder] s}},
-#^^^^^^^^^^^^^^^^^^ source.hydra
-#                  ^^^^^^^^^ source.hydra variable.other.member.hydra
-#                           ^ source.hydra
-#                            ^ source.hydra keyword.operator.equals.hydra
-#                             ^ source.hydra
-#                              ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                          ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                           ^^^^^^^^^ source.hydra variable.other.member.hydra
+#                          ^^^^^ source.hydra variable.other.hydra
+#                               ^ source.hydra
+#                                ^^ source.hydra keyword.operator.assignment.hydra
+#                                  ^ source.hydra
+#                                   ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                             ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                              ^^^^^^ source.hydra variable.other.member.hydra
 #                                                    ^ source.hydra punctuation.definition.projection.end.hydra
 #                                                     ^ source.hydra
-#                                                      ^ source.hydra variable.other.hydra
-#                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                        ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                         ^^ source.hydra
->          failure = λe.ParseResult{failure = e}}
+#                                                      ^^^^^ source.hydra variable.other.hydra
+#                                                           ^ source.hydra
+#                                                            ^^ source.hydra keyword.control.hydra
+>            let end := max start (ParseInput[tokenEnd] (ParseSuccess[remainder] s)) in
+#^^^^^^^^^^^^ source.hydra
+#            ^^^ source.hydra keyword.control.hydra
+#               ^ source.hydra
+#                ^^^ source.hydra variable.other.hydra
+#                   ^ source.hydra
+#                    ^^ source.hydra keyword.operator.assignment.hydra
+#                      ^ source.hydra
+#                       ^^^ source.hydra variable.other.hydra
+#                          ^ source.hydra
+#                           ^^^^^ source.hydra variable.other.hydra
+#                                ^^ source.hydra
+#                                  ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                            ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                             ^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                     ^ source.hydra punctuation.definition.projection.end.hydra
+#                                                      ^^ source.hydra
+#                                                        ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                                    ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                                                     ^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                                              ^ source.hydra punctuation.definition.projection.end.hydra
+#                                                                               ^ source.hydra
+#                                                                                ^ source.hydra variable.other.hydra
+#                                                                                 ^^^ source.hydra
+#                                                                                    ^^ source.hydra keyword.control.hydra
+>            ParseResult{
+#^^^^^^^^^^^^ source.hydra
+#            ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                       ^ source.hydra punctuation.definition.fields.begin.hydra
+>              success = ParseSuccess{
+#^^^^^^^^^^^^^^ source.hydra
+#              ^^^^^^^ source.hydra variable.other.member.hydra
+#                     ^ source.hydra
+#                      ^ source.hydra keyword.operator.equals.hydra
+#                       ^ source.hydra
+#                        ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                    ^ source.hydra punctuation.definition.fields.begin.hydra
+>                value = (ParseSuccess[value] s, SourceSpan{start = start, end = end}),
+#^^^^^^^^^^^^^^^^ source.hydra
+#                ^^^^^ source.hydra variable.other.member.hydra
+#                     ^ source.hydra
+#                      ^ source.hydra keyword.operator.equals.hydra
+#                       ^ source.hydra
+#                        ^ source.hydra
+#                         ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                     ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                      ^^^^^ source.hydra variable.other.member.hydra
+#                                           ^ source.hydra punctuation.definition.projection.end.hydra
+#                                            ^ source.hydra
+#                                             ^ source.hydra variable.other.hydra
+#                                              ^^ source.hydra
+#                                                ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                          ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                                           ^^^^^ source.hydra variable.other.member.hydra
+#                                                                ^ source.hydra
+#                                                                 ^ source.hydra keyword.operator.equals.hydra
+#                                                                  ^ source.hydra
+#                                                                   ^^^^^ source.hydra variable.other.hydra
+#                                                                        ^ source.hydra
+#                                                                         ^ source.hydra
+#                                                                          ^^^ source.hydra variable.other.member.hydra
+#                                                                             ^ source.hydra
+#                                                                              ^ source.hydra keyword.operator.equals.hydra
+#                                                                               ^ source.hydra
+#                                                                                ^^^ source.hydra variable.other.hydra
+#                                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                    ^ source.hydra
+#                                                                                     ^^ source.hydra
+>                remainder = ParseSuccess[remainder] s}},
+#^^^^^^^^^^^^^^^^ source.hydra
+#                ^^^^^^^^^ source.hydra variable.other.member.hydra
+#                         ^ source.hydra
+#                          ^ source.hydra keyword.operator.equals.hydra
+#                           ^ source.hydra
+#                            ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                        ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                         ^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                  ^ source.hydra punctuation.definition.projection.end.hydra
+#                                                   ^ source.hydra
+#                                                    ^ source.hydra variable.other.hydra
+#                                                     ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                      ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                       ^^ source.hydra
+>          failure e = ParseResult{failure = e}}
 #^^^^^^^^^^ source.hydra
 #          ^^^^^^^ source.hydra variable.other.member.hydra
 #                 ^ source.hydra
-#                  ^ source.hydra keyword.operator.equals.hydra
+#                  ^ source.hydra variable.parameter.hydra
 #                   ^ source.hydra
-#                    ^ source.hydra storage.type.function.lambda.hydra
-#                     ^ source.hydra variable.parameter.hydra
-#                      ^ source.hydra punctuation.separator.binder.hydra
-#                       ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                  ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                   ^^^^^^^ source.hydra variable.other.member.hydra
-#                                          ^ source.hydra
-#                                           ^ source.hydra keyword.operator.equals.hydra
-#                                            ^ source.hydra
-#                                             ^ source.hydra variable.other.hydra
-#                                              ^ source.hydra punctuation.definition.fields.end.hydra
-#                                               ^^ source.hydra
->          (Parser[] p input)
-#^^^^^^^^^^^ source.hydra
-#           ^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                 ^ source.hydra punctuation.definition.projection.begin.hydra
-#                  ^ source.hydra punctuation.definition.projection.end.hydra
-#                   ^ source.hydra
-#                    ^ source.hydra variable.other.hydra
+#                    ^ source.hydra keyword.operator.equals.hydra
 #                     ^ source.hydra
-#                      ^^^^^ source.hydra variable.other.hydra
-#                           ^^ source.hydra
+#                      ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                 ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                  ^^^^^^^ source.hydra variable.other.member.hydra
+#                                         ^ source.hydra
+#                                          ^ source.hydra keyword.operator.equals.hydra
+#                                           ^ source.hydra
+#                                            ^ source.hydra variable.other.hydra
+#                                             ^ source.hydra punctuation.definition.fields.end.hydra
+#                                              ^^ source.hydra
 >    in wrap(Parser){parse}
 #^^^^ source.hydra
 #    ^^ source.hydra keyword.control.hydra
@@ -1873,37 +1857,42 @@
 #                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                 ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                  ^ source.hydra punctuation.definition.fields.end.hydra
->        ParseResult{failure = ParseError{message = strings.concat2 "expected: " str, remainder = input}}}
+>        ParseResult{
 #^^^^^^^^ source.hydra
 #        ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                   ^ source.hydra punctuation.definition.fields.begin.hydra
-#                    ^^^^^^^ source.hydra variable.other.member.hydra
-#                           ^ source.hydra
-#                            ^ source.hydra keyword.operator.equals.hydra
-#                             ^ source.hydra
-#                              ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                        ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                         ^^^^^^^ source.hydra variable.other.member.hydra
-#                                                ^ source.hydra
-#                                                 ^ source.hydra keyword.operator.equals.hydra
+>          failure = ParseError{
+#^^^^^^^^^^ source.hydra
+#          ^^^^^^^ source.hydra variable.other.member.hydra
+#                 ^ source.hydra
+#                  ^ source.hydra keyword.operator.equals.hydra
+#                   ^ source.hydra
+#                    ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                              ^ source.hydra punctuation.definition.fields.begin.hydra
+>            message = strings.concat2 "expected: " str,
+#^^^^^^^^^^^^ source.hydra
+#            ^^^^^^^ source.hydra variable.other.member.hydra
+#                   ^ source.hydra
+#                    ^ source.hydra keyword.operator.equals.hydra
+#                     ^ source.hydra
+#                      ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                     ^ source.hydra
+#                                      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                       ^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                  ^ source.hydra
-#                                                   ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                                                  ^ source.hydra
-#                                                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                                    ^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                                              ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                                               ^ source.hydra
-#                                                                                ^^^ source.hydra variable.other.hydra
-#                                                                                   ^ source.hydra
-#                                                                                    ^ source.hydra
-#                                                                                     ^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                                                              ^ source.hydra
-#                                                                                               ^ source.hydra keyword.operator.equals.hydra
-#                                                                                                ^ source.hydra
-#                                                                                                 ^^^^^ source.hydra variable.other.hydra
-#                                                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                        ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                   ^^^ source.hydra variable.other.hydra
+#                                                      ^^ source.hydra
+>            remainder = input}}}
+#^^^^^^^^^^^^ source.hydra
+#            ^^^^^^^^^ source.hydra variable.other.member.hydra
+#                     ^ source.hydra
+#                      ^ source.hydra keyword.operator.equals.hydra
+#                       ^ source.hydra
+#                        ^^^^^ source.hydra variable.other.hydra
+#                             ^ source.hydra punctuation.definition.fields.end.hydra
+#                              ^ source.hydra punctuation.definition.fields.end.hydra
+#                               ^ source.hydra punctuation.definition.fields.end.hydra
 >
 >## Make a parser's failure backtrackable, rewinding to the original input on failure
 #^^ source.hydra comment.block.documentation.hydra
@@ -1919,7 +1908,7 @@
 #  ^ source.hydra storage.type.function.lambda.hydra
 #   ^ source.hydra variable.parameter.hydra
 #    ^ source.hydra punctuation.separator.binder.hydra
->    let parse := λinput.cases(ParseResult){
+>    let parse := λinput. case ParseResult (Parser[] p input) {
 #^^^^ source.hydra
 #    ^^^ source.hydra keyword.control.hydra
 #       ^ source.hydra
@@ -1930,80 +1919,77 @@
 #                 ^ source.hydra storage.type.function.lambda.hydra
 #                  ^^^^^ source.hydra variable.parameter.hydra
 #                       ^ source.hydra punctuation.separator.binder.hydra
-#                        ^^^^^ source.hydra keyword.control.hydra
+#                        ^ source.hydra
+#                         ^^^^ source.hydra keyword.control.hydra
 #                             ^ source.hydra
 #                              ^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                         ^^^ source.hydra
->          success = λs.ParseResult{success = s},
+#                                         ^^ source.hydra
+#                                           ^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                 ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                                  ^ source.hydra punctuation.definition.projection.end.hydra
+#                                                   ^ source.hydra
+#                                                    ^ source.hydra variable.other.hydra
+#                                                     ^ source.hydra
+#                                                      ^^^^^ source.hydra variable.other.hydra
+#                                                           ^^^^ source.hydra
+>          success s = ParseResult{success = s},
 #^^^^^^^^^^ source.hydra
 #          ^^^^^^^ source.hydra variable.other.member.hydra
 #                 ^ source.hydra
-#                  ^ source.hydra keyword.operator.equals.hydra
+#                  ^ source.hydra variable.parameter.hydra
 #                   ^ source.hydra
-#                    ^ source.hydra storage.type.function.lambda.hydra
-#                     ^ source.hydra variable.parameter.hydra
-#                      ^ source.hydra punctuation.separator.binder.hydra
-#                       ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                  ^ source.hydra punctuation.definition.fields.begin.hydra
+#                    ^ source.hydra keyword.operator.equals.hydra
+#                     ^ source.hydra
+#                      ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                 ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                  ^^^^^^^ source.hydra variable.other.member.hydra
+#                                         ^ source.hydra
+#                                          ^ source.hydra keyword.operator.equals.hydra
+#                                           ^ source.hydra
+#                                            ^ source.hydra variable.other.hydra
+#                                             ^ source.hydra punctuation.definition.fields.end.hydra
+#                                              ^^ source.hydra
+>          failure e = ParseResult{
+#^^^^^^^^^^ source.hydra
+#          ^^^^^^^ source.hydra variable.other.member.hydra
+#                 ^ source.hydra
+#                  ^ source.hydra variable.parameter.hydra
+#                   ^ source.hydra
+#                    ^ source.hydra keyword.operator.equals.hydra
+#                     ^ source.hydra
+#                      ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                 ^ source.hydra punctuation.definition.fields.begin.hydra
+>            failure = ParseError{
+#^^^^^^^^^^^^ source.hydra
+#            ^^^^^^^ source.hydra variable.other.member.hydra
+#                   ^ source.hydra
+#                    ^ source.hydra keyword.operator.equals.hydra
+#                     ^ source.hydra
+#                      ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                ^ source.hydra punctuation.definition.fields.begin.hydra
+>              message = ParseError[message] e,
+#^^^^^^^^^^^^^^ source.hydra
+#              ^^^^^^^ source.hydra variable.other.member.hydra
+#                     ^ source.hydra
+#                      ^ source.hydra keyword.operator.equals.hydra
+#                       ^ source.hydra
+#                        ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                  ^ source.hydra punctuation.definition.projection.begin.hydra
 #                                   ^^^^^^^ source.hydra variable.other.member.hydra
-#                                          ^ source.hydra
-#                                           ^ source.hydra keyword.operator.equals.hydra
-#                                            ^ source.hydra
-#                                             ^ source.hydra variable.other.hydra
-#                                              ^ source.hydra punctuation.definition.fields.end.hydra
-#                                               ^^ source.hydra
->          failure = λe.ParseResult{
-#^^^^^^^^^^ source.hydra
-#          ^^^^^^^ source.hydra variable.other.member.hydra
-#                 ^ source.hydra
-#                  ^ source.hydra keyword.operator.equals.hydra
-#                   ^ source.hydra
-#                    ^ source.hydra storage.type.function.lambda.hydra
-#                     ^ source.hydra variable.parameter.hydra
-#                      ^ source.hydra punctuation.separator.binder.hydra
-#                       ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                  ^ source.hydra punctuation.definition.fields.begin.hydra
->                failure = ParseError{
-#^^^^^^^^^^^^^^^^ source.hydra
-#                ^^^^^^^ source.hydra variable.other.member.hydra
+#                                          ^ source.hydra punctuation.definition.projection.end.hydra
+#                                           ^ source.hydra
+#                                            ^ source.hydra variable.other.hydra
+#                                             ^^ source.hydra
+>              remainder = input}}}
+#^^^^^^^^^^^^^^ source.hydra
+#              ^^^^^^^^^ source.hydra variable.other.member.hydra
 #                       ^ source.hydra
 #                        ^ source.hydra keyword.operator.equals.hydra
 #                         ^ source.hydra
-#                          ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                    ^ source.hydra punctuation.definition.fields.begin.hydra
->                  message = ParseError[message] e,
-#^^^^^^^^^^^^^^^^^^ source.hydra
-#                  ^^^^^^^ source.hydra variable.other.member.hydra
-#                         ^ source.hydra
-#                          ^ source.hydra keyword.operator.equals.hydra
-#                           ^ source.hydra
-#                            ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                      ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                       ^^^^^^^ source.hydra variable.other.member.hydra
-#                                              ^ source.hydra punctuation.definition.projection.end.hydra
-#                                               ^ source.hydra
-#                                                ^ source.hydra variable.other.hydra
-#                                                 ^^ source.hydra
->                  remainder = input}}}
-#^^^^^^^^^^^^^^^^^^ source.hydra
-#                  ^^^^^^^^^ source.hydra variable.other.member.hydra
-#                           ^ source.hydra
-#                            ^ source.hydra keyword.operator.equals.hydra
-#                             ^ source.hydra
-#                              ^^^^^ source.hydra variable.other.hydra
-#                                   ^ source.hydra punctuation.definition.fields.end.hydra
-#                                    ^ source.hydra punctuation.definition.fields.end.hydra
-#                                     ^^ source.hydra
->          (Parser[] p input)
-#^^^^^^^^^^^ source.hydra
-#           ^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                 ^ source.hydra punctuation.definition.projection.begin.hydra
-#                  ^ source.hydra punctuation.definition.projection.end.hydra
-#                   ^ source.hydra
-#                    ^ source.hydra variable.other.hydra
-#                     ^ source.hydra
-#                      ^^^^^ source.hydra variable.other.hydra
-#                           ^^ source.hydra
+#                          ^^^^^ source.hydra variable.other.hydra
+#                               ^ source.hydra punctuation.definition.fields.end.hydra
+#                                ^ source.hydra punctuation.definition.fields.end.hydra
+#                                 ^^ source.hydra
 >    in wrap(Parser){parse}
 #^^^^ source.hydra
 #    ^^ source.hydra keyword.control.hydra

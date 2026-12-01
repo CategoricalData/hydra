@@ -25,7 +25,7 @@ import hydra.core.typing
 ##
 ## @param x: the first value to compare
 ## @param y: the second value to compare
-primitive equal ∀x.(equality x) ⇒ (x: x, y: x) : boolean
+primitive equal ∀x. (equality x) ⇒ (x: x, y: x) : boolean
 
 ## Check whether two values are unequal.
 ##
@@ -39,4 +39,4 @@ primitive equal ∀x.(equality x) ⇒ (x: x, y: x) : boolean
 ##
 ## @param x: the first value to compare
 ## @param y: the second value to compare
-primitive notEqual ∀x.(equality x) ⇒ (x: x, y: x) : boolean = λx, y.not (equal x y)
+primitive notEqual ∀x. (equality x) ⇒ (x: x, y: x) : boolean = λx, y. not (equal x y)

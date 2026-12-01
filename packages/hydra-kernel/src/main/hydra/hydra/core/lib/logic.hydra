@@ -16,7 +16,7 @@ import hydra.core.typing
 ##
 ## @param p: the first boolean operand
 ## @param q: the second boolean operand
-primitive and (p: boolean, q: lazy boolean) : boolean = λa, b.ifElse a b false
+primitive and (p: boolean, q: lazy boolean) : boolean = λa, b. ifElse a b false
 
 ## Compute a conditional expression.
 ##
@@ -30,7 +30,7 @@ primitive and (p: boolean, q: lazy boolean) : boolean = λa, b.ifElse a b false
 ## @param p: the boolean condition
 ## @param t: the value returned when p is true
 ## @param f: the value returned when p is false
-primitive ifElse ∀x.(p: boolean, t: lazy x, f: lazy x) : x
+primitive ifElse ∀x. (p: boolean, t: lazy x, f: lazy x) : x
 
 ## Compute the logical NOT of a boolean value.
 ##
@@ -41,7 +41,7 @@ primitive ifElse ∀x.(p: boolean, t: lazy x, f: lazy x) : x
 ## @requirement negatesBoolean: not(p) returns false when p is true and true when p is false.
 ##
 ## @param p: the boolean value to negate
-primitive not (p: boolean) : boolean = λa.ifElse a false true
+primitive not (p: boolean) : boolean = λa. ifElse a false true
 
 ## Compute the logical OR of two boolean values.
 ##
@@ -54,4 +54,4 @@ primitive not (p: boolean) : boolean = λa.ifElse a false true
 ##
 ## @param p: the first boolean operand
 ## @param q: the second boolean operand
-primitive or (p: boolean, q: lazy boolean) : boolean = λa, b.ifElse a true b
+primitive or (p: boolean, q: lazy boolean) : boolean = λa, b. ifElse a true b

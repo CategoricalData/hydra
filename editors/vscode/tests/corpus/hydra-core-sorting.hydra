@@ -16,7 +16,7 @@ import hydra.core.topology
 
 ## Convert an adjacency list to a map, concatenating values for duplicate keys
 term adjacencyListToMap =
-  λpairs.lists.foldl
+  λpairs. lists.foldl
       (λmp, p.
         let k := first p in
         let vs := second p in
@@ -52,9 +52,9 @@ term adjacencyListsToGraph =
             let v := first vkNeighbors in
             let kNeighbors := second vkNeighbors in
             let neighbors := second kNeighbors in
-            (v, optionals.mapOptional (λk.maps.lookup k keyToVertex) neighbors))
+            (v, optionals.mapOptional (λk. maps.lookup k keyToVertex) neighbors))
           indexedEdges) in
-    let vertexToKey := λv.maps.lookup v vertexMap in
+    let vertexToKey := λv. maps.lookup v vertexMap in
     (graph, vertexToKey)
 
 ## Construct an OrderingIsomorphism between two orderings of the same elements. The two list arguments must be permutations of each other; the result is a pair of mappings that transport an element list from one ordering to the other.
@@ -62,10 +62,12 @@ term createOrderingIsomorphism =
   λsourceOrd, targetOrd.
     let sourceToTargetMapping := λels.
         let mp := maps.fromList (lists.zip sourceOrd els)
-        in optionals.givens (lists.map (λn.maps.lookup n mp) targetOrd) in
+        in optionals.givens
+          (lists.map (λn. maps.lookup n mp) targetOrd) in
     let targetToSourceMapping := λels.
         let mp := maps.fromList (lists.zip targetOrd els)
-        in optionals.givens (lists.map (λn.maps.lookup n mp) sourceOrd) in
+        in optionals.givens
+          (lists.map (λn. maps.lookup n mp) sourceOrd) in
     OrderingIsomorphism{encode = sourceToTargetMapping, decode = targetToSourceMapping}
 
 ## Given an adjacency function and a distinguished root node, find all reachable nodes (including the root node)
@@ -76,7 +78,7 @@ term findReachableNodes =
         in ifElse
           (sets.isEmpty toVisit)
           visited
-          (lists.foldl (λv, n.visit (sets.insert n v) n) visited (sets.toList toVisit))
+          (lists.foldl (λv, n. visit (sets.insert n v) n) visited (sets.toList toVisit))
     in visit (sets.singleton root) root
 
 ## Initial state for Tarjan's algorithm
@@ -92,7 +94,7 @@ term initialState =
 ## Pop vertices off the stack until the given vertex is reached, collecting the current strongly connected component
 term popStackUntil =
   λv, st0.
-    let go := λacc, st.optionals.match
+    let go := λacc, st. optionals.match
           (lists.uncons (TarjanState[stack] st))
           (lists.reverse acc, st)
           (λuc.
@@ -125,14 +127,14 @@ term propagateTags =
         (sets.fromList (lists.concat2 (lists.map first edges) (lists.map first nodeTags))) in
     let getTagsForNode := λnode.
         let reachable := findReachableNodes
-            (λn.sets.fromList
+            (λn. sets.fromList
                 (optionals.match (maps.lookup n adjMap) [] identity))
             node
         in sets.unions
           (lists.map
-            (λn.optionals.match (maps.lookup n tagMap) sets.empty identity)
+            (λn. optionals.match (maps.lookup n tagMap) sets.empty identity)
             (sets.toList reachable)) in
-    lists.map (λn.(n, getTagsForNode n)) allNodes
+    lists.map (λn. (n, getTagsForNode n)) allNodes
 
 ## Visit a vertex and recursively explore its successors
 term strongConnect =
@@ -187,7 +189,10 @@ term strongConnect =
             stack = TarjanState[stack] stAfter,
             onStack = TarjanState[onStack] stAfter,
             sccs = TarjanState[sccs] stAfter})
-          (ifElse (sets.member w (TarjanState[onStack] `st_`)) (lowLink `st_`) `st_`) in
+          (ifElse
+            (sets.member w (TarjanState[onStack] `st_`))
+            (lowLink `st_`)
+            `st_`) in
     let stAfterNeighbors := lists.foldl processNeighbor newSt neighbors in
     let `low_v` := maps.findWithDefault maxInt32 v (TarjanState[lowLinks] stAfterNeighbors) in
     let `idx_v` := maps.findWithDefault maxInt32 v (TarjanState[indices] stAfterNeighbors) in
@@ -210,7 +215,7 @@ term stronglyConnectedComponents =
   λgraph.
     let verts := maps.keys graph in
     let finalState := lists.foldl
-        (λst, v.ifElse (maps.member v (TarjanState[indices] st)) st (strongConnect graph v st))
+        (λst, v. ifElse (maps.member v (TarjanState[indices] st)) st (strongConnect graph v st))
         initialState
         verts in
     lists.reverse (lists.map lists.sort (TarjanState[sccs] finalState))
@@ -219,7 +224,7 @@ term stronglyConnectedComponents =
 term topologicalSort =
   λpairs.
     let sccs := topologicalSortComponents pairs in
-    let isCycle := λscc.gt (lists.length scc) 1:int32 in
+    let isCycle := λscc. gt (lists.length scc) 1:int32 in
     let withCycles := lists.filter isCycle sccs in
     ifElse (lists.isEmpty withCycles) right(lists.concat sccs) left(withCycles)
 
@@ -228,12 +233,12 @@ term topologicalSortComponents =
   λpairs.
     let graphResult := adjacencyListsToGraph pairs in
     let g := first graphResult in
-    lists.map (λcomp.optionals.mapOptional (second graphResult) comp) (stronglyConnectedComponents g)
+    lists.map (λcomp. optionals.mapOptional (second graphResult) comp) (stronglyConnectedComponents g)
 
 ## Sort a directed acyclic graph (DAG) of nodes using two helper functions: one for node keys, and one for the adjacency list of connected node keys. The result is a list of strongly-connected components (cycles), in which singleton lists represent acyclic nodes.
 term topologicalSortNodes =
   λgetKey, getAdj, nodes.
-    let nodesByKey := maps.fromList (lists.map (λn.(getKey n, n)) nodes) in
-    let pairs := lists.map (λn.(getKey n, getAdj n)) nodes in
+    let nodesByKey := maps.fromList (lists.map (λn. (getKey n, n)) nodes) in
+    let pairs := lists.map (λn. (getKey n, getAdj n)) nodes in
     let comps := topologicalSortComponents pairs in
-    lists.map (λc.optionals.givens (lists.map (λk.maps.lookup k nodesByKey) c)) comps
+    lists.map (λc. optionals.givens (lists.map (λk. maps.lookup k nodesByKey) c)) comps

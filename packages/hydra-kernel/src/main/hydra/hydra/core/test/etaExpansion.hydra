@@ -24,20 +24,20 @@ term allTests =
             name = "Bare primitives are not expanded",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "unary primitive",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe.concat2 "ETA ERROR: " "failed")
-                          (λresult.`term` result)
+                    actual = λ_. eithers.either
+                          (λe. concat2 "ETA ERROR: " "failed")
+                          (λresult. `term` result)
                           (etaExpandTypedTerm
                             testContext
                             testGraph
                             Term{
                               variable = Name{"hydra.core.lib.strings.toLower"}}),
-                    expected = λ`_`.`term`
+                    expected = λ_. `term`
                           Term{
                             variable = Name{"hydra.core.lib.strings.toLower"}}}},
                 description = none,
@@ -47,15 +47,15 @@ term allTests =
                 name = "binary primitive",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe.concat2 "ETA ERROR: " "failed")
-                          (λresult.`term` result)
+                    actual = λ_. eithers.either
+                          (λe. concat2 "ETA ERROR: " "failed")
+                          (λresult. `term` result)
                           (etaExpandTypedTerm
                             testContext
                             testGraph
                             Term{
                               variable = Name{"hydra.core.lib.strings.splitOn"}}),
-                    expected = λ`_`.`term`
+                    expected = λ_. `term`
                           Term{
                             variable = Name{"hydra.core.lib.strings.splitOn"}}}},
                 description = none,
@@ -65,14 +65,14 @@ term allTests =
             name = "Partially applied primitives expand with lambdas",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "binary primitive with one argument",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe.concat2 "ETA ERROR: " "failed")
-                          (λresult.`term` result)
+                    actual = λ_. eithers.either
+                          (λe. concat2 "ETA ERROR: " "failed")
+                          (λresult. `term` result)
                           (etaExpandTypedTerm
                             testContext
                             testGraph
@@ -82,8 +82,8 @@ term allTests =
                                   variable = Name{"hydra.core.lib.strings.splitOn"}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "foo"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "foo"}}}}),
+                    expected = λ_. `term`
                           Term{
                             lambda = Lambda{
                               parameter = Name{"v1"},
@@ -96,7 +96,7 @@ term allTests =
                                         variable = Name{"hydra.core.lib.strings.splitOn"}},
                                       argument = Term{
                                         literal = Literal{
-                                          `string` = "foo"}}}},
+                                          string = "foo"}}}},
                                   argument = Term{
                                     variable = Name{"v1"}}}}}}}},
                 description = none,
@@ -106,9 +106,9 @@ term allTests =
                 name = "ternary primitive with one argument",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe.concat2 "ETA ERROR: " "failed")
-                          (λresult.`term` result)
+                    actual = λ_. eithers.either
+                          (λe. concat2 "ETA ERROR: " "failed")
+                          (λresult. `term` result)
                           (etaExpandTypedTerm
                             testContext
                             testGraph
@@ -118,7 +118,7 @@ term allTests =
                                   variable = Name{"hydra.core.lib.lists.foldl"}},
                                 argument = Term{
                                   variable = Name{"f"}}}}),
-                    expected = λ`_`.`term`
+                    expected = λ_. `term`
                           Term{
                             lambda = Lambda{
                               parameter = Name{"v1"},
@@ -148,14 +148,14 @@ term allTests =
             name = "Fully applied primitives are not expanded",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "unary primitive",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe.concat2 "ETA ERROR: " "failed")
-                          (λresult.`term` result)
+                    actual = λ_. eithers.either
+                          (λe. concat2 "ETA ERROR: " "failed")
+                          (λresult. `term` result)
                           (etaExpandTypedTerm
                             testContext
                             testGraph
@@ -165,15 +165,15 @@ term allTests =
                                   variable = Name{"hydra.core.lib.strings.toLower"}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "FOO"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "FOO"}}}}),
+                    expected = λ_. `term`
                           Term{
                             application = Application{
                               function = Term{
                                 variable = Name{"hydra.core.lib.strings.toLower"}},
                               argument = Term{
                                 literal = Literal{
-                                  `string` = "FOO"}}}}}},
+                                  string = "FOO"}}}}}},
                 description = none,
                 tags = [],
                 provisions = []},
@@ -181,9 +181,9 @@ term allTests =
                 name = "binary primitive",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe.concat2 "ETA ERROR: " "failed")
-                          (λresult.`term` result)
+                    actual = λ_. eithers.either
+                          (λe. concat2 "ETA ERROR: " "failed")
+                          (λresult. `term` result)
                           (etaExpandTypedTerm
                             testContext
                             testGraph
@@ -195,11 +195,11 @@ term allTests =
                                       variable = Name{"hydra.core.lib.strings.splitOn"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = ","}}}},
+                                        string = ","}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "a,b,c"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "a,b,c"}}}}),
+                    expected = λ_. `term`
                           Term{
                             application = Application{
                               function = Term{
@@ -208,10 +208,10 @@ term allTests =
                                     variable = Name{"hydra.core.lib.strings.splitOn"}},
                                   argument = Term{
                                     literal = Literal{
-                                      `string` = ","}}}},
+                                      string = ","}}}},
                               argument = Term{
                                 literal = Literal{
-                                  `string` = "a,b,c"}}}}}},
+                                  string = "a,b,c"}}}}}},
                 description = none,
                 tags = [],
                 provisions = []}]},
@@ -223,22 +223,22 @@ term allTests =
                 name = "Bare projections expand with a lambda",
                 description = none,
                 subgroups = [],
-                `cases` = [
+                cases = [
                   TestCaseWithMetadata{
                     name = "projection without argument",
                     case = TestCase{
                       universal = UniversalTestCase{
-                        actual = λ`_`.eithers.either
-                              (λe.concat2 "ETA ERROR: " "failed")
-                              (λresult.`term` result)
+                        actual = λ_. eithers.either
+                              (λe. concat2 "ETA ERROR: " "failed")
+                              (λresult. `term` result)
                               (etaExpandTypedTerm
                                 testContext
                                 testGraph
                                 Term{
-                                  `project` = Projection{
+                                  project = Projection{
                                     typeName = testTypePersonName,
                                     fieldName = Name{"firstName"}}}),
-                        expected = λ`_`.`term`
+                        expected = λ_. `term`
                               Term{
                                 lambda = Lambda{
                                   parameter = Name{"v1"},
@@ -246,7 +246,7 @@ term allTests =
                                   body = Term{
                                     application = Application{
                                       function = Term{
-                                        `project` = Projection{
+                                        project = Projection{
                                           typeName = testTypePersonName,
                                           fieldName = Name{"firstName"}}},
                                       argument = Term{
@@ -258,30 +258,30 @@ term allTests =
                 name = "Applied projections are not expanded",
                 description = none,
                 subgroups = [],
-                `cases` = [
+                cases = [
                   TestCaseWithMetadata{
                     name = "projection with argument",
                     case = TestCase{
                       universal = UniversalTestCase{
-                        actual = λ`_`.eithers.either
-                              (λe.concat2 "ETA ERROR: " "failed")
-                              (λresult.`term` result)
+                        actual = λ_. eithers.either
+                              (λe. concat2 "ETA ERROR: " "failed")
+                              (λresult. `term` result)
                               (etaExpandTypedTerm
                                 testContext
                                 testGraph
                                 Term{
                                   application = Application{
                                     function = Term{
-                                      `project` = Projection{
+                                      project = Projection{
                                         typeName = testTypePersonName,
                                         fieldName = Name{"firstName"}}},
                                     argument = Term{
                                       variable = Name{"person"}}}}),
-                        expected = λ`_`.`term`
+                        expected = λ_. `term`
                               Term{
                                 application = Application{
                                   function = Term{
-                                    `project` = Projection{
+                                    project = Projection{
                                       typeName = testTypePersonName,
                                       fieldName = Name{"firstName"}}},
                                   argument = Term{
@@ -293,37 +293,37 @@ term allTests =
                     name = "projection applied to a record",
                     case = TestCase{
                       universal = UniversalTestCase{
-                        actual = λ`_`.eithers.either
-                              (λe.concat2 "ETA ERROR: " "failed")
-                              (λresult.`term` result)
+                        actual = λ_. eithers.either
+                              (λe. concat2 "ETA ERROR: " "failed")
+                              (λresult. `term` result)
                               (etaExpandTypedTerm
                                 testContext
                                 testGraph
                                 Term{
                                   application = Application{
                                     function = Term{
-                                      `project` = Projection{
+                                      project = Projection{
                                         typeName = testTypePersonName,
                                         fieldName = Name{"firstName"}}},
                                     argument = Term{
-                                      `record` = Record{
+                                      record = Record{
                                         typeName = testTypePersonName,
                                         fields = [
-                                          Field{name = Name{"firstName"}, `term` = Term{literal = Literal{`string` = "John"}}},
-                                          Field{name = Name{"lastName"}, `term` = Term{literal = Literal{`string` = "Doe"}}}]}}}}),
-                        expected = λ`_`.`term`
+                                          Field{name = Name{"firstName"}, term = Term{literal = Literal{string = "John"}}},
+                                          Field{name = Name{"lastName"}, term = Term{literal = Literal{string = "Doe"}}}]}}}}),
+                        expected = λ_. `term`
                               Term{
                                 application = Application{
                                   function = Term{
-                                    `project` = Projection{
+                                    project = Projection{
                                       typeName = testTypePersonName,
                                       fieldName = Name{"firstName"}}},
                                   argument = Term{
-                                    `record` = Record{
+                                    record = Record{
                                       typeName = testTypePersonName,
                                       fields = [
-                                        Field{name = Name{"firstName"}, `term` = Term{literal = Literal{`string` = "John"}}},
-                                        Field{name = Name{"lastName"}, `term` = Term{literal = Literal{`string` = "Doe"}}}]}}}}}},
+                                        Field{name = Name{"firstName"}, term = Term{literal = Literal{string = "John"}}},
+                                        Field{name = Name{"lastName"}, term = Term{literal = Literal{string = "Doe"}}}]}}}}}},
                     description = none,
                     tags = [],
                     provisions = []}]},
@@ -331,24 +331,24 @@ term allTests =
                 name = "Projections nested in other structures",
                 description = none,
                 subgroups = [],
-                `cases` = [
+                cases = [
                   TestCaseWithMetadata{
                     name = "projection in a list",
                     case = TestCase{
                       universal = UniversalTestCase{
-                        actual = λ`_`.eithers.either
-                              (λe.concat2 "ETA ERROR: " "failed")
-                              (λresult.`term` result)
+                        actual = λ_. eithers.either
+                              (λe. concat2 "ETA ERROR: " "failed")
+                              (λresult. `term` result)
                               (etaExpandTypedTerm
                                 testContext
                                 testGraph
                                 Term{
-                                  `list` = [
-                                    Term{`project` = Projection{typeName = testTypePersonName, fieldName = Name{"firstName"}}},
+                                  list = [
+                                    Term{project = Projection{typeName = testTypePersonName, fieldName = Name{"firstName"}}},
                                     Term{variable = Name{"hydra.core.lib.strings.toLower"}}]}),
-                        expected = λ`_`.`term`
+                        expected = λ_. `term`
                               Term{
-                                `list` = [
+                                list = [
                                   Term{
                                     lambda = Lambda{
                                       parameter = Name{"v1"},
@@ -356,7 +356,7 @@ term allTests =
                                       body = Term{
                                         application = Application{
                                           function = Term{
-                                            `project` = Projection{
+                                            project = Projection{
                                               typeName = testTypePersonName,
                                               fieldName = Name{"firstName"}}},
                                           argument = Term{variable = Name{"v1"}}}}}},
@@ -368,17 +368,17 @@ term allTests =
                     name = "projection in a tuple",
                     case = TestCase{
                       universal = UniversalTestCase{
-                        actual = λ`_`.eithers.either
-                              (λe.concat2 "ETA ERROR: " "failed")
-                              (λresult.`term` result)
+                        actual = λ_. eithers.either
+                              (λe. concat2 "ETA ERROR: " "failed")
+                              (λresult. `term` result)
                               (etaExpandTypedTerm
                                 testContext
                                 testGraph
                                 Term{
                                   pair = (
-                                      Term{`project` = Projection{typeName = testTypePersonName, fieldName = Name{"firstName"}}},
-                                      Term{literal = Literal{`string` = "default"}})}),
-                        expected = λ`_`.`term`
+                                      Term{project = Projection{typeName = testTypePersonName, fieldName = Name{"firstName"}}},
+                                      Term{literal = Literal{string = "default"}})}),
+                        expected = λ_. `term`
                               Term{
                                 pair = (
                                     Term{
@@ -388,11 +388,11 @@ term allTests =
                                         body = Term{
                                           application = Application{
                                             function = Term{
-                                              `project` = Projection{
+                                              project = Projection{
                                                 typeName = testTypePersonName,
                                                 fieldName = Name{"firstName"}}},
                                             argument = Term{variable = Name{"v1"}}}}}},
-                                    Term{literal = Literal{`string` = "default"}})}}},
+                                    Term{literal = Literal{string = "default"}})}}},
                     description = none,
                     tags = [],
                     provisions = []},
@@ -400,35 +400,35 @@ term allTests =
                     name = "projection in let binding",
                     case = TestCase{
                       universal = UniversalTestCase{
-                        actual = λ`_`.eithers.either
-                              (λe.concat2 "ETA ERROR: " "failed")
-                              (λresult.`term` result)
+                        actual = λ_. eithers.either
+                              (λe. concat2 "ETA ERROR: " "failed")
+                              (λresult. `term` result)
                               (etaExpandTypedTerm
                                 testContext
                                 testGraph
                                 Term{
-                                  `let` = Let{
+                                  let = Let{
                                     bindings = [
                                       Binding{
                                         name = Name{"getter"},
-                                        `term` = Term{`project` = Projection{typeName = testTypePersonName, fieldName = Name{"firstName"}}},
+                                        term = Term{project = Projection{typeName = testTypePersonName, fieldName = Name{"firstName"}}},
                                         typeScheme = none}],
                                     body = Term{
                                       variable = Name{"getter"}}}}),
-                        expected = λ`_`.`term`
+                        expected = λ_. `term`
                               Term{
-                                `let` = Let{
+                                let = Let{
                                   bindings = [
                                     Binding{
                                       name = Name{"getter"},
-                                      `term` = Term{
+                                      term = Term{
                                         lambda = Lambda{
                                           parameter = Name{"v1"},
                                           domain = none,
                                           body = Term{
                                             application = Application{
                                               function = Term{
-                                                `project` = Projection{
+                                                project = Projection{
                                                   typeName = testTypePersonName,
                                                   fieldName = Name{"firstName"}}},
                                               argument = Term{variable = Name{"v1"}}}}}},
@@ -442,9 +442,9 @@ term allTests =
                     name = "projection in lambda body",
                     case = TestCase{
                       universal = UniversalTestCase{
-                        actual = λ`_`.eithers.either
-                              (λe.concat2 "ETA ERROR: " "failed")
-                              (λresult.`term` result)
+                        actual = λ_. eithers.either
+                              (λe. concat2 "ETA ERROR: " "failed")
+                              (λresult. `term` result)
                               (etaExpandTypedTerm
                                 testContext
                                 testGraph
@@ -453,10 +453,10 @@ term allTests =
                                     parameter = Name{"x"},
                                     domain = none,
                                     body = Term{
-                                      `project` = Projection{
+                                      project = Projection{
                                         typeName = testTypePersonName,
                                         fieldName = Name{"firstName"}}}}}),
-                        expected = λ`_`.`term`
+                        expected = λ_. `term`
                               Term{
                                 lambda = Lambda{
                                   parameter = Name{"x"},
@@ -468,7 +468,7 @@ term allTests =
                                       body = Term{
                                         application = Application{
                                           function = Term{
-                                            `project` = Projection{
+                                            project = Projection{
                                               typeName = testTypePersonName,
                                               fieldName = Name{"firstName"}}},
                                           argument = Term{
@@ -480,14 +480,14 @@ term allTests =
                 name = "Function-valued projections",
                 description = none,
                 subgroups = [],
-                `cases` = [
+                cases = [
                   TestCaseWithMetadata{
                     name = "projection of function-valued field applied to arguments should not be expanded",
                     case = TestCase{
                       universal = UniversalTestCase{
-                        actual = λ`_`.eithers.either
-                              (λe.concat2 "ETA ERROR: " "failed")
-                              (λresult.`term` result)
+                        actual = λ_. eithers.either
+                              (λe. concat2 "ETA ERROR: " "failed")
+                              (λresult. `term` result)
                               (etaExpandTypedTerm
                                 testContext
                                 testGraph
@@ -502,10 +502,10 @@ term allTests =
                                                 body = Term{
                                                   typeApplication = TypeApplicationTerm{
                                                     body = Term{
-                                                      `project` = Projection{
+                                                      project = Projection{
                                                         typeName = testTypeTripleName,
                                                         fieldName = Name{"first"}}},
-                                                    `type` = Type{
+                                                    type = Type{
                                                       function = FunctionType{
                                                         domain = Type{
                                                           literal = LiteralType{
@@ -513,10 +513,10 @@ term allTests =
                                                         codomain = Type{
                                                           literal = LiteralType{
                                                             `string`}}}}}},
-                                                `type` = Type{
+                                                type = Type{
                                                   literal = LiteralType{
                                                     `string`}}}},
-                                            `type` = Type{
+                                            type = Type{
                                               literal = LiteralType{
                                                 `string`}}}},
                                         argument = Term{
@@ -526,13 +526,13 @@ term allTests =
                                                 body = Term{
                                                   typeApplication = TypeApplicationTerm{
                                                     body = Term{
-                                                      `record` = Record{
+                                                      record = Record{
                                                         typeName = testTypeTripleName,
                                                         fields = [
-                                                          Field{name = Name{"first"}, `term` = Term{variable = Name{"hydra.core.lib.strings.toLower"}}},
-                                                          Field{name = Name{"second"}, `term` = Term{literal = Literal{`string` = "middle"}}},
-                                                          Field{name = Name{"third"}, `term` = Term{literal = Literal{`string` = "last"}}}]}},
-                                                    `type` = Type{
+                                                          Field{name = Name{"first"}, term = Term{variable = Name{"hydra.core.lib.strings.toLower"}}},
+                                                          Field{name = Name{"second"}, term = Term{literal = Literal{string = "middle"}}},
+                                                          Field{name = Name{"third"}, term = Term{literal = Literal{string = "last"}}}]}},
+                                                    type = Type{
                                                       function = FunctionType{
                                                         domain = Type{
                                                           literal = LiteralType{
@@ -540,16 +540,16 @@ term allTests =
                                                         codomain = Type{
                                                           literal = LiteralType{
                                                             `string`}}}}}},
-                                                `type` = Type{
+                                                type = Type{
                                                   literal = LiteralType{
                                                     `string`}}}},
-                                            `type` = Type{
+                                            type = Type{
                                               literal = LiteralType{
                                                 `string`}}}}}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "DATA"}}}}),
-                        expected = λ`_`.`term`
+                                        string = "DATA"}}}}),
+                        expected = λ_. `term`
                               Term{
                                 application = Application{
                                   function = Term{
@@ -561,10 +561,10 @@ term allTests =
                                               body = Term{
                                                 typeApplication = TypeApplicationTerm{
                                                   body = Term{
-                                                    `project` = Projection{
+                                                    project = Projection{
                                                       typeName = testTypeTripleName,
                                                       fieldName = Name{"first"}}},
-                                                  `type` = Type{
+                                                  type = Type{
                                                     function = FunctionType{
                                                       domain = Type{
                                                         literal = LiteralType{
@@ -572,10 +572,10 @@ term allTests =
                                                       codomain = Type{
                                                         literal = LiteralType{
                                                           `string`}}}}}},
-                                              `type` = Type{
+                                              type = Type{
                                                 literal = LiteralType{
                                                   `string`}}}},
-                                          `type` = Type{
+                                          type = Type{
                                             literal = LiteralType{
                                               `string`}}}},
                                       argument = Term{
@@ -585,13 +585,13 @@ term allTests =
                                               body = Term{
                                                 typeApplication = TypeApplicationTerm{
                                                   body = Term{
-                                                    `record` = Record{
+                                                    record = Record{
                                                       typeName = testTypeTripleName,
                                                       fields = [
-                                                        Field{name = Name{"first"}, `term` = Term{variable = Name{"hydra.core.lib.strings.toLower"}}},
-                                                        Field{name = Name{"second"}, `term` = Term{literal = Literal{`string` = "middle"}}},
-                                                        Field{name = Name{"third"}, `term` = Term{literal = Literal{`string` = "last"}}}]}},
-                                                  `type` = Type{
+                                                        Field{name = Name{"first"}, term = Term{variable = Name{"hydra.core.lib.strings.toLower"}}},
+                                                        Field{name = Name{"second"}, term = Term{literal = Literal{string = "middle"}}},
+                                                        Field{name = Name{"third"}, term = Term{literal = Literal{string = "last"}}}]}},
+                                                  type = Type{
                                                     function = FunctionType{
                                                       domain = Type{
                                                         literal = LiteralType{
@@ -599,20 +599,20 @@ term allTests =
                                                       codomain = Type{
                                                         literal = LiteralType{
                                                           `string`}}}}}},
-                                              `type` = Type{
+                                              type = Type{
                                                 literal = LiteralType{
                                                   `string`}}}},
-                                          `type` = Type{
+                                          type = Type{
                                             literal = LiteralType{
                                               `string`}}}}}},
                                   argument = Term{
                                     literal = Literal{
-                                      `string` = "DATA"}}}}}},
+                                      string = "DATA"}}}}}},
                     description = none,
                     tags = [],
                     provisions = []}]}],
-            `cases` = []}],
-        `cases` = []},
+            cases = []}],
+        cases = []},
       TestGroup{
         name = "Polymorphic terms (System F)",
         description = none,
@@ -621,23 +621,23 @@ term allTests =
             name = "Type lambdas in let bindings",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "polymorphic identity function",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe.concat2 "ETA ERROR: " "failed")
-                          (λresult.`term` result)
+                    actual = λ_. eithers.either
+                          (λe. concat2 "ETA ERROR: " "failed")
+                          (λresult. `term` result)
                           (etaExpandTypedTerm
                             testContext
                             testGraph
                             Term{
-                              `let` = Let{
+                              let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"id"},
-                                    `term` = Term{
+                                    term = Term{
                                       typeLambda = TypeLambda{
                                         parameter = Name{"a"},
                                         body = Term{
@@ -654,13 +654,13 @@ term allTests =
                                         constraints = {=}})}],
                                 body = Term{
                                   variable = Name{"id"}}}}),
-                    expected = λ`_`.`term`
+                    expected = λ_. `term`
                           Term{
-                            `let` = Let{
+                            let = Let{
                               bindings = [
                                 Binding{
                                   name = Name{"id"},
-                                  `term` = Term{
+                                  term = Term{
                                     typeLambda = TypeLambda{
                                       parameter = Name{"a"},
                                       body = Term{
@@ -684,21 +684,21 @@ term allTests =
                 name = "monomorphic partially applied primitive",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe.concat2 "ETA ERROR: " "failed")
-                          (λresult.`term` result)
+                    actual = λ_. eithers.either
+                          (λe. concat2 "ETA ERROR: " "failed")
+                          (λresult. `term` result)
                           (etaExpandTypedTerm
                             testContext
                             testGraph
                             Term{
-                              `let` = Let{
+                              let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"partial"},
-                                    `term` = Term{
+                                    term = Term{
                                       application = Application{
                                         function = Term{variable = Name{"hydra.core.lib.strings.splitOn"}},
-                                        argument = Term{literal = Literal{`string` = "foo"}}}},
+                                        argument = Term{literal = Literal{string = "foo"}}}},
                                     typeScheme = given(TypeScheme{
                                         variables = [],
                                         body = Type{
@@ -707,19 +707,19 @@ term allTests =
                                               literal = LiteralType{
                                                 `string`}},
                                             codomain = Type{
-                                              `list` = Type{
+                                              list = Type{
                                                 literal = LiteralType{
                                                   `string`}}}}},
                                         constraints = {=}})}],
                                 body = Term{
                                   variable = Name{"partial"}}}}),
-                    expected = λ`_`.`term`
+                    expected = λ_. `term`
                           Term{
-                            `let` = Let{
+                            let = Let{
                               bindings = [
                                 Binding{
                                   name = Name{"partial"},
-                                  `term` = Term{
+                                  term = Term{
                                     lambda = Lambda{
                                       parameter = Name{"v1"},
                                       domain = none,
@@ -731,7 +731,7 @@ term allTests =
                                                 variable = Name{"hydra.core.lib.strings.splitOn"}},
                                               argument = Term{
                                                 literal = Literal{
-                                                  `string` = "foo"}}}},
+                                                  string = "foo"}}}},
                                           argument = Term{variable = Name{"v1"}}}}}},
                                   typeScheme = given(TypeScheme{
                                       variables = [],
@@ -741,7 +741,7 @@ term allTests =
                                             literal = LiteralType{
                                               `string`}},
                                           codomain = Type{
-                                            `list` = Type{
+                                            list = Type{
                                               literal = LiteralType{
                                                 `string`}}}}},
                                       constraints = {=}})}],
@@ -754,18 +754,18 @@ term allTests =
                 name = "monomorphic projection",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe.concat2 "ETA ERROR: " "failed")
-                          (λresult.`term` result)
+                    actual = λ_. eithers.either
+                          (λe. concat2 "ETA ERROR: " "failed")
+                          (λresult. `term` result)
                           (etaExpandTypedTerm
                             testContext
                             testGraph
                             Term{
-                              `let` = Let{
+                              let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"getter"},
-                                    `term` = Term{`project` = Projection{typeName = testTypePersonName, fieldName = Name{"firstName"}}},
+                                    term = Term{project = Projection{typeName = testTypePersonName, fieldName = Name{"firstName"}}},
                                     typeScheme = given(TypeScheme{
                                         variables = [],
                                         body = Type{
@@ -777,20 +777,20 @@ term allTests =
                                         constraints = {=}})}],
                                 body = Term{
                                   variable = Name{"getter"}}}}),
-                    expected = λ`_`.`term`
+                    expected = λ_. `term`
                           Term{
-                            `let` = Let{
+                            let = Let{
                               bindings = [
                                 Binding{
                                   name = Name{"getter"},
-                                  `term` = Term{
+                                  term = Term{
                                     lambda = Lambda{
                                       parameter = Name{"v1"},
                                       domain = none,
                                       body = Term{
                                         application = Application{
                                           function = Term{
-                                            `project` = Projection{
+                                            project = Projection{
                                               typeName = testTypePersonName,
                                               fieldName = Name{"firstName"}}},
                                           argument = Term{variable = Name{"v1"}}}}}},
@@ -812,23 +812,23 @@ term allTests =
             name = "Type applications of polymorphic bindings",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "polymorphic variable with type application",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe.concat2 "ETA ERROR: " "failed")
-                          (λresult.`term` result)
+                    actual = λ_. eithers.either
+                          (λe. concat2 "ETA ERROR: " "failed")
+                          (λresult. `term` result)
                           (etaExpandTypedTerm
                             testContext
                             testGraph
                             Term{
-                              `let` = Let{
+                              let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"id"},
-                                    `term` = Term{
+                                    term = Term{
                                       typeLambda = TypeLambda{
                                         parameter = Name{"a"},
                                         body = Term{
@@ -847,16 +847,16 @@ term allTests =
                                   typeApplication = TypeApplicationTerm{
                                     body = Term{
                                       variable = Name{"id"}},
-                                    `type` = Type{
+                                    type = Type{
                                       literal = LiteralType{
                                         `string`}}}}}}),
-                    expected = λ`_`.`term`
+                    expected = λ_. `term`
                           Term{
-                            `let` = Let{
+                            let = Let{
                               bindings = [
                                 Binding{
                                   name = Name{"id"},
-                                  `term` = Term{
+                                  term = Term{
                                     typeLambda = TypeLambda{
                                       parameter = Name{"a"},
                                       body = Term{
@@ -875,7 +875,7 @@ term allTests =
                                 typeApplication = TypeApplicationTerm{
                                   body = Term{
                                     variable = Name{"id"}},
-                                  `type` = Type{
+                                  type = Type{
                                     literal = LiteralType{
                                       `string`}}}}}}}},
                 description = none,
@@ -885,18 +885,18 @@ term allTests =
                 name = "type application of identity applied to binary function with no arguments",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe.concat2 "ETA ERROR: " "failed")
-                          (λresult.`term` result)
+                    actual = λ_. eithers.either
+                          (λe. concat2 "ETA ERROR: " "failed")
+                          (λresult. `term` result)
                           (etaExpandTypedTerm
                             testContext
                             testGraph
                             Term{
-                              `let` = Let{
+                              let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"id"},
-                                    `term` = Term{
+                                    term = Term{
                                       typeLambda = TypeLambda{
                                         parameter = Name{"a"},
                                         body = Term{
@@ -917,7 +917,7 @@ term allTests =
                                       typeApplication = TypeApplicationTerm{
                                         body = Term{
                                           variable = Name{"id"}},
-                                        `type` = Type{
+                                        type = Type{
                                           function = FunctionType{
                                             domain = Type{
                                               literal = LiteralType{
@@ -928,18 +928,18 @@ term allTests =
                                                   literal = LiteralType{
                                                     `string`}},
                                                 codomain = Type{
-                                                  `list` = Type{
+                                                  list = Type{
                                                     literal = LiteralType{
                                                       `string`}}}}}}}}},
                                     argument = Term{
                                       variable = Name{"hydra.core.lib.strings.splitOn"}}}}}}),
-                    expected = λ`_`.`term`
+                    expected = λ_. `term`
                           Term{
-                            `let` = Let{
+                            let = Let{
                               bindings = [
                                 Binding{
                                   name = Name{"id"},
-                                  `term` = Term{
+                                  term = Term{
                                     typeLambda = TypeLambda{
                                       parameter = Name{"a"},
                                       body = Term{
@@ -960,7 +960,7 @@ term allTests =
                                     typeApplication = TypeApplicationTerm{
                                       body = Term{
                                         variable = Name{"id"}},
-                                      `type` = Type{
+                                      type = Type{
                                         function = FunctionType{
                                           domain = Type{
                                             literal = LiteralType{
@@ -971,7 +971,7 @@ term allTests =
                                                 literal = LiteralType{
                                                   `string`}},
                                               codomain = Type{
-                                                `list` = Type{
+                                                list = Type{
                                                   literal = LiteralType{
                                                     `string`}}}}}}}}},
                                   argument = Term{
@@ -983,18 +983,18 @@ term allTests =
                 name = "type application of identity applied to partially applied binary function",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe.concat2 "ETA ERROR: " "failed")
-                          (λresult.`term` result)
+                    actual = λ_. eithers.either
+                          (λe. concat2 "ETA ERROR: " "failed")
+                          (λresult. `term` result)
                           (etaExpandTypedTerm
                             testContext
                             testGraph
                             Term{
-                              `let` = Let{
+                              let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"id"},
-                                    `term` = Term{
+                                    term = Term{
                                       typeLambda = TypeLambda{
                                         parameter = Name{"a"},
                                         body = Term{
@@ -1015,13 +1015,13 @@ term allTests =
                                       typeApplication = TypeApplicationTerm{
                                         body = Term{
                                           variable = Name{"id"}},
-                                        `type` = Type{
+                                        type = Type{
                                           function = FunctionType{
                                             domain = Type{
                                               literal = LiteralType{
                                                 `string`}},
                                             codomain = Type{
-                                              `list` = Type{
+                                              list = Type{
                                                 literal = LiteralType{
                                                   `string`}}}}}}},
                                     argument = Term{
@@ -1030,14 +1030,14 @@ term allTests =
                                           variable = Name{"hydra.core.lib.strings.splitOn"}},
                                         argument = Term{
                                           literal = Literal{
-                                            `string` = ","}}}}}}}}),
-                    expected = λ`_`.`term`
+                                            string = ","}}}}}}}}),
+                    expected = λ_. `term`
                           Term{
-                            `let` = Let{
+                            let = Let{
                               bindings = [
                                 Binding{
                                   name = Name{"id"},
-                                  `term` = Term{
+                                  term = Term{
                                     typeLambda = TypeLambda{
                                       parameter = Name{"a"},
                                       body = Term{
@@ -1058,13 +1058,13 @@ term allTests =
                                     typeApplication = TypeApplicationTerm{
                                       body = Term{
                                         variable = Name{"id"}},
-                                      `type` = Type{
+                                      type = Type{
                                         function = FunctionType{
                                           domain = Type{
                                             literal = LiteralType{
                                               `string`}},
                                           codomain = Type{
-                                            `list` = Type{
+                                            list = Type{
                                               literal = LiteralType{
                                                 `string`}}}}}}},
                                   argument = Term{
@@ -1079,7 +1079,7 @@ term allTests =
                                                 variable = Name{"hydra.core.lib.strings.splitOn"}},
                                               argument = Term{
                                                 literal = Literal{
-                                                  `string` = ","}}}},
+                                                  string = ","}}}},
                                           argument = Term{
                                             variable = Name{"v1"}}}}}}}}}}}},
                 description = none,
@@ -1089,18 +1089,18 @@ term allTests =
                 name = "type application of identity applied to fully applied binary function",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe.concat2 "ETA ERROR: " "failed")
-                          (λresult.`term` result)
+                    actual = λ_. eithers.either
+                          (λe. concat2 "ETA ERROR: " "failed")
+                          (λresult. `term` result)
                           (etaExpandTypedTerm
                             testContext
                             testGraph
                             Term{
-                              `let` = Let{
+                              let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"id"},
-                                    `term` = Term{
+                                    term = Term{
                                       typeLambda = TypeLambda{
                                         parameter = Name{"a"},
                                         body = Term{
@@ -1121,8 +1121,8 @@ term allTests =
                                       typeApplication = TypeApplicationTerm{
                                         body = Term{
                                           variable = Name{"id"}},
-                                        `type` = Type{
-                                          `list` = Type{
+                                        type = Type{
+                                          list = Type{
                                             literal = LiteralType{
                                               `string`}}}}},
                                     argument = Term{
@@ -1133,17 +1133,17 @@ term allTests =
                                               variable = Name{"hydra.core.lib.strings.splitOn"}},
                                             argument = Term{
                                               literal = Literal{
-                                                `string` = ","}}}},
+                                                string = ","}}}},
                                         argument = Term{
                                           literal = Literal{
-                                            `string` = "foo,bar"}}}}}}}}),
-                    expected = λ`_`.`term`
+                                            string = "foo,bar"}}}}}}}}),
+                    expected = λ_. `term`
                           Term{
-                            `let` = Let{
+                            let = Let{
                               bindings = [
                                 Binding{
                                   name = Name{"id"},
-                                  `term` = Term{
+                                  term = Term{
                                     typeLambda = TypeLambda{
                                       parameter = Name{"a"},
                                       body = Term{
@@ -1164,8 +1164,8 @@ term allTests =
                                     typeApplication = TypeApplicationTerm{
                                       body = Term{
                                         variable = Name{"id"}},
-                                      `type` = Type{
-                                        `list` = Type{
+                                      type = Type{
+                                        list = Type{
                                           literal = LiteralType{
                                             `string`}}}}},
                                   argument = Term{
@@ -1176,10 +1176,10 @@ term allTests =
                                             variable = Name{"hydra.core.lib.strings.splitOn"}},
                                           argument = Term{
                                             literal = Literal{
-                                              `string` = ","}}}},
+                                              string = ","}}}},
                                       argument = Term{
                                         literal = Literal{
-                                          `string` = "foo,bar"}}}}}}}}}},
+                                          string = "foo,bar"}}}}}}}}}},
                 description = none,
                 tags = [],
                 provisions = []},
@@ -1187,18 +1187,18 @@ term allTests =
                 name = "type application of identity applied to binary function, then applied to one argument",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe.concat2 "ETA ERROR: " "failed")
-                          (λresult.`term` result)
+                    actual = λ_. eithers.either
+                          (λe. concat2 "ETA ERROR: " "failed")
+                          (λresult. `term` result)
                           (etaExpandTypedTerm
                             testContext
                             testGraph
                             Term{
-                              `let` = Let{
+                              let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"id"},
-                                    `term` = Term{
+                                    term = Term{
                                       typeLambda = TypeLambda{
                                         parameter = Name{"a"},
                                         body = Term{
@@ -1221,7 +1221,7 @@ term allTests =
                                           typeApplication = TypeApplicationTerm{
                                             body = Term{
                                               variable = Name{"id"}},
-                                            `type` = Type{
+                                            type = Type{
                                               function = FunctionType{
                                                 domain = Type{
                                                   literal = LiteralType{
@@ -1232,21 +1232,21 @@ term allTests =
                                                       literal = LiteralType{
                                                         `string`}},
                                                     codomain = Type{
-                                                      `list` = Type{
+                                                      list = Type{
                                                         literal = LiteralType{
                                                           `string`}}}}}}}}},
                                         argument = Term{
                                           variable = Name{"hydra.core.lib.strings.splitOn"}}}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = ","}}}}}}),
-                    expected = λ`_`.`term`
+                                        string = ","}}}}}}),
+                    expected = λ_. `term`
                           Term{
-                            `let` = Let{
+                            let = Let{
                               bindings = [
                                 Binding{
                                   name = Name{"id"},
-                                  `term` = Term{
+                                  term = Term{
                                     typeLambda = TypeLambda{
                                       parameter = Name{"a"},
                                       body = Term{
@@ -1275,7 +1275,7 @@ term allTests =
                                                 typeApplication = TypeApplicationTerm{
                                                   body = Term{
                                                     variable = Name{"id"}},
-                                                  `type` = Type{
+                                                  type = Type{
                                                     function = FunctionType{
                                                       domain = Type{
                                                         literal = LiteralType{
@@ -1286,14 +1286,14 @@ term allTests =
                                                             literal = LiteralType{
                                                               `string`}},
                                                           codomain = Type{
-                                                            `list` = Type{
+                                                            list = Type{
                                                               literal = LiteralType{
                                                                 `string`}}}}}}}}},
                                               argument = Term{
                                                 variable = Name{"hydra.core.lib.strings.splitOn"}}}},
                                           argument = Term{
                                             literal = Literal{
-                                              `string` = ","}}}},
+                                              string = ","}}}},
                                       argument = Term{
                                         variable = Name{"v1"}}}}}}}}}},
                 description = none,
@@ -1303,18 +1303,18 @@ term allTests =
                 name = "type application of identity applied to binary function, then fully applied to two arguments",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe.concat2 "ETA ERROR: " "failed")
-                          (λresult.`term` result)
+                    actual = λ_. eithers.either
+                          (λe. concat2 "ETA ERROR: " "failed")
+                          (λresult. `term` result)
                           (etaExpandTypedTerm
                             testContext
                             testGraph
                             Term{
-                              `let` = Let{
+                              let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"id"},
-                                    `term` = Term{
+                                    term = Term{
                                       typeLambda = TypeLambda{
                                         parameter = Name{"a"},
                                         body = Term{
@@ -1339,7 +1339,7 @@ term allTests =
                                               typeApplication = TypeApplicationTerm{
                                                 body = Term{
                                                   variable = Name{"id"}},
-                                                `type` = Type{
+                                                type = Type{
                                                   function = FunctionType{
                                                     domain = Type{
                                                       literal = LiteralType{
@@ -1350,24 +1350,24 @@ term allTests =
                                                           literal = LiteralType{
                                                             `string`}},
                                                         codomain = Type{
-                                                          `list` = Type{
+                                                          list = Type{
                                                             literal = LiteralType{
                                                               `string`}}}}}}}}},
                                             argument = Term{
                                               variable = Name{"hydra.core.lib.strings.splitOn"}}}},
                                         argument = Term{
                                           literal = Literal{
-                                            `string` = ","}}}},
+                                            string = ","}}}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "foo,bar"}}}}}}),
-                    expected = λ`_`.`term`
+                                        string = "foo,bar"}}}}}}),
+                    expected = λ_. `term`
                           Term{
-                            `let` = Let{
+                            let = Let{
                               bindings = [
                                 Binding{
                                   name = Name{"id"},
-                                  `term` = Term{
+                                  term = Term{
                                     typeLambda = TypeLambda{
                                       parameter = Name{"a"},
                                       body = Term{
@@ -1392,7 +1392,7 @@ term allTests =
                                             typeApplication = TypeApplicationTerm{
                                               body = Term{
                                                 variable = Name{"id"}},
-                                              `type` = Type{
+                                              type = Type{
                                                 function = FunctionType{
                                                   domain = Type{
                                                     literal = LiteralType{
@@ -1403,21 +1403,21 @@ term allTests =
                                                         literal = LiteralType{
                                                           `string`}},
                                                       codomain = Type{
-                                                        `list` = Type{
+                                                        list = Type{
                                                           literal = LiteralType{
                                                             `string`}}}}}}}}},
                                           argument = Term{
                                             variable = Name{"hydra.core.lib.strings.splitOn"}}}},
                                       argument = Term{
                                         literal = Literal{
-                                          `string` = ","}}}},
+                                          string = ","}}}},
                                   argument = Term{
                                     literal = Literal{
-                                      `string` = "foo,bar"}}}}}}}},
+                                      string = "foo,bar"}}}}}}}},
                 description = none,
                 tags = [],
                 provisions = []}]}],
-        `cases` = []},
+        cases = []},
       TestGroup{
         name = "Higher-Order Functions",
         description = none,
@@ -1426,14 +1426,14 @@ term allTests =
             name = "Functions that return functions",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "lambda returning bare binary primitive",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe.concat2 "ETA ERROR: " "failed")
-                          (λresult.`term` result)
+                    actual = λ_. eithers.either
+                          (λe. concat2 "ETA ERROR: " "failed")
+                          (λresult. `term` result)
                           (etaExpandTypedTerm
                             testContext
                             testGraph
@@ -1443,7 +1443,7 @@ term allTests =
                                 domain = none,
                                 body = Term{
                                   variable = Name{"hydra.core.lib.strings.splitOn"}}}}),
-                    expected = λ`_`.`term`
+                    expected = λ_. `term`
                           Term{
                             lambda = Lambda{
                               parameter = Name{"x"},
@@ -1457,9 +1457,9 @@ term allTests =
                 name = "lambda returning bare unary primitive",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe.concat2 "ETA ERROR: " "failed")
-                          (λresult.`term` result)
+                    actual = λ_. eithers.either
+                          (λe. concat2 "ETA ERROR: " "failed")
+                          (λresult. `term` result)
                           (etaExpandTypedTerm
                             testContext
                             testGraph
@@ -1469,7 +1469,7 @@ term allTests =
                                 domain = none,
                                 body = Term{
                                   variable = Name{"hydra.core.lib.strings.toLower"}}}}),
-                    expected = λ`_`.`term`
+                    expected = λ_. `term`
                           Term{
                             lambda = Lambda{
                               parameter = Name{"x"},
@@ -1483,9 +1483,9 @@ term allTests =
                 name = "lambda returning partially applied primitive",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe.concat2 "ETA ERROR: " "failed")
-                          (λresult.`term` result)
+                    actual = λ_. eithers.either
+                          (λe. concat2 "ETA ERROR: " "failed")
+                          (λresult. `term` result)
                           (etaExpandTypedTerm
                             testContext
                             testGraph
@@ -1499,8 +1499,8 @@ term allTests =
                                       variable = Name{"hydra.core.lib.strings.splitOn"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = ","}}}}}}),
-                    expected = λ`_`.`term`
+                                        string = ","}}}}}}),
+                    expected = λ_. `term`
                           Term{
                             lambda = Lambda{
                               parameter = Name{"x"},
@@ -1517,7 +1517,7 @@ term allTests =
                                             variable = Name{"hydra.core.lib.strings.splitOn"}},
                                           argument = Term{
                                             literal = Literal{
-                                              `string` = ","}}}},
+                                              string = ","}}}},
                                       argument = Term{
                                         variable = Name{"v1"}}}}}}}}}},
                 description = none,
@@ -1527,9 +1527,9 @@ term allTests =
                 name = "lambda returning fully applied primitive",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe.concat2 "ETA ERROR: " "failed")
-                          (λresult.`term` result)
+                    actual = λ_. eithers.either
+                          (λe. concat2 "ETA ERROR: " "failed")
+                          (λresult. `term` result)
                           (etaExpandTypedTerm
                             testContext
                             testGraph
@@ -1545,10 +1545,10 @@ term allTests =
                                           variable = Name{"hydra.core.lib.strings.splitOn"}},
                                         argument = Term{
                                           literal = Literal{
-                                            `string` = ","}}}},
+                                            string = ","}}}},
                                     argument = Term{
                                       variable = Name{"x"}}}}}}),
-                    expected = λ`_`.`term`
+                    expected = λ_. `term`
                           Term{
                             lambda = Lambda{
                               parameter = Name{"x"},
@@ -1561,7 +1561,7 @@ term allTests =
                                         variable = Name{"hydra.core.lib.strings.splitOn"}},
                                       argument = Term{
                                         literal = Literal{
-                                          `string` = ","}}}},
+                                          string = ","}}}},
                                   argument = Term{
                                     variable = Name{"x"}}}}}}}},
                 description = none,
@@ -1571,9 +1571,9 @@ term allTests =
                 name = "lambda returning bare projection",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe.concat2 "ETA ERROR: " "failed")
-                          (λresult.`term` result)
+                    actual = λ_. eithers.either
+                          (λe. concat2 "ETA ERROR: " "failed")
+                          (λresult. `term` result)
                           (etaExpandTypedTerm
                             testContext
                             testGraph
@@ -1582,10 +1582,10 @@ term allTests =
                                 parameter = Name{"person"},
                                 domain = none,
                                 body = Term{
-                                  `project` = Projection{
+                                  project = Projection{
                                     typeName = testTypePersonName,
                                     fieldName = Name{"firstName"}}}}}),
-                    expected = λ`_`.`term`
+                    expected = λ_. `term`
                           Term{
                             lambda = Lambda{
                               parameter = Name{"person"},
@@ -1597,7 +1597,7 @@ term allTests =
                                   body = Term{
                                     application = Application{
                                       function = Term{
-                                        `project` = Projection{
+                                        project = Projection{
                                           typeName = testTypePersonName,
                                           fieldName = Name{"firstName"}}},
                                       argument = Term{
@@ -1609,9 +1609,9 @@ term allTests =
                 name = "nested lambdas with partial application in body",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe.concat2 "ETA ERROR: " "failed")
-                          (λresult.`term` result)
+                    actual = λ_. eithers.either
+                          (λe. concat2 "ETA ERROR: " "failed")
+                          (λresult. `term` result)
                           (etaExpandTypedTerm
                             testContext
                             testGraph
@@ -1629,7 +1629,7 @@ term allTests =
                                           variable = Name{"hydra.core.lib.strings.splitOn"}},
                                         argument = Term{
                                           variable = Name{"x"}}}}}}}}),
-                    expected = λ`_`.`term`
+                    expected = λ_. `term`
                           Term{
                             lambda = Lambda{
                               parameter = Name{"x"},
@@ -1659,9 +1659,9 @@ term allTests =
                 name = "lambda returning lambda returning partial application",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe.concat2 "ETA ERROR: " "failed")
-                          (λresult.`term` result)
+                    actual = λ_. eithers.either
+                          (λe. concat2 "ETA ERROR: " "failed")
+                          (λresult. `term` result)
                           (etaExpandTypedTerm
                             testContext
                             testGraph
@@ -1683,7 +1683,7 @@ term allTests =
                                               variable = Name{"hydra.core.lib.strings.splitOn"}},
                                             argument = Term{
                                               variable = Name{"x"}}}}}}}}}}),
-                    expected = λ`_`.`term`
+                    expected = λ_. `term`
                           Term{
                             lambda = Lambda{
                               parameter = Name{"x"},
@@ -1713,7 +1713,7 @@ term allTests =
                 description = none,
                 tags = [],
                 provisions = []}]}],
-        `cases` = []},
+        cases = []},
       TestGroup{
         name = "Let terms",
         description = none,
@@ -1722,23 +1722,23 @@ term allTests =
             name = "partial application of a let-bound function",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "simple",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe.concat2 "ETA ERROR: " "failed")
-                          (λresult.`term` result)
+                    actual = λ_. eithers.either
+                          (λe. concat2 "ETA ERROR: " "failed")
+                          (λresult. `term` result)
                           (etaExpandTypedTerm
                             testContext
                             testGraph
                             Term{
-                              `let` = Let{
+                              let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"helper"},
-                                    `term` = Term{
+                                    term = Term{
                                       lambda = Lambda{
                                         parameter = Name{"arg1"},
                                         domain = none,
@@ -1755,7 +1755,7 @@ term allTests =
                                                     function = Term{
                                                       variable = Name{"hydra.core.lib.strings.concat"}},
                                                     argument = Term{
-                                                      `list` = [Term{variable = Name{"arg1"}}, Term{variable = Name{"arg2"}}, Term{variable = Name{"arg3"}}]}}}}}}}}},
+                                                      list = [Term{variable = Name{"arg1"}}, Term{variable = Name{"arg2"}}, Term{variable = Name{"arg3"}}]}}}}}}}}},
                                     typeScheme = given(TypeScheme{
                                         variables = [],
                                         body = Type{
@@ -1783,14 +1783,14 @@ term allTests =
                                       variable = Name{"helper"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "foo"}}}}}}),
-                    expected = λ`_`.`term`
+                                        string = "foo"}}}}}}),
+                    expected = λ_. `term`
                           Term{
-                            `let` = Let{
+                            let = Let{
                               bindings = [
                                 Binding{
                                   name = Name{"helper"},
-                                  `term` = Term{
+                                  term = Term{
                                     lambda = Lambda{
                                       parameter = Name{"arg1"},
                                       domain = none,
@@ -1807,7 +1807,7 @@ term allTests =
                                                   function = Term{
                                                     variable = Name{"hydra.core.lib.strings.concat"}},
                                                   argument = Term{
-                                                    `list` = [Term{variable = Name{"arg1"}}, Term{variable = Name{"arg2"}}, Term{variable = Name{"arg3"}}]}}}}}}}}},
+                                                    list = [Term{variable = Name{"arg1"}}, Term{variable = Name{"arg2"}}, Term{variable = Name{"arg3"}}]}}}}}}}}},
                                   typeScheme = given(TypeScheme{
                                       variables = [],
                                       body = Type{
@@ -1847,7 +1847,7 @@ term allTests =
                                                     variable = Name{"helper"}},
                                                   argument = Term{
                                                     literal = Literal{
-                                                      `string` = "foo"}}}},
+                                                      string = "foo"}}}},
                                               argument = Term{
                                                 variable = Name{"v1"}}}},
                                           argument = Term{
@@ -1859,18 +1859,18 @@ term allTests =
                 name = "in a fold",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe.concat2 "ETA ERROR: " "failed")
-                          (λresult.`term` result)
+                    actual = λ_. eithers.either
+                          (λe. concat2 "ETA ERROR: " "failed")
+                          (λresult. `term` result)
                           (etaExpandTypedTerm
                             testContext
                             testGraph
                             Term{
-                              `let` = Let{
+                              let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"helper"},
-                                    `term` = Term{
+                                    term = Term{
                                       lambda = Lambda{
                                         parameter = Name{"arg1"},
                                         domain = none,
@@ -1887,7 +1887,7 @@ term allTests =
                                                     function = Term{
                                                       variable = Name{"hydra.core.lib.strings.concat"}},
                                                     argument = Term{
-                                                      `list` = [Term{variable = Name{"arg1"}}, Term{variable = Name{"arg2"}}, Term{variable = Name{"arg3"}}]}}}}}}}}},
+                                                      list = [Term{variable = Name{"arg1"}}, Term{variable = Name{"arg2"}}, Term{variable = Name{"arg3"}}]}}}}}}}}},
                                     typeScheme = given(TypeScheme{
                                         variables = [],
                                         body = Type{
@@ -1921,10 +1921,10 @@ term allTests =
                                                   typeApplication = TypeApplicationTerm{
                                                     body = Term{
                                                       variable = Name{"hydra.core.lib.lists.foldl"}},
-                                                    `type` = Type{
+                                                    type = Type{
                                                       literal = LiteralType{
                                                         `string`}}}},
-                                                `type` = Type{
+                                                type = Type{
                                                   literal = LiteralType{
                                                     `string`}}}},
                                             argument = Term{
@@ -1933,19 +1933,19 @@ term allTests =
                                                   variable = Name{"helper"}},
                                                 argument = Term{
                                                   literal = Literal{
-                                                    `string` = "foo"}}}}}},
+                                                    string = "foo"}}}}}},
                                         argument = Term{
                                           literal = Literal{
-                                            `string` = ""}}}},
+                                            string = ""}}}},
                                     argument = Term{
-                                      `list` = [Term{literal = Literal{`string` = "bar"}}, Term{literal = Literal{`string` = "baz"}}]}}}}}),
-                    expected = λ`_`.`term`
+                                      list = [Term{literal = Literal{string = "bar"}}, Term{literal = Literal{string = "baz"}}]}}}}}),
+                    expected = λ_. `term`
                           Term{
-                            `let` = Let{
+                            let = Let{
                               bindings = [
                                 Binding{
                                   name = Name{"helper"},
-                                  `term` = Term{
+                                  term = Term{
                                     lambda = Lambda{
                                       parameter = Name{"arg1"},
                                       domain = none,
@@ -1962,7 +1962,7 @@ term allTests =
                                                   function = Term{
                                                     variable = Name{"hydra.core.lib.strings.concat"}},
                                                   argument = Term{
-                                                    `list` = [Term{variable = Name{"arg1"}}, Term{variable = Name{"arg2"}}, Term{variable = Name{"arg3"}}]}}}}}}}}},
+                                                    list = [Term{variable = Name{"arg1"}}, Term{variable = Name{"arg2"}}, Term{variable = Name{"arg3"}}]}}}}}}}}},
                                   typeScheme = given(TypeScheme{
                                       variables = [],
                                       body = Type{
@@ -1996,10 +1996,10 @@ term allTests =
                                                 typeApplication = TypeApplicationTerm{
                                                   body = Term{
                                                     variable = Name{"hydra.core.lib.lists.foldl"}},
-                                                  `type` = Type{
+                                                  type = Type{
                                                     literal = LiteralType{
                                                       `string`}}}},
-                                              `type` = Type{
+                                              type = Type{
                                                 literal = LiteralType{
                                                   `string`}}}},
                                           argument = Term{
@@ -2020,16 +2020,16 @@ term allTests =
                                                                 variable = Name{"helper"}},
                                                               argument = Term{
                                                                 literal = Literal{
-                                                                  `string` = "foo"}}}},
+                                                                  string = "foo"}}}},
                                                           argument = Term{
                                                             variable = Name{"v1"}}}},
                                                       argument = Term{
                                                         variable = Name{"v2"}}}}}}}}}},
                                       argument = Term{
                                         literal = Literal{
-                                          `string` = ""}}}},
+                                          string = ""}}}},
                                   argument = Term{
-                                    `list` = [Term{literal = Literal{`string` = "bar"}}, Term{literal = Literal{`string` = "baz"}}]}}}}}}},
+                                    list = [Term{literal = Literal{string = "bar"}}, Term{literal = Literal{string = "baz"}}]}}}}}}},
                 description = none,
                 tags = [],
                 provisions = []},
@@ -2037,23 +2037,23 @@ term allTests =
                 name = "within another let binding",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe.concat2 "ETA ERROR: " "failed")
-                          (λresult.`term` result)
+                    actual = λ_. eithers.either
+                          (λe. concat2 "ETA ERROR: " "failed")
+                          (λresult. `term` result)
                           (etaExpandTypedTerm
                             testContext
                             testGraph
                             Term{
-                              `let` = Let{
+                              let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"tryme"},
-                                    `term` = Term{
-                                      `let` = Let{
+                                    term = Term{
+                                      let = Let{
                                         bindings = [
                                           Binding{
                                             name = Name{"helper"},
-                                            `term` = Term{
+                                            term = Term{
                                               lambda = Lambda{
                                                 parameter = Name{"arg1"},
                                                 domain = none,
@@ -2070,7 +2070,7 @@ term allTests =
                                                             function = Term{
                                                               variable = Name{"hydra.core.lib.strings.concat"}},
                                                             argument = Term{
-                                                              `list` = [Term{variable = Name{"arg1"}}, Term{variable = Name{"arg2"}}, Term{variable = Name{"arg3"}}]}}}}}}}}},
+                                                              list = [Term{variable = Name{"arg1"}}, Term{variable = Name{"arg2"}}, Term{variable = Name{"arg3"}}]}}}}}}}}},
                                             typeScheme = given(TypeScheme{
                                                 variables = [],
                                                 body = Type{
@@ -2097,7 +2097,7 @@ term allTests =
                                             function = Term{variable = Name{"helper"}},
                                             argument = Term{
                                               literal = Literal{
-                                                `string` = "foo"}}}}}},
+                                                string = "foo"}}}}}},
                                     typeScheme = given(TypeScheme{
                                         variables = [],
                                         body = Type{
@@ -2114,20 +2114,19 @@ term allTests =
                                                   literal = LiteralType{
                                                     `string`}}}}}},
                                         constraints = {=}})}],
-                                body = Term{
-                                  `unit`}}}),
-                    expected = λ`_`.`term`
+                                body = Term{`unit`}}}),
+                    expected = λ_. `term`
                           Term{
-                            `let` = Let{
+                            let = Let{
                               bindings = [
                                 Binding{
                                   name = Name{"tryme"},
-                                  `term` = Term{
-                                    `let` = Let{
+                                  term = Term{
+                                    let = Let{
                                       bindings = [
                                         Binding{
                                           name = Name{"helper"},
-                                          `term` = Term{
+                                          term = Term{
                                             lambda = Lambda{
                                               parameter = Name{"arg1"},
                                               domain = none,
@@ -2144,7 +2143,7 @@ term allTests =
                                                           function = Term{
                                                             variable = Name{"hydra.core.lib.strings.concat"}},
                                                           argument = Term{
-                                                            `list` = [Term{variable = Name{"arg1"}}, Term{variable = Name{"arg2"}}, Term{variable = Name{"arg3"}}]}}}}}}}}},
+                                                            list = [Term{variable = Name{"arg1"}}, Term{variable = Name{"arg2"}}, Term{variable = Name{"arg3"}}]}}}}}}}}},
                                           typeScheme = given(TypeScheme{
                                               variables = [],
                                               body = Type{
@@ -2184,7 +2183,7 @@ term allTests =
                                                             variable = Name{"helper"}},
                                                           argument = Term{
                                                             literal = Literal{
-                                                              `string` = "foo"}}}},
+                                                              string = "foo"}}}},
                                                       argument = Term{
                                                         variable = Name{"v1"}}}},
                                                   argument = Term{
@@ -2210,7 +2209,7 @@ term allTests =
                 description = none,
                 tags = [],
                 provisions = []}]}],
-        `cases` = []},
+        cases = []},
       TestGroup{
         name = "Case statements",
         description = none,
@@ -2219,24 +2218,24 @@ term allTests =
             name = "monomorphic at top level",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "non-applied case statement",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe.concat2 "ETA ERROR: " "failed")
-                          (λresult.`term` result)
+                    actual = λ_. eithers.either
+                          (λe. concat2 "ETA ERROR: " "failed")
+                          (λresult. `term` result)
                           (etaExpandTypedTerm
                             testContext
                             testGraph
                             Term{
-                              `cases` = CaseStatement{
+                              cases = CaseStatement{
                                 typeName = testTypeUnionMonomorphicName,
                                 default = given(Term{
                                     literal = Literal{
-                                      `string` = "other"}}),
-                                `cases` = [
+                                      string = "other"}}),
+                                cases = [
                                   CaseAlternative{
                                     name = Name{"string"},
                                     handler = Term{
@@ -2244,7 +2243,7 @@ term allTests =
                                         parameter = Name{"s"},
                                         domain = none,
                                         body = Term{variable = Name{"s"}}}}}]}}),
-                    expected = λ`_`.`term`
+                    expected = λ_. `term`
                           Term{
                             lambda = Lambda{
                               parameter = Name{"v1"},
@@ -2252,12 +2251,12 @@ term allTests =
                               body = Term{
                                 application = Application{
                                   function = Term{
-                                    `cases` = CaseStatement{
+                                    cases = CaseStatement{
                                       typeName = testTypeUnionMonomorphicName,
                                       default = given(Term{
                                           literal = Literal{
-                                            `string` = "other"}}),
-                                      `cases` = [
+                                            string = "other"}}),
+                                      cases = [
                                         CaseAlternative{
                                           name = Name{"string"},
                                           handler = Term{
@@ -2274,21 +2273,21 @@ term allTests =
                 name = "applied case statement",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe.concat2 "ETA ERROR: " "failed")
-                          (λresult.`term` result)
+                    actual = λ_. eithers.either
+                          (λe. concat2 "ETA ERROR: " "failed")
+                          (λresult. `term` result)
                           (etaExpandTypedTerm
                             testContext
                             testGraph
                             Term{
                               application = Application{
                                 function = Term{
-                                  `cases` = CaseStatement{
+                                  cases = CaseStatement{
                                     typeName = testTypeUnionMonomorphicName,
                                     default = given(Term{
                                         literal = Literal{
-                                          `string` = "other"}}),
-                                    `cases` = [
+                                          string = "other"}}),
+                                    cases = [
                                       CaseAlternative{
                                         name = Name{"string"},
                                         handler = Term{
@@ -2297,23 +2296,23 @@ term allTests =
                                             domain = given(Type{literal = LiteralType{`string`}}),
                                             body = Term{variable = Name{"s"}}}}}]}},
                                 argument = Term{
-                                  `inject` = Injection{
+                                  inject = Injection{
                                     typeName = testTypeUnionMonomorphicName,
                                     field = Field{
                                       name = Name{"string"},
-                                      `term` = Term{
+                                      term = Term{
                                         literal = Literal{
-                                          `string` = "foo"}}}}}}}),
-                    expected = λ`_`.`term`
+                                          string = "foo"}}}}}}}),
+                    expected = λ_. `term`
                           Term{
                             application = Application{
                               function = Term{
-                                `cases` = CaseStatement{
+                                cases = CaseStatement{
                                   typeName = testTypeUnionMonomorphicName,
                                   default = given(Term{
                                       literal = Literal{
-                                        `string` = "other"}}),
-                                  `cases` = [
+                                        string = "other"}}),
+                                  cases = [
                                     CaseAlternative{
                                       name = Name{"string"},
                                       handler = Term{
@@ -2322,13 +2321,13 @@ term allTests =
                                           domain = given(Type{literal = LiteralType{`string`}}),
                                           body = Term{variable = Name{"s"}}}}}]}},
                               argument = Term{
-                                `inject` = Injection{
+                                inject = Injection{
                                   typeName = testTypeUnionMonomorphicName,
                                   field = Field{
                                     name = Name{"string"},
-                                    `term` = Term{
+                                    term = Term{
                                       literal = Literal{
-                                        `string` = "foo"}}}}}}}}},
+                                        string = "foo"}}}}}}}}},
                 description = none,
                 tags = [],
                 provisions = []},
@@ -2336,9 +2335,9 @@ term allTests =
                 name = "applied case statement in lambda",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe.concat2 "ETA ERROR: " "failed")
-                          (λresult.`term` result)
+                    actual = λ_. eithers.either
+                          (λe. concat2 "ETA ERROR: " "failed")
+                          (λresult. `term` result)
                           (etaExpandTypedTerm
                             testContext
                             testGraph
@@ -2350,12 +2349,12 @@ term allTests =
                                 body = Term{
                                   application = Application{
                                     function = Term{
-                                      `cases` = CaseStatement{
+                                      cases = CaseStatement{
                                         typeName = testTypeUnionMonomorphicName,
                                         default = given(Term{
                                             literal = Literal{
-                                              `string` = "other"}}),
-                                        `cases` = [
+                                              string = "other"}}),
+                                        cases = [
                                           CaseAlternative{
                                             name = Name{"string"},
                                             handler = Term{
@@ -2365,7 +2364,7 @@ term allTests =
                                                 body = Term{variable = Name{"s"}}}}}]}},
                                     argument = Term{
                                       variable = Name{"x"}}}}}}),
-                    expected = λ`_`.`term`
+                    expected = λ_. `term`
                           Term{
                             lambda = Lambda{
                               parameter = Name{"x"},
@@ -2374,12 +2373,12 @@ term allTests =
                               body = Term{
                                 application = Application{
                                   function = Term{
-                                    `cases` = CaseStatement{
+                                    cases = CaseStatement{
                                       typeName = testTypeUnionMonomorphicName,
                                       default = given(Term{
                                           literal = Literal{
-                                            `string` = "other"}}),
-                                      `cases` = [
+                                            string = "other"}}),
+                                      cases = [
                                         CaseAlternative{
                                           name = Name{"string"},
                                           handler = Term{
@@ -2396,27 +2395,27 @@ term allTests =
             name = "monomorphic in let binding",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "non-applied case statement",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe.concat2 "ETA ERROR: " "failed")
-                          (λresult.`term` result)
+                    actual = λ_. eithers.either
+                          (λe. concat2 "ETA ERROR: " "failed")
+                          (λresult. `term` result)
                           (etaExpandTypedTerm
                             testContext
                             testGraph
                             Term{
-                              `let` = Let{
+                              let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"test"},
-                                    `term` = Term{
-                                      `cases` = CaseStatement{
+                                    term = Term{
+                                      cases = CaseStatement{
                                         typeName = testTypeUnionMonomorphicName,
-                                        default = given(Term{literal = Literal{`string` = "other"}}),
-                                        `cases` = [
+                                        default = given(Term{literal = Literal{string = "other"}}),
+                                        cases = [
                                           CaseAlternative{
                                             name = Name{"string"},
                                             handler = Term{
@@ -2436,26 +2435,26 @@ term allTests =
                                         constraints = {=}})}],
                                 body = Term{
                                   literal = Literal{
-                                    `string` = "ignored"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "ignored"}}}}),
+                    expected = λ_. `term`
                           Term{
-                            `let` = Let{
+                            let = Let{
                               bindings = [
                                 Binding{
                                   name = Name{"test"},
-                                  `term` = Term{
+                                  term = Term{
                                     lambda = Lambda{
                                       parameter = Name{"v1"},
                                       domain = none,
                                       body = Term{
                                         application = Application{
                                           function = Term{
-                                            `cases` = CaseStatement{
+                                            cases = CaseStatement{
                                               typeName = testTypeUnionMonomorphicName,
                                               default = given(Term{
                                                   literal = Literal{
-                                                    `string` = "other"}}),
-                                              `cases` = [
+                                                    string = "other"}}),
+                                              cases = [
                                                 CaseAlternative{
                                                   name = Name{"string"},
                                                   handler = Term{
@@ -2476,7 +2475,7 @@ term allTests =
                                       constraints = {=}})}],
                               body = Term{
                                 literal = Literal{
-                                  `string` = "ignored"}}}}}},
+                                  string = "ignored"}}}}}},
                 description = none,
                 tags = [],
                 provisions = []},
@@ -2484,26 +2483,26 @@ term allTests =
                 name = "applied case statement",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe.concat2 "ETA ERROR: " "failed")
-                          (λresult.`term` result)
+                    actual = λ_. eithers.either
+                          (λe. concat2 "ETA ERROR: " "failed")
+                          (λresult. `term` result)
                           (etaExpandTypedTerm
                             testContext
                             testGraph
                             Term{
-                              `let` = Let{
+                              let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"test"},
-                                    `term` = Term{
+                                    term = Term{
                                       application = Application{
                                         function = Term{
-                                          `cases` = CaseStatement{
+                                          cases = CaseStatement{
                                             typeName = testTypeUnionMonomorphicName,
                                             default = given(Term{
                                                 literal = Literal{
-                                                  `string` = "other"}}),
-                                            `cases` = [
+                                                  string = "other"}}),
+                                            cases = [
                                               CaseAlternative{
                                                 name = Name{"string"},
                                                 handler = Term{
@@ -2512,32 +2511,32 @@ term allTests =
                                                     domain = given(Type{literal = LiteralType{`string`}}),
                                                     body = Term{variable = Name{"s"}}}}}]}},
                                         argument = Term{
-                                          `inject` = Injection{
+                                          inject = Injection{
                                             typeName = testTypeUnionMonomorphicName,
                                             field = Field{
                                               name = Name{"string"},
-                                              `term` = Term{
+                                              term = Term{
                                                 literal = Literal{
-                                                  `string` = "foo"}}}}}}},
+                                                  string = "foo"}}}}}}},
                                     typeScheme = given(TypeScheme{variables = [], body = Type{literal = LiteralType{`string`}}, constraints = {=}})}],
                                 body = Term{
                                   literal = Literal{
-                                    `string` = "ignored"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "ignored"}}}}),
+                    expected = λ_. `term`
                           Term{
-                            `let` = Let{
+                            let = Let{
                               bindings = [
                                 Binding{
                                   name = Name{"test"},
-                                  `term` = Term{
+                                  term = Term{
                                     application = Application{
                                       function = Term{
-                                        `cases` = CaseStatement{
+                                        cases = CaseStatement{
                                           typeName = testTypeUnionMonomorphicName,
                                           default = given(Term{
                                               literal = Literal{
-                                                `string` = "other"}}),
-                                          `cases` = [
+                                                string = "other"}}),
+                                          cases = [
                                             CaseAlternative{
                                               name = Name{"string"},
                                               handler = Term{
@@ -2546,17 +2545,17 @@ term allTests =
                                                   domain = given(Type{literal = LiteralType{`string`}}),
                                                   body = Term{variable = Name{"s"}}}}}]}},
                                       argument = Term{
-                                        `inject` = Injection{
+                                        inject = Injection{
                                           typeName = testTypeUnionMonomorphicName,
                                           field = Field{
                                             name = Name{"string"},
-                                            `term` = Term{
+                                            term = Term{
                                               literal = Literal{
-                                                `string` = "foo"}}}}}}},
+                                                string = "foo"}}}}}}},
                                   typeScheme = given(TypeScheme{variables = [], body = Type{literal = LiteralType{`string`}}, constraints = {=}})}],
                               body = Term{
                                 literal = Literal{
-                                  `string` = "ignored"}}}}}},
+                                  string = "ignored"}}}}}},
                 description = none,
                 tags = [],
                 provisions = []},
@@ -2564,30 +2563,30 @@ term allTests =
                 name = "applied case statement in lambda",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe.concat2 "ETA ERROR: " "failed")
-                          (λresult.`term` result)
+                    actual = λ_. eithers.either
+                          (λe. concat2 "ETA ERROR: " "failed")
+                          (λresult. `term` result)
                           (etaExpandTypedTerm
                             testContext
                             testGraph
                             Term{
-                              `let` = Let{
+                              let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"test"},
-                                    `term` = Term{
+                                    term = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
                                         domain = given(Type{variable = testTypeUnionMonomorphicName}),
                                         body = Term{
                                           application = Application{
                                             function = Term{
-                                              `cases` = CaseStatement{
+                                              cases = CaseStatement{
                                                 typeName = testTypeUnionMonomorphicName,
                                                 default = given(Term{
                                                     literal = Literal{
-                                                      `string` = "other"}}),
-                                                `cases` = [
+                                                      string = "other"}}),
+                                                cases = [
                                                   CaseAlternative{
                                                     name = Name{"string"},
                                                     handler = Term{
@@ -2609,26 +2608,26 @@ term allTests =
                                         constraints = {=}})}],
                                 body = Term{
                                   literal = Literal{
-                                    `string` = "ignored"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "ignored"}}}}),
+                    expected = λ_. `term`
                           Term{
-                            `let` = Let{
+                            let = Let{
                               bindings = [
                                 Binding{
                                   name = Name{"test"},
-                                  `term` = Term{
+                                  term = Term{
                                     lambda = Lambda{
                                       parameter = Name{"x"},
                                       domain = given(Type{variable = testTypeUnionMonomorphicName}),
                                       body = Term{
                                         application = Application{
                                           function = Term{
-                                            `cases` = CaseStatement{
+                                            cases = CaseStatement{
                                               typeName = testTypeUnionMonomorphicName,
                                               default = given(Term{
                                                   literal = Literal{
-                                                    `string` = "other"}}),
-                                              `cases` = [
+                                                    string = "other"}}),
+                                              cases = [
                                                 CaseAlternative{
                                                   name = Name{"string"},
                                                   handler = Term{
@@ -2650,7 +2649,7 @@ term allTests =
                                       constraints = {=}})}],
                               body = Term{
                                 literal = Literal{
-                                  `string` = "ignored"}}}}}},
+                                  string = "ignored"}}}}}},
                 description = none,
                 tags = [],
                 provisions = []}]},
@@ -2658,31 +2657,31 @@ term allTests =
             name = "polymorphic in let binding",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "non-applied UnionPolymorphicRecursive",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe.concat2 "ETA ERROR: " "failed")
-                          (λresult.`term` result)
+                    actual = λ_. eithers.either
+                          (λe. concat2 "ETA ERROR: " "failed")
+                          (λresult. `term` result)
                           (etaExpandTypedTerm
                             testContext
                             testGraph
                             Term{
-                              `let` = Let{
+                              let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"test"},
-                                    `term` = Term{
+                                    term = Term{
                                       typeApplication = TypeApplicationTerm{
                                         body = Term{
-                                          `cases` = CaseStatement{
+                                          cases = CaseStatement{
                                             typeName = testTypeUnionPolymorphicRecursiveName,
                                             default = given(Term{
                                                 literal = Literal{
-                                                  `string` = "other"}}),
-                                            `cases` = [
+                                                  string = "other"}}),
+                                            cases = [
                                               CaseAlternative{
                                                 name = Name{"value"},
                                                 handler = Term{
@@ -2698,7 +2697,7 @@ term allTests =
                                                           variable = Name{"hydra.core.lib.literals.printInt32"}},
                                                         argument = Term{
                                                           variable = Name{"i"}}}}}}}]}},
-                                        `type` = Type{
+                                        type = Type{
                                           literal = LiteralType{
                                             integer = IntegerType{
                                               `int32`}}}}},
@@ -2720,13 +2719,13 @@ term allTests =
                                         constraints = {=}})}],
                                 body = Term{
                                   variable = Name{"test"}}}}),
-                    expected = λ`_`.`term`
+                    expected = λ_. `term`
                           Term{
-                            `let` = Let{
+                            let = Let{
                               bindings = [
                                 Binding{
                                   name = Name{"test"},
-                                  `term` = Term{
+                                  term = Term{
                                     lambda = Lambda{
                                       parameter = Name{"v1"},
                                       domain = none,
@@ -2735,12 +2734,12 @@ term allTests =
                                           function = Term{
                                             typeApplication = TypeApplicationTerm{
                                               body = Term{
-                                                `cases` = CaseStatement{
+                                                cases = CaseStatement{
                                                   typeName = testTypeUnionPolymorphicRecursiveName,
                                                   default = given(Term{
                                                       literal = Literal{
-                                                        `string` = "other"}}),
-                                                  `cases` = [
+                                                        string = "other"}}),
+                                                  cases = [
                                                     CaseAlternative{
                                                       name = Name{"value"},
                                                       handler = Term{
@@ -2756,7 +2755,7 @@ term allTests =
                                                                 variable = Name{"hydra.core.lib.literals.printInt32"}},
                                                               argument = Term{
                                                                 variable = Name{"i"}}}}}}}]}},
-                                              `type` = Type{
+                                              type = Type{
                                                 literal = LiteralType{
                                                   integer = IntegerType{
                                                     `int32`}}}}},
@@ -2786,28 +2785,28 @@ term allTests =
                 name = "applied UnionPolymorphicRecursive with int32",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe.concat2 "ETA ERROR: " "failed")
-                          (λresult.`term` result)
+                    actual = λ_. eithers.either
+                          (λe. concat2 "ETA ERROR: " "failed")
+                          (λresult. `term` result)
                           (etaExpandTypedTerm
                             testContext
                             testGraph
                             Term{
-                              `let` = Let{
+                              let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"test"},
-                                    `term` = Term{
+                                    term = Term{
                                       application = Application{
                                         function = Term{
                                           typeApplication = TypeApplicationTerm{
                                             body = Term{
-                                              `cases` = CaseStatement{
+                                              cases = CaseStatement{
                                                 typeName = testTypeUnionPolymorphicRecursiveName,
                                                 default = given(Term{
                                                     literal = Literal{
-                                                      `string` = "other"}}),
-                                                `cases` = [
+                                                      string = "other"}}),
+                                                cases = [
                                                   CaseAlternative{
                                                     name = Name{"value"},
                                                     handler = Term{
@@ -2823,45 +2822,45 @@ term allTests =
                                                               variable = Name{"hydra.core.lib.literals.printInt32"}},
                                                             argument = Term{
                                                               variable = Name{"i"}}}}}}}]}},
-                                            `type` = Type{
+                                            type = Type{
                                               literal = LiteralType{
                                                 integer = IntegerType{
                                                   `int32`}}}}},
                                         argument = Term{
                                           typeApplication = TypeApplicationTerm{
                                             body = Term{
-                                              `inject` = Injection{
+                                              inject = Injection{
                                                 typeName = testTypeUnionPolymorphicRecursiveName,
                                                 field = Field{
                                                   name = Name{"value"},
-                                                  `term` = Term{
+                                                  term = Term{
                                                     literal = Literal{
                                                       integer = IntegerValue{
-                                                        `int32` = 42:int32}}}}}},
-                                            `type` = Type{
+                                                        int32 = 42:int32}}}}}},
+                                            type = Type{
                                               literal = LiteralType{
                                                 integer = IntegerType{
                                                   `int32`}}}}}}},
                                     typeScheme = given(TypeScheme{variables = [], body = Type{literal = LiteralType{`string`}}, constraints = {=}})}],
                                 body = Term{
                                   variable = Name{"test"}}}}),
-                    expected = λ`_`.`term`
+                    expected = λ_. `term`
                           Term{
-                            `let` = Let{
+                            let = Let{
                               bindings = [
                                 Binding{
                                   name = Name{"test"},
-                                  `term` = Term{
+                                  term = Term{
                                     application = Application{
                                       function = Term{
                                         typeApplication = TypeApplicationTerm{
                                           body = Term{
-                                            `cases` = CaseStatement{
+                                            cases = CaseStatement{
                                               typeName = testTypeUnionPolymorphicRecursiveName,
                                               default = given(Term{
                                                   literal = Literal{
-                                                    `string` = "other"}}),
-                                              `cases` = [
+                                                    string = "other"}}),
+                                              cases = [
                                                 CaseAlternative{
                                                   name = Name{"value"},
                                                   handler = Term{
@@ -2877,22 +2876,22 @@ term allTests =
                                                             variable = Name{"hydra.core.lib.literals.printInt32"}},
                                                           argument = Term{
                                                             variable = Name{"i"}}}}}}}]}},
-                                          `type` = Type{
+                                          type = Type{
                                             literal = LiteralType{
                                               integer = IntegerType{
                                                 `int32`}}}}},
                                       argument = Term{
                                         typeApplication = TypeApplicationTerm{
                                           body = Term{
-                                            `inject` = Injection{
+                                            inject = Injection{
                                               typeName = testTypeUnionPolymorphicRecursiveName,
                                               field = Field{
                                                 name = Name{"value"},
-                                                `term` = Term{
+                                                term = Term{
                                                   literal = Literal{
                                                     integer = IntegerValue{
-                                                      `int32` = 42:int32}}}}}},
-                                          `type` = Type{
+                                                      int32 = 42:int32}}}}}},
+                                          type = Type{
                                             literal = LiteralType{
                                               integer = IntegerType{
                                                 `int32`}}}}}}},
@@ -2906,18 +2905,18 @@ term allTests =
                 name = "applied UnionPolymorphicRecursive with int32 in lambda",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe.concat2 "ETA ERROR: " "failed")
-                          (λresult.`term` result)
+                    actual = λ_. eithers.either
+                          (λe. concat2 "ETA ERROR: " "failed")
+                          (λresult. `term` result)
                           (etaExpandTypedTerm
                             testContext
                             testGraph
                             Term{
-                              `let` = Let{
+                              let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"test"},
-                                    `term` = Term{
+                                    term = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
                                         domain = given(Type{
@@ -2933,12 +2932,12 @@ term allTests =
                                             function = Term{
                                               typeApplication = TypeApplicationTerm{
                                                 body = Term{
-                                                  `cases` = CaseStatement{
+                                                  cases = CaseStatement{
                                                     typeName = testTypeUnionPolymorphicRecursiveName,
                                                     default = given(Term{
                                                         literal = Literal{
-                                                          `string` = "other"}}),
-                                                    `cases` = [
+                                                          string = "other"}}),
+                                                    cases = [
                                                       CaseAlternative{
                                                         name = Name{"value"},
                                                         handler = Term{
@@ -2954,7 +2953,7 @@ term allTests =
                                                                   variable = Name{"hydra.core.lib.literals.printInt32"}},
                                                                 argument = Term{
                                                                   variable = Name{"i"}}}}}}}]}},
-                                                `type` = Type{
+                                                type = Type{
                                                   literal = LiteralType{
                                                     integer = IntegerType{
                                                       `int32`}}}}},
@@ -2977,13 +2976,13 @@ term allTests =
                                         constraints = {=}})}],
                                 body = Term{
                                   variable = Name{"test"}}}}),
-                    expected = λ`_`.`term`
+                    expected = λ_. `term`
                           Term{
-                            `let` = Let{
+                            let = Let{
                               bindings = [
                                 Binding{
                                   name = Name{"test"},
-                                  `term` = Term{
+                                  term = Term{
                                     lambda = Lambda{
                                       parameter = Name{"x"},
                                       domain = given(Type{
@@ -2999,12 +2998,12 @@ term allTests =
                                           function = Term{
                                             typeApplication = TypeApplicationTerm{
                                               body = Term{
-                                                `cases` = CaseStatement{
+                                                cases = CaseStatement{
                                                   typeName = testTypeUnionPolymorphicRecursiveName,
                                                   default = given(Term{
                                                       literal = Literal{
-                                                        `string` = "other"}}),
-                                                  `cases` = [
+                                                        string = "other"}}),
+                                                  cases = [
                                                     CaseAlternative{
                                                       name = Name{"value"},
                                                       handler = Term{
@@ -3020,7 +3019,7 @@ term allTests =
                                                                 variable = Name{"hydra.core.lib.literals.printInt32"}},
                                                               argument = Term{
                                                                 variable = Name{"i"}}}}}}}]}},
-                                              `type` = Type{
+                                              type = Type{
                                                 literal = LiteralType{
                                                   integer = IntegerType{
                                                     `int32`}}}}},
@@ -3050,9 +3049,9 @@ term allTests =
                 name = "applied generic UnionPolymorphicRecursive in lambda",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe.concat2 "ETA ERROR: " "failed")
-                          (λresult.`term` result)
+                    actual = λ_. eithers.either
+                          (λe. concat2 "ETA ERROR: " "failed")
+                          (λresult. `term` result)
                           (etaExpandTypedTerm
                             testContext
                             testGraph
@@ -3060,11 +3059,11 @@ term allTests =
                               typeLambda = TypeLambda{
                                 parameter = Name{"t0"},
                                 body = Term{
-                                  `let` = Let{
+                                  let = Let{
                                     bindings = [
                                       Binding{
                                         name = Name{"test"},
-                                        `term` = Term{
+                                        term = Term{
                                           typeLambda = TypeLambda{
                                             parameter = Name{"t1"},
                                             body = Term{
@@ -3081,20 +3080,20 @@ term allTests =
                                                     function = Term{
                                                       typeApplication = TypeApplicationTerm{
                                                         body = Term{
-                                                          `cases` = CaseStatement{
+                                                          cases = CaseStatement{
                                                             typeName = testTypeUnionPolymorphicRecursiveName,
                                                             default = given(Term{
                                                                 literal = Literal{
-                                                                  `string` = "other"}}),
-                                                            `cases` = [
+                                                                  string = "other"}}),
+                                                            cases = [
                                                               CaseAlternative{
                                                                 name = Name{"value"},
                                                                 handler = Term{
                                                                   lambda = Lambda{
                                                                     parameter = Name{"ignored"},
                                                                     domain = given(Type{variable = Name{"t1"}}),
-                                                                    body = Term{literal = Literal{`string` = "foo"}}}}}]}},
-                                                        `type` = Type{
+                                                                    body = Term{literal = Literal{string = "foo"}}}}}]}},
+                                                        type = Type{
                                                           variable = Name{"t1"}}}},
                                                     argument = Term{
                                                       variable = Name{"x"}}}}}}}},
@@ -3116,18 +3115,18 @@ term allTests =
                                       typeApplication = TypeApplicationTerm{
                                         body = Term{
                                           variable = Name{"test"}},
-                                        `type` = Type{
+                                        type = Type{
                                           variable = Name{"t0"}}}}}}}}),
-                    expected = λ`_`.`term`
+                    expected = λ_. `term`
                           Term{
                             typeLambda = TypeLambda{
                               parameter = Name{"t0"},
                               body = Term{
-                                `let` = Let{
+                                let = Let{
                                   bindings = [
                                     Binding{
                                       name = Name{"test"},
-                                      `term` = Term{
+                                      term = Term{
                                         typeLambda = TypeLambda{
                                           parameter = Name{"t1"},
                                           body = Term{
@@ -3144,20 +3143,20 @@ term allTests =
                                                   function = Term{
                                                     typeApplication = TypeApplicationTerm{
                                                       body = Term{
-                                                        `cases` = CaseStatement{
+                                                        cases = CaseStatement{
                                                           typeName = testTypeUnionPolymorphicRecursiveName,
                                                           default = given(Term{
                                                               literal = Literal{
-                                                                `string` = "other"}}),
-                                                          `cases` = [
+                                                                string = "other"}}),
+                                                          cases = [
                                                             CaseAlternative{
                                                               name = Name{"value"},
                                                               handler = Term{
                                                                 lambda = Lambda{
                                                                   parameter = Name{"ignored"},
                                                                   domain = given(Type{variable = Name{"t1"}}),
-                                                                  body = Term{literal = Literal{`string` = "foo"}}}}}]}},
-                                                      `type` = Type{
+                                                                  body = Term{literal = Literal{string = "foo"}}}}}]}},
+                                                      type = Type{
                                                         variable = Name{"t1"}}}},
                                                   argument = Term{
                                                     variable = Name{"x"}}}}}}}},
@@ -3179,7 +3178,7 @@ term allTests =
                                     typeApplication = TypeApplicationTerm{
                                       body = Term{
                                         variable = Name{"test"}},
-                                      `type` = Type{
+                                      type = Type{
                                         variable = Name{"t0"}}}}}}}}}},
                 description = none,
                 tags = [],
@@ -3188,23 +3187,23 @@ term allTests =
             name = "Forced expansion in case statement branches",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "variable reference in case branch is expanded",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe.concat2 "ETA ERROR: " "failed")
-                          (λresult.`term` result)
+                    actual = λ_. eithers.either
+                          (λe. concat2 "ETA ERROR: " "failed")
+                          (λresult. `term` result)
                           (etaExpandTypedTerm
                             testContext
                             testGraph
                             Term{
-                              `let` = Let{
+                              let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"handler"},
-                                    `term` = Term{variable = Name{"hydra.core.lib.strings.toLower"}},
+                                    term = Term{variable = Name{"hydra.core.lib.strings.toLower"}},
                                     typeScheme = given(TypeScheme{
                                         variables = [],
                                         body = Type{
@@ -3217,17 +3216,17 @@ term allTests =
                                                 `string`}}}},
                                         constraints = {=}})}],
                                 body = Term{
-                                  `cases` = CaseStatement{
+                                  cases = CaseStatement{
                                     typeName = testTypeUnionMonomorphicName,
                                     default = none,
-                                    `cases` = [
+                                    cases = [
                                       CaseAlternative{
                                         name = Name{"bool"},
                                         handler = Term{
                                           lambda = Lambda{
                                             parameter = Name{"ignored"},
                                             domain = none,
-                                            body = Term{literal = Literal{`string` = "boolean value"}}}}},
+                                            body = Term{literal = Literal{string = "boolean value"}}}}},
                                       CaseAlternative{name = Name{"string"}, handler = Term{variable = Name{"handler"}}},
                                       CaseAlternative{
                                         name = Name{"unit"},
@@ -3235,14 +3234,14 @@ term allTests =
                                           lambda = Lambda{
                                             parameter = Name{"ignored"},
                                             domain = none,
-                                            body = Term{literal = Literal{`string` = "unit value"}}}}}]}}}}),
-                    expected = λ`_`.`term`
+                                            body = Term{literal = Literal{string = "unit value"}}}}}]}}}}),
+                    expected = λ_. `term`
                           Term{
-                            `let` = Let{
+                            let = Let{
                               bindings = [
                                 Binding{
                                   name = Name{"handler"},
-                                  `term` = Term{variable = Name{"hydra.core.lib.strings.toLower"}},
+                                  term = Term{variable = Name{"hydra.core.lib.strings.toLower"}},
                                   typeScheme = given(TypeScheme{
                                       variables = [],
                                       body = Type{
@@ -3261,17 +3260,17 @@ term allTests =
                                   body = Term{
                                     application = Application{
                                       function = Term{
-                                        `cases` = CaseStatement{
+                                        cases = CaseStatement{
                                           typeName = testTypeUnionMonomorphicName,
                                           default = none,
-                                          `cases` = [
+                                          cases = [
                                             CaseAlternative{
                                               name = Name{"bool"},
                                               handler = Term{
                                                 lambda = Lambda{
                                                   parameter = Name{"ignored"},
                                                   domain = none,
-                                                  body = Term{literal = Literal{`string` = "boolean value"}}}}},
+                                                  body = Term{literal = Literal{string = "boolean value"}}}}},
                                             CaseAlternative{
                                               name = Name{"string"},
                                               handler = Term{
@@ -3290,7 +3289,7 @@ term allTests =
                                                 lambda = Lambda{
                                                   parameter = Name{"ignored"},
                                                   domain = none,
-                                                  body = Term{literal = Literal{`string` = "unit value"}}}}}]}},
+                                                  body = Term{literal = Literal{string = "unit value"}}}}}]}},
                                       argument = Term{
                                         variable = Name{"v1"}}}}}}}}}},
                 description = none,
@@ -3300,24 +3299,24 @@ term allTests =
                 name = "bare primitive in case branch is expanded",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe.concat2 "ETA ERROR: " "failed")
-                          (λresult.`term` result)
+                    actual = λ_. eithers.either
+                          (λe. concat2 "ETA ERROR: " "failed")
+                          (λresult. `term` result)
                           (etaExpandTypedTerm
                             testContext
                             testGraph
                             Term{
-                              `cases` = CaseStatement{
+                              cases = CaseStatement{
                                 typeName = testTypeUnionMonomorphicName,
                                 default = none,
-                                `cases` = [
+                                cases = [
                                   CaseAlternative{
                                     name = Name{"bool"},
                                     handler = Term{
                                       lambda = Lambda{
                                         parameter = Name{"ignored"},
                                         domain = none,
-                                        body = Term{literal = Literal{`string` = "boolean value"}}}}},
+                                        body = Term{literal = Literal{string = "boolean value"}}}}},
                                   CaseAlternative{name = Name{"string"}, handler = Term{variable = Name{"hydra.core.lib.strings.toLower"}}},
                                   CaseAlternative{
                                     name = Name{"unit"},
@@ -3325,8 +3324,8 @@ term allTests =
                                       lambda = Lambda{
                                         parameter = Name{"ignored"},
                                         domain = none,
-                                        body = Term{literal = Literal{`string` = "unit value"}}}}}]}}),
-                    expected = λ`_`.`term`
+                                        body = Term{literal = Literal{string = "unit value"}}}}}]}}),
+                    expected = λ_. `term`
                           Term{
                             lambda = Lambda{
                               parameter = Name{"v1"},
@@ -3334,17 +3333,17 @@ term allTests =
                               body = Term{
                                 application = Application{
                                   function = Term{
-                                    `cases` = CaseStatement{
+                                    cases = CaseStatement{
                                       typeName = testTypeUnionMonomorphicName,
                                       default = none,
-                                      `cases` = [
+                                      cases = [
                                         CaseAlternative{
                                           name = Name{"bool"},
                                           handler = Term{
                                             lambda = Lambda{
                                               parameter = Name{"ignored"},
                                               domain = none,
-                                              body = Term{literal = Literal{`string` = "boolean value"}}}}},
+                                              body = Term{literal = Literal{string = "boolean value"}}}}},
                                         CaseAlternative{
                                           name = Name{"string"},
                                           handler = Term{
@@ -3363,7 +3362,7 @@ term allTests =
                                             lambda = Lambda{
                                               parameter = Name{"ignored"},
                                               domain = none,
-                                              body = Term{literal = Literal{`string` = "unit value"}}}}}]}},
+                                              body = Term{literal = Literal{string = "unit value"}}}}}]}},
                                   argument = Term{
                                     variable = Name{"v1"}}}}}}}},
                 description = none,
@@ -3373,21 +3372,21 @@ term allTests =
                 name = "variable reference outside case branch is not expanded",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe.concat2 "ETA ERROR: " "failed")
-                          (λresult.`term` result)
+                    actual = λ_. eithers.either
+                          (λe. concat2 "ETA ERROR: " "failed")
+                          (λresult. `term` result)
                           (etaExpandTypedTerm
                             testContext
                             testGraph
                             Term{
-                              `let` = Let{
-                                bindings = [Binding{name = Name{"handler"}, `term` = Term{variable = Name{"hydra.core.lib.strings.toLower"}}, typeScheme = none}],
+                              let = Let{
+                                bindings = [Binding{name = Name{"handler"}, term = Term{variable = Name{"hydra.core.lib.strings.toLower"}}, typeScheme = none}],
                                 body = Term{
                                   variable = Name{"handler"}}}}),
-                    expected = λ`_`.`term`
+                    expected = λ_. `term`
                           Term{
-                            `let` = Let{
-                              bindings = [Binding{name = Name{"handler"}, `term` = Term{variable = Name{"hydra.core.lib.strings.toLower"}}, typeScheme = none}],
+                            let = Let{
+                              bindings = [Binding{name = Name{"handler"}, term = Term{variable = Name{"hydra.core.lib.strings.toLower"}}, typeScheme = none}],
                               body = Term{
                                 variable = Name{"handler"}}}}}},
                 description = none,
@@ -3397,33 +3396,33 @@ term allTests =
                 name = "bare primitive outside case branch is not expanded",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe.concat2 "ETA ERROR: " "failed")
-                          (λresult.`term` result)
+                    actual = λ_. eithers.either
+                          (λe. concat2 "ETA ERROR: " "failed")
+                          (λresult. `term` result)
                           (etaExpandTypedTerm
                             testContext
                             testGraph
                             Term{
                               variable = Name{"hydra.core.lib.strings.toLower"}}),
-                    expected = λ`_`.`term`
+                    expected = λ_. `term`
                           Term{
                             variable = Name{"hydra.core.lib.strings.toLower"}}}},
                 description = none,
                 tags = [],
                 provisions = []}]}],
-        `cases` = []},
+        cases = []},
       TestGroup{
         name = "Non-expansion of eliminations which produce functions",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "applied case statement",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "ETA ERROR: " "failed")
-                      (λresult.`term` result)
+                actual = λ_. eithers.either
+                      (λe. concat2 "ETA ERROR: " "failed")
+                      (λresult. `term` result)
                       (etaExpandTypedTerm
                         testContext
                         testGraph
@@ -3461,10 +3460,10 @@ term allTests =
                                             body = Term{
                                               application = Application{
                                                 function = Term{
-                                                  `cases` = CaseStatement{
+                                                  cases = CaseStatement{
                                                     typeName = Name{"hydra.core.coders.CoderDirection"},
                                                     default = none,
-                                                    `cases` = [
+                                                    cases = [
                                                       CaseAlternative{
                                                         name = Name{"encode"},
                                                         handler = Term{
@@ -3482,12 +3481,12 @@ term allTests =
                                                                             body = Term{
                                                                               typeApplication = TypeApplicationTerm{
                                                                                 body = Term{
-                                                                                  `project` = Projection{
+                                                                                  project = Projection{
                                                                                     typeName = Name{"hydra.core.coders.Coder"},
                                                                                     fieldName = Name{"encode"}}},
-                                                                                `type` = Type{
+                                                                                type = Type{
                                                                                   variable = Name{"t0"}}}},
-                                                                            `type` = Type{
+                                                                            type = Type{
                                                                               variable = Name{"t0"}}}},
                                                                         argument = Term{
                                                                           variable = Name{"coder"}}}},
@@ -3512,12 +3511,12 @@ term allTests =
                                                                             body = Term{
                                                                               typeApplication = TypeApplicationTerm{
                                                                                 body = Term{
-                                                                                  `project` = Projection{
+                                                                                  project = Projection{
                                                                                     typeName = Name{"hydra.core.coders.Coder"},
                                                                                     fieldName = Name{"decode"}}},
-                                                                                `type` = Type{
+                                                                                type = Type{
                                                                                   variable = Name{"t0"}}}},
-                                                                            `type` = Type{
+                                                                            type = Type{
                                                                               variable = Name{"t0"}}}},
                                                                         argument = Term{
                                                                           variable = Name{"coder"}}}},
@@ -3527,7 +3526,7 @@ term allTests =
                                                                   variable = Name{"v1"}}}}}}}]}},
                                                 argument = Term{
                                                   variable = Name{"dir"}}}}}}}}}}}}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
                         typeLambda = TypeLambda{
                           parameter = Name{"t0"},
@@ -3562,10 +3561,10 @@ term allTests =
                                           body = Term{
                                             application = Application{
                                               function = Term{
-                                                `cases` = CaseStatement{
+                                                cases = CaseStatement{
                                                   typeName = Name{"hydra.core.coders.CoderDirection"},
                                                   default = none,
-                                                  `cases` = [
+                                                  cases = [
                                                     CaseAlternative{
                                                       name = Name{"encode"},
                                                       handler = Term{
@@ -3583,12 +3582,12 @@ term allTests =
                                                                           body = Term{
                                                                             typeApplication = TypeApplicationTerm{
                                                                               body = Term{
-                                                                                `project` = Projection{
+                                                                                project = Projection{
                                                                                   typeName = Name{"hydra.core.coders.Coder"},
                                                                                   fieldName = Name{"encode"}}},
-                                                                              `type` = Type{
+                                                                              type = Type{
                                                                                 variable = Name{"t0"}}}},
-                                                                          `type` = Type{
+                                                                          type = Type{
                                                                             variable = Name{"t0"}}}},
                                                                       argument = Term{
                                                                         variable = Name{"coder"}}}},
@@ -3613,12 +3612,12 @@ term allTests =
                                                                           body = Term{
                                                                             typeApplication = TypeApplicationTerm{
                                                                               body = Term{
-                                                                                `project` = Projection{
+                                                                                project = Projection{
                                                                                   typeName = Name{"hydra.core.coders.Coder"},
                                                                                   fieldName = Name{"decode"}}},
-                                                                              `type` = Type{
+                                                                              type = Type{
                                                                                 variable = Name{"t0"}}}},
-                                                                          `type` = Type{
+                                                                          type = Type{
                                                                             variable = Name{"t0"}}}},
                                                                       argument = Term{
                                                                         variable = Name{"coder"}}}},
@@ -3635,9 +3634,9 @@ term allTests =
             name = "applied projection",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "ETA ERROR: " "failed")
-                      (λresult.`term` result)
+                actual = λ_. eithers.either
+                      (λe. concat2 "ETA ERROR: " "failed")
+                      (λresult. `term` result)
                       (etaExpandTypedTerm
                         testContext
                         testGraph
@@ -3650,18 +3649,18 @@ term allTests =
                                     body = Term{
                                       typeApplication = TypeApplicationTerm{
                                         body = Term{
-                                          `project` = Projection{
+                                          project = Projection{
                                             typeName = testTypeTripleName,
                                             fieldName = Name{"third"}}},
-                                        `type` = Type{
+                                        type = Type{
                                           literal = LiteralType{
                                             integer = IntegerType{
                                               `int32`}}}}},
-                                    `type` = Type{
+                                    type = Type{
                                       literal = LiteralType{
                                         integer = IntegerType{
                                           `int32`}}}}},
-                                `type` = Type{
+                                type = Type{
                                   function = FunctionType{
                                     domain = Type{
                                       literal = LiteralType{
@@ -3670,14 +3669,14 @@ term allTests =
                                       literal = LiteralType{
                                         `string`}}}}}},
                             argument = Term{
-                              `record` = Record{
+                              record = Record{
                                 typeName = testTypeTripleName,
                                 fields = [
-                                  Field{name = Name{"first"}, `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}}},
-                                  Field{name = Name{"second"}, `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 137:int32}}}},
+                                  Field{name = Name{"first"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}},
+                                  Field{name = Name{"second"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 137:int32}}}},
                                   Field{
                                     name = Name{"third"},
-                                    `term` = Term{
+                                    term = Term{
                                       lambda = Lambda{
                                         parameter = Name{"s"},
                                         domain = none,
@@ -3686,7 +3685,7 @@ term allTests =
                                             function = Term{
                                               variable = Name{"hydra.core.lib.strings.toLower"}},
                                             argument = Term{variable = Name{"s"}}}}}}}]}}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
                         application = Application{
                           function = Term{
@@ -3696,18 +3695,18 @@ term allTests =
                                   body = Term{
                                     typeApplication = TypeApplicationTerm{
                                       body = Term{
-                                        `project` = Projection{
+                                        project = Projection{
                                           typeName = testTypeTripleName,
                                           fieldName = Name{"third"}}},
-                                      `type` = Type{
+                                      type = Type{
                                         literal = LiteralType{
                                           integer = IntegerType{
                                             `int32`}}}}},
-                                  `type` = Type{
+                                  type = Type{
                                     literal = LiteralType{
                                       integer = IntegerType{
                                         `int32`}}}}},
-                              `type` = Type{
+                              type = Type{
                                 function = FunctionType{
                                   domain = Type{
                                     literal = LiteralType{
@@ -3716,14 +3715,14 @@ term allTests =
                                     literal = LiteralType{
                                       `string`}}}}}},
                           argument = Term{
-                            `record` = Record{
+                            record = Record{
                               typeName = testTypeTripleName,
                               fields = [
-                                Field{name = Name{"first"}, `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}}},
-                                Field{name = Name{"second"}, `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 137:int32}}}},
+                                Field{name = Name{"first"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}},
+                                Field{name = Name{"second"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 137:int32}}}},
                                 Field{
                                   name = Name{"third"},
-                                  `term` = Term{
+                                  term = Term{
                                     lambda = Lambda{
                                       parameter = Name{"s"},
                                       domain = none,
@@ -3735,4 +3734,4 @@ term allTests =
             description = none,
             tags = [],
             provisions = []}]}],
-    `cases` = []}
+    cases = []}

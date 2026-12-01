@@ -25,19 +25,19 @@ term allTests =
         name = "subtermStep round-trip",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "annotatedAnnotation",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtermStep s)
+                        (λs. paths.subtermStep s)
                         (paths.parseSubtermStep
                           (paths.subtermStep
                             SubtermStep{annotatedAnnotation}))),
-                expected = λ`_`.paths.subtermStep
+                expected = λ_. paths.subtermStep
                       SubtermStep{annotatedAnnotation}}},
             description = none,
             tags = [],
@@ -46,14 +46,14 @@ term allTests =
             name = "annotatedBody",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtermStep s)
+                        (λs. paths.subtermStep s)
                         (paths.parseSubtermStep
                           (paths.subtermStep
                             SubtermStep{annotatedBody}))),
-                expected = λ`_`.paths.subtermStep
+                expected = λ_. paths.subtermStep
                       SubtermStep{annotatedBody}}},
             description = none,
             tags = [],
@@ -62,14 +62,14 @@ term allTests =
             name = "applicationArgument",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtermStep s)
+                        (λs. paths.subtermStep s)
                         (paths.parseSubtermStep
                           (paths.subtermStep
                             SubtermStep{applicationArgument}))),
-                expected = λ`_`.paths.subtermStep
+                expected = λ_. paths.subtermStep
                       SubtermStep{applicationArgument}}},
             description = none,
             tags = [],
@@ -78,14 +78,14 @@ term allTests =
             name = "applicationFunction",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtermStep s)
+                        (λs. paths.subtermStep s)
                         (paths.parseSubtermStep
                           (paths.subtermStep
                             SubtermStep{applicationFunction}))),
-                expected = λ`_`.paths.subtermStep
+                expected = λ_. paths.subtermStep
                       SubtermStep{applicationFunction}}},
             description = none,
             tags = [],
@@ -94,14 +94,14 @@ term allTests =
             name = "casesCase (named)",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtermStep s)
+                        (λs. paths.subtermStep s)
                         (paths.parseSubtermStep
                           (paths.subtermStep
                             SubtermStep{casesCase = Name{"foo"}}))),
-                expected = λ`_`.paths.subtermStep
+                expected = λ_. paths.subtermStep
                       SubtermStep{
                         casesCase = Name{"foo"}}}},
             description = none,
@@ -111,14 +111,14 @@ term allTests =
             name = "casesDefault",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtermStep s)
+                        (λs. paths.subtermStep s)
                         (paths.parseSubtermStep
                           (paths.subtermStep
                             SubtermStep{casesDefault}))),
-                expected = λ`_`.paths.subtermStep
+                expected = λ_. paths.subtermStep
                       SubtermStep{casesDefault}}},
             description = none,
             tags = [],
@@ -127,14 +127,14 @@ term allTests =
             name = "eitherLeft",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtermStep s)
+                        (λs. paths.subtermStep s)
                         (paths.parseSubtermStep
                           (paths.subtermStep
                             SubtermStep{eitherLeft}))),
-                expected = λ`_`.paths.subtermStep
+                expected = λ_. paths.subtermStep
                       SubtermStep{eitherLeft}}},
             description = none,
             tags = [],
@@ -143,14 +143,14 @@ term allTests =
             name = "eitherRight",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtermStep s)
+                        (λs. paths.subtermStep s)
                         (paths.parseSubtermStep
                           (paths.subtermStep
                             SubtermStep{eitherRight}))),
-                expected = λ`_`.paths.subtermStep
+                expected = λ_. paths.subtermStep
                       SubtermStep{eitherRight}}},
             description = none,
             tags = [],
@@ -159,15 +159,15 @@ term allTests =
             name = "injectField (named)",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtermStep s)
+                        (λs. paths.subtermStep s)
                         (paths.parseSubtermStep
                           (paths.subtermStep
                             SubtermStep{
                               injectField = Name{"bar"}}))),
-                expected = λ`_`.paths.subtermStep
+                expected = λ_. paths.subtermStep
                       SubtermStep{
                         injectField = Name{"bar"}}}},
             description = none,
@@ -177,14 +177,14 @@ term allTests =
             name = "lambdaBody",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtermStep s)
+                        (λs. paths.subtermStep s)
                         (paths.parseSubtermStep
                           (paths.subtermStep
                             SubtermStep{lambdaBody}))),
-                expected = λ`_`.paths.subtermStep
+                expected = λ_. paths.subtermStep
                       SubtermStep{lambdaBody}}},
             description = none,
             tags = [],
@@ -193,16 +193,15 @@ term allTests =
             name = "letBinding (named)",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtermStep s)
+                        (λs. paths.subtermStep s)
                         (paths.parseSubtermStep
                           (paths.subtermStep
                             SubtermStep{letBinding = Name{"x"}}))),
-                expected = λ`_`.paths.subtermStep
-                      SubtermStep{
-                        letBinding = Name{"x"}}}},
+                expected = λ_. paths.subtermStep
+                      SubtermStep{letBinding = Name{"x"}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -210,13 +209,13 @@ term allTests =
             name = "letBody",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtermStep s)
+                        (λs. paths.subtermStep s)
                         (paths.parseSubtermStep
                           (paths.subtermStep SubtermStep{letBody}))),
-                expected = λ`_`.paths.subtermStep SubtermStep{letBody}}},
+                expected = λ_. paths.subtermStep SubtermStep{letBody}}},
             description = none,
             tags = [],
             provisions = []},
@@ -224,14 +223,14 @@ term allTests =
             name = "listElement (indexed)",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtermStep s)
+                        (λs. paths.subtermStep s)
                         (paths.parseSubtermStep
                           (paths.subtermStep
                             SubtermStep{listElement = 3:int32}))),
-                expected = λ`_`.paths.subtermStep
+                expected = λ_. paths.subtermStep
                       SubtermStep{
                         listElement = 3:int32}}},
             description = none,
@@ -241,14 +240,14 @@ term allTests =
             name = "mapEntry (indexed)",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtermStep s)
+                        (λs. paths.subtermStep s)
                         (paths.parseSubtermStep
                           (paths.subtermStep
                             SubtermStep{mapEntry = 0:int32}))),
-                expected = λ`_`.paths.subtermStep
+                expected = λ_. paths.subtermStep
                       SubtermStep{mapEntry = 0:int32}}},
             description = none,
             tags = [],
@@ -257,14 +256,14 @@ term allTests =
             name = "optionalGiven",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtermStep s)
+                        (λs. paths.subtermStep s)
                         (paths.parseSubtermStep
                           (paths.subtermStep
                             SubtermStep{optionalGiven}))),
-                expected = λ`_`.paths.subtermStep
+                expected = λ_. paths.subtermStep
                       SubtermStep{optionalGiven}}},
             description = none,
             tags = [],
@@ -273,13 +272,13 @@ term allTests =
             name = "pairFirst",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtermStep s)
+                        (λs. paths.subtermStep s)
                         (paths.parseSubtermStep
                           (paths.subtermStep SubtermStep{pairFirst}))),
-                expected = λ`_`.paths.subtermStep SubtermStep{pairFirst}}},
+                expected = λ_. paths.subtermStep SubtermStep{pairFirst}}},
             description = none,
             tags = [],
             provisions = []},
@@ -287,14 +286,14 @@ term allTests =
             name = "pairSecond",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtermStep s)
+                        (λs. paths.subtermStep s)
                         (paths.parseSubtermStep
                           (paths.subtermStep
                             SubtermStep{pairSecond}))),
-                expected = λ`_`.paths.subtermStep
+                expected = λ_. paths.subtermStep
                       SubtermStep{pairSecond}}},
             description = none,
             tags = [],
@@ -303,15 +302,15 @@ term allTests =
             name = "recordField (named)",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtermStep s)
+                        (λs. paths.subtermStep s)
                         (paths.parseSubtermStep
                           (paths.subtermStep
                             SubtermStep{
                               recordField = Name{"field"}}))),
-                expected = λ`_`.paths.subtermStep
+                expected = λ_. paths.subtermStep
                       SubtermStep{
                         recordField = Name{"field"}}}},
             description = none,
@@ -321,16 +320,15 @@ term allTests =
             name = "setElement (indexed)",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtermStep s)
+                        (λs. paths.subtermStep s)
                         (paths.parseSubtermStep
                           (paths.subtermStep
                             SubtermStep{setElement = 2:int32}))),
-                expected = λ`_`.paths.subtermStep
-                      SubtermStep{
-                        setElement = 2:int32}}},
+                expected = λ_. paths.subtermStep
+                      SubtermStep{setElement = 2:int32}}},
             description = none,
             tags = [],
             provisions = []},
@@ -338,14 +336,14 @@ term allTests =
             name = "typeApplicationBody",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtermStep s)
+                        (λs. paths.subtermStep s)
                         (paths.parseSubtermStep
                           (paths.subtermStep
                             SubtermStep{typeApplicationBody}))),
-                expected = λ`_`.paths.subtermStep
+                expected = λ_. paths.subtermStep
                       SubtermStep{typeApplicationBody}}},
             description = none,
             tags = [],
@@ -354,14 +352,14 @@ term allTests =
             name = "typeLambdaBody",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtermStep s)
+                        (λs. paths.subtermStep s)
                         (paths.parseSubtermStep
                           (paths.subtermStep
                             SubtermStep{typeLambdaBody}))),
-                expected = λ`_`.paths.subtermStep
+                expected = λ_. paths.subtermStep
                       SubtermStep{typeLambdaBody}}},
             description = none,
             tags = [],
@@ -370,13 +368,13 @@ term allTests =
             name = "wrapBody",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtermStep s)
+                        (λs. paths.subtermStep s)
                         (paths.parseSubtermStep
                           (paths.subtermStep SubtermStep{wrapBody}))),
-                expected = λ`_`.paths.subtermStep SubtermStep{wrapBody}}},
+                expected = λ_. paths.subtermStep SubtermStep{wrapBody}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -384,19 +382,19 @@ term allTests =
         name = "subtypeStep round-trip",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "annotatedBody",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtypeStep s)
+                        (λs. paths.subtypeStep s)
                         (paths.parseSubtypeStep
                           (paths.subtypeStep
                             SubtypeStep{annotatedBody}))),
-                expected = λ`_`.paths.subtypeStep
+                expected = λ_. paths.subtypeStep
                       SubtypeStep{annotatedBody}}},
             description = none,
             tags = [],
@@ -405,14 +403,14 @@ term allTests =
             name = "applicationArgument",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtypeStep s)
+                        (λs. paths.subtypeStep s)
                         (paths.parseSubtypeStep
                           (paths.subtypeStep
                             SubtypeStep{applicationArgument}))),
-                expected = λ`_`.paths.subtypeStep
+                expected = λ_. paths.subtypeStep
                       SubtypeStep{applicationArgument}}},
             description = none,
             tags = [],
@@ -421,14 +419,14 @@ term allTests =
             name = "applicationFunction",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtypeStep s)
+                        (λs. paths.subtypeStep s)
                         (paths.parseSubtypeStep
                           (paths.subtypeStep
                             SubtypeStep{applicationFunction}))),
-                expected = λ`_`.paths.subtypeStep
+                expected = λ_. paths.subtypeStep
                       SubtypeStep{applicationFunction}}},
             description = none,
             tags = [],
@@ -437,14 +435,14 @@ term allTests =
             name = "effectValue",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtypeStep s)
+                        (λs. paths.subtypeStep s)
                         (paths.parseSubtypeStep
                           (paths.subtypeStep
                             SubtypeStep{effectValue}))),
-                expected = λ`_`.paths.subtypeStep
+                expected = λ_. paths.subtypeStep
                       SubtypeStep{effectValue}}},
             description = none,
             tags = [],
@@ -453,14 +451,14 @@ term allTests =
             name = "eitherLeft",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtypeStep s)
+                        (λs. paths.subtypeStep s)
                         (paths.parseSubtypeStep
                           (paths.subtypeStep
                             SubtypeStep{eitherLeft}))),
-                expected = λ`_`.paths.subtypeStep
+                expected = λ_. paths.subtypeStep
                       SubtypeStep{eitherLeft}}},
             description = none,
             tags = [],
@@ -469,14 +467,14 @@ term allTests =
             name = "eitherRight",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtypeStep s)
+                        (λs. paths.subtypeStep s)
                         (paths.parseSubtypeStep
                           (paths.subtypeStep
                             SubtypeStep{eitherRight}))),
-                expected = λ`_`.paths.subtypeStep
+                expected = λ_. paths.subtypeStep
                       SubtypeStep{eitherRight}}},
             description = none,
             tags = [],
@@ -485,14 +483,14 @@ term allTests =
             name = "forallBody",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtypeStep s)
+                        (λs. paths.subtypeStep s)
                         (paths.parseSubtypeStep
                           (paths.subtypeStep
                             SubtypeStep{forallBody}))),
-                expected = λ`_`.paths.subtypeStep
+                expected = λ_. paths.subtypeStep
                       SubtypeStep{forallBody}}},
             description = none,
             tags = [],
@@ -501,14 +499,14 @@ term allTests =
             name = "functionCodomain",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtypeStep s)
+                        (λs. paths.subtypeStep s)
                         (paths.parseSubtypeStep
                           (paths.subtypeStep
                             SubtypeStep{functionCodomain}))),
-                expected = λ`_`.paths.subtypeStep
+                expected = λ_. paths.subtypeStep
                       SubtypeStep{functionCodomain}}},
             description = none,
             tags = [],
@@ -517,14 +515,14 @@ term allTests =
             name = "functionDomain",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtypeStep s)
+                        (λs. paths.subtypeStep s)
                         (paths.parseSubtypeStep
                           (paths.subtypeStep
                             SubtypeStep{functionDomain}))),
-                expected = λ`_`.paths.subtypeStep
+                expected = λ_. paths.subtypeStep
                       SubtypeStep{functionDomain}}},
             description = none,
             tags = [],
@@ -533,14 +531,14 @@ term allTests =
             name = "listElement",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtypeStep s)
+                        (λs. paths.subtypeStep s)
                         (paths.parseSubtypeStep
                           (paths.subtypeStep
                             SubtypeStep{listElement}))),
-                expected = λ`_`.paths.subtypeStep
+                expected = λ_. paths.subtypeStep
                       SubtypeStep{listElement}}},
             description = none,
             tags = [],
@@ -549,13 +547,13 @@ term allTests =
             name = "mapKeys",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtypeStep s)
+                        (λs. paths.subtypeStep s)
                         (paths.parseSubtypeStep
                           (paths.subtypeStep SubtypeStep{mapKeys}))),
-                expected = λ`_`.paths.subtypeStep SubtypeStep{mapKeys}}},
+                expected = λ_. paths.subtypeStep SubtypeStep{mapKeys}}},
             description = none,
             tags = [],
             provisions = []},
@@ -563,13 +561,13 @@ term allTests =
             name = "mapValues",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtypeStep s)
+                        (λs. paths.subtypeStep s)
                         (paths.parseSubtypeStep
                           (paths.subtypeStep SubtypeStep{mapValues}))),
-                expected = λ`_`.paths.subtypeStep SubtypeStep{mapValues}}},
+                expected = λ_. paths.subtypeStep SubtypeStep{mapValues}}},
             description = none,
             tags = [],
             provisions = []},
@@ -577,14 +575,14 @@ term allTests =
             name = "optionalElement",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtypeStep s)
+                        (λs. paths.subtypeStep s)
                         (paths.parseSubtypeStep
                           (paths.subtypeStep
                             SubtypeStep{optionalElement}))),
-                expected = λ`_`.paths.subtypeStep
+                expected = λ_. paths.subtypeStep
                       SubtypeStep{optionalElement}}},
             description = none,
             tags = [],
@@ -593,13 +591,13 @@ term allTests =
             name = "pairFirst",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtypeStep s)
+                        (λs. paths.subtypeStep s)
                         (paths.parseSubtypeStep
                           (paths.subtypeStep SubtypeStep{pairFirst}))),
-                expected = λ`_`.paths.subtypeStep SubtypeStep{pairFirst}}},
+                expected = λ_. paths.subtypeStep SubtypeStep{pairFirst}}},
             description = none,
             tags = [],
             provisions = []},
@@ -607,14 +605,14 @@ term allTests =
             name = "pairSecond",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtypeStep s)
+                        (λs. paths.subtypeStep s)
                         (paths.parseSubtypeStep
                           (paths.subtypeStep
                             SubtypeStep{pairSecond}))),
-                expected = λ`_`.paths.subtypeStep
+                expected = λ_. paths.subtypeStep
                       SubtypeStep{pairSecond}}},
             description = none,
             tags = [],
@@ -623,15 +621,15 @@ term allTests =
             name = "recordField (named)",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtypeStep s)
+                        (λs. paths.subtypeStep s)
                         (paths.parseSubtypeStep
                           (paths.subtypeStep
                             SubtypeStep{
                               recordField = Name{"field"}}))),
-                expected = λ`_`.paths.subtypeStep
+                expected = λ_. paths.subtypeStep
                       SubtypeStep{
                         recordField = Name{"field"}}}},
             description = none,
@@ -641,14 +639,14 @@ term allTests =
             name = "setElement",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtypeStep s)
+                        (λs. paths.subtypeStep s)
                         (paths.parseSubtypeStep
                           (paths.subtypeStep
                             SubtypeStep{setElement}))),
-                expected = λ`_`.paths.subtypeStep
+                expected = λ_. paths.subtypeStep
                       SubtypeStep{setElement}}},
             description = none,
             tags = [],
@@ -657,15 +655,15 @@ term allTests =
             name = "unionField (named)",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtypeStep s)
+                        (λs. paths.subtypeStep s)
                         (paths.parseSubtypeStep
                           (paths.subtypeStep
                             SubtypeStep{
                               unionField = Name{"variant"}}))),
-                expected = λ`_`.paths.subtypeStep
+                expected = λ_. paths.subtypeStep
                       SubtypeStep{
                         unionField = Name{"variant"}}}},
             description = none,
@@ -675,13 +673,13 @@ term allTests =
             name = "wrapBody",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<parse failed>>"
                       (optionals.map
-                        (λs.paths.subtypeStep s)
+                        (λs. paths.subtypeStep s)
                         (paths.parseSubtypeStep
                           (paths.subtypeStep SubtypeStep{wrapBody}))),
-                expected = λ`_`.paths.subtypeStep SubtypeStep{wrapBody}}},
+                expected = λ_. paths.subtypeStep SubtypeStep{wrapBody}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -689,18 +687,18 @@ term allTests =
         name = "path erasure (TermGraph : TypeGraph)",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "listElement -> listElement",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<no type-side position>>"
                       (optionals.map
-                        (λsp.paths.subtypePath sp)
+                        (λsp. paths.subtypePath sp)
                         (eraseSubtermPath
                           SubtermPath{[SubtermStep{listElement = 0:int32}]})),
-                expected = λ`_`."listElement"}},
+                expected = λ_. "listElement"}},
             description = none,
             tags = [],
             provisions = []},
@@ -708,13 +706,13 @@ term allTests =
             name = "setElement -> setElement",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<no type-side position>>"
                       (optionals.map
-                        (λsp.paths.subtypePath sp)
+                        (λsp. paths.subtypePath sp)
                         (eraseSubtermPath
                           SubtermPath{[SubtermStep{setElement = 0:int32}]})),
-                expected = λ`_`."setElement"}},
+                expected = λ_. "setElement"}},
             description = none,
             tags = [],
             provisions = []},
@@ -722,13 +720,13 @@ term allTests =
             name = "optionalGiven -> optionalElement",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<no type-side position>>"
                       (optionals.map
-                        (λsp.paths.subtypePath sp)
+                        (λsp. paths.subtypePath sp)
                         (eraseSubtermPath
                           SubtermPath{[SubtermStep{optionalGiven}]})),
-                expected = λ`_`."optionalElement"}},
+                expected = λ_. "optionalElement"}},
             description = none,
             tags = [],
             provisions = []},
@@ -736,13 +734,13 @@ term allTests =
             name = "injectField -> unionField (name preserved)",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<no type-side position>>"
                       (optionals.map
-                        (λsp.paths.subtypePath sp)
+                        (λsp. paths.subtypePath sp)
                         (eraseSubtermPath
                           SubtermPath{[SubtermStep{injectField = Name{"left"}}]})),
-                expected = λ`_`."unionField:left"}},
+                expected = λ_. "unionField:left"}},
             description = none,
             tags = [],
             provisions = []},
@@ -750,13 +748,13 @@ term allTests =
             name = "recordField -> recordField (name preserved)",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<no type-side position>>"
                       (optionals.map
-                        (λsp.paths.subtypePath sp)
+                        (λsp. paths.subtypePath sp)
                         (eraseSubtermPath
                           SubtermPath{[SubtermStep{recordField = Name{"age"}}]})),
-                expected = λ`_`."recordField:age"}},
+                expected = λ_. "recordField:age"}},
             description = none,
             tags = [],
             provisions = []},
@@ -764,13 +762,13 @@ term allTests =
             name = "mapEntry . pairFirst -> mapKeys",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<no type-side position>>"
                       (optionals.map
-                        (λsp.paths.subtypePath sp)
+                        (λsp. paths.subtypePath sp)
                         (eraseSubtermPath
                           SubtermPath{[SubtermStep{mapEntry = 2:int32}, SubtermStep{pairFirst}]})),
-                expected = λ`_`."mapKeys"}},
+                expected = λ_. "mapKeys"}},
             description = none,
             tags = [],
             provisions = []},
@@ -778,13 +776,13 @@ term allTests =
             name = "mapEntry . pairSecond -> mapValues",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<no type-side position>>"
                       (optionals.map
-                        (λsp.paths.subtypePath sp)
+                        (λsp. paths.subtypePath sp)
                         (eraseSubtermPath
                           SubtermPath{[SubtermStep{mapEntry = 2:int32}, SubtermStep{pairSecond}]})),
-                expected = λ`_`."mapValues"}},
+                expected = λ_. "mapValues"}},
             description = none,
             tags = [],
             provisions = []},
@@ -792,13 +790,13 @@ term allTests =
             name = "nested: listElement . recordField -> listElement . recordField (name preserved)",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<no type-side position>>"
                       (optionals.map
-                        (λsp.paths.subtypePath sp)
+                        (λsp. paths.subtypePath sp)
                         (eraseSubtermPath
                           SubtermPath{[SubtermStep{listElement = 0:int32}, SubtermStep{recordField = Name{"x"}}]})),
-                expected = λ`_`."listElement/recordField:x"}},
+                expected = λ_. "listElement/recordField:x"}},
             description = none,
             tags = [],
             provisions = []},
@@ -806,13 +804,13 @@ term allTests =
             name = "lambdaBody -> (none)",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<no type-side position>>"
                       (optionals.map
-                        (λsp.paths.subtypePath sp)
+                        (λsp. paths.subtypePath sp)
                         (eraseSubtermPath
                           SubtermPath{[SubtermStep{lambdaBody}]})),
-                expected = λ`_`."<<no type-side position>>"}},
+                expected = λ_. "<<no type-side position>>"}},
             description = none,
             tags = [],
             provisions = []},
@@ -820,13 +818,13 @@ term allTests =
             name = "applicationFunction -> (none)",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<no type-side position>>"
                       (optionals.map
-                        (λsp.paths.subtypePath sp)
+                        (λsp. paths.subtypePath sp)
                         (eraseSubtermPath
                           SubtermPath{[SubtermStep{applicationFunction}]})),
-                expected = λ`_`."<<no type-side position>>"}},
+                expected = λ_. "<<no type-side position>>"}},
             description = none,
             tags = [],
             provisions = []},
@@ -834,13 +832,13 @@ term allTests =
             name = "mapEntry (unprojected) -> (none)",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.optionals.withDefault
+                actual = λ_. optionals.withDefault
                       "<<no type-side position>>"
                       (optionals.map
-                        (λsp.paths.subtypePath sp)
+                        (λsp. paths.subtypePath sp)
                         (eraseSubtermPath
                           SubtermPath{[SubtermStep{mapEntry = 0:int32}]})),
-                expected = λ`_`."<<no type-side position>>"}},
+                expected = λ_. "<<no type-side position>>"}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -848,14 +846,14 @@ term allTests =
         name = "synthesizeType on elaborated empty leaves",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "none<float64>",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.error e)
-                      (λty.`type` ty)
+                actual = λ_. eithers.either
+                      (λe. error e)
+                      (λty. `type` ty)
                       (synthesizeType
                         Graph{
                           boundTerms = maps.fromList [],
@@ -874,14 +872,14 @@ term allTests =
                         Term{
                           typeApplication = TypeApplicationTerm{
                             body = Term{
-                              `optional` = none},
-                            `type` = Type{
+                              optional = none},
+                            type = Type{
                               literal = LiteralType{
                                 float = FloatType{
                                   `float64`}}}}}),
-                expected = λ`_`.`type`
+                expected = λ_. `type`
                       Type{
-                        `optional` = Type{
+                        optional = Type{
                           literal = LiteralType{
                             float = FloatType{
                               `float64`}}}}}},
@@ -892,9 +890,9 @@ term allTests =
             name = "[]<string>",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.error e)
-                      (λty.`type` ty)
+                actual = λ_. eithers.either
+                      (λe. error e)
+                      (λty. `type` ty)
                       (synthesizeType
                         Graph{
                           boundTerms = maps.fromList [],
@@ -913,13 +911,13 @@ term allTests =
                         Term{
                           typeApplication = TypeApplicationTerm{
                             body = Term{
-                              `list` = []},
-                            `type` = Type{
+                              list = []},
+                            type = Type{
                               literal = LiteralType{
                                 `string`}}}}),
-                expected = λ`_`.`type`
+                expected = λ_. `type`
                       Type{
-                        `list` = Type{
+                        list = Type{
                           literal = LiteralType{
                             `string`}}}}},
             description = none,
@@ -929,9 +927,9 @@ term allTests =
             name = "empty set<int32>",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.error e)
-                      (λty.`type` ty)
+                actual = λ_. eithers.either
+                      (λe. error e)
+                      (λty. `type` ty)
                       (synthesizeType
                         Graph{
                           boundTerms = maps.fromList [],
@@ -950,14 +948,14 @@ term allTests =
                         Term{
                           typeApplication = TypeApplicationTerm{
                             body = Term{
-                              `set` = sets.empty},
-                            `type` = Type{
+                              set = sets.empty},
+                            type = Type{
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}}}}),
-                expected = λ`_`.`type`
+                expected = λ_. `type`
                       Type{
-                        `set` = Type{
+                        set = Type{
                           literal = LiteralType{
                             integer = IntegerType{
                               `int32`}}}}}},
@@ -968,9 +966,9 @@ term allTests =
             name = "empty map<string><int32>",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.error e)
-                      (λty.`type` ty)
+                actual = λ_. eithers.either
+                      (λe. error e)
+                      (λty. `type` ty)
                       (synthesizeType
                         Graph{
                           boundTerms = maps.fromList [],
@@ -991,17 +989,17 @@ term allTests =
                             body = Term{
                               typeApplication = TypeApplicationTerm{
                                 body = Term{
-                                  `map` = maps.empty},
-                                `type` = Type{
+                                  map = maps.empty},
+                                type = Type{
                                   literal = LiteralType{
                                     `string`}}}},
-                            `type` = Type{
+                            type = Type{
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}}}}),
-                expected = λ`_`.`type`
+                expected = λ_. `type`
                       Type{
-                        `map` = MapType{
+                        map = MapType{
                           keys = Type{
                             literal = LiteralType{
                               `string`}},
@@ -1016,9 +1014,9 @@ term allTests =
             name = "left(1)<int32><string>",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.error e)
-                      (λty.`type` ty)
+                actual = λ_. eithers.either
+                      (λe. error e)
+                      (λty. `type` ty)
                       (synthesizeType
                         Graph{
                           boundTerms = maps.fromList [],
@@ -1039,25 +1037,25 @@ term allTests =
                             body = Term{
                               typeApplication = TypeApplicationTerm{
                                 body = Term{
-                                  `either` = left(Term{
+                                  either = left(Term{
                                       literal = Literal{
                                         integer = IntegerValue{
-                                          `int32` = 1:int32}}})},
-                                `type` = Type{
+                                          int32 = 1:int32}}})},
+                                type = Type{
                                   literal = LiteralType{
                                     integer = IntegerType{
                                       `int32`}}}}},
-                            `type` = Type{
+                            type = Type{
                               literal = LiteralType{
                                 `string`}}}}),
-                expected = λ`_`.`type`
+                expected = λ_. `type`
                       Type{
-                        `either` = EitherType{
-                          `left` = Type{
+                        either = EitherType{
+                          left = Type{
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}},
-                          `right` = Type{
+                          right = Type{
                             literal = LiteralType{
                               `string`}}}}}},
             description = none,
@@ -1067,9 +1065,9 @@ term allTests =
             name = "right(1.5)<string><float64>",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.error e)
-                      (λty.`type` ty)
+                actual = λ_. eithers.either
+                      (λe. error e)
+                      (λty. `type` ty)
                       (synthesizeType
                         Graph{
                           boundTerms = maps.fromList [],
@@ -1090,24 +1088,24 @@ term allTests =
                             body = Term{
                               typeApplication = TypeApplicationTerm{
                                 body = Term{
-                                  `either` = right(Term{
+                                  either = right(Term{
                                       literal = Literal{
                                         float = FloatValue{
-                                          `float64` = 1.5:float64}}})},
-                                `type` = Type{
+                                          float64 = 1.5:float64}}})},
+                                type = Type{
                                   literal = LiteralType{
                                     `string`}}}},
-                            `type` = Type{
+                            type = Type{
                               literal = LiteralType{
                                 float = FloatType{
                                   `float64`}}}}}),
-                expected = λ`_`.`type`
+                expected = λ_. `type`
                       Type{
-                        `either` = EitherType{
-                          `left` = Type{
+                        either = EitherType{
+                          left = Type{
                             literal = LiteralType{
                               `string`}},
-                          `right` = Type{
+                          right = Type{
                             literal = LiteralType{
                               float = FloatType{
                                 `float64`}}}}}}},
@@ -1118,9 +1116,9 @@ term allTests =
             name = "left(1)<r><int32> (no capture)",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.error e)
-                      (λty.`type` ty)
+                actual = λ_. eithers.either
+                      (λe. error e)
+                      (λty. `type` ty)
                       (synthesizeType
                         Graph{
                           boundTerms = maps.fromList [],
@@ -1141,22 +1139,22 @@ term allTests =
                             body = Term{
                               typeApplication = TypeApplicationTerm{
                                 body = Term{
-                                  `either` = left(Term{
+                                  either = left(Term{
                                       literal = Literal{
                                         integer = IntegerValue{
-                                          `int32` = 1:int32}}})},
-                                `type` = Type{
+                                          int32 = 1:int32}}})},
+                                type = Type{
                                   variable = Name{"r"}}}},
-                            `type` = Type{
+                            type = Type{
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}}}}),
-                expected = λ`_`.`type`
+                expected = λ_. `type`
                       Type{
-                        `either` = EitherType{
-                          `left` = Type{
+                        either = EitherType{
+                          left = Type{
                             variable = Name{"r"}},
-                          `right` = Type{
+                          right = Type{
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}}}}},
@@ -1167,9 +1165,9 @@ term allTests =
             name = "bare none: its polymorphic type",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.error e)
-                      (λty.`type` ty)
+                actual = λ_. eithers.either
+                      (λe. error e)
+                      (λty. `type` ty)
                       (synthesizeType
                         Graph{
                           boundTerms = maps.fromList [],
@@ -1185,13 +1183,13 @@ term allTests =
                         Name{"x"}
                         none
                         SubtermPath{[]}
-                        Term{`optional` = none}),
-                expected = λ`_`.`type`
+                        Term{optional = none}),
+                expected = λ_. `type`
                       Type{
-                        `forall` = ForallType{
+                        forall = ForallType{
                           parameter = Name{"t"},
                           body = Type{
-                            `optional` = Type{
+                            optional = Type{
                               variable = Name{"t"}}}}}}},
             description = none,
             tags = [],
@@ -1200,9 +1198,9 @@ term allTests =
             name = "partial map<string>: forall over the value type",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.error e)
-                      (λty.`type` ty)
+                actual = λ_. eithers.either
+                      (λe. error e)
+                      (λty. `type` ty)
                       (synthesizeType
                         Graph{
                           boundTerms = maps.fromList [],
@@ -1221,16 +1219,16 @@ term allTests =
                         Term{
                           typeApplication = TypeApplicationTerm{
                             body = Term{
-                              `map` = maps.empty},
-                            `type` = Type{
+                              map = maps.empty},
+                            type = Type{
                               literal = LiteralType{
                                 `string`}}}}),
-                expected = λ`_`.`type`
+                expected = λ_. `type`
                       Type{
-                        `forall` = ForallType{
+                        forall = ForallType{
                           parameter = Name{"v"},
                           body = Type{
-                            `map` = MapType{
+                            map = MapType{
                               keys = Type{
                                 literal = LiteralType{
                                   `string`}},
@@ -1243,14 +1241,14 @@ term allTests =
         name = "graphToTermGraph on elaborated absent optionals",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "plain record, optional given",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.error e)
-                      (λ`_`."ok")
+                actual = λ_. eithers.either
+                      (λe. error e)
+                      (λ_. "ok")
                       (graphToTermGraph
                         Graph{
                           boundTerms = maps.fromList
@@ -1258,13 +1256,13 @@ term allTests =
                                 (
                                   Name{"x"},
                                   Term{
-                                    `record` = Record{
+                                    record = Record{
                                       typeName = Name{"example.Span"},
                                       fields = [
-                                        Field{name = Name{"start"}, `term` = Term{literal = Literal{float = FloatValue{`float64` = 1.5:float64}}}},
+                                        Field{name = Name{"start"}, term = Term{literal = Literal{float = FloatValue{float64 = 1.5:float64}}}},
                                         Field{
                                           name = Name{"end"},
-                                          `term` = Term{`optional` = given(Term{literal = Literal{float = FloatValue{`float64` = 2.0:float64}}})}}]}})],
+                                          term = Term{optional = given(Term{literal = Literal{float = FloatValue{float64 = 2.0:float64}}})}}]}})],
                           boundTypes = maps.fromList
                               [
                                 (
@@ -1272,27 +1270,27 @@ term allTests =
                                   TypeScheme{
                                     variables = [],
                                     body = Type{
-                                      `forall` = ForallType{
+                                      forall = ForallType{
                                         parameter = Name{"u"},
                                         body = Type{
-                                          `record` = [
-                                            FieldType{name = Name{"unit"}, `type` = Type{variable = Name{"u"}}},
-                                            FieldType{name = Name{"value"}, `type` = Type{literal = LiteralType{float = FloatType{`float64`}}}},
-                                            FieldType{name = Name{"error"}, `type` = Type{`optional` = Type{literal = LiteralType{float = FloatType{`float64`}}}}}]}}},
+                                          record = [
+                                            FieldType{name = Name{"unit"}, type = Type{variable = Name{"u"}}},
+                                            FieldType{name = Name{"value"}, type = Type{literal = LiteralType{float = FloatType{`float64`}}}},
+                                            FieldType{name = Name{"error"}, type = Type{optional = Type{literal = LiteralType{float = FloatType{`float64`}}}}}]}}},
                                     constraints = maps.empty}),
                                 (
                                   Name{"example.TimeUnit"},
                                   TypeScheme{
                                     variables = [],
                                     body = Type{
-                                      `union` = [FieldType{name = Name{"millisecond"}, `type` = Type{`unit`}}, FieldType{name = Name{"second"}, `type` = Type{`unit`}}]},
+                                      union = [FieldType{name = Name{"millisecond"}, type = Type{`unit`}}, FieldType{name = Name{"second"}, type = Type{`unit`}}]},
                                     constraints = maps.empty}),
                                 (
                                   Name{"example.Duration"},
                                   TypeScheme{
                                     variables = [],
                                     body = Type{
-                                      `wrap` = Type{
+                                      wrap = Type{
                                         application = ApplicationType{
                                           function = Type{
                                             variable = Name{"example.Measurement"}},
@@ -1301,15 +1299,15 @@ term allTests =
                                     constraints = maps.empty}),
                                 (
                                   Name{"example.Offset"},
-                                  TypeScheme{variables = [], body = Type{`wrap` = Type{variable = Name{"example.Duration"}}}, constraints = maps.empty}),
+                                  TypeScheme{variables = [], body = Type{wrap = Type{variable = Name{"example.Duration"}}}, constraints = maps.empty}),
                                 (
                                   Name{"example.Span"},
                                   TypeScheme{
                                     variables = [],
                                     body = Type{
-                                      `record` = [
-                                        FieldType{name = Name{"start"}, `type` = Type{literal = LiteralType{float = FloatType{`float64`}}}},
-                                        FieldType{name = Name{"end"}, `type` = Type{`optional` = Type{literal = LiteralType{float = FloatType{`float64`}}}}}]},
+                                      record = [
+                                        FieldType{name = Name{"start"}, type = Type{literal = LiteralType{float = FloatType{`float64`}}}},
+                                        FieldType{name = Name{"end"}, type = Type{optional = Type{literal = LiteralType{float = FloatType{`float64`}}}}}]},
                                     constraints = maps.empty}),
                                 (Name{"x"}, TypeScheme{variables = [], body = Type{variable = Name{"example.Span"}}, constraints = maps.empty})],
                           classConstraints = maps.empty,
@@ -1318,7 +1316,7 @@ term allTests =
                           primitives = maps.empty,
                           schemaTypes = maps.empty,
                           typeVariables = sets.empty}),
-                expected = λ`_`."ok"}},
+                expected = λ_. "ok"}},
             description = none,
             tags = [],
             provisions = []},
@@ -1326,9 +1324,9 @@ term allTests =
             name = "plain record, optional none",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.error e)
-                      (λ`_`."ok")
+                actual = λ_. eithers.either
+                      (λe. error e)
+                      (λ_. "ok")
                       (graphToTermGraph
                         Graph{
                           boundTerms = maps.fromList
@@ -1336,16 +1334,16 @@ term allTests =
                                 (
                                   Name{"x"},
                                   Term{
-                                    `record` = Record{
+                                    record = Record{
                                       typeName = Name{"example.Span"},
                                       fields = [
-                                        Field{name = Name{"start"}, `term` = Term{literal = Literal{float = FloatValue{`float64` = 1.5:float64}}}},
+                                        Field{name = Name{"start"}, term = Term{literal = Literal{float = FloatValue{float64 = 1.5:float64}}}},
                                         Field{
                                           name = Name{"end"},
-                                          `term` = Term{
+                                          term = Term{
                                             typeApplication = TypeApplicationTerm{
-                                              body = Term{`optional` = none},
-                                              `type` = Type{
+                                              body = Term{optional = none},
+                                              type = Type{
                                                 literal = LiteralType{
                                                   float = FloatType{
                                                     `float64`}}}}}}]}})],
@@ -1356,27 +1354,27 @@ term allTests =
                                   TypeScheme{
                                     variables = [],
                                     body = Type{
-                                      `forall` = ForallType{
+                                      forall = ForallType{
                                         parameter = Name{"u"},
                                         body = Type{
-                                          `record` = [
-                                            FieldType{name = Name{"unit"}, `type` = Type{variable = Name{"u"}}},
-                                            FieldType{name = Name{"value"}, `type` = Type{literal = LiteralType{float = FloatType{`float64`}}}},
-                                            FieldType{name = Name{"error"}, `type` = Type{`optional` = Type{literal = LiteralType{float = FloatType{`float64`}}}}}]}}},
+                                          record = [
+                                            FieldType{name = Name{"unit"}, type = Type{variable = Name{"u"}}},
+                                            FieldType{name = Name{"value"}, type = Type{literal = LiteralType{float = FloatType{`float64`}}}},
+                                            FieldType{name = Name{"error"}, type = Type{optional = Type{literal = LiteralType{float = FloatType{`float64`}}}}}]}}},
                                     constraints = maps.empty}),
                                 (
                                   Name{"example.TimeUnit"},
                                   TypeScheme{
                                     variables = [],
                                     body = Type{
-                                      `union` = [FieldType{name = Name{"millisecond"}, `type` = Type{`unit`}}, FieldType{name = Name{"second"}, `type` = Type{`unit`}}]},
+                                      union = [FieldType{name = Name{"millisecond"}, type = Type{`unit`}}, FieldType{name = Name{"second"}, type = Type{`unit`}}]},
                                     constraints = maps.empty}),
                                 (
                                   Name{"example.Duration"},
                                   TypeScheme{
                                     variables = [],
                                     body = Type{
-                                      `wrap` = Type{
+                                      wrap = Type{
                                         application = ApplicationType{
                                           function = Type{
                                             variable = Name{"example.Measurement"}},
@@ -1385,15 +1383,15 @@ term allTests =
                                     constraints = maps.empty}),
                                 (
                                   Name{"example.Offset"},
-                                  TypeScheme{variables = [], body = Type{`wrap` = Type{variable = Name{"example.Duration"}}}, constraints = maps.empty}),
+                                  TypeScheme{variables = [], body = Type{wrap = Type{variable = Name{"example.Duration"}}}, constraints = maps.empty}),
                                 (
                                   Name{"example.Span"},
                                   TypeScheme{
                                     variables = [],
                                     body = Type{
-                                      `record` = [
-                                        FieldType{name = Name{"start"}, `type` = Type{literal = LiteralType{float = FloatType{`float64`}}}},
-                                        FieldType{name = Name{"end"}, `type` = Type{`optional` = Type{literal = LiteralType{float = FloatType{`float64`}}}}}]},
+                                      record = [
+                                        FieldType{name = Name{"start"}, type = Type{literal = LiteralType{float = FloatType{`float64`}}}},
+                                        FieldType{name = Name{"end"}, type = Type{optional = Type{literal = LiteralType{float = FloatType{`float64`}}}}}]},
                                     constraints = maps.empty}),
                                 (Name{"x"}, TypeScheme{variables = [], body = Type{variable = Name{"example.Span"}}, constraints = maps.empty})],
                           classConstraints = maps.empty,
@@ -1402,7 +1400,7 @@ term allTests =
                           primitives = maps.empty,
                           schemaTypes = maps.empty,
                           typeVariables = sets.empty}),
-                expected = λ`_`."ok"}},
+                expected = λ_. "ok"}},
             description = none,
             tags = [],
             provisions = []},
@@ -1410,9 +1408,9 @@ term allTests =
             name = "parametric record, optional given",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.error e)
-                      (λ`_`."ok")
+                actual = λ_. eithers.either
+                      (λe. error e)
+                      (λ_. "ok")
                       (graphToTermGraph
                         Graph{
                           boundTerms = maps.fromList
@@ -1420,28 +1418,28 @@ term allTests =
                                 (
                                   Name{"x"},
                                   Term{
-                                    `wrap` = WrappedTerm{
+                                    wrap = WrappedTerm{
                                       typeName = Name{"example.Offset"},
                                       body = Term{
-                                        `wrap` = WrappedTerm{
+                                        wrap = WrappedTerm{
                                           typeName = Name{"example.Duration"},
                                           body = Term{
                                             typeApplication = TypeApplicationTerm{
                                               body = Term{
-                                                `record` = Record{
+                                                record = Record{
                                                   typeName = Name{"example.Measurement"},
                                                   fields = [
                                                     Field{
                                                       name = Name{"unit"},
-                                                      `term` = Term{
-                                                        `inject` = Injection{
+                                                      term = Term{
+                                                        inject = Injection{
                                                           typeName = Name{"example.TimeUnit"},
-                                                          field = Field{name = Name{"second"}, `term` = Term{`unit`}}}}},
-                                                    Field{name = Name{"value"}, `term` = Term{literal = Literal{float = FloatValue{`float64` = 1.5:float64}}}},
+                                                          field = Field{name = Name{"second"}, term = Term{`unit`}}}}},
+                                                    Field{name = Name{"value"}, term = Term{literal = Literal{float = FloatValue{float64 = 1.5:float64}}}},
                                                     Field{
                                                       name = Name{"error"},
-                                                      `term` = Term{`optional` = given(Term{literal = Literal{float = FloatValue{`float64` = 0.1:float64}}})}}]}},
-                                              `type` = Type{
+                                                      term = Term{optional = given(Term{literal = Literal{float = FloatValue{float64 = 0.1:float64}}})}}]}},
+                                              type = Type{
                                                 variable = Name{"example.TimeUnit"}}}}}}}})],
                           boundTypes = maps.fromList
                               [
@@ -1450,27 +1448,27 @@ term allTests =
                                   TypeScheme{
                                     variables = [],
                                     body = Type{
-                                      `forall` = ForallType{
+                                      forall = ForallType{
                                         parameter = Name{"u"},
                                         body = Type{
-                                          `record` = [
-                                            FieldType{name = Name{"unit"}, `type` = Type{variable = Name{"u"}}},
-                                            FieldType{name = Name{"value"}, `type` = Type{literal = LiteralType{float = FloatType{`float64`}}}},
-                                            FieldType{name = Name{"error"}, `type` = Type{`optional` = Type{literal = LiteralType{float = FloatType{`float64`}}}}}]}}},
+                                          record = [
+                                            FieldType{name = Name{"unit"}, type = Type{variable = Name{"u"}}},
+                                            FieldType{name = Name{"value"}, type = Type{literal = LiteralType{float = FloatType{`float64`}}}},
+                                            FieldType{name = Name{"error"}, type = Type{optional = Type{literal = LiteralType{float = FloatType{`float64`}}}}}]}}},
                                     constraints = maps.empty}),
                                 (
                                   Name{"example.TimeUnit"},
                                   TypeScheme{
                                     variables = [],
                                     body = Type{
-                                      `union` = [FieldType{name = Name{"millisecond"}, `type` = Type{`unit`}}, FieldType{name = Name{"second"}, `type` = Type{`unit`}}]},
+                                      union = [FieldType{name = Name{"millisecond"}, type = Type{`unit`}}, FieldType{name = Name{"second"}, type = Type{`unit`}}]},
                                     constraints = maps.empty}),
                                 (
                                   Name{"example.Duration"},
                                   TypeScheme{
                                     variables = [],
                                     body = Type{
-                                      `wrap` = Type{
+                                      wrap = Type{
                                         application = ApplicationType{
                                           function = Type{
                                             variable = Name{"example.Measurement"}},
@@ -1479,15 +1477,15 @@ term allTests =
                                     constraints = maps.empty}),
                                 (
                                   Name{"example.Offset"},
-                                  TypeScheme{variables = [], body = Type{`wrap` = Type{variable = Name{"example.Duration"}}}, constraints = maps.empty}),
+                                  TypeScheme{variables = [], body = Type{wrap = Type{variable = Name{"example.Duration"}}}, constraints = maps.empty}),
                                 (
                                   Name{"example.Span"},
                                   TypeScheme{
                                     variables = [],
                                     body = Type{
-                                      `record` = [
-                                        FieldType{name = Name{"start"}, `type` = Type{literal = LiteralType{float = FloatType{`float64`}}}},
-                                        FieldType{name = Name{"end"}, `type` = Type{`optional` = Type{literal = LiteralType{float = FloatType{`float64`}}}}}]},
+                                      record = [
+                                        FieldType{name = Name{"start"}, type = Type{literal = LiteralType{float = FloatType{`float64`}}}},
+                                        FieldType{name = Name{"end"}, type = Type{optional = Type{literal = LiteralType{float = FloatType{`float64`}}}}}]},
                                     constraints = maps.empty}),
                                 (Name{"x"}, TypeScheme{variables = [], body = Type{variable = Name{"example.Offset"}}, constraints = maps.empty})],
                           classConstraints = maps.empty,
@@ -1496,7 +1494,7 @@ term allTests =
                           primitives = maps.empty,
                           schemaTypes = maps.empty,
                           typeVariables = sets.empty}),
-                expected = λ`_`."ok"}},
+                expected = λ_. "ok"}},
             description = none,
             tags = [],
             provisions = []},
@@ -1504,9 +1502,9 @@ term allTests =
             name = "parametric record, optional none",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.error e)
-                      (λ`_`."ok")
+                actual = λ_. eithers.either
+                      (λe. error e)
+                      (λ_. "ok")
                       (graphToTermGraph
                         Graph{
                           boundTerms = maps.fromList
@@ -1514,34 +1512,34 @@ term allTests =
                                 (
                                   Name{"x"},
                                   Term{
-                                    `wrap` = WrappedTerm{
+                                    wrap = WrappedTerm{
                                       typeName = Name{"example.Offset"},
                                       body = Term{
-                                        `wrap` = WrappedTerm{
+                                        wrap = WrappedTerm{
                                           typeName = Name{"example.Duration"},
                                           body = Term{
                                             typeApplication = TypeApplicationTerm{
                                               body = Term{
-                                                `record` = Record{
+                                                record = Record{
                                                   typeName = Name{"example.Measurement"},
                                                   fields = [
                                                     Field{
                                                       name = Name{"unit"},
-                                                      `term` = Term{
-                                                        `inject` = Injection{
+                                                      term = Term{
+                                                        inject = Injection{
                                                           typeName = Name{"example.TimeUnit"},
-                                                          field = Field{name = Name{"second"}, `term` = Term{`unit`}}}}},
-                                                    Field{name = Name{"value"}, `term` = Term{literal = Literal{float = FloatValue{`float64` = 1.5:float64}}}},
+                                                          field = Field{name = Name{"second"}, term = Term{`unit`}}}}},
+                                                    Field{name = Name{"value"}, term = Term{literal = Literal{float = FloatValue{float64 = 1.5:float64}}}},
                                                     Field{
                                                       name = Name{"error"},
-                                                      `term` = Term{
+                                                      term = Term{
                                                         typeApplication = TypeApplicationTerm{
-                                                          body = Term{`optional` = none},
-                                                          `type` = Type{
+                                                          body = Term{optional = none},
+                                                          type = Type{
                                                             literal = LiteralType{
                                                               float = FloatType{
                                                                 `float64`}}}}}}]}},
-                                              `type` = Type{
+                                              type = Type{
                                                 variable = Name{"example.TimeUnit"}}}}}}}})],
                           boundTypes = maps.fromList
                               [
@@ -1550,27 +1548,27 @@ term allTests =
                                   TypeScheme{
                                     variables = [],
                                     body = Type{
-                                      `forall` = ForallType{
+                                      forall = ForallType{
                                         parameter = Name{"u"},
                                         body = Type{
-                                          `record` = [
-                                            FieldType{name = Name{"unit"}, `type` = Type{variable = Name{"u"}}},
-                                            FieldType{name = Name{"value"}, `type` = Type{literal = LiteralType{float = FloatType{`float64`}}}},
-                                            FieldType{name = Name{"error"}, `type` = Type{`optional` = Type{literal = LiteralType{float = FloatType{`float64`}}}}}]}}},
+                                          record = [
+                                            FieldType{name = Name{"unit"}, type = Type{variable = Name{"u"}}},
+                                            FieldType{name = Name{"value"}, type = Type{literal = LiteralType{float = FloatType{`float64`}}}},
+                                            FieldType{name = Name{"error"}, type = Type{optional = Type{literal = LiteralType{float = FloatType{`float64`}}}}}]}}},
                                     constraints = maps.empty}),
                                 (
                                   Name{"example.TimeUnit"},
                                   TypeScheme{
                                     variables = [],
                                     body = Type{
-                                      `union` = [FieldType{name = Name{"millisecond"}, `type` = Type{`unit`}}, FieldType{name = Name{"second"}, `type` = Type{`unit`}}]},
+                                      union = [FieldType{name = Name{"millisecond"}, type = Type{`unit`}}, FieldType{name = Name{"second"}, type = Type{`unit`}}]},
                                     constraints = maps.empty}),
                                 (
                                   Name{"example.Duration"},
                                   TypeScheme{
                                     variables = [],
                                     body = Type{
-                                      `wrap` = Type{
+                                      wrap = Type{
                                         application = ApplicationType{
                                           function = Type{
                                             variable = Name{"example.Measurement"}},
@@ -1579,15 +1577,15 @@ term allTests =
                                     constraints = maps.empty}),
                                 (
                                   Name{"example.Offset"},
-                                  TypeScheme{variables = [], body = Type{`wrap` = Type{variable = Name{"example.Duration"}}}, constraints = maps.empty}),
+                                  TypeScheme{variables = [], body = Type{wrap = Type{variable = Name{"example.Duration"}}}, constraints = maps.empty}),
                                 (
                                   Name{"example.Span"},
                                   TypeScheme{
                                     variables = [],
                                     body = Type{
-                                      `record` = [
-                                        FieldType{name = Name{"start"}, `type` = Type{literal = LiteralType{float = FloatType{`float64`}}}},
-                                        FieldType{name = Name{"end"}, `type` = Type{`optional` = Type{literal = LiteralType{float = FloatType{`float64`}}}}}]},
+                                      record = [
+                                        FieldType{name = Name{"start"}, type = Type{literal = LiteralType{float = FloatType{`float64`}}}},
+                                        FieldType{name = Name{"end"}, type = Type{optional = Type{literal = LiteralType{float = FloatType{`float64`}}}}}]},
                                     constraints = maps.empty}),
                                 (Name{"x"}, TypeScheme{variables = [], body = Type{variable = Name{"example.Offset"}}, constraints = maps.empty})],
                           classConstraints = maps.empty,
@@ -1596,8 +1594,8 @@ term allTests =
                           primitives = maps.empty,
                           schemaTypes = maps.empty,
                           typeVariables = sets.empty}),
-                expected = λ`_`."ok"}},
+                expected = λ_. "ok"}},
             description = none,
             tags = [],
             provisions = []}]}],
-    `cases` = []}
+    cases = []}

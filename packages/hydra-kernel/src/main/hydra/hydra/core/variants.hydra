@@ -3,54 +3,54 @@ module hydra.core.variants
 
 ## The identifier of a literal constructor
 type LiteralVariant = union{
-  `binary`: unit,
-  `boolean`: unit,
-  `decimal`: unit,
+  binary: unit,
+  boolean: unit,
+  decimal: unit,
   float: unit,
   integer: unit,
-  `string`: unit}
+  string: unit}
 
 ## The identifier of a term expression constructor
 type TermVariant = union{
   annotated: unit,
   application: unit,
-  `cases`: unit,
-  `either`: unit,
-  `inject`: unit,
+  cases: unit,
+  either: unit,
+  inject: unit,
   lambda: unit,
-  `let`: unit,
-  `list`: unit,
+  let: unit,
+  list: unit,
   literal: unit,
-  `map`: unit,
-  `optional`: unit,
+  map: unit,
+  optional: unit,
   pair: unit,
-  `project`: unit,
-  `record`: unit,
-  `set`: unit,
+  project: unit,
+  record: unit,
+  set: unit,
   typeApplication: unit,
   typeLambda: unit,
-  `unit`: unit,
-  `unwrap`: unit,
+  unit: unit,
+  unwrap: unit,
   variable: unit,
-  `wrap`: unit}
+  wrap: unit}
 
 ## The identifier of a type constructor
 type TypeVariant = union{
   annotated: unit,
   application: unit,
-  `effect`: unit,
-  `either`: unit,
-  `forall`: unit,
+  effect: unit,
+  either: unit,
+  forall: unit,
   function: unit,
-  `list`: unit,
+  list: unit,
   literal: unit,
-  `map`: unit,
-  `optional`: unit,
+  map: unit,
+  optional: unit,
   pair: unit,
-  `record`: unit,
-  `set`: unit,
-  `union`: unit,
-  `unit`: unit,
+  record: unit,
+  set: unit,
+  union: unit,
+  unit: unit,
   variable: unit,
-  `void`: unit,
-  `wrap`: unit}
+  void: unit,
+  wrap: unit}

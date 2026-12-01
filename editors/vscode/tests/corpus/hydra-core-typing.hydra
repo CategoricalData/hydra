@@ -41,10 +41,10 @@ type InferenceContext = record{
 type InferenceResult = record{
 
   ## The term which was inferred
-  `term`: Term,
+  term: Term,
 
   ## The inferred type of the term
-  `type`: Type,
+  type: Type,
 
   ## The type substitution resulting from unification
   subst: TypeSubst,
@@ -65,7 +65,7 @@ type Parameter = record{
   description: optional<string>,
 
   ## The type of the parameter
-  `type`: Type,
+  type: Type,
 
   ## Whether the parameter must be passed lazily (thunked) at call sites in hosts that distinguish strict from lazy evaluation
   isLazy: boolean}
@@ -77,7 +77,7 @@ type Result = record{
   description: optional<string>,
 
   ## The type of the result
-  `type`: Type}
+  type: Type}
 
 ## A structured signature for a term: an ordered list of type parameters (with optional class constraints), an ordered list of value parameters, and a result. TermSignature is a richer view of TypeScheme: every TermSignature can be converted to a TypeScheme by erasing parameter names, descriptions, and laziness flags.
 type TermSignature = record{
@@ -104,10 +104,10 @@ type TypeClass = record{
 type TypeConstraint = record{
 
   ## The left-hand side of the constraint
-  `left`: Type,
+  left: Type,
 
   ## The right-hand side of the constraint
-  `right`: Type,
+  right: Type,
 
   ## A description of the type constraint which may be used for tracing or debugging
   comment: string}

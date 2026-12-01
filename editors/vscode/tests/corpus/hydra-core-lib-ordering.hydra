@@ -25,7 +25,7 @@ import hydra.core.util
 ##
 ## @param x: the first value to compare
 ## @param y: the second value to compare
-primitive compare ∀x.(ordering x) ⇒ (x: x, y: x) : Comparison
+primitive compare ∀x. (ordering x) ⇒ (x: x, y: x) : Comparison
 
 ## Check whether the first value is greater than the second.
 ##
@@ -40,7 +40,7 @@ primitive compare ∀x.(ordering x) ⇒ (x: x, y: x) : Comparison
 ##
 ## @param x: the first value to compare
 ## @param y: the second value to compare
-primitive gt ∀x.(ordering x) ⇒ (x: x, y: x) : boolean
+primitive gt ∀x. (ordering x) ⇒ (x: x, y: x) : boolean
 
 ## Check whether the first value is greater than or equal to the second.
 ##
@@ -55,7 +55,7 @@ primitive gt ∀x.(ordering x) ⇒ (x: x, y: x) : boolean
 ##
 ## @param x: the first value to compare
 ## @param y: the second value to compare
-primitive gte ∀x.(ordering x) ⇒ (x: x, y: x) : boolean
+primitive gte ∀x. (ordering x) ⇒ (x: x, y: x) : boolean
 
 ## Check whether the first value is less than the second.
 ##
@@ -70,7 +70,7 @@ primitive gte ∀x.(ordering x) ⇒ (x: x, y: x) : boolean
 ##
 ## @param x: the first value to compare
 ## @param y: the second value to compare
-primitive lt ∀x.(ordering x) ⇒ (x: x, y: x) : boolean
+primitive lt ∀x. (ordering x) ⇒ (x: x, y: x) : boolean
 
 ## Check whether the first value is less than or equal to the second.
 ##
@@ -85,7 +85,7 @@ primitive lt ∀x.(ordering x) ⇒ (x: x, y: x) : boolean
 ##
 ## @param x: the first value to compare
 ## @param y: the second value to compare
-primitive lte ∀x.(ordering x) ⇒ (x: x, y: x) : boolean
+primitive lte ∀x. (ordering x) ⇒ (x: x, y: x) : boolean
 
 ## Return the maximum of two values.
 ##
@@ -100,7 +100,7 @@ primitive lte ∀x.(ordering x) ⇒ (x: x, y: x) : boolean
 ##
 ## @param x: the first value to compare
 ## @param y: the second value to compare
-primitive max ∀x.(ordering x) ⇒ (x: x, y: x) : x = λx, y.ifElse (gte x y) x y
+primitive max ∀x. (ordering x) ⇒ (x: x, y: x) : x = λx, y. ifElse (gte x y) x y
 
 ## Return the minimum of two values.
 ##
@@ -115,4 +115,4 @@ primitive max ∀x.(ordering x) ⇒ (x: x, y: x) : x = λx, y.ifElse (gte x y) x
 ##
 ## @param x: the first value to compare
 ## @param y: the second value to compare
-primitive min ∀x.(ordering x) ⇒ (x: x, y: x) : x = λx, y.ifElse (lte x y) x y
+primitive min ∀x. (ordering x) ⇒ (x: x, y: x) : x = λx, y. ifElse (lte x y) x y

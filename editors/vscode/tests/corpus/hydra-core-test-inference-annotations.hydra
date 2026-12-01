@@ -12,7 +12,7 @@ import hydra.core.testing
 
 ## Inference tests for annotated terms
 term allTests =
-  TestGroup{name = "Annotated terms", description = none, subgroups = [transparencyTests, failureTests], `cases` = []}
+  TestGroup{name = "Annotated terms", description = none, subgroups = [transparencyTests, failureTests], cases = []}
 
 term transparencyTests =
   TestGroup{
@@ -23,14 +23,14 @@ term transparencyTests =
         name = "Arbitrary-term annotation",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "#1",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -39,11 +39,11 @@ term transparencyTests =
                             body = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 42:int32}}},
+                                  int32 = 42:int32}}},
                             annotation = Term{
                               literal = Literal{
-                                `string` = "hello"}}}}),
-                expected = λ`_`.typeScheme
+                                string = "hello"}}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
@@ -58,9 +58,9 @@ term transparencyTests =
             name = "#2",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -68,12 +68,12 @@ term transparencyTests =
                           annotated = AnnotatedTerm{
                             body = Term{
                               literal = Literal{
-                                `string` = "foo"}},
+                                string = "foo"}},
                             annotation = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 0:int32}}}}}),
-                expected = λ`_`.typeScheme
+                                  int32 = 0:int32}}}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
@@ -87,9 +87,9 @@ term transparencyTests =
             name = "#3",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -104,8 +104,8 @@ term transparencyTests =
                             annotation = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 0:int32}}}}}),
-                expected = λ`_`.typeScheme
+                                  int32 = 0:int32}}}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
@@ -122,14 +122,14 @@ term transparencyTests =
         name = "Map-term annotation (conventional form)",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "#1",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -138,10 +138,10 @@ term transparencyTests =
                             body = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 42:int32}}},
+                                  int32 = 42:int32}}},
                             annotation = Term{
-                              `map` = {=}}}}),
-                expected = λ`_`.typeScheme
+                              map = {=}}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
@@ -156,9 +156,9 @@ term transparencyTests =
             name = "#2",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -167,11 +167,11 @@ term transparencyTests =
                             body = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 42:int32}}},
+                                  int32 = 42:int32}}},
                             annotation = Term{
-                              `map` = {
-                                Term{literal = Literal{`string` = "description"}} = Term{literal = Literal{`string` = "the answer"}}}}}}),
-                expected = λ`_`.typeScheme
+                              map = {
+                                Term{literal = Literal{string = "description"}} = Term{literal = Literal{string = "the answer"}}}}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
@@ -186,14 +186,14 @@ term transparencyTests =
         name = "Nested annotations",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "#1",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -204,14 +204,14 @@ term transparencyTests =
                                 body = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 42:int32}}},
+                                      int32 = 42:int32}}},
                                 annotation = Term{
                                   literal = Literal{
-                                    `string` = "inner"}}}},
+                                    string = "inner"}}}},
                             annotation = Term{
                               literal = Literal{
-                                `string` = "outer"}}}}),
-                expected = λ`_`.typeScheme
+                                string = "outer"}}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
@@ -226,9 +226,9 @@ term transparencyTests =
             name = "#2",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -239,12 +239,12 @@ term transparencyTests =
                                 body = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 42:int32}}},
+                                      int32 = 42:int32}}},
                                 annotation = Term{
-                                  `map` = {=}}}},
+                                  map = {=}}}},
                             annotation = Term{
-                              `map` = {=}}}}),
-                expected = λ`_`.typeScheme
+                              map = {=}}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
@@ -255,7 +255,7 @@ term transparencyTests =
             description = none,
             tags = [],
             provisions = []}]}],
-    `cases` = []}
+    cases = []}
 
 term failureTests =
   TestGroup{
@@ -266,14 +266,14 @@ term failureTests =
         name = "Type error in body propagates",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "#1",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."FAIL")
-                      (λresult.concat2
+                actual = λ_. eithers.either
+                      (λe. "FAIL")
+                      (λresult. concat2
                           "unexpected: "
                           (typeScheme (second (first result))))
                       (inferTypeOf
@@ -290,16 +290,16 @@ term failureTests =
                                     argument = Term{
                                       literal = Literal{
                                         integer = IntegerValue{
-                                          `int32` = 1:int32}}}}},
+                                          int32 = 1:int32}}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "x"}}}},
+                                    string = "x"}}}},
                             annotation = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 0:int32}}}}}),
-                expected = λ`_`."FAIL"}},
+                                  int32 = 0:int32}}}}}),
+                expected = λ_. "FAIL"}},
             description = none,
             tags = [],
             provisions = []}]}],
-    `cases` = []}
+    cases = []}

@@ -22,14 +22,14 @@ term allTests =
             name = "returnsArgumentUnchanged",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "integer",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -41,16 +41,16 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 42:int32}}}}}),
-                    expected = λ`_`.`term`
+                                      int32 = 42:int32}}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
                               integer = IntegerValue{
-                                `int32` = 42:int32}}}}},
+                                int32 = 42:int32}}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.functions.identity.returnsArgumentUnchanged"}]}]}],
-        `cases` = []},
+        cases = []},
       TestGroup{
         name = "const",
         description = none,
@@ -59,14 +59,14 @@ term allTests =
             name = "returnsFirstArgumentIgnoringSecond",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "returns first argument, ignoring an int second argument",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -80,15 +80,15 @@ term allTests =
                                     argument = Term{
                                       literal = Literal{
                                         integer = IntegerValue{
-                                          `int32` = 5:int32}}}}},
+                                          int32 = 5:int32}}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "ignored"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "ignored"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
                               integer = IntegerValue{
-                                `int32` = 5:int32}}}}},
+                                int32 = 5:int32}}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.functions.const.returnsFirstArgumentIgnoringSecond"}]},
@@ -96,9 +96,9 @@ term allTests =
                 name = "returns first argument, ignoring a string second argument",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -111,31 +111,31 @@ term allTests =
                                       variable = Name{"hydra.core.lib.functions.const"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "a"}}}},
+                                        string = "a"}}}},
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 99:int32}}}}}),
-                    expected = λ`_`.`term`
+                                      int32 = 99:int32}}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `string` = "a"}}}},
+                              string = "a"}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.functions.const.returnsFirstArgumentIgnoringSecond"}]}]}],
-        `cases` = []},
+        cases = []},
       TestGroup{
         name = "compose",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "compose(negate, increment, 5) = negate(increment(5))",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -165,16 +165,16 @@ term allTests =
                                         argument = Term{
                                           literal = Literal{
                                             integer = IntegerValue{
-                                              `int32` = 1:int32}}}}}}}}},
+                                              int32 = 1:int32}}}}}}}}},
                             argument = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 5:int32}}}}}),
-                expected = λ`_`.`term`
+                                  int32 = 5:int32}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = -6:int32}}}}},
+                            int32 = -6:int32}}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -186,14 +186,14 @@ term allTests =
             name = "swapsArgumentOrder",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "flip(gt, 5, 3) = gt(3, 5)",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -211,15 +211,15 @@ term allTests =
                                     argument = Term{
                                       literal = Literal{
                                         integer = IntegerValue{
-                                          `int32` = 5:int32}}}}},
+                                          int32 = 5:int32}}}}},
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 3:int32}}}}}),
-                    expected = λ`_`.`term`
+                                      int32 = 3:int32}}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = false}}}},
+                              boolean = false}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.functions.flip.swapsArgumentOrder"}]},
@@ -227,9 +227,9 @@ term allTests =
                 name = "flip(gt, 3, 5) = gt(5, 3)",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -247,17 +247,17 @@ term allTests =
                                     argument = Term{
                                       literal = Literal{
                                         integer = IntegerValue{
-                                          `int32` = 3:int32}}}}},
+                                          int32 = 3:int32}}}}},
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 5:int32}}}}}),
-                    expected = λ`_`.`term`
+                                      int32 = 5:int32}}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.functions.flip.swapsArgumentOrder"}]}]}],
-        `cases` = []}],
-    `cases` = []}
+        cases = []}],
+    cases = []}

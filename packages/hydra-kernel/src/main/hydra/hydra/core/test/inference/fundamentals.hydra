@@ -22,7 +22,7 @@ term allTests =
       testGroupForPathologicalTerms,
       testGroupForPolymorphism,
       testGroupForPrimitives],
-    `cases` = []}
+    cases = []}
 
 term testGroupForLambdas =
   TestGroup{
@@ -33,14 +33,14 @@ term testGroupForLambdas =
         name = "Simple lambdas",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "#1",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -50,7 +50,7 @@ term testGroupForLambdas =
                             domain = none,
                             body = Term{
                               variable = Name{"x"}}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
@@ -67,9 +67,9 @@ term testGroupForLambdas =
             name = "#2",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -80,8 +80,8 @@ term testGroupForLambdas =
                             body = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int16` = 137:int16}}}}}),
-                expected = λ`_`.typeScheme
+                                  int16 = 137:int16}}}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
@@ -100,14 +100,14 @@ term testGroupForLambdas =
         name = "Nested lambdas",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "#1",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -129,7 +129,7 @@ term testGroupForLambdas =
                                           variable = Name{"x"}}}},
                                     argument = Term{
                                       variable = Name{"y"}}}}}}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
@@ -151,9 +151,9 @@ term testGroupForLambdas =
             name = "#2",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -162,7 +162,7 @@ term testGroupForLambdas =
                             parameter = Name{"x"},
                             domain = none,
                             body = Term{
-                              `list` = [
+                              list = [
                                 Term{
                                   lambda = Lambda{
                                     parameter = Name{"y"},
@@ -176,7 +176,7 @@ term testGroupForLambdas =
                                             argument = Term{
                                               variable = Name{"x"}}}},
                                         argument = Term{variable = Name{"y"}}}}}}]}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
@@ -184,7 +184,7 @@ term testGroupForLambdas =
                             domain = Type{
                               variable = Name{"t0"}},
                             codomain = Type{
-                              `list` = Type{
+                              list = Type{
                                 function = FunctionType{
                                   domain = Type{
                                     variable = Name{"t0"}},
@@ -199,14 +199,14 @@ term testGroupForLambdas =
         name = "Nested lambdas with shadowing",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "#1",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -229,8 +229,8 @@ term testGroupForLambdas =
                                     argument = Term{
                                       literal = Literal{
                                         integer = IntegerValue{
-                                          `int32` = 42:int32}}}}}}}}}),
-                expected = λ`_`.typeScheme
+                                          int32 = 42:int32}}}}}}}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
@@ -251,7 +251,7 @@ term testGroupForLambdas =
             description = none,
             tags = [],
             provisions = []}]}],
-    `cases` = []}
+    cases = []}
 
 term testGroupForLet =
   TestGroup{
@@ -262,23 +262,23 @@ term testGroupForLet =
         name = "Simple",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "#1",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"x"},
-                                `term` = Term{literal = Literal{float = FloatValue{`float32` = 42.0:float32}}},
+                                term = Term{literal = Literal{float = FloatValue{float32 = 42.0:float32}}},
                                 typeScheme = none}],
                             body = Term{
                               lambda = Lambda{
@@ -290,7 +290,7 @@ term testGroupForLet =
                                     domain = none,
                                     body = Term{
                                       variable = Name{"x"}}}}}}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}, Name{"t1"}],
                         body = Type{
@@ -313,25 +313,25 @@ term testGroupForLet =
         name = "Empty let",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "#1",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [],
                             body = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 42:int32}}}}}),
-                expected = λ`_`.typeScheme
+                                  int32 = 42:int32}}}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
@@ -346,14 +346,14 @@ term testGroupForLet =
             name = "#2",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [],
                             body = Term{
                               lambda = Lambda{
@@ -361,7 +361,7 @@ term testGroupForLet =
                                 domain = none,
                                 body = Term{
                                   variable = Name{"x"}}}}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
@@ -378,27 +378,27 @@ term testGroupForLet =
         name = "Trivial let",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "#1",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"foo"},
-                                `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                 typeScheme = none}],
                             body = Term{
                               variable = Name{"foo"}}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
@@ -413,22 +413,22 @@ term testGroupForLet =
             name = "#2",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"foo"},
-                                `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                 typeScheme = none}],
                             body = Term{
                               variable = Name{"foo"}}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
@@ -443,35 +443,35 @@ term testGroupForLet =
         name = "Multiple references to a let-bound term",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "#1",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"foo"},
-                                `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                 typeScheme = none},
                               Binding{
                                 name = Name{"bar"},
-                                `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 137:int32}}},
+                                term = Term{literal = Literal{integer = IntegerValue{int32 = 137:int32}}},
                                 typeScheme = none}],
                             body = Term{
-                              `list` = [Term{variable = Name{"foo"}}, Term{variable = Name{"bar"}}, Term{variable = Name{"foo"}}]}}}),
-                expected = λ`_`.typeScheme
+                              list = [Term{variable = Name{"foo"}}, Term{variable = Name{"bar"}}, Term{variable = Name{"foo"}}]}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
-                          `list` = Type{
+                          list = Type{
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}},
@@ -483,38 +483,38 @@ term testGroupForLet =
         name = "Nested let",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "#1",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"foo"},
-                                `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                 typeScheme = none}],
                             body = Term{
-                              `let` = Let{
+                              let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"bar"},
-                                    `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 137:int32}}},
+                                    term = Term{literal = Literal{integer = IntegerValue{int32 = 137:int32}}},
                                     typeScheme = none}],
                                 body = Term{
-                                  `list` = [Term{variable = Name{"foo"}}, Term{variable = Name{"bar"}}]}}}}}),
-                expected = λ`_`.typeScheme
+                                  list = [Term{variable = Name{"foo"}}, Term{variable = Name{"bar"}}]}}}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
-                          `list` = Type{
+                          list = Type{
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}},
@@ -526,30 +526,30 @@ term testGroupForLet =
             name = "#2",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"foo"},
-                                `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                 typeScheme = none}],
                             body = Term{
-                              `let` = Let{
+                              let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"bar"},
-                                    `term` = Term{
-                                      pair = (Term{variable = Name{"foo"}}, Term{literal = Literal{integer = IntegerValue{`int32` = 137:int32}}})},
+                                    term = Term{
+                                      pair = (Term{variable = Name{"foo"}}, Term{literal = Literal{integer = IntegerValue{int32 = 137:int32}}})},
                                     typeScheme = none}],
                                 body = Term{
                                   variable = Name{"bar"}}}}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
@@ -570,46 +570,46 @@ term testGroupForLet =
             name = "#3",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"sng"},
-                                `term` = Term{
+                                term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
                                     domain = none,
-                                    body = Term{`list` = [Term{variable = Name{"x"}}]}}},
+                                    body = Term{list = [Term{variable = Name{"x"}}]}}},
                                 typeScheme = none}],
                             body = Term{
-                              `let` = Let{
+                              let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"foo"},
-                                    `term` = Term{
+                                    term = Term{
                                       application = Application{
                                         function = Term{variable = Name{"sng"}},
                                         argument = Term{
                                           literal = Literal{
                                             integer = IntegerValue{
-                                              `int32` = 42:int32}}}}},
+                                              int32 = 42:int32}}}}},
                                     typeScheme = none},
                                   Binding{
                                     name = Name{"bar"},
-                                    `term` = Term{
+                                    term = Term{
                                       application = Application{
                                         function = Term{variable = Name{"sng"}},
-                                        argument = Term{literal = Literal{`string` = "bar"}}}},
+                                        argument = Term{literal = Literal{string = "bar"}}}},
                                     typeScheme = none},
                                   Binding{
                                     name = Name{"quux"},
-                                    `term` = Term{
+                                    term = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
                                         domain = none,
@@ -624,26 +624,26 @@ term testGroupForLet =
                                       Term{
                                         pair = (
                                             Term{variable = Name{"bar"}},
-                                            Term{application = Application{function = Term{variable = Name{"quux"}}, argument = Term{`list` = []}}})})}}}}}),
-                expected = λ`_`.typeScheme
+                                            Term{application = Application{function = Term{variable = Name{"quux"}}, argument = Term{list = []}}})})}}}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
                           pair = PairType{
                             first = Type{
-                              `list` = Type{
+                              list = Type{
                                 literal = LiteralType{
                                   integer = IntegerType{
                                     `int32`}}}},
                             second = Type{
                               pair = PairType{
                                 first = Type{
-                                  `list` = Type{
+                                  list = Type{
                                     literal = LiteralType{
                                       `string`}}},
                                 second = Type{
-                                  `list` = Type{
-                                    `list` = Type{
+                                  list = Type{
+                                    list = Type{
                                       variable = Name{"t0"}}}}}}}},
                         constraints = {=}}}},
             description = none,
@@ -653,30 +653,30 @@ term testGroupForLet =
         name = "Nested let with shadowing",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "#1",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
-                            bindings = [Binding{name = Name{"foo"}, `term` = Term{literal = Literal{`string` = "foo"}}, typeScheme = none}],
+                          let = Let{
+                            bindings = [Binding{name = Name{"foo"}, term = Term{literal = Literal{string = "foo"}}, typeScheme = none}],
                             body = Term{
-                              `let` = Let{
+                              let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"foo"},
-                                    `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 137:int32}}},
+                                    term = Term{literal = Literal{integer = IntegerValue{int32 = 137:int32}}},
                                     typeScheme = none}],
                                 body = Term{
                                   variable = Name{"foo"}}}}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
@@ -691,27 +691,27 @@ term testGroupForLet =
             name = "#2",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
-                              Binding{name = Name{"foo"}, `term` = Term{literal = Literal{`string` = "foo"}}, typeScheme = none},
-                              Binding{name = Name{"bar"}, `term` = Term{variable = Name{"foo"}}, typeScheme = none}],
+                              Binding{name = Name{"foo"}, term = Term{literal = Literal{string = "foo"}}, typeScheme = none},
+                              Binding{name = Name{"bar"}, term = Term{variable = Name{"foo"}}, typeScheme = none}],
                             body = Term{
-                              `let` = Let{
+                              let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"foo"},
-                                    `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 137:int32}}},
+                                    term = Term{literal = Literal{integer = IntegerValue{int32 = 137:int32}}},
                                     typeScheme = none}],
                                 body = Term{
                                   pair = (Term{variable = Name{"bar"}}, Term{variable = Name{"foo"}})}}}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
@@ -731,23 +731,23 @@ term testGroupForLet =
         name = "Let-polymorphism",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "#1",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"x"},
-                                `term` = Term{literal = Literal{float = FloatValue{`float32` = 42.0:float32}}},
+                                term = Term{literal = Literal{float = FloatValue{float32 = 42.0:float32}}},
                                 typeScheme = none}],
                             body = Term{
                               lambda = Lambda{
@@ -759,7 +759,7 @@ term testGroupForLet =
                                     domain = none,
                                     body = Term{
                                       variable = Name{"x"}}}}}}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}, Name{"t1"}],
                         body = Type{
@@ -782,18 +782,18 @@ term testGroupForLet =
             name = "#2",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"square"},
-                                `term` = Term{
+                                term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"z"},
                                     domain = none,
@@ -869,7 +869,7 @@ term testGroupForLet =
                                                       variable = Name{"x"}}}},
                                                 argument = Term{
                                                   variable = Name{"y"}}}}}}}}}}}}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
@@ -907,18 +907,18 @@ term testGroupForLet =
             name = "#3",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"id"},
-                                `term` = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
+                                term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
                                 typeScheme = none}],
                             body = Term{
                               lambda = Lambda{
@@ -934,7 +934,7 @@ term testGroupForLet =
                                           variable = Name{"id"}},
                                         argument = Term{
                                           variable = Name{"x"}}}}}}}}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
@@ -951,34 +951,34 @@ term testGroupForLet =
             name = "#4",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"id"},
-                                `term` = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
+                                term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
                                 typeScheme = none}],
                             body = Term{
                               application = Application{
                                 function = Term{
                                   variable = Name{"id"}},
                                 argument = Term{
-                                  `list` = [
+                                  list = [
                                     Term{
                                       application = Application{
                                         function = Term{variable = Name{"id"}},
-                                        argument = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}}}}]}}}}}),
-                expected = λ`_`.typeScheme
+                                        argument = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}}]}}}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
-                          `list` = Type{
+                          list = Type{
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}},
@@ -990,18 +990,18 @@ term testGroupForLet =
             name = "#5",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"id"},
-                                `term` = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
+                                term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
                                 typeScheme = none}],
                             body = Term{
                               lambda = Lambda{
@@ -1012,8 +1012,8 @@ term testGroupForLet =
                                     function = Term{
                                       variable = Name{"id"}},
                                     argument = Term{
-                                      `list` = [Term{application = Application{function = Term{variable = Name{"id"}}, argument = Term{variable = Name{"x"}}}}]}}}}}}}),
-                expected = λ`_`.typeScheme
+                                      list = [Term{application = Application{function = Term{variable = Name{"id"}}, argument = Term{variable = Name{"x"}}}}]}}}}}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
@@ -1021,7 +1021,7 @@ term testGroupForLet =
                             domain = Type{
                               variable = Name{"t0"}},
                             codomain = Type{
-                              `list` = Type{
+                              list = Type{
                                 variable = Name{"t0"}}}}},
                         constraints = {=}}}},
             description = none,
@@ -1031,30 +1031,30 @@ term testGroupForLet =
             name = "#6",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"id"},
-                                `term` = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
+                                term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
                                 typeScheme = none}],
                             body = Term{
                               pair = (
                                   Term{
                                     application = Application{
                                       function = Term{variable = Name{"id"}},
-                                      argument = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}}}},
+                                      argument = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}},
                                   Term{
                                     application = Application{
                                       function = Term{variable = Name{"id"}},
-                                      argument = Term{literal = Literal{`string` = "foo"}}}})}}}),
-                expected = λ`_`.typeScheme
+                                      argument = Term{literal = Literal{string = "foo"}}}})}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
@@ -1074,45 +1074,45 @@ term testGroupForLet =
             name = "#7",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"list"},
-                                `term` = Term{
+                                term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
                                     domain = none,
-                                    body = Term{`list` = [Term{variable = Name{"x"}}]}}},
+                                    body = Term{list = [Term{variable = Name{"x"}}]}}},
                                 typeScheme = none}],
                             body = Term{
                               pair = (
                                   Term{
                                     application = Application{
                                       function = Term{variable = Name{"list"}},
-                                      argument = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}}}},
+                                      argument = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}},
                                   Term{
                                     application = Application{
                                       function = Term{variable = Name{"list"}},
-                                      argument = Term{literal = Literal{`string` = "foo"}}}})}}}),
-                expected = λ`_`.typeScheme
+                                      argument = Term{literal = Literal{string = "foo"}}}})}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
                           pair = PairType{
                             first = Type{
-                              `list` = Type{
+                              list = Type{
                                 literal = LiteralType{
                                   integer = IntegerType{
                                     `int32`}}}},
                             second = Type{
-                              `list` = Type{
+                              list = Type{
                                 literal = LiteralType{
                                   `string`}}}}},
                         constraints = {=}}}},
@@ -1123,39 +1123,39 @@ term testGroupForLet =
             name = "#9",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"id"},
-                                `term` = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
+                                term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
                                 typeScheme = none},
                               Binding{
                                 name = Name{"fortytwo"},
-                                `term` = Term{
+                                term = Term{
                                   application = Application{
                                     function = Term{variable = Name{"id"}},
                                     argument = Term{
                                       literal = Literal{
                                         integer = IntegerValue{
-                                          `int32` = 42:int32}}}}},
+                                          int32 = 42:int32}}}}},
                                 typeScheme = none},
                               Binding{
                                 name = Name{"foo"},
-                                `term` = Term{
+                                term = Term{
                                   application = Application{
                                     function = Term{variable = Name{"id"}},
-                                    argument = Term{literal = Literal{`string` = "foo"}}}},
+                                    argument = Term{literal = Literal{string = "foo"}}}},
                                 typeScheme = none}],
                             body = Term{
                               pair = (Term{variable = Name{"fortytwo"}}, Term{variable = Name{"foo"}})}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
@@ -1175,39 +1175,39 @@ term testGroupForLet =
             name = "#10",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"fortytwo"},
-                                `term` = Term{
+                                term = Term{
                                   application = Application{
                                     function = Term{variable = Name{"id"}},
                                     argument = Term{
                                       literal = Literal{
                                         integer = IntegerValue{
-                                          `int32` = 42:int32}}}}},
+                                          int32 = 42:int32}}}}},
                                 typeScheme = none},
                               Binding{
                                 name = Name{"id"},
-                                `term` = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
+                                term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
                                 typeScheme = none},
                               Binding{
                                 name = Name{"foo"},
-                                `term` = Term{
+                                term = Term{
                                   application = Application{
                                     function = Term{variable = Name{"id"}},
-                                    argument = Term{literal = Literal{`string` = "foo"}}}},
+                                    argument = Term{literal = Literal{string = "foo"}}}},
                                 typeScheme = none}],
                             body = Term{
                               pair = (Term{variable = Name{"fortytwo"}}, Term{variable = Name{"foo"}})}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
@@ -1227,23 +1227,23 @@ term testGroupForLet =
         name = "Recursive and mutually recursive let (@wisnesky's test cases)",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "#1",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"f"},
-                                `term` = Term{
+                                term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
                                     domain = none,
@@ -1260,13 +1260,13 @@ term testGroupForLet =
                                                 argument = Term{
                                                   literal = Literal{
                                                     integer = IntegerValue{
-                                                      `int32` = 0:int32}}}}},
+                                                      int32 = 0:int32}}}}},
                                             argument = Term{
                                               variable = Name{"x"}}}}}}}},
                                 typeScheme = none}],
                             body = Term{
                               variable = Name{"f"}}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
@@ -1291,20 +1291,20 @@ term testGroupForLet =
             name = "#2",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
-                              Binding{name = Name{"x"}, `term` = Term{variable = Name{"y"}}, typeScheme = none},
-                              Binding{name = Name{"y"}, `term` = Term{variable = Name{"x"}}, typeScheme = none}],
+                              Binding{name = Name{"x"}, term = Term{variable = Name{"y"}}, typeScheme = none},
+                              Binding{name = Name{"y"}, term = Term{variable = Name{"x"}}, typeScheme = none}],
                             body = Term{
                               pair = (Term{variable = Name{"x"}}, Term{variable = Name{"y"}})}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}, Name{"t1"}],
                         body = Type{
@@ -1321,18 +1321,18 @@ term testGroupForLet =
             name = "#4",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"plus"},
-                                `term` = Term{
+                                term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
                                     domain = none,
@@ -1376,7 +1376,7 @@ term testGroupForLet =
                                             argument = Term{
                                               literal = Literal{
                                                 integer = IntegerValue{
-                                                  `int32` = 0:int32}}}}}}}}},
+                                                  int32 = 0:int32}}}}}}}}},
                                 argument = Term{
                                   application = Application{
                                     function = Term{
@@ -1384,8 +1384,8 @@ term testGroupForLet =
                                     argument = Term{
                                       literal = Literal{
                                         integer = IntegerValue{
-                                          `int32` = 0:int32}}}}}}}}}),
-                expected = λ`_`.typeScheme
+                                          int32 = 0:int32}}}}}}}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
@@ -1399,22 +1399,22 @@ term testGroupForLet =
             name = "#5",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"id"},
-                                `term` = Term{lambda = Lambda{parameter = Name{"z"}, domain = none, body = Term{variable = Name{"z"}}}},
+                                term = Term{lambda = Lambda{parameter = Name{"z"}, domain = none, body = Term{variable = Name{"z"}}}},
                                 typeScheme = none},
                               Binding{
                                 name = Name{"f"},
-                                `term` = Term{
+                                term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"p0"},
                                     domain = none,
@@ -1426,8 +1426,8 @@ term testGroupForLet =
                             body = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 0:int32}}}}}),
-                expected = λ`_`.typeScheme
+                                  int32 = 0:int32}}}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
@@ -1442,23 +1442,23 @@ term testGroupForLet =
             name = "#6",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"x"},
-                                `term` = Term{lambda = Lambda{parameter = Name{"y"}, domain = none, body = Term{variable = Name{"y"}}}},
+                                term = Term{lambda = Lambda{parameter = Name{"y"}, domain = none, body = Term{variable = Name{"y"}}}},
                                 typeScheme = none},
-                              Binding{name = Name{"z"}, `term` = Term{variable = Name{"x"}}, typeScheme = none}],
+                              Binding{name = Name{"z"}, term = Term{variable = Name{"x"}}, typeScheme = none}],
                             body = Term{
                               pair = (Term{variable = Name{"x"}}, Term{variable = Name{"z"}})}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}, Name{"t1"}],
                         body = Type{
@@ -1483,24 +1483,24 @@ term testGroupForLet =
             name = "#7",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"x"},
-                                `term` = Term{lambda = Lambda{parameter = Name{"y"}, domain = none, body = Term{variable = Name{"y"}}}},
+                                term = Term{lambda = Lambda{parameter = Name{"y"}, domain = none, body = Term{variable = Name{"y"}}}},
                                 typeScheme = none},
-                              Binding{name = Name{"z"}, `term` = Term{variable = Name{"x"}}, typeScheme = none},
-                              Binding{name = Name{"w"}, `term` = Term{variable = Name{"z"}}, typeScheme = none}],
+                              Binding{name = Name{"z"}, term = Term{variable = Name{"x"}}, typeScheme = none},
+                              Binding{name = Name{"w"}, term = Term{variable = Name{"z"}}, typeScheme = none}],
                             body = Term{
                               pair = (Term{variable = Name{"x"}}, Term{pair = (Term{variable = Name{"w"}}, Term{variable = Name{"z"}})})}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}, Name{"t1"}, Name{"t2"}],
                         body = Type{
@@ -1533,41 +1533,41 @@ term testGroupForLet =
         name = "Recursive and mutually recursive let with polymorphism",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "#1",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"id"},
-                                `term` = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
+                                term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
                                 typeScheme = none},
                               Binding{
                                 name = Name{"f"},
-                                `term` = Term{
+                                term = Term{
                                   application = Application{
                                     function = Term{variable = Name{"hydra.core.lib.strings.length"}},
                                     argument = Term{variable = Name{"g"}}}},
                                 typeScheme = none},
                               Binding{
                                 name = Name{"g"},
-                                `term` = Term{
+                                term = Term{
                                   application = Application{
                                     function = Term{variable = Name{"hydra.core.lib.strings.fromList"}},
-                                    argument = Term{`list` = [Term{variable = Name{"f"}}]}}},
+                                    argument = Term{list = [Term{variable = Name{"f"}}]}}},
                                 typeScheme = none}],
                             body = Term{
                               pair = (Term{variable = Name{"f"}}, Term{variable = Name{"g"}})}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
@@ -1587,22 +1587,22 @@ term testGroupForLet =
             name = "#2",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"id"},
-                                `term` = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
+                                term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
                                 typeScheme = none},
                               Binding{
                                 name = Name{"f"},
-                                `term` = Term{
+                                term = Term{
                                   application = Application{
                                     function = Term{variable = Name{"id"}},
                                     argument = Term{
@@ -1614,7 +1614,7 @@ term testGroupForLet =
                                 typeScheme = none},
                               Binding{
                                 name = Name{"g"},
-                                `term` = Term{
+                                term = Term{
                                   application = Application{
                                     function = Term{variable = Name{"id"}},
                                     argument = Term{
@@ -1622,11 +1622,11 @@ term testGroupForLet =
                                         function = Term{
                                           variable = Name{"hydra.core.lib.strings.fromList"}},
                                         argument = Term{
-                                          `list` = [Term{variable = Name{"f"}}]}}}}},
+                                          list = [Term{variable = Name{"f"}}]}}}}},
                                 typeScheme = none}],
                             body = Term{
                               pair = (Term{variable = Name{"f"}}, Term{variable = Name{"g"}})}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
@@ -1646,18 +1646,18 @@ term testGroupForLet =
             name = "#3",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"f"},
-                                `term` = Term{
+                                term = Term{
                                   application = Application{
                                     function = Term{variable = Name{"id"}},
                                     argument = Term{
@@ -1669,11 +1669,11 @@ term testGroupForLet =
                                 typeScheme = none},
                               Binding{
                                 name = Name{"id"},
-                                `term` = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
+                                term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
                                 typeScheme = none},
                               Binding{
                                 name = Name{"g"},
-                                `term` = Term{
+                                term = Term{
                                   application = Application{
                                     function = Term{variable = Name{"id"}},
                                     argument = Term{
@@ -1681,11 +1681,11 @@ term testGroupForLet =
                                         function = Term{
                                           variable = Name{"hydra.core.lib.strings.fromList"}},
                                         argument = Term{
-                                          `list` = [Term{variable = Name{"f"}}]}}}}},
+                                          list = [Term{variable = Name{"f"}}]}}}}},
                                 typeScheme = none}],
                             body = Term{
                               pair = (Term{variable = Name{"f"}}, Term{variable = Name{"g"}})}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
@@ -1705,23 +1705,23 @@ term testGroupForLet =
         name = "Recursion involving polymorphic functions",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "#1",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"f"},
-                                `term` = Term{
+                                term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"b"},
                                     domain = none,
@@ -1740,7 +1740,7 @@ term testGroupForLet =
                                                     argument = Term{
                                                       variable = Name{"b"}}}},
                                                 argument = Term{
-                                                  `list` = [Term{`list` = [Term{variable = Name{"x"}}]}]}}},
+                                                  list = [Term{list = [Term{variable = Name{"x"}}]}]}}},
                                             argument = Term{
                                               application = Application{
                                                 function = Term{
@@ -1754,7 +1754,7 @@ term testGroupForLet =
                                 typeScheme = none},
                               Binding{
                                 name = Name{"g"},
-                                `term` = Term{
+                                term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"b"},
                                     domain = none,
@@ -1783,11 +1783,11 @@ term testGroupForLet =
                                                     argument = Term{
                                                       variable = Name{"x"}}}}}},
                                             argument = Term{
-                                              `list` = [Term{`list` = [Term{variable = Name{"x"}}]}]}}}}}}},
+                                              list = [Term{list = [Term{variable = Name{"x"}}]}]}}}}}}},
                                 typeScheme = none}],
                             body = Term{
                               variable = Name{"f"}}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
@@ -1800,8 +1800,8 @@ term testGroupForLet =
                                 domain = Type{
                                   variable = Name{"t0"}},
                                 codomain = Type{
-                                  `list` = Type{
-                                    `list` = Type{
+                                  list = Type{
+                                    list = Type{
                                       variable = Name{"t0"}}}}}}}},
                         constraints = {=}}}},
             description = none,
@@ -1811,18 +1811,18 @@ term testGroupForLet =
             name = "#2",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"inst"},
-                                `term` = Term{
+                                term = Term{
                                   application = Application{
                                     function = Term{
                                       application = Application{
@@ -1834,12 +1834,12 @@ term testGroupForLet =
                                             domain = none,
                                             body = Term{
                                               literal = Literal{
-                                                `boolean` = false}}}}}},
-                                    argument = Term{literal = Literal{`boolean` = false}}}},
+                                                boolean = false}}}}}},
+                                    argument = Term{literal = Literal{boolean = false}}}},
                                 typeScheme = none},
                               Binding{
                                 name = Name{"rec"},
-                                `term` = Term{
+                                term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"f"},
                                     domain = none,
@@ -1864,7 +1864,7 @@ term testGroupForLet =
                                 typeScheme = none}],
                             body = Term{
                               pair = (Term{variable = Name{"inst"}}, Term{variable = Name{"rec"}})}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}, Name{"t1"}],
                         body = Type{
@@ -1894,18 +1894,18 @@ term testGroupForLet =
             name = "#3",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"inst"},
-                                `term` = Term{
+                                term = Term{
                                   application = Application{
                                     function = Term{variable = Name{"rec"}},
                                     argument = Term{
@@ -1914,11 +1914,11 @@ term testGroupForLet =
                                         domain = none,
                                         body = Term{
                                           literal = Literal{
-                                            `boolean` = false}}}}}},
+                                            boolean = false}}}}}},
                                 typeScheme = none},
                               Binding{
                                 name = Name{"rec"},
-                                `term` = Term{
+                                term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"f"},
                                     domain = none,
@@ -1934,7 +1934,7 @@ term testGroupForLet =
                                 typeScheme = none}],
                             body = Term{
                               pair = (Term{variable = Name{"inst"}}, Term{variable = Name{"rec"}})}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
@@ -1960,18 +1960,18 @@ term testGroupForLet =
             name = "#4",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"inst1"},
-                                `term` = Term{
+                                term = Term{
                                   application = Application{
                                     function = Term{variable = Name{"rec"}},
                                     argument = Term{
@@ -1980,11 +1980,11 @@ term testGroupForLet =
                                         domain = none,
                                         body = Term{
                                           literal = Literal{
-                                            `boolean` = false}}}}}},
+                                            boolean = false}}}}}},
                                 typeScheme = none},
                               Binding{
                                 name = Name{"inst2"},
-                                `term` = Term{
+                                term = Term{
                                   application = Application{
                                     function = Term{variable = Name{"rec"}},
                                     argument = Term{
@@ -1994,11 +1994,11 @@ term testGroupForLet =
                                         body = Term{
                                           literal = Literal{
                                             integer = IntegerValue{
-                                              `int32` = 42:int32}}}}}}},
+                                              int32 = 42:int32}}}}}}},
                                 typeScheme = none},
                               Binding{
                                 name = Name{"rec"},
-                                `term` = Term{
+                                term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"f"},
                                     domain = none,
@@ -2014,7 +2014,7 @@ term testGroupForLet =
                                 typeScheme = none}],
                             body = Term{
                               pair = (Term{variable = Name{"inst1"}}, Term{pair = (Term{variable = Name{"inst2"}}, Term{variable = Name{"rec"}})})}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
@@ -2046,20 +2046,20 @@ term testGroupForLet =
             name = "#5",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
-                              Binding{name = Name{"foo"}, `term` = Term{variable = Name{"bar"}}, typeScheme = none},
-                              Binding{name = Name{"bar"}, `term` = Term{variable = Name{"foo"}}, typeScheme = none}],
+                              Binding{name = Name{"foo"}, term = Term{variable = Name{"bar"}}, typeScheme = none},
+                              Binding{name = Name{"bar"}, term = Term{variable = Name{"foo"}}, typeScheme = none}],
                             body = Term{
                               pair = (Term{variable = Name{"foo"}}, Term{variable = Name{"bar"}})}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}, Name{"t1"}],
                         body = Type{
@@ -2076,14 +2076,14 @@ term testGroupForLet =
         name = "Over-generalization of hoisted let-bindings",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "#1",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -2096,11 +2096,11 @@ term testGroupForLet =
                                 parameter = Name{"val"},
                                 domain = none,
                                 body = Term{
-                                  `let` = Let{
+                                  let = Let{
                                     bindings = [
                                       Binding{
                                         name = Name{"r"},
-                                        `term` = Term{
+                                        term = Term{
                                           application = Application{
                                             function = Term{variable = Name{"g"}},
                                             argument = Term{variable = Name{"val"}}}},
@@ -2115,7 +2115,7 @@ term testGroupForLet =
                                               variable = Name{"hydra.core.lib.pairs.first"}},
                                             argument = Term{
                                               variable = Name{"r"}}}}}}}}}}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}, Name{"t1"}],
                         body = Type{
@@ -2148,18 +2148,18 @@ term testGroupForLet =
             name = "#2",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"helper"},
-                                `term` = Term{
+                                term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"g"},
                                     domain = none,
@@ -2176,7 +2176,7 @@ term testGroupForLet =
                                 typeScheme = none},
                               Binding{
                                 name = Name{"f"},
-                                `term` = Term{
+                                term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"g"},
                                     domain = none,
@@ -2205,7 +2205,7 @@ term testGroupForLet =
                                 typeScheme = none}],
                             body = Term{
                               variable = Name{"f"}}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}, Name{"t1"}],
                         body = Type{
@@ -2238,18 +2238,18 @@ term testGroupForLet =
             name = "#3",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"forField"},
-                                `term` = Term{
+                                term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"rec"},
                                     domain = none,
@@ -2262,11 +2262,11 @@ term testGroupForLet =
                                             parameter = Name{"x"},
                                             domain = none,
                                             body = Term{
-                                              `let` = Let{
+                                              let = Let{
                                                 bindings = [
                                                   Binding{
                                                     name = Name{"r"},
-                                                    `term` = Term{
+                                                    term = Term{
                                                       application = Application{
                                                         function = Term{
                                                           application = Application{
@@ -2286,7 +2286,7 @@ term testGroupForLet =
                                 typeScheme = none},
                               Binding{
                                 name = Name{"main"},
-                                `term` = Term{
+                                term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"rec"},
                                     domain = none,
@@ -2315,7 +2315,7 @@ term testGroupForLet =
                                 typeScheme = none}],
                             body = Term{
                               variable = Name{"main"}}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}, Name{"t1"}, Name{"t2"}, Name{"t3"}],
                         body = Type{
@@ -2356,18 +2356,18 @@ term testGroupForLet =
             name = "#4",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"helper"},
-                                `term` = Term{
+                                term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"f"},
                                     domain = none,
@@ -2384,7 +2384,7 @@ term testGroupForLet =
                                 typeScheme = none},
                               Binding{
                                 name = Name{"main"},
-                                `term` = Term{
+                                term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"f"},
                                     domain = none,
@@ -2417,11 +2417,11 @@ term testGroupForLet =
                                                         argument = Term{
                                                           variable = Name{"val"}}}}}},
                                                 argument = Term{
-                                                  pair = (Term{variable = Name{"val"}}, Term{literal = Literal{integer = IntegerValue{`int32` = 0:int32}}})}}}}}}}}},
+                                                  pair = (Term{variable = Name{"val"}}, Term{literal = Literal{integer = IntegerValue{int32 = 0:int32}}})}}}}}}}}},
                                 typeScheme = none}],
                             body = Term{
                               variable = Name{"main"}}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
@@ -2463,18 +2463,18 @@ term testGroupForLet =
             name = "#5",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"forField"},
-                                `term` = Term{
+                                term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"rec"},
                                     domain = none,
@@ -2483,11 +2483,11 @@ term testGroupForLet =
                                         parameter = Name{"val"},
                                         domain = none,
                                         body = Term{
-                                          `let` = Let{
+                                          let = Let{
                                             bindings = [
                                               Binding{
                                                 name = Name{"r"},
-                                                `term` = Term{
+                                                term = Term{
                                                   application = Application{
                                                     function = Term{variable = Name{"rec"}},
                                                     argument = Term{variable = Name{"val"}}}},
@@ -2505,7 +2505,7 @@ term testGroupForLet =
                                 typeScheme = none},
                               Binding{
                                 name = Name{"main"},
-                                `term` = Term{
+                                term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"rec"},
                                     domain = none,
@@ -2538,11 +2538,11 @@ term testGroupForLet =
                                                         argument = Term{
                                                           variable = Name{"val"}}}}}},
                                                 argument = Term{
-                                                  pair = (Term{variable = Name{"val"}}, Term{literal = Literal{integer = IntegerValue{`int32` = 0:int32}}})}}}}}}}}},
+                                                  pair = (Term{variable = Name{"val"}}, Term{literal = Literal{integer = IntegerValue{int32 = 0:int32}}})}}}}}}}}},
                                 typeScheme = none}],
                             body = Term{
                               variable = Name{"main"}}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
@@ -2584,18 +2584,18 @@ term testGroupForLet =
             name = "#6",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"rcases"},
-                                `term` = Term{
+                                term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"forFields"},
                                     domain = none,
@@ -2612,7 +2612,7 @@ term testGroupForLet =
                                 typeScheme = none},
                               Binding{
                                 name = Name{"r"},
-                                `term` = Term{
+                                term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"forFields"},
                                     domain = none,
@@ -2645,11 +2645,11 @@ term testGroupForLet =
                                                         argument = Term{
                                                           variable = Name{"val"}}}}}},
                                                 argument = Term{
-                                                  pair = (Term{variable = Name{"val"}}, Term{literal = Literal{integer = IntegerValue{`int32` = 0:int32}}})}}}}}}}}},
+                                                  pair = (Term{variable = Name{"val"}}, Term{literal = Literal{integer = IntegerValue{int32 = 0:int32}}})}}}}}}}}},
                                 typeScheme = none}],
                             body = Term{
                               variable = Name{"r"}}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
@@ -2687,29 +2687,29 @@ term testGroupForLet =
             description = none,
             tags = [],
             provisions = []}]}],
-    `cases` = []}
+    cases = []}
 
 term testGroupForLiterals =
   TestGroup{
     name = "Literals",
     description = none,
     subgroups = [],
-    `cases` = [
+    cases = [
       TestCaseWithMetadata{
         name = "#1",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.concat2 "INFERENCE ERROR: " "failed")
-                  (λresult.typeScheme (second (first result)))
+            actual = λ_. eithers.either
+                  (λe. concat2 "INFERENCE ERROR: " "failed")
+                  (λresult. typeScheme (second (first result)))
                   (inferTypeOf
                     testContext
                     testGraph
                     Term{
                       literal = Literal{
                         integer = IntegerValue{
-                          `int32` = 42:int32}}}),
-            expected = λ`_`.typeScheme
+                          int32 = 42:int32}}}),
+            expected = λ_. typeScheme
                   TypeScheme{
                     variables = [],
                     body = Type{
@@ -2724,16 +2724,16 @@ term testGroupForLiterals =
         name = "#2",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.concat2 "INFERENCE ERROR: " "failed")
-                  (λresult.typeScheme (second (first result)))
+            actual = λ_. eithers.either
+                  (λe. concat2 "INFERENCE ERROR: " "failed")
+                  (λresult. typeScheme (second (first result)))
                   (inferTypeOf
                     testContext
                     testGraph
                     Term{
                       literal = Literal{
-                        `string` = "foo"}}),
-            expected = λ`_`.typeScheme
+                        string = "foo"}}),
+            expected = λ_. typeScheme
                   TypeScheme{
                     variables = [],
                     body = Type{
@@ -2747,16 +2747,16 @@ term testGroupForLiterals =
         name = "#3",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.concat2 "INFERENCE ERROR: " "failed")
-                  (λresult.typeScheme (second (first result)))
+            actual = λ_. eithers.either
+                  (λe. concat2 "INFERENCE ERROR: " "failed")
+                  (λresult. typeScheme (second (first result)))
                   (inferTypeOf
                     testContext
                     testGraph
                     Term{
                       literal = Literal{
-                        `boolean` = false}}),
-            expected = λ`_`.typeScheme
+                        boolean = false}}),
+            expected = λ_. typeScheme
                   TypeScheme{
                     variables = [],
                     body = Type{
@@ -2770,17 +2770,17 @@ term testGroupForLiterals =
         name = "#4",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe.concat2 "INFERENCE ERROR: " "failed")
-                  (λresult.typeScheme (second (first result)))
+            actual = λ_. eithers.either
+                  (λe. concat2 "INFERENCE ERROR: " "failed")
+                  (λresult. typeScheme (second (first result)))
                   (inferTypeOf
                     testContext
                     testGraph
                     Term{
                       literal = Literal{
                         float = FloatValue{
-                          `float64` = 42.0:float64}}}),
-            expected = λ`_`.typeScheme
+                          float64 = 42.0:float64}}}),
+            expected = λ_. typeScheme
                   TypeScheme{
                     variables = [],
                     body = Type{
@@ -2801,23 +2801,23 @@ term testGroupForPathologicalTerms =
         name = "Recursion",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "#1",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
-                            bindings = [Binding{name = Name{"x"}, `term` = Term{variable = Name{"x"}}, typeScheme = none}],
+                          let = Let{
+                            bindings = [Binding{name = Name{"x"}, term = Term{variable = Name{"x"}}, typeScheme = none}],
                             body = Term{
                               variable = Name{"x"}}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
@@ -2830,22 +2830,22 @@ term testGroupForPathologicalTerms =
             name = "#2",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"id"},
-                                `term` = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
+                                term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
                                 typeScheme = none},
                               Binding{
                                 name = Name{"weird"},
-                                `term` = Term{
+                                term = Term{
                                   application = Application{
                                     function = Term{
                                       application = Application{
@@ -2857,7 +2857,7 @@ term testGroupForPathologicalTerms =
                                 typeScheme = none}],
                             body = Term{
                               variable = Name{"weird"}}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
@@ -2874,18 +2874,18 @@ term testGroupForPathologicalTerms =
             name = "#3",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"f"},
-                                `term` = Term{
+                                term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
                                     domain = none,
@@ -2901,7 +2901,7 @@ term testGroupForPathologicalTerms =
                                 typeScheme = none}],
                             body = Term{
                               variable = Name{"f"}}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
@@ -2918,18 +2918,18 @@ term testGroupForPathologicalTerms =
             name = "#4",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"x"},
-                                `term` = Term{
+                                term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"y"},
                                     domain = none,
@@ -2940,7 +2940,7 @@ term testGroupForPathologicalTerms =
                                 typeScheme = none}],
                             body = Term{
                               variable = Name{"x"}}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}, Name{"t1"}],
                         body = Type{
@@ -2957,18 +2957,18 @@ term testGroupForPathologicalTerms =
             name = "#5",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"paradox"},
-                                `term` = Term{
+                                term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"f"},
                                     domain = none,
@@ -2984,7 +2984,7 @@ term testGroupForPathologicalTerms =
                                 typeScheme = none}],
                             body = Term{
                               variable = Name{"paradox"}}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
@@ -3005,18 +3005,18 @@ term testGroupForPathologicalTerms =
             name = "#6",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"f"},
-                                `term` = Term{
+                                term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
                                     domain = none,
@@ -3032,7 +3032,7 @@ term testGroupForPathologicalTerms =
                                 typeScheme = none},
                               Binding{
                                 name = Name{"g"},
-                                `term` = Term{
+                                term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"y"},
                                     domain = none,
@@ -3057,8 +3057,8 @@ term testGroupForPathologicalTerms =
                                     argument = Term{
                                       literal = Literal{
                                         integer = IntegerValue{
-                                          `int32` = 42:int32}}}}}}}}}),
-                expected = λ`_`.typeScheme
+                                          int32 = 42:int32}}}}}}}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
@@ -3073,23 +3073,23 @@ term testGroupForPathologicalTerms =
         name = "Infinite lists",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "#1",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"self"},
-                                `term` = Term{
+                                term = Term{
                                   application = Application{
                                     function = Term{
                                       application = Application{
@@ -3098,16 +3098,16 @@ term testGroupForPathologicalTerms =
                                         argument = Term{
                                           literal = Literal{
                                             integer = IntegerValue{
-                                              `int32` = 42:int32}}}}},
+                                              int32 = 42:int32}}}}},
                                     argument = Term{variable = Name{"self"}}}},
                                 typeScheme = none}],
                             body = Term{
                               variable = Name{"self"}}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
-                          `list` = Type{
+                          list = Type{
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}},
@@ -3119,9 +3119,9 @@ term testGroupForPathologicalTerms =
             name = "#2",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -3130,11 +3130,11 @@ term testGroupForPathologicalTerms =
                             parameter = Name{"x"},
                             domain = none,
                             body = Term{
-                              `let` = Let{
+                              let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"self"},
-                                    `term` = Term{
+                                    term = Term{
                                       application = Application{
                                         function = Term{
                                           application = Application{
@@ -3146,7 +3146,7 @@ term testGroupForPathologicalTerms =
                                     typeScheme = none}],
                                 body = Term{
                                   variable = Name{"self"}}}}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
@@ -3154,7 +3154,7 @@ term testGroupForPathologicalTerms =
                             domain = Type{
                               variable = Name{"t0"}},
                             codomain = Type{
-                              `list` = Type{
+                              list = Type{
                                 variable = Name{"t0"}}}}},
                         constraints = {=}}}},
             description = none,
@@ -3164,18 +3164,18 @@ term testGroupForPathologicalTerms =
             name = "#3",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"self"},
-                                `term` = Term{
+                                term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"e"},
                                     domain = none,
@@ -3204,7 +3204,7 @@ term testGroupForPathologicalTerms =
                                       variable = Name{"self"}},
                                     argument = Term{
                                       variable = Name{"x"}}}}}}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
@@ -3212,7 +3212,7 @@ term testGroupForPathologicalTerms =
                             domain = Type{
                               variable = Name{"t0"}},
                             codomain = Type{
-                              `list` = Type{
+                              list = Type{
                                 variable = Name{"t0"}}}}},
                         constraints = {=}}}},
             description = none,
@@ -3222,18 +3222,18 @@ term testGroupForPathologicalTerms =
             name = "#4",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"build"},
-                                `term` = Term{
+                                term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
                                     domain = none,
@@ -3260,7 +3260,7 @@ term testGroupForPathologicalTerms =
                                                 argument = Term{
                                                   literal = Literal{
                                                     integer = IntegerValue{
-                                                      `int32` = 1:int32}}}}}}}}}}},
+                                                      int32 = 1:int32}}}}}}}}}}},
                                 typeScheme = none}],
                             body = Term{
                               application = Application{
@@ -3269,12 +3269,12 @@ term testGroupForPathologicalTerms =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 0:int32}}}}}}}),
-                expected = λ`_`.typeScheme
+                                      int32 = 0:int32}}}}}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
-                          `list` = Type{
+                          list = Type{
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}},
@@ -3282,7 +3282,7 @@ term testGroupForPathologicalTerms =
             description = none,
             tags = [],
             provisions = []}]}],
-    `cases` = []}
+    cases = []}
 
 term testGroupForPolymorphism =
   TestGroup{
@@ -3293,23 +3293,23 @@ term testGroupForPolymorphism =
         name = "Simple lists and optionals",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "#1",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
-                        Term{`list` = []}),
-                expected = λ`_`.typeScheme
+                        Term{list = []}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
-                          `list` = Type{
+                          list = Type{
                             variable = Name{"t0"}}},
                         constraints = {=}}}},
             description = none,
@@ -3319,18 +3319,18 @@ term testGroupForPolymorphism =
             name = "#2",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
-                        Term{`optional` = none}),
-                expected = λ`_`.typeScheme
+                        Term{optional = none}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
-                          `optional` = Type{
+                          optional = Type{
                             variable = Name{"t0"}}},
                         constraints = {=}}}},
             description = none,
@@ -3340,22 +3340,22 @@ term testGroupForPolymorphism =
             name = "#3",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `optional` = given(Term{
+                          optional = given(Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 42:int32}}})}),
-                expected = λ`_`.typeScheme
+                                  int32 = 42:int32}}})}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
-                          `optional` = Type{
+                          optional = Type{
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}},
@@ -3367,14 +3367,14 @@ term testGroupForPolymorphism =
         name = "Lambdas, lists, and products",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "#1",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -3384,7 +3384,7 @@ term testGroupForPolymorphism =
                             domain = none,
                             body = Term{
                               variable = Name{"x"}}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
@@ -3401,9 +3401,9 @@ term testGroupForPolymorphism =
             name = "#2",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -3413,7 +3413,7 @@ term testGroupForPolymorphism =
                             domain = none,
                             body = Term{
                               pair = (Term{variable = Name{"x"}}, Term{variable = Name{"x"}})}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
@@ -3434,9 +3434,9 @@ term testGroupForPolymorphism =
             name = "#3",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -3445,8 +3445,8 @@ term testGroupForPolymorphism =
                             parameter = Name{"x"},
                             domain = none,
                             body = Term{
-                              `list` = [Term{variable = Name{"x"}}]}}}),
-                expected = λ`_`.typeScheme
+                              list = [Term{variable = Name{"x"}}]}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
@@ -3454,7 +3454,7 @@ term testGroupForPolymorphism =
                             domain = Type{
                               variable = Name{"t0"}},
                             codomain = Type{
-                              `list` = Type{
+                              list = Type{
                                 variable = Name{"t0"}}}}},
                         constraints = {=}}}},
             description = none,
@@ -3464,21 +3464,21 @@ term testGroupForPolymorphism =
             name = "#4",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `list` = [
+                          list = [
                             Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
                             Term{lambda = Lambda{parameter = Name{"y"}, domain = none, body = Term{variable = Name{"y"}}}}]}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
-                          `list` = Type{
+                          list = Type{
                             function = FunctionType{
                               domain = Type{
                                 variable = Name{"t0"}},
@@ -3492,14 +3492,14 @@ term testGroupForPolymorphism =
             name = "#5",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `list` = [
+                          list = [
                             Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
@@ -3510,11 +3510,11 @@ term testGroupForPolymorphism =
                                     domain = none,
                                     body = Term{
                                       pair = (Term{variable = Name{"y"}}, Term{variable = Name{"x"}})}}}}}]}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}, Name{"t1"}],
                         body = Type{
-                          `list` = Type{
+                          list = Type{
                             function = FunctionType{
                               domain = Type{
                                 variable = Name{"t0"}},
@@ -3536,14 +3536,14 @@ term testGroupForPolymorphism =
         name = "Lambdas and application",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "#1",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -3557,8 +3557,8 @@ term testGroupForPolymorphism =
                                   variable = Name{"x"}}}},
                             argument = Term{
                               literal = Literal{
-                                `string` = "foo"}}}}),
-                expected = λ`_`.typeScheme
+                                string = "foo"}}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
@@ -3572,14 +3572,14 @@ term testGroupForPolymorphism =
         name = "Primitives and application",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "#1",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -3588,12 +3588,12 @@ term testGroupForPolymorphism =
                             function = Term{
                               variable = Name{"hydra.core.lib.lists.concat"}},
                             argument = Term{
-                              `list` = [Term{`list` = [Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}}]}, Term{`list` = []}]}}}),
-                expected = λ`_`.typeScheme
+                              list = [Term{list = [Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}]}, Term{list = []}]}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
-                          `list` = Type{
+                          list = Type{
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}},
@@ -3605,20 +3605,20 @@ term testGroupForPolymorphism =
         name = "Lambdas and primitives",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "#1",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
                           variable = Name{"hydra.core.lib.math.add"}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
@@ -3640,9 +3640,9 @@ term testGroupForPolymorphism =
             name = "#2",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -3656,7 +3656,7 @@ term testGroupForPolymorphism =
                                   variable = Name{"hydra.core.lib.math.add"}},
                                 argument = Term{
                                   variable = Name{"x"}}}}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
@@ -3678,9 +3678,9 @@ term testGroupForPolymorphism =
             name = "#3",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -3698,7 +3698,7 @@ term testGroupForPolymorphism =
                                       variable = Name{"x"}}}},
                                 argument = Term{
                                   variable = Name{"x"}}}}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
@@ -3716,14 +3716,14 @@ term testGroupForPolymorphism =
         name = "Mixed expressions with lambdas, constants, and primitive functions",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "#1",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -3750,8 +3750,8 @@ term testGroupForPolymorphism =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 1:int32}}}}}}}),
-                expected = λ`_`.typeScheme
+                                      int32 = 1:int32}}}}}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
@@ -3772,14 +3772,14 @@ term testGroupForPolymorphism =
         name = "Application terms",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "#1",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -3793,8 +3793,8 @@ term testGroupForPolymorphism =
                                   variable = Name{"x"}}}},
                             argument = Term{
                               literal = Literal{
-                                `string` = "foo"}}}}),
-                expected = λ`_`.typeScheme
+                                string = "foo"}}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
@@ -3808,9 +3808,9 @@ term testGroupForPolymorphism =
             name = "#2",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -3837,8 +3837,8 @@ term testGroupForPolymorphism =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 1:int32}}}}}}}),
-                expected = λ`_`.typeScheme
+                                      int32 = 1:int32}}}}}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
@@ -3859,14 +3859,14 @@ term testGroupForPolymorphism =
         name = "Phantom type variables",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "#1",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -3875,11 +3875,11 @@ term testGroupForPolymorphism =
                             function = Term{
                               variable = Name{"hydra.core.lib.eithers.isLeft"}},
                             argument = Term{
-                              `either` = left(Term{
+                              either = left(Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 42:int32}}})}}}),
-                expected = λ`_`.typeScheme
+                                      int32 = 42:int32}}})}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
@@ -3893,9 +3893,9 @@ term testGroupForPolymorphism =
             name = "#2",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -3904,10 +3904,10 @@ term testGroupForPolymorphism =
                             function = Term{
                               variable = Name{"hydra.core.lib.eithers.isLeft"}},
                             argument = Term{
-                              `either` = right(Term{
+                              either = right(Term{
                                   literal = Literal{
-                                    `string` = "x"}})}}}),
-                expected = λ`_`.typeScheme
+                                    string = "x"}})}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
@@ -3921,35 +3921,35 @@ term testGroupForPolymorphism =
             name = "#3",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
-                          `list` = [
+                          list = [
                             Term{
                               application = Application{
                                 function = Term{variable = Name{"hydra.core.lib.eithers.isLeft"}},
                                 argument = Term{
-                                  `either` = left(Term{
+                                  either = left(Term{
                                       literal = Literal{
                                         integer = IntegerValue{
-                                          `int32` = 42:int32}}})}}},
+                                          int32 = 42:int32}}})}}},
                             Term{
                               application = Application{
                                 function = Term{variable = Name{"hydra.core.lib.eithers.isLeft"}},
                                 argument = Term{
-                                  `either` = left(Term{
+                                  either = left(Term{
                                       literal = Literal{
                                         integer = IntegerValue{
-                                          `int32` = 137:int32}}})}}}]}),
-                expected = λ`_`.typeScheme
+                                          int32 = 137:int32}}})}}}]}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
-                          `list` = Type{
+                          list = Type{
                             literal = LiteralType{
                               `boolean`}}},
                         constraints = {=}}}},
@@ -3960,24 +3960,24 @@ term testGroupForPolymorphism =
             name = "#4",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
                           variable = Name{"hydra.core.lib.eithers.isLeft"}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}, Name{"t1"}],
                         body = Type{
                           function = FunctionType{
                             domain = Type{
-                              `either` = EitherType{
-                                `left` = Type{
+                              either = EitherType{
+                                left = Type{
                                   variable = Name{"t0"}},
-                                `right` = Type{
+                                right = Type{
                                   variable = Name{"t1"}}}},
                             codomain = Type{
                               literal = LiteralType{
@@ -3986,7 +3986,7 @@ term testGroupForPolymorphism =
             description = none,
             tags = [],
             provisions = []}]}],
-    `cases` = []}
+    cases = []}
 
 term testGroupForPrimitives =
   TestGroup{
@@ -3997,14 +3997,14 @@ term testGroupForPrimitives =
         name = "Effect primitives",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "#1",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -4014,12 +4014,12 @@ term testGroupForPrimitives =
                               variable = Name{"hydra.core.lib.effects.pure"}},
                             argument = Term{
                               literal = Literal{
-                                `string` = "hello"}}}}),
-                expected = λ`_`.typeScheme
+                                string = "hello"}}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
-                          `effect` = Type{
+                          effect = Type{
                             literal = LiteralType{
                               `string`}}},
                         constraints = {=}}}},
@@ -4030,9 +4030,9 @@ term testGroupForPrimitives =
             name = "#2",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -4062,12 +4062,12 @@ term testGroupForPrimitives =
                                   variable = Name{"hydra.core.lib.effects.pure"}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "hello"}}}}}}),
-                expected = λ`_`.typeScheme
+                                    string = "hello"}}}}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
-                          `effect` = Type{
+                          effect = Type{
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}},
@@ -4079,9 +4079,9 @@ term testGroupForPrimitives =
             name = "#3",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -4097,7 +4097,7 @@ term testGroupForPrimitives =
                                       variable = Name{"hydra.core.lib.effects.pure"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "hello"}}}}}},
+                                        string = "hello"}}}}}},
                             argument = Term{
                               lambda = Lambda{
                                 parameter = Name{"s"},
@@ -4112,11 +4112,11 @@ term testGroupForPrimitives =
                                           variable = Name{"hydra.core.lib.strings.length"}},
                                         argument = Term{
                                           variable = Name{"s"}}}}}}}}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
-                          `effect` = Type{
+                          effect = Type{
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}},
@@ -4128,9 +4128,9 @@ term testGroupForPrimitives =
             name = "#4",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -4168,12 +4168,12 @@ term testGroupForPrimitives =
                                           variable = Name{"n"}}}}}}}},
                             argument = Term{
                               literal = Literal{
-                                `string` = "hello"}}}}),
-                expected = λ`_`.typeScheme
+                                string = "hello"}}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
-                          `effect` = Type{
+                          effect = Type{
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}},
@@ -4185,9 +4185,9 @@ term testGroupForPrimitives =
             name = "#5",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -4228,14 +4228,14 @@ term testGroupForPrimitives =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 0:int32}}}}},
+                                      int32 = 0:int32}}}}},
                             argument = Term{
-                              `list` = [Term{literal = Literal{`string` = "one"}}, Term{literal = Literal{`string` = "two"}}]}}}),
-                expected = λ`_`.typeScheme
+                              list = [Term{literal = Literal{string = "one"}}, Term{literal = Literal{string = "two"}}]}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
-                          `effect` = Type{
+                          effect = Type{
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}},
@@ -4247,9 +4247,9 @@ term testGroupForPrimitives =
             name = "#6",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -4267,12 +4267,12 @@ term testGroupForPrimitives =
                                   variable = Name{"hydra.core.lib.effects.pure"}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "hello"}}}}}}),
-                expected = λ`_`.typeScheme
+                                    string = "hello"}}}}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
-                          `effect` = Type{
+                          effect = Type{
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}},
@@ -4284,9 +4284,9 @@ term testGroupForPrimitives =
             name = "#7",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -4311,13 +4311,13 @@ term testGroupForPrimitives =
                                             argument = Term{
                                               variable = Name{"s"}}}}}}}}}},
                             argument = Term{
-                              `list` = [Term{literal = Literal{`string` = "one"}}, Term{literal = Literal{`string` = "two"}}]}}}),
-                expected = λ`_`.typeScheme
+                              list = [Term{literal = Literal{string = "one"}}, Term{literal = Literal{string = "two"}}]}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
-                          `effect` = Type{
-                            `list` = Type{
+                          effect = Type{
+                            list = Type{
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}}}},
@@ -4329,9 +4329,9 @@ term testGroupForPrimitives =
             name = "#8",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -4356,15 +4356,15 @@ term testGroupForPrimitives =
                                             argument = Term{
                                               variable = Name{"s"}}}}}}}}}},
                             argument = Term{
-                              `optional` = given(Term{
+                              optional = given(Term{
                                   literal = Literal{
-                                    `string` = "hello"}})}}}),
-                expected = λ`_`.typeScheme
+                                    string = "hello"}})}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
-                          `effect` = Type{
-                            `optional` = Type{
+                          effect = Type{
+                            optional = Type{
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}}}},
@@ -4376,14 +4376,14 @@ term testGroupForPrimitives =
         name = "File primitives",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "#1",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -4392,20 +4392,20 @@ term testGroupForPrimitives =
                             function = Term{
                               variable = Name{"hydra.core.lib.files.readFile"}},
                             argument = Term{
-                              `wrap` = WrappedTerm{
+                              wrap = WrappedTerm{
                                 typeName = Name{"hydra.core.file.FilePath"},
                                 body = Term{
                                   literal = Literal{
-                                    `string` = "/tmp/input.txt"}}}}}}),
-                expected = λ`_`.typeScheme
+                                    string = "/tmp/input.txt"}}}}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
-                          `effect` = Type{
-                            `either` = EitherType{
-                              `left` = Type{
+                          effect = Type{
+                            either = EitherType{
+                              left = Type{
                                 variable = Name{"hydra.core.error.file.FileError"}},
-                              `right` = Type{
+                              right = Type{
                                 literal = LiteralType{
                                   `binary`}}}}},
                         constraints = {=}}}},
@@ -4416,9 +4416,9 @@ term testGroupForPrimitives =
             name = "#2",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -4429,23 +4429,23 @@ term testGroupForPrimitives =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.files.writeFile"}},
                                 argument = Term{
-                                  `wrap` = WrappedTerm{
+                                  wrap = WrappedTerm{
                                     typeName = Name{"hydra.core.file.FilePath"},
                                     body = Term{
                                       literal = Literal{
-                                        `string` = "/tmp/output.txt"}}}}}},
+                                        string = "/tmp/output.txt"}}}}}},
                             argument = Term{
                               literal = Literal{
-                                `binary` = "aGVsbG8=":binary}}}}),
-                expected = λ`_`.typeScheme
+                                binary = "aGVsbG8=":binary}}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
-                          `effect` = Type{
-                            `either` = EitherType{
-                              `left` = Type{
+                          effect = Type{
+                            either = EitherType{
+                              left = Type{
                                 variable = Name{"hydra.core.error.file.FileError"}},
-                              `right` = Type{
+                              right = Type{
                                 `unit`}}}},
                         constraints = {=}}}},
             description = none,
@@ -4455,9 +4455,9 @@ term testGroupForPrimitives =
             name = "#3",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -4474,14 +4474,14 @@ term testGroupForPrimitives =
                                         function = Term{
                                           variable = Name{"hydra.core.lib.files.writeFile"}},
                                         argument = Term{
-                                          `wrap` = WrappedTerm{
+                                          wrap = WrappedTerm{
                                             typeName = Name{"hydra.core.file.FilePath"},
                                             body = Term{
                                               literal = Literal{
-                                                `string` = "/tmp/output.txt"}}}}}},
+                                                string = "/tmp/output.txt"}}}}}},
                                     argument = Term{
                                       literal = Literal{
-                                        `binary` = "aGVsbG8=":binary}}}}}},
+                                        binary = "aGVsbG8=":binary}}}}}},
                             argument = Term{
                               lambda = Lambda{
                                 parameter = Name{"result"},
@@ -4491,20 +4491,20 @@ term testGroupForPrimitives =
                                     function = Term{
                                       variable = Name{"hydra.core.lib.files.readFile"}},
                                     argument = Term{
-                                      `wrap` = WrappedTerm{
+                                      wrap = WrappedTerm{
                                         typeName = Name{"hydra.core.file.FilePath"},
                                         body = Term{
                                           literal = Literal{
-                                            `string` = "/tmp/output.txt"}}}}}}}}}}),
-                expected = λ`_`.typeScheme
+                                            string = "/tmp/output.txt"}}}}}}}}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
-                          `effect` = Type{
-                            `either` = EitherType{
-                              `left` = Type{
+                          effect = Type{
+                            either = EitherType{
+                              left = Type{
                                 variable = Name{"hydra.core.error.file.FileError"}},
-                              `right` = Type{
+                              right = Type{
                                 literal = LiteralType{
                                   `binary`}}}}},
                         constraints = {=}}}},
@@ -4515,20 +4515,20 @@ term testGroupForPrimitives =
         name = "Monomorphic primitive functions",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "#1",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
                           variable = Name{"hydra.core.lib.strings.length"}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
@@ -4548,14 +4548,14 @@ term testGroupForPrimitives =
         name = "Polymorphic primitive functions",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "#1",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -4568,8 +4568,8 @@ term testGroupForPrimitives =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.lists.length"}},
                                 argument = Term{
-                                  `list` = [Term{variable = Name{"el"}}]}}}}}),
-                expected = λ`_`.typeScheme
+                                  list = [Term{variable = Name{"el"}}]}}}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
@@ -4588,9 +4588,9 @@ term testGroupForPrimitives =
             name = "#2",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -4603,8 +4603,8 @@ term testGroupForPrimitives =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.lists.length"}},
                                 argument = Term{
-                                  `list` = [Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}}, Term{variable = Name{"el"}}]}}}}}),
-                expected = λ`_`.typeScheme
+                                  list = [Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}, Term{variable = Name{"el"}}]}}}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
@@ -4625,25 +4625,25 @@ term testGroupForPrimitives =
             name = "#3",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
                         Term{
                           variable = Name{"hydra.core.lib.lists.concat"}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
                           function = FunctionType{
                             domain = Type{
-                              `list` = Type{
-                                `list` = Type{
+                              list = Type{
+                                list = Type{
                                   variable = Name{"t0"}}}},
                             codomain = Type{
-                              `list` = Type{
+                              list = Type{
                                 variable = Name{"t0"}}}}},
                         constraints = {=}}}},
             description = none,
@@ -4653,9 +4653,9 @@ term testGroupForPrimitives =
             name = "#4",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -4669,17 +4669,17 @@ term testGroupForPrimitives =
                                   variable = Name{"hydra.core.lib.lists.concat"}},
                                 argument = Term{
                                   variable = Name{"lists"}}}}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
                           function = FunctionType{
                             domain = Type{
-                              `list` = Type{
-                                `list` = Type{
+                              list = Type{
+                                list = Type{
                                   variable = Name{"t0"}}}},
                             codomain = Type{
-                              `list` = Type{
+                              list = Type{
                                 variable = Name{"t0"}}}}},
                         constraints = {=}}}},
             description = none,
@@ -4689,9 +4689,9 @@ term testGroupForPrimitives =
             name = "#5",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -4709,14 +4709,14 @@ term testGroupForPrimitives =
                                       variable = Name{"hydra.core.lib.lists.concat"}},
                                     argument = Term{
                                       variable = Name{"lists"}}}}}}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
                           function = FunctionType{
                             domain = Type{
-                              `list` = Type{
-                                `list` = Type{
+                              list = Type{
+                                list = Type{
                                   variable = Name{"t0"}}}},
                             codomain = Type{
                               literal = LiteralType{
@@ -4730,9 +4730,9 @@ term testGroupForPrimitives =
             name = "#6",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -4749,14 +4749,14 @@ term testGroupForPrimitives =
                                     function = Term{
                                       variable = Name{"hydra.core.lib.lists.concat"}},
                                     argument = Term{
-                                      `list` = [Term{variable = Name{"list"}}, Term{`list` = []}]}}}}}}}),
-                expected = λ`_`.typeScheme
+                                      list = [Term{variable = Name{"list"}}, Term{list = []}]}}}}}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
                           function = FunctionType{
                             domain = Type{
-                              `list` = Type{
+                              list = Type{
                                 variable = Name{"t0"}}},
                             codomain = Type{
                               literal = LiteralType{
@@ -4770,9 +4770,9 @@ term testGroupForPrimitives =
             name = "#7",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -4789,7 +4789,7 @@ term testGroupForPrimitives =
                                     argument = Term{
                                       literal = Literal{
                                         integer = IntegerValue{
-                                          `int32` = 1:int32}}}}},
+                                          int32 = 1:int32}}}}},
                                 argument = Term{
                                   application = Application{
                                     function = Term{
@@ -4799,14 +4799,14 @@ term testGroupForPrimitives =
                                         function = Term{
                                           variable = Name{"hydra.core.lib.lists.concat"}},
                                         argument = Term{
-                                          `list` = [Term{variable = Name{"list"}}, Term{`list` = []}]}}}}}}}}}),
-                expected = λ`_`.typeScheme
+                                          list = [Term{variable = Name{"list"}}, Term{list = []}]}}}}}}}}}),
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
                           function = FunctionType{
                             domain = Type{
-                              `list` = Type{
+                              list = Type{
                                 variable = Name{"t0"}}},
                             codomain = Type{
                               literal = LiteralType{
@@ -4820,9 +4820,9 @@ term testGroupForPrimitives =
             name = "#8",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -4840,14 +4840,14 @@ term testGroupForPrimitives =
                                       variable = Name{"hydra.core.lib.lists.concat"}},
                                     argument = Term{
                                       variable = Name{"lists"}}}}}}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
                         body = Type{
                           function = FunctionType{
                             domain = Type{
-                              `list` = Type{
-                                `list` = Type{
+                              list = Type{
+                                list = Type{
                                   variable = Name{"t0"}}}},
                             codomain = Type{
                               literal = LiteralType{
@@ -4857,4 +4857,4 @@ term testGroupForPrimitives =
             description = none,
             tags = [],
             provisions = []}]}],
-    `cases` = []}
+    cases = []}

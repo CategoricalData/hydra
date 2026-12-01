@@ -21,4 +21,4 @@ term allTests =
       failures.allTests,
       fundamentals.allTests,
       nominalTypes.allTests],
-    `cases` = []}
+    cases = []}

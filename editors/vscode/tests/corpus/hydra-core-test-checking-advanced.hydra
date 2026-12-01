@@ -13,28 +13,28 @@ import hydra.core.test.testTypes
 import hydra.core.testing
 
 ## Advanced type checking test cases
-term allTests = TestGroup{name = "Advanced", description = none, subgroups = [annotatedTermsTests], `cases` = []}
+term allTests = TestGroup{name = "Advanced", description = none, subgroups = [annotatedTermsTests], cases = []}
 
 term annotatedTermsTests =
   TestGroup{
     name = "Annotated terms",
     description = none,
     subgroups = [topLevelAnnotationsTests, nestedAnnotationsTests, annotationsInComplexContextsTests],
-    `cases` = []}
+    cases = []}
 
 term topLevelAnnotationsTests =
   TestGroup{
     name = "Top-level annotations",
     description = none,
     subgroups = [],
-    `cases` = [
+    cases = [
       TestCaseWithMetadata{
         name = "annotated literal",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
@@ -45,13 +45,13 @@ term topLevelAnnotationsTests =
                         body = Term{
                           literal = Literal{
                             integer = IntegerValue{
-                              `int32` = 42:int32}}},
+                              int32 = 42:int32}}},
                         annotation = Term{
-                          `map` = mapKeys
-                              (λn.Term{
+                          map = mapKeys
+                              (λn. Term{
                                   variable = n})
                               {=}}}}),
-            expected = λ`_`.`type`
+            expected = λ_. `type`
                   Type{
                     literal = LiteralType{
                       integer = IntegerType{
@@ -63,9 +63,9 @@ term topLevelAnnotationsTests =
         name = "annotated list",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
@@ -74,15 +74,15 @@ term topLevelAnnotationsTests =
                     Term{
                       annotated = AnnotatedTerm{
                         body = Term{
-                          `list` = [Term{literal = Literal{`string` = "a"}}, Term{literal = Literal{`string` = "b"}}]},
+                          list = [Term{literal = Literal{string = "a"}}, Term{literal = Literal{string = "b"}}]},
                         annotation = Term{
-                          `map` = mapKeys
-                              (λn.Term{
+                          map = mapKeys
+                              (λn. Term{
                                   variable = n})
                               {=}}}}),
-            expected = λ`_`.`type`
+            expected = λ_. `type`
                   Type{
-                    `list` = Type{
+                    list = Type{
                       literal = LiteralType{
                         `string`}}}}},
         description = none,
@@ -92,9 +92,9 @@ term topLevelAnnotationsTests =
         name = "annotated record",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
@@ -103,18 +103,18 @@ term topLevelAnnotationsTests =
                     Term{
                       annotated = AnnotatedTerm{
                         body = Term{
-                          `record` = Record{
+                          record = Record{
                             typeName = testTypePersonName,
                             fields = [
-                              Field{name = Name{"firstName"}, `term` = Term{literal = Literal{`string` = "John"}}},
-                              Field{name = Name{"lastName"}, `term` = Term{literal = Literal{`string` = "Doe"}}},
-                              Field{name = Name{"age"}, `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 25:int32}}}}]}},
+                              Field{name = Name{"firstName"}, term = Term{literal = Literal{string = "John"}}},
+                              Field{name = Name{"lastName"}, term = Term{literal = Literal{string = "Doe"}}},
+                              Field{name = Name{"age"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 25:int32}}}}]}},
                         annotation = Term{
-                          `map` = mapKeys
-                              (λn.Term{
+                          map = mapKeys
+                              (λn. Term{
                                   variable = n})
                               {=}}}}),
-            expected = λ`_`.`type`
+            expected = λ_. `type`
                   Type{
                     variable = testTypePersonName}}},
         description = none,
@@ -124,9 +124,9 @@ term topLevelAnnotationsTests =
         name = "annotated lambda",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
@@ -141,13 +141,13 @@ term topLevelAnnotationsTests =
                             body = Term{
                               variable = Name{"x"}}}},
                         annotation = Term{
-                          `map` = mapKeys
-                              (λn.Term{
+                          map = mapKeys
+                              (λn. Term{
                                   variable = n})
                               {=}}}}),
-            expected = λ`_`.`type`
+            expected = λ_. `type`
                   Type{
-                    `forall` = ForallType{
+                    forall = ForallType{
                       parameter = Name{"t0"},
                       body = Type{
                         function = FunctionType{
@@ -164,14 +164,14 @@ term nestedAnnotationsTests =
     name = "Nested annotations",
     description = none,
     subgroups = [],
-    `cases` = [
+    cases = [
       TestCaseWithMetadata{
         name = "annotation within annotation",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
@@ -184,18 +184,18 @@ term nestedAnnotationsTests =
                             body = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 100:int32}}},
+                                  int32 = 100:int32}}},
                             annotation = Term{
-                              `map` = mapKeys
-                                  (λn.Term{
+                              map = mapKeys
+                                  (λn. Term{
                                       variable = n})
                                   {=}}}},
                         annotation = Term{
-                          `map` = mapKeys
-                              (λn.Term{
+                          map = mapKeys
+                              (λn. Term{
                                   variable = n})
                               {=}}}}),
-            expected = λ`_`.`type`
+            expected = λ_. `type`
                   Type{
                     literal = LiteralType{
                       integer = IntegerType{
@@ -207,9 +207,9 @@ term nestedAnnotationsTests =
         name = "annotated terms in tuple",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
@@ -219,13 +219,13 @@ term nestedAnnotationsTests =
                       pair = (
                           Term{
                             annotated = AnnotatedTerm{
-                              body = Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                              annotation = Term{`map` = mapKeys (λn.Term{variable = n}) {=}}}},
+                              body = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                              annotation = Term{map = mapKeys (λn. Term{variable = n}) {=}}}},
                           Term{
                             annotated = AnnotatedTerm{
-                              body = Term{literal = Literal{`string` = "hello"}},
-                              annotation = Term{`map` = mapKeys (λn.Term{variable = n}) {=}}}})}),
-            expected = λ`_`.`type`
+                              body = Term{literal = Literal{string = "hello"}},
+                              annotation = Term{map = mapKeys (λn. Term{variable = n}) {=}}}})}),
+            expected = λ_. `type`
                   Type{
                     pair = PairType{
                       first = Type{
@@ -242,9 +242,9 @@ term nestedAnnotationsTests =
         name = "annotated term in function application",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
@@ -261,8 +261,8 @@ term nestedAnnotationsTests =
                                 body = Term{
                                   variable = Name{"x"}}}},
                             annotation = Term{
-                              `map` = mapKeys
-                                  (λn.Term{
+                              map = mapKeys
+                                  (λn. Term{
                                       variable = n})
                                   {=}}}},
                         argument = Term{
@@ -270,13 +270,13 @@ term nestedAnnotationsTests =
                             body = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 42:int32}}},
+                                  int32 = 42:int32}}},
                             annotation = Term{
-                              `map` = mapKeys
-                                  (λn.Term{
+                              map = mapKeys
+                                  (λn. Term{
                                       variable = n})
                                   {=}}}}}}),
-            expected = λ`_`.`type`
+            expected = λ_. `type`
                   Type{
                     literal = LiteralType{
                       integer = IntegerType{
@@ -290,49 +290,49 @@ term annotationsInComplexContextsTests =
     name = "Annotations in complex contexts",
     description = none,
     subgroups = [],
-    `cases` = [
+    cases = [
       TestCaseWithMetadata{
         name = "annotated let binding",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
                     testContext
                     testGraph
                     Term{
-                      `let` = Let{
+                      let = Let{
                         bindings = [
                           Binding{
                             name = Name{"x"},
-                            `term` = Term{
+                            term = Term{
                               annotated = AnnotatedTerm{
                                 body = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 5:int32}}},
-                                annotation = Term{`map` = mapKeys (λn.Term{variable = n}) {=}}}},
+                                      int32 = 5:int32}}},
+                                annotation = Term{map = mapKeys (λn. Term{variable = n}) {=}}}},
                             typeScheme = none},
                           Binding{
                             name = Name{"y"},
-                            `term` = Term{
+                            term = Term{
                               annotated = AnnotatedTerm{
-                                body = Term{literal = Literal{`string` = "world"}},
-                                annotation = Term{`map` = mapKeys (λn.Term{variable = n}) {=}}}},
+                                body = Term{literal = Literal{string = "world"}},
+                                annotation = Term{map = mapKeys (λn. Term{variable = n}) {=}}}},
                             typeScheme = none}],
                         body = Term{
                           annotated = AnnotatedTerm{
                             body = Term{
                               pair = (Term{variable = Name{"x"}}, Term{variable = Name{"y"}})},
                             annotation = Term{
-                              `map` = mapKeys
-                                  (λn.Term{
+                              map = mapKeys
+                                  (λn. Term{
                                       variable = n})
                                   {=}}}}}}),
-            expected = λ`_`.`type`
+            expected = λ_. `type`
                   Type{
                     pair = PairType{
                       first = Type{
@@ -349,40 +349,40 @@ term annotationsInComplexContextsTests =
         name = "annotated record fields",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
                     testContext
                     testGraph
                     Term{
-                      `record` = Record{
+                      record = Record{
                         typeName = testTypePersonName,
                         fields = [
                           Field{
                             name = Name{"firstName"},
-                            `term` = Term{
+                            term = Term{
                               annotated = AnnotatedTerm{
-                                body = Term{literal = Literal{`string` = "Alice"}},
-                                annotation = Term{`map` = mapKeys (λn.Term{variable = n}) {=}}}}},
+                                body = Term{literal = Literal{string = "Alice"}},
+                                annotation = Term{map = mapKeys (λn. Term{variable = n}) {=}}}}},
                           Field{
                             name = Name{"lastName"},
-                            `term` = Term{
+                            term = Term{
                               annotated = AnnotatedTerm{
-                                body = Term{literal = Literal{`string` = "Smith"}},
-                                annotation = Term{`map` = mapKeys (λn.Term{variable = n}) {=}}}}},
+                                body = Term{literal = Literal{string = "Smith"}},
+                                annotation = Term{map = mapKeys (λn. Term{variable = n}) {=}}}}},
                           Field{
                             name = Name{"age"},
-                            `term` = Term{
+                            term = Term{
                               annotated = AnnotatedTerm{
                                 body = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 30:int32}}},
-                                annotation = Term{`map` = mapKeys (λn.Term{variable = n}) {=}}}}}]}}),
-            expected = λ`_`.`type`
+                                      int32 = 30:int32}}},
+                                annotation = Term{map = mapKeys (λn. Term{variable = n}) {=}}}}}]}}),
+            expected = λ_. `type`
                   Type{
                     variable = testTypePersonName}}},
         description = none,
@@ -392,23 +392,23 @@ term annotationsInComplexContextsTests =
         name = "annotated function in application",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.eithers.either
-                  (λe."<<inference error>>")
-                  (λresult.`type`
+            actual = λ_. eithers.either
+                  (λe. "<<inference error>>")
+                  (λresult. `type`
                       (typeSchemeToFType
                         (second (first result))))
                   (inferTypeOf
                     testContext
                     testGraph
                     Term{
-                      `let` = Let{
+                      let = Let{
                         bindings = [
                           Binding{
                             name = Name{"add"},
-                            `term` = Term{
+                            term = Term{
                               annotated = AnnotatedTerm{
                                 body = Term{variable = Name{"hydra.core.lib.math.add"}},
-                                annotation = Term{`map` = mapKeys (λn.Term{variable = n}) {=}}}},
+                                annotation = Term{map = mapKeys (λn. Term{variable = n}) {=}}}},
                             typeScheme = none}],
                         body = Term{
                           application = Application{
@@ -421,10 +421,10 @@ term annotationsInComplexContextsTests =
                                     body = Term{
                                       literal = Literal{
                                         integer = IntegerValue{
-                                          `int32` = 10:int32}}},
+                                          int32 = 10:int32}}},
                                     annotation = Term{
-                                      `map` = mapKeys
-                                          (λn.Term{
+                                      map = mapKeys
+                                          (λn. Term{
                                               variable = n})
                                           {=}}}}}},
                             argument = Term{
@@ -432,13 +432,13 @@ term annotationsInComplexContextsTests =
                                 body = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 20:int32}}},
+                                      int32 = 20:int32}}},
                                 annotation = Term{
-                                  `map` = mapKeys
-                                      (λn.Term{
+                                  map = mapKeys
+                                      (λn. Term{
                                           variable = n})
                                       {=}}}}}}}}),
-            expected = λ`_`.`type`
+            expected = λ_. `type`
                   Type{
                     literal = LiteralType{
                       integer = IntegerType{

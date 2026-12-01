@@ -58,7 +58,7 @@ type Primitive = record{
 type TermCoder = forall a. record{
 
   ## The Hydra type of encoded terms
-  `type`: Type,
+  type: Type,
 
   ## An encode function from terms to native values
   encode: InferenceContext → Graph → Term → either<Error, a>,

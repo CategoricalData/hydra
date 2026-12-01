@@ -16,12 +16,12 @@ term testTypes =
       (
         Name{"hydra.core.error.file.FileError"},
         Type{
-          `union` = [
-            FieldType{name = Name{"invalidPath"}, `type` = Type{literal = LiteralType{`string`}}},
-            FieldType{name = Name{"notFound"}, `type` = Type{variable = Name{"hydra.core.file.FilePath"}}},
-            FieldType{name = Name{"other"}, `type` = Type{literal = LiteralType{`string`}}},
-            FieldType{name = Name{"permissionDenied"}, `type` = Type{variable = Name{"hydra.core.file.FilePath"}}}]}),
-      (Name{"hydra.core.file.FilePath"}, Type{`wrap` = Type{literal = LiteralType{`string`}}}),
+          union = [
+            FieldType{name = Name{"invalidPath"}, type = Type{literal = LiteralType{`string`}}},
+            FieldType{name = Name{"notFound"}, type = Type{variable = Name{"hydra.core.file.FilePath"}}},
+            FieldType{name = Name{"other"}, type = Type{literal = LiteralType{`string`}}},
+            FieldType{name = Name{"permissionDenied"}, type = Type{variable = Name{"hydra.core.file.FilePath"}}}]}),
+      (Name{"hydra.core.file.FilePath"}, Type{wrap = Type{literal = LiteralType{`string`}}}),
       (testTypeBuddyListAName, testTypeBuddyListA),
       (testTypeBuddyListBName, testTypeBuddyListB),
       (testTypeComparisonName, testTypeComparison),

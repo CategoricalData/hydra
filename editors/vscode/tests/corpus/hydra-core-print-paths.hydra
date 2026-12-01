@@ -12,10 +12,10 @@ import hydra.core.paths
 
 ## Parse a printed subterm path (steps joined by '/') back into a SubtermPath
 term parseSubtermPath =
-  λs.optionals.map
-      (λx.wrap(SubtermPath){x})
+  λs. optionals.map
+      (λx. wrap(SubtermPath){x})
       (lists.foldl
-        (λmacc, tok.optionals.bind macc (λacc.optionals.map (λst.lists.concat2 acc [st]) (parseSubtermStep tok)))
+        (λmacc, tok. optionals.bind macc (λacc. optionals.map (λst. lists.concat2 acc [st]) (parseSubtermStep tok)))
         given([])
         (strings.splitOn "/" s))
 
@@ -25,7 +25,7 @@ term parseSubtermStep =
     let segs := strings.splitOn ":" tok in
     let tag := optionals.withDefault tok (lists.at 0:int32 segs) in
     let mpayload := lists.at 1:int32 segs in
-    let name := optionals.map (λx.wrap(Name){x}) mpayload in
+    let name := optionals.map (λx. wrap(Name){x}) mpayload in
     let idx := optionals.bind mpayload parseInt32 in
     ifElse
       (equal tag "annotatedAnnotation")
@@ -41,7 +41,7 @@ term parseSubtermStep =
             given(SubtermStep{applicationFunction})
             (ifElse
               (equal tag "casesCase")
-              (optionals.map (λx.SubtermStep{casesCase = x}) name)
+              (optionals.map (λx. SubtermStep{casesCase = x}) name)
               (ifElse
                 (equal tag "casesDefault")
                 given(SubtermStep{casesDefault})
@@ -53,22 +53,22 @@ term parseSubtermStep =
                     given(SubtermStep{eitherRight})
                     (ifElse
                       (equal tag "injectField")
-                      (optionals.map (λx.SubtermStep{injectField = x}) name)
+                      (optionals.map (λx. SubtermStep{injectField = x}) name)
                       (ifElse
                         (equal tag "lambdaBody")
                         given(SubtermStep{lambdaBody})
                         (ifElse
                           (equal tag "letBinding")
-                          (optionals.map (λx.SubtermStep{letBinding = x}) name)
+                          (optionals.map (λx. SubtermStep{letBinding = x}) name)
                           (ifElse
                             (equal tag "letBody")
                             given(SubtermStep{letBody})
                             (ifElse
                               (equal tag "listElement")
-                              (optionals.map (λx.SubtermStep{listElement = x}) idx)
+                              (optionals.map (λx. SubtermStep{listElement = x}) idx)
                               (ifElse
                                 (equal tag "mapEntry")
-                                (optionals.map (λx.SubtermStep{mapEntry = x}) idx)
+                                (optionals.map (λx. SubtermStep{mapEntry = x}) idx)
                                 (ifElse
                                   (equal tag "optionalGiven")
                                   given(SubtermStep{optionalGiven})
@@ -80,10 +80,10 @@ term parseSubtermStep =
                                       given(SubtermStep{pairSecond})
                                       (ifElse
                                         (equal tag "recordField")
-                                        (optionals.map (λx.SubtermStep{recordField = x}) name)
+                                        (optionals.map (λx. SubtermStep{recordField = x}) name)
                                         (ifElse
                                           (equal tag "setElement")
-                                          (optionals.map (λx.SubtermStep{setElement = x}) idx)
+                                          (optionals.map (λx. SubtermStep{setElement = x}) idx)
                                           (ifElse
                                             (equal tag "typeApplicationBody")
                                             given(SubtermStep{typeApplicationBody})
@@ -94,10 +94,10 @@ term parseSubtermStep =
 
 ## Parse a printed subtype path (steps joined by '/') back into a SubtypePath
 term parseSubtypePath =
-  λs.optionals.map
-      (λx.wrap(SubtypePath){x})
+  λs. optionals.map
+      (λx. wrap(SubtypePath){x})
       (lists.foldl
-        (λmacc, tok.optionals.bind macc (λacc.optionals.map (λst.lists.concat2 acc [st]) (parseSubtypeStep tok)))
+        (λmacc, tok. optionals.bind macc (λacc. optionals.map (λst. lists.concat2 acc [st]) (parseSubtypeStep tok)))
         given([])
         (strings.splitOn "/" s))
 
@@ -107,7 +107,7 @@ term parseSubtypeStep =
     let segs := strings.splitOn ":" tok in
     let tag := optionals.withDefault tok (lists.at 0:int32 segs) in
     let mpayload := lists.at 1:int32 segs in
-    let name := optionals.map (λx.wrap(Name){x}) mpayload in
+    let name := optionals.map (λx. wrap(Name){x}) mpayload in
     ifElse
       (equal tag "annotatedBody")
       given(SubtypeStep{annotatedBody})
@@ -155,68 +155,66 @@ term parseSubtypeStep =
                                   given(SubtypeStep{pairSecond})
                                   (ifElse
                                     (equal tag "recordField")
-                                    (optionals.map (λx.SubtypeStep{recordField = x}) name)
+                                    (optionals.map (λx. SubtypeStep{recordField = x}) name)
                                     (ifElse
                                       (equal tag "setElement")
                                       given(SubtypeStep{setElement})
                                       (ifElse
                                         (equal tag "unionField")
-                                        (optionals.map (λx.SubtypeStep{unionField = x}) name)
+                                        (optionals.map (λx. SubtypeStep{unionField = x}) name)
                                         (ifElse (equal tag "wrapBody") given(SubtypeStep{wrapBody}) none))))))))))))))))))
 
 ## Print a subterm path as its steps joined by '/'
-term subtermPath = λpath.strings.join "/" (lists.map subtermStep (SubtermPath[] path))
+term subtermPath = λpath. strings.join "/" (lists.map subtermStep (SubtermPath[] path))
 
 ## Print a subterm step in its round-trippable notation
 term subtermStep =
-  λstep.cases(SubtermStep){
-      annotatedAnnotation = λ`_`."annotatedAnnotation",
-      annotatedBody = λ`_`."annotatedBody",
-      applicationArgument = λ`_`."applicationArgument",
-      applicationFunction = λ`_`."applicationFunction",
-      casesCase = λname.strings.concat2 "casesCase:" (Name[] name),
-      casesDefault = λ`_`."casesDefault",
-      eitherLeft = λ`_`."eitherLeft",
-      eitherRight = λ`_`."eitherRight",
-      injectField = λname.strings.concat2 "injectField:" (Name[] name),
-      lambdaBody = λ`_`."lambdaBody",
-      letBinding = λname.strings.concat2 "letBinding:" (Name[] name),
-      letBody = λ`_`."letBody",
-      listElement = λi.strings.concat2 "listElement:" (printInt32 i),
-      mapEntry = λi.strings.concat2 "mapEntry:" (printInt32 i),
-      optionalGiven = λ`_`."optionalGiven",
-      pairFirst = λ`_`."pairFirst",
-      pairSecond = λ`_`."pairSecond",
-      recordField = λname.strings.concat2 "recordField:" (Name[] name),
-      setElement = λi.strings.concat2 "setElement:" (printInt32 i),
-      typeApplicationBody = λ`_`."typeApplicationBody",
-      typeLambdaBody = λ`_`."typeLambdaBody",
-      wrapBody = λ`_`."wrapBody"}
-      step
+  λstep. case SubtermStep step {
+      annotatedAnnotation _ = "annotatedAnnotation",
+      annotatedBody _ = "annotatedBody",
+      applicationArgument _ = "applicationArgument",
+      applicationFunction _ = "applicationFunction",
+      casesCase name = strings.concat2 "casesCase:" (Name[] name),
+      casesDefault _ = "casesDefault",
+      eitherLeft _ = "eitherLeft",
+      eitherRight _ = "eitherRight",
+      injectField name = strings.concat2 "injectField:" (Name[] name),
+      lambdaBody _ = "lambdaBody",
+      letBinding name = strings.concat2 "letBinding:" (Name[] name),
+      letBody _ = "letBody",
+      listElement i = strings.concat2 "listElement:" (printInt32 i),
+      mapEntry i = strings.concat2 "mapEntry:" (printInt32 i),
+      optionalGiven _ = "optionalGiven",
+      pairFirst _ = "pairFirst",
+      pairSecond _ = "pairSecond",
+      recordField name = strings.concat2 "recordField:" (Name[] name),
+      setElement i = strings.concat2 "setElement:" (printInt32 i),
+      typeApplicationBody _ = "typeApplicationBody",
+      typeLambdaBody _ = "typeLambdaBody",
+      wrapBody _ = "wrapBody"}
 
 ## Print a subtype path as its steps joined by '/'
-term subtypePath = λpath.strings.join "/" (lists.map subtypeStep (SubtypePath[] path))
+term subtypePath = λpath. strings.join "/" (lists.map subtypeStep (SubtypePath[] path))
 
 ## Print a subtype step in its round-trippable notation
 term subtypeStep =
-  λstep.cases(SubtypeStep){
-      annotatedBody = λ`_`."annotatedBody",
-      applicationArgument = λ`_`."applicationArgument",
-      applicationFunction = λ`_`."applicationFunction",
-      effectValue = λ`_`."effectValue",
-      eitherLeft = λ`_`."eitherLeft",
-      eitherRight = λ`_`."eitherRight",
-      forallBody = λ`_`."forallBody",
-      functionCodomain = λ`_`."functionCodomain",
-      functionDomain = λ`_`."functionDomain",
-      listElement = λ`_`."listElement",
-      mapKeys = λ`_`."mapKeys",
-      mapValues = λ`_`."mapValues",
-      optionalElement = λ`_`."optionalElement",
-      pairFirst = λ`_`."pairFirst",
-      pairSecond = λ`_`."pairSecond",
-      recordField = λname.strings.concat2 "recordField:" (Name[] name),
-      setElement = λ`_`."setElement",
-      unionField = λname.strings.concat2 "unionField:" (Name[] name),
-      wrapBody = λ`_`."wrapBody"}
-      step
+  λstep. case SubtypeStep step {
+      annotatedBody _ = "annotatedBody",
+      applicationArgument _ = "applicationArgument",
+      applicationFunction _ = "applicationFunction",
+      effectValue _ = "effectValue",
+      eitherLeft _ = "eitherLeft",
+      eitherRight _ = "eitherRight",
+      forallBody _ = "forallBody",
+      functionCodomain _ = "functionCodomain",
+      functionDomain _ = "functionDomain",
+      listElement _ = "listElement",
+      mapKeys _ = "mapKeys",
+      mapValues _ = "mapValues",
+      optionalElement _ = "optionalElement",
+      pairFirst _ = "pairFirst",
+      pairSecond _ = "pairSecond",
+      recordField name = strings.concat2 "recordField:" (Name[] name),
+      setElement _ = "setElement",
+      unionField name = strings.concat2 "unionField:" (Name[] name),
+      wrapBody _ = "wrapBody"}

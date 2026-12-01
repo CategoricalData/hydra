@@ -11,7 +11,7 @@ import hydra.core.paths
 term eraseSubtermPath =
   λpath.
     let steps := SubtermPath[] path in
-    let go := λacc, step.optionals.match
+    let go := λacc, step. optionals.match
           acc
           none
           (λstateP.
@@ -19,27 +19,22 @@ term eraseSubtermPath =
             let pendingEntry := second stateP in
             ifElse
               pendingEntry
-              (cases(SubtermStep){
-                pairFirst = λ`_`.given((concat2 out [SubtypeStep{mapKeys}], false)),
-                pairSecond = λ`_`.given((concat2 out [SubtypeStep{mapValues}], false)),
-                `_` = none}
-                step)
-              (cases(SubtermStep){
-                mapEntry = λ`_`.given((out, true)),
-                `_` = optionals.map
-                    (λst.(concat2 out [st], false))
-                    (eraseSubtermStep step)}
-                step)) in
+              (case SubtermStep step {
+                pairFirst _ = given((concat2 out [SubtypeStep{mapKeys}], false)),
+                pairSecond _ = given((concat2 out [SubtypeStep{mapValues}], false)),
+                _ = none})
+              (case SubtermStep step {
+                mapEntry _ = given((out, true)),
+                _ = optionals.map (λst. (concat2 out [st], false)) (eraseSubtermStep step)})) in
     let result := foldl go given(([], false)) steps in
-    optionals.bind result (λstateP.ifElse (second stateP) none given(SubtypePath{first stateP}))
+    optionals.bind result (λstateP. ifElse (second stateP) none given(SubtypePath{first stateP}))
 
 ## The subtype-side analog of a subterm step on the data fragment, or nothing on the computation fragment
 term eraseSubtermStep =
-  λstep.cases(SubtermStep){
-      listElement = λ`_`.given(SubtypeStep{listElement}),
-      setElement = λ`_`.given(SubtypeStep{setElement}),
-      optionalGiven = λ`_`.given(SubtypeStep{optionalElement}),
-      injectField = λn.given(SubtypeStep{unionField = n}),
-      recordField = λn.given(SubtypeStep{recordField = n}),
-      `_` = none}
-      step
+  λstep. case SubtermStep step {
+      listElement _ = given(SubtypeStep{listElement}),
+      setElement _ = given(SubtypeStep{setElement}),
+      optionalGiven _ = given(SubtypeStep{optionalElement}),
+      injectField n = given(SubtypeStep{unionField = n}),
+      recordField n = given(SubtypeStep{recordField = n}),
+      _ = none}

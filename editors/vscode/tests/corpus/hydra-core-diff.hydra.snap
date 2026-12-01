@@ -43,15 +43,13 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  `set`: a,
+>  set: a,
 #^^ source.hydra
-#  ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#   ^^^ source.hydra variable.other.escaped.hydra
-#      ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#       ^ source.hydra punctuation.separator.type.hydra
-#        ^ source.hydra
-#         ^ source.hydra variable.other.hydra
-#          ^^ source.hydra
+#  ^^^ source.hydra variable.other.member.hydra
+#     ^ source.hydra punctuation.separator.type.hydra
+#      ^ source.hydra
+#       ^ source.hydra variable.other.hydra
+#        ^^ source.hydra
 >
 >  ## Remove this position (valid only at a removable position, e.g. a record field or collection element)
 #^^ source.hydra
@@ -170,15 +168,13 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  `type`: t}
+>  type: t}
 #^^ source.hydra
-#  ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#   ^^^^ source.hydra variable.other.escaped.hydra
-#       ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#        ^ source.hydra punctuation.separator.type.hydra
-#         ^ source.hydra
-#          ^ source.hydra variable.other.hydra
-#           ^^ source.hydra
+#  ^^^^ source.hydra variable.other.member.hydra
+#      ^ source.hydra punctuation.separator.type.hydra
+#       ^ source.hydra
+#        ^ source.hydra variable.other.hydra
+#         ^^ source.hydra
 >
 >## A value supplied for a residual (deferred) hole, identified by its path (engine-internal)
 #^^ source.hydra comment.block.documentation.hydra
@@ -574,15 +570,13 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  `type`: t}
+>  type: t}
 #^^ source.hydra
-#  ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#   ^^^^ source.hydra variable.other.escaped.hydra
-#       ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#        ^ source.hydra punctuation.separator.type.hydra
-#         ^ source.hydra
-#          ^ source.hydra variable.other.hydra
-#           ^^ source.hydra
+#  ^^^^ source.hydra variable.other.member.hydra
+#      ^ source.hydra punctuation.separator.type.hydra
+#       ^ source.hydra
+#        ^ source.hydra variable.other.hydra
+#         ^^ source.hydra
 >
 >## A hole located within a named type of a schema. A type with several holes yields several SchemaHoles sharing a typeName.
 #^^ source.hydra comment.block.documentation.hydra

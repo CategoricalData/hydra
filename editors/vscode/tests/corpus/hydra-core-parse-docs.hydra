@@ -16,16 +16,16 @@ term parseDocAnnotation =
     let parts := strings.splitOn " " inner, tag := withDefault "" (lists.head parts), rhs := strings.join " " (lists.drop 1:int32 parts)
     in ifElse
       (equal tag "primitive")
-      given(EntityReference{definition = DefinitionReference{`primitive` = wrap(Name){rhs}}})
+      given(EntityReference{definition = DefinitionReference{primitive = wrap(Name){rhs}}})
       (ifElse
         (equal tag "term")
-        given(EntityReference{definition = DefinitionReference{`term` = wrap(Name){rhs}}})
+        given(EntityReference{definition = DefinitionReference{term = wrap(Name){rhs}}})
         (ifElse
           (equal tag "type")
-          given(EntityReference{definition = DefinitionReference{`type` = wrap(Name){rhs}}})
+          given(EntityReference{definition = DefinitionReference{type = wrap(Name){rhs}}})
           (ifElse
             (equal tag "module")
-            given(EntityReference{`module` = wrap(ModuleName){rhs}})
+            given(EntityReference{module = wrap(ModuleName){rhs}})
             (ifElse
               (equal tag "package")
               given(EntityReference{package = wrap(PackageName){rhs}})
@@ -42,6 +42,6 @@ term parseDocString =
         in match
           mref
           [DocSegment{text = strings.concat2 "{@" part}]
-          (λref.givens
+          (λref. givens
               [given(DocSegment{ref = ref}), ifElse (equal after "") none given(DocSegment{text = after})])
     in lists.cons DocSegment{text = `head_`} (lists.concat (lists.map toSeg `tail_`))

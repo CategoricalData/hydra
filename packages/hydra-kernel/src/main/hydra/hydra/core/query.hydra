@@ -16,13 +16,13 @@ type ComparisonConstraint = union{
 type Edge = record{
 
   ## The name of a record type, for which the edge also specifies an out- and an in- projection
-  `type`: Name,
+  type: Name,
 
   ## The field representing the out-projection of the edge. Defaults to 'out'.
   out: optional<Name>,
 
   ## The field representing the in-projection of the edge. Defaults to 'in'.
-  `in`: optional<Name>}
+  in: optional<Name>}
 
 ## A query pattern which matches within a designated component subgraph
 type GraphPattern = record{
@@ -37,7 +37,7 @@ type GraphPattern = record{
 type Node = union{
 
   ## A graph term; an expression which is valid in the graph being matched
-  `term`: Term,
+  term: Term,
 
   ## A query variable, not to be confused with a variable term
   variable: Variable,
@@ -61,10 +61,10 @@ type Path = union{
 type PathEquation = record{
 
   ## The left-hand side of the equation
-  `left`: Path,
+  left: Path,
 
   ## The right-hand side of the equation
-  `right`: Path}
+  right: Path}
 
 ## A query pattern
 type Pattern = union{
@@ -151,7 +151,7 @@ type Step = union{
   edge: Edge,
 
   ## A projection from a record through one of its fields
-  `project`: Projection,
+  project: Projection,
 
   ## A comparison of two terms
   compare: ComparisonConstraint}

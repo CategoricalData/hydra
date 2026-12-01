@@ -22,14 +22,14 @@ term allTests =
             name = "decodesValidUtf8",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "empty bytes",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -40,12 +40,12 @@ term allTests =
                                   variable = Name{"hydra.core.lib.text.decodeUtf8"}},
                                 argument = Term{
                                   literal = Literal{
-                                    `binary` = "":binary}}}}),
-                    expected = λ`_`.`term`
+                                    binary = "":binary}}}}),
+                    expected = λ_. `term`
                           Term{
-                            `either` = right(Term{
+                            either = right(Term{
                                 literal = Literal{
-                                  `string` = ""}})}}},
+                                  string = ""}})}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.text.decodeUtf8.decodesValidUtf8"}]},
@@ -53,9 +53,9 @@ term allTests =
                 name = "ASCII text",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -66,12 +66,12 @@ term allTests =
                                   variable = Name{"hydra.core.lib.text.decodeUtf8"}},
                                 argument = Term{
                                   literal = Literal{
-                                    `binary` = "aGVsbG8=":binary}}}}),
-                    expected = λ`_`.`term`
+                                    binary = "aGVsbG8=":binary}}}}),
+                    expected = λ_. `term`
                           Term{
-                            `either` = right(Term{
+                            either = right(Term{
                                 literal = Literal{
-                                  `string` = "hello"}})}}},
+                                  string = "hello"}})}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.text.decodeUtf8.decodesValidUtf8"}]},
@@ -79,9 +79,9 @@ term allTests =
                 name = "multi-byte UTF-8 text",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -92,12 +92,12 @@ term allTests =
                                   variable = Name{"hydra.core.lib.text.decodeUtf8"}},
                                 argument = Term{
                                   literal = Literal{
-                                    `binary` = "w6l2w6luZW1lbnQ=":binary}}}}),
-                    expected = λ`_`.`term`
+                                    binary = "w6l2w6luZW1lbnQ=":binary}}}}),
+                    expected = λ_. `term`
                           Term{
-                            `either` = right(Term{
+                            either = right(Term{
                                 literal = Literal{
-                                  `string` = "événement"}})}}},
+                                  string = "événement"}})}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.text.decodeUtf8.decodesValidUtf8"}]}]},
@@ -105,14 +105,14 @@ term allTests =
             name = "leftOnInvalidUtf8",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "invalid lone continuation byte",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -127,27 +127,27 @@ term allTests =
                                       variable = Name{"hydra.core.lib.text.decodeUtf8"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `binary` = "gA==":binary}}}}}}),
-                    expected = λ`_`.`term`
+                                        binary = "gA==":binary}}}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.text.decodeUtf8.leftOnInvalidUtf8"}]}]}],
-        `cases` = []},
+        cases = []},
       TestGroup{
         name = "encodesExactUtf8Bytes",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "empty string",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -158,11 +158,11 @@ term allTests =
                               variable = Name{"hydra.core.lib.text.encodeUtf8"}},
                             argument = Term{
                               literal = Literal{
-                                `string` = ""}}}}),
-                expected = λ`_`.`term`
+                                string = ""}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `binary` = "":binary}}}},
+                          binary = "":binary}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.text.encodeUtf8.encodesExactUtf8Bytes"}]},
@@ -170,9 +170,9 @@ term allTests =
             name = "ASCII text",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -183,11 +183,11 @@ term allTests =
                               variable = Name{"hydra.core.lib.text.encodeUtf8"}},
                             argument = Term{
                               literal = Literal{
-                                `string` = "hello"}}}}),
-                expected = λ`_`.`term`
+                                string = "hello"}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `binary` = "aGVsbG8=":binary}}}},
+                          binary = "aGVsbG8=":binary}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.text.encodeUtf8.encodesExactUtf8Bytes"}]},
@@ -195,9 +195,9 @@ term allTests =
             name = "multi-byte UTF-8 text",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -208,12 +208,12 @@ term allTests =
                               variable = Name{"hydra.core.lib.text.encodeUtf8"}},
                             argument = Term{
                               literal = Literal{
-                                `string` = "événement"}}}}),
-                expected = λ`_`.`term`
+                                string = "événement"}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `binary` = "w6l2w6luZW1lbnQ=":binary}}}},
+                          binary = "w6l2w6luZW1lbnQ=":binary}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.text.encodeUtf8.encodesExactUtf8Bytes"}]}]}],
-    `cases` = []}
+    cases = []}

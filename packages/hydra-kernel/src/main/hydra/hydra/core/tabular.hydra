@@ -7,7 +7,7 @@ import hydra.core.relational
 ## A column type, consisting of a name and a value type
 type ColumnType = record{
   name: ColumnName,
-  `type`: Type}
+  type: Type}
 
 ## A data row, containing optional-valued cells; one per column
 type DataRow = forall v. wrap(list<optional<v>>)

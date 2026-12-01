@@ -23,7 +23,7 @@ type Value = union{
   array: list<Value>,
 
   ## A boolean value
-  `boolean`: boolean,
+  boolean: boolean,
 
   ## JSON's null value
   null: unit,
@@ -35,4 +35,4 @@ type Value = union{
   object: list<(string, Value)>,
 
   ## A string value
-  `string`: string}
+  string: string}

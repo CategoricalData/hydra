@@ -21,26 +21,25 @@ import hydra.core.typing
 
 ## Build a candidate alias from the last n dotted segments of a module's full name
 term aliasFromSuffix =
-  λsegs, n.let dropCount := sub (lists.length segs) n in strings.join "." (lists.drop dropCount segs)
+  λsegs, n. let dropCount := sub (lists.length segs) n in strings.join "." (lists.drop dropCount segs)
 
 ## Show a definition as a string, shortening nominal references via the given import-alias map (#803)
 term definition =
-  λaliases, def.cases(Definition){
-      `primitive` = λpd.primitiveDefinition aliases pd,
-      `term` = λtd.termDefinition aliases td,
-      `type` = λtyd.typeDefinition aliases tyd}
-      def
+  λaliases, def. case Definition def {
+      primitive pd = primitiveDefinition aliases pd,
+      term td = termDefinition aliases td,
+      type tyd = typeDefinition aliases tyd}
 
 ## Split a (possibly multi-line) string into '## '-prefixed doc-comment lines, one per embedded newline
-term docCommentLinesOf = λs.lists.map (λln.strings.concat2 "## " ln) (strings.splitOn "\n" s)
+term docCommentLinesOf = λs. lists.map (λln. strings.concat2 "## " ln) (strings.splitOn "\n" s)
 
 ## Show an EntityMetadata as a block of '##' doc-comment lines
 term entityMetadataDoc =
   λem.
-    let descLine := optionals.match (EntityMetadata[description] em) [] (λd.docCommentLinesOf d) in
+    let descLine := optionals.match (EntityMetadata[description] em) [] (λd. docCommentLinesOf d) in
     let commentBlocks := lists.concat (lists.map docCommentLinesOf (EntityMetadata[comments] em)) in
     let seeAlsoLines := lists.map
-        (λref.strings.concat ["## @seeAlso ", entityReferenceDoc ref])
+        (λref. strings.concat ["## @seeAlso ", entityReferenceDoc ref])
         (EntityMetadata[seeAlso] em) in
     let lifecycleLines := optionals.match
         (EntityMetadata[lifecycle] em)
@@ -49,53 +48,48 @@ term entityMetadataDoc =
           let avail := optionals.match
               (LifecycleInfo[availableSince] lc)
               []
-              (λv.[strings.concat2 "## @availableSince " (Version[] v)]) in
+              (λv. [strings.concat2 "## @availableSince " (Version[] v)]) in
           let depr := optionals.match
               (LifecycleInfo[deprecatedSince] lc)
               []
-              (λv.[strings.concat2 "## @deprecatedSince " (Version[] v)]) in
+              (λv. [strings.concat2 "## @deprecatedSince " (Version[] v)]) in
           lists.concat2 avail depr) in
     let provisionLines := lists.map
         (λp.
-          let localName := localNameOf (Provision[name] p), tag := cases(ProvisionKind){
-              requirement = λ`_`."@requirement",
-              recommendation = λ`_`."@recommendation"}
-              (Provision[kind] p)
+          let localName := localNameOf (Provision[name] p), tag := case ProvisionKind (Provision[kind] p) {requirement _ = "@requirement", recommendation _ = "@recommendation"}
           in strings.concat ["## ", tag, " ", localName, ": ", Provision[statement] p])
         (EntityMetadata[provisions] em) in
     let keyLines := lists.concat [seeAlsoLines, lifecycleLines, provisionLines] in
-    let sections := lists.filter (λs.not (lists.isEmpty s)) [descLine, commentBlocks, keyLines] in
-    strings.join "\n##\n" (lists.map (λs.strings.join "\n" s) sections)
+    let sections := lists.filter (λs. not (lists.isEmpty s)) [descLine, commentBlocks, keyLines] in
+    strings.join "\n##\n" (lists.map (λs. strings.join "\n" s) sections)
 
 ## Show an EntityReference using the type/term/primitive/module/package/term-expr/type-expr tags
 term entityReferenceDoc =
-  λref.cases(EntityReference){
-      definition = λdefRef.cases(DefinitionReference){
-            `type` = λn.strings.concat2 "type " (Name[] n),
-            `term` = λn.strings.concat2 "term " (Name[] n),
-            `primitive` = λn.strings.concat2 "primitive " (Name[] n)}
-            defRef,
-      `module` = λmn.strings.concat2 "module " (ModuleName[] mn),
-      package = λpn.strings.concat2 "package " (PackageName[] pn),
-      termExpr = λt.strings.concat2 "term-expr " t,
-      typeExpr = λt.strings.concat2 "type-expr " t}
-      ref
+  λref. case EntityReference ref {
+      definition defRef = case DefinitionReference defRef {
+          type n = strings.concat2 "type " (Name[] n),
+          term n = strings.concat2 "term " (Name[] n),
+          primitive n = strings.concat2 "primitive " (Name[] n)},
+      module mn = strings.concat2 "module " (ModuleName[] mn),
+      package pn = strings.concat2 "package " (PackageName[] pn),
+      termExpr t = strings.concat2 "term-expr " t,
+      typeExpr t = strings.concat2 "type-expr " t}
 
 ## One growth round of the alias-collision fixed point: colliding non-shortest members grow
 term growAliasesStep =
   λsegsMap, state, `_ign`.
     let nss := maps.keys segsMap in
-    let segsFor := λnm.optionals.withDefault [] (maps.lookup nm segsMap) in
-    let takenFor := λnm.optionals.withDefault 1:int32 (maps.lookup nm state) in
+    let segsFor := λnm. optionals.withDefault [] (maps.lookup nm segsMap) in
+    let takenFor := λnm. optionals.withDefault 1:int32 (maps.lookup nm state) in
     let entries := lists.map
         (λnm.
           let segs := segsFor nm, n := takenFor nm, segCount := lists.length segs, aliasStr := aliasFromSuffix segs n
           in (nm, (n, (segCount, aliasStr))))
         nss in
-    let aliasKey := λe.second (second (second e)) in
-    let segCountOf := λe.first (second (second e)) in
+    let aliasKey := λe. second (second (second e)) in
+    let segCountOf := λe. first (second (second e)) in
     let aliasCounts := lists.foldl
-        (λm, e.maps.insert
+        (λm, e. maps.insert
             (aliasKey e)
             (add
               1:int32
@@ -112,7 +106,7 @@ term growAliasesStep =
             (optionals.match
               (maps.lookup k m)
               segCount
-              (λprev.ifElse (lt segCount prev) segCount prev))
+              (λprev. ifElse (lt segCount prev) segCount prev))
             m)
         maps.empty
         entries in
@@ -151,20 +145,20 @@ term growAliasesStep =
 ## Show a module dependency as an import declaration, using the given alias map
 term importDecl =
   λaliases, d.
-    let depMod := ModuleDependency[`module`] d in
+    let depMod := ModuleDependency[module] d in
     let modNameStr := moduleNameString depMod in
     let aliasSuffix := optionals.match
         (maps.lookup depMod aliases)
         ""
-        (λalias.ifElse (strings.isEmpty alias) "" (strings.concat [" as ", alias])) in
+        (λalias. ifElse (strings.isEmpty alias) "" (strings.concat [" as ", alias])) in
     let pkgSuffix := optionals.match
         (ModuleDependency[package] d)
         ""
-        (λpkg.strings.concat [" from ", PackageName[] pkg]) in
+        (λpkg. strings.concat [" from ", PackageName[] pkg]) in
     strings.concat ["import ", modNameStr, aliasSuffix, pkgSuffix]
 
 ## Compute the printing alias for every module referenced by the given module's definitions, plus the module's own namespace (mapped to the empty alias, for self-reference shortening, #711); context-free, so every real dependency stays aliased
-term moduleAliases = λmod.moduleAliasesWith maps.empty mod
+term moduleAliases = λmod. moduleAliasesWith maps.empty mod
 
 ## Compute the printing alias for every module referenced by the given module's definitions, given the full declared-name universe of modules in scope (#5/#711); the printed module's own namespace is always mapped to the empty alias for self-reference shortening (#711/#803)
 term moduleAliasesWith =
@@ -173,27 +167,28 @@ term moduleAliasesWith =
     let defs := Module[definitions] mod in
     let namesByModRaw := definitionDependencyNamesByModule defs in
     let namesByMod := maps.delete ownNs namesByModRaw in
-    let nssAsList := lists.sortBy (λnm.ModuleName[] nm) (maps.keys namesByMod) in
+    let nssAsList := lists.sortBy (λnm. ModuleName[] nm) (maps.keys namesByMod) in
     let ownLocalNames := sets.fromList
         (lists.map
-          (λdef.localNameOf
-              (cases(Definition){
-                `type` = λtd.TypeDefinition[name] td,
-                `term` = λtd.TermDefinition[name] td,
-                `primitive` = λpd.PrimitiveDefinition[name] pd}
-                def))
+          (λdef. localNameOf
+              (case Definition def {
+                type td = TypeDefinition[name] td,
+                term td = TermDefinition[name] td,
+                primitive pd = PrimitiveDefinition[name] pd}))
           defs) in
     let declaredImportNames := nssAsList in
-    let otherLocalNamesExcluding := λd.sets.unions
+    let otherLocalNamesExcluding := λd. sets.unions
           (lists.cons
             ownLocalNames
             (lists.map
-              (λother.sets.map
+              (λother. sets.map
                   localNameOf
-                  (optionals.withDefault sets.empty (maps.lookup other universe)))
-              (lists.filter (λnm.not (equal nm d)) declaredImportNames))) in
+                  (optionals.withDefault
+                    sets.empty
+                    (maps.lookup other universe)))
+              (lists.filter (λnm. not (equal nm d)) declaredImportNames))) in
     let allBinderLocalNames := sets.map localNameOf (allBinderNamesInDefinitions defs) in
-    let isSafeBare := λd.optionals.match
+    let isSafeBare := λd. optionals.match
           (maps.lookup d universe)
           false
           (λdeclaredNames.
@@ -203,27 +198,28 @@ term moduleAliasesWith =
                   maps.empty
                   (maps.lookup d namesByMod)) in
             let otherLocalNames := otherLocalNamesExcluding d in
-            let isUnsafe := λlocal.not
+            let isUnsafe := λlocal. not
                   (and
                     (sets.member local declaredLocalNames)
                     (and
                       (not (sets.member local otherLocalNames))
-                      (not (sets.member local allBinderLocalNames)))) in
+                      (not
+                        (sets.member local allBinderLocalNames)))) in
             lists.isEmpty (lists.filter isUnsafe referencedLocalNames)) in
     let bareList := lists.filter isSafeBare nssAsList in
-    let aliasedList := lists.filter (λnm.not (isSafeBare nm)) nssAsList in
-    let segmentsOf := λnm.strings.splitOn "." (ModuleName[] nm) in
-    let segsMap := maps.fromList (lists.map (λnm.(nm, segmentsOf nm)) aliasedList) in
+    let aliasedList := lists.filter (λnm. not (isSafeBare nm)) nssAsList in
+    let segmentsOf := λnm. strings.splitOn "." (ModuleName[] nm) in
+    let segsMap := maps.fromList (lists.map (λnm. (nm, segmentsOf nm)) aliasedList) in
     let maxSegs := lists.foldl
-        (λa, b.ifElse (gt a b) a b)
+        (λa, b. ifElse (gt a b) a b)
         1:int32
-        (lists.map (λnm.lists.length (segmentsOf nm)) aliasedList) in
-    let initialState := maps.fromList (lists.map (λnm.(nm, 1:int32)) aliasedList) in
+        (lists.map (λnm. lists.length (segmentsOf nm)) aliasedList) in
+    let initialState := maps.fromList (lists.map (λnm. (nm, 1:int32)) aliasedList) in
     let finalState := lists.foldl (growAliasesStep segsMap) initialState (lists.replicate maxSegs unit) in
-    let bareAliases := maps.fromList (lists.map (λnm.(nm, "")) bareList) in
+    let bareAliases := maps.fromList (lists.map (λnm. (nm, "")) bareList) in
     let aliasedAliases := maps.fromList
         (lists.map
-          (λnm.(
+          (λnm. (
               nm,
               aliasFromSuffix
                 (optionals.withDefault [] (maps.lookup nm segsMap))
@@ -233,7 +229,7 @@ term moduleAliasesWith =
     maps.insert ownNs "" otherAliases
 
 ## Show a module as a string; context-free, so every real dependency stays aliased with a printed import line
-term moduleDefinition = λmod.moduleDefinitionWith maps.empty mod
+term moduleDefinition = λmod. moduleDefinitionWith maps.empty mod
 
 ## Show a module as a string, given the full declared-name universe of modules in scope (#5/#711)
 term moduleDefinitionWith =
@@ -243,14 +239,14 @@ term moduleDefinitionWith =
         (strings.concat ["module ", moduleNameString (Module[name] mod)]) in
     let aliases := moduleAliasesWith universe mod in
     let declaredByModule := maps.fromList
-        (lists.map (λd.(ModuleDependency[`module`] d, d)) (Module[dependencies] mod)) in
+        (lists.map (λd. (ModuleDependency[module] d, d)) (Module[dependencies] mod)) in
     let ownNs := Module[name] mod in
     let usedDeps := lists.map
-        (λnm.maps.findWithDefault
-            ModuleDependency{`module` = nm, package = none}
+        (λnm. maps.findWithDefault
+            ModuleDependency{module = nm, package = none}
             nm
             declaredByModule)
-        (lists.filter (λnm.not (equal nm ownNs)) (maps.keys aliases)) in
+        (lists.filter (λnm. not (equal nm ownNs)) (maps.keys aliases)) in
     let importStrs := lists.map (importDecl aliases) usedDeps in
     let defStrs := lists.map (definition aliases) (Module[definitions] mod) in
     let sections := ifElse
@@ -260,7 +256,7 @@ term moduleDefinitionWith =
     strings.join "\n\n" (lists.cons headerStr sections)
 
 ## Show a module name as a string
-term moduleNameString = λn.ModuleName[] n
+term moduleNameString = λn. ModuleName[] n
 
 ## Show a primitive definition as a string, shortening nominal references via the given import-alias map (#803)
 term primitiveDefinition =
@@ -273,10 +269,10 @@ term primitiveDefinition =
     let implStr := optionals.match
         (PrimitiveDefinition[defaultImplementation] pd)
         ""
-        (λimpl.strings.concat [" = ", termAliased aliases impl]) in
+        (λimpl. strings.concat [" = ", termAliased aliases impl]) in
     let declStr := strings.concat [impureStr, partialStr, "primitive ", localName, " ", sigStr, implStr] in
-    let baseDoc := optionals.match (PrimitiveDefinition[metadata] pd) "" (λmeta.entityMetadataDoc meta) in
-    let sigDocLines := lists.map (λl.strings.concat2 "## " l) (primitiveSignatureDocLines sig) in
+    let baseDoc := optionals.match (PrimitiveDefinition[metadata] pd) "" (λmeta. entityMetadataDoc meta) in
+    let sigDocLines := lists.map (λl. strings.concat2 "## " l) (primitiveSignatureDocLines sig) in
     let sigDoc := strings.join "\n" sigDocLines in
     let fullDoc := ifElse
         (strings.isEmpty sigDoc)
@@ -289,12 +285,12 @@ term primitiveSignatureDocLines =
   λsig.
     let paramLines := optionals.givens
         (lists.map
-          (λp.optionals.map
-              (λd.strings.concat ["@param ", Name[] (Parameter[name] p), ": ", d])
+          (λp. optionals.map
+              (λd. strings.concat ["@param ", Name[] (Parameter[name] p), ": ", d])
               (Parameter[description] p))
           (TermSignature[parameters] sig)) in
     let returnLine := optionals.map
-        (λd.strings.concat ["@return ", d])
+        (λd. strings.concat ["@return ", d])
         (Result[description] (TermSignature[result] sig)) in
     lists.concat2 paramLines (optionals.toList returnLine)
 
@@ -305,7 +301,7 @@ term termDefinition =
     let sigStr := optionals.match
         (TermDefinition[signature] td)
         " "
-        (λsig.strings.concat [" : ", termSignatureAliased aliases sig, " "]) in
+        (λsig. strings.concat [" : ", termSignatureAliased aliases sig, " "]) in
     let peeled := peelTermDescriptionAnnotation (TermDefinition[body] td) in
     let mdesc := first peeled in
     let body := second peeled in
@@ -320,7 +316,7 @@ term termDefinition =
     let withDescDoc := optionals.match
         mdesc
         declStr
-        (λd.strings.concat [strings.join "\n" (docCommentLinesOf d), "\n", declStr]) in
+        (λd. strings.concat [strings.join "\n" (docCommentLinesOf d), "\n", declStr]) in
     withDefinitionDoc (TermDefinition[metadata] td) withDescDoc
 
 ## Show a type definition as a string, shortening nominal references via the given import-alias map (#803)
@@ -340,12 +336,12 @@ term typeDefinition =
     let withDescDoc := optionals.match
         mdesc
         declStr
-        (λd.strings.concat [strings.join "\n" (docCommentLinesOf d), "\n", declStr]) in
+        (λd. strings.concat [strings.join "\n" (docCommentLinesOf d), "\n", declStr]) in
     withDefinitionDoc (TypeDefinition[metadata] td) withDescDoc
 
 ## Prepend a definition's '##' doc-comment block to its printed declaration, if present
 term withDefinitionDoc =
-  λmmeta, declStr.optionals.match
+  λmmeta, declStr. optionals.match
       mmeta
       declStr
       (λmeta.

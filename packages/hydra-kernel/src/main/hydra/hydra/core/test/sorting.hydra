@@ -18,28 +18,28 @@ term allTests =
         name = "topological sort",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "empty set",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λcs.concat2
+                actual = λ_. eithers.either
+                      (λcs. concat2
                           "left("
                           (concat2
                             (`list` (`list` printInt32) cs)
                             ")"))
-                      (λxs.concat2
+                      (λxs. concat2
                           "right("
                           (concat2 (`list` printInt32 xs) ")"))
                       (topologicalSort []),
-                expected = λ`_`.eithers.either
-                      (λcs.concat2
+                expected = λ_. eithers.either
+                      (λcs. concat2
                           "left("
                           (concat2
                             (`list` (`list` printInt32) cs)
                             ")"))
-                      (λxs.concat2
+                      (λxs. concat2
                           "right("
                           (concat2 (`list` printInt32 xs) ")"))
                       right([])}},
@@ -50,23 +50,23 @@ term allTests =
             name = "singleton set",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λcs.concat2
+                actual = λ_. eithers.either
+                      (λcs. concat2
                           "left("
                           (concat2
                             (`list` (`list` printInt32) cs)
                             ")"))
-                      (λxs.concat2
+                      (λxs. concat2
                           "right("
                           (concat2 (`list` printInt32 xs) ")"))
                       (topologicalSort [(1:int32, [])]),
-                expected = λ`_`.eithers.either
-                      (λcs.concat2
+                expected = λ_. eithers.either
+                      (λcs. concat2
                           "left("
                           (concat2
                             (`list` (`list` printInt32) cs)
                             ")"))
-                      (λxs.concat2
+                      (λxs. concat2
                           "right("
                           (concat2 (`list` printInt32 xs) ")"))
                       right([1:int32])}},
@@ -77,24 +77,24 @@ term allTests =
             name = "discrete set with multiple elements",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λcs.concat2
+                actual = λ_. eithers.either
+                      (λcs. concat2
                           "left("
                           (concat2
                             (`list` (`list` printInt32) cs)
                             ")"))
-                      (λxs.concat2
+                      (λxs. concat2
                           "right("
                           (concat2 (`list` printInt32 xs) ")"))
                       (topologicalSort
                         [(3:int32, []), (1:int32, []), (2:int32, [])]),
-                expected = λ`_`.eithers.either
-                      (λcs.concat2
+                expected = λ_. eithers.either
+                      (λcs. concat2
                           "left("
                           (concat2
                             (`list` (`list` printInt32) cs)
                             ")"))
-                      (λxs.concat2
+                      (λxs. concat2
                           "right("
                           (concat2 (`list` printInt32 xs) ")"))
                       right([1:int32, 2:int32, 3:int32])}},
@@ -105,24 +105,24 @@ term allTests =
             name = "linked list",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λcs.concat2
+                actual = λ_. eithers.either
+                      (λcs. concat2
                           "left("
                           (concat2
                             (`list` (`list` printInt32) cs)
                             ")"))
-                      (λxs.concat2
+                      (λxs. concat2
                           "right("
                           (concat2 (`list` printInt32 xs) ")"))
                       (topologicalSort
                         [(3:int32, [1:int32]), (2:int32, [3:int32]), (1:int32, [])]),
-                expected = λ`_`.eithers.either
-                      (λcs.concat2
+                expected = λ_. eithers.either
+                      (λcs. concat2
                           "left("
                           (concat2
                             (`list` (`list` printInt32) cs)
                             ")"))
-                      (λxs.concat2
+                      (λxs. concat2
                           "right("
                           (concat2 (`list` printInt32 xs) ")"))
                       right([1:int32, 3:int32, 2:int32])}},
@@ -133,13 +133,13 @@ term allTests =
             name = "binary tree",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λcs.concat2
+                actual = λ_. eithers.either
+                      (λcs. concat2
                           "left("
                           (concat2
                             (`list` (`list` printInt32) cs)
                             ")"))
-                      (λxs.concat2
+                      (λxs. concat2
                           "right("
                           (concat2 (`list` printInt32 xs) ")"))
                       (topologicalSort
@@ -150,13 +150,13 @@ term allTests =
                           (2:int32, []),
                           (6:int32, []),
                           (5:int32, [])]),
-                expected = λ`_`.eithers.either
-                      (λcs.concat2
+                expected = λ_. eithers.either
+                      (λcs. concat2
                           "left("
                           (concat2
                             (`list` (`list` printInt32) cs)
                             ")"))
-                      (λxs.concat2
+                      (λxs. concat2
                           "right("
                           (concat2 (`list` printInt32 xs) ")"))
                       right([5:int32, 1:int32, 2:int32, 6:int32, 4:int32, 3:int32])}},
@@ -167,13 +167,13 @@ term allTests =
             name = "two trees",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λcs.concat2
+                actual = λ_. eithers.either
+                      (λcs. concat2
                           "left("
                           (concat2
                             (`list` (`list` printInt32) cs)
                             ")"))
-                      (λxs.concat2
+                      (λxs. concat2
                           "right("
                           (concat2 (`list` printInt32 xs) ")"))
                       (topologicalSort
@@ -185,13 +185,13 @@ term allTests =
                           (4:int32, []),
                           (6:int32, []),
                           (7:int32, [])]),
-                expected = λ`_`.eithers.either
-                      (λcs.concat2
+                expected = λ_. eithers.either
+                      (λcs. concat2
                           "left("
                           (concat2
                             (`list` (`list` printInt32) cs)
                             ")"))
-                      (λxs.concat2
+                      (λxs. concat2
                           "right("
                           (concat2 (`list` printInt32 xs) ")"))
                       right([1:int32, 7:int32, 2:int32, 4:int32, 3:int32, 6:int32, 5:int32])}},
@@ -202,24 +202,24 @@ term allTests =
             name = "diamond DAG",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λcs.concat2
+                actual = λ_. eithers.either
+                      (λcs. concat2
                           "left("
                           (concat2
                             (`list` (`list` printInt32) cs)
                             ")"))
-                      (λxs.concat2
+                      (λxs. concat2
                           "right("
                           (concat2 (`list` printInt32 xs) ")"))
                       (topologicalSort
                         [(1:int32, [3:int32, 4:int32]), (3:int32, [2:int32]), (4:int32, [2:int32]), (2:int32, [5:int32]), (5:int32, [])]),
-                expected = λ`_`.eithers.either
-                      (λcs.concat2
+                expected = λ_. eithers.either
+                      (λcs. concat2
                           "left("
                           (concat2
                             (`list` (`list` printInt32) cs)
                             ")"))
-                      (λxs.concat2
+                      (λxs. concat2
                           "right("
                           (concat2 (`list` printInt32 xs) ")"))
                       right([5:int32, 2:int32, 3:int32, 4:int32, 1:int32])}},
@@ -230,24 +230,24 @@ term allTests =
             name = "two-node cycle",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λcs.concat2
+                actual = λ_. eithers.either
+                      (λcs. concat2
                           "left("
                           (concat2
                             (`list` (`list` printInt32) cs)
                             ")"))
-                      (λxs.concat2
+                      (λxs. concat2
                           "right("
                           (concat2 (`list` printInt32 xs) ")"))
                       (topologicalSort
                         [(1:int32, [2:int32]), (2:int32, [1:int32])]),
-                expected = λ`_`.eithers.either
-                      (λcs.concat2
+                expected = λ_. eithers.either
+                      (λcs. concat2
                           "left("
                           (concat2
                             (`list` (`list` printInt32) cs)
                             ")"))
-                      (λxs.concat2
+                      (λxs. concat2
                           "right("
                           (concat2 (`list` printInt32 xs) ")"))
                       left([[1:int32, 2:int32]])}},
@@ -258,24 +258,24 @@ term allTests =
             name = "cycle with incoming and outgoing edges",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λcs.concat2
+                actual = λ_. eithers.either
+                      (λcs. concat2
                           "left("
                           (concat2
                             (`list` (`list` printInt32) cs)
                             ")"))
-                      (λxs.concat2
+                      (λxs. concat2
                           "right("
                           (concat2 (`list` printInt32 xs) ")"))
                       (topologicalSort
                         [(1:int32, [3:int32]), (3:int32, [2:int32]), (2:int32, [3:int32, 4:int32]), (4:int32, [5:int32]), (5:int32, [])]),
-                expected = λ`_`.eithers.either
-                      (λcs.concat2
+                expected = λ_. eithers.either
+                      (λcs. concat2
                           "left("
                           (concat2
                             (`list` (`list` printInt32) cs)
                             ")"))
-                      (λxs.concat2
+                      (λxs. concat2
                           "right("
                           (concat2 (`list` printInt32 xs) ")"))
                       left([[2:int32, 3:int32]])}},
@@ -286,15 +286,15 @@ term allTests =
         name = "topological sort SCC",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "empty set",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`list`
+                actual = λ_. `list`
                       (`list` printInt32)
                       (topologicalSortComponents []),
-                expected = λ`_`.`list` (`list` printInt32) []}},
+                expected = λ_. `list` (`list` printInt32) []}},
             description = none,
             tags = [],
             provisions = []},
@@ -302,11 +302,11 @@ term allTests =
             name = "singleton set",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`list`
+                actual = λ_. `list`
                       (`list` printInt32)
                       (topologicalSortComponents
                         [(1:int32, [])]),
-                expected = λ`_`.`list` (`list` printInt32) [[1:int32]]}},
+                expected = λ_. `list` (`list` printInt32) [[1:int32]]}},
             description = none,
             tags = [],
             provisions = []},
@@ -314,11 +314,11 @@ term allTests =
             name = "discrete set with multiple elements",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`list`
+                actual = λ_. `list`
                       (`list` printInt32)
                       (topologicalSortComponents
                         [(3:int32, []), (1:int32, []), (2:int32, [])]),
-                expected = λ`_`.`list`
+                expected = λ_. `list`
                       (`list` printInt32)
                       [[1:int32], [2:int32], [3:int32]]}},
             description = none,
@@ -328,11 +328,11 @@ term allTests =
             name = "single two-element component #1",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`list`
+                actual = λ_. `list`
                       (`list` printInt32)
                       (topologicalSortComponents
                         [(1:int32, [2:int32]), (2:int32, [])]),
-                expected = λ`_`.`list`
+                expected = λ_. `list`
                       (`list` printInt32)
                       [[2:int32], [1:int32]]}},
             description = none,
@@ -342,11 +342,11 @@ term allTests =
             name = "single two-element component #2",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`list`
+                actual = λ_. `list`
                       (`list` printInt32)
                       (topologicalSortComponents
                         [(2:int32, [1:int32]), (1:int32, [])]),
-                expected = λ`_`.`list`
+                expected = λ_. `list`
                       (`list` printInt32)
                       [[1:int32], [2:int32]]}},
             description = none,
@@ -356,11 +356,11 @@ term allTests =
             name = "multiple-element component",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`list`
+                actual = λ_. `list`
                       (`list` printInt32)
                       (topologicalSortComponents
                         [(2:int32, [1:int32, 3:int32]), (1:int32, [3:int32]), (3:int32, [])]),
-                expected = λ`_`.`list`
+                expected = λ_. `list`
                       (`list` printInt32)
                       [[3:int32], [1:int32], [2:int32]]}},
             description = none,
@@ -370,11 +370,11 @@ term allTests =
             name = "cycle of two nodes #1",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`list`
+                actual = λ_. `list`
                       (`list` printInt32)
                       (topologicalSortComponents
                         [(1:int32, [2:int32]), (2:int32, [1:int32])]),
-                expected = λ`_`.`list`
+                expected = λ_. `list`
                       (`list` printInt32)
                       [[1:int32, 2:int32]]}},
             description = none,
@@ -384,11 +384,11 @@ term allTests =
             name = "cycle of two nodes #2",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`list`
+                actual = λ_. `list`
                       (`list` printInt32)
                       (topologicalSortComponents
                         [(2:int32, [1:int32]), (1:int32, [2:int32])]),
-                expected = λ`_`.`list`
+                expected = λ_. `list`
                       (`list` printInt32)
                       [[1:int32, 2:int32]]}},
             description = none,
@@ -398,11 +398,11 @@ term allTests =
             name = "cycle of three nodes #1",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`list`
+                actual = λ_. `list`
                       (`list` printInt32)
                       (topologicalSortComponents
                         [(1:int32, [2:int32]), (2:int32, [3:int32]), (3:int32, [1:int32])]),
-                expected = λ`_`.`list`
+                expected = λ_. `list`
                       (`list` printInt32)
                       [[1:int32, 2:int32, 3:int32]]}},
             description = none,
@@ -412,11 +412,11 @@ term allTests =
             name = "cycle of three nodes #2",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`list`
+                actual = λ_. `list`
                       (`list` printInt32)
                       (topologicalSortComponents
                         [(2:int32, [1:int32]), (3:int32, [2:int32]), (1:int32, [3:int32])]),
-                expected = λ`_`.`list`
+                expected = λ_. `list`
                       (`list` printInt32)
                       [[1:int32, 2:int32, 3:int32]]}},
             description = none,
@@ -426,7 +426,7 @@ term allTests =
             name = "multiple disconnected cycles",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`list`
+                actual = λ_. `list`
                       (`list` printInt32)
                       (topologicalSortComponents
                         [
@@ -438,7 +438,7 @@ term allTests =
                           (1:int32, [2:int32]),
                           (2:int32, [3:int32]),
                           (3:int32, [1:int32])]),
-                expected = λ`_`.`list`
+                expected = λ_. `list`
                       (`list` printInt32)
                       [[1:int32, 2:int32, 3:int32], [10:int32, 20:int32], [100:int32], [200:int32], [300:int32]]}},
             description = none,
@@ -448,11 +448,11 @@ term allTests =
             name = "complex cycles",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`list`
+                actual = λ_. `list`
                       (`list` printInt32)
                       (topologicalSortComponents
                         [(1:int32, [2:int32, 3:int32]), (2:int32, [3:int32]), (3:int32, [1:int32])]),
-                expected = λ`_`.`list`
+                expected = λ_. `list`
                       (`list` printInt32)
                       [[1:int32, 2:int32, 3:int32]]}},
             description = none,
@@ -462,7 +462,7 @@ term allTests =
             name = "chain of three SCCs",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`list`
+                actual = λ_. `list`
                       (`list` printInt32)
                       (topologicalSortComponents
                         [
@@ -472,7 +472,7 @@ term allTests =
                           (10:int32, [20:int32]),
                           (20:int32, [100:int32, 10:int32]),
                           (100:int32, [])]),
-                expected = λ`_`.`list`
+                expected = λ_. `list`
                       (`list` printInt32)
                       [[100:int32], [10:int32, 20:int32], [1:int32, 2:int32, 3:int32]]}},
             description = none,
@@ -482,7 +482,7 @@ term allTests =
             name = "SCCs with dependencies to/from non-SCC nodes",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`list`
+                actual = λ_. `list`
                       (`list` printInt32)
                       (topologicalSortComponents
                         [
@@ -497,7 +497,7 @@ term allTests =
                           (300:int32, [100:int32]),
                           (1000:int32, []),
                           (2000:int32, [])]),
-                expected = λ`_`.`list`
+                expected = λ_. `list`
                       (`list` printInt32)
                       [
                         [30:int32],
@@ -512,4 +512,4 @@ term allTests =
             description = none,
             tags = [],
             provisions = []}]}],
-    `cases` = []}
+    cases = []}

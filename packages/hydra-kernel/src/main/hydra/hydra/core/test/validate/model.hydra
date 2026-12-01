@@ -29,19 +29,19 @@ term allTests =
       unknownPrimitiveTests,
       untypedTermVariableTests,
       variableShadowingTests],
-    `cases` = []}
+    cases = []}
 
 term annotationTests =
   TestGroup{
     name = "annotations",
     description = none,
     subgroups = [],
-    `cases` = [
+    cases = [
       TestCaseWithMetadata{
         name = "annotated term is valid",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.match
+            actual = λ_. match
                   (lists.head
                     (ValidationResult[errors]
                       (`term`
@@ -51,13 +51,13 @@ term annotationTests =
                         Term{
                           literal = Literal{
                             integer = IntegerValue{
-                              `int32` = 42:int32}}})))
+                              int32 = 42:int32}}})))
                   "valid"
-                  (λe.invalidTermError e),
-            expected = λ`_`.match
+                  (λe. invalidTermError e),
+            expected = λ_. match
                   none
                   "valid"
-                  (λe.invalidTermError e)}},
+                  (λe. invalidTermError e)}},
         description = none,
         tags = [],
         provisions = []}]}
@@ -67,12 +67,12 @@ term duplicateBindingsTests =
     name = "duplicate bindings",
     description = none,
     subgroups = [],
-    `cases` = [
+    cases = [
       TestCaseWithMetadata{
         name = "no bindings (literal)",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.match
+            actual = λ_. match
                   (lists.head
                     (ValidationResult[errors]
                       (`term`
@@ -82,13 +82,13 @@ term duplicateBindingsTests =
                         Term{
                           literal = Literal{
                             integer = IntegerValue{
-                              `int32` = 42:int32}}})))
+                              int32 = 42:int32}}})))
                   "valid"
-                  (λe.invalidTermError e),
-            expected = λ`_`.match
+                  (λe. invalidTermError e),
+            expected = λ_. match
                   none
                   "valid"
-                  (λe.invalidTermError e)}},
+                  (λe. invalidTermError e)}},
         description = none,
         tags = [],
         provisions = []},
@@ -96,7 +96,7 @@ term duplicateBindingsTests =
         name = "single binding",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.match
+            actual = λ_. match
                   (lists.head
                     (ValidationResult[errors]
                       (`term`
@@ -104,20 +104,20 @@ term duplicateBindingsTests =
                         false
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"x"},
-                                `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
+                                term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                 typeScheme = none}],
                             body = Term{
                               variable = Name{"x"}}}})))
                   "valid"
-                  (λe.invalidTermError e),
-            expected = λ`_`.match
+                  (λe. invalidTermError e),
+            expected = λ_. match
                   none
                   "valid"
-                  (λe.invalidTermError e)}},
+                  (λe. invalidTermError e)}},
         description = none,
         tags = [],
         provisions = []},
@@ -125,7 +125,7 @@ term duplicateBindingsTests =
         name = "distinct bindings",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.match
+            actual = λ_. match
                   (lists.head
                     (ValidationResult[errors]
                       (`term`
@@ -133,24 +133,24 @@ term duplicateBindingsTests =
                         false
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"x"},
-                                `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
+                                term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                 typeScheme = none},
                               Binding{
                                 name = Name{"y"},
-                                `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
+                                term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                 typeScheme = none}],
                             body = Term{
                               variable = Name{"x"}}}})))
                   "valid"
-                  (λe.invalidTermError e),
-            expected = λ`_`.match
+                  (λe. invalidTermError e),
+            expected = λ_. match
                   none
                   "valid"
-                  (λe.invalidTermError e)}},
+                  (λe. invalidTermError e)}},
         description = none,
         tags = [],
         provisions = []},
@@ -158,7 +158,7 @@ term duplicateBindingsTests =
         name = "duplicate bindings at top level",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.match
+            actual = λ_. match
                   (lists.head
                     (ValidationResult[errors]
                       (`term`
@@ -166,27 +166,27 @@ term duplicateBindingsTests =
                         false
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"x"},
-                                `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
+                                term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                 typeScheme = none},
                               Binding{
                                 name = Name{"x"},
-                                `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
+                                term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                 typeScheme = none}],
                             body = Term{
                               variable = Name{"x"}}}})))
                   "valid"
-                  (λe.invalidTermError e),
-            expected = λ`_`.match
+                  (λe. invalidTermError e),
+            expected = λ_. match
                   given(InvalidTermError{
                     duplicateBinding = DuplicateBindingError{
                       location = SubtermPath{[]},
                       name = Name{"x"}}})
                   "valid"
-                  (λe.invalidTermError e)}},
+                  (λe. invalidTermError e)}},
         description = none,
         tags = [],
         provisions = []},
@@ -194,7 +194,7 @@ term duplicateBindingsTests =
         name = "duplicate bindings in lambda body",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.match
+            actual = λ_. match
                   (lists.head
                     (ValidationResult[errors]
                       (`term`
@@ -206,27 +206,27 @@ term duplicateBindingsTests =
                             parameter = Name{"f"},
                             domain = none,
                             body = Term{
-                              `let` = Let{
+                              let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"a"},
-                                    `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
+                                    term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                     typeScheme = none},
                                   Binding{
                                     name = Name{"a"},
-                                    `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
+                                    term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                     typeScheme = none}],
                                 body = Term{
                                   variable = Name{"a"}}}}}})))
                   "valid"
-                  (λe.invalidTermError e),
-            expected = λ`_`.match
+                  (λe. invalidTermError e),
+            expected = λ_. match
                   given(InvalidTermError{
                     duplicateBinding = DuplicateBindingError{
                       location = SubtermPath{[SubtermStep{lambdaBody}]},
                       name = Name{"a"}}})
                   "valid"
-                  (λe.invalidTermError e)}},
+                  (λe. invalidTermError e)}},
         description = none,
         tags = [],
         provisions = []},
@@ -234,7 +234,7 @@ term duplicateBindingsTests =
         name = "duplicate bindings in let body",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.match
+            actual = λ_. match
                   (lists.head
                     (ValidationResult[errors]
                       (`term`
@@ -242,34 +242,34 @@ term duplicateBindingsTests =
                         false
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"x"},
-                                `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
+                                term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                 typeScheme = none}],
                             body = Term{
-                              `let` = Let{
+                              let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"y"},
-                                    `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
+                                    term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                     typeScheme = none},
                                   Binding{
                                     name = Name{"y"},
-                                    `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 3:int32}}},
+                                    term = Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}},
                                     typeScheme = none}],
                                 body = Term{
                                   variable = Name{"y"}}}}}})))
                   "valid"
-                  (λe.invalidTermError e),
-            expected = λ`_`.match
+                  (λe. invalidTermError e),
+            expected = λ_. match
                   given(InvalidTermError{
                     duplicateBinding = DuplicateBindingError{
                       location = SubtermPath{[SubtermStep{letBody}]},
                       name = Name{"y"}}})
                   "valid"
-                  (λe.invalidTermError e)}},
+                  (λe. invalidTermError e)}},
         description = none,
         tags = [],
         provisions = []},
@@ -277,7 +277,7 @@ term duplicateBindingsTests =
         name = "duplicate bindings in let binding value",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.match
+            actual = λ_. match
                   (lists.head
                     (ValidationResult[errors]
                       (`term`
@@ -285,34 +285,34 @@ term duplicateBindingsTests =
                         false
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"x"},
-                                `term` = Term{
-                                  `let` = Let{
+                                term = Term{
+                                  let = Let{
                                     bindings = [
                                       Binding{
                                         name = Name{"a"},
-                                        `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
+                                        term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                         typeScheme = none},
                                       Binding{
                                         name = Name{"a"},
-                                        `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
+                                        term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                         typeScheme = none}],
                                     body = Term{variable = Name{"a"}}}},
                                 typeScheme = none}],
                             body = Term{
                               variable = Name{"x"}}}})))
                   "valid"
-                  (λe.invalidTermError e),
-            expected = λ`_`.match
+                  (λe. invalidTermError e),
+            expected = λ_. match
                   given(InvalidTermError{
                     duplicateBinding = DuplicateBindingError{
                       location = SubtermPath{[SubtermStep{letBinding = Name{"x"}}]},
                       name = Name{"a"}}})
                   "valid"
-                  (λe.invalidTermError e)}},
+                  (λe. invalidTermError e)}},
         description = none,
         tags = [],
         provisions = []},
@@ -320,7 +320,7 @@ term duplicateBindingsTests =
         name = "same name in different scopes is valid",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.match
+            actual = λ_. match
                   (lists.head
                     (ValidationResult[errors]
                       (`term`
@@ -328,27 +328,27 @@ term duplicateBindingsTests =
                         false
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"x"},
-                                `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
+                                term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                 typeScheme = none}],
                             body = Term{
-                              `let` = Let{
+                              let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"x"},
-                                    `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
+                                    term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                     typeScheme = none}],
                                 body = Term{
                                   variable = Name{"x"}}}}}})))
                   "valid"
-                  (λe.invalidTermError e),
-            expected = λ`_`.match
+                  (λe. invalidTermError e),
+            expected = λ_. match
                   none
                   "valid"
-                  (λe.invalidTermError e)}},
+                  (λe. invalidTermError e)}},
         description = none,
         tags = [],
         provisions = []}]}
@@ -358,12 +358,12 @@ term duplicateFieldsTests =
     name = "duplicate fields",
     description = none,
     subgroups = [],
-    `cases` = [
+    cases = [
       TestCaseWithMetadata{
         name = "no fields (literal)",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.match
+            actual = λ_. match
                   (lists.head
                     (ValidationResult[errors]
                       (`term`
@@ -373,13 +373,13 @@ term duplicateFieldsTests =
                         Term{
                           literal = Literal{
                             integer = IntegerValue{
-                              `int32` = 42:int32}}})))
+                              int32 = 42:int32}}})))
                   "valid"
-                  (λe.invalidTermError e),
-            expected = λ`_`.match
+                  (λe. invalidTermError e),
+            expected = λ_. match
                   none
                   "valid"
-                  (λe.invalidTermError e)}},
+                  (λe. invalidTermError e)}},
         description = none,
         tags = [],
         provisions = []},
@@ -387,7 +387,7 @@ term duplicateFieldsTests =
         name = "distinct record fields",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.match
+            actual = λ_. match
                   (lists.head
                     (ValidationResult[errors]
                       (`term`
@@ -395,17 +395,17 @@ term duplicateFieldsTests =
                         false
                         testGraph
                         Term{
-                          `record` = Record{
+                          record = Record{
                             typeName = Name{"Point"},
                             fields = [
-                              Field{name = Name{"x"}, `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}}},
-                              Field{name = Name{"y"}, `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}}}]}})))
+                              Field{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}},
+                              Field{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}]}})))
                   "valid"
-                  (λe.invalidTermError e),
-            expected = λ`_`.match
+                  (λe. invalidTermError e),
+            expected = λ_. match
                   none
                   "valid"
-                  (λe.invalidTermError e)}},
+                  (λe. invalidTermError e)}},
         description = none,
         tags = [],
         provisions = []},
@@ -413,7 +413,7 @@ term duplicateFieldsTests =
         name = "duplicate record fields at top level",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.match
+            actual = λ_. match
                   (lists.head
                     (ValidationResult[errors]
                       (`term`
@@ -421,20 +421,20 @@ term duplicateFieldsTests =
                         false
                         testGraph
                         Term{
-                          `record` = Record{
+                          record = Record{
                             typeName = Name{"Point"},
                             fields = [
-                              Field{name = Name{"x"}, `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}}},
-                              Field{name = Name{"x"}, `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}}}]}})))
+                              Field{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}},
+                              Field{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}]}})))
                   "valid"
-                  (λe.invalidTermError e),
-            expected = λ`_`.match
+                  (λe. invalidTermError e),
+            expected = λ_. match
                   given(InvalidTermError{
                     duplicateField = DuplicateFieldError{
                       location = SubtermPath{[]},
                       name = Name{"x"}}})
                   "valid"
-                  (λe.invalidTermError e)}},
+                  (λe. invalidTermError e)}},
         description = none,
         tags = [],
         provisions = []},
@@ -442,7 +442,7 @@ term duplicateFieldsTests =
         name = "duplicate fields in record inside lambda",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.match
+            actual = λ_. match
                   (lists.head
                     (ValidationResult[errors]
                       (`term`
@@ -454,20 +454,20 @@ term duplicateFieldsTests =
                             parameter = Name{"f"},
                             domain = none,
                             body = Term{
-                              `record` = Record{
+                              record = Record{
                                 typeName = Name{"Point"},
                                 fields = [
-                                  Field{name = Name{"x"}, `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}}},
-                                  Field{name = Name{"x"}, `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}}}]}}}})))
+                                  Field{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}},
+                                  Field{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}]}}}})))
                   "valid"
-                  (λe.invalidTermError e),
-            expected = λ`_`.match
+                  (λe. invalidTermError e),
+            expected = λ_. match
                   given(InvalidTermError{
                     duplicateField = DuplicateFieldError{
                       location = SubtermPath{[SubtermStep{lambdaBody}]},
                       name = Name{"x"}}})
                   "valid"
-                  (λe.invalidTermError e)}},
+                  (λe. invalidTermError e)}},
         description = none,
         tags = [],
         provisions = []},
@@ -475,7 +475,7 @@ term duplicateFieldsTests =
         name = "duplicate fields in record inside let body",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.match
+            actual = λ_. match
                   (lists.head
                     (ValidationResult[errors]
                       (`term`
@@ -483,27 +483,27 @@ term duplicateFieldsTests =
                         false
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"r"},
-                                `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 0:int32}}},
+                                term = Term{literal = Literal{integer = IntegerValue{int32 = 0:int32}}},
                                 typeScheme = none}],
                             body = Term{
-                              `record` = Record{
+                              record = Record{
                                 typeName = Name{"Point"},
                                 fields = [
-                                  Field{name = Name{"x"}, `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}}},
-                                  Field{name = Name{"x"}, `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}}}]}}}})))
+                                  Field{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}},
+                                  Field{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}]}}}})))
                   "valid"
-                  (λe.invalidTermError e),
-            expected = λ`_`.match
+                  (λe. invalidTermError e),
+            expected = λ_. match
                   given(InvalidTermError{
                     duplicateField = DuplicateFieldError{
                       location = SubtermPath{[SubtermStep{letBody}]},
                       name = Name{"x"}}})
                   "valid"
-                  (λe.invalidTermError e)}},
+                  (λe. invalidTermError e)}},
         description = none,
         tags = [],
         provisions = []}]}
@@ -513,12 +513,12 @@ term emptyLetBindingsTests =
     name = "empty let bindings",
     description = none,
     subgroups = [],
-    `cases` = [
+    cases = [
       TestCaseWithMetadata{
         name = "let with bindings is valid",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.match
+            actual = λ_. match
                   (lists.head
                     (ValidationResult[errors]
                       (`term`
@@ -526,20 +526,20 @@ term emptyLetBindingsTests =
                         false
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"x"},
-                                `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
+                                term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                 typeScheme = none}],
                             body = Term{
                               variable = Name{"x"}}}})))
                   "valid"
-                  (λe.invalidTermError e),
-            expected = λ`_`.match
+                  (λe. invalidTermError e),
+            expected = λ_. match
                   none
                   "valid"
-                  (λe.invalidTermError e)}},
+                  (λe. invalidTermError e)}},
         description = none,
         tags = [],
         provisions = []},
@@ -547,7 +547,7 @@ term emptyLetBindingsTests =
         name = "empty let bindings",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.match
+            actual = λ_. match
                   (lists.head
                     (ValidationResult[errors]
                       (`term`
@@ -555,20 +555,20 @@ term emptyLetBindingsTests =
                         false
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [],
                             body = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 0:int32}}}}})))
+                                  int32 = 0:int32}}}}})))
                   "valid"
-                  (λe.invalidTermError e),
-            expected = λ`_`.match
+                  (λe. invalidTermError e),
+            expected = λ_. match
                   given(InvalidTermError{
                     emptyLetBindings = EmptyLetBindingsError{
                       location = SubtermPath{[]}}})
                   "valid"
-                  (λe.invalidTermError e)}},
+                  (λe. invalidTermError e)}},
         description = none,
         tags = [],
         provisions = []}]}
@@ -578,12 +578,12 @@ term identityApplicationTests =
     name = "identity application",
     description = none,
     subgroups = [],
-    `cases` = [
+    cases = [
       TestCaseWithMetadata{
         name = "non-identity lambda application is valid",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.match
+            actual = λ_. match
                   (lists.head
                     (ValidationResult[errors]
                       (`term`
@@ -599,17 +599,17 @@ term identityApplicationTests =
                                 body = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 1:int32}}}}},
+                                      int32 = 1:int32}}}}},
                             argument = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 2:int32}}}}})))
+                                  int32 = 2:int32}}}}})))
                   "valid"
-                  (λe.invalidTermError e),
-            expected = λ`_`.match
+                  (λe. invalidTermError e),
+            expected = λ_. match
                   none
                   "valid"
-                  (λe.invalidTermError e)}},
+                  (λe. invalidTermError e)}},
         description = none,
         tags = [],
         provisions = []},
@@ -617,7 +617,7 @@ term identityApplicationTests =
         name = "identity lambda application",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.match
+            actual = λ_. match
                   (lists.head
                     (ValidationResult[errors]
                       (`term`
@@ -635,15 +635,15 @@ term identityApplicationTests =
                             argument = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 42:int32}}}}})))
+                                  int32 = 42:int32}}}}})))
                   "valid"
-                  (λe.invalidTermError e),
-            expected = λ`_`.match
+                  (λe. invalidTermError e),
+            expected = λ_. match
                   given(InvalidTermError{
                     unnecessaryIdentityApplication = UnnecessaryIdentityApplicationError{
                       location = SubtermPath{[]}}})
                   "valid"
-                  (λe.invalidTermError e)}},
+                  (λe. invalidTermError e)}},
         description = none,
         tags = [],
         provisions = []}]}
@@ -653,19 +653,19 @@ term profileBehaviourTests =
     name = "profile-aware behaviour",
     description = none,
     subgroups = [],
-    `cases` = [
+    cases = [
       TestCaseWithMetadata{
         name = "multi-error accumulation: two empty-let errors collected",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.strings.concat2
+            actual = λ_. strings.concat2
                   (strings.concat2
                     "errors=["
                     (strings.concat2
                       (strings.join
                         ";"
                         (lists.map
-                          (λe.invalidTermError e)
+                          (λe. invalidTermError e)
                           (ValidationResult[errors]
                             (`term`
                               ValidationProfile{
@@ -677,15 +677,15 @@ term profileBehaviourTests =
                               false
                               testGraph
                               Term{
-                                `let` = Let{
+                                let = Let{
                                   bindings = [],
                                   body = Term{
-                                    `let` = Let{
+                                    let = Let{
                                       bindings = [],
                                       body = Term{
                                         literal = Literal{
                                           integer = IntegerValue{
-                                            `int32` = 0:int32}}}}}}}))))
+                                            int32 = 0:int32}}}}}}}))))
                       "]"))
                   (strings.concat2
                     " warnings=["
@@ -693,7 +693,7 @@ term profileBehaviourTests =
                       (strings.join
                         ";"
                         (lists.map
-                          (λw.invalidTermError w)
+                          (λw. invalidTermError w)
                           (ValidationResult[warnings]
                             (`term`
                               ValidationProfile{
@@ -705,24 +705,24 @@ term profileBehaviourTests =
                               false
                               testGraph
                               Term{
-                                `let` = Let{
+                                let = Let{
                                   bindings = [],
                                   body = Term{
-                                    `let` = Let{
+                                    let = Let{
                                       bindings = [],
                                       body = Term{
                                         literal = Literal{
                                           integer = IntegerValue{
-                                            `int32` = 0:int32}}}}}}}))))
+                                            int32 = 0:int32}}}}}}}))))
                       "]")),
-            expected = λ`_`.strings.concat2
+            expected = λ_. strings.concat2
                   (strings.concat2
                     "errors=["
                     (strings.concat2
                       (strings.join
                         ";"
                         (lists.map
-                          (λe.invalidTermError e)
+                          (λe. invalidTermError e)
                           (ValidationResult[errors]
                             ValidationResult{
                               errors = [
@@ -736,7 +736,7 @@ term profileBehaviourTests =
                       (strings.join
                         ";"
                         (lists.map
-                          (λw.invalidTermError w)
+                          (λw. invalidTermError w)
                           (ValidationResult[warnings]
                             ValidationResult{
                               errors = [
@@ -751,14 +751,14 @@ term profileBehaviourTests =
         name = "warning classification: empty-let demoted to warnings",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.strings.concat2
+            actual = λ_. strings.concat2
                   (strings.concat2
                     "errors=["
                     (strings.concat2
                       (strings.join
                         ";"
                         (lists.map
-                          (λe.invalidTermError e)
+                          (λe. invalidTermError e)
                           (ValidationResult[errors]
                             (`term`
                               ValidationProfile{
@@ -770,15 +770,15 @@ term profileBehaviourTests =
                               false
                               testGraph
                               Term{
-                                `let` = Let{
+                                let = Let{
                                   bindings = [],
                                   body = Term{
-                                    `let` = Let{
+                                    let = Let{
                                       bindings = [],
                                       body = Term{
                                         literal = Literal{
                                           integer = IntegerValue{
-                                            `int32` = 0:int32}}}}}}}))))
+                                            int32 = 0:int32}}}}}}}))))
                       "]"))
                   (strings.concat2
                     " warnings=["
@@ -786,7 +786,7 @@ term profileBehaviourTests =
                       (strings.join
                         ";"
                         (lists.map
-                          (λw.invalidTermError w)
+                          (λw. invalidTermError w)
                           (ValidationResult[warnings]
                             (`term`
                               ValidationProfile{
@@ -798,24 +798,24 @@ term profileBehaviourTests =
                               false
                               testGraph
                               Term{
-                                `let` = Let{
+                                let = Let{
                                   bindings = [],
                                   body = Term{
-                                    `let` = Let{
+                                    let = Let{
                                       bindings = [],
                                       body = Term{
                                         literal = Literal{
                                           integer = IntegerValue{
-                                            `int32` = 0:int32}}}}}}}))))
+                                            int32 = 0:int32}}}}}}}))))
                       "]")),
-            expected = λ`_`.strings.concat2
+            expected = λ_. strings.concat2
                   (strings.concat2
                     "errors=["
                     (strings.concat2
                       (strings.join
                         ";"
                         (lists.map
-                          (λe.invalidTermError e)
+                          (λe. invalidTermError e)
                           (ValidationResult[errors]
                             ValidationResult{
                               errors = [],
@@ -829,7 +829,7 @@ term profileBehaviourTests =
                       (strings.join
                         ";"
                         (lists.map
-                          (λw.invalidTermError w)
+                          (λw. invalidTermError w)
                           (ValidationResult[warnings]
                             ValidationResult{
                               errors = [],
@@ -844,14 +844,14 @@ term profileBehaviourTests =
         name = "rule disabling: empty-let omitted from profile",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.strings.concat2
+            actual = λ_. strings.concat2
                   (strings.concat2
                     "errors=["
                     (strings.concat2
                       (strings.join
                         ";"
                         (lists.map
-                          (λe.invalidTermError e)
+                          (λe. invalidTermError e)
                           (ValidationResult[errors]
                             (`term`
                               ValidationProfile{
@@ -862,12 +862,12 @@ term profileBehaviourTests =
                               false
                               testGraph
                               Term{
-                                `let` = Let{
+                                let = Let{
                                   bindings = [],
                                   body = Term{
                                     literal = Literal{
                                       integer = IntegerValue{
-                                        `int32` = 0:int32}}}}}))))
+                                        int32 = 0:int32}}}}}))))
                       "]"))
                   (strings.concat2
                     " warnings=["
@@ -875,7 +875,7 @@ term profileBehaviourTests =
                       (strings.join
                         ";"
                         (lists.map
-                          (λw.invalidTermError w)
+                          (λw. invalidTermError w)
                           (ValidationResult[warnings]
                             (`term`
                               ValidationProfile{
@@ -886,21 +886,21 @@ term profileBehaviourTests =
                               false
                               testGraph
                               Term{
-                                `let` = Let{
+                                let = Let{
                                   bindings = [],
                                   body = Term{
                                     literal = Literal{
                                       integer = IntegerValue{
-                                        `int32` = 0:int32}}}}}))))
+                                        int32 = 0:int32}}}}}))))
                       "]")),
-            expected = λ`_`.strings.concat2
+            expected = λ_. strings.concat2
                   (strings.concat2
                     "errors=["
                     (strings.concat2
                       (strings.join
                         ";"
                         (lists.map
-                          (λe.invalidTermError e)
+                          (λe. invalidTermError e)
                           (ValidationResult[errors]
                             ValidationResult{
                               errors = [],
@@ -912,7 +912,7 @@ term profileBehaviourTests =
                       (strings.join
                         ";"
                         (lists.map
-                          (λw.invalidTermError w)
+                          (λw. invalidTermError w)
                           (ValidationResult[warnings]
                             ValidationResult{
                               errors = [],
@@ -925,14 +925,14 @@ term profileBehaviourTests =
         name = "maxErrors bound: only first error collected when maxErrors=1",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.strings.concat2
+            actual = λ_. strings.concat2
                   (strings.concat2
                     "errors=["
                     (strings.concat2
                       (strings.join
                         ";"
                         (lists.map
-                          (λe.invalidTermError e)
+                          (λe. invalidTermError e)
                           (ValidationResult[errors]
                             (`term`
                               ValidationProfile{
@@ -944,15 +944,15 @@ term profileBehaviourTests =
                               false
                               testGraph
                               Term{
-                                `let` = Let{
+                                let = Let{
                                   bindings = [],
                                   body = Term{
-                                    `let` = Let{
+                                    let = Let{
                                       bindings = [],
                                       body = Term{
                                         literal = Literal{
                                           integer = IntegerValue{
-                                            `int32` = 0:int32}}}}}}}))))
+                                            int32 = 0:int32}}}}}}}))))
                       "]"))
                   (strings.concat2
                     " warnings=["
@@ -960,7 +960,7 @@ term profileBehaviourTests =
                       (strings.join
                         ";"
                         (lists.map
-                          (λw.invalidTermError w)
+                          (λw. invalidTermError w)
                           (ValidationResult[warnings]
                             (`term`
                               ValidationProfile{
@@ -972,24 +972,24 @@ term profileBehaviourTests =
                               false
                               testGraph
                               Term{
-                                `let` = Let{
+                                let = Let{
                                   bindings = [],
                                   body = Term{
-                                    `let` = Let{
+                                    let = Let{
                                       bindings = [],
                                       body = Term{
                                         literal = Literal{
                                           integer = IntegerValue{
-                                            `int32` = 0:int32}}}}}}}))))
+                                            int32 = 0:int32}}}}}}}))))
                       "]")),
-            expected = λ`_`.strings.concat2
+            expected = λ_. strings.concat2
                   (strings.concat2
                     "errors=["
                     (strings.concat2
                       (strings.join
                         ";"
                         (lists.map
-                          (λe.invalidTermError e)
+                          (λe. invalidTermError e)
                           (ValidationResult[errors]
                             ValidationResult{
                               errors = [InvalidTermError{emptyLetBindings = EmptyLetBindingsError{location = SubtermPath{[]}}}],
@@ -1001,7 +1001,7 @@ term profileBehaviourTests =
                       (strings.join
                         ";"
                         (lists.map
-                          (λw.invalidTermError w)
+                          (λw. invalidTermError w)
                           (ValidationResult[warnings]
                             ValidationResult{
                               errors = [InvalidTermError{emptyLetBindings = EmptyLetBindingsError{location = SubtermPath{[]}}}],
@@ -1016,12 +1016,12 @@ term unknownPrimitiveTests =
     name = "unknown primitive",
     description = none,
     subgroups = [],
-    `cases` = [
+    cases = [
       TestCaseWithMetadata{
         name = "qualified reference to a bound (non-primitive) kernel term is valid",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.match
+            actual = λ_. match
                   (lists.head
                     (ValidationResult[errors]
                       (`term`
@@ -1031,11 +1031,11 @@ term unknownPrimitiveTests =
                         Term{
                           variable = Name{"hydra.core.constants.keyDescription"}})))
                   "valid"
-                  (λe.invalidTermError e),
-            expected = λ`_`.match
+                  (λe. invalidTermError e),
+            expected = λ_. match
                   none
                   "valid"
-                  (λe.invalidTermError e)}},
+                  (λe. invalidTermError e)}},
         description = none,
         tags = [],
         provisions = []},
@@ -1043,7 +1043,7 @@ term unknownPrimitiveTests =
         name = "unresolvable qualified name is an unknown primitive",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.match
+            actual = λ_. match
                   (lists.head
                     (ValidationResult[errors]
                       (`term`
@@ -1053,14 +1053,14 @@ term unknownPrimitiveTests =
                         Term{
                           variable = Name{"hydra.lib.nonexistent.foo"}})))
                   "valid"
-                  (λe.invalidTermError e),
-            expected = λ`_`.match
+                  (λe. invalidTermError e),
+            expected = λ_. match
                   given(InvalidTermError{
                     unknownPrimitiveName = UnknownPrimitiveNameError{
                       location = SubtermPath{[]},
                       name = Name{"hydra.lib.nonexistent.foo"}}})
                   "valid"
-                  (λe.invalidTermError e)}},
+                  (λe. invalidTermError e)}},
         description = none,
         tags = [],
         provisions = []}]}
@@ -1070,12 +1070,12 @@ term untypedTermVariableTests =
     name = "untyped term variable",
     description = none,
     subgroups = [],
-    `cases` = [
+    cases = [
       TestCaseWithMetadata{
         name = "unannotated lambda parameter is untyped in typed mode",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.match
+            actual = λ_. match
                   (lists.head
                     (ValidationResult[errors]
                       (`term`
@@ -1089,14 +1089,14 @@ term untypedTermVariableTests =
                             body = Term{
                               variable = Name{"x"}}}})))
                   "valid"
-                  (λe.invalidTermError e),
-            expected = λ`_`.match
+                  (λe. invalidTermError e),
+            expected = λ_. match
                   given(InvalidTermError{
                     untypedTermVariable = UntypedTermVariableError{
                       location = SubtermPath{[]},
                       name = Name{"x"}}})
                   "valid"
-                  (λe.invalidTermError e)}},
+                  (λe. invalidTermError e)}},
         description = none,
         tags = [],
         provisions = []},
@@ -1104,7 +1104,7 @@ term untypedTermVariableTests =
         name = "unannotated lambda parameter is valid in untyped mode",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.match
+            actual = λ_. match
                   (lists.head
                     (ValidationResult[errors]
                       (`term`
@@ -1118,11 +1118,11 @@ term untypedTermVariableTests =
                             body = Term{
                               variable = Name{"x"}}}})))
                   "valid"
-                  (λe.invalidTermError e),
-            expected = λ`_`.match
+                  (λe. invalidTermError e),
+            expected = λ_. match
                   none
                   "valid"
-                  (λe.invalidTermError e)}},
+                  (λe. invalidTermError e)}},
         description = none,
         tags = [],
         provisions = []}]}
@@ -1132,12 +1132,12 @@ term variableShadowingTests =
     name = "variable shadowing",
     description = none,
     subgroups = [],
-    `cases` = [
+    cases = [
       TestCaseWithMetadata{
         name = "lambda with fresh variable is valid",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.match
+            actual = λ_. match
                   (lists.head
                     (ValidationResult[errors]
                       (`term`
@@ -1151,11 +1151,11 @@ term variableShadowingTests =
                             body = Term{
                               variable = Name{"x"}}}})))
                   "valid"
-                  (λe.invalidTermError e),
-            expected = λ`_`.match
+                  (λe. invalidTermError e),
+            expected = λ_. match
                   none
                   "valid"
-                  (λe.invalidTermError e)}},
+                  (λe. invalidTermError e)}},
         description = none,
         tags = [],
         provisions = []},
@@ -1163,7 +1163,7 @@ term variableShadowingTests =
         name = "lambda shadows outer lambda",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.match
+            actual = λ_. match
                   (lists.head
                     (ValidationResult[errors]
                       (`term`
@@ -1181,11 +1181,11 @@ term variableShadowingTests =
                                 body = Term{
                                   variable = Name{"x"}}}}}})))
                   "valid"
-                  (λe.invalidTermError e),
-            expected = λ`_`.match
+                  (λe. invalidTermError e),
+            expected = λ_. match
                   none
                   "valid"
-                  (λe.invalidTermError e)}},
+                  (λe. invalidTermError e)}},
         description = none,
         tags = [],
         provisions = []},
@@ -1193,7 +1193,7 @@ term variableShadowingTests =
         name = "let binding shadows lambda parameter",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.match
+            actual = λ_. match
                   (lists.head
                     (ValidationResult[errors]
                       (`term`
@@ -1205,20 +1205,20 @@ term variableShadowingTests =
                             parameter = Name{"x"},
                             domain = none,
                             body = Term{
-                              `let` = Let{
+                              let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"x"},
-                                    `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
+                                    term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                     typeScheme = none}],
                                 body = Term{
                                   variable = Name{"x"}}}}}})))
                   "valid"
-                  (λe.invalidTermError e),
-            expected = λ`_`.match
+                  (λe. invalidTermError e),
+            expected = λ_. match
                   none
                   "valid"
-                  (λe.invalidTermError e)}},
+                  (λe. invalidTermError e)}},
         description = none,
         tags = [],
         provisions = []}]}

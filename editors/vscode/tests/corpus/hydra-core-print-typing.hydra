@@ -12,7 +12,7 @@ import hydra.core.typing
 ## Show a type constraint as a string
 term typeConstraint =
   λtc.
-    let ltyp := TypeConstraint[`left`] tc, rtyp := TypeConstraint[`right`] tc
+    let ltyp := TypeConstraint[left] tc, rtyp := TypeConstraint[right] tc
     in strings.concat [`type` ltyp, "≡", `type` rtyp]
 
 ## Show a type substitution as a string

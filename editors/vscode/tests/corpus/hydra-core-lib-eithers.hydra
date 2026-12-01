@@ -25,7 +25,7 @@ import hydra.core.typing
 ##
 ## @param ef: the either containing the function to apply
 ## @param ex: the either containing the argument
-primitive apply ∀x, y, z.(ef: either<x, y → z>, ex: either<x, y>) : either<x, z> = λef, ex.bind ef (λf.`map` f ex)
+primitive apply ∀x, y, z. (ef: either<x, y → z>, ex: either<x, y>) : either<x, z> = λef, ex. bind ef (λf. `map` f ex)
 
 ## Map over both sides of an either value.
 ##
@@ -38,7 +38,7 @@ primitive apply ∀x, y, z.(ef: either<x, y → z>, ex: either<x, y>) : either<x
 ## @param f: the function to apply to a Left value
 ## @param g: the function to apply to a Right value
 ## @param e: the either value to map over
-primitive bimap ∀x, y, z, w.(f: (x → z), g: (y → w), e: either<x, y>) : either<z, w> = λf, g, e.`either` (λx.left(f x)) (λy.right(g y)) e
+primitive bimap ∀x, y, z, w. (f: (x → z), g: (y → w), e: either<x, y>) : either<z, w> = λf, g, e. `either` (λx. left(f x)) (λy. right(g y)) e
 
 ## Bind (flatMap) for either: if Right, apply the function; if Left, return unchanged.
 ##
@@ -51,7 +51,7 @@ primitive bimap ∀x, y, z, w.(f: (x → z), g: (y → w), e: either<x, y>) : ei
 ##
 ## @param e: the either value to bind
 ## @param f: the function to apply to a Right value
-primitive bind ∀x, y, z.(e: either<x, y>, f: (y → either<x, z>)) : either<x, z> = λe, f.`either` (λx.left(x)) f e
+primitive bind ∀x, y, z. (e: either<x, y>, f: (y → either<x, z>)) : either<x, z> = λe, f. `either` (λx. left(x)) f e
 
 ## Kleisli composition for either.
 ##
@@ -64,7 +64,7 @@ primitive bind ∀x, y, z.(e: either<x, y>, f: (y → either<x, z>)) : either<x,
 ## @param f: the first Kleisli arrow to apply
 ## @param g: the second Kleisli arrow to apply
 ## @param x: the input value
-primitive compose ∀x, y, z, w.(f: (x → either<w, y>), g: (y → either<w, z>), x: x) : either<w, z> = λf, g, x.bind (f x) g
+primitive compose ∀x, y, z, w. (f: (x → either<w, y>), g: (y → either<w, z>), x: x) : either<w, z> = λf, g, x. bind (f x) g
 
 ## Eliminate an either value by applying one of two functions.
 ##
@@ -80,7 +80,7 @@ primitive compose ∀x, y, z, w.(f: (x → either<w, y>), g: (y → either<w, z>
 ## @param f: the function to apply to a Left value
 ## @param g: the function to apply to a Right value
 ## @param e: the either value to eliminate
-primitive either ∀x, y, z.(f: (x → z), g: (y → z), e: either<x, y>) : z
+primitive either ∀x, y, z. (f: (x → z), g: (y → z), e: either<x, y>) : z
 
 ## Left-fold over a list with an Either-returning function, short-circuiting on Left.
 ##
@@ -94,7 +94,7 @@ primitive either ∀x, y, z.(f: (x → z), g: (y → z), e: either<x, y>) : z
 ## @param f: the Either-returning folding function
 ## @param acc0: the initial accumulator value
 ## @param xs: the list to fold over
-primitive foldList ∀x, y, z.(f: (x → y → either<z, x>), acc0: x, xs: list<y>) : either<z, x> = λf, acc0, xs.foldl (λacc, el.bind acc (λa.f a el)) right(acc0) xs
+primitive foldList ∀x, y, z. (f: (x → y → either<z, x>), acc0: x, xs: list<y>) : either<z, x> = λf, acc0, xs. foldl (λacc, el. bind acc (λa. f a el)) right(acc0) xs
 
 ## Check whether an either is a Left value.
 ##
@@ -105,7 +105,7 @@ primitive foldList ∀x, y, z.(f: (x → y → either<z, x>), acc0: x, xs: list<
 ## @requirement testsLeftVariant: isLeft returns true exactly when the either is a left value, and false for a right value.
 ##
 ## @param e: the either value to test
-primitive isLeft ∀x, y.(e: either<x, y>) : boolean = λe.`either` (λ`_`.true) (λ`_`.false) e
+primitive isLeft ∀x, y. (e: either<x, y>) : boolean = λe. `either` (λ_. true) (λ_. false) e
 
 ## Check whether an either is a Right value.
 ##
@@ -116,7 +116,7 @@ primitive isLeft ∀x, y.(e: either<x, y>) : boolean = λe.`either` (λ`_`.true)
 ## @requirement testsRightVariant: isRight returns true exactly when the either is a right value, and false for a left value.
 ##
 ## @param e: the either value to test
-primitive isRight ∀x, y.(e: either<x, y>) : boolean = λe.`either` (λ`_`.false) (λ`_`.true) e
+primitive isRight ∀x, y. (e: either<x, y>) : boolean = λe. `either` (λ_. false) (λ_. true) e
 
 ## Construct a left (error/exceptional) either value.
 ##
@@ -127,7 +127,7 @@ primitive isRight ∀x, y.(e: either<x, y>) : boolean = λe.`either` (λ`_`.fals
 ## @requirement constructsLeftVariant: left wraps a value as the left (error/exceptional) variant of an either.
 ##
 ## @param x: the value to wrap as a Left
-primitive left ∀x, y.(x: x) : either<x, y>
+primitive left ∀x, y. (x: x) : either<x, y>
 
 ## Extract all Left values from a list of either values.
 ##
@@ -138,7 +138,7 @@ primitive left ∀x, y.(x: x) : either<x, y>
 ## @requirement extractsLeftValuesPreservingOrder: lefts returns the list of every left value in the input list, in original order, discarding right values; given a list of only right values, or an empty list, the result is the empty list.
 ##
 ## @param xs: the list of either values to extract Lefts from
-primitive lefts ∀x, y.(xs: list<either<x, y>>) : list<x> = λxs.foldr (λe, acc.`either` (λl.cons l acc) (λ`_`.acc) e) [] xs
+primitive lefts ∀x, y. (xs: list<either<x, y>>) : list<x> = λxs. foldr (λe, acc. `either` (λl. cons l acc) (λ_. acc) e) [] xs
 
 ## Map a function over the Right side of an either (standard functor map).
 ##
@@ -151,7 +151,7 @@ primitive lefts ∀x, y.(xs: list<either<x, y>>) : list<x> = λxs.foldr (λe, ac
 ##
 ## @param f: the function to apply to a Right value
 ## @param e: the either value to map over
-primitive map ∀x, y, z.(f: (x → y), e: either<z, x>) : either<z, y> = λf, e.`either` (λx.left(x)) (λy.right(f y)) e
+primitive map ∀x, y, z. (f: (x → y), e: either<z, x>) : either<z, y> = λf, e. `either` (λx. left(x)) (λy. right(f y)) e
 
 ## Map a function returning either over a list, collecting results or short-circuiting on Left.
 ##
@@ -163,7 +163,7 @@ primitive map ∀x, y, z.(f: (x → y), e: either<z, x>) : either<z, y> = λf, e
 ##
 ## @param f: the either-returning function to apply to each element
 ## @param xs: the list to map over
-primitive mapList ∀x, y, z.(f: (x → either<z, y>), xs: list<x>) : either<z, list<y>> = λf, xs.foldr (λx, acc.bind (f x) (λy.`map` (λys.cons y ys) acc)) right([]) xs
+primitive mapList ∀x, y, z. (f: (x → either<z, y>), xs: list<x>) : either<z, list<y>> = λf, xs. foldr (λx, acc. bind (f x) (λy. `map` (λys. cons y ys) acc)) right([]) xs
 
 ## Map a function returning either over an optional, or return Right none if none.
 ##
@@ -175,7 +175,7 @@ primitive mapList ∀x, y, z.(f: (x → either<z, y>), xs: list<x>) : either<z, 
 ##
 ## @param f: the either-returning function to apply to the contained value
 ## @param m: the optional to map over
-primitive mapOptional ∀x, y, z.(f: (x → either<z, y>), m: optional<x>) : either<z, optional<y>> = λf, m.match m right(none) (λx.`map` (λy.given(y)) (f x))
+primitive mapOptional ∀x, y, z. (f: (x → either<z, y>), m: optional<x>) : either<z, optional<y>> = λf, m. match m right(none) (λx. `map` (λy. given(y)) (f x))
 
 ## Map a function returning either over a set, collecting results or short-circuiting on Left.
 ##
@@ -188,9 +188,9 @@ primitive mapOptional ∀x, y, z.(f: (x → either<z, y>), m: optional<x>) : eit
 ##
 ## @param f: the either-returning function to apply to each element
 ## @param s: the set to map over
-primitive mapSet ∀x, y, z.(ordering x, ordering y) ⇒ (f: (x → either<z, y>), s: set<x>) : either<z, set<y>> = λf, s.`map`
-    (λys.sets.fromList ys)
-    (foldr (λx, acc.bind (f x) (λy.`map` (λys.cons y ys) acc)) right([]) (sets.toList s))
+primitive mapSet ∀x, y, z. (ordering x, ordering y) ⇒ (f: (x → either<z, y>), s: set<x>) : either<z, set<y>> = λf, s. `map`
+    (λys. sets.fromList ys)
+    (foldr (λx, acc. bind (f x) (λy. `map` (λys. cons y ys) acc)) right([]) (sets.toList s))
 
 ## Partition a list of either values into lefts and rights.
 ##
@@ -202,8 +202,8 @@ primitive mapSet ∀x, y, z.(ordering x, ordering y) ⇒ (f: (x → either<z, y>
 ## @requirement splitsIntoLeftsAndRights: partition returns a pair of (every left value in the input, every right value in the input), each preserving original relative order; an all-left, all-right, or empty input list degrades to the corresponding (full, empty) / (empty, full) / (empty, empty) pairing.
 ##
 ## @param xs: the list of either values to partition
-primitive partition ∀x, y.(xs: list<either<x, y>>) : (list<x>, list<y>) = λxs.foldr
-    (λe, acc.`either` (λl.(cons l (first acc), second acc)) (λr.(first acc, cons r (second acc))) e)
+primitive partition ∀x, y. (xs: list<either<x, y>>) : (list<x>, list<y>) = λxs. foldr
+    (λe, acc. `either` (λl. (cons l (first acc), second acc)) (λr. (first acc, cons r (second acc))) e)
     ([], [])
     xs
 
@@ -216,7 +216,7 @@ primitive partition ∀x, y.(xs: list<either<x, y>>) : (list<x>, list<y>) = λxs
 ## @requirement constructsRightVariant: right wraps a value as the right (success/normal) variant of an either.
 ##
 ## @param x: the value to wrap as a Right
-primitive right ∀x, y.(x: y) : either<x, y>
+primitive right ∀x, y. (x: y) : either<x, y>
 
 ## Extract all Right values from a list of either values.
 ##
@@ -227,4 +227,4 @@ primitive right ∀x, y.(x: y) : either<x, y>
 ## @requirement extractsRightValuesPreservingOrder: rights returns the list of every right value in the input list, in original order, discarding left values; given a list of only left values, or an empty list, the result is the empty list.
 ##
 ## @param xs: the list of either values to extract Rights from
-primitive rights ∀x, y.(xs: list<either<x, y>>) : list<y> = λxs.foldr (λe, acc.`either` (λ`_`.acc) (λr.cons r acc) e) [] xs
+primitive rights ∀x, y. (xs: list<either<x, y>>) : list<y> = λxs. foldr (λe, acc. `either` (λ_. acc) (λr. cons r acc) e) [] xs

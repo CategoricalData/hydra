@@ -63,16 +63,16 @@ type CaseConventions = record{
   file: CaseConvention,
 
   ## Convention for a single segment of a module name
-  `module`: CaseConvention,
+  module: CaseConvention,
 
   ## Convention for top-level term definitions (functions, module-level values)
-  `term`: CaseConvention,
+  term: CaseConvention,
 
   ## Convention for locally-bound term names (lambda parameters, let-bindings)
   termVariable: CaseConvention,
 
   ## Convention for type names
-  `type`: CaseConvention,
+  type: CaseConvention,
 
   ## Convention for type-level variable names
   typeVariable: CaseConvention}
@@ -155,7 +155,7 @@ type TcoBinding = record{
   name: Name,
 
   ## The term to which the variable is bound; recomputed on every loop iteration
-  `term`: Term,
+  term: Term,
 
   ## The optional type scheme of the binding, needed to declare its own type parameters
   typeScheme: optional<TypeScheme>}
@@ -185,7 +185,7 @@ type TcoCaseStatement = record{
   default: optional<TcoStep>,
 
   ## A list of case alternatives, one per union variant being handled
-  `cases`: list<TcoCaseAlternative>}
+  cases: list<TcoCaseAlternative>}
 
 ## A set of 'let' bindings together with a lowered body, mirroring Core.Let
 type TcoLet = record{
@@ -215,7 +215,7 @@ type TcoStep = union{
   return: Term,
 
   ## Branch on a union elimination; mirrors Core.CaseStatement but handlers are TcoStep
-  `cases`: TcoCaseStatement,
+  cases: TcoCaseStatement,
 
   ## Bindings that must be recomputed on every iteration, mirroring Core.Let
   `let_`: TcoLet}

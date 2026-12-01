@@ -24,7 +24,7 @@ type Scalar = union{
   bool: boolean,
 
   ## An arbitrary-precision decimal number (lexically a valid JSON number)
-  `decimal`: decimal,
+  decimal: decimal,
 
   ## Represents an approximation to real numbers
   float: float64,

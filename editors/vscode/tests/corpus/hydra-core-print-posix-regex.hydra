@@ -10,21 +10,20 @@ import hydra.core.lib.strings as strings
 import hydra.core.regex
 
 ## Render an alternation, joining its branches with the | operator.
-term alternation = λalt.strings.join "|" (lists.map regexSequence alt)
+term alternation = λalt. strings.join "|" (lists.map regexSequence alt)
 
 ## The POSIX ERE rendering of Hydra's . (any character incl. newline): '.' alternated with an explicit newline, grouped — portable across POSIX ERE engines including Guile, which rejects a literal NUL byte in a bracket expression.
 term anyClass = strings.concat ["(.|", printCodePoint 10:int32, ")"]
 
 ## Render a single atom; . renders as (.|<newline>), portable across POSIX ERE engines.
 term atom =
-  λa.cases(Atom){
-      literal = λc.escapeLiteral c,
-      any = λ`_`.anyClass,
-      anchorStart = λ`_`."\\`",
-      anchorEnd = λ`_`."\\'",
-      group = λg.strings.concat ["(", alternation g, ")"],
-      class = λcc.characterClass cc}
-      a
+  λa. case Atom a {
+      literal c = escapeLiteral c,
+      any _ = anyClass,
+      anchorStart _ = "\\`",
+      anchorEnd _ = "\\'",
+      group g = strings.concat ["(", alternation g, ")"],
+      class cc = characterClass cc}
 
 ## Render a character class, including the leading ^ for a negated class. Reorders items positionally for POSIX ERE (which has no bracket-expression escaping): a literal ] is moved to the front (immediately after the optional negating ^), a literal - is moved to the back, and (only when there is no literal ] item to occupy the first slot) a literal ^ is moved after the first non-^ item -- POSIX treats a leading ^ as the negation marker regardless of Hydra's negated flag. The one residual gap: a class whose only member is a literal ^ has no safe position on POSIX ERE; this is an extreme corner case (single-item classes are otherwise unremarkable) and is left unhandled here.
 term characterClass =
@@ -37,20 +36,19 @@ term characterClass =
 
 ## Render one character-class member (a single character or an inclusive range). POSIX ERE bracket expressions do NOT support backslash escaping (confirmed by TDFA probe: \- and \] inside [...] are two literal characters, not an escape); the metacharacters ] ^ - are instead disambiguated positionally by characterClass (] first, - last, ^ never first), so a plain character or range here never needs an escape.
 term classItem =
-  λitem.cases(ClassItem){
-      character = λc.printCodePoint c,
-      range = λr.strings.concat
-            [printCodePoint (CharacterRange[`from`] r), "-", printCodePoint (CharacterRange[to] r)]}
-      item
+  λitem. case ClassItem item {
+      character c = printCodePoint c,
+      range r = strings.concat
+          [printCodePoint (CharacterRange[from] r), "-", printCodePoint (CharacterRange[to] r)]}
 
 ## True if a ClassItem is the single literal character code point c (not a range).
-term classItemIsLiteral = λc, item.cases(ClassItem){character = λic.equal ic c, `_` = false} item
+term classItemIsLiteral = λc, item. case ClassItem item {character ic = equal ic c, _ = false}
 
 ## Render a literal code point in top-level context, backslash-escaping POSIX ERE metacharacters.
 term escapeLiteral =
   λc.
     let isMeta := lists.foldl
-        (λacc, m.or acc (equal c m))
+        (λacc, m. or acc (equal c m))
         false
         [
           46:int32,
@@ -70,25 +68,24 @@ term escapeLiteral =
     in ifElse isMeta (strings.concat2 "\\" (printCodePoint c)) (printCodePoint c)
 
 ## Render a single Unicode code point as a one-character string.
-term printCodePoint = λc.strings.fromList [c]
+term printCodePoint = λc. strings.fromList [c]
 
 ## Render a hydra.core.regex AST into POSIX ERE syntax. Identical to the canonical printer except that . (any incl. newline) becomes the grouped alternation (.|<newline>).
-term printRegex = λr.alternation r
+term printRegex = λr. alternation r
 
 ## Render an atom followed by its quantifier suffix.
-term quantified = λqa.strings.concat2 (atom (Quantified[atom] qa)) (quantifier (Quantified[quantifier] qa))
+term quantified = λqa. strings.concat2 (atom (Quantified[atom] qa)) (quantifier (Quantified[quantifier] qa))
 
 ## Render a quantifier suffix; the 'one' quantifier renders as the empty string.
 term quantifier =
-  λq.cases(Quantifier){
-      one = λ`_`."",
-      zeroOrOne = λ`_`."?",
-      zeroOrMore = λ`_`."*",
-      oneOrMore = λ`_`."+",
-      exactly = λn.strings.concat ["{", printInt32 n, "}"],
-      atLeast = λn.strings.concat ["{", printInt32 n, ",}"],
-      range = λr.strings.concat ["{", printInt32 (Range[min] r), ",", printInt32 (Range[max] r), "}"]}
-      q
+  λq. case Quantifier q {
+      one _ = "",
+      zeroOrOne _ = "?",
+      zeroOrMore _ = "*",
+      oneOrMore _ = "+",
+      exactly n = strings.concat ["{", printInt32 n, "}"],
+      atLeast n = strings.concat ["{", printInt32 n, ",}"],
+      range r = strings.concat ["{", printInt32 (Range[min] r), ",", printInt32 (Range[max] r), "}"]}
 
 ## Render a sequence of quantified atoms by concatenation.
-term regexSequence = λs.strings.concat (lists.map quantified s)
+term regexSequence = λs. strings.concat (lists.map quantified s)

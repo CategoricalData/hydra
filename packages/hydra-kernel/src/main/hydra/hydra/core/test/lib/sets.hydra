@@ -18,14 +18,14 @@ term allTests =
         name = "hasNoElements",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "empty set",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                actual = λ_. (λs. `set` (λn. printInt32 n) s)
                       sets.empty,
-                expected = λ`_`.(λs.`set` (λn.printInt32 n) s) {}}},
+                expected = λ_. (λs. `set` (λn. printInt32 n) s) {}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.sets.empty.hasNoElements"}]}]},
@@ -33,14 +33,14 @@ term allTests =
         name = "wrapsOneElement",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "single element",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                actual = λ_. (λs. `set` (λn. printInt32 n) s)
                       (sets.singleton 42:int32),
-                expected = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                expected = λ_. (λs. `set` (λn. printInt32 n) s)
                       {42:int32}}},
             description = none,
             tags = [],
@@ -53,15 +53,15 @@ term allTests =
             name = "collectsDistinctElements",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "create from list",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    actual = λ_. (λs. `set` (λn. printInt32 n) s)
                           (sets.fromList
                             [1:int32, 2:int32, 3:int32]),
-                    expected = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    expected = λ_. (λs. `set` (λn. printInt32 n) s)
                           {1:int32, 2:int32, 3:int32}}},
                 description = none,
                 tags = [],
@@ -70,10 +70,10 @@ term allTests =
                 name = "duplicates removed",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    actual = λ_. (λs. `set` (λn. printInt32 n) s)
                           (sets.fromList
                             [1:int32, 2:int32, 1:int32, 3:int32]),
-                    expected = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    expected = λ_. (λs. `set` (λn. printInt32 n) s)
                           {1:int32, 2:int32, 3:int32}}},
                 description = none,
                 tags = [],
@@ -82,18 +82,18 @@ term allTests =
             name = "emptyListYieldsEmptySet",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "empty list",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    actual = λ_. (λs. `set` (λn. printInt32 n) s)
                           (sets.fromList []),
-                    expected = λ`_`.(λs.`set` (λn.printInt32 n) s) {}}},
+                    expected = λ_. (λs. `set` (λn. printInt32 n) s) {}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.fromList.emptyListYieldsEmptySet"}]}]}],
-        `cases` = []},
+        cases = []},
       TestGroup{
         name = "toList",
         description = none,
@@ -102,14 +102,14 @@ term allTests =
             name = "ordersAscending",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "convert to list",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.(λxs.`list` (λn.printInt32 n) xs)
+                    actual = λ_. (λxs. `list` (λn. printInt32 n) xs)
                           (sets.toList {1:int32, 2:int32, 3:int32}),
-                    expected = λ`_`.(λxs.`list` (λn.printInt32 n) xs)
+                    expected = λ_. (λxs. `list` (λn. printInt32 n) xs)
                           [1:int32, 2:int32, 3:int32]}},
                 description = none,
                 tags = [],
@@ -118,9 +118,9 @@ term allTests =
                 name = "unsorted input",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.(λxs.`list` (λn.printInt32 n) xs)
+                    actual = λ_. (λxs. `list` (λn. printInt32 n) xs)
                           (sets.toList {1:int32, 2:int32, 3:int32}),
-                    expected = λ`_`.(λxs.`list` (λn.printInt32 n) xs)
+                    expected = λ_. (λxs. `list` (λn. printInt32 n) xs)
                           [1:int32, 2:int32, 3:int32]}},
                 description = none,
                 tags = [],
@@ -129,18 +129,19 @@ term allTests =
             name = "emptySetYieldsEmptyList",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "empty set",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.(λxs.`list` (λn.printInt32 n) xs)
+                    actual = λ_. (λxs. `list` (λn. printInt32 n) xs)
                           (sets.toList {}),
-                    expected = λ`_`.(λxs.`list` (λn.printInt32 n) xs) []}},
+                    expected = λ_. (λxs. `list` (λn. printInt32 n) xs)
+                          []}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.toList.emptySetYieldsEmptyList"}]}]}],
-        `cases` = []},
+        cases = []},
       TestGroup{
         name = "insert",
         description = none,
@@ -149,16 +150,16 @@ term allTests =
             name = "addsElement",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "insert new element",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    actual = λ_. (λs. `set` (λn. printInt32 n) s)
                           (sets.insert
                             4:int32
                             {1:int32, 2:int32, 3:int32}),
-                    expected = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    expected = λ_. (λs. `set` (λn. printInt32 n) s)
                           {
                             1:int32,
                             2:int32,
@@ -171,9 +172,9 @@ term allTests =
                 name = "insert into empty",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    actual = λ_. (λs. `set` (λn. printInt32 n) s)
                           (sets.insert 1:int32 {}),
-                    expected = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    expected = λ_. (λs. `set` (λn. printInt32 n) s)
                           {1:int32}}},
                 description = none,
                 tags = [],
@@ -182,21 +183,21 @@ term allTests =
             name = "noOpWhenAlreadyPresent",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "insert existing element",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    actual = λ_. (λs. `set` (λn. printInt32 n) s)
                           (sets.insert
                             2:int32
                             {1:int32, 2:int32, 3:int32}),
-                    expected = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    expected = λ_. (λs. `set` (λn. printInt32 n) s)
                           {1:int32, 2:int32, 3:int32}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.insert.noOpWhenAlreadyPresent"}]}]}],
-        `cases` = []},
+        cases = []},
       TestGroup{
         name = "delete",
         description = none,
@@ -205,16 +206,16 @@ term allTests =
             name = "removesElement",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "delete existing",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    actual = λ_. (λs. `set` (λn. printInt32 n) s)
                           (sets.delete
                             2:int32
                             {1:int32, 2:int32, 3:int32}),
-                    expected = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    expected = λ_. (λs. `set` (λn. printInt32 n) s)
                           {1:int32, 3:int32}}},
                 description = none,
                 tags = [],
@@ -223,16 +224,16 @@ term allTests =
             name = "noOpWhenAbsentOrEmpty",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "delete non-existing",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    actual = λ_. (λs. `set` (λn. printInt32 n) s)
                           (sets.delete
                             4:int32
                             {1:int32, 2:int32, 3:int32}),
-                    expected = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    expected = λ_. (λs. `set` (λn. printInt32 n) s)
                           {1:int32, 2:int32, 3:int32}}},
                 description = none,
                 tags = [],
@@ -241,13 +242,13 @@ term allTests =
                 name = "delete from empty",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    actual = λ_. (λs. `set` (λn. printInt32 n) s)
                           (sets.delete 1:int32 {}),
-                    expected = λ`_`.(λs.`set` (λn.printInt32 n) s) {}}},
+                    expected = λ_. (λs. `set` (λn. printInt32 n) s) {}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.delete.noOpWhenAbsentOrEmpty"}]}]}],
-        `cases` = []},
+        cases = []},
       TestGroup{
         name = "member",
         description = none,
@@ -256,16 +257,16 @@ term allTests =
             name = "testsSetMembership",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "element exists",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.(λb.printBoolean b)
+                    actual = λ_. (λb. printBoolean b)
                           (sets.member
                             2:int32
                             {1:int32, 2:int32, 3:int32}),
-                    expected = λ`_`.(λb.printBoolean b) true}},
+                    expected = λ_. (λb. printBoolean b) true}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.member.testsSetMembership"}]}]},
@@ -273,16 +274,16 @@ term allTests =
             name = "falseWhenAbsentOrEmpty",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "element missing",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.(λb.printBoolean b)
+                    actual = λ_. (λb. printBoolean b)
                           (sets.member
                             4:int32
                             {1:int32, 2:int32, 3:int32}),
-                    expected = λ`_`.(λb.printBoolean b) false}},
+                    expected = λ_. (λb. printBoolean b) false}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.member.falseWhenAbsentOrEmpty"}]},
@@ -290,25 +291,25 @@ term allTests =
                 name = "empty set",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.(λb.printBoolean b)
+                    actual = λ_. (λb. printBoolean b)
                           (sets.member 1:int32 {}),
-                    expected = λ`_`.(λb.printBoolean b) false}},
+                    expected = λ_. (λb. printBoolean b) false}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.member.falseWhenAbsentOrEmpty"}]}]}],
-        `cases` = []},
+        cases = []},
       TestGroup{
         name = "countsElements",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "three elements",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λn.printInt32 n)
+                actual = λ_. (λn. printInt32 n)
                       (sets.size {1:int32, 2:int32, 3:int32}),
-                expected = λ`_`.(λn.printInt32 n) 3:int32}},
+                expected = λ_. (λn. printInt32 n) 3:int32}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.sets.size.countsElements"}]},
@@ -316,9 +317,9 @@ term allTests =
             name = "single element",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λn.printInt32 n)
+                actual = λ_. (λn. printInt32 n)
                       (sets.size {42:int32}),
-                expected = λ`_`.(λn.printInt32 n) 1:int32}},
+                expected = λ_. (λn. printInt32 n) 1:int32}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.sets.size.countsElements"}]},
@@ -326,8 +327,8 @@ term allTests =
             name = "empty set",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λn.printInt32 n) (sets.size {}),
-                expected = λ`_`.(λn.printInt32 n) 0:int32}},
+                actual = λ_. (λn. printInt32 n) (sets.size {}),
+                expected = λ_. (λn. printInt32 n) 0:int32}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.sets.size.countsElements"}]}]},
@@ -335,13 +336,13 @@ term allTests =
         name = "testsZeroSize",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "empty set",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λb.printBoolean b) (sets.isEmpty {}),
-                expected = λ`_`.(λb.printBoolean b) true}},
+                actual = λ_. (λb. printBoolean b) (sets.isEmpty {}),
+                expected = λ_. (λb. printBoolean b) true}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.sets.isEmpty.testsZeroSize"}]},
@@ -349,9 +350,9 @@ term allTests =
             name = "non-empty set",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λb.printBoolean b)
+                actual = λ_. (λb. printBoolean b)
                       (sets.isEmpty {1:int32, 2:int32}),
-                expected = λ`_`.(λb.printBoolean b) false}},
+                expected = λ_. (λb. printBoolean b) false}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.sets.isEmpty.testsZeroSize"}]}]},
@@ -363,16 +364,16 @@ term allTests =
             name = "keepsElementsInEither",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "union two sets",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    actual = λ_. (λs. `set` (λn. printInt32 n) s)
                           (sets.union
                             {1:int32, 2:int32}
                             {2:int32, 3:int32}),
-                    expected = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    expected = λ_. (λs. `set` (λn. printInt32 n) s)
                           {1:int32, 2:int32, 3:int32}}},
                 description = none,
                 tags = [],
@@ -381,14 +382,14 @@ term allTests =
             name = "identityWhenEitherEmpty",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "union with empty",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    actual = λ_. (λs. `set` (λn. printInt32 n) s)
                           (sets.union {1:int32, 2:int32} {}),
-                    expected = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    expected = λ_. (λs. `set` (λn. printInt32 n) s)
                           {1:int32, 2:int32}}},
                 description = none,
                 tags = [],
@@ -397,14 +398,14 @@ term allTests =
                 name = "empty with non-empty",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    actual = λ_. (λs. `set` (λn. printInt32 n) s)
                           (sets.union {} {1:int32, 2:int32}),
-                    expected = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    expected = λ_. (λs. `set` (λn. printInt32 n) s)
                           {1:int32, 2:int32}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.union.identityWhenEitherEmpty"}]}]}],
-        `cases` = []},
+        cases = []},
       TestGroup{
         name = "unions",
         description = none,
@@ -413,15 +414,15 @@ term allTests =
             name = "keepsElementsInAny",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "union of multiple sets",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    actual = λ_. (λs. `set` (λn. printInt32 n) s)
                           (sets.unions
                             [{1:int32, 2:int32}, {2:int32, 3:int32}, {3:int32, 4:int32}]),
-                    expected = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    expected = λ_. (λs. `set` (λn. printInt32 n) s)
                           {
                             1:int32,
                             2:int32,
@@ -434,10 +435,10 @@ term allTests =
                 name = "union with empty sets",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    actual = λ_. (λs. `set` (λn. printInt32 n) s)
                           (sets.unions
                             [{1:int32, 2:int32}, {}, {3:int32}]),
-                    expected = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    expected = λ_. (λs. `set` (λn. printInt32 n) s)
                           {1:int32, 2:int32, 3:int32}}},
                 description = none,
                 tags = [],
@@ -446,10 +447,10 @@ term allTests =
                 name = "single set",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    actual = λ_. (λs. `set` (λn. printInt32 n) s)
                           (sets.unions
                             [{1:int32, 2:int32, 3:int32}]),
-                    expected = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    expected = λ_. (λs. `set` (λn. printInt32 n) s)
                           {1:int32, 2:int32, 3:int32}}},
                 description = none,
                 tags = [],
@@ -458,18 +459,18 @@ term allTests =
             name = "emptyListOfSetsYieldsEmptySet",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "empty list of sets",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    actual = λ_. (λs. `set` (λn. printInt32 n) s)
                           (sets.unions []),
-                    expected = λ`_`.(λs.`set` (λn.printInt32 n) s) {}}},
+                    expected = λ_. (λs. `set` (λn. printInt32 n) s) {}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.unions.emptyListOfSetsYieldsEmptySet"}]}]}],
-        `cases` = []},
+        cases = []},
       TestGroup{
         name = "intersection",
         description = none,
@@ -478,16 +479,16 @@ term allTests =
             name = "keepsElementsInBoth",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "common elements",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    actual = λ_. (λs. `set` (λn. printInt32 n) s)
                           (sets.intersection
                             {1:int32, 2:int32, 3:int32}
                             {2:int32, 3:int32, 4:int32}),
-                    expected = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    expected = λ_. (λs. `set` (λn. printInt32 n) s)
                           {2:int32, 3:int32}}},
                 description = none,
                 tags = [],
@@ -496,16 +497,16 @@ term allTests =
             name = "emptyWhenNoOverlapOrEitherEmpty",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "no common elements",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    actual = λ_. (λs. `set` (λn. printInt32 n) s)
                           (sets.intersection
                             {1:int32, 2:int32}
                             {3:int32, 4:int32}),
-                    expected = λ`_`.(λs.`set` (λn.printInt32 n) s) {}}},
+                    expected = λ_. (λs. `set` (λn. printInt32 n) s) {}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.intersection.emptyWhenNoOverlapOrEitherEmpty"}]},
@@ -513,13 +514,13 @@ term allTests =
                 name = "intersection with empty",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    actual = λ_. (λs. `set` (λn. printInt32 n) s)
                           (sets.intersection {1:int32, 2:int32} {}),
-                    expected = λ`_`.(λs.`set` (λn.printInt32 n) s) {}}},
+                    expected = λ_. (λs. `set` (λn. printInt32 n) s) {}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.intersection.emptyWhenNoOverlapOrEitherEmpty"}]}]}],
-        `cases` = []},
+        cases = []},
       TestGroup{
         name = "difference",
         description = none,
@@ -528,16 +529,16 @@ term allTests =
             name = "removesElementsOfSecondSet",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "remove elements",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    actual = λ_. (λs. `set` (λn. printInt32 n) s)
                           (sets.difference
                             {1:int32, 2:int32, 3:int32}
                             {2:int32, 4:int32}),
-                    expected = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    expected = λ_. (λs. `set` (λn. printInt32 n) s)
                           {1:int32, 3:int32}}},
                 description = none,
                 tags = [],
@@ -546,11 +547,11 @@ term allTests =
                 name = "no overlap",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    actual = λ_. (λs. `set` (λn. printInt32 n) s)
                           (sets.difference
                             {1:int32, 2:int32}
                             {3:int32, 4:int32}),
-                    expected = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    expected = λ_. (λs. `set` (λn. printInt32 n) s)
                           {1:int32, 2:int32}}},
                 description = none,
                 tags = [],
@@ -559,19 +560,19 @@ term allTests =
             name = "identityWhenSecondEmpty",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "difference with empty",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    actual = λ_. (λs. `set` (λn. printInt32 n) s)
                           (sets.difference {1:int32, 2:int32} {}),
-                    expected = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    expected = λ_. (λs. `set` (λn. printInt32 n) s)
                           {1:int32, 2:int32}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.difference.identityWhenSecondEmpty"}]}]}],
-        `cases` = []},
+        cases = []},
       TestGroup{
         name = "map",
         description = none,
@@ -580,16 +581,16 @@ term allTests =
             name = "appliesFunctionToEachElement",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "map function",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    actual = λ_. (λs. `set` (λn. printInt32 n) s)
                           (sets.map
-                            (λx.mul x 2:int32)
+                            (λx. mul x 2:int32)
                             {1:int32, 2:int32, 3:int32}),
-                    expected = λ`_`.(λs.`set` (λn.printInt32 n) s)
+                    expected = λ_. (λs. `set` (λn. printInt32 n) s)
                           {2:int32, 4:int32, 6:int32}}},
                 description = none,
                 tags = [],
@@ -598,16 +599,16 @@ term allTests =
             name = "emptyInput",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "map on empty",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.(λs.`set` (λn.printInt32 n) s)
-                          (sets.map (λx.mul x 2:int32) {}),
-                    expected = λ`_`.(λs.`set` (λn.printInt32 n) s) {}}},
+                    actual = λ_. (λs. `set` (λn. printInt32 n) s)
+                          (sets.map (λx. mul x 2:int32) {}),
+                    expected = λ_. (λs. `set` (λn. printInt32 n) s) {}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.map.emptyInput"}]}]}],
-        `cases` = []}],
-    `cases` = []}
+        cases = []}],
+    cases = []}

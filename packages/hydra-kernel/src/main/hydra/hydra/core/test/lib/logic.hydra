@@ -22,14 +22,14 @@ term allTests =
             name = "trueOnlyWhenBothTrue",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "true and true",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -42,14 +42,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.logic.and"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `boolean` = true}}}},
+                                        boolean = true}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `boolean` = true}}}}),
-                    expected = λ`_`.`term`
+                                    boolean = true}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.logic.and.trueOnlyWhenBothTrue"}]},
@@ -57,9 +57,9 @@ term allTests =
                 name = "true and false",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -72,14 +72,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.logic.and"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `boolean` = true}}}},
+                                        boolean = true}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `boolean` = false}}}}),
-                    expected = λ`_`.`term`
+                                    boolean = false}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = false}}}},
+                              boolean = false}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.logic.and.trueOnlyWhenBothTrue"}]},
@@ -87,9 +87,9 @@ term allTests =
                 name = "false and true",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -102,14 +102,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.logic.and"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `boolean` = false}}}},
+                                        boolean = false}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `boolean` = true}}}}),
-                    expected = λ`_`.`term`
+                                    boolean = true}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = false}}}},
+                              boolean = false}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.logic.and.trueOnlyWhenBothTrue"}]},
@@ -117,9 +117,9 @@ term allTests =
                 name = "false and false",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -132,18 +132,18 @@ term allTests =
                                       variable = Name{"hydra.core.lib.logic.and"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `boolean` = false}}}},
+                                        boolean = false}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `boolean` = false}}}}),
-                    expected = λ`_`.`term`
+                                    boolean = false}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = false}}}},
+                              boolean = false}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.logic.and.trueOnlyWhenBothTrue"}]}]}],
-        `cases` = []},
+        cases = []},
       TestGroup{
         name = "ifElse",
         description = none,
@@ -152,14 +152,14 @@ term allTests =
             name = "selectsBranchByCondition",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "true condition returns then",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -174,17 +174,17 @@ term allTests =
                                           variable = Name{"hydra.core.lib.logic.ifElse"}},
                                         argument = Term{
                                           literal = Literal{
-                                            `boolean` = true}}}},
+                                            boolean = true}}}},
                                     argument = Term{
                                       literal = Literal{
-                                        `boolean` = true}}}},
+                                        boolean = true}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `boolean` = false}}}}),
-                    expected = λ`_`.`term`
+                                    boolean = false}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.logic.ifElse.selectsBranchByCondition"}]},
@@ -192,9 +192,9 @@ term allTests =
                 name = "false condition returns else",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -209,17 +209,17 @@ term allTests =
                                           variable = Name{"hydra.core.lib.logic.ifElse"}},
                                         argument = Term{
                                           literal = Literal{
-                                            `boolean` = false}}}},
+                                            boolean = false}}}},
                                     argument = Term{
                                       literal = Literal{
-                                        `boolean` = true}}}},
+                                        boolean = true}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `boolean` = false}}}}),
-                    expected = λ`_`.`term`
+                                    boolean = false}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = false}}}},
+                              boolean = false}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.logic.ifElse.selectsBranchByCondition"}]},
@@ -227,9 +227,9 @@ term allTests =
                 name = "true selects first int",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -244,20 +244,20 @@ term allTests =
                                           variable = Name{"hydra.core.lib.logic.ifElse"}},
                                         argument = Term{
                                           literal = Literal{
-                                            `boolean` = true}}}},
+                                            boolean = true}}}},
                                     argument = Term{
                                       literal = Literal{
                                         integer = IntegerValue{
-                                          `int32` = 42:int32}}}}},
+                                          int32 = 42:int32}}}}},
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 0:int32}}}}}),
-                    expected = λ`_`.`term`
+                                      int32 = 0:int32}}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
                               integer = IntegerValue{
-                                `int32` = 42:int32}}}}},
+                                int32 = 42:int32}}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.logic.ifElse.selectsBranchByCondition"}]},
@@ -265,9 +265,9 @@ term allTests =
                 name = "false selects second int",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -282,20 +282,20 @@ term allTests =
                                           variable = Name{"hydra.core.lib.logic.ifElse"}},
                                         argument = Term{
                                           literal = Literal{
-                                            `boolean` = false}}}},
+                                            boolean = false}}}},
                                     argument = Term{
                                       literal = Literal{
                                         integer = IntegerValue{
-                                          `int32` = 42:int32}}}}},
+                                          int32 = 42:int32}}}}},
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 0:int32}}}}}),
-                    expected = λ`_`.`term`
+                                      int32 = 0:int32}}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
                               integer = IntegerValue{
-                                `int32` = 0:int32}}}}},
+                                int32 = 0:int32}}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.logic.ifElse.selectsBranchByCondition"}]},
@@ -303,9 +303,9 @@ term allTests =
                 name = "true selects first string",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -320,17 +320,17 @@ term allTests =
                                           variable = Name{"hydra.core.lib.logic.ifElse"}},
                                         argument = Term{
                                           literal = Literal{
-                                            `boolean` = true}}}},
+                                            boolean = true}}}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "yes"}}}},
+                                        string = "yes"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "no"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "no"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `string` = "yes"}}}},
+                              string = "yes"}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.logic.ifElse.selectsBranchByCondition"}]},
@@ -338,9 +338,9 @@ term allTests =
                 name = "false selects second string",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -355,21 +355,21 @@ term allTests =
                                           variable = Name{"hydra.core.lib.logic.ifElse"}},
                                         argument = Term{
                                           literal = Literal{
-                                            `boolean` = false}}}},
+                                            boolean = false}}}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "yes"}}}},
+                                        string = "yes"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "no"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "no"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `string` = "no"}}}},
+                              string = "no"}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.logic.ifElse.selectsBranchByCondition"}]}]}],
-        `cases` = []},
+        cases = []},
       TestGroup{
         name = "not",
         description = none,
@@ -378,14 +378,14 @@ term allTests =
             name = "negatesBoolean",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "not true",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -396,11 +396,11 @@ term allTests =
                                   variable = Name{"hydra.core.lib.logic.not"}},
                                 argument = Term{
                                   literal = Literal{
-                                    `boolean` = true}}}}),
-                    expected = λ`_`.`term`
+                                    boolean = true}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = false}}}},
+                              boolean = false}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.logic.not.negatesBoolean"}]},
@@ -408,9 +408,9 @@ term allTests =
                 name = "not false",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -421,15 +421,15 @@ term allTests =
                                   variable = Name{"hydra.core.lib.logic.not"}},
                                 argument = Term{
                                   literal = Literal{
-                                    `boolean` = false}}}}),
-                    expected = λ`_`.`term`
+                                    boolean = false}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.logic.not.negatesBoolean"}]}]}],
-        `cases` = []},
+        cases = []},
       TestGroup{
         name = "or",
         description = none,
@@ -438,14 +438,14 @@ term allTests =
             name = "trueWhenEitherTrue",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "true or true",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -458,14 +458,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.logic.or"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `boolean` = true}}}},
+                                        boolean = true}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `boolean` = true}}}}),
-                    expected = λ`_`.`term`
+                                    boolean = true}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.logic.or.trueWhenEitherTrue"}]},
@@ -473,9 +473,9 @@ term allTests =
                 name = "true or false",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -488,14 +488,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.logic.or"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `boolean` = true}}}},
+                                        boolean = true}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `boolean` = false}}}}),
-                    expected = λ`_`.`term`
+                                    boolean = false}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.logic.or.trueWhenEitherTrue"}]},
@@ -503,9 +503,9 @@ term allTests =
                 name = "false or true",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -518,14 +518,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.logic.or"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `boolean` = false}}}},
+                                        boolean = false}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `boolean` = true}}}}),
-                    expected = λ`_`.`term`
+                                    boolean = true}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.logic.or.trueWhenEitherTrue"}]},
@@ -533,9 +533,9 @@ term allTests =
                 name = "false or false",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -548,16 +548,16 @@ term allTests =
                                       variable = Name{"hydra.core.lib.logic.or"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `boolean` = false}}}},
+                                        boolean = false}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `boolean` = false}}}}),
-                    expected = λ`_`.`term`
+                                    boolean = false}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = false}}}},
+                              boolean = false}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.logic.or.trueWhenEitherTrue"}]}]}],
-        `cases` = []}],
-    `cases` = []}
+        cases = []}],
+    cases = []}

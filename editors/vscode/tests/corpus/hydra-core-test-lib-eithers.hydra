@@ -21,24 +21,24 @@ term allTests =
         name = "chainsOnRightShortCircuitsOnLeft",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "bind Right with success",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λe.model.either
-                        (λn.printInt32 n)
-                        (λn.printInt32 n)
+                actual = λ_. (λe. model.either
+                        (λn. printInt32 n)
+                        (λn. printInt32 n)
                         e)
                       (eithers.bind
                         right("ab")
-                        (λs.ifElse
+                        (λs. ifElse
                             (isEmpty s)
                             left(0:int32)
                             right(length s))),
-                expected = λ`_`.(λe.model.either
-                        (λn.printInt32 n)
-                        (λn.printInt32 n)
+                expected = λ_. (λe. model.either
+                        (λn. printInt32 n)
+                        (λn. printInt32 n)
                         e)
                       right(2:int32)}},
             description = none,
@@ -48,19 +48,19 @@ term allTests =
             name = "bind Right with failure",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λe.model.either
-                        (λn.printInt32 n)
-                        (λn.printInt32 n)
+                actual = λ_. (λe. model.either
+                        (λn. printInt32 n)
+                        (λn. printInt32 n)
                         e)
                       (eithers.bind
                         right("")
-                        (λs.ifElse
+                        (λs. ifElse
                             (isEmpty s)
                             left(0:int32)
                             right(length s))),
-                expected = λ`_`.(λe.model.either
-                        (λn.printInt32 n)
-                        (λn.printInt32 n)
+                expected = λ_. (λe. model.either
+                        (λn. printInt32 n)
+                        (λn. printInt32 n)
                         e)
                       left(0:int32)}},
             description = none,
@@ -70,19 +70,19 @@ term allTests =
             name = "bind Left returns Left unchanged",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λe.model.either
-                        (λn.printInt32 n)
-                        (λn.printInt32 n)
+                actual = λ_. (λe. model.either
+                        (λn. printInt32 n)
+                        (λn. printInt32 n)
                         e)
                       (eithers.bind
                         left(42:int32)
-                        (λs.ifElse
+                        (λs. ifElse
                             (isEmpty s)
                             left(0:int32)
                             right(length s))),
-                expected = λ`_`.(λe.model.either
-                        (λn.printInt32 n)
-                        (λn.printInt32 n)
+                expected = λ_. (λe. model.either
+                        (λn. printInt32 n)
+                        (λn. printInt32 n)
                         e)
                       left(42:int32)}},
             description = none,
@@ -92,22 +92,22 @@ term allTests =
         name = "mapsBothSidesIndependently",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "map left value",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λe.model.either
-                        (λn.printInt32 n)
-                        (λn.printInt32 n)
+                actual = λ_. (λe. model.either
+                        (λn. printInt32 n)
+                        (λn. printInt32 n)
                         e)
                       (eithers.bimap
-                        (λx.mul x 2:int32)
-                        (λs.length s)
+                        (λx. mul x 2:int32)
+                        (λs. length s)
                         left(5:int32)),
-                expected = λ`_`.(λe.model.either
-                        (λn.printInt32 n)
-                        (λn.printInt32 n)
+                expected = λ_. (λe. model.either
+                        (λn. printInt32 n)
+                        (λn. printInt32 n)
                         e)
                       left(10:int32)}},
             description = none,
@@ -117,17 +117,17 @@ term allTests =
             name = "map right value",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λe.model.either
-                        (λn.printInt32 n)
-                        (λn.printInt32 n)
+                actual = λ_. (λe. model.either
+                        (λn. printInt32 n)
+                        (λn. printInt32 n)
                         e)
                       (eithers.bimap
-                        (λx.mul x 2:int32)
-                        (λs.length s)
+                        (λx. mul x 2:int32)
+                        (λs. length s)
                         right("ab")),
-                expected = λ`_`.(λe.model.either
-                        (λn.printInt32 n)
-                        (λn.printInt32 n)
+                expected = λ_. (λe. model.either
+                        (λn. printInt32 n)
+                        (λn. printInt32 n)
                         e)
                       right(2:int32)}},
             description = none,
@@ -137,14 +137,14 @@ term allTests =
         name = "testsLeftVariant",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "left value",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λb.printBoolean b)
+                actual = λ_. (λb. printBoolean b)
                       (eithers.isLeft left(42:int32)),
-                expected = λ`_`.(λb.printBoolean b) true}},
+                expected = λ_. (λb. printBoolean b) true}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.isLeft.testsLeftVariant"}]},
@@ -152,9 +152,9 @@ term allTests =
             name = "right value",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λb.printBoolean b)
+                actual = λ_. (λb. printBoolean b)
                       (eithers.isLeft right("test")),
-                expected = λ`_`.(λb.printBoolean b) false}},
+                expected = λ_. (λb. printBoolean b) false}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.isLeft.testsLeftVariant"}]}]},
@@ -162,14 +162,14 @@ term allTests =
         name = "testsRightVariant",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "right value",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λb.printBoolean b)
+                actual = λ_. (λb. printBoolean b)
                       (eithers.isRight right("test")),
-                expected = λ`_`.(λb.printBoolean b) true}},
+                expected = λ_. (λb. printBoolean b) true}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.isRight.testsRightVariant"}]},
@@ -177,9 +177,9 @@ term allTests =
             name = "left value",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λb.printBoolean b)
+                actual = λ_. (λb. printBoolean b)
                       (eithers.isRight left(42:int32)),
-                expected = λ`_`.(λb.printBoolean b) false}},
+                expected = λ_. (λb. printBoolean b) false}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.isRight.testsRightVariant"}]}]},
@@ -187,17 +187,17 @@ term allTests =
         name = "eliminatesByVariant",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "apply left function",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λn.printInt32 n)
+                actual = λ_. (λn. printInt32 n)
                       (eithers.either
-                        (λx.mul x 2:int32)
-                        (λs.length s)
+                        (λx. mul x 2:int32)
+                        (λs. length s)
                         left(5:int32)),
-                expected = λ`_`.(λn.printInt32 n) 10:int32}},
+                expected = λ_. (λn. printInt32 n) 10:int32}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.either.eliminatesByVariant"}]},
@@ -205,12 +205,12 @@ term allTests =
             name = "apply right function",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λn.printInt32 n)
+                actual = λ_. (λn. printInt32 n)
                       (eithers.either
-                        (λx.mul x 2:int32)
-                        (λs.length s)
+                        (λx. mul x 2:int32)
+                        (λs. length s)
                         right("ab")),
-                expected = λ`_`.(λn.printInt32 n) 2:int32}},
+                expected = λ_. (λn. printInt32 n) 2:int32}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.either.eliminatesByVariant"}]}]},
@@ -218,25 +218,25 @@ term allTests =
         name = "foldsLeftShortCircuitingOnLeft",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "fold succeeds on all elements",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λe.model.either
-                        (λs.printString s)
-                        (λn.printInt32 n)
+                actual = λ_. (λe. model.either
+                        (λs. printString s)
+                        (λn. printInt32 n)
                         e)
                       (eithers.foldList
-                        (λacc, el.ifElse
+                        (λacc, el. ifElse
                             (equal el 0:int32)
                             left("zero")
                             right(add acc el))
                         0:int32
                         [1:int32, 2:int32, 3:int32]),
-                expected = λ`_`.(λe.model.either
-                        (λs.printString s)
-                        (λn.printInt32 n)
+                expected = λ_. (λe. model.either
+                        (λs. printString s)
+                        (λn. printInt32 n)
                         e)
                       right(6:int32)}},
             description = none,
@@ -246,20 +246,20 @@ term allTests =
             name = "fold short-circuits on failure",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λe.model.either
-                        (λs.printString s)
-                        (λn.printInt32 n)
+                actual = λ_. (λe. model.either
+                        (λs. printString s)
+                        (λn. printInt32 n)
                         e)
                       (eithers.foldList
-                        (λacc, el.ifElse
+                        (λacc, el. ifElse
                             (equal el 0:int32)
                             left("zero")
                             right(add acc el))
                         0:int32
                         [1:int32, 0:int32, 3:int32]),
-                expected = λ`_`.(λe.model.either
-                        (λs.printString s)
-                        (λn.printInt32 n)
+                expected = λ_. (λe. model.either
+                        (λs. printString s)
+                        (λn. printInt32 n)
                         e)
                       left("zero")}},
             description = none,
@@ -269,20 +269,20 @@ term allTests =
             name = "fold empty list",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λe.model.either
-                        (λs.printString s)
-                        (λn.printInt32 n)
+                actual = λ_. (λe. model.either
+                        (λs. printString s)
+                        (λn. printInt32 n)
                         e)
                       (eithers.foldList
-                        (λacc, el.ifElse
+                        (λacc, el. ifElse
                             (equal el 0:int32)
                             left("zero")
                             right(add acc el))
                         0:int32
                         []),
-                expected = λ`_`.(λe.model.either
-                        (λs.printString s)
-                        (λn.printInt32 n)
+                expected = λ_. (λe. model.either
+                        (λs. printString s)
+                        (λn. printInt32 n)
                         e)
                       right(0:int32)}},
             description = none,
@@ -292,19 +292,19 @@ term allTests =
         name = "constructsLeftVariant",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "wrap a value as left",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λe.model.either
-                        (λn.printInt32 n)
-                        (λn.printInt32 n)
+                actual = λ_. (λe. model.either
+                        (λn. printInt32 n)
+                        (λn. printInt32 n)
                         e)
                       (eithers.left 5:int32),
-                expected = λ`_`.(λe.model.either
-                        (λn.printInt32 n)
-                        (λn.printInt32 n)
+                expected = λ_. (λe. model.either
+                        (λn. printInt32 n)
+                        (λn. printInt32 n)
                         e)
                       left(5:int32)}},
             description = none,
@@ -314,15 +314,15 @@ term allTests =
         name = "extractsLeftValuesPreservingOrder",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "filter left values",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λxs.model.list (λn.printInt32 n) xs)
+                actual = λ_. (λxs. model.list (λn. printInt32 n) xs)
                       (eithers.lefts
                         [left(1:int32), right("a"), left(2:int32), right("b")]),
-                expected = λ`_`.(λxs.model.list (λn.printInt32 n) xs)
+                expected = λ_. (λxs. model.list (λn. printInt32 n) xs)
                       [1:int32, 2:int32]}},
             description = none,
             tags = [],
@@ -331,10 +331,10 @@ term allTests =
             name = "all lefts",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λxs.model.list (λn.printInt32 n) xs)
+                actual = λ_. (λxs. model.list (λn. printInt32 n) xs)
                       (eithers.lefts
                         [left(1:int32), left(2:int32)]),
-                expected = λ`_`.(λxs.model.list (λn.printInt32 n) xs)
+                expected = λ_. (λxs. model.list (λn. printInt32 n) xs)
                       [1:int32, 2:int32]}},
             description = none,
             tags = [],
@@ -343,9 +343,9 @@ term allTests =
             name = "all rights",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λxs.model.list (λn.printInt32 n) xs)
+                actual = λ_. (λxs. model.list (λn. printInt32 n) xs)
                       (eithers.lefts [right("a"), right("b")]),
-                expected = λ`_`.(λxs.model.list (λn.printInt32 n) xs)
+                expected = λ_. (λxs. model.list (λn. printInt32 n) xs)
                       []}},
             description = none,
             tags = [],
@@ -354,9 +354,9 @@ term allTests =
             name = "empty list",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λxs.model.list (λn.printInt32 n) xs)
+                actual = λ_. (λxs. model.list (λn. printInt32 n) xs)
                       (eithers.lefts []),
-                expected = λ`_`.(λxs.model.list (λn.printInt32 n) xs)
+                expected = λ_. (λxs. model.list (λn. printInt32 n) xs)
                       []}},
             description = none,
             tags = [],
@@ -365,19 +365,19 @@ term allTests =
         name = "constructsRightVariant",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "wrap a value as right",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λe.model.either
-                        (λn.printInt32 n)
-                        (λn.printInt32 n)
+                actual = λ_. (λe. model.either
+                        (λn. printInt32 n)
+                        (λn. printInt32 n)
                         e)
                       (eithers.right 5:int32),
-                expected = λ`_`.(λe.model.either
-                        (λn.printInt32 n)
-                        (λn.printInt32 n)
+                expected = λ_. (λe. model.either
+                        (λn. printInt32 n)
+                        (λn. printInt32 n)
                         e)
                       right(5:int32)}},
             description = none,
@@ -387,15 +387,15 @@ term allTests =
         name = "extractsRightValuesPreservingOrder",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "filter right values",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λxs.model.list (λs.printString s) xs)
+                actual = λ_. (λxs. model.list (λs. printString s) xs)
                       (eithers.rights
                         [left(1:int32), right("a"), left(2:int32), right("b")]),
-                expected = λ`_`.(λxs.model.list (λs.printString s) xs)
+                expected = λ_. (λxs. model.list (λs. printString s) xs)
                       ["a", "b"]}},
             description = none,
             tags = [],
@@ -404,9 +404,9 @@ term allTests =
             name = "all rights",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λxs.model.list (λs.printString s) xs)
+                actual = λ_. (λxs. model.list (λs. printString s) xs)
                       (eithers.rights [right("a"), right("b")]),
-                expected = λ`_`.(λxs.model.list (λs.printString s) xs)
+                expected = λ_. (λxs. model.list (λs. printString s) xs)
                       ["a", "b"]}},
             description = none,
             tags = [],
@@ -415,10 +415,10 @@ term allTests =
             name = "all lefts",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λxs.model.list (λs.printString s) xs)
+                actual = λ_. (λxs. model.list (λs. printString s) xs)
                       (eithers.rights
                         [left(1:int32), left(2:int32)]),
-                expected = λ`_`.(λxs.model.list (λs.printString s) xs)
+                expected = λ_. (λxs. model.list (λs. printString s) xs)
                       []}},
             description = none,
             tags = [],
@@ -427,9 +427,9 @@ term allTests =
             name = "empty list",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λxs.model.list (λs.printString s) xs)
+                actual = λ_. (λxs. model.list (λs. printString s) xs)
                       (eithers.rights []),
-                expected = λ`_`.(λxs.model.list (λs.printString s) xs)
+                expected = λ_. (λxs. model.list (λs. printString s) xs)
                       []}},
             description = none,
             tags = [],
@@ -438,20 +438,20 @@ term allTests =
         name = "splitsIntoLeftsAndRights",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "partition mixed",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λp.model.pair
-                        (λxs.model.list (λn.printInt32 n) xs)
-                        (λxs.model.list (λs.printString s) xs)
+                actual = λ_. (λp. model.pair
+                        (λxs. model.list (λn. printInt32 n) xs)
+                        (λxs. model.list (λs. printString s) xs)
                         p)
                       (eithers.partition
                         [left(1:int32), right("a"), left(2:int32), right("b")]),
-                expected = λ`_`.(λp.model.pair
-                        (λxs.model.list (λn.printInt32 n) xs)
-                        (λxs.model.list (λs.printString s) xs)
+                expected = λ_. (λp. model.pair
+                        (λxs. model.list (λn. printInt32 n) xs)
+                        (λxs. model.list (λs. printString s) xs)
                         p)
                       ([1:int32, 2:int32], ["a", "b"])}},
             description = none,
@@ -461,15 +461,15 @@ term allTests =
             name = "all lefts",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λp.model.pair
-                        (λxs.model.list (λn.printInt32 n) xs)
-                        (λxs.model.list (λs.printString s) xs)
+                actual = λ_. (λp. model.pair
+                        (λxs. model.list (λn. printInt32 n) xs)
+                        (λxs. model.list (λs. printString s) xs)
                         p)
                       (eithers.partition
                         [left(1:int32), left(2:int32)]),
-                expected = λ`_`.(λp.model.pair
-                        (λxs.model.list (λn.printInt32 n) xs)
-                        (λxs.model.list (λs.printString s) xs)
+                expected = λ_. (λp. model.pair
+                        (λxs. model.list (λn. printInt32 n) xs)
+                        (λxs. model.list (λs. printString s) xs)
                         p)
                       ([1:int32, 2:int32], [])}},
             description = none,
@@ -479,15 +479,15 @@ term allTests =
             name = "all rights",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λp.model.pair
-                        (λxs.model.list (λn.printInt32 n) xs)
-                        (λxs.model.list (λs.printString s) xs)
+                actual = λ_. (λp. model.pair
+                        (λxs. model.list (λn. printInt32 n) xs)
+                        (λxs. model.list (λs. printString s) xs)
                         p)
                       (eithers.partition
                         [right("a"), right("b")]),
-                expected = λ`_`.(λp.model.pair
-                        (λxs.model.list (λn.printInt32 n) xs)
-                        (λxs.model.list (λs.printString s) xs)
+                expected = λ_. (λp. model.pair
+                        (λxs. model.list (λn. printInt32 n) xs)
+                        (λxs. model.list (λs. printString s) xs)
                         p)
                       ([], ["a", "b"])}},
             description = none,
@@ -497,14 +497,14 @@ term allTests =
             name = "empty list",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λp.model.pair
-                        (λxs.model.list (λn.printInt32 n) xs)
-                        (λxs.model.list (λs.printString s) xs)
+                actual = λ_. (λp. model.pair
+                        (λxs. model.list (λn. printInt32 n) xs)
+                        (λxs. model.list (λs. printString s) xs)
                         p)
                       (eithers.partition []),
-                expected = λ`_`.(λp.model.pair
-                        (λxs.model.list (λn.printInt32 n) xs)
-                        (λxs.model.list (λs.printString s) xs)
+                expected = λ_. (λp. model.pair
+                        (λxs. model.list (λn. printInt32 n) xs)
+                        (λxs. model.list (λs. printString s) xs)
                         p)
                       ([], [])}},
             description = none,
@@ -514,21 +514,21 @@ term allTests =
         name = "mapsRightPreservesLeft",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "map right value",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λe.model.either
-                        (λn.printInt32 n)
-                        (λn.printInt32 n)
+                actual = λ_. (λe. model.either
+                        (λn. printInt32 n)
+                        (λn. printInt32 n)
                         e)
                       (eithers.map
-                        (λx.mul x 2:int32)
+                        (λx. mul x 2:int32)
                         right(5:int32)),
-                expected = λ`_`.(λe.model.either
-                        (λn.printInt32 n)
-                        (λn.printInt32 n)
+                expected = λ_. (λe. model.either
+                        (λn. printInt32 n)
+                        (λn. printInt32 n)
                         e)
                       right(10:int32)}},
             description = none,
@@ -538,16 +538,16 @@ term allTests =
             name = "preserve left",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λe.model.either
-                        (λn.printInt32 n)
-                        (λn.printInt32 n)
+                actual = λ_. (λe. model.either
+                        (λn. printInt32 n)
+                        (λn. printInt32 n)
                         e)
                       (eithers.map
-                        (λx.mul x 2:int32)
+                        (λx. mul x 2:int32)
                         left(99:int32)),
-                expected = λ`_`.(λe.model.either
-                        (λn.printInt32 n)
-                        (λn.printInt32 n)
+                expected = λ_. (λe. model.either
+                        (λn. printInt32 n)
+                        (λn. printInt32 n)
                         e)
                       left(99:int32)}},
             description = none,
@@ -557,24 +557,24 @@ term allTests =
         name = "traversesCollectingOrShortCircuiting",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "all succeed",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λe.model.either
-                        (λs.printString s)
-                        (λxs.model.list (λn.printInt32 n) xs)
+                actual = λ_. (λe. model.either
+                        (λs. printString s)
+                        (λxs. model.list (λn. printInt32 n) xs)
                         e)
                       (eithers.mapList
-                        (λx.ifElse
+                        (λx. ifElse
                             (equal x 0:int32)
                             left("zero")
                             right(mul x 2:int32))
                         [1:int32, 2:int32, 3:int32]),
-                expected = λ`_`.(λe.model.either
-                        (λs.printString s)
-                        (λxs.model.list (λn.printInt32 n) xs)
+                expected = λ_. (λe. model.either
+                        (λs. printString s)
+                        (λxs. model.list (λn. printInt32 n) xs)
                         e)
                       right([2:int32, 4:int32, 6:int32])}},
             description = none,
@@ -584,19 +584,19 @@ term allTests =
             name = "first fails",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λe.model.either
-                        (λs.printString s)
-                        (λxs.model.list (λn.printInt32 n) xs)
+                actual = λ_. (λe. model.either
+                        (λs. printString s)
+                        (λxs. model.list (λn. printInt32 n) xs)
                         e)
                       (eithers.mapList
-                        (λx.ifElse
+                        (λx. ifElse
                             (equal x 0:int32)
                             left("zero")
                             right(mul x 2:int32))
                         [1:int32, 0:int32, 3:int32]),
-                expected = λ`_`.(λe.model.either
-                        (λs.printString s)
-                        (λxs.model.list (λn.printInt32 n) xs)
+                expected = λ_. (λe. model.either
+                        (λs. printString s)
+                        (λxs. model.list (λn. printInt32 n) xs)
                         e)
                       left("zero")}},
             description = none,
@@ -606,19 +606,19 @@ term allTests =
             name = "empty list",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λe.model.either
-                        (λs.printString s)
-                        (λxs.model.list (λn.printInt32 n) xs)
+                actual = λ_. (λe. model.either
+                        (λs. printString s)
+                        (λxs. model.list (λn. printInt32 n) xs)
                         e)
                       (eithers.mapList
-                        (λx.ifElse
+                        (λx. ifElse
                             (equal x 0:int32)
                             left("zero")
                             right(mul x 2:int32))
                         []),
-                expected = λ`_`.(λe.model.either
-                        (λs.printString s)
-                        (λxs.model.list (λn.printInt32 n) xs)
+                expected = λ_. (λe. model.either
+                        (λs. printString s)
+                        (λxs. model.list (λn. printInt32 n) xs)
                         e)
                       right([])}},
             description = none,
@@ -628,24 +628,24 @@ term allTests =
         name = "traversesOptionalCollectingOrShortCircuiting",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "given succeeds",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λe.model.either
-                        (λs.printString s)
-                        (λmx.model.optional (λn.printInt32 n) mx)
+                actual = λ_. (λe. model.either
+                        (λs. printString s)
+                        (λmx. model.optional (λn. printInt32 n) mx)
                         e)
                       (eithers.mapOptional
-                        (λx.ifElse
+                        (λx. ifElse
                             (equal x 0:int32)
                             left("zero")
                             right(mul x 2:int32))
                         given(5:int32)),
-                expected = λ`_`.(λe.model.either
-                        (λs.printString s)
-                        (λmx.model.optional (λn.printInt32 n) mx)
+                expected = λ_. (λe. model.either
+                        (λs. printString s)
+                        (λmx. model.optional (λn. printInt32 n) mx)
                         e)
                       right(given(10:int32))}},
             description = none,
@@ -655,19 +655,19 @@ term allTests =
             name = "given fails",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λe.model.either
-                        (λs.printString s)
-                        (λmx.model.optional (λn.printInt32 n) mx)
+                actual = λ_. (λe. model.either
+                        (λs. printString s)
+                        (λmx. model.optional (λn. printInt32 n) mx)
                         e)
                       (eithers.mapOptional
-                        (λx.ifElse
+                        (λx. ifElse
                             (equal x 0:int32)
                             left("zero")
                             right(mul x 2:int32))
                         given(0:int32)),
-                expected = λ`_`.(λe.model.either
-                        (λs.printString s)
-                        (λmx.model.optional (λn.printInt32 n) mx)
+                expected = λ_. (λe. model.either
+                        (λs. printString s)
+                        (λmx. model.optional (λn. printInt32 n) mx)
                         e)
                       left("zero")}},
             description = none,
@@ -677,19 +677,19 @@ term allTests =
             name = "none",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λe.model.either
-                        (λs.printString s)
-                        (λmx.model.optional (λn.printInt32 n) mx)
+                actual = λ_. (λe. model.either
+                        (λs. printString s)
+                        (λmx. model.optional (λn. printInt32 n) mx)
                         e)
                       (eithers.mapOptional
-                        (λx.ifElse
+                        (λx. ifElse
                             (equal x 0:int32)
                             left("zero")
                             right(mul x 2:int32))
                         none),
-                expected = λ`_`.(λe.model.either
-                        (λs.printString s)
-                        (λmx.model.optional (λn.printInt32 n) mx)
+                expected = λ_. (λe. model.either
+                        (λs. printString s)
+                        (λmx. model.optional (λn. printInt32 n) mx)
                         e)
                       right(none)}},
             description = none,
@@ -699,24 +699,24 @@ term allTests =
         name = "traversesSetCollectingOrShortCircuiting",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "all succeed",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λe.model.either
-                        (λn.printInt32 n)
-                        (λs.model.set (λn.printInt32 n) s)
+                actual = λ_. (λe. model.either
+                        (λn. printInt32 n)
+                        (λs. model.set (λn. printInt32 n) s)
                         e)
                       (eithers.mapSet
-                        (λx.ifElse
+                        (λx. ifElse
                             (equal x 0:int32)
                             left(-1:int32)
                             right(mul x 2:int32))
                         {1:int32, 2:int32, 3:int32}),
-                expected = λ`_`.(λe.model.either
-                        (λn.printInt32 n)
-                        (λs.model.set (λn.printInt32 n) s)
+                expected = λ_. (λe. model.either
+                        (λn. printInt32 n)
+                        (λs. model.set (λn. printInt32 n) s)
                         e)
                       right({2:int32, 4:int32, 6:int32})}},
             description = none,
@@ -726,19 +726,19 @@ term allTests =
             name = "one fails",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λe.model.either
-                        (λn.printInt32 n)
-                        (λs.model.set (λn.printInt32 n) s)
+                actual = λ_. (λe. model.either
+                        (λn. printInt32 n)
+                        (λs. model.set (λn. printInt32 n) s)
                         e)
                       (eithers.mapSet
-                        (λx.ifElse
+                        (λx. ifElse
                             (equal x 0:int32)
                             left(-1:int32)
                             right(mul x 2:int32))
                         {0:int32, 1:int32, 3:int32}),
-                expected = λ`_`.(λe.model.either
-                        (λn.printInt32 n)
-                        (λs.model.set (λn.printInt32 n) s)
+                expected = λ_. (λe. model.either
+                        (λn. printInt32 n)
+                        (λs. model.set (λn. printInt32 n) s)
                         e)
                       left(-1:int32)}},
             description = none,
@@ -748,22 +748,22 @@ term allTests =
             name = "empty set",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.(λe.model.either
-                        (λn.printInt32 n)
-                        (λs.model.set (λn.printInt32 n) s)
+                actual = λ_. (λe. model.either
+                        (λn. printInt32 n)
+                        (λs. model.set (λn. printInt32 n) s)
                         e)
                       (eithers.mapSet
-                        (λx.ifElse
+                        (λx. ifElse
                             (equal x 0:int32)
                             left(-1:int32)
                             right(mul x 2:int32))
                         {}),
-                expected = λ`_`.(λe.model.either
-                        (λn.printInt32 n)
-                        (λs.model.set (λn.printInt32 n) s)
+                expected = λ_. (λe. model.either
+                        (λn. printInt32 n)
+                        (λs. model.set (λn. printInt32 n) s)
                         e)
                       right({})}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.mapSet.traversesSetCollectingOrShortCircuiting"}]}]}],
-    `cases` = []}
+    cases = []}

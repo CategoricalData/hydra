@@ -23,9 +23,9 @@ term joinTypes =
   λcx, `left`, `right`, comment.
     let sleft := deannotateType `left` in
     let sright := deannotateType `right` in
-    let joinOne := λl, r.TypeConstraint{
-          `left` = l,
-          `right` = r,
+    let joinOne := λl, r. TypeConstraint{
+          left = l,
+          right = r,
           comment = strings.concat2 "join types; " comment} in
     let cannotUnify := left(UnificationError{
         leftType = sleft,
@@ -38,74 +38,57 @@ term joinTypes =
               " with ")
             (`type` sright)}) in
     let assertEqual := ifElse (equal sleft sright) right([]) cannotUnify in
-    let joinList := λlefts, rights.ifElse
+    let joinList := λlefts, rights. ifElse
           (equal (lists.length lefts) (lists.length rights))
           right(lists.zipWith joinOne lefts rights)
           cannotUnify in
-    let joinRowTypes := λ`left`, `right`.ifElse
+    let joinRowTypes := λ`left`, `right`. ifElse
           (and
             (equal
               (lists.length (lists.map FieldType[name] `left`))
               (lists.length (lists.map FieldType[name] `right`)))
             (lists.foldl
-              (λacc, x.and acc x)
+              (λacc, x. and acc x)
               true
               (lists.zipWith
-                (λ`left`, `right`.equal (Name[] `left`) (Name[] `right`))
+                (λ`left`, `right`. equal (Name[] `left`) (Name[] `right`))
                 (lists.map FieldType[name] `left`)
                 (lists.map FieldType[name] `right`))))
           (joinList
-            (lists.map FieldType[`type`] `left`)
-            (lists.map FieldType[`type`] `right`))
+            (lists.map FieldType[type] `left`)
+            (lists.map FieldType[type] `right`))
           cannotUnify in
-    cases(Type){
-      application = λl.cases(Type){
-            application = λr.right([
-                  joinOne (ApplicationType[function] l) (ApplicationType[function] r),
-                  joinOne (ApplicationType[argument] l) (ApplicationType[argument] r)]),
-            `_` = cannotUnify}
-            sright,
-      `either` = λl.cases(Type){
-            `either` = λr.right([joinOne (EitherType[`left`] l) (EitherType[`left`] r), joinOne (EitherType[`right`] l) (EitherType[`right`] r)]),
-            `_` = cannotUnify}
-            sright,
-      `effect` = λl.cases(Type){`effect` = λr.right([joinOne l r]), `_` = cannotUnify}
-            sright,
-      function = λl.cases(Type){
-            function = λr.right([
-                  joinOne (FunctionType[domain] l) (FunctionType[domain] r),
-                  joinOne (FunctionType[codomain] l) (FunctionType[codomain] r)]),
-            `_` = cannotUnify}
-            sright,
-      `list` = λl.cases(Type){`list` = λr.right([joinOne l r]), `_` = cannotUnify}
-            sright,
-      literal = λ`_`.assertEqual,
-      `map` = λl.cases(Type){
-            `map` = λr.right([joinOne (MapType[keys] l) (MapType[keys] r), joinOne (MapType[values] l) (MapType[values] r)]),
-            `_` = cannotUnify}
-            sright,
-      `optional` = λl.cases(Type){
-            `optional` = λr.right([joinOne l r]),
-            `_` = cannotUnify}
-            sright,
-      pair = λl.cases(Type){
-            pair = λr.right([joinOne (PairType[first] l) (PairType[first] r), joinOne (PairType[second] l) (PairType[second] r)]),
-            `_` = cannotUnify}
-            sright,
-      `record` = λl.cases(Type){`record` = λr.joinRowTypes l r, `_` = cannotUnify}
-            sright,
-      `set` = λl.cases(Type){`set` = λr.right([joinOne l r]), `_` = cannotUnify}
-            sright,
-      `union` = λl.cases(Type){`union` = λr.joinRowTypes l r, `_` = cannotUnify}
-            sright,
-      `unit` = λ`_`.cases(Type){`unit` = λ`_`.right([]), `_` = cannotUnify}
-            sright,
-      `void` = λ`_`.cases(Type){`void` = λ`_`.right([]), `_` = cannotUnify}
-            sright,
-      `wrap` = λl.cases(Type){`wrap` = λr.right([joinOne l r]), `_` = cannotUnify}
-            sright,
-      `_` = cannotUnify}
-      sleft
+    case Type sleft {
+      application l = case Type sright {
+          application r = right([
+              joinOne (ApplicationType[function] l) (ApplicationType[function] r),
+              joinOne (ApplicationType[argument] l) (ApplicationType[argument] r)]),
+          _ = cannotUnify},
+      either l = case Type sright {
+          either r = right([joinOne (EitherType[left] l) (EitherType[left] r), joinOne (EitherType[right] l) (EitherType[right] r)]),
+          _ = cannotUnify},
+      effect l = case Type sright {effect r = right([joinOne l r]), _ = cannotUnify},
+      function l = case Type sright {
+          function r = right([
+              joinOne (FunctionType[domain] l) (FunctionType[domain] r),
+              joinOne (FunctionType[codomain] l) (FunctionType[codomain] r)]),
+          _ = cannotUnify},
+      list l = case Type sright {list r = right([joinOne l r]), _ = cannotUnify},
+      literal _ = assertEqual,
+      map l = case Type sright {
+          map r = right([joinOne (MapType[keys] l) (MapType[keys] r), joinOne (MapType[values] l) (MapType[values] r)]),
+          _ = cannotUnify},
+      optional l = case Type sright {optional r = right([joinOne l r]), _ = cannotUnify},
+      pair l = case Type sright {
+          pair r = right([joinOne (PairType[first] l) (PairType[first] r), joinOne (PairType[second] l) (PairType[second] r)]),
+          _ = cannotUnify},
+      record l = case Type sright {record r = joinRowTypes l r, _ = cannotUnify},
+      set l = case Type sright {set r = right([joinOne l r]), _ = cannotUnify},
+      union l = case Type sright {union r = joinRowTypes l r, _ = cannotUnify},
+      unit _ = case Type sright {unit _ = right([]), _ = cannotUnify},
+      void _ = case Type sright {void _ = right([]), _ = cannotUnify},
+      wrap l = case Type sright {wrap r = right([joinOne l r]), _ = cannotUnify},
+      _ = cannotUnify}
 
 ## Robinson's algorithm, following https://www.cs.cornell.edu/courses/cs6110/2017sp/lectures/lec23.pdf
 ## Specifically this is an implementation of the following rules:
@@ -116,19 +99,19 @@ term joinTypes =
 term unifyTypeConstraints =
   λcx, schemaTypes, constraints.
     let withConstraint := λc, rest.
-        let sleft := deannotateType (TypeConstraint[`left`] c) in
-        let sright := deannotateType (TypeConstraint[`right`] c) in
+        let sleft := deannotateType (TypeConstraint[left] c) in
+        let sright := deannotateType (TypeConstraint[right] c) in
         let comment := TypeConstraint[comment] c in
         let bind := λv, t.
             let subst := singletonTypeSubst v t in
-            let withResult := λs.composeTypeSubst subst s in
+            let withResult := λs. composeTypeSubst subst s in
             eithers.map
               withResult
               (unifyTypeConstraints
                 cx
                 schemaTypes
                 (substituteInConstraints subst rest)) in
-        let tryBinding := λv, t.ifElse
+        let tryBinding := λv, t. ifElse
               (variableOccursInType v t)
               left(UnificationError{
                 leftType = sleft,
@@ -145,16 +128,15 @@ term unifyTypeConstraints =
                       comment)
                     ")"})
               (bind v t) in
-        let isOpaqueSchemaType := λts.cases(Type){
-              `record` = λ`_`.true,
-              `union` = λ`_`.true,
-              `wrap` = λ`_`.true,
-              `_` = false}
-              (deannotateType (TypeScheme[body] ts)) in
-        let tryBindOrSchema := λv, t.match
+        let isOpaqueSchemaType := λts. case Type (deannotateType (TypeScheme[body] ts)) {
+              record _ = true,
+              union _ = true,
+              wrap _ = true,
+              _ = false} in
+        let tryBindOrSchema := λv, t. match
               (lookup v schemaTypes)
               (tryBinding v t)
-              (λts.ifElse
+              (λts. ifElse
                   (isOpaqueSchemaType ts)
                   left(UnificationError{
                     leftType = sleft,
@@ -173,77 +155,71 @@ term unifyTypeConstraints =
                           comment)
                         ")"})
                   (let bodyConstraint := TypeConstraint{
-                    `left` = deannotateType (TypeScheme[body] ts),
-                    `right` = t,
+                    left = deannotateType (TypeScheme[body] ts),
+                    right = t,
                     comment = comment}
                   in unifyTypeConstraints
                     cx
                     schemaTypes
                     (lists.cons bodyConstraint rest))) in
-        let noVars := let withConstraints := λconstraints2.unifyTypeConstraints
+        let noVars := let withConstraints := λconstraints2. unifyTypeConstraints
                 cx
                 schemaTypes
                 (lists.concat2 constraints2 rest)
           in eithers.bind
             (joinTypes cx sleft sright comment)
             withConstraints in
-        cases(Type){
-          variable = λname.cases(Type){
-                variable = λname2.ifElse
-                      (equal (Name[] name) (Name[] name2))
-                      (unifyTypeConstraints cx schemaTypes rest)
-                      (ifElse
-                        (isGiven (lookup name schemaTypes))
-                        (ifElse
-                          (isGiven (lookup name2 schemaTypes))
-                          left(UnificationError{
-                            leftType = sleft,
-                            rightType = sright,
-                            message = strings.concat2
+        case Type sleft {
+          variable name = case Type sright {
+              variable name2 = ifElse
+                  (equal (Name[] name) (Name[] name2))
+                  (unifyTypeConstraints cx schemaTypes rest)
+                  (ifElse
+                    (isGiven (lookup name schemaTypes))
+                    (ifElse
+                      (isGiven (lookup name2 schemaTypes))
+                      left(UnificationError{
+                        leftType = sleft,
+                        rightType = sright,
+                        message = strings.concat2
+                            (strings.concat2
+                              (strings.concat2
                                 (strings.concat2
                                   (strings.concat2
                                     (strings.concat2
-                                      (strings.concat2
-                                        (strings.concat2
-                                          "Attempted to unify schema names "
-                                          (Name[] name))
-                                        " and ")
-                                      (Name[] name2))
-                                    " (")
-                                  comment)
-                                ")"})
-                          (bind name2 sleft))
-                        (bind name sright)),
-                `_` = tryBindOrSchema name sright}
-                sright,
-          `_` = cases(Type){
-                variable = λname.tryBindOrSchema name sleft,
-                `_` = noVars}
-                sright}
-          sleft
+                                      "Attempted to unify schema names "
+                                      (Name[] name))
+                                    " and ")
+                                  (Name[] name2))
+                                " (")
+                              comment)
+                            ")"})
+                      (bind name2 sleft))
+                    (bind name sright)),
+              _ = tryBindOrSchema name sright},
+          _ = case Type sright {
+              variable name = tryBindOrSchema name sleft,
+              _ = noVars}}
     in match
       (lists.uncons constraints)
       right(idTypeSubst)
-      (λuc.withConstraint (first uc) (second uc))
+      (λuc. withConstraint (first uc) (second uc))
 
 ## Unify two lists of types pairwise, producing a single substitution that satisfies every pair. The lists must have the same length; the comment is attached to each generated constraint for diagnostics.
 term unifyTypeLists =
   λcx, schemaTypes, l, r, comment.
-    let toConstraint := λl, r.TypeConstraint{
-          `left` = l,
-          `right` = r,
-          comment = comment}
+    let toConstraint := λl, r. TypeConstraint{left = l, right = r, comment = comment}
     in unifyTypeConstraints cx schemaTypes (lists.zipWith toConstraint l r)
 
 ## Unify two types, producing a substitution that makes them equal (or an error). The comment is attached to the generated constraint for diagnostics.
 term unifyTypes =
-  λcx, schemaTypes, l, r, comment.unifyTypeConstraints
+  λcx, schemaTypes, l, r, comment. unifyTypeConstraints
       cx
       schemaTypes
-      [TypeConstraint{`left` = l, `right` = r, comment = comment}]
+      [TypeConstraint{left = l, right = r, comment = comment}]
 
 ## Determine whether a type variable appears within a type expression.No distinction is made between free and bound type variables.
 term variableOccursInType =
   λvar, typ0.
-    let tryType := λb, typ.cases(Type){variable = λv.or b (equal (Name[] v) (Name[] var)), `_` = b} typ
+    let tryType := λb, typ. case Type typ {variable v = or b (equal (Name[] v) (Name[] var)), _ = b}
     in foldOverType TraversalOrder{pre} tryType false typ0

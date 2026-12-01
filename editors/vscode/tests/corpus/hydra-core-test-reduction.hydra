@@ -18,14 +18,14 @@ term allTests =
         name = "beta reduction",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "identity function applied to literal",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -41,12 +41,12 @@ term allTests =
                             argument = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 42:int32}}}}}),
-                expected = λ`_`.`term`
+                                  int32 = 42:int32}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = 42:int32}}}}},
+                            int32 = 42:int32}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -54,9 +54,9 @@ term allTests =
             name = "constant function",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -70,16 +70,16 @@ term allTests =
                                 body = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 1:int32}}}}},
+                                      int32 = 1:int32}}}}},
                             argument = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 42:int32}}}}}),
-                expected = λ`_`.`term`
+                                  int32 = 42:int32}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = 1:int32}}}}},
+                            int32 = 1:int32}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -87,9 +87,9 @@ term allTests =
             name = "nested application",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -111,16 +111,16 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 1:int32}}}}},
+                                      int32 = 1:int32}}}}},
                             argument = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 2:int32}}}}}),
-                expected = λ`_`.`term`
+                                  int32 = 2:int32}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = 1:int32}}}}},
+                            int32 = 1:int32}}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -128,14 +128,14 @@ term allTests =
         name = "monomorphic primitives",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "toUpper on lowercase",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -146,11 +146,11 @@ term allTests =
                               variable = Name{"hydra.core.lib.strings.toUpper"}},
                             argument = Term{
                               literal = Literal{
-                                `string` = "hello"}}}}),
-                expected = λ`_`.`term`
+                                string = "hello"}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `string` = "HELLO"}}}},
+                          string = "HELLO"}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -158,9 +158,9 @@ term allTests =
             name = "toUpper on mixed case",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -171,11 +171,11 @@ term allTests =
                               variable = Name{"hydra.core.lib.strings.toUpper"}},
                             argument = Term{
                               literal = Literal{
-                                `string` = "Hello World"}}}}),
-                expected = λ`_`.`term`
+                                string = "Hello World"}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `string` = "HELLO WORLD"}}}},
+                          string = "HELLO WORLD"}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -183,9 +183,9 @@ term allTests =
             name = "toUpper on empty string",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -196,11 +196,11 @@ term allTests =
                               variable = Name{"hydra.core.lib.strings.toUpper"}},
                             argument = Term{
                               literal = Literal{
-                                `string` = ""}}}}),
-                expected = λ`_`.`term`
+                                string = ""}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `string` = ""}}}},
+                          string = ""}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -208,9 +208,9 @@ term allTests =
             name = "toLower on uppercase",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -221,11 +221,11 @@ term allTests =
                               variable = Name{"hydra.core.lib.strings.toLower"}},
                             argument = Term{
                               literal = Literal{
-                                `string` = "HELLO"}}}}),
-                expected = λ`_`.`term`
+                                string = "HELLO"}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `string` = "hello"}}}},
+                          string = "hello"}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -233,9 +233,9 @@ term allTests =
             name = "string length",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -246,12 +246,12 @@ term allTests =
                               variable = Name{"hydra.core.lib.strings.length"}},
                             argument = Term{
                               literal = Literal{
-                                `string` = "hello"}}}}),
-                expected = λ`_`.`term`
+                                string = "hello"}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = 5:int32}}}}},
+                            int32 = 5:int32}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -259,9 +259,9 @@ term allTests =
             name = "string length of empty",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -272,12 +272,12 @@ term allTests =
                               variable = Name{"hydra.core.lib.strings.length"}},
                             argument = Term{
                               literal = Literal{
-                                `string` = ""}}}}),
-                expected = λ`_`.`term`
+                                string = ""}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = 0:int32}}}}},
+                            int32 = 0:int32}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -285,9 +285,9 @@ term allTests =
             name = "add two positive integers",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -301,16 +301,16 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 3:int32}}}}},
+                                      int32 = 3:int32}}}}},
                             argument = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 5:int32}}}}}),
-                expected = λ`_`.`term`
+                                  int32 = 5:int32}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = 8:int32}}}}},
+                            int32 = 8:int32}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -318,9 +318,9 @@ term allTests =
             name = "add negative and positive",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -334,16 +334,16 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = -10:int32}}}}},
+                                      int32 = -10:int32}}}}},
                             argument = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 3:int32}}}}}),
-                expected = λ`_`.`term`
+                                  int32 = 3:int32}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = -7:int32}}}}},
+                            int32 = -7:int32}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -351,9 +351,9 @@ term allTests =
             name = "add with zero",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -367,16 +367,16 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 0:int32}}}}},
+                                      int32 = 0:int32}}}}},
                             argument = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 42:int32}}}}}),
-                expected = λ`_`.`term`
+                                  int32 = 42:int32}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = 42:int32}}}}},
+                            int32 = 42:int32}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -384,9 +384,9 @@ term allTests =
             name = "subtract integers",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -400,16 +400,16 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 10:int32}}}}},
+                                      int32 = 10:int32}}}}},
                             argument = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 3:int32}}}}}),
-                expected = λ`_`.`term`
+                                  int32 = 3:int32}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = 7:int32}}}}},
+                            int32 = 7:int32}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -417,9 +417,9 @@ term allTests =
             name = "multiply integers",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -433,16 +433,16 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 6:int32}}}}},
+                                      int32 = 6:int32}}}}},
                             argument = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 7:int32}}}}}),
-                expected = λ`_`.`term`
+                                  int32 = 7:int32}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = 42:int32}}}}},
+                            int32 = 42:int32}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -450,9 +450,9 @@ term allTests =
             name = "multiply by zero",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -466,16 +466,16 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 100:int32}}}}},
+                                      int32 = 100:int32}}}}},
                             argument = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 0:int32}}}}}),
-                expected = λ`_`.`term`
+                                  int32 = 0:int32}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = 0:int32}}}}},
+                            int32 = 0:int32}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -483,9 +483,9 @@ term allTests =
             name = "divide integers",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -499,17 +499,17 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 20:int32}}}}},
+                                      int32 = 20:int32}}}}},
                             argument = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 4:int32}}}}}),
-                expected = λ`_`.`term`
+                                  int32 = 4:int32}}}}}),
+                expected = λ_. `term`
                       Term{
-                        `optional` = given(Term{
+                        optional = given(Term{
                             literal = Literal{
                               integer = IntegerValue{
-                                `int32` = 5:int32}}})}}},
+                                int32 = 5:int32}}})}}},
             description = none,
             tags = [],
             provisions = []},
@@ -517,9 +517,9 @@ term allTests =
             name = "modulo",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -533,17 +533,17 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 17:int32}}}}},
+                                      int32 = 17:int32}}}}},
                             argument = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 5:int32}}}}}),
-                expected = λ`_`.`term`
+                                  int32 = 5:int32}}}}}),
+                expected = λ_. `term`
                       Term{
-                        `optional` = given(Term{
+                        optional = given(Term{
                             literal = Literal{
                               integer = IntegerValue{
-                                `int32` = 2:int32}}})}}},
+                                int32 = 2:int32}}})}}},
             description = none,
             tags = [],
             provisions = []},
@@ -551,9 +551,9 @@ term allTests =
             name = "splitOn basic",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -566,16 +566,16 @@ term allTests =
                                   variable = Name{"hydra.core.lib.strings.splitOn"}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = ","}}}},
+                                    string = ","}}}},
                             argument = Term{
                               literal = Literal{
-                                `string` = "a,b,c"}}}}),
-                expected = λ`_`.`term`
+                                string = "a,b,c"}}}}),
+                expected = λ_. `term`
                       Term{
-                        `list` = [
-                          Term{literal = Literal{`string` = "a"}},
-                          Term{literal = Literal{`string` = "b"}},
-                          Term{literal = Literal{`string` = "c"}}]}}},
+                        list = [
+                          Term{literal = Literal{string = "a"}},
+                          Term{literal = Literal{string = "b"}},
+                          Term{literal = Literal{string = "c"}}]}}},
             description = none,
             tags = [],
             provisions = []},
@@ -583,9 +583,9 @@ term allTests =
             name = "cat2 strings",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -598,14 +598,14 @@ term allTests =
                                   variable = Name{"hydra.core.lib.strings.concat2"}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "hello"}}}},
+                                    string = "hello"}}}},
                             argument = Term{
                               literal = Literal{
-                                `string` = "world"}}}}),
-                expected = λ`_`.`term`
+                                string = "world"}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `string` = "helloworld"}}}},
+                          string = "helloworld"}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -613,14 +613,14 @@ term allTests =
         name = "polymorphic primitives",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "length of integer list",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -630,15 +630,15 @@ term allTests =
                             function = Term{
                               variable = Name{"hydra.core.lib.lists.length"}},
                             argument = Term{
-                              `list` = [
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 3:int32}}}]}}}),
-                expected = λ`_`.`term`
+                              list = [
+                                Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                                Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                                Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = 3:int32}}}}},
+                            int32 = 3:int32}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -646,9 +646,9 @@ term allTests =
             name = "length of string list",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -658,12 +658,12 @@ term allTests =
                             function = Term{
                               variable = Name{"hydra.core.lib.lists.length"}},
                             argument = Term{
-                              `list` = [Term{literal = Literal{`string` = "a"}}, Term{literal = Literal{`string` = "b"}}]}}}),
-                expected = λ`_`.`term`
+                              list = [Term{literal = Literal{string = "a"}}, Term{literal = Literal{string = "b"}}]}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = 2:int32}}}}},
+                            int32 = 2:int32}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -671,9 +671,9 @@ term allTests =
             name = "length of empty list",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -683,12 +683,12 @@ term allTests =
                             function = Term{
                               variable = Name{"hydra.core.lib.lists.length"}},
                             argument = Term{
-                              `list` = []}}}),
-                expected = λ`_`.`term`
+                              list = []}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = 0:int32}}}}},
+                            int32 = 0:int32}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -696,9 +696,9 @@ term allTests =
             name = "length of single element list",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -708,12 +708,12 @@ term allTests =
                             function = Term{
                               variable = Name{"hydra.core.lib.lists.length"}},
                             argument = Term{
-                              `list` = [Term{literal = Literal{`boolean` = true}}]}}}),
-                expected = λ`_`.`term`
+                              list = [Term{literal = Literal{boolean = true}}]}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = 1:int32}}}}},
+                            int32 = 1:int32}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -721,9 +721,9 @@ term allTests =
             name = "maybeHead of integer list",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -733,16 +733,16 @@ term allTests =
                             function = Term{
                               variable = Name{"hydra.core.lib.lists.head"}},
                             argument = Term{
-                              `list` = [
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 10:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 20:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 30:int32}}}]}}}),
-                expected = λ`_`.`term`
+                              list = [
+                                Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}},
+                                Term{literal = Literal{integer = IntegerValue{int32 = 20:int32}}},
+                                Term{literal = Literal{integer = IntegerValue{int32 = 30:int32}}}]}}}),
+                expected = λ_. `term`
                       Term{
-                        `optional` = given(Term{
+                        optional = given(Term{
                             literal = Literal{
                               integer = IntegerValue{
-                                `int32` = 10:int32}}})}}},
+                                int32 = 10:int32}}})}}},
             description = none,
             tags = [],
             provisions = []},
@@ -750,9 +750,9 @@ term allTests =
             name = "maybeHead of string list",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -762,12 +762,12 @@ term allTests =
                             function = Term{
                               variable = Name{"hydra.core.lib.lists.head"}},
                             argument = Term{
-                              `list` = [Term{literal = Literal{`string` = "first"}}, Term{literal = Literal{`string` = "second"}}]}}}),
-                expected = λ`_`.`term`
+                              list = [Term{literal = Literal{string = "first"}}, Term{literal = Literal{string = "second"}}]}}}),
+                expected = λ_. `term`
                       Term{
-                        `optional` = given(Term{
+                        optional = given(Term{
                             literal = Literal{
-                              `string` = "first"}})}}},
+                              string = "first"}})}}},
             description = none,
             tags = [],
             provisions = []},
@@ -775,9 +775,9 @@ term allTests =
             name = "maybeLast of integer list",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -787,16 +787,16 @@ term allTests =
                             function = Term{
                               variable = Name{"hydra.core.lib.lists.last"}},
                             argument = Term{
-                              `list` = [
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 10:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 20:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 30:int32}}}]}}}),
-                expected = λ`_`.`term`
+                              list = [
+                                Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}},
+                                Term{literal = Literal{integer = IntegerValue{int32 = 20:int32}}},
+                                Term{literal = Literal{integer = IntegerValue{int32 = 30:int32}}}]}}}),
+                expected = λ_. `term`
                       Term{
-                        `optional` = given(Term{
+                        optional = given(Term{
                             literal = Literal{
                               integer = IntegerValue{
-                                `int32` = 30:int32}}})}}},
+                                int32 = 30:int32}}})}}},
             description = none,
             tags = [],
             provisions = []},
@@ -804,9 +804,9 @@ term allTests =
             name = "concat two integer lists",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -818,20 +818,20 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.lists.concat2"}},
                                 argument = Term{
-                                  `list` = [
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}}]}}},
+                                  list = [
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]}}},
                             argument = Term{
-                              `list` = [
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 3:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 4:int32}}}]}}}),
-                expected = λ`_`.`term`
+                              list = [
+                                Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}},
+                                Term{literal = Literal{integer = IntegerValue{int32 = 4:int32}}}]}}}),
+                expected = λ_. `term`
                       Term{
-                        `list` = [
-                          Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                          Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                          Term{literal = Literal{integer = IntegerValue{`int32` = 3:int32}}},
-                          Term{literal = Literal{integer = IntegerValue{`int32` = 4:int32}}}]}}},
+                        list = [
+                          Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                          Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                          Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}},
+                          Term{literal = Literal{integer = IntegerValue{int32 = 4:int32}}}]}}},
             description = none,
             tags = [],
             provisions = []},
@@ -839,9 +839,9 @@ term allTests =
             name = "concat with empty list",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -853,16 +853,16 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.lists.concat2"}},
                                 argument = Term{
-                                  `list` = []}}},
+                                  list = []}}},
                             argument = Term{
-                              `list` = [
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}}]}}}),
-                expected = λ`_`.`term`
+                              list = [
+                                Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                                Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]}}}),
+                expected = λ_. `term`
                       Term{
-                        `list` = [
-                          Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                          Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}}]}}},
+                        list = [
+                          Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                          Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]}}},
             description = none,
             tags = [],
             provisions = []},
@@ -870,9 +870,9 @@ term allTests =
             name = "reverse integer list",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -882,16 +882,16 @@ term allTests =
                             function = Term{
                               variable = Name{"hydra.core.lib.lists.reverse"}},
                             argument = Term{
-                              `list` = [
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 3:int32}}}]}}}),
-                expected = λ`_`.`term`
+                              list = [
+                                Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                                Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                                Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}}),
+                expected = λ_. `term`
                       Term{
-                        `list` = [
-                          Term{literal = Literal{integer = IntegerValue{`int32` = 3:int32}}},
-                          Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                          Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}}]}}},
+                        list = [
+                          Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}},
+                          Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                          Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}]}}},
             description = none,
             tags = [],
             provisions = []},
@@ -899,9 +899,9 @@ term allTests =
             name = "reverse empty list",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -911,8 +911,8 @@ term allTests =
                             function = Term{
                               variable = Name{"hydra.core.lib.lists.reverse"}},
                             argument = Term{
-                              `list` = []}}}),
-                expected = λ`_`.`term` Term{`list` = []}}},
+                              list = []}}}),
+                expected = λ_. `term` Term{list = []}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -920,14 +920,14 @@ term allTests =
         name = "nullary primitives",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "empty set has size zero",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -938,11 +938,11 @@ term allTests =
                               variable = Name{"hydra.core.lib.sets.size"}},
                             argument = Term{
                               variable = Name{"hydra.core.lib.sets.empty"}}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = 0:int32}}}}},
+                            int32 = 0:int32}}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -950,14 +950,14 @@ term allTests =
         name = "literals as values",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "integer literal is a value",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -965,12 +965,12 @@ term allTests =
                         Term{
                           literal = Literal{
                             integer = IntegerValue{
-                              `int32` = 42:int32}}}),
-                expected = λ`_`.`term`
+                              int32 = 42:int32}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = 42:int32}}}}},
+                            int32 = 42:int32}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -978,9 +978,9 @@ term allTests =
             name = "negative integer literal",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -988,12 +988,12 @@ term allTests =
                         Term{
                           literal = Literal{
                             integer = IntegerValue{
-                              `int32` = -17:int32}}}),
-                expected = λ`_`.`term`
+                              int32 = -17:int32}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = -17:int32}}}}},
+                            int32 = -17:int32}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1001,9 +1001,9 @@ term allTests =
             name = "zero integer literal",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -1011,12 +1011,12 @@ term allTests =
                         Term{
                           literal = Literal{
                             integer = IntegerValue{
-                              `int32` = 0:int32}}}),
-                expected = λ`_`.`term`
+                              int32 = 0:int32}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = 0:int32}}}}},
+                            int32 = 0:int32}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1024,20 +1024,20 @@ term allTests =
             name = "string literal is a value",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
                         true
                         Term{
                           literal = Literal{
-                            `string` = "hello"}}),
-                expected = λ`_`.`term`
+                            string = "hello"}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `string` = "hello"}}}},
+                          string = "hello"}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1045,20 +1045,20 @@ term allTests =
             name = "empty string literal",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
                         true
                         Term{
                           literal = Literal{
-                            `string` = ""}}),
-                expected = λ`_`.`term`
+                            string = ""}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `string` = ""}}}},
+                          string = ""}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1066,20 +1066,20 @@ term allTests =
             name = "string with special characters",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
                         true
                         Term{
                           literal = Literal{
-                            `string` = "hello\nworld\ttab"}}),
-                expected = λ`_`.`term`
+                            string = "hello\nworld\ttab"}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `string` = "hello\nworld\ttab"}}}},
+                          string = "hello\nworld\ttab"}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1087,20 +1087,20 @@ term allTests =
             name = "boolean true is a value",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
                         true
                         Term{
                           literal = Literal{
-                            `boolean` = true}}),
-                expected = λ`_`.`term`
+                            boolean = true}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = true}}}},
+                          boolean = true}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1108,20 +1108,20 @@ term allTests =
             name = "boolean false is a value",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
                         true
                         Term{
                           literal = Literal{
-                            `boolean` = false}}),
-                expected = λ`_`.`term`
+                            boolean = false}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = false}}}},
+                          boolean = false}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1129,9 +1129,9 @@ term allTests =
             name = "float literal is a value",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -1139,12 +1139,12 @@ term allTests =
                         Term{
                           literal = Literal{
                             float = FloatValue{
-                              `float64` = 3.14:float64}}}),
-                expected = λ`_`.`term`
+                              float64 = 3.14:float64}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
                           float = FloatValue{
-                            `float64` = 3.14:float64}}}}},
+                            float64 = 3.14:float64}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1152,9 +1152,9 @@ term allTests =
             name = "negative float literal",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -1162,12 +1162,12 @@ term allTests =
                         Term{
                           literal = Literal{
                             float = FloatValue{
-                              `float64` = -2.718:float64}}}),
-                expected = λ`_`.`term`
+                              float64 = -2.718:float64}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
                           float = FloatValue{
-                            `float64` = -2.718:float64}}}}},
+                            float64 = -2.718:float64}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1175,9 +1175,9 @@ term allTests =
             name = "zero float literal",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -1185,12 +1185,12 @@ term allTests =
                         Term{
                           literal = Literal{
                             float = FloatValue{
-                              `float64` = 0.0:float64}}}),
-                expected = λ`_`.`term`
+                              float64 = 0.0:float64}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
                           float = FloatValue{
-                            `float64` = 0.0:float64}}}}},
+                            float64 = 0.0:float64}}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -1198,20 +1198,20 @@ term allTests =
         name = "list reduction",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "empty list is a value",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
                         true
-                        Term{`list` = []}),
-                expected = λ`_`.`term` Term{`list` = []}}},
+                        Term{list = []}),
+                expected = λ_. `term` Term{list = []}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1219,24 +1219,24 @@ term allTests =
             name = "list of literals is a value",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
                         true
                         Term{
-                          `list` = [
-                            Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                            Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                            Term{literal = Literal{integer = IntegerValue{`int32` = 3:int32}}}]}),
-                expected = λ`_`.`term`
+                          list = [
+                            Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                            Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                            Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}),
+                expected = λ_. `term`
                       Term{
-                        `list` = [
-                          Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                          Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                          Term{literal = Literal{integer = IntegerValue{`int32` = 3:int32}}}]}}},
+                        list = [
+                          Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                          Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                          Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1244,15 +1244,15 @@ term allTests =
             name = "list with reducible element",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
                         true
                         Term{
-                          `list` = [
+                          list = [
                             Term{
                               application = Application{
                                 function = Term{
@@ -1260,10 +1260,10 @@ term allTests =
                                     parameter = Name{"x"},
                                     domain = none,
                                     body = Term{variable = Name{"x"}}}},
-                                argument = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}}}}]}),
-                expected = λ`_`.`term`
+                                argument = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}}]}),
+                expected = λ_. `term`
                       Term{
-                        `list` = [Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}}]}}},
+                        list = [Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}]}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -1271,20 +1271,20 @@ term allTests =
         name = "optional reduction",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "nothing is a value",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
                         true
-                        Term{`optional` = none}),
-                expected = λ`_`.`term` Term{`optional` = none}}},
+                        Term{optional = none}),
+                expected = λ_. `term` Term{optional = none}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1292,24 +1292,24 @@ term allTests =
             name = "just literal is a value",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
                         true
                         Term{
-                          `optional` = given(Term{
+                          optional = given(Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 42:int32}}})}),
-                expected = λ`_`.`term`
+                                  int32 = 42:int32}}})}),
+                expected = λ_. `term`
                       Term{
-                        `optional` = given(Term{
+                        optional = given(Term{
                             literal = Literal{
                               integer = IntegerValue{
-                                `int32` = 42:int32}}})}}},
+                                int32 = 42:int32}}})}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1317,15 +1317,15 @@ term allTests =
             name = "just with reducible content",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
                         true
                         Term{
-                          `optional` = given(Term{
+                          optional = given(Term{
                               application = Application{
                                 function = Term{
                                   lambda = Lambda{
@@ -1336,13 +1336,13 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 42:int32}}}}})}),
-                expected = λ`_`.`term`
+                                      int32 = 42:int32}}}}})}),
+                expected = λ_. `term`
                       Term{
-                        `optional` = given(Term{
+                        optional = given(Term{
                             literal = Literal{
                               integer = IntegerValue{
-                                `int32` = 42:int32}}})}}},
+                                int32 = 42:int32}}})}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -1350,17 +1350,17 @@ term allTests =
         name = "alpha conversion",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "variable at top level",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (alphaConvert
                         Name{"x"}
                         Name{"y"}
                         Term{variable = Name{"x"}}),
-                expected = λ`_`.`term` Term{variable = Name{"y"}}}},
+                expected = λ_. `term` Term{variable = Name{"y"}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1368,15 +1368,15 @@ term allTests =
             name = "variable in list",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (alphaConvert
                         Name{"x"}
                         Name{"y"}
                         Term{
-                          `list` = [Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}}, Term{variable = Name{"x"}}]}),
-                expected = λ`_`.`term`
+                          list = [Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}, Term{variable = Name{"x"}}]}),
+                expected = λ_. `term`
                       Term{
-                        `list` = [Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}}, Term{variable = Name{"y"}}]}}},
+                        list = [Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}, Term{variable = Name{"y"}}]}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1384,7 +1384,7 @@ term allTests =
             name = "lambda with different variable is transparent",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (alphaConvert
                         Name{"x"}
                         Name{"y"}
@@ -1393,18 +1393,18 @@ term allTests =
                             parameter = Name{"z"},
                             domain = none,
                             body = Term{
-                              `list` = [
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                              list = [
+                                Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                 Term{variable = Name{"x"}},
                                 Term{variable = Name{"z"}}]}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
                         lambda = Lambda{
                           parameter = Name{"z"},
                           domain = none,
                           body = Term{
-                            `list` = [
-                              Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                            list = [
+                              Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                               Term{variable = Name{"y"}},
                               Term{variable = Name{"z"}}]}}}}},
             description = none,
@@ -1414,7 +1414,7 @@ term allTests =
             name = "lambda with same variable is opaque",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (alphaConvert
                         Name{"x"}
                         Name{"y"}
@@ -1423,18 +1423,18 @@ term allTests =
                             parameter = Name{"x"},
                             domain = none,
                             body = Term{
-                              `list` = [
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                              list = [
+                                Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                 Term{variable = Name{"x"}},
                                 Term{variable = Name{"z"}}]}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
                         lambda = Lambda{
                           parameter = Name{"x"},
                           domain = none,
                           body = Term{
-                            `list` = [
-                              Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                            list = [
+                              Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                               Term{variable = Name{"x"}},
                               Term{variable = Name{"z"}}]}}}}},
             description = none,
@@ -1444,7 +1444,7 @@ term allTests =
             name = "nested lambda outer variable",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (alphaConvert
                         Name{"x"}
                         Name{"y"}
@@ -1458,7 +1458,7 @@ term allTests =
                                 domain = none,
                                 body = Term{
                                   variable = Name{"x"}}}}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
                         lambda = Lambda{
                           parameter = Name{"a"},
@@ -1476,7 +1476,7 @@ term allTests =
             name = "nested lambda shadows outer",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (alphaConvert
                         Name{"x"}
                         Name{"z"}
@@ -1490,7 +1490,7 @@ term allTests =
                                 domain = none,
                                 body = Term{
                                   variable = Name{"x"}}}}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
                         lambda = Lambda{
                           parameter = Name{"x"},
@@ -1508,7 +1508,7 @@ term allTests =
             name = "application with variable",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (alphaConvert
                         Name{"x"}
                         Name{"y"}
@@ -1518,7 +1518,7 @@ term allTests =
                               variable = Name{"f"}},
                             argument = Term{
                               variable = Name{"x"}}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
                         application = Application{
                           function = Term{
@@ -1532,7 +1532,7 @@ term allTests =
             name = "application with both variables same",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (alphaConvert
                         Name{"x"}
                         Name{"y"}
@@ -1542,7 +1542,7 @@ term allTests =
                               variable = Name{"x"}},
                             argument = Term{
                               variable = Name{"x"}}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
                         application = Application{
                           function = Term{
@@ -1556,19 +1556,19 @@ term allTests =
         name = "type reduction",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "unit type unchanged",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<type reduction error>>")
-                      (λt.`type` t)
+                actual = λ_. eithers.either
+                      (λe. "<<type reduction error>>")
+                      (λt. `type` t)
                       (betaReduceType
                         testContext
                         testGraph
                         Type{`unit`}),
-                expected = λ`_`.`type` Type{`unit`}}},
+                expected = λ_. `type` Type{`unit`}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1576,16 +1576,14 @@ term allTests =
             name = "string type unchanged",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<type reduction error>>")
-                      (λt.`type` t)
+                actual = λ_. eithers.either
+                      (λe. "<<type reduction error>>")
+                      (λt. `type` t)
                       (betaReduceType
                         testContext
                         testGraph
-                        Type{
-                          literal = LiteralType{
-                            `string`}}),
-                expected = λ`_`.`type`
+                        Type{literal = LiteralType{`string`}}),
+                expected = λ_. `type`
                       Type{
                         literal = LiteralType{
                           `string`}}}},
@@ -1596,9 +1594,9 @@ term allTests =
             name = "int32 type unchanged",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<type reduction error>>")
-                      (λt.`type` t)
+                actual = λ_. eithers.either
+                      (λe. "<<type reduction error>>")
+                      (λt. `type` t)
                       (betaReduceType
                         testContext
                         testGraph
@@ -1606,7 +1604,7 @@ term allTests =
                           literal = LiteralType{
                             integer = IntegerType{
                               `int32`}}}),
-                expected = λ`_`.`type`
+                expected = λ_. `type`
                       Type{
                         literal = LiteralType{
                           integer = IntegerType{
@@ -1618,16 +1616,16 @@ term allTests =
             name = "identity type applied to string",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<type reduction error>>")
-                      (λt.`type` t)
+                actual = λ_. eithers.either
+                      (λe. "<<type reduction error>>")
+                      (λt. `type` t)
                       (betaReduceType
                         testContext
                         testGraph
                         Type{
                           application = ApplicationType{
                             function = Type{
-                              `forall` = ForallType{
+                              forall = ForallType{
                                 parameter = Name{"t"},
                                 body = Type{
                                   function = FunctionType{
@@ -1638,7 +1636,7 @@ term allTests =
                             argument = Type{
                               literal = LiteralType{
                                 `string`}}}}),
-                expected = λ`_`.`type`
+                expected = λ_. `type`
                       Type{
                         function = FunctionType{
                           domain = Type{
@@ -1654,16 +1652,16 @@ term allTests =
             name = "constant type ignores argument",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<type reduction error>>")
-                      (λt.`type` t)
+                actual = λ_. eithers.either
+                      (λe. "<<type reduction error>>")
+                      (λt. `type` t)
                       (betaReduceType
                         testContext
                         testGraph
                         Type{
                           application = ApplicationType{
                             function = Type{
-                              `forall` = ForallType{
+                              forall = ForallType{
                                 parameter = Name{"x"},
                                 body = Type{
                                   literal = LiteralType{
@@ -1672,7 +1670,7 @@ term allTests =
                             argument = Type{
                               literal = LiteralType{
                                 `boolean`}}}}),
-                expected = λ`_`.`type`
+                expected = λ_. `type`
                       Type{
                         literal = LiteralType{
                           integer = IntegerType{
@@ -1684,19 +1682,19 @@ term allTests =
             name = "nested forall first application",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<type reduction error>>")
-                      (λt.`type` t)
+                actual = λ_. eithers.either
+                      (λe. "<<type reduction error>>")
+                      (λt. `type` t)
                       (betaReduceType
                         testContext
                         testGraph
                         Type{
                           application = ApplicationType{
                             function = Type{
-                              `forall` = ForallType{
+                              forall = ForallType{
                                 parameter = Name{"x"},
                                 body = Type{
-                                  `forall` = ForallType{
+                                  forall = ForallType{
                                     parameter = Name{"y"},
                                     body = Type{
                                       function = FunctionType{
@@ -1708,9 +1706,9 @@ term allTests =
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}}}}),
-                expected = λ`_`.`type`
+                expected = λ_. `type`
                       Type{
-                        `forall` = ForallType{
+                        forall = ForallType{
                           parameter = Name{"y"},
                           body = Type{
                             function = FunctionType{
@@ -1727,9 +1725,9 @@ term allTests =
             name = "nested forall both applications",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<type reduction error>>")
-                      (λt.`type` t)
+                actual = λ_. eithers.either
+                      (λe. "<<type reduction error>>")
+                      (λt. `type` t)
                       (betaReduceType
                         testContext
                         testGraph
@@ -1738,10 +1736,10 @@ term allTests =
                             function = Type{
                               application = ApplicationType{
                                 function = Type{
-                                  `forall` = ForallType{
+                                  forall = ForallType{
                                     parameter = Name{"x"},
                                     body = Type{
-                                      `forall` = ForallType{
+                                      forall = ForallType{
                                         parameter = Name{"y"},
                                         body = Type{
                                           function = FunctionType{
@@ -1756,7 +1754,7 @@ term allTests =
                             argument = Type{
                               literal = LiteralType{
                                 `string`}}}}),
-                expected = λ`_`.`type`
+                expected = λ_. `type`
                       Type{
                         function = FunctionType{
                           domain = Type{
@@ -1773,27 +1771,27 @@ term allTests =
             name = "list type applied",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<type reduction error>>")
-                      (λt.`type` t)
+                actual = λ_. eithers.either
+                      (λe. "<<type reduction error>>")
+                      (λt. `type` t)
                       (betaReduceType
                         testContext
                         testGraph
                         Type{
                           application = ApplicationType{
                             function = Type{
-                              `forall` = ForallType{
+                              forall = ForallType{
                                 parameter = Name{"a"},
                                 body = Type{
-                                  `list` = Type{
+                                  list = Type{
                                     variable = Name{"a"}}}}},
                             argument = Type{
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}}}}),
-                expected = λ`_`.`type`
+                expected = λ_. `type`
                       Type{
-                        `list` = Type{
+                        list = Type{
                           literal = LiteralType{
                             integer = IntegerType{
                               `int32`}}}}}},
@@ -1804,26 +1802,26 @@ term allTests =
             name = "optional type applied",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<type reduction error>>")
-                      (λt.`type` t)
+                actual = λ_. eithers.either
+                      (λe. "<<type reduction error>>")
+                      (λt. `type` t)
                       (betaReduceType
                         testContext
                         testGraph
                         Type{
                           application = ApplicationType{
                             function = Type{
-                              `forall` = ForallType{
+                              forall = ForallType{
                                 parameter = Name{"a"},
                                 body = Type{
-                                  `optional` = Type{
+                                  optional = Type{
                                     variable = Name{"a"}}}}},
                             argument = Type{
                               literal = LiteralType{
                                 `string`}}}}),
-                expected = λ`_`.`type`
+                expected = λ_. `type`
                       Type{
-                        `optional` = Type{
+                        optional = Type{
                           literal = LiteralType{
                             `string`}}}}},
             description = none,
@@ -1833,26 +1831,26 @@ term allTests =
         name = "etaExpandTerm",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "integer literal unchanged",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."eta expansion failed")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λ_. "eta expansion failed")
+                      (λt. `term` t)
                       (etaExpandTypedTerm
                         testContext
                         testGraph
                         Term{
                           literal = Literal{
                             integer = IntegerValue{
-                              `int32` = 42:int32}}}),
-                expected = λ`_`.`term`
+                              int32 = 42:int32}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = 42:int32}}}}},
+                            int32 = 42:int32}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1860,17 +1858,17 @@ term allTests =
             name = "string list unchanged",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."eta expansion failed")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λ_. "eta expansion failed")
+                      (λt. `term` t)
                       (etaExpandTypedTerm
                         testContext
                         testGraph
                         Term{
-                          `list` = [Term{literal = Literal{`string` = "foo"}}, Term{literal = Literal{`string` = "bar"}}]}),
-                expected = λ`_`.`term`
+                          list = [Term{literal = Literal{string = "foo"}}, Term{literal = Literal{string = "bar"}}]}),
+                expected = λ_. `term`
                       Term{
-                        `list` = [Term{literal = Literal{`string` = "foo"}}, Term{literal = Literal{`string` = "bar"}}]}}},
+                        list = [Term{literal = Literal{string = "foo"}}, Term{literal = Literal{string = "bar"}}]}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1878,9 +1876,9 @@ term allTests =
             name = "fully applied binary function unchanged",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."eta expansion failed")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λ_. "eta expansion failed")
+                      (λt. `term` t)
                       (etaExpandTypedTerm
                         testContext
                         testGraph
@@ -1892,11 +1890,11 @@ term allTests =
                                   variable = Name{"hydra.core.lib.strings.splitOn"}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "foo"}}}},
+                                    string = "foo"}}}},
                             argument = Term{
                               literal = Literal{
-                                `string` = "bar"}}}}),
-                expected = λ`_`.`term`
+                                string = "bar"}}}}),
+                expected = λ_. `term`
                       Term{
                         application = Application{
                           function = Term{
@@ -1905,10 +1903,10 @@ term allTests =
                                 variable = Name{"hydra.core.lib.strings.splitOn"}},
                               argument = Term{
                                 literal = Literal{
-                                  `string` = "foo"}}}},
+                                  string = "foo"}}}},
                           argument = Term{
                             literal = Literal{
-                              `string` = "bar"}}}}}},
+                              string = "bar"}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1916,9 +1914,9 @@ term allTests =
             name = "lambda with fully applied primitive unchanged",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."eta expansion failed")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λ_. "eta expansion failed")
+                      (λt. `term` t)
                       (etaExpandTypedTerm
                         testContext
                         testGraph
@@ -1934,10 +1932,10 @@ term allTests =
                                       variable = Name{"hydra.core.lib.strings.splitOn"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = ","}}}},
+                                        string = ","}}}},
                                 argument = Term{
                                   variable = Name{"x"}}}}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
                         lambda = Lambda{
                           parameter = Name{"x"},
@@ -1950,7 +1948,7 @@ term allTests =
                                     variable = Name{"hydra.core.lib.strings.splitOn"}},
                                   argument = Term{
                                     literal = Literal{
-                                      `string` = ","}}}},
+                                      string = ","}}}},
                               argument = Term{
                                 variable = Name{"x"}}}}}}}},
             description = none,
@@ -1960,9 +1958,9 @@ term allTests =
             name = "lambda returning constant unchanged",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."eta expansion failed")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λ_. "eta expansion failed")
+                      (λt. `term` t)
                       (etaExpandTypedTerm
                         testContext
                         testGraph
@@ -1973,8 +1971,8 @@ term allTests =
                             body = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 42:int32}}}}}),
-                expected = λ`_`.`term`
+                                  int32 = 42:int32}}}}}),
+                expected = λ_. `term`
                       Term{
                         lambda = Lambda{
                           parameter = Name{"x"},
@@ -1982,7 +1980,7 @@ term allTests =
                           body = Term{
                             literal = Literal{
                               integer = IntegerValue{
-                                `int32` = 42:int32}}}}}}},
+                                int32 = 42:int32}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1990,15 +1988,15 @@ term allTests =
             name = "bare unary primitive unchanged",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."eta expansion failed")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λ_. "eta expansion failed")
+                      (λt. `term` t)
                       (etaExpandTypedTerm
                         testContext
                         testGraph
                         Term{
                           variable = Name{"hydra.core.lib.strings.toLower"}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
                         variable = Name{"hydra.core.lib.strings.toLower"}}}},
             description = none,
@@ -2008,15 +2006,15 @@ term allTests =
             name = "bare binary primitive unchanged",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."eta expansion failed")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λ_. "eta expansion failed")
+                      (λt. `term` t)
                       (etaExpandTypedTerm
                         testContext
                         testGraph
                         Term{
                           variable = Name{"hydra.core.lib.strings.splitOn"}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
                         variable = Name{"hydra.core.lib.strings.splitOn"}}}},
             description = none,
@@ -2026,9 +2024,9 @@ term allTests =
             name = "partially applied binary primitive expands to one lambda",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."eta expansion failed")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λ_. "eta expansion failed")
+                      (λt. `term` t)
                       (etaExpandTypedTerm
                         testContext
                         testGraph
@@ -2038,7 +2036,7 @@ term allTests =
                               variable = Name{"hydra.core.lib.strings.splitOn"}},
                             argument = Term{
                               variable = Name{"foo"}}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
                         lambda = Lambda{
                           parameter = Name{"v1"},
@@ -2060,17 +2058,17 @@ term allTests =
             name = "projection expands to lambda",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."eta expansion failed")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λ_. "eta expansion failed")
+                      (λt. `term` t)
                       (etaExpandTypedTerm
                         testContext
                         testGraph
                         Term{
-                          `project` = Projection{
+                          project = Projection{
                             typeName = Name{"Person"},
                             fieldName = Name{"firstName"}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
                         lambda = Lambda{
                           parameter = Name{"v1"},
@@ -2078,7 +2076,7 @@ term allTests =
                           body = Term{
                             application = Application{
                               function = Term{
-                                `project` = Projection{
+                                project = Projection{
                                   typeName = Name{"Person"},
                                   fieldName = Name{"firstName"}}},
                               argument = Term{
@@ -2090,9 +2088,9 @@ term allTests =
             name = "partial application inside lambda expands",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."eta expansion failed")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λ_. "eta expansion failed")
+                      (λt. `term` t)
                       (etaExpandTypedTerm
                         testContext
                         testGraph
@@ -2106,7 +2104,7 @@ term allTests =
                                   variable = Name{"hydra.core.lib.strings.splitOn"}},
                                 argument = Term{
                                   variable = Name{"x"}}}}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
                         lambda = Lambda{
                           parameter = Name{"x"},
@@ -2132,35 +2130,35 @@ term allTests =
             name = "let with constant body unchanged",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."eta expansion failed")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λ_. "eta expansion failed")
+                      (λt. `term` t)
                       (etaExpandTypedTerm
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"foo"},
-                                `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 137:int32}}},
+                                term = Term{literal = Literal{integer = IntegerValue{int32 = 137:int32}}},
                                 typeScheme = none}],
                             body = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 42:int32}}}}}),
-                expected = λ`_`.`term`
+                                  int32 = 42:int32}}}}}),
+                expected = λ_. `term`
                       Term{
-                        `let` = Let{
+                        let = Let{
                           bindings = [
                             Binding{
                               name = Name{"foo"},
-                              `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 137:int32}}},
+                              term = Term{literal = Literal{integer = IntegerValue{int32 = 137:int32}}},
                               typeScheme = none}],
                           body = Term{
                             literal = Literal{
                               integer = IntegerValue{
-                                `int32` = 42:int32}}}}}}},
+                                int32 = 42:int32}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -2168,21 +2166,21 @@ term allTests =
             name = "let with bare primitive value unchanged",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."eta expansion failed")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λ_. "eta expansion failed")
+                      (λt. `term` t)
                       (etaExpandTypedTerm
                         testContext
                         testGraph
                         Term{
-                          `let` = Let{
-                            bindings = [Binding{name = Name{"foo"}, `term` = Term{variable = Name{"hydra.core.lib.strings.splitOn"}}, typeScheme = none}],
+                          let = Let{
+                            bindings = [Binding{name = Name{"foo"}, term = Term{variable = Name{"hydra.core.lib.strings.splitOn"}}, typeScheme = none}],
                             body = Term{
                               variable = Name{"foo"}}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
-                        `let` = Let{
-                          bindings = [Binding{name = Name{"foo"}, `term` = Term{variable = Name{"hydra.core.lib.strings.splitOn"}}, typeScheme = none}],
+                        let = Let{
+                          bindings = [Binding{name = Name{"foo"}, term = Term{variable = Name{"hydra.core.lib.strings.splitOn"}}, typeScheme = none}],
                           body = Term{
                             variable = Name{"foo"}}}}}},
             description = none,
@@ -2192,9 +2190,9 @@ term allTests =
             name = "fully applied unary unchanged",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."eta expansion failed")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λ_. "eta expansion failed")
+                      (λt. `term` t)
                       (etaExpandTypedTerm
                         testContext
                         testGraph
@@ -2204,15 +2202,15 @@ term allTests =
                               variable = Name{"hydra.core.lib.strings.toLower"}},
                             argument = Term{
                               literal = Literal{
-                                `string` = "FOO"}}}}),
-                expected = λ`_`.`term`
+                                string = "FOO"}}}}),
+                expected = λ_. `term`
                       Term{
                         application = Application{
                           function = Term{
                             variable = Name{"hydra.core.lib.strings.toLower"}},
                           argument = Term{
                             literal = Literal{
-                              `string` = "FOO"}}}}}},
+                              string = "FOO"}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -2220,31 +2218,31 @@ term allTests =
             name = "partial application in list expands",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."eta expansion failed")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λ_. "eta expansion failed")
+                      (λt. `term` t)
                       (etaExpandTypedTerm
                         testContext
                         testGraph
                         Term{
-                          `list` = [
+                          list = [
                             Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
                                 domain = none,
-                                body = Term{`list` = [Term{literal = Literal{`string` = "foo"}}]}}},
+                                body = Term{list = [Term{literal = Literal{string = "foo"}}]}}},
                             Term{
                               application = Application{
                                 function = Term{variable = Name{"hydra.core.lib.strings.splitOn"}},
-                                argument = Term{literal = Literal{`string` = "bar"}}}}]}),
-                expected = λ`_`.`term`
+                                argument = Term{literal = Literal{string = "bar"}}}}]}),
+                expected = λ_. `term`
                       Term{
-                        `list` = [
+                        list = [
                           Term{
                             lambda = Lambda{
                               parameter = Name{"x"},
                               domain = none,
-                              body = Term{`list` = [Term{literal = Literal{`string` = "foo"}}]}}},
+                              body = Term{list = [Term{literal = Literal{string = "foo"}}]}}},
                           Term{
                             lambda = Lambda{
                               parameter = Name{"v1"},
@@ -2257,9 +2255,9 @@ term allTests =
                                         variable = Name{"hydra.core.lib.strings.splitOn"}},
                                       argument = Term{
                                         literal = Literal{
-                                          `string` = "bar"}}}},
+                                          string = "bar"}}}},
                                   argument = Term{variable = Name{"v1"}}}}}}]}}},
             description = none,
             tags = [],
             provisions = []}]}],
-    `cases` = []}
+    cases = []}

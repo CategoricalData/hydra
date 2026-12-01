@@ -22,14 +22,14 @@ term allTests =
             name = "isWholeStringAnchored",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "exact match",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -42,14 +42,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "hello"}}}},
+                                        string = "hello"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "hello"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "hello"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.isWholeStringAnchored"}]},
@@ -57,9 +57,9 @@ term allTests =
                 name = "partial content does not match",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -72,14 +72,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "[a-z]+"}}}},
+                                        string = "[a-z]+"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "hello123"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "hello123"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = false}}}},
+                              boolean = false}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.isWholeStringAnchored"}]},
@@ -87,9 +87,9 @@ term allTests =
                 name = "mixed pattern",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -102,14 +102,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "[a-z]+[0-9]+"}}}},
+                                        string = "[a-z]+[0-9]+"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "hello123"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "hello123"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.isWholeStringAnchored"}]}]},
@@ -117,14 +117,14 @@ term allTests =
             name = "testsMinimalCoreGrammar",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "pattern match",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -137,14 +137,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "[a-z]+"}}}},
+                                        string = "[a-z]+"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "hello"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "hello"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
@@ -152,9 +152,9 @@ term allTests =
                 name = "digit pattern",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -167,14 +167,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "[0-9]+"}}}},
+                                        string = "[0-9]+"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "12345"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "12345"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
@@ -182,9 +182,9 @@ term allTests =
                 name = "empty pattern matches empty",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -197,14 +197,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = ""}}}},
+                                        string = ""}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = ""}}}}),
-                    expected = λ`_`.`term`
+                                    string = ""}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
@@ -212,9 +212,9 @@ term allTests =
                 name = "star matches empty",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -227,14 +227,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "a*"}}}},
+                                        string = "a*"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = ""}}}}),
-                    expected = λ`_`.`term`
+                                    string = ""}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
@@ -242,9 +242,9 @@ term allTests =
                 name = "alternation",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -257,14 +257,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "cat|dog"}}}},
+                                        string = "cat|dog"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "cat"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "cat"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
@@ -272,9 +272,9 @@ term allTests =
                 name = "alternation second",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -287,14 +287,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "cat|dog"}}}},
+                                        string = "cat|dog"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "dog"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "dog"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
@@ -302,9 +302,9 @@ term allTests =
                 name = "quantifier",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -317,14 +317,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "ab?c"}}}},
+                                        string = "ab?c"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "ac"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "ac"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
@@ -332,9 +332,9 @@ term allTests =
                 name = "quantifier with optional",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -347,14 +347,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "ab?c"}}}},
+                                        string = "ab?c"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "abc"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "abc"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]}]},
@@ -362,14 +362,14 @@ term allTests =
             name = "falseWhenNoMatchOrIllFormed",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "no match",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -382,14 +382,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "[0-9]+"}}}},
+                                        string = "[0-9]+"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "hello"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "hello"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = false}}}},
+                              boolean = false}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.falseWhenNoMatchOrIllFormed"}]},
@@ -397,9 +397,9 @@ term allTests =
                 name = "empty pattern does not match non-empty",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -412,14 +412,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = ""}}}},
+                                        string = ""}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "hello"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "hello"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = false}}}},
+                              boolean = false}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.falseWhenNoMatchOrIllFormed"}]},
@@ -427,9 +427,9 @@ term allTests =
                 name = "alternation no match",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -442,18 +442,18 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "cat|dog"}}}},
+                                        string = "cat|dog"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "bird"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "bird"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = false}}}},
+                              boolean = false}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.falseWhenNoMatchOrIllFormed"}]}]}],
-        `cases` = []},
+        cases = []},
       TestGroup{
         name = "find",
         description = none,
@@ -462,14 +462,14 @@ term allTests =
             name = "returnsLeftmostLongestMatch",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "simple find",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -482,15 +482,15 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.find"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "[0-9]+"}}}},
+                                        string = "[0-9]+"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "abc123def"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "abc123def"}}}}),
+                    expected = λ_. `term`
                           Term{
-                            `optional` = given(Term{
+                            optional = given(Term{
                                 literal = Literal{
-                                  `string` = "123"}})}}},
+                                  string = "123"}})}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.find.returnsLeftmostLongestMatch"}]},
@@ -498,9 +498,9 @@ term allTests =
                 name = "find first",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -513,15 +513,15 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.find"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "[a-z]+"}}}},
+                                        string = "[a-z]+"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "123abc456def"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "123abc456def"}}}}),
+                    expected = λ_. `term`
                           Term{
-                            `optional` = given(Term{
+                            optional = given(Term{
                                 literal = Literal{
-                                  `string` = "abc"}})}}},
+                                  string = "abc"}})}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.find.returnsLeftmostLongestMatch"}]},
@@ -529,9 +529,9 @@ term allTests =
                 name = "full match",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -544,15 +544,15 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.find"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = ".*"}}}},
+                                        string = ".*"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "hello"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "hello"}}}}),
+                    expected = λ_. `term`
                           Term{
-                            `optional` = given(Term{
+                            optional = given(Term{
                                 literal = Literal{
-                                  `string` = "hello"}})}}},
+                                  string = "hello"}})}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.find.returnsLeftmostLongestMatch"}]}]},
@@ -560,14 +560,14 @@ term allTests =
             name = "noneWhenNoMatch",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "no match",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -580,11 +580,11 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.find"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "[0-9]+"}}}},
+                                        string = "[0-9]+"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "abcdef"}}}}),
-                    expected = λ`_`.`term` Term{`optional` = none}}},
+                                    string = "abcdef"}}}}),
+                    expected = λ_. `term` Term{optional = none}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.find.noneWhenNoMatch"}]},
@@ -592,9 +592,9 @@ term allTests =
                 name = "empty input",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -607,15 +607,15 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.find"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "[0-9]+"}}}},
+                                        string = "[0-9]+"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = ""}}}}),
-                    expected = λ`_`.`term` Term{`optional` = none}}},
+                                    string = ""}}}}),
+                    expected = λ_. `term` Term{optional = none}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.find.noneWhenNoMatch"}]}]}],
-        `cases` = []},
+        cases = []},
       TestGroup{
         name = "findAll",
         description = none,
@@ -624,14 +624,14 @@ term allTests =
             name = "returnsAllNonOverlappingMatchesInOrder",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "multiple matches",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -644,16 +644,16 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.findAll"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "[0-9]+"}}}},
+                                        string = "[0-9]+"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "a1b2c3"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "a1b2c3"}}}}),
+                    expected = λ_. `term`
                           Term{
-                            `list` = [
-                              Term{literal = Literal{`string` = "1"}},
-                              Term{literal = Literal{`string` = "2"}},
-                              Term{literal = Literal{`string` = "3"}}]}}},
+                            list = [
+                              Term{literal = Literal{string = "1"}},
+                              Term{literal = Literal{string = "2"}},
+                              Term{literal = Literal{string = "3"}}]}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.findAll.returnsAllNonOverlappingMatchesInOrder"}]},
@@ -661,9 +661,9 @@ term allTests =
                 name = "overlapping words",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -676,16 +676,16 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.findAll"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "[a-z]+"}}}},
+                                        string = "[a-z]+"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "abc def ghi"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "abc def ghi"}}}}),
+                    expected = λ_. `term`
                           Term{
-                            `list` = [
-                              Term{literal = Literal{`string` = "abc"}},
-                              Term{literal = Literal{`string` = "def"}},
-                              Term{literal = Literal{`string` = "ghi"}}]}}},
+                            list = [
+                              Term{literal = Literal{string = "abc"}},
+                              Term{literal = Literal{string = "def"}},
+                              Term{literal = Literal{string = "ghi"}}]}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.findAll.returnsAllNonOverlappingMatchesInOrder"}]},
@@ -693,9 +693,9 @@ term allTests =
                 name = "single match",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -708,13 +708,13 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.findAll"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "hello"}}}},
+                                        string = "hello"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "say hello world"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "say hello world"}}}}),
+                    expected = λ_. `term`
                           Term{
-                            `list` = [Term{literal = Literal{`string` = "hello"}}]}}},
+                            list = [Term{literal = Literal{string = "hello"}}]}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.findAll.returnsAllNonOverlappingMatchesInOrder"}]}]},
@@ -722,14 +722,14 @@ term allTests =
             name = "emptyListWhenNoMatch",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "no matches",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -742,15 +742,15 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.findAll"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "[0-9]+"}}}},
+                                        string = "[0-9]+"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "abc"}}}}),
-                    expected = λ`_`.`term` Term{`list` = []}}},
+                                    string = "abc"}}}}),
+                    expected = λ_. `term` Term{list = []}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.findAll.emptyListWhenNoMatch"}]}]}],
-        `cases` = []},
+        cases = []},
       TestGroup{
         name = "replace",
         description = none,
@@ -759,14 +759,14 @@ term allTests =
             name = "replacesLeftmostLongestMatch",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "basic replace",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -781,17 +781,17 @@ term allTests =
                                           variable = Name{"hydra.core.lib.regex.replace"}},
                                         argument = Term{
                                           literal = Literal{
-                                            `string` = "[0-9]+"}}}},
+                                            string = "[0-9]+"}}}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "X"}}}},
+                                        string = "X"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "abc123def456"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "abc123def456"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `string` = "abcXdef456"}}}},
+                              string = "abcXdef456"}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.replace.replacesLeftmostLongestMatch"}]},
@@ -799,9 +799,9 @@ term allTests =
                 name = "replace at start",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -816,17 +816,17 @@ term allTests =
                                           variable = Name{"hydra.core.lib.regex.replace"}},
                                         argument = Term{
                                           literal = Literal{
-                                            `string` = "^[a-z]+"}}}},
+                                            string = "^[a-z]+"}}}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "X"}}}},
+                                        string = "X"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "abc123"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "abc123"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `string` = "X123"}}}},
+                              string = "X123"}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.replace.replacesLeftmostLongestMatch"}]},
@@ -834,9 +834,9 @@ term allTests =
                 name = "empty replacement",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -851,17 +851,17 @@ term allTests =
                                           variable = Name{"hydra.core.lib.regex.replace"}},
                                         argument = Term{
                                           literal = Literal{
-                                            `string` = "[0-9]+"}}}},
+                                            string = "[0-9]+"}}}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = ""}}}},
+                                        string = ""}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "abc123def"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "abc123def"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `string` = "abcdef"}}}},
+                              string = "abcdef"}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.replace.replacesLeftmostLongestMatch"}]}]},
@@ -869,14 +869,14 @@ term allTests =
             name = "unchangedWhenNoMatch",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "no match",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -891,21 +891,21 @@ term allTests =
                                           variable = Name{"hydra.core.lib.regex.replace"}},
                                         argument = Term{
                                           literal = Literal{
-                                            `string` = "[0-9]+"}}}},
+                                            string = "[0-9]+"}}}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "X"}}}},
+                                        string = "X"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "abcdef"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "abcdef"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `string` = "abcdef"}}}},
+                              string = "abcdef"}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.replace.unchangedWhenNoMatch"}]}]}],
-        `cases` = []},
+        cases = []},
       TestGroup{
         name = "replaceAll",
         description = none,
@@ -914,14 +914,14 @@ term allTests =
             name = "replacesEveryNonOverlappingMatch",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "replace all digits",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -936,17 +936,17 @@ term allTests =
                                           variable = Name{"hydra.core.lib.regex.replaceAll"}},
                                         argument = Term{
                                           literal = Literal{
-                                            `string` = "[0-9]+"}}}},
+                                            string = "[0-9]+"}}}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "X"}}}},
+                                        string = "X"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "a1b2c3"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "a1b2c3"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `string` = "aXbXcX"}}}},
+                              string = "aXbXcX"}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.replaceAll.replacesEveryNonOverlappingMatch"}]},
@@ -954,9 +954,9 @@ term allTests =
                 name = "replace all words",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -971,17 +971,17 @@ term allTests =
                                           variable = Name{"hydra.core.lib.regex.replaceAll"}},
                                         argument = Term{
                                           literal = Literal{
-                                            `string` = "[a-z]+"}}}},
+                                            string = "[a-z]+"}}}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "X"}}}},
+                                        string = "X"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "abc 123 def"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "abc 123 def"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `string` = "X 123 X"}}}},
+                              string = "X 123 X"}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.replaceAll.replacesEveryNonOverlappingMatch"}]},
@@ -989,9 +989,9 @@ term allTests =
                 name = "empty replacement",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -1006,17 +1006,17 @@ term allTests =
                                           variable = Name{"hydra.core.lib.regex.replaceAll"}},
                                         argument = Term{
                                           literal = Literal{
-                                            `string` = "[0-9]+"}}}},
+                                            string = "[0-9]+"}}}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = ""}}}},
+                                        string = ""}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "a1b2c3"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "a1b2c3"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `string` = "abc"}}}},
+                              string = "abc"}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.replaceAll.replacesEveryNonOverlappingMatch"}]}]},
@@ -1024,14 +1024,14 @@ term allTests =
             name = "unchangedWhenNoMatch",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "no match",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -1046,21 +1046,21 @@ term allTests =
                                           variable = Name{"hydra.core.lib.regex.replaceAll"}},
                                         argument = Term{
                                           literal = Literal{
-                                            `string` = "[0-9]+"}}}},
+                                            string = "[0-9]+"}}}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "X"}}}},
+                                        string = "X"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "abc"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "abc"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `string` = "abc"}}}},
+                              string = "abc"}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.replaceAll.unchangedWhenNoMatch"}]}]}],
-        `cases` = []},
+        cases = []},
       TestGroup{
         name = "split",
         description = none,
@@ -1069,14 +1069,14 @@ term allTests =
             name = "splitsOnEveryNonOverlappingMatch",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "split on comma",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -1089,16 +1089,16 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.split"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = ","}}}},
+                                        string = ","}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "a,b,c"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "a,b,c"}}}}),
+                    expected = λ_. `term`
                           Term{
-                            `list` = [
-                              Term{literal = Literal{`string` = "a"}},
-                              Term{literal = Literal{`string` = "b"}},
-                              Term{literal = Literal{`string` = "c"}}]}}},
+                            list = [
+                              Term{literal = Literal{string = "a"}},
+                              Term{literal = Literal{string = "b"}},
+                              Term{literal = Literal{string = "c"}}]}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.split.splitsOnEveryNonOverlappingMatch"}]},
@@ -1106,9 +1106,9 @@ term allTests =
                 name = "split on spaces",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -1121,16 +1121,16 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.split"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = " +"}}}},
+                                        string = " +"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "a b  c"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "a b  c"}}}}),
+                    expected = λ_. `term`
                           Term{
-                            `list` = [
-                              Term{literal = Literal{`string` = "a"}},
-                              Term{literal = Literal{`string` = "b"}},
-                              Term{literal = Literal{`string` = "c"}}]}}},
+                            list = [
+                              Term{literal = Literal{string = "a"}},
+                              Term{literal = Literal{string = "b"}},
+                              Term{literal = Literal{string = "c"}}]}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.split.splitsOnEveryNonOverlappingMatch"}]},
@@ -1138,9 +1138,9 @@ term allTests =
                 name = "split on digits",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -1153,16 +1153,16 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.split"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "[0-9]+"}}}},
+                                        string = "[0-9]+"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "a1b2c"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "a1b2c"}}}}),
+                    expected = λ_. `term`
                           Term{
-                            `list` = [
-                              Term{literal = Literal{`string` = "a"}},
-                              Term{literal = Literal{`string` = "b"}},
-                              Term{literal = Literal{`string` = "c"}}]}}},
+                            list = [
+                              Term{literal = Literal{string = "a"}},
+                              Term{literal = Literal{string = "b"}},
+                              Term{literal = Literal{string = "c"}}]}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.split.splitsOnEveryNonOverlappingMatch"}]},
@@ -1170,9 +1170,9 @@ term allTests =
                 name = "trailing delimiter",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -1185,16 +1185,16 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.split"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = ","}}}},
+                                        string = ","}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "a,b,"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "a,b,"}}}}),
+                    expected = λ_. `term`
                           Term{
-                            `list` = [
-                              Term{literal = Literal{`string` = "a"}},
-                              Term{literal = Literal{`string` = "b"}},
-                              Term{literal = Literal{`string` = ""}}]}}},
+                            list = [
+                              Term{literal = Literal{string = "a"}},
+                              Term{literal = Literal{string = "b"}},
+                              Term{literal = Literal{string = ""}}]}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.split.splitsOnEveryNonOverlappingMatch"}]}]},
@@ -1202,14 +1202,14 @@ term allTests =
             name = "singleElementListWhenNoMatchOrIllFormed",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "no match",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -1222,17 +1222,17 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.split"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = ","}}}},
+                                        string = ","}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "abc"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "abc"}}}}),
+                    expected = λ_. `term`
                           Term{
-                            `list` = [Term{literal = Literal{`string` = "abc"}}]}}},
+                            list = [Term{literal = Literal{string = "abc"}}]}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.split.singleElementListWhenNoMatchOrIllFormed"}]}]}],
-        `cases` = []},
+        cases = []},
       TestGroup{
         name = "conformance (docs/specification/regex.md)",
         description = none,
@@ -1241,14 +1241,14 @@ term allTests =
             name = "dot includes newline",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "dot matches newline",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -1261,14 +1261,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "a.b"}}}},
+                                        string = "a.b"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "a\nb"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "a\nb"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
@@ -1276,9 +1276,9 @@ term allTests =
                 name = "dot-star spans newline",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -1291,14 +1291,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "a.*b"}}}},
+                                        string = "a.*b"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "a\nx\ny\nb"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "a\nx\ny\nb"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
@@ -1306,9 +1306,9 @@ term allTests =
                 name = "find dot matches newline char",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -1321,15 +1321,15 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.find"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "."}}}},
+                                        string = "."}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "\n"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "\n"}}}}),
+                    expected = λ_. `term`
                           Term{
-                            `optional` = given(Term{
+                            optional = given(Term{
                                 literal = Literal{
-                                  `string` = "\n"}})}}},
+                                  string = "\n"}})}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.find.returnsLeftmostLongestMatch"}]},
@@ -1337,9 +1337,9 @@ term allTests =
                 name = "explicit non-newline class excludes it",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -1352,14 +1352,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "a[^\n]b"}}}},
+                                        string = "a[^\n]b"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "a\nb"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "a\nb"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = false}}}},
+                              boolean = false}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
@@ -1367,9 +1367,9 @@ term allTests =
                 name = "explicit non-newline class matches other chars",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -1382,14 +1382,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "a[^\n]b"}}}},
+                                        string = "a[^\n]b"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "aXb"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "aXb"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]}]},
@@ -1397,14 +1397,14 @@ term allTests =
             name = "leftmost-longest match preference",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "alternation prefers the longer branch",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -1417,15 +1417,15 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.find"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "a|ab"}}}},
+                                        string = "a|ab"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "ab"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "ab"}}}}),
+                    expected = λ_. `term`
                           Term{
-                            `optional` = given(Term{
+                            optional = given(Term{
                                 literal = Literal{
-                                  `string` = "ab"}})}}},
+                                  string = "ab"}})}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.find.returnsLeftmostLongestMatch"}]},
@@ -1433,9 +1433,9 @@ term allTests =
                 name = "alternation longer-branch-first is equivalent",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -1448,15 +1448,15 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.find"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "ab|a"}}}},
+                                        string = "ab|a"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "ab"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "ab"}}}}),
+                    expected = λ_. `term`
                           Term{
-                            `optional` = given(Term{
+                            optional = given(Term{
                                 literal = Literal{
-                                  `string` = "ab"}})}}},
+                                  string = "ab"}})}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.find.returnsLeftmostLongestMatch"}]},
@@ -1464,9 +1464,9 @@ term allTests =
                 name = "whole-string alternation picks the matching length",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -1479,14 +1479,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "a|ab"}}}},
+                                        string = "a|ab"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "ab"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "ab"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
@@ -1494,9 +1494,9 @@ term allTests =
                 name = "quantifier greediness picks the longest run",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -1509,15 +1509,15 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.find"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "a+"}}}},
+                                        string = "a+"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "aaa"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "aaa"}}}}),
+                    expected = λ_. `term`
                           Term{
-                            `optional` = given(Term{
+                            optional = given(Term{
                                 literal = Literal{
-                                  `string` = "aaa"}})}}},
+                                  string = "aaa"}})}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.find.returnsLeftmostLongestMatch"}]}]},
@@ -1525,14 +1525,14 @@ term allTests =
             name = "whole-string anchors",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "matches is anchored without explicit anchors",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -1545,14 +1545,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "abc"}}}},
+                                        string = "abc"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "abc"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "abc"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
@@ -1560,9 +1560,9 @@ term allTests =
                 name = "matches rejects a proper substring",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -1575,14 +1575,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "abc"}}}},
+                                        string = "abc"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "xabcx"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "xabcx"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = false}}}},
+                              boolean = false}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
@@ -1590,9 +1590,9 @@ term allTests =
                 name = "^ and $ do not match at internal line breaks",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -1605,14 +1605,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "^b$"}}}},
+                                        string = "^b$"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "a\nb\nc"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "a\nb\nc"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = false}}}},
+                              boolean = false}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
@@ -1620,9 +1620,9 @@ term allTests =
                 name = "^ anchors to the start of the whole input, not a line",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -1635,11 +1635,11 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.find"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "^b"}}}},
+                                        string = "^b"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "a\nb"}}}}),
-                    expected = λ`_`.`term` Term{`optional` = none}}},
+                                    string = "a\nb"}}}}),
+                    expected = λ_. `term` Term{optional = none}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.find.noneWhenNoMatch"}]},
@@ -1647,9 +1647,9 @@ term allTests =
                 name = "$ anchors to the end of the whole input, not a line",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -1662,11 +1662,11 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.find"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "b$"}}}},
+                                        string = "b$"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "b\nc"}}}}),
-                    expected = λ`_`.`term` Term{`optional` = none}}},
+                                    string = "b\nc"}}}}),
+                    expected = λ_. `term` Term{optional = none}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.find.noneWhenNoMatch"}]},
@@ -1674,9 +1674,9 @@ term allTests =
                 name = "^...$ spanning the whole multi-line input matches",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -1689,14 +1689,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "^a\n.*c$"}}}},
+                                        string = "^a\n.*c$"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "a\nb\nc"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "a\nb\nc"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]}]},
@@ -1704,14 +1704,14 @@ term allTests =
             name = "minimal-core grammar",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "character class range",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -1724,14 +1724,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "[a-z]+"}}}},
+                                        string = "[a-z]+"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "hello"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "hello"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
@@ -1739,9 +1739,9 @@ term allTests =
                 name = "negated character class",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -1754,14 +1754,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "[^0-9]+"}}}},
+                                        string = "[^0-9]+"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "hello"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "hello"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
@@ -1769,9 +1769,9 @@ term allTests =
                 name = "negated character class rejects a member",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -1784,14 +1784,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "[^0-9]+"}}}},
+                                        string = "[^0-9]+"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "hello1"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "hello1"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = false}}}},
+                              boolean = false}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
@@ -1799,9 +1799,9 @@ term allTests =
                 name = "zero-or-one quantifier",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -1814,14 +1814,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "colou?r"}}}},
+                                        string = "colou?r"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "color"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "color"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
@@ -1829,9 +1829,9 @@ term allTests =
                 name = "zero-or-one quantifier with the optional char",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -1844,14 +1844,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "colou?r"}}}},
+                                        string = "colou?r"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "colour"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "colour"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
@@ -1859,9 +1859,9 @@ term allTests =
                 name = "exact-count quantifier {n}",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -1874,14 +1874,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "a{3}"}}}},
+                                        string = "a{3}"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "aaa"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "aaa"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
@@ -1889,9 +1889,9 @@ term allTests =
                 name = "exact-count quantifier {n} rejects short input",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -1904,14 +1904,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "a{3}"}}}},
+                                        string = "a{3}"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "aa"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "aa"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = false}}}},
+                              boolean = false}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
@@ -1919,9 +1919,9 @@ term allTests =
                 name = "at-least quantifier {n,}",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -1934,14 +1934,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "a{2,}"}}}},
+                                        string = "a{2,}"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "aaaa"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "aaaa"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
@@ -1949,9 +1949,9 @@ term allTests =
                 name = "at-least quantifier {n,} rejects short input",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -1964,14 +1964,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "a{2,}"}}}},
+                                        string = "a{2,}"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "a"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "a"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = false}}}},
+                              boolean = false}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
@@ -1979,9 +1979,9 @@ term allTests =
                 name = "range quantifier {n,m}",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -1994,14 +1994,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "a{2,4}"}}}},
+                                        string = "a{2,4}"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "aaa"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "aaa"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
@@ -2009,9 +2009,9 @@ term allTests =
                 name = "range quantifier {n,m} rejects out-of-range",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -2024,14 +2024,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "a{2,4}"}}}},
+                                        string = "a{2,4}"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "aaaaa"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "aaaaa"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = false}}}},
+                              boolean = false}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
@@ -2039,9 +2039,9 @@ term allTests =
                 name = "non-capturing group with quantifier",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -2054,14 +2054,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "(ab)+"}}}},
+                                        string = "(ab)+"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "ababab"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "ababab"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
@@ -2069,9 +2069,9 @@ term allTests =
                 name = "empty group matches the empty string",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -2084,14 +2084,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "a()b"}}}},
+                                        string = "a()b"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "ab"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "ab"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
@@ -2099,9 +2099,9 @@ term allTests =
                 name = "empty whole pattern matches only the empty string",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -2114,14 +2114,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = ""}}}},
+                                        string = ""}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = ""}}}}),
-                    expected = λ`_`.`term`
+                                    string = ""}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
@@ -2129,9 +2129,9 @@ term allTests =
                 name = "nested groups",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -2144,14 +2144,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "((a)(b))+"}}}},
+                                        string = "((a)(b))+"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "abab"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "abab"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
@@ -2159,9 +2159,9 @@ term allTests =
                 name = "alternation nested inside a group",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -2174,14 +2174,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "(cat|dog)s"}}}},
+                                        string = "(cat|dog)s"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "cats"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "cats"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
@@ -2189,9 +2189,9 @@ term allTests =
                 name = "alternation nested inside a group, other branch",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -2204,14 +2204,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "(cat|dog)s"}}}},
+                                        string = "(cat|dog)s"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "dogs"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "dogs"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
@@ -2219,9 +2219,9 @@ term allTests =
                 name = "quantified group of an alternation",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -2234,14 +2234,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "(a|b){2,3}"}}}},
+                                        string = "(a|b){2,3}"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "aba"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "aba"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
@@ -2249,9 +2249,9 @@ term allTests =
                 name = "quantified group of an alternation rejects out-of-range",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -2264,14 +2264,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "(a|b){2,3}"}}}},
+                                        string = "(a|b){2,3}"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "a"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "a"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = false}}}},
+                              boolean = false}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]}]},
@@ -2279,14 +2279,14 @@ term allTests =
             name = "escaping rules",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "escaped metacharacter matches literally",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -2299,14 +2299,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "a\\.b"}}}},
+                                        string = "a\\.b"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "a.b"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "a.b"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.treatsEscapedMetacharactersAsLiterals"}]},
@@ -2314,9 +2314,9 @@ term allTests =
                 name = "escaped metacharacter does not match the wildcard behavior",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -2329,14 +2329,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "a\\.b"}}}},
+                                        string = "a\\.b"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "aXb"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "aXb"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = false}}}},
+                              boolean = false}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.treatsEscapedMetacharactersAsLiterals"}]},
@@ -2344,9 +2344,9 @@ term allTests =
                 name = "escaped star matches a literal star",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -2359,14 +2359,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "a\\*b"}}}},
+                                        string = "a\\*b"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "a*b"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "a*b"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.treatsEscapedMetacharactersAsLiterals"}]},
@@ -2374,9 +2374,9 @@ term allTests =
                 name = "escaped open-paren matches a literal paren",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -2389,14 +2389,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "a\\(b"}}}},
+                                        string = "a\\(b"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "a(b"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "a(b"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.treatsEscapedMetacharactersAsLiterals"}]},
@@ -2404,9 +2404,9 @@ term allTests =
                 name = "escaped pipe matches a literal pipe, not alternation",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -2419,14 +2419,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "a\\|b"}}}},
+                                        string = "a\\|b"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "a|b"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "a|b"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.treatsEscapedMetacharactersAsLiterals"}]},
@@ -2434,9 +2434,9 @@ term allTests =
                 name = "unescaped dash at top level is a literal, not a range",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -2449,14 +2449,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "a-b"}}}},
+                                        string = "a-b"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "a-b"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "a-b"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.treatsEscapedMetacharactersAsLiterals"}]},
@@ -2464,9 +2464,9 @@ term allTests =
                 name = "top-level dash does not form a range",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -2479,14 +2479,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "a-b"}}}},
+                                        string = "a-b"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "aXb"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "aXb"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = false}}}},
+                              boolean = false}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.treatsEscapedMetacharactersAsLiterals"}]},
@@ -2494,9 +2494,9 @@ term allTests =
                 name = "escaped dash inside a class is a literal dash",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -2509,14 +2509,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "[a\\-z]"}}}},
+                                        string = "[a\\-z]"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "-"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "-"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.treatsEscapedMetacharactersAsLiterals"}]},
@@ -2524,9 +2524,9 @@ term allTests =
                 name = "unescaped dash forms a range inside a class",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -2539,14 +2539,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "[a-z]"}}}},
+                                        string = "[a-z]"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "-"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "-"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = false}}}},
+                              boolean = false}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.treatsEscapedMetacharactersAsLiterals"}]},
@@ -2554,9 +2554,9 @@ term allTests =
                 name = "escaped bracket inside a class is a literal bracket",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -2569,14 +2569,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "[\\]]"}}}},
+                                        string = "[\\]]"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "]"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "]"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.treatsEscapedMetacharactersAsLiterals"}]},
@@ -2584,9 +2584,9 @@ term allTests =
                 name = "escaped caret inside a class is a literal caret (not negation)",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -2599,14 +2599,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "[a\\^]"}}}},
+                                        string = "[a\\^]"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "^"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "^"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.treatsEscapedMetacharactersAsLiterals"}]},
@@ -2614,9 +2614,9 @@ term allTests =
                 name = "escaped backslash inside a class is a literal backslash",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -2629,14 +2629,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "[a\\\\]"}}}},
+                                        string = "[a\\\\]"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "\\"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "\\"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.treatsEscapedMetacharactersAsLiterals"}]}]},
@@ -2644,14 +2644,14 @@ term allTests =
             name = "ill-formed patterns fail as portable no-match",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "unbalanced open paren is ill-formed, so matches is false",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -2664,14 +2664,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "(a"}}}},
+                                        string = "(a"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "a"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "a"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = false}}}},
+                              boolean = false}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.falseWhenNoMatchOrIllFormed"}]},
@@ -2679,9 +2679,9 @@ term allTests =
                 name = "unbalanced open paren is ill-formed, so find is none",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -2694,11 +2694,11 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.find"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "(a"}}}},
+                                        string = "(a"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "a"}}}}),
-                    expected = λ`_`.`term` Term{`optional` = none}}},
+                                    string = "a"}}}}),
+                    expected = λ_. `term` Term{optional = none}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.find.noneWhenNoMatch"}]},
@@ -2706,9 +2706,9 @@ term allTests =
                 name = "unbalanced open paren is ill-formed, so findAll is empty",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -2721,11 +2721,11 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.findAll"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "(a"}}}},
+                                        string = "(a"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "aaa"}}}}),
-                    expected = λ`_`.`term` Term{`list` = []}}},
+                                    string = "aaa"}}}}),
+                    expected = λ_. `term` Term{list = []}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.findAll.emptyListWhenNoMatch"}]},
@@ -2733,9 +2733,9 @@ term allTests =
                 name = "unbalanced open paren is ill-formed, so replace is a no-op",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -2750,17 +2750,17 @@ term allTests =
                                           variable = Name{"hydra.core.lib.regex.replace"}},
                                         argument = Term{
                                           literal = Literal{
-                                            `string` = "(a"}}}},
+                                            string = "(a"}}}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "X"}}}},
+                                        string = "X"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "aaa"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "aaa"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `string` = "aaa"}}}},
+                              string = "aaa"}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.replace.unchangedWhenNoMatch"}]},
@@ -2768,9 +2768,9 @@ term allTests =
                 name = "unbalanced open paren is ill-formed, so replaceAll is a no-op",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -2785,17 +2785,17 @@ term allTests =
                                           variable = Name{"hydra.core.lib.regex.replaceAll"}},
                                         argument = Term{
                                           literal = Literal{
-                                            `string` = "(a"}}}},
+                                            string = "(a"}}}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "X"}}}},
+                                        string = "X"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "aaa"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "aaa"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `string` = "aaa"}}}},
+                              string = "aaa"}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.replaceAll.unchangedWhenNoMatch"}]},
@@ -2803,9 +2803,9 @@ term allTests =
                 name = "unbalanced open paren is ill-formed, so split returns the input unsplit",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -2818,13 +2818,13 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.split"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "(a"}}}},
+                                        string = "(a"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "aaa"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "aaa"}}}}),
+                    expected = λ_. `term`
                           Term{
-                            `list` = [Term{literal = Literal{`string` = "aaa"}}]}}},
+                            list = [Term{literal = Literal{string = "aaa"}}]}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.split.singleElementListWhenNoMatchOrIllFormed"}]},
@@ -2832,9 +2832,9 @@ term allTests =
                 name = "empty alternation branch is ill-formed",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -2847,14 +2847,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "a|"}}}},
+                                        string = "a|"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "a"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "a"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = false}}}},
+                              boolean = false}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.falseWhenNoMatchOrIllFormed"}]},
@@ -2862,9 +2862,9 @@ term allTests =
                 name = "empty character class is ill-formed",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -2877,14 +2877,14 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "a[]b"}}}},
+                                        string = "a[]b"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "ab"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "ab"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = false}}}},
+                              boolean = false}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.falseWhenNoMatchOrIllFormed"}]},
@@ -2892,9 +2892,9 @@ term allTests =
                 name = "up-to-m quantifier form is not in the minimal core, so it is ill-formed",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -2907,16 +2907,16 @@ term allTests =
                                       variable = Name{"hydra.core.lib.regex.matches"}},
                                     argument = Term{
                                       literal = Literal{
-                                        `string` = "a{,2}"}}}},
+                                        string = "a{,2}"}}}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "a"}}}}),
-                    expected = λ`_`.`term`
+                                    string = "a"}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = false}}}},
+                              boolean = false}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.falseWhenNoMatchOrIllFormed"}]}]}],
-        `cases` = []}],
-    `cases` = []}
+        cases = []}],
+    cases = []}

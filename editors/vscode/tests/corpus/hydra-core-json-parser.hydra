@@ -14,7 +14,7 @@ import hydra.core.lib.strings as strings
 import hydra.core.parsers as parsers
 
 ## Parse a single digit (0-9)
-term digit = parsers.satisfy (λc.and (gte c 48:int32) (lte c 57:int32))
+term digit = parsers.satisfy (λc. and (gte c 48:int32) (lte c 57:int32))
 
 ## Parse one or more digits as a string
 term digits = parsers.map strings.fromList (parsers.some digit)
@@ -22,47 +22,47 @@ term digits = parsers.map strings.fromList (parsers.some digit)
 ## Parse a JSON array
 term jsonArray =
   parsers.map
-    (λx.Value{array = x})
+    (λx. Value{array = x})
     (parsers.between
       (token (parsers.char 91:int32))
       (token (parsers.char 93:int32))
-      (parsers.sepBy (parsers.lazy (λ`_`.jsonValue)) (token (parsers.char 44:int32))))
+      (parsers.sepBy (parsers.lazy (λ_. jsonValue)) (token (parsers.char 44:int32))))
 
 ## Parse JSON boolean (true or false)
 term jsonBool =
   parsers.alt
-    (parsers.map (λ`_`.Value{`boolean` = true}) (token (parsers.string "true")))
-    (parsers.map (λ`_`.Value{`boolean` = false}) (token (parsers.string "false")))
+    (parsers.map (λ_. Value{boolean = true}) (token (parsers.string "true")))
+    (parsers.map (λ_. Value{boolean = false}) (token (parsers.string "false")))
 
 ## Parse a JSON escape sequence after the backslash
 term jsonEscapeChar =
   parsers.choice
     [
-      parsers.map (λ`_`.34:int32) (parsers.char 34:int32),
-      parsers.map (λ`_`.92:int32) (parsers.char 92:int32),
-      parsers.map (λ`_`.47:int32) (parsers.char 47:int32),
-      parsers.map (λ`_`.8:int32) (parsers.char 98:int32),
-      parsers.map (λ`_`.12:int32) (parsers.char 102:int32),
-      parsers.map (λ`_`.10:int32) (parsers.char 110:int32),
-      parsers.map (λ`_`.13:int32) (parsers.char 114:int32),
-      parsers.map (λ`_`.9:int32) (parsers.char 116:int32),
-      parsers.bind (parsers.char 117:int32) (λ`_`.jsonHex4)]
+      parsers.map (λ_. 34:int32) (parsers.char 34:int32),
+      parsers.map (λ_. 92:int32) (parsers.char 92:int32),
+      parsers.map (λ_. 47:int32) (parsers.char 47:int32),
+      parsers.map (λ_. 8:int32) (parsers.char 98:int32),
+      parsers.map (λ_. 12:int32) (parsers.char 102:int32),
+      parsers.map (λ_. 10:int32) (parsers.char 110:int32),
+      parsers.map (λ_. 13:int32) (parsers.char 114:int32),
+      parsers.map (λ_. 9:int32) (parsers.char 116:int32),
+      parsers.bind (parsers.char 117:int32) (λ_. jsonHex4)]
 
 ## Parse a JSON escape sequence after the backslash, combining surrogate pairs
 term jsonEscapedChar =
   parsers.bind
     (parsers.char 92:int32)
-    (λ`_`.parsers.bind
+    (λ_. parsers.bind
         jsonEscapeChar
-        (λu1.ifElse
+        (λu1. ifElse
             (jsonIsHighSurrogate u1)
             (parsers.bind
               (parsers.char 92:int32)
-              (λ`_`.parsers.bind
+              (λ_. parsers.bind
                   (parsers.char 117:int32)
-                  (λ`_`.parsers.bind
+                  (λ_. parsers.bind
                       jsonHex4
-                      (λu2.ifElse
+                      (λu2. ifElse
                           (jsonIsLowSurrogate u2)
                           (parsers.pure (add 65536:int32 (add (mul (sub u1 55296:int32) 1024:int32) (sub u2 56320:int32))))
                           (parsers.fail "invalid low surrogate in escaped surrogate pair")))))
@@ -72,40 +72,40 @@ term jsonEscapedChar =
 term jsonExponentPart =
   parsers.optional
     (parsers.bind
-      (parsers.satisfy (λc.or (equal c 101:int32) (equal c 69:int32)))
-      (λ`_`.parsers.bind
-          (parsers.optional (parsers.satisfy (λc.or (equal c 43:int32) (equal c 45:int32))))
-          (λsign.parsers.map
-              (λdigits.strings.concat2
-                  (strings.concat2 "e" (match sign "" (λ`arg_`.strings.fromList (singleton `arg_`))))
+      (parsers.satisfy (λc. or (equal c 101:int32) (equal c 69:int32)))
+      (λ_. parsers.bind
+          (parsers.optional (parsers.satisfy (λc. or (equal c 43:int32) (equal c 45:int32))))
+          (λsign. parsers.map
+              (λdigits. strings.concat2
+                  (strings.concat2 "e" (match sign "" (λ`arg_`. strings.fromList (singleton `arg_`))))
                   digits)
               digits)))
 
 ## Parse the optional fractional part of a JSON number
 term jsonFractionPart =
-  parsers.optional (parsers.bind (parsers.char 46:int32) (λ`_`.parsers.map (λd.strings.concat2 "." d) digits))
+  parsers.optional (parsers.bind (parsers.char 46:int32) (λ_. parsers.map (λd. strings.concat2 "." d) digits))
 
 ## Parse exactly four hex digits as a 16-bit code unit
 term jsonHex4 =
   parsers.bind
     jsonHexDigit
-    (λd1.parsers.bind
+    (λd1. parsers.bind
         jsonHexDigit
-        (λd2.parsers.bind
+        (λd2. parsers.bind
             jsonHexDigit
-            (λd3.parsers.bind
+            (λd3. parsers.bind
                 jsonHexDigit
-                (λd4.parsers.pure (add (mul d1 4096:int32) (add (mul d2 256:int32) (add (mul d3 16:int32) d4)))))))
+                (λd4. parsers.pure (add (mul d1 4096:int32) (add (mul d2 256:int32) (add (mul d3 16:int32) d4)))))))
 
 ## Parse a single hex digit character, yielding its numeric value (0-15)
 term jsonHexDigit =
   parsers.bind
     parsers.anyChar
-    (λc.match (jsonHexDigitValue c) (parsers.fail "expected a hex digit") (λv.parsers.pure v))
+    (λc. match (jsonHexDigitValue c) (parsers.fail "expected a hex digit") (λv. parsers.pure v))
 
 ## Compute the numeric value of a hex digit character code (0-15), or Nothing if not a hex digit
 term jsonHexDigitValue =
-  λc.ifElse
+  λc. ifElse
       (and (gte c 48:int32) (lte c 57:int32))
       given(sub c 48:int32)
       (ifElse
@@ -117,13 +117,13 @@ term jsonHexDigitValue =
 term jsonIntegerPart =
   parsers.bind
     (parsers.optional (parsers.char 45:int32))
-    (λsign.parsers.bind digits (λdigits.parsers.pure (match sign digits (λ`_`.strings.concat2 "-" digits))))
+    (λsign. parsers.bind digits (λdigits. parsers.pure (match sign digits (λ_. strings.concat2 "-" digits))))
 
 ## Check whether a code unit is a UTF-16 high surrogate (0xD800-0xDBFF)
-term jsonIsHighSurrogate = λc.and (gte c 55296:int32) (lte c 56319:int32)
+term jsonIsHighSurrogate = λc. and (gte c 55296:int32) (lte c 56319:int32)
 
 ## Check whether a code unit is a UTF-16 low surrogate (0xDC00-0xDFFF)
-term jsonIsLowSurrogate = λc.and (gte c 56320:int32) (lte c 57343:int32)
+term jsonIsLowSurrogate = λc. and (gte c 56320:int32) (lte c 57343:int32)
 
 ## Parse a JSON object key-value pair
 term jsonKeyValue =
@@ -131,22 +131,22 @@ term jsonKeyValue =
     (token
       (parsers.bind
         (parsers.char 34:int32)
-        (λ`_`.parsers.bind
+        (λ_. parsers.bind
             (parsers.many jsonStringChar)
-            (λchars.parsers.bind (parsers.char 34:int32) (λ`_`.parsers.pure (strings.fromList chars))))))
-    (λkey.parsers.bind (token (parsers.char 58:int32)) (λ`_`.parsers.map (λv.(key, v)) (parsers.lazy (λ`_`.jsonValue))))
+            (λchars. parsers.bind (parsers.char 34:int32) (λ_. parsers.pure (strings.fromList chars))))))
+    (λkey. parsers.bind (token (parsers.char 58:int32)) (λ_. parsers.map (λv. (key, v)) (parsers.lazy (λ_. jsonValue))))
 
 ## Parse JSON null value
-term jsonNull = parsers.map (λ`_`.Value{null}) (token (parsers.string "null"))
+term jsonNull = parsers.map (λ_. Value{null}) (token (parsers.string "null"))
 
 ## Parse a JSON number (integer, decimal, or scientific notation)
 term jsonNumber =
   token
     (parsers.bind
       jsonIntegerPart
-      (λintPart.parsers.bind
+      (λintPart. parsers.bind
           jsonFractionPart
-          (λfracPart.parsers.bind
+          (λfracPart. parsers.bind
               jsonExponentPart
               (λexpPart.
                 let numStr := strings.concat2
@@ -157,7 +157,7 @@ term jsonNumber =
 ## Parse a JSON object
 term jsonObject =
   parsers.map
-    (λx.Value{object = x})
+    (λx. Value{object = x})
     (parsers.between
       (token (parsers.char 123:int32))
       (token (parsers.char 125:int32))
@@ -168,33 +168,33 @@ term jsonString =
   token
     (parsers.bind
       (parsers.char 34:int32)
-      (λ`_`.parsers.bind
+      (λ_. parsers.bind
           (parsers.many jsonStringChar)
-          (λchars.parsers.bind (parsers.char 34:int32) (λ`_`.parsers.pure Value{`string` = strings.fromList chars}))))
+          (λchars. parsers.bind (parsers.char 34:int32) (λ_. parsers.pure Value{string = strings.fromList chars}))))
 
 ## Parse a single character in a JSON string (handling escapes)
 term jsonStringChar =
-  parsers.alt jsonEscapedChar (parsers.satisfy (λc.and (not (equal c 34:int32)) (not (equal c 92:int32))))
+  parsers.alt jsonEscapedChar (parsers.satisfy (λc. and (not (equal c 34:int32)) (not (equal c 92:int32))))
 
 ## Parse any JSON value
 term jsonValue = parsers.choice [jsonNull, jsonBool, jsonNumber, jsonString, jsonArray, jsonObject]
 
 ## Parse a JSON document from a string
 term parseJson =
-  λinput.parsers.runParser
+  λinput. parsers.runParser
       (parsers.bind
         whitespace
-        (λ`_`.parsers.bind
+        (λ_. parsers.bind
             jsonValue
-            (λv.parsers.bind whitespace (λ`_`.parsers.bind parsers.eof (λ`_`.parsers.pure v)))))
+            (λv. parsers.bind whitespace (λ_. parsers.bind parsers.eof (λ_. parsers.pure v)))))
       input
 
 ## Parse a token followed by optional whitespace
-term token = λp.parsers.bind p (λx.parsers.bind whitespace (λ`_`.parsers.pure x))
+term token = λp. parsers.bind p (λx. parsers.bind whitespace (λ_. parsers.pure x))
 
 ## Parse zero or more JSON whitespace characters (space, tab, newline, carriage return)
 term whitespace =
   parsers.map
-    (λ`_`.unit)
+    (λ_. unit)
     (parsers.many
-      (parsers.satisfy (λc.foldl or false [equal c 32:int32, equal c 9:int32, equal c 10:int32, equal c 13:int32])))
+      (parsers.satisfy (λc. foldl or false [equal c 32:int32, equal c 9:int32, equal c 10:int32, equal c 13:int32])))

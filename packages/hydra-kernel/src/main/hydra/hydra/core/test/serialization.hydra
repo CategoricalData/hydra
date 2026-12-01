@@ -28,18 +28,18 @@ term allTests =
         name = "associativity",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "right-associative operator",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printExpr
+                actual = λ_. printExpr
                       (parenthesize
                         (ifx
                           arrowOp
                           (ifx arrowOp (cst "a") (cst "b"))
                           (ifx arrowOp (cst "c") (cst "d")))),
-                expected = λ`_`."(a -> b) -> c -> d"}},
+                expected = λ_. "(a -> b) -> c -> d"}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -47,20 +47,20 @@ term allTests =
         name = "case statements",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "simple case statement",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printExpr
+                actual = λ_. printExpr
                       (parenthesize
                         (ifx
                           Op{
                             symbol = Symbol{"of"},
                             padding = Padding{
-                              `left` = Ws{
+                              left = Ws{
                                 space},
-                              `right` = Ws{
+                              right = Ws{
                                 breakAndIndent = "  "}},
                             precedence = Precedence{0:int32},
                             associativity = Associativity{
@@ -69,7 +69,7 @@ term allTests =
                             [cst "case", ifx gtOp (cst "x") (num 42:int32)])
                           (newlineSep
                             [ifx caseOp (cst "False") (cst "Big"), ifx caseOp (cst "True") (cst "Small")]))),
-                expected = λ`_`."case x > 42 of\n  False -> Big\n  True -> Small"}},
+                expected = λ_. "case x > 42 of\n  False -> Big\n  True -> Small"}},
             description = none,
             tags = [],
             provisions = []},
@@ -77,15 +77,15 @@ term allTests =
             name = "nested case statement",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printExpr
+                actual = λ_. printExpr
                       (parenthesize
                         (ifx
                           Op{
                             symbol = Symbol{"of"},
                             padding = Padding{
-                              `left` = Ws{
+                              left = Ws{
                                 space},
-                              `right` = Ws{
+                              right = Ws{
                                 breakAndIndent = "  "}},
                             precedence = Precedence{0:int32},
                             associativity = Associativity{
@@ -100,13 +100,13 @@ term allTests =
                                 (ifx
                                   Op{
                                     symbol = Symbol{"of"},
-                                    padding = Padding{`left` = Ws{space}, `right` = Ws{breakAndIndent = "  "}},
+                                    padding = Padding{left = Ws{space}, right = Ws{breakAndIndent = "  "}},
                                     precedence = Precedence{0:int32},
                                     associativity = Associativity{`none`}}
                                   (spaceSep [cst "case", ifx gtOp (cst "x") (num 100:int32)])
                                   (newlineSep [ifx caseOp (cst "True") (cst "ReallyBig"), ifx caseOp (cst "False") (cst "Big")])),
                               ifx caseOp (cst "False") (cst "Small")]))),
-                expected = λ`_`."case x > 42 of\n  True -> case x > 100 of\n    True -> ReallyBig\n    False -> Big\n  False -> Small"}},
+                expected = λ_. "case x > 42 of\n  True -> case x > 100 of\n    True -> ReallyBig\n    False -> Big\n  False -> Small"}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -114,18 +114,18 @@ term allTests =
         name = "lambdas",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "simple lambda",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printExpr
+                actual = λ_. printExpr
                       (parenthesize
                         (ifx
                           lambdaOp
                           (cst "\\x y")
                           (ifx plusOp (cst "x") (cst "y")))),
-                expected = λ`_`."\\x y -> x + y"}},
+                expected = λ_. "\\x y -> x + y"}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -133,15 +133,15 @@ term allTests =
         name = "lists",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "empty list",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printExpr
+                actual = λ_. printExpr
                       (parenthesize
                         (bracketList inlineStyle [])),
-                expected = λ`_`."[]"}},
+                expected = λ_. "[]"}},
             description = none,
             tags = [],
             provisions = []},
@@ -149,12 +149,12 @@ term allTests =
             name = "simple non-empty list",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printExpr
+                actual = λ_. printExpr
                       (parenthesize
                         (bracketList
                           inlineStyle
                           [num 1:int32, num 2:int32, num 3:int32])),
-                expected = λ`_`."[1, 2, 3]"}},
+                expected = λ_. "[1, 2, 3]"}},
             description = none,
             tags = [],
             provisions = []},
@@ -162,12 +162,12 @@ term allTests =
             name = "nested list",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printExpr
+                actual = λ_. printExpr
                       (parenthesize
                         (bracketList
                           inlineStyle
                           [bracketList inlineStyle [num 1:int32, num 3:int32], num 2:int32])),
-                expected = λ`_`."[[1, 3], 2]"}},
+                expected = λ_. "[[1, 3], 2]"}},
             description = none,
             tags = [],
             provisions = []},
@@ -175,7 +175,7 @@ term allTests =
             name = "list with parenthesized expression inside",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printExpr
+                actual = λ_. printExpr
                       (parenthesize
                         (bracketList
                           inlineStyle
@@ -184,7 +184,7 @@ term allTests =
                               inlineStyle
                               [num 1:int32, ifx multOp (ifx plusOp (num 2:int32) (num 3:int32)) (ifx plusOp (num 1:int32) (num 10:int32))],
                             num 2:int32])),
-                expected = λ`_`."[[1, (2 + 3) * (1 + 10)], 2]"}},
+                expected = λ_. "[[1, (2 + 3) * (1 + 10)], 2]"}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -192,18 +192,18 @@ term allTests =
         name = "precedence",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "operators with different precedence - no parens needed",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printExpr
+                actual = λ_. printExpr
                       (parenthesize
                         (ifx
                           plusOp
                           (ifx multOp (num 2:int32) (num 3:int32))
                           (ifx multOp (num 1:int32) (num 10:int32)))),
-                expected = λ`_`."2 * 3 + 1 * 10"}},
+                expected = λ_. "2 * 3 + 1 * 10"}},
             description = none,
             tags = [],
             provisions = []},
@@ -211,13 +211,13 @@ term allTests =
             name = "operators with different precedence - parens needed",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printExpr
+                actual = λ_. printExpr
                       (parenthesize
                         (ifx
                           multOp
                           (ifx plusOp (num 2:int32) (num 3:int32))
                           (ifx plusOp (num 1:int32) (num 10:int32)))),
-                expected = λ`_`."(2 + 3) * (1 + 10)"}},
+                expected = λ_. "(2 + 3) * (1 + 10)"}},
             description = none,
             tags = [],
             provisions = []},
@@ -225,13 +225,13 @@ term allTests =
             name = "associative operator left nesting",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printExpr
+                actual = λ_. printExpr
                       (parenthesize
                         (ifx
                           multOp
                           (cst "x")
                           (ifx multOp (cst "y") (cst "z")))),
-                expected = λ`_`."x * y * z"}},
+                expected = λ_. "x * y * z"}},
             description = none,
             tags = [],
             provisions = []},
@@ -239,14 +239,14 @@ term allTests =
             name = "associative operator right nesting",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printExpr
+                actual = λ_. printExpr
                       (parenthesize
                         (ifx
                           multOp
                           (ifx multOp (cst "x") (cst "y"))
                           (cst "z"))),
-                expected = λ`_`."x * y * z"}},
+                expected = λ_. "x * y * z"}},
             description = none,
             tags = [],
             provisions = []}]}],
-    `cases` = []}
+    cases = []}

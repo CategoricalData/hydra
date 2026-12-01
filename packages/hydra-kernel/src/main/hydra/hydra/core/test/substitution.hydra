@@ -23,18 +23,16 @@ term allTests =
         name = "substInType",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "empty substitution returns type unchanged",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`type`
+                actual = λ_. `type`
                       (substInType
                         TypeSubst{maps.fromList []}
-                        Type{
-                          literal = LiteralType{
-                            `string`}}),
-                expected = λ`_`.`type`
+                        Type{literal = LiteralType{`string`}}),
+                expected = λ_. `type`
                       Type{
                         literal = LiteralType{
                           `string`}}}},
@@ -45,12 +43,12 @@ term allTests =
             name = "substitute type variable with int32",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`type`
+                actual = λ_. `type`
                       (substInType
                         TypeSubst{maps.fromList
                           [(Name{"a"}, Type{literal = LiteralType{integer = IntegerType{`int32`}}})]}
                         Type{variable = Name{"a"}}),
-                expected = λ`_`.`type`
+                expected = λ_. `type`
                       Type{
                         literal = LiteralType{
                           integer = IntegerType{
@@ -62,12 +60,12 @@ term allTests =
             name = "non-matching variable unchanged",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`type`
+                actual = λ_. `type`
                       (substInType
                         TypeSubst{maps.fromList
                           [(Name{"a"}, Type{literal = LiteralType{integer = IntegerType{`int32`}}})]}
                         Type{variable = Name{"b"}}),
-                expected = λ`_`.`type` Type{variable = Name{"b"}}}},
+                expected = λ_. `type` Type{variable = Name{"b"}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -75,7 +73,7 @@ term allTests =
             name = "substitute in function domain",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`type`
+                actual = λ_. `type`
                       (substInType
                         TypeSubst{maps.fromList
                           [(Name{"a"}, Type{literal = LiteralType{integer = IntegerType{`int32`}}})]}
@@ -86,7 +84,7 @@ term allTests =
                             codomain = Type{
                               literal = LiteralType{
                                 `string`}}}}),
-                expected = λ`_`.`type`
+                expected = λ_. `type`
                       Type{
                         function = FunctionType{
                           domain = Type{
@@ -103,7 +101,7 @@ term allTests =
             name = "substitute in function codomain",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`type`
+                actual = λ_. `type`
                       (substInType
                         TypeSubst{maps.fromList
                           [(Name{"a"}, Type{literal = LiteralType{`string`}})]}
@@ -115,7 +113,7 @@ term allTests =
                                   `int32`}}},
                             codomain = Type{
                               variable = Name{"a"}}}}),
-                expected = λ`_`.`type`
+                expected = λ_. `type`
                       Type{
                         function = FunctionType{
                           domain = Type{
@@ -132,16 +130,16 @@ term allTests =
             name = "substitute in list element type",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`type`
+                actual = λ_. `type`
                       (substInType
                         TypeSubst{maps.fromList
                           [(Name{"a"}, Type{literal = LiteralType{integer = IntegerType{`int32`}}})]}
                         Type{
-                          `list` = Type{
+                          list = Type{
                             variable = Name{"a"}}}),
-                expected = λ`_`.`type`
+                expected = λ_. `type`
                       Type{
-                        `list` = Type{
+                        list = Type{
                           literal = LiteralType{
                             integer = IntegerType{
                               `int32`}}}}}},
@@ -152,16 +150,16 @@ term allTests =
             name = "substitute in optional type",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`type`
+                actual = λ_. `type`
                       (substInType
                         TypeSubst{maps.fromList
                           [(Name{"a"}, Type{literal = LiteralType{`string`}})]}
                         Type{
-                          `optional` = Type{
+                          optional = Type{
                             variable = Name{"a"}}}),
-                expected = λ`_`.`type`
+                expected = λ_. `type`
                       Type{
-                        `optional` = Type{
+                        optional = Type{
                           literal = LiteralType{
                             `string`}}}}},
             description = none,
@@ -171,7 +169,7 @@ term allTests =
             name = "substitute in pair type both sides",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`type`
+                actual = λ_. `type`
                       (substInType
                         TypeSubst{maps.fromList
                           [(Name{"a"}, Type{literal = LiteralType{integer = IntegerType{`int32`}}})]}
@@ -181,7 +179,7 @@ term allTests =
                               variable = Name{"a"}},
                             second = Type{
                               variable = Name{"a"}}}}),
-                expected = λ`_`.`type`
+                expected = λ_. `type`
                       Type{
                         pair = PairType{
                           first = Type{
@@ -199,25 +197,25 @@ term allTests =
             name = "substitute in either type",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`type`
+                actual = λ_. `type`
                       (substInType
                         TypeSubst{maps.fromList
                           [(Name{"a"}, Type{literal = LiteralType{`string`}})]}
                         Type{
-                          `either` = EitherType{
-                            `left` = Type{
+                          either = EitherType{
+                            left = Type{
                               variable = Name{"a"}},
-                            `right` = Type{
+                            right = Type{
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}}}}),
-                expected = λ`_`.`type`
+                expected = λ_. `type`
                       Type{
-                        `either` = EitherType{
-                          `left` = Type{
+                        either = EitherType{
+                          left = Type{
                             literal = LiteralType{
                               `string`}},
-                          `right` = Type{
+                          right = Type{
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}}}}},
@@ -228,21 +226,21 @@ term allTests =
             name = "substitute in map key type",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`type`
+                actual = λ_. `type`
                       (substInType
                         TypeSubst{maps.fromList
                           [(Name{"k"}, Type{literal = LiteralType{`string`}})]}
                         Type{
-                          `map` = MapType{
+                          map = MapType{
                             keys = Type{
                               variable = Name{"k"}},
                             values = Type{
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}}}}),
-                expected = λ`_`.`type`
+                expected = λ_. `type`
                       Type{
-                        `map` = MapType{
+                        map = MapType{
                           keys = Type{
                             literal = LiteralType{
                               `string`}},
@@ -257,16 +255,16 @@ term allTests =
             name = "substitute in set type",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`type`
+                actual = λ_. `type`
                       (substInType
                         TypeSubst{maps.fromList
                           [(Name{"a"}, Type{literal = LiteralType{integer = IntegerType{`int32`}}})]}
                         Type{
-                          `set` = Type{
+                          set = Type{
                             variable = Name{"a"}}}),
-                expected = λ`_`.`type`
+                expected = λ_. `type`
                       Type{
-                        `set` = Type{
+                        set = Type{
                           literal = LiteralType{
                             integer = IntegerType{
                               `int32`}}}}}},
@@ -277,21 +275,21 @@ term allTests =
             name = "nested substitution in list of pairs",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`type`
+                actual = λ_. `type`
                       (substInType
                         TypeSubst{maps.fromList
                           [(Name{"a"}, Type{literal = LiteralType{integer = IntegerType{`int32`}}})]}
                         Type{
-                          `list` = Type{
+                          list = Type{
                             pair = PairType{
                               first = Type{
                                 variable = Name{"a"}},
                               second = Type{
                                 literal = LiteralType{
                                   `string`}}}}}),
-                expected = λ`_`.`type`
+                expected = λ_. `type`
                       Type{
-                        `list` = Type{
+                        list = Type{
                           pair = PairType{
                             first = Type{
                               literal = LiteralType{
@@ -307,7 +305,7 @@ term allTests =
             name = "multiple substitutions",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`type`
+                actual = λ_. `type`
                       (substInType
                         TypeSubst{maps.fromList
                           [
@@ -319,7 +317,7 @@ term allTests =
                               variable = Name{"a"}},
                             second = Type{
                               variable = Name{"b"}}}}),
-                expected = λ`_`.`type`
+                expected = λ_. `type`
                       Type{
                         pair = PairType{
                           first = Type{
@@ -336,12 +334,12 @@ term allTests =
             name = "forAll bound variable not substituted",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`type`
+                actual = λ_. `type`
                       (substInType
                         TypeSubst{maps.fromList
                           [(Name{"a"}, Type{literal = LiteralType{integer = IntegerType{`int32`}}})]}
                         Type{
-                          `forall` = ForallType{
+                          forall = ForallType{
                             parameter = Name{"a"},
                             body = Type{
                               function = FunctionType{
@@ -349,9 +347,9 @@ term allTests =
                                   variable = Name{"a"}},
                                 codomain = Type{
                                   variable = Name{"a"}}}}}}),
-                expected = λ`_`.`type`
+                expected = λ_. `type`
                       Type{
-                        `forall` = ForallType{
+                        forall = ForallType{
                           parameter = Name{"a"},
                           body = Type{
                             function = FunctionType{
@@ -366,12 +364,12 @@ term allTests =
             name = "forAll free variable substituted",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`type`
+                actual = λ_. `type`
                       (substInType
                         TypeSubst{maps.fromList
                           [(Name{"b"}, Type{literal = LiteralType{`string`}})]}
                         Type{
-                          `forall` = ForallType{
+                          forall = ForallType{
                             parameter = Name{"a"},
                             body = Type{
                               function = FunctionType{
@@ -379,9 +377,9 @@ term allTests =
                                   variable = Name{"a"}},
                                 codomain = Type{
                                   variable = Name{"b"}}}}}}),
-                expected = λ`_`.`type`
+                expected = λ_. `type`
                       Type{
-                        `forall` = ForallType{
+                        forall = ForallType{
                           parameter = Name{"a"},
                           body = Type{
                             function = FunctionType{
@@ -397,12 +395,12 @@ term allTests =
         name = "substInTypeScheme",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "quantified variable shadows substitution",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`type`
+                actual = λ_. `type`
                       (TypeScheme[body]
                         (substInTypeScheme
                           TypeSubst{maps.fromList
@@ -416,7 +414,7 @@ term allTests =
                                 codomain = Type{
                                   variable = Name{"a"}}}},
                             constraints = maps.empty})),
-                expected = λ`_`.`type`
+                expected = λ_. `type`
                       Type{
                         function = FunctionType{
                           domain = Type{
@@ -430,7 +428,7 @@ term allTests =
             name = "free variable in body is substituted",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`type`
+                actual = λ_. `type`
                       (TypeScheme[body]
                         (substInTypeScheme
                           TypeSubst{maps.fromList
@@ -444,7 +442,7 @@ term allTests =
                                 codomain = Type{
                                   variable = Name{"b"}}}},
                             constraints = maps.empty})),
-                expected = λ`_`.`type`
+                expected = λ_. `type`
                       Type{
                         function = FunctionType{
                           domain = Type{
@@ -459,7 +457,7 @@ term allTests =
             name = "mixed: free substituted, quantified shadowed",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`type`
+                actual = λ_. `type`
                       (TypeScheme[body]
                         (substInTypeScheme
                           TypeSubst{maps.fromList
@@ -475,7 +473,7 @@ term allTests =
                                 codomain = Type{
                                   variable = Name{"b"}}}},
                             constraints = maps.empty})),
-                expected = λ`_`.`type`
+                expected = λ_. `type`
                       Type{
                         function = FunctionType{
                           domain = Type{
@@ -490,7 +488,7 @@ term allTests =
             name = "multiple quantifiers shadow substitution",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`type`
+                actual = λ_. `type`
                       (TypeScheme[body]
                         (substInTypeScheme
                           TypeSubst{maps.fromList
@@ -506,7 +504,7 @@ term allTests =
                                 second = Type{
                                   variable = Name{"b"}}}},
                             constraints = maps.empty})),
-                expected = λ`_`.`type`
+                expected = λ_. `type`
                       Type{
                         pair = PairType{
                           first = Type{
@@ -520,7 +518,7 @@ term allTests =
             name = "empty quantifiers: normal substitution",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`type`
+                actual = λ_. `type`
                       (TypeScheme[body]
                         (substInTypeScheme
                           TypeSubst{maps.fromList
@@ -530,7 +528,7 @@ term allTests =
                             body = Type{
                               variable = Name{"a"}},
                             constraints = maps.empty})),
-                expected = λ`_`.`type`
+                expected = λ_. `type`
                       Type{
                         literal = LiteralType{
                           integer = IntegerType{
@@ -542,12 +540,12 @@ term allTests =
         name = "isComparableType",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "literal",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (isComparableType
                         (maps.fromList
                           [
@@ -556,45 +554,42 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
-                                    FieldType{name = Name{"x"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
-                                    FieldType{name = Name{"y"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                  record = [
+                                    FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                    FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.WithFunction"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
+                                  record = [
                                     FieldType{
                                       name = Name{"f"},
-                                      `type` = Type{
+                                      type = Type{
                                         function = FunctionType{
                                           domain = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
-                                          codomain = Type{
-                                            literal = LiteralType{
-                                              integer = IntegerType{
-                                                `int32`}}}}}}]},
+                                          codomain = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.Box"},
-                              TypeScheme{variables = [Name{"a"}], body = Type{`wrap` = Type{variable = Name{"a"}}}, constraints = maps.empty}),
+                              TypeScheme{variables = [Name{"a"}], body = Type{wrap = Type{variable = Name{"a"}}}, constraints = maps.empty}),
                             (
                               Name{"test.Tagged"},
                               TypeScheme{
                                 variables = [Name{"a"}],
-                                body = Type{`wrap` = Type{literal = LiteralType{`string`}}},
+                                body = Type{wrap = Type{literal = LiteralType{`string`}}},
                                 constraints = maps.empty}),
                             (
                               Name{"test.IntList"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                           second = Type{variable = Name{"test.IntList"}}}}}]},
@@ -604,11 +599,11 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{
                                             function = FunctionType{
@@ -626,7 +621,7 @@ term allTests =
                           literal = LiteralType{
                             integer = IntegerType{
                               `int32`}}}),
-                expected = λ`_`."true"}},
+                expected = λ_. "true"}},
             description = none,
             tags = [],
             provisions = []},
@@ -634,7 +629,7 @@ term allTests =
             name = "unit",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (isComparableType
                         (maps.fromList
                           [
@@ -643,45 +638,42 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
-                                    FieldType{name = Name{"x"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
-                                    FieldType{name = Name{"y"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                  record = [
+                                    FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                    FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.WithFunction"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
+                                  record = [
                                     FieldType{
                                       name = Name{"f"},
-                                      `type` = Type{
+                                      type = Type{
                                         function = FunctionType{
                                           domain = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
-                                          codomain = Type{
-                                            literal = LiteralType{
-                                              integer = IntegerType{
-                                                `int32`}}}}}}]},
+                                          codomain = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.Box"},
-                              TypeScheme{variables = [Name{"a"}], body = Type{`wrap` = Type{variable = Name{"a"}}}, constraints = maps.empty}),
+                              TypeScheme{variables = [Name{"a"}], body = Type{wrap = Type{variable = Name{"a"}}}, constraints = maps.empty}),
                             (
                               Name{"test.Tagged"},
                               TypeScheme{
                                 variables = [Name{"a"}],
-                                body = Type{`wrap` = Type{literal = LiteralType{`string`}}},
+                                body = Type{wrap = Type{literal = LiteralType{`string`}}},
                                 constraints = maps.empty}),
                             (
                               Name{"test.IntList"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                           second = Type{variable = Name{"test.IntList"}}}}}]},
@@ -691,11 +683,11 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{
                                             function = FunctionType{
@@ -710,7 +702,7 @@ term allTests =
                                           second = Type{variable = Name{"test.FunctionList"}}}}}]},
                                 constraints = maps.empty})])
                         Type{`unit`}),
-                expected = λ`_`."true"}},
+                expected = λ_. "true"}},
             description = none,
             tags = [],
             provisions = []},
@@ -718,7 +710,7 @@ term allTests =
             name = "void",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (isComparableType
                         (maps.fromList
                           [
@@ -727,45 +719,42 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
-                                    FieldType{name = Name{"x"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
-                                    FieldType{name = Name{"y"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                  record = [
+                                    FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                    FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.WithFunction"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
+                                  record = [
                                     FieldType{
                                       name = Name{"f"},
-                                      `type` = Type{
+                                      type = Type{
                                         function = FunctionType{
                                           domain = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
-                                          codomain = Type{
-                                            literal = LiteralType{
-                                              integer = IntegerType{
-                                                `int32`}}}}}}]},
+                                          codomain = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.Box"},
-                              TypeScheme{variables = [Name{"a"}], body = Type{`wrap` = Type{variable = Name{"a"}}}, constraints = maps.empty}),
+                              TypeScheme{variables = [Name{"a"}], body = Type{wrap = Type{variable = Name{"a"}}}, constraints = maps.empty}),
                             (
                               Name{"test.Tagged"},
                               TypeScheme{
                                 variables = [Name{"a"}],
-                                body = Type{`wrap` = Type{literal = LiteralType{`string`}}},
+                                body = Type{wrap = Type{literal = LiteralType{`string`}}},
                                 constraints = maps.empty}),
                             (
                               Name{"test.IntList"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                           second = Type{variable = Name{"test.IntList"}}}}}]},
@@ -775,11 +764,11 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{
                                             function = FunctionType{
@@ -794,7 +783,7 @@ term allTests =
                                           second = Type{variable = Name{"test.FunctionList"}}}}}]},
                                 constraints = maps.empty})])
                         Type{`void`}),
-                expected = λ`_`."true"}},
+                expected = λ_. "true"}},
             description = none,
             tags = [],
             provisions = []},
@@ -802,7 +791,7 @@ term allTests =
             name = "function",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (isComparableType
                         (maps.fromList
                           [
@@ -811,45 +800,42 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
-                                    FieldType{name = Name{"x"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
-                                    FieldType{name = Name{"y"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                  record = [
+                                    FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                    FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.WithFunction"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
+                                  record = [
                                     FieldType{
                                       name = Name{"f"},
-                                      `type` = Type{
+                                      type = Type{
                                         function = FunctionType{
                                           domain = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
-                                          codomain = Type{
-                                            literal = LiteralType{
-                                              integer = IntegerType{
-                                                `int32`}}}}}}]},
+                                          codomain = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.Box"},
-                              TypeScheme{variables = [Name{"a"}], body = Type{`wrap` = Type{variable = Name{"a"}}}, constraints = maps.empty}),
+                              TypeScheme{variables = [Name{"a"}], body = Type{wrap = Type{variable = Name{"a"}}}, constraints = maps.empty}),
                             (
                               Name{"test.Tagged"},
                               TypeScheme{
                                 variables = [Name{"a"}],
-                                body = Type{`wrap` = Type{literal = LiteralType{`string`}}},
+                                body = Type{wrap = Type{literal = LiteralType{`string`}}},
                                 constraints = maps.empty}),
                             (
                               Name{"test.IntList"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                           second = Type{variable = Name{"test.IntList"}}}}}]},
@@ -859,11 +845,11 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{
                                             function = FunctionType{
@@ -887,7 +873,7 @@ term allTests =
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}}}}),
-                expected = λ`_`."false"}},
+                expected = λ_. "false"}},
             description = none,
             tags = [],
             provisions = []},
@@ -895,7 +881,7 @@ term allTests =
             name = "effect",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (isComparableType
                         (maps.fromList
                           [
@@ -904,45 +890,42 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
-                                    FieldType{name = Name{"x"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
-                                    FieldType{name = Name{"y"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                  record = [
+                                    FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                    FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.WithFunction"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
+                                  record = [
                                     FieldType{
                                       name = Name{"f"},
-                                      `type` = Type{
+                                      type = Type{
                                         function = FunctionType{
                                           domain = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
-                                          codomain = Type{
-                                            literal = LiteralType{
-                                              integer = IntegerType{
-                                                `int32`}}}}}}]},
+                                          codomain = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.Box"},
-                              TypeScheme{variables = [Name{"a"}], body = Type{`wrap` = Type{variable = Name{"a"}}}, constraints = maps.empty}),
+                              TypeScheme{variables = [Name{"a"}], body = Type{wrap = Type{variable = Name{"a"}}}, constraints = maps.empty}),
                             (
                               Name{"test.Tagged"},
                               TypeScheme{
                                 variables = [Name{"a"}],
-                                body = Type{`wrap` = Type{literal = LiteralType{`string`}}},
+                                body = Type{wrap = Type{literal = LiteralType{`string`}}},
                                 constraints = maps.empty}),
                             (
                               Name{"test.IntList"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                           second = Type{variable = Name{"test.IntList"}}}}}]},
@@ -952,11 +935,11 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{
                                             function = FunctionType{
@@ -971,11 +954,11 @@ term allTests =
                                           second = Type{variable = Name{"test.FunctionList"}}}}}]},
                                 constraints = maps.empty})])
                         Type{
-                          `effect` = Type{
+                          effect = Type{
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}}),
-                expected = λ`_`."false"}},
+                expected = λ_. "false"}},
             description = none,
             tags = [],
             provisions = []},
@@ -983,7 +966,7 @@ term allTests =
             name = "list of maps",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (isComparableType
                         (maps.fromList
                           [
@@ -992,45 +975,42 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
-                                    FieldType{name = Name{"x"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
-                                    FieldType{name = Name{"y"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                  record = [
+                                    FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                    FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.WithFunction"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
+                                  record = [
                                     FieldType{
                                       name = Name{"f"},
-                                      `type` = Type{
+                                      type = Type{
                                         function = FunctionType{
                                           domain = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
-                                          codomain = Type{
-                                            literal = LiteralType{
-                                              integer = IntegerType{
-                                                `int32`}}}}}}]},
+                                          codomain = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.Box"},
-                              TypeScheme{variables = [Name{"a"}], body = Type{`wrap` = Type{variable = Name{"a"}}}, constraints = maps.empty}),
+                              TypeScheme{variables = [Name{"a"}], body = Type{wrap = Type{variable = Name{"a"}}}, constraints = maps.empty}),
                             (
                               Name{"test.Tagged"},
                               TypeScheme{
                                 variables = [Name{"a"}],
-                                body = Type{`wrap` = Type{literal = LiteralType{`string`}}},
+                                body = Type{wrap = Type{literal = LiteralType{`string`}}},
                                 constraints = maps.empty}),
                             (
                               Name{"test.IntList"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                           second = Type{variable = Name{"test.IntList"}}}}}]},
@@ -1040,11 +1020,11 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{
                                             function = FunctionType{
@@ -1059,8 +1039,8 @@ term allTests =
                                           second = Type{variable = Name{"test.FunctionList"}}}}}]},
                                 constraints = maps.empty})])
                         Type{
-                          `list` = Type{
-                            `map` = MapType{
+                          list = Type{
+                            map = MapType{
                               keys = Type{
                                 literal = LiteralType{
                                   `string`}},
@@ -1068,7 +1048,7 @@ term allTests =
                                 literal = LiteralType{
                                   integer = IntegerType{
                                     `int32`}}}}}}),
-                expected = λ`_`."true"}},
+                expected = λ_. "true"}},
             description = none,
             tags = [],
             provisions = []},
@@ -1076,7 +1056,7 @@ term allTests =
             name = "function in a pair",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (isComparableType
                         (maps.fromList
                           [
@@ -1085,45 +1065,42 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
-                                    FieldType{name = Name{"x"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
-                                    FieldType{name = Name{"y"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                  record = [
+                                    FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                    FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.WithFunction"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
+                                  record = [
                                     FieldType{
                                       name = Name{"f"},
-                                      `type` = Type{
+                                      type = Type{
                                         function = FunctionType{
                                           domain = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
-                                          codomain = Type{
-                                            literal = LiteralType{
-                                              integer = IntegerType{
-                                                `int32`}}}}}}]},
+                                          codomain = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.Box"},
-                              TypeScheme{variables = [Name{"a"}], body = Type{`wrap` = Type{variable = Name{"a"}}}, constraints = maps.empty}),
+                              TypeScheme{variables = [Name{"a"}], body = Type{wrap = Type{variable = Name{"a"}}}, constraints = maps.empty}),
                             (
                               Name{"test.Tagged"},
                               TypeScheme{
                                 variables = [Name{"a"}],
-                                body = Type{`wrap` = Type{literal = LiteralType{`string`}}},
+                                body = Type{wrap = Type{literal = LiteralType{`string`}}},
                                 constraints = maps.empty}),
                             (
                               Name{"test.IntList"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                           second = Type{variable = Name{"test.IntList"}}}}}]},
@@ -1133,11 +1110,11 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{
                                             function = FunctionType{
@@ -1167,7 +1144,7 @@ term allTests =
                                   literal = LiteralType{
                                     integer = IntegerType{
                                       `int32`}}}}}}}),
-                expected = λ`_`."false"}},
+                expected = λ_. "false"}},
             description = none,
             tags = [],
             provisions = []},
@@ -1175,7 +1152,7 @@ term allTests =
             name = "function as a map value",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (isComparableType
                         (maps.fromList
                           [
@@ -1184,45 +1161,42 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
-                                    FieldType{name = Name{"x"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
-                                    FieldType{name = Name{"y"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                  record = [
+                                    FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                    FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.WithFunction"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
+                                  record = [
                                     FieldType{
                                       name = Name{"f"},
-                                      `type` = Type{
+                                      type = Type{
                                         function = FunctionType{
                                           domain = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
-                                          codomain = Type{
-                                            literal = LiteralType{
-                                              integer = IntegerType{
-                                                `int32`}}}}}}]},
+                                          codomain = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.Box"},
-                              TypeScheme{variables = [Name{"a"}], body = Type{`wrap` = Type{variable = Name{"a"}}}, constraints = maps.empty}),
+                              TypeScheme{variables = [Name{"a"}], body = Type{wrap = Type{variable = Name{"a"}}}, constraints = maps.empty}),
                             (
                               Name{"test.Tagged"},
                               TypeScheme{
                                 variables = [Name{"a"}],
-                                body = Type{`wrap` = Type{literal = LiteralType{`string`}}},
+                                body = Type{wrap = Type{literal = LiteralType{`string`}}},
                                 constraints = maps.empty}),
                             (
                               Name{"test.IntList"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                           second = Type{variable = Name{"test.IntList"}}}}}]},
@@ -1232,11 +1206,11 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{
                                             function = FunctionType{
@@ -1251,7 +1225,7 @@ term allTests =
                                           second = Type{variable = Name{"test.FunctionList"}}}}}]},
                                 constraints = maps.empty})])
                         Type{
-                          `map` = MapType{
+                          map = MapType{
                             keys = Type{
                               literal = LiteralType{
                                 `string`}},
@@ -1265,7 +1239,7 @@ term allTests =
                                   literal = LiteralType{
                                     integer = IntegerType{
                                       `int32`}}}}}}}),
-                expected = λ`_`."false"}},
+                expected = λ_. "false"}},
             description = none,
             tags = [],
             provisions = []},
@@ -1273,7 +1247,7 @@ term allTests =
             name = "effect in a list",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (isComparableType
                         (maps.fromList
                           [
@@ -1282,45 +1256,42 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
-                                    FieldType{name = Name{"x"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
-                                    FieldType{name = Name{"y"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                  record = [
+                                    FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                    FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.WithFunction"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
+                                  record = [
                                     FieldType{
                                       name = Name{"f"},
-                                      `type` = Type{
+                                      type = Type{
                                         function = FunctionType{
                                           domain = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
-                                          codomain = Type{
-                                            literal = LiteralType{
-                                              integer = IntegerType{
-                                                `int32`}}}}}}]},
+                                          codomain = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.Box"},
-                              TypeScheme{variables = [Name{"a"}], body = Type{`wrap` = Type{variable = Name{"a"}}}, constraints = maps.empty}),
+                              TypeScheme{variables = [Name{"a"}], body = Type{wrap = Type{variable = Name{"a"}}}, constraints = maps.empty}),
                             (
                               Name{"test.Tagged"},
                               TypeScheme{
                                 variables = [Name{"a"}],
-                                body = Type{`wrap` = Type{literal = LiteralType{`string`}}},
+                                body = Type{wrap = Type{literal = LiteralType{`string`}}},
                                 constraints = maps.empty}),
                             (
                               Name{"test.IntList"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                           second = Type{variable = Name{"test.IntList"}}}}}]},
@@ -1330,11 +1301,11 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{
                                             function = FunctionType{
@@ -1349,11 +1320,11 @@ term allTests =
                                           second = Type{variable = Name{"test.FunctionList"}}}}}]},
                                 constraints = maps.empty})])
                         Type{
-                          `list` = Type{
-                            `effect` = Type{
+                          list = Type{
+                            effect = Type{
                               literal = LiteralType{
                                 `string`}}}}),
-                expected = λ`_`."false"}},
+                expected = λ_. "false"}},
             description = none,
             tags = [],
             provisions = []},
@@ -1361,7 +1332,7 @@ term allTests =
             name = "annotated function",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (isComparableType
                         (maps.fromList
                           [
@@ -1370,45 +1341,42 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
-                                    FieldType{name = Name{"x"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
-                                    FieldType{name = Name{"y"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                  record = [
+                                    FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                    FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.WithFunction"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
+                                  record = [
                                     FieldType{
                                       name = Name{"f"},
-                                      `type` = Type{
+                                      type = Type{
                                         function = FunctionType{
                                           domain = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
-                                          codomain = Type{
-                                            literal = LiteralType{
-                                              integer = IntegerType{
-                                                `int32`}}}}}}]},
+                                          codomain = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.Box"},
-                              TypeScheme{variables = [Name{"a"}], body = Type{`wrap` = Type{variable = Name{"a"}}}, constraints = maps.empty}),
+                              TypeScheme{variables = [Name{"a"}], body = Type{wrap = Type{variable = Name{"a"}}}, constraints = maps.empty}),
                             (
                               Name{"test.Tagged"},
                               TypeScheme{
                                 variables = [Name{"a"}],
-                                body = Type{`wrap` = Type{literal = LiteralType{`string`}}},
+                                body = Type{wrap = Type{literal = LiteralType{`string`}}},
                                 constraints = maps.empty}),
                             (
                               Name{"test.IntList"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                           second = Type{variable = Name{"test.IntList"}}}}}]},
@@ -1418,11 +1386,11 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{
                                             function = FunctionType{
@@ -1449,11 +1417,11 @@ term allTests =
                                     integer = IntegerType{
                                       `int32`}}}}},
                             annotation = Term{
-                              `map` = maps.mapKeys
-                                  (λn.Term{
+                              map = maps.mapKeys
+                                  (λn. Term{
                                       variable = n})
                                   maps.empty}}}),
-                expected = λ`_`."false"}},
+                expected = λ_. "false"}},
             description = none,
             tags = [],
             provisions = []},
@@ -1461,7 +1429,7 @@ term allTests =
             name = "type variable",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (isComparableType
                         (maps.fromList
                           [
@@ -1470,45 +1438,42 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
-                                    FieldType{name = Name{"x"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
-                                    FieldType{name = Name{"y"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                  record = [
+                                    FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                    FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.WithFunction"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
+                                  record = [
                                     FieldType{
                                       name = Name{"f"},
-                                      `type` = Type{
+                                      type = Type{
                                         function = FunctionType{
                                           domain = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
-                                          codomain = Type{
-                                            literal = LiteralType{
-                                              integer = IntegerType{
-                                                `int32`}}}}}}]},
+                                          codomain = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.Box"},
-                              TypeScheme{variables = [Name{"a"}], body = Type{`wrap` = Type{variable = Name{"a"}}}, constraints = maps.empty}),
+                              TypeScheme{variables = [Name{"a"}], body = Type{wrap = Type{variable = Name{"a"}}}, constraints = maps.empty}),
                             (
                               Name{"test.Tagged"},
                               TypeScheme{
                                 variables = [Name{"a"}],
-                                body = Type{`wrap` = Type{literal = LiteralType{`string`}}},
+                                body = Type{wrap = Type{literal = LiteralType{`string`}}},
                                 constraints = maps.empty}),
                             (
                               Name{"test.IntList"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                           second = Type{variable = Name{"test.IntList"}}}}}]},
@@ -1518,11 +1483,11 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{
                                             function = FunctionType{
@@ -1537,7 +1502,7 @@ term allTests =
                                           second = Type{variable = Name{"test.FunctionList"}}}}}]},
                                 constraints = maps.empty})])
                         Type{variable = Name{"t0"}}),
-                expected = λ`_`."true"}},
+                expected = λ_. "true"}},
             description = none,
             tags = [],
             provisions = []},
@@ -1545,7 +1510,7 @@ term allTests =
             name = "forall over a comparable body",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (isComparableType
                         (maps.fromList
                           [
@@ -1554,45 +1519,42 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
-                                    FieldType{name = Name{"x"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
-                                    FieldType{name = Name{"y"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                  record = [
+                                    FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                    FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.WithFunction"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
+                                  record = [
                                     FieldType{
                                       name = Name{"f"},
-                                      `type` = Type{
+                                      type = Type{
                                         function = FunctionType{
                                           domain = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
-                                          codomain = Type{
-                                            literal = LiteralType{
-                                              integer = IntegerType{
-                                                `int32`}}}}}}]},
+                                          codomain = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.Box"},
-                              TypeScheme{variables = [Name{"a"}], body = Type{`wrap` = Type{variable = Name{"a"}}}, constraints = maps.empty}),
+                              TypeScheme{variables = [Name{"a"}], body = Type{wrap = Type{variable = Name{"a"}}}, constraints = maps.empty}),
                             (
                               Name{"test.Tagged"},
                               TypeScheme{
                                 variables = [Name{"a"}],
-                                body = Type{`wrap` = Type{literal = LiteralType{`string`}}},
+                                body = Type{wrap = Type{literal = LiteralType{`string`}}},
                                 constraints = maps.empty}),
                             (
                               Name{"test.IntList"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                           second = Type{variable = Name{"test.IntList"}}}}}]},
@@ -1602,11 +1564,11 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{
                                             function = FunctionType{
@@ -1621,12 +1583,12 @@ term allTests =
                                           second = Type{variable = Name{"test.FunctionList"}}}}}]},
                                 constraints = maps.empty})])
                         Type{
-                          `forall` = ForallType{
+                          forall = ForallType{
                             parameter = Name{"a"},
                             body = Type{
-                              `list` = Type{
+                              list = Type{
                                 variable = Name{"a"}}}}}),
-                expected = λ`_`."true"}},
+                expected = λ_. "true"}},
             description = none,
             tags = [],
             provisions = []},
@@ -1634,7 +1596,7 @@ term allTests =
             name = "forall over a function",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (isComparableType
                         (maps.fromList
                           [
@@ -1643,45 +1605,42 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
-                                    FieldType{name = Name{"x"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
-                                    FieldType{name = Name{"y"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                  record = [
+                                    FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                    FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.WithFunction"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
+                                  record = [
                                     FieldType{
                                       name = Name{"f"},
-                                      `type` = Type{
+                                      type = Type{
                                         function = FunctionType{
                                           domain = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
-                                          codomain = Type{
-                                            literal = LiteralType{
-                                              integer = IntegerType{
-                                                `int32`}}}}}}]},
+                                          codomain = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.Box"},
-                              TypeScheme{variables = [Name{"a"}], body = Type{`wrap` = Type{variable = Name{"a"}}}, constraints = maps.empty}),
+                              TypeScheme{variables = [Name{"a"}], body = Type{wrap = Type{variable = Name{"a"}}}, constraints = maps.empty}),
                             (
                               Name{"test.Tagged"},
                               TypeScheme{
                                 variables = [Name{"a"}],
-                                body = Type{`wrap` = Type{literal = LiteralType{`string`}}},
+                                body = Type{wrap = Type{literal = LiteralType{`string`}}},
                                 constraints = maps.empty}),
                             (
                               Name{"test.IntList"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                           second = Type{variable = Name{"test.IntList"}}}}}]},
@@ -1691,11 +1650,11 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{
                                             function = FunctionType{
@@ -1710,7 +1669,7 @@ term allTests =
                                           second = Type{variable = Name{"test.FunctionList"}}}}}]},
                                 constraints = maps.empty})])
                         Type{
-                          `forall` = ForallType{
+                          forall = ForallType{
                             parameter = Name{"a"},
                             body = Type{
                               function = FunctionType{
@@ -1718,7 +1677,7 @@ term allTests =
                                   variable = Name{"a"}},
                                 codomain = Type{
                                   variable = Name{"a"}}}}}}),
-                expected = λ`_`."false"}},
+                expected = λ_. "false"}},
             description = none,
             tags = [],
             provisions = []},
@@ -1726,7 +1685,7 @@ term allTests =
             name = "nominal record",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (isComparableType
                         (maps.fromList
                           [
@@ -1735,45 +1694,42 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
-                                    FieldType{name = Name{"x"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
-                                    FieldType{name = Name{"y"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                  record = [
+                                    FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                    FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.WithFunction"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
+                                  record = [
                                     FieldType{
                                       name = Name{"f"},
-                                      `type` = Type{
+                                      type = Type{
                                         function = FunctionType{
                                           domain = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
-                                          codomain = Type{
-                                            literal = LiteralType{
-                                              integer = IntegerType{
-                                                `int32`}}}}}}]},
+                                          codomain = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.Box"},
-                              TypeScheme{variables = [Name{"a"}], body = Type{`wrap` = Type{variable = Name{"a"}}}, constraints = maps.empty}),
+                              TypeScheme{variables = [Name{"a"}], body = Type{wrap = Type{variable = Name{"a"}}}, constraints = maps.empty}),
                             (
                               Name{"test.Tagged"},
                               TypeScheme{
                                 variables = [Name{"a"}],
-                                body = Type{`wrap` = Type{literal = LiteralType{`string`}}},
+                                body = Type{wrap = Type{literal = LiteralType{`string`}}},
                                 constraints = maps.empty}),
                             (
                               Name{"test.IntList"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                           second = Type{variable = Name{"test.IntList"}}}}}]},
@@ -1783,11 +1739,11 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{
                                             function = FunctionType{
@@ -1802,7 +1758,7 @@ term allTests =
                                           second = Type{variable = Name{"test.FunctionList"}}}}}]},
                                 constraints = maps.empty})])
                         Type{variable = Name{"test.Point"}}),
-                expected = λ`_`."true"}},
+                expected = λ_. "true"}},
             description = none,
             tags = [],
             provisions = []},
@@ -1810,7 +1766,7 @@ term allTests =
             name = "nominal record with a function field",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (isComparableType
                         (maps.fromList
                           [
@@ -1819,45 +1775,42 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
-                                    FieldType{name = Name{"x"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
-                                    FieldType{name = Name{"y"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                  record = [
+                                    FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                    FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.WithFunction"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
+                                  record = [
                                     FieldType{
                                       name = Name{"f"},
-                                      `type` = Type{
+                                      type = Type{
                                         function = FunctionType{
                                           domain = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
-                                          codomain = Type{
-                                            literal = LiteralType{
-                                              integer = IntegerType{
-                                                `int32`}}}}}}]},
+                                          codomain = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.Box"},
-                              TypeScheme{variables = [Name{"a"}], body = Type{`wrap` = Type{variable = Name{"a"}}}, constraints = maps.empty}),
+                              TypeScheme{variables = [Name{"a"}], body = Type{wrap = Type{variable = Name{"a"}}}, constraints = maps.empty}),
                             (
                               Name{"test.Tagged"},
                               TypeScheme{
                                 variables = [Name{"a"}],
-                                body = Type{`wrap` = Type{literal = LiteralType{`string`}}},
+                                body = Type{wrap = Type{literal = LiteralType{`string`}}},
                                 constraints = maps.empty}),
                             (
                               Name{"test.IntList"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                           second = Type{variable = Name{"test.IntList"}}}}}]},
@@ -1867,11 +1820,11 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{
                                             function = FunctionType{
@@ -1887,7 +1840,7 @@ term allTests =
                                 constraints = maps.empty})])
                         Type{
                           variable = Name{"test.WithFunction"}}),
-                expected = λ`_`."false"}},
+                expected = λ_. "false"}},
             description = none,
             tags = [],
             provisions = []},
@@ -1895,7 +1848,7 @@ term allTests =
             name = "nominal type nested in a set",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (isComparableType
                         (maps.fromList
                           [
@@ -1904,45 +1857,42 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
-                                    FieldType{name = Name{"x"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
-                                    FieldType{name = Name{"y"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                  record = [
+                                    FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                    FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.WithFunction"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
+                                  record = [
                                     FieldType{
                                       name = Name{"f"},
-                                      `type` = Type{
+                                      type = Type{
                                         function = FunctionType{
                                           domain = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
-                                          codomain = Type{
-                                            literal = LiteralType{
-                                              integer = IntegerType{
-                                                `int32`}}}}}}]},
+                                          codomain = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.Box"},
-                              TypeScheme{variables = [Name{"a"}], body = Type{`wrap` = Type{variable = Name{"a"}}}, constraints = maps.empty}),
+                              TypeScheme{variables = [Name{"a"}], body = Type{wrap = Type{variable = Name{"a"}}}, constraints = maps.empty}),
                             (
                               Name{"test.Tagged"},
                               TypeScheme{
                                 variables = [Name{"a"}],
-                                body = Type{`wrap` = Type{literal = LiteralType{`string`}}},
+                                body = Type{wrap = Type{literal = LiteralType{`string`}}},
                                 constraints = maps.empty}),
                             (
                               Name{"test.IntList"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                           second = Type{variable = Name{"test.IntList"}}}}}]},
@@ -1952,11 +1902,11 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{
                                             function = FunctionType{
@@ -1971,9 +1921,9 @@ term allTests =
                                           second = Type{variable = Name{"test.FunctionList"}}}}}]},
                                 constraints = maps.empty})])
                         Type{
-                          `set` = Type{
+                          set = Type{
                             variable = Name{"test.WithFunction"}}}),
-                expected = λ`_`."false"}},
+                expected = λ_. "false"}},
             description = none,
             tags = [],
             provisions = []},
@@ -1981,7 +1931,7 @@ term allTests =
             name = "polymorphic wrapper at a comparable type",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (isComparableType
                         (maps.fromList
                           [
@@ -1990,45 +1940,42 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
-                                    FieldType{name = Name{"x"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
-                                    FieldType{name = Name{"y"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                  record = [
+                                    FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                    FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.WithFunction"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
+                                  record = [
                                     FieldType{
                                       name = Name{"f"},
-                                      `type` = Type{
+                                      type = Type{
                                         function = FunctionType{
                                           domain = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
-                                          codomain = Type{
-                                            literal = LiteralType{
-                                              integer = IntegerType{
-                                                `int32`}}}}}}]},
+                                          codomain = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.Box"},
-                              TypeScheme{variables = [Name{"a"}], body = Type{`wrap` = Type{variable = Name{"a"}}}, constraints = maps.empty}),
+                              TypeScheme{variables = [Name{"a"}], body = Type{wrap = Type{variable = Name{"a"}}}, constraints = maps.empty}),
                             (
                               Name{"test.Tagged"},
                               TypeScheme{
                                 variables = [Name{"a"}],
-                                body = Type{`wrap` = Type{literal = LiteralType{`string`}}},
+                                body = Type{wrap = Type{literal = LiteralType{`string`}}},
                                 constraints = maps.empty}),
                             (
                               Name{"test.IntList"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                           second = Type{variable = Name{"test.IntList"}}}}}]},
@@ -2038,11 +1985,11 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{
                                             function = FunctionType{
@@ -2064,7 +2011,7 @@ term allTests =
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}}}}),
-                expected = λ`_`."true"}},
+                expected = λ_. "true"}},
             description = none,
             tags = [],
             provisions = []},
@@ -2072,7 +2019,7 @@ term allTests =
             name = "polymorphic wrapper at a function type",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (isComparableType
                         (maps.fromList
                           [
@@ -2081,45 +2028,42 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
-                                    FieldType{name = Name{"x"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
-                                    FieldType{name = Name{"y"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                  record = [
+                                    FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                    FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.WithFunction"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
+                                  record = [
                                     FieldType{
                                       name = Name{"f"},
-                                      `type` = Type{
+                                      type = Type{
                                         function = FunctionType{
                                           domain = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
-                                          codomain = Type{
-                                            literal = LiteralType{
-                                              integer = IntegerType{
-                                                `int32`}}}}}}]},
+                                          codomain = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.Box"},
-                              TypeScheme{variables = [Name{"a"}], body = Type{`wrap` = Type{variable = Name{"a"}}}, constraints = maps.empty}),
+                              TypeScheme{variables = [Name{"a"}], body = Type{wrap = Type{variable = Name{"a"}}}, constraints = maps.empty}),
                             (
                               Name{"test.Tagged"},
                               TypeScheme{
                                 variables = [Name{"a"}],
-                                body = Type{`wrap` = Type{literal = LiteralType{`string`}}},
+                                body = Type{wrap = Type{literal = LiteralType{`string`}}},
                                 constraints = maps.empty}),
                             (
                               Name{"test.IntList"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                           second = Type{variable = Name{"test.IntList"}}}}}]},
@@ -2129,11 +2073,11 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{
                                             function = FunctionType{
@@ -2161,7 +2105,7 @@ term allTests =
                                   literal = LiteralType{
                                     integer = IntegerType{
                                       `int32`}}}}}}}),
-                expected = λ`_`."false"}},
+                expected = λ_. "false"}},
             description = none,
             tags = [],
             provisions = []},
@@ -2169,7 +2113,7 @@ term allTests =
             name = "phantom parameter at a function type",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (isComparableType
                         (maps.fromList
                           [
@@ -2178,45 +2122,42 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
-                                    FieldType{name = Name{"x"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
-                                    FieldType{name = Name{"y"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                  record = [
+                                    FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                    FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.WithFunction"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
+                                  record = [
                                     FieldType{
                                       name = Name{"f"},
-                                      `type` = Type{
+                                      type = Type{
                                         function = FunctionType{
                                           domain = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
-                                          codomain = Type{
-                                            literal = LiteralType{
-                                              integer = IntegerType{
-                                                `int32`}}}}}}]},
+                                          codomain = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.Box"},
-                              TypeScheme{variables = [Name{"a"}], body = Type{`wrap` = Type{variable = Name{"a"}}}, constraints = maps.empty}),
+                              TypeScheme{variables = [Name{"a"}], body = Type{wrap = Type{variable = Name{"a"}}}, constraints = maps.empty}),
                             (
                               Name{"test.Tagged"},
                               TypeScheme{
                                 variables = [Name{"a"}],
-                                body = Type{`wrap` = Type{literal = LiteralType{`string`}}},
+                                body = Type{wrap = Type{literal = LiteralType{`string`}}},
                                 constraints = maps.empty}),
                             (
                               Name{"test.IntList"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                           second = Type{variable = Name{"test.IntList"}}}}}]},
@@ -2226,11 +2167,11 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{
                                             function = FunctionType{
@@ -2258,7 +2199,7 @@ term allTests =
                                   literal = LiteralType{
                                     integer = IntegerType{
                                       `int32`}}}}}}}),
-                expected = λ`_`."true"}},
+                expected = λ_. "true"}},
             description = none,
             tags = [],
             provisions = []},
@@ -2266,7 +2207,7 @@ term allTests =
             name = "recursive union",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (isComparableType
                         (maps.fromList
                           [
@@ -2275,45 +2216,42 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
-                                    FieldType{name = Name{"x"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
-                                    FieldType{name = Name{"y"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                  record = [
+                                    FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                    FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.WithFunction"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
+                                  record = [
                                     FieldType{
                                       name = Name{"f"},
-                                      `type` = Type{
+                                      type = Type{
                                         function = FunctionType{
                                           domain = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
-                                          codomain = Type{
-                                            literal = LiteralType{
-                                              integer = IntegerType{
-                                                `int32`}}}}}}]},
+                                          codomain = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.Box"},
-                              TypeScheme{variables = [Name{"a"}], body = Type{`wrap` = Type{variable = Name{"a"}}}, constraints = maps.empty}),
+                              TypeScheme{variables = [Name{"a"}], body = Type{wrap = Type{variable = Name{"a"}}}, constraints = maps.empty}),
                             (
                               Name{"test.Tagged"},
                               TypeScheme{
                                 variables = [Name{"a"}],
-                                body = Type{`wrap` = Type{literal = LiteralType{`string`}}},
+                                body = Type{wrap = Type{literal = LiteralType{`string`}}},
                                 constraints = maps.empty}),
                             (
                               Name{"test.IntList"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                           second = Type{variable = Name{"test.IntList"}}}}}]},
@@ -2323,11 +2261,11 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{
                                             function = FunctionType{
@@ -2341,9 +2279,8 @@ term allTests =
                                                     `int32`}}}}},
                                           second = Type{variable = Name{"test.FunctionList"}}}}}]},
                                 constraints = maps.empty})])
-                        Type{
-                          variable = Name{"test.IntList"}}),
-                expected = λ`_`."true"}},
+                        Type{variable = Name{"test.IntList"}}),
+                expected = λ_. "true"}},
             description = none,
             tags = [],
             provisions = []},
@@ -2351,7 +2288,7 @@ term allTests =
             name = "recursive union with a function",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (isComparableType
                         (maps.fromList
                           [
@@ -2360,45 +2297,42 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
-                                    FieldType{name = Name{"x"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
-                                    FieldType{name = Name{"y"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                  record = [
+                                    FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                    FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.WithFunction"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `record` = [
+                                  record = [
                                     FieldType{
                                       name = Name{"f"},
-                                      `type` = Type{
+                                      type = Type{
                                         function = FunctionType{
                                           domain = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
-                                          codomain = Type{
-                                            literal = LiteralType{
-                                              integer = IntegerType{
-                                                `int32`}}}}}}]},
+                                          codomain = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}}]},
                                 constraints = maps.empty}),
                             (
                               Name{"test.Box"},
-                              TypeScheme{variables = [Name{"a"}], body = Type{`wrap` = Type{variable = Name{"a"}}}, constraints = maps.empty}),
+                              TypeScheme{variables = [Name{"a"}], body = Type{wrap = Type{variable = Name{"a"}}}, constraints = maps.empty}),
                             (
                               Name{"test.Tagged"},
                               TypeScheme{
                                 variables = [Name{"a"}],
-                                body = Type{`wrap` = Type{literal = LiteralType{`string`}}},
+                                body = Type{wrap = Type{literal = LiteralType{`string`}}},
                                 constraints = maps.empty}),
                             (
                               Name{"test.IntList"},
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                           second = Type{variable = Name{"test.IntList"}}}}}]},
@@ -2408,11 +2342,11 @@ term allTests =
                               TypeScheme{
                                 variables = [],
                                 body = Type{
-                                  `union` = [
-                                    FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                  union = [
+                                    FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                     FieldType{
                                       name = Name{"cons"},
-                                      `type` = Type{
+                                      type = Type{
                                         pair = PairType{
                                           first = Type{
                                             function = FunctionType{
@@ -2428,7 +2362,7 @@ term allTests =
                                 constraints = maps.empty})])
                         Type{
                           variable = Name{"test.FunctionList"}}),
-                expected = λ`_`."false"}},
+                expected = λ_. "false"}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -2436,12 +2370,12 @@ term allTests =
         name = "substInClassConstraints",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "ordering propagates to free variables",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.strings.join
+                actual = λ_. strings.join
                       ","
                       (lists.map
                         Name[]
@@ -2454,45 +2388,42 @@ term allTests =
                                   TypeScheme{
                                     variables = [],
                                     body = Type{
-                                      `record` = [
-                                        FieldType{name = Name{"x"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
-                                        FieldType{name = Name{"y"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                      record = [
+                                        FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                        FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
                                     constraints = maps.empty}),
                                 (
                                   Name{"test.WithFunction"},
                                   TypeScheme{
                                     variables = [],
                                     body = Type{
-                                      `record` = [
+                                      record = [
                                         FieldType{
                                           name = Name{"f"},
-                                          `type` = Type{
+                                          type = Type{
                                             function = FunctionType{
                                               domain = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
-                                              codomain = Type{
-                                                literal = LiteralType{
-                                                  integer = IntegerType{
-                                                    `int32`}}}}}}]},
+                                              codomain = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}}]},
                                     constraints = maps.empty}),
                                 (
                                   Name{"test.Box"},
-                                  TypeScheme{variables = [Name{"a"}], body = Type{`wrap` = Type{variable = Name{"a"}}}, constraints = maps.empty}),
+                                  TypeScheme{variables = [Name{"a"}], body = Type{wrap = Type{variable = Name{"a"}}}, constraints = maps.empty}),
                                 (
                                   Name{"test.Tagged"},
                                   TypeScheme{
                                     variables = [Name{"a"}],
-                                    body = Type{`wrap` = Type{literal = LiteralType{`string`}}},
+                                    body = Type{wrap = Type{literal = LiteralType{`string`}}},
                                     constraints = maps.empty}),
                                 (
                                   Name{"test.IntList"},
                                   TypeScheme{
                                     variables = [],
                                     body = Type{
-                                      `union` = [
-                                        FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                      union = [
+                                        FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                         FieldType{
                                           name = Name{"cons"},
-                                          `type` = Type{
+                                          type = Type{
                                             pair = PairType{
                                               first = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                               second = Type{variable = Name{"test.IntList"}}}}}]},
@@ -2502,11 +2433,11 @@ term allTests =
                                   TypeScheme{
                                     variables = [],
                                     body = Type{
-                                      `union` = [
-                                        FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                      union = [
+                                        FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                         FieldType{
                                           name = Name{"cons"},
-                                          `type` = Type{
+                                          type = Type{
                                             pair = PairType{
                                               first = Type{
                                                 function = FunctionType{
@@ -2534,7 +2465,7 @@ term allTests =
                                 classes = sets.singleton
                                     TypeClassConstraint{
                                       simple = Name{"ordering"}}})))),
-                expected = λ`_`."t1"}},
+                expected = λ_. "t1"}},
             description = none,
             tags = [],
             provisions = []},
@@ -2542,7 +2473,7 @@ term allTests =
             name = "ordering is discharged by a comparable type",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.strings.join
+                actual = λ_. strings.join
                       ","
                       (lists.map
                         Name[]
@@ -2555,45 +2486,42 @@ term allTests =
                                   TypeScheme{
                                     variables = [],
                                     body = Type{
-                                      `record` = [
-                                        FieldType{name = Name{"x"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
-                                        FieldType{name = Name{"y"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                      record = [
+                                        FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                        FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
                                     constraints = maps.empty}),
                                 (
                                   Name{"test.WithFunction"},
                                   TypeScheme{
                                     variables = [],
                                     body = Type{
-                                      `record` = [
+                                      record = [
                                         FieldType{
                                           name = Name{"f"},
-                                          `type` = Type{
+                                          type = Type{
                                             function = FunctionType{
                                               domain = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
-                                              codomain = Type{
-                                                literal = LiteralType{
-                                                  integer = IntegerType{
-                                                    `int32`}}}}}}]},
+                                              codomain = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}}]},
                                     constraints = maps.empty}),
                                 (
                                   Name{"test.Box"},
-                                  TypeScheme{variables = [Name{"a"}], body = Type{`wrap` = Type{variable = Name{"a"}}}, constraints = maps.empty}),
+                                  TypeScheme{variables = [Name{"a"}], body = Type{wrap = Type{variable = Name{"a"}}}, constraints = maps.empty}),
                                 (
                                   Name{"test.Tagged"},
                                   TypeScheme{
                                     variables = [Name{"a"}],
-                                    body = Type{`wrap` = Type{literal = LiteralType{`string`}}},
+                                    body = Type{wrap = Type{literal = LiteralType{`string`}}},
                                     constraints = maps.empty}),
                                 (
                                   Name{"test.IntList"},
                                   TypeScheme{
                                     variables = [],
                                     body = Type{
-                                      `union` = [
-                                        FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                      union = [
+                                        FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                         FieldType{
                                           name = Name{"cons"},
-                                          `type` = Type{
+                                          type = Type{
                                             pair = PairType{
                                               first = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                               second = Type{variable = Name{"test.IntList"}}}}}]},
@@ -2603,11 +2531,11 @@ term allTests =
                                   TypeScheme{
                                     variables = [],
                                     body = Type{
-                                      `union` = [
-                                        FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                      union = [
+                                        FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                         FieldType{
                                           name = Name{"cons"},
-                                          `type` = Type{
+                                          type = Type{
                                             pair = PairType{
                                               first = Type{
                                                 function = FunctionType{
@@ -2629,7 +2557,7 @@ term allTests =
                                 classes = sets.singleton
                                     TypeClassConstraint{
                                       simple = Name{"ordering"}}})))),
-                expected = λ`_`.""}},
+                expected = λ_. ""}},
             description = none,
             tags = [],
             provisions = []},
@@ -2637,7 +2565,7 @@ term allTests =
             name = "ordering is retained on a function type",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.strings.join
+                actual = λ_. strings.join
                       ","
                       (lists.map
                         Name[]
@@ -2650,45 +2578,42 @@ term allTests =
                                   TypeScheme{
                                     variables = [],
                                     body = Type{
-                                      `record` = [
-                                        FieldType{name = Name{"x"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
-                                        FieldType{name = Name{"y"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                      record = [
+                                        FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                        FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
                                     constraints = maps.empty}),
                                 (
                                   Name{"test.WithFunction"},
                                   TypeScheme{
                                     variables = [],
                                     body = Type{
-                                      `record` = [
+                                      record = [
                                         FieldType{
                                           name = Name{"f"},
-                                          `type` = Type{
+                                          type = Type{
                                             function = FunctionType{
                                               domain = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
-                                              codomain = Type{
-                                                literal = LiteralType{
-                                                  integer = IntegerType{
-                                                    `int32`}}}}}}]},
+                                              codomain = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}}]},
                                     constraints = maps.empty}),
                                 (
                                   Name{"test.Box"},
-                                  TypeScheme{variables = [Name{"a"}], body = Type{`wrap` = Type{variable = Name{"a"}}}, constraints = maps.empty}),
+                                  TypeScheme{variables = [Name{"a"}], body = Type{wrap = Type{variable = Name{"a"}}}, constraints = maps.empty}),
                                 (
                                   Name{"test.Tagged"},
                                   TypeScheme{
                                     variables = [Name{"a"}],
-                                    body = Type{`wrap` = Type{literal = LiteralType{`string`}}},
+                                    body = Type{wrap = Type{literal = LiteralType{`string`}}},
                                     constraints = maps.empty}),
                                 (
                                   Name{"test.IntList"},
                                   TypeScheme{
                                     variables = [],
                                     body = Type{
-                                      `union` = [
-                                        FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                      union = [
+                                        FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                         FieldType{
                                           name = Name{"cons"},
-                                          `type` = Type{
+                                          type = Type{
                                             pair = PairType{
                                               first = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                               second = Type{variable = Name{"test.IntList"}}}}}]},
@@ -2698,11 +2623,11 @@ term allTests =
                                   TypeScheme{
                                     variables = [],
                                     body = Type{
-                                      `union` = [
-                                        FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                      union = [
+                                        FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                         FieldType{
                                           name = Name{"cons"},
-                                          `type` = Type{
+                                          type = Type{
                                             pair = PairType{
                                               first = Type{
                                                 function = FunctionType{
@@ -2730,7 +2655,7 @@ term allTests =
                                 classes = sets.singleton
                                     TypeClassConstraint{
                                       simple = Name{"ordering"}}})))),
-                expected = λ`_`."t0"}},
+                expected = λ_. "t0"}},
             description = none,
             tags = [],
             provisions = []},
@@ -2738,7 +2663,7 @@ term allTests =
             name = "ordering is retained on a nominal type with a function field",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.strings.join
+                actual = λ_. strings.join
                       ","
                       (lists.map
                         Name[]
@@ -2751,45 +2676,42 @@ term allTests =
                                   TypeScheme{
                                     variables = [],
                                     body = Type{
-                                      `record` = [
-                                        FieldType{name = Name{"x"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
-                                        FieldType{name = Name{"y"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                      record = [
+                                        FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                        FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
                                     constraints = maps.empty}),
                                 (
                                   Name{"test.WithFunction"},
                                   TypeScheme{
                                     variables = [],
                                     body = Type{
-                                      `record` = [
+                                      record = [
                                         FieldType{
                                           name = Name{"f"},
-                                          `type` = Type{
+                                          type = Type{
                                             function = FunctionType{
                                               domain = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
-                                              codomain = Type{
-                                                literal = LiteralType{
-                                                  integer = IntegerType{
-                                                    `int32`}}}}}}]},
+                                              codomain = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}}]},
                                     constraints = maps.empty}),
                                 (
                                   Name{"test.Box"},
-                                  TypeScheme{variables = [Name{"a"}], body = Type{`wrap` = Type{variable = Name{"a"}}}, constraints = maps.empty}),
+                                  TypeScheme{variables = [Name{"a"}], body = Type{wrap = Type{variable = Name{"a"}}}, constraints = maps.empty}),
                                 (
                                   Name{"test.Tagged"},
                                   TypeScheme{
                                     variables = [Name{"a"}],
-                                    body = Type{`wrap` = Type{literal = LiteralType{`string`}}},
+                                    body = Type{wrap = Type{literal = LiteralType{`string`}}},
                                     constraints = maps.empty}),
                                 (
                                   Name{"test.IntList"},
                                   TypeScheme{
                                     variables = [],
                                     body = Type{
-                                      `union` = [
-                                        FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                      union = [
+                                        FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                         FieldType{
                                           name = Name{"cons"},
-                                          `type` = Type{
+                                          type = Type{
                                             pair = PairType{
                                               first = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                               second = Type{variable = Name{"test.IntList"}}}}}]},
@@ -2799,11 +2721,11 @@ term allTests =
                                   TypeScheme{
                                     variables = [],
                                     body = Type{
-                                      `union` = [
-                                        FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                      union = [
+                                        FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                         FieldType{
                                           name = Name{"cons"},
-                                          `type` = Type{
+                                          type = Type{
                                             pair = PairType{
                                               first = Type{
                                                 function = FunctionType{
@@ -2825,7 +2747,7 @@ term allTests =
                                 classes = sets.singleton
                                     TypeClassConstraint{
                                       simple = Name{"ordering"}}})))),
-                expected = λ`_`."t0"}},
+                expected = λ_. "t0"}},
             description = none,
             tags = [],
             provisions = []},
@@ -2833,7 +2755,7 @@ term allTests =
             name = "ordering is retained, not just propagated, on a function with free variables",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.strings.join
+                actual = λ_. strings.join
                       ","
                       (lists.map
                         Name[]
@@ -2846,45 +2768,42 @@ term allTests =
                                   TypeScheme{
                                     variables = [],
                                     body = Type{
-                                      `record` = [
-                                        FieldType{name = Name{"x"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
-                                        FieldType{name = Name{"y"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                      record = [
+                                        FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                        FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
                                     constraints = maps.empty}),
                                 (
                                   Name{"test.WithFunction"},
                                   TypeScheme{
                                     variables = [],
                                     body = Type{
-                                      `record` = [
+                                      record = [
                                         FieldType{
                                           name = Name{"f"},
-                                          `type` = Type{
+                                          type = Type{
                                             function = FunctionType{
                                               domain = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
-                                              codomain = Type{
-                                                literal = LiteralType{
-                                                  integer = IntegerType{
-                                                    `int32`}}}}}}]},
+                                              codomain = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}}]},
                                     constraints = maps.empty}),
                                 (
                                   Name{"test.Box"},
-                                  TypeScheme{variables = [Name{"a"}], body = Type{`wrap` = Type{variable = Name{"a"}}}, constraints = maps.empty}),
+                                  TypeScheme{variables = [Name{"a"}], body = Type{wrap = Type{variable = Name{"a"}}}, constraints = maps.empty}),
                                 (
                                   Name{"test.Tagged"},
                                   TypeScheme{
                                     variables = [Name{"a"}],
-                                    body = Type{`wrap` = Type{literal = LiteralType{`string`}}},
+                                    body = Type{wrap = Type{literal = LiteralType{`string`}}},
                                     constraints = maps.empty}),
                                 (
                                   Name{"test.IntList"},
                                   TypeScheme{
                                     variables = [],
                                     body = Type{
-                                      `union` = [
-                                        FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                      union = [
+                                        FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                         FieldType{
                                           name = Name{"cons"},
-                                          `type` = Type{
+                                          type = Type{
                                             pair = PairType{
                                               first = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                               second = Type{variable = Name{"test.IntList"}}}}}]},
@@ -2894,11 +2813,11 @@ term allTests =
                                   TypeScheme{
                                     variables = [],
                                     body = Type{
-                                      `union` = [
-                                        FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                      union = [
+                                        FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                         FieldType{
                                           name = Name{"cons"},
-                                          `type` = Type{
+                                          type = Type{
                                             pair = PairType{
                                               first = Type{
                                                 function = FunctionType{
@@ -2935,7 +2854,7 @@ term allTests =
                                 classes = sets.singleton
                                     TypeClassConstraint{
                                       simple = Name{"ordering"}}})))),
-                expected = λ`_`."t0,t1"}},
+                expected = λ_. "t0,t1"}},
             description = none,
             tags = [],
             provisions = []},
@@ -2943,7 +2862,7 @@ term allTests =
             name = "numeric propagates to a variable",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.strings.join
+                actual = λ_. strings.join
                       ","
                       (lists.map
                         Name[]
@@ -2956,45 +2875,42 @@ term allTests =
                                   TypeScheme{
                                     variables = [],
                                     body = Type{
-                                      `record` = [
-                                        FieldType{name = Name{"x"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
-                                        FieldType{name = Name{"y"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                      record = [
+                                        FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                        FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
                                     constraints = maps.empty}),
                                 (
                                   Name{"test.WithFunction"},
                                   TypeScheme{
                                     variables = [],
                                     body = Type{
-                                      `record` = [
+                                      record = [
                                         FieldType{
                                           name = Name{"f"},
-                                          `type` = Type{
+                                          type = Type{
                                             function = FunctionType{
                                               domain = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
-                                              codomain = Type{
-                                                literal = LiteralType{
-                                                  integer = IntegerType{
-                                                    `int32`}}}}}}]},
+                                              codomain = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}}]},
                                     constraints = maps.empty}),
                                 (
                                   Name{"test.Box"},
-                                  TypeScheme{variables = [Name{"a"}], body = Type{`wrap` = Type{variable = Name{"a"}}}, constraints = maps.empty}),
+                                  TypeScheme{variables = [Name{"a"}], body = Type{wrap = Type{variable = Name{"a"}}}, constraints = maps.empty}),
                                 (
                                   Name{"test.Tagged"},
                                   TypeScheme{
                                     variables = [Name{"a"}],
-                                    body = Type{`wrap` = Type{literal = LiteralType{`string`}}},
+                                    body = Type{wrap = Type{literal = LiteralType{`string`}}},
                                     constraints = maps.empty}),
                                 (
                                   Name{"test.IntList"},
                                   TypeScheme{
                                     variables = [],
                                     body = Type{
-                                      `union` = [
-                                        FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                      union = [
+                                        FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                         FieldType{
                                           name = Name{"cons"},
-                                          `type` = Type{
+                                          type = Type{
                                             pair = PairType{
                                               first = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                               second = Type{variable = Name{"test.IntList"}}}}}]},
@@ -3004,11 +2920,11 @@ term allTests =
                                   TypeScheme{
                                     variables = [],
                                     body = Type{
-                                      `union` = [
-                                        FieldType{name = Name{"nil"}, `type` = Type{`unit`}},
+                                      union = [
+                                        FieldType{name = Name{"nil"}, type = Type{`unit`}},
                                         FieldType{
                                           name = Name{"cons"},
-                                          `type` = Type{
+                                          type = Type{
                                             pair = PairType{
                                               first = Type{
                                                 function = FunctionType{
@@ -3030,8 +2946,8 @@ term allTests =
                                 classes = sets.singleton
                                     TypeClassConstraint{
                                       simple = Name{"numeric"}}})))),
-                expected = λ`_`."t1"}},
+                expected = λ_. "t1"}},
             description = none,
             tags = [],
             provisions = []}]}],
-    `cases` = []}
+    cases = []}

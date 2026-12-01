@@ -18,14 +18,14 @@ term allTests =
         name = "structuralEquivalence",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "equal integers",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -39,15 +39,15 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 5:int32}}}}},
+                                      int32 = 5:int32}}}}},
                             argument = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 5:int32}}}}}),
-                expected = λ`_`.`term`
+                                  int32 = 5:int32}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = true}}}},
+                          boolean = true}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.structuralEquivalence"}]},
@@ -55,9 +55,9 @@ term allTests =
             name = "unequal integers",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -71,15 +71,15 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 5:int32}}}}},
+                                      int32 = 5:int32}}}}},
                             argument = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 3:int32}}}}}),
-                expected = λ`_`.`term`
+                                  int32 = 3:int32}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = false}}}},
+                          boolean = false}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.structuralEquivalence"}]}]},
@@ -87,14 +87,14 @@ term allTests =
         name = "decimalScaleSensitive",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "same value, same scale",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -107,14 +107,14 @@ term allTests =
                                   variable = Name{"hydra.core.lib.equality.equal"}},
                                 argument = Term{
                                   literal = Literal{
-                                    `decimal` = 1.1}}}},
+                                    decimal = 1.1}}}},
                             argument = Term{
                               literal = Literal{
-                                `decimal` = 1.1}}}}),
-                expected = λ`_`.`term`
+                                decimal = 1.1}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = true}}}},
+                          boolean = true}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.decimalScaleSensitive"}]},
@@ -122,9 +122,9 @@ term allTests =
             name = "same value, different scale",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -137,14 +137,14 @@ term allTests =
                                   variable = Name{"hydra.core.lib.equality.equal"}},
                                 argument = Term{
                                   literal = Literal{
-                                    `decimal` = 1.1}}}},
+                                    decimal = 1.1}}}},
                             argument = Term{
                               literal = Literal{
-                                `decimal` = 1.10}}}}),
-                expected = λ`_`.`term`
+                                decimal = 1.10}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = false}}}},
+                          boolean = false}}}},
             description = none,
             tags = [Tag{"scaleDistinct"}],
             provisions = [Name{"hydra.core.lib.equality.equal.decimalScaleSensitive"}]},
@@ -152,9 +152,9 @@ term allTests =
             name = "different value, same scale",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -167,14 +167,14 @@ term allTests =
                                   variable = Name{"hydra.core.lib.equality.equal"}},
                                 argument = Term{
                                   literal = Literal{
-                                    `decimal` = 1.1}}}},
+                                    decimal = 1.1}}}},
                             argument = Term{
                               literal = Literal{
-                                `decimal` = 1.2}}}}),
-                expected = λ`_`.`term`
+                                decimal = 1.2}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = false}}}},
+                          boolean = false}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.decimalScaleSensitive"}]}]},
@@ -182,14 +182,14 @@ term allTests =
         name = "collectionContentsCompared",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "non-empty maps with different contents",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -201,15 +201,15 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.equal"}},
                                 argument = Term{
-                                  `map` = {
-                                    Term{literal = Literal{`string` = "k1"}} = Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}}}}}},
+                                  map = {
+                                    Term{literal = Literal{string = "k1"}} = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}}},
                             argument = Term{
-                              `map` = {
-                                Term{literal = Literal{`string` = "k1"}} = Term{literal = Literal{integer = IntegerValue{`int32` = 99:int32}}}}}}}),
-                expected = λ`_`.`term`
+                              map = {
+                                Term{literal = Literal{string = "k1"}} = Term{literal = Literal{integer = IntegerValue{int32 = 99:int32}}}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = false}}}},
+                          boolean = false}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.collectionContentsCompared"}]},
@@ -217,9 +217,9 @@ term allTests =
             name = "non-empty maps with same contents",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -231,15 +231,15 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.equal"}},
                                 argument = Term{
-                                  `map` = {
-                                    Term{literal = Literal{`string` = "k1"}} = Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}}}}}},
+                                  map = {
+                                    Term{literal = Literal{string = "k1"}} = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}}},
                             argument = Term{
-                              `map` = {
-                                Term{literal = Literal{`string` = "k1"}} = Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}}}}}}),
-                expected = λ`_`.`term`
+                              map = {
+                                Term{literal = Literal{string = "k1"}} = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = true}}}},
+                          boolean = true}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.collectionContentsCompared"}]},
@@ -247,9 +247,9 @@ term allTests =
             name = "decimal nested in a map value, different scale",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -261,15 +261,15 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.equal"}},
                                 argument = Term{
-                                  `map` = {
-                                    Term{literal = Literal{`string` = "k"}} = Term{literal = Literal{`decimal` = 1.1}}}}}},
+                                  map = {
+                                    Term{literal = Literal{string = "k"}} = Term{literal = Literal{decimal = 1.1}}}}}},
                             argument = Term{
-                              `map` = {
-                                Term{literal = Literal{`string` = "k"}} = Term{literal = Literal{`decimal` = 1.10}}}}}}),
-                expected = λ`_`.`term`
+                              map = {
+                                Term{literal = Literal{string = "k"}} = Term{literal = Literal{decimal = 1.10}}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = false}}}},
+                          boolean = false}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.collectionContentsCompared"}]},
@@ -277,9 +277,9 @@ term allTests =
             name = "decimal nested in a map value, same scale",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -291,15 +291,15 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.equal"}},
                                 argument = Term{
-                                  `map` = {
-                                    Term{literal = Literal{`string` = "k"}} = Term{literal = Literal{`decimal` = 1.1}}}}}},
+                                  map = {
+                                    Term{literal = Literal{string = "k"}} = Term{literal = Literal{decimal = 1.1}}}}}},
                             argument = Term{
-                              `map` = {
-                                Term{literal = Literal{`string` = "k"}} = Term{literal = Literal{`decimal` = 1.1}}}}}}),
-                expected = λ`_`.`term`
+                              map = {
+                                Term{literal = Literal{string = "k"}} = Term{literal = Literal{decimal = 1.1}}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = true}}}},
+                          boolean = true}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.collectionContentsCompared"}]}]},
@@ -307,14 +307,14 @@ term allTests =
         name = "ieee754ExtendedFloatSemantics",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "NaN equal to itself",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -328,15 +328,15 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     float = FloatValue{
-                                      `float64` = NaN:float64}}}}},
+                                      float64 = NaN:float64}}}}},
                             argument = Term{
                               literal = Literal{
                                 float = FloatValue{
-                                  `float64` = NaN:float64}}}}}),
-                expected = λ`_`.`term`
+                                  float64 = NaN:float64}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = true}}}},
+                          boolean = true}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.ieee754ExtendedFloatSemantics"}]},
@@ -344,9 +344,9 @@ term allTests =
             name = "negative zero unequal to positive zero",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -360,15 +360,15 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     float = FloatValue{
-                                      `float64` = -0.0:float64}}}}},
+                                      float64 = -0.0:float64}}}}},
                             argument = Term{
                               literal = Literal{
                                 float = FloatValue{
-                                  `float64` = 0.0:float64}}}}}),
-                expected = λ`_`.`term`
+                                  float64 = 0.0:float64}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = false}}}},
+                          boolean = false}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.ieee754ExtendedFloatSemantics"}]},
@@ -376,9 +376,9 @@ term allTests =
             name = "positive zero equal to itself",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -392,15 +392,15 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     float = FloatValue{
-                                      `float64` = 0.0:float64}}}}},
+                                      float64 = 0.0:float64}}}}},
                             argument = Term{
                               literal = Literal{
                                 float = FloatValue{
-                                  `float64` = 0.0:float64}}}}}),
-                expected = λ`_`.`term`
+                                  float64 = 0.0:float64}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = true}}}},
+                          boolean = true}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.ieee754ExtendedFloatSemantics"}]},
@@ -408,9 +408,9 @@ term allTests =
             name = "ordinary equal values",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -424,15 +424,15 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     float = FloatValue{
-                                      `float64` = 1.5:float64}}}}},
+                                      float64 = 1.5:float64}}}}},
                             argument = Term{
                               literal = Literal{
                                 float = FloatValue{
-                                  `float64` = 1.5:float64}}}}}),
-                expected = λ`_`.`term`
+                                  float64 = 1.5:float64}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = true}}}},
+                          boolean = true}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.ieee754ExtendedFloatSemantics"}]},
@@ -440,9 +440,9 @@ term allTests =
             name = "ordinary unequal values",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -456,15 +456,15 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     float = FloatValue{
-                                      `float64` = 1.5:float64}}}}},
+                                      float64 = 1.5:float64}}}}},
                             argument = Term{
                               literal = Literal{
                                 float = FloatValue{
-                                  `float64` = 2.5:float64}}}}}),
-                expected = λ`_`.`term`
+                                  float64 = 2.5:float64}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = false}}}},
+                          boolean = false}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.ieee754ExtendedFloatSemantics"}]}]},
@@ -472,14 +472,14 @@ term allTests =
         name = "structuralEquivalence",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "equal lists",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -491,19 +491,19 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.equal"}},
                                 argument = Term{
-                                  `list` = [
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 3:int32}}}]}}},
+                                  list = [
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}},
                             argument = Term{
-                              `list` = [
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 3:int32}}}]}}}),
-                expected = λ`_`.`term`
+                              list = [
+                                Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                                Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                                Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = true}}}},
+                          boolean = true}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.structuralEquivalence"}]},
@@ -511,9 +511,9 @@ term allTests =
             name = "different elements (lists)",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -525,19 +525,19 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.equal"}},
                                 argument = Term{
-                                  `list` = [
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 3:int32}}}]}}},
+                                  list = [
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}},
                             argument = Term{
-                              `list` = [
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 4:int32}}}]}}}),
-                expected = λ`_`.`term`
+                              list = [
+                                Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                                Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                                Term{literal = Literal{integer = IntegerValue{int32 = 4:int32}}}]}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = false}}}},
+                          boolean = false}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.structuralEquivalence"}]},
@@ -545,9 +545,9 @@ term allTests =
             name = "different length (prefix)",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -559,18 +559,18 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.equal"}},
                                 argument = Term{
-                                  `list` = [
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 3:int32}}}]}}},
+                                  list = [
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}},
                             argument = Term{
-                              `list` = [
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}}]}}}),
-                expected = λ`_`.`term`
+                              list = [
+                                Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                                Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = false}}}},
+                          boolean = false}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.structuralEquivalence"}]},
@@ -578,9 +578,9 @@ term allTests =
             name = "same elements, different order",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -592,19 +592,19 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.equal"}},
                                 argument = Term{
-                                  `list` = [
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 3:int32}}}]}}},
+                                  list = [
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}},
                             argument = Term{
-                              `list` = [
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 3:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}}]}}}),
-                expected = λ`_`.`term`
+                              list = [
+                                Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}},
+                                Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                                Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}]}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = false}}}},
+                          boolean = false}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.structuralEquivalence"}]},
@@ -612,9 +612,9 @@ term allTests =
             name = "nested lists, equal",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -626,23 +626,23 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.equal"}},
                                 argument = Term{
-                                  `list` = [
+                                  list = [
                                     Term{
-                                      `list` = [
-                                        Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                                        Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}}]},
-                                    Term{`list` = [Term{literal = Literal{integer = IntegerValue{`int32` = 3:int32}}}]}]}}},
+                                      list = [
+                                        Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                                        Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]},
+                                    Term{list = [Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}]}}},
                             argument = Term{
-                              `list` = [
+                              list = [
                                 Term{
-                                  `list` = [
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}}]},
-                                Term{`list` = [Term{literal = Literal{integer = IntegerValue{`int32` = 3:int32}}}]}]}}}),
-                expected = λ`_`.`term`
+                                  list = [
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]},
+                                Term{list = [Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}]}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = true}}}},
+                          boolean = true}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.structuralEquivalence"}]},
@@ -650,9 +650,9 @@ term allTests =
             name = "nested lists, unequal",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -664,23 +664,23 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.equal"}},
                                 argument = Term{
-                                  `list` = [
+                                  list = [
                                     Term{
-                                      `list` = [
-                                        Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                                        Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}}]},
-                                    Term{`list` = [Term{literal = Literal{integer = IntegerValue{`int32` = 3:int32}}}]}]}}},
+                                      list = [
+                                        Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                                        Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]},
+                                    Term{list = [Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}]}}},
                             argument = Term{
-                              `list` = [
+                              list = [
                                 Term{
-                                  `list` = [
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}}]},
-                                Term{`list` = [Term{literal = Literal{integer = IntegerValue{`int32` = 4:int32}}}]}]}}}),
-                expected = λ`_`.`term`
+                                  list = [
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]},
+                                Term{list = [Term{literal = Literal{integer = IntegerValue{int32 = 4:int32}}}]}]}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = false}}}},
+                          boolean = false}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.structuralEquivalence"}]}]},
@@ -688,14 +688,14 @@ term allTests =
         name = "structuralEquivalence",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "equal sets, same construction order",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -707,19 +707,19 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.equal"}},
                                 argument = Term{
-                                  `set` = {
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 3:int32}}}}}}},
+                                  set = {
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}}}}},
                             argument = Term{
-                              `set` = {
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 3:int32}}}}}}}),
-                expected = λ`_`.`term`
+                              set = {
+                                Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                                Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                                Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = true}}}},
+                          boolean = true}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.structuralEquivalence"}]},
@@ -727,9 +727,9 @@ term allTests =
             name = "equal sets, different construction order",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -741,19 +741,19 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.equal"}},
                                 argument = Term{
-                                  `set` = {
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 3:int32}}}}}}},
+                                  set = {
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}}}}},
                             argument = Term{
-                              `set` = {
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 3:int32}}}}}}}),
-                expected = λ`_`.`term`
+                              set = {
+                                Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                                Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                                Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = true}}}},
+                          boolean = true}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.structuralEquivalence"}]},
@@ -761,9 +761,9 @@ term allTests =
             name = "different elements (sets)",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -775,19 +775,19 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.equal"}},
                                 argument = Term{
-                                  `set` = {
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 3:int32}}}}}}},
+                                  set = {
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}}}}},
                             argument = Term{
-                              `set` = {
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 4:int32}}}}}}}),
-                expected = λ`_`.`term`
+                              set = {
+                                Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                                Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                                Term{literal = Literal{integer = IntegerValue{int32 = 4:int32}}}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = false}}}},
+                          boolean = false}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.structuralEquivalence"}]},
@@ -795,9 +795,9 @@ term allTests =
             name = "subset, not equal",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -809,18 +809,18 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.equal"}},
                                 argument = Term{
-                                  `set` = {
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 3:int32}}}}}}},
+                                  set = {
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}}}}},
                             argument = Term{
-                              `set` = {
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}}}}}}),
-                expected = λ`_`.`term`
+                              set = {
+                                Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                                Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = false}}}},
+                          boolean = false}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.structuralEquivalence"}]}]},
@@ -828,14 +828,14 @@ term allTests =
         name = "structuralEquivalence",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "equal maps, same insertion order",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -847,17 +847,17 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.equal"}},
                                 argument = Term{
-                                  `map` = {
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{`int32` = 10:int32}}},
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{`int32` = 20:int32}}}}}}},
+                                  map = {
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}},
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 20:int32}}}}}}},
                             argument = Term{
-                              `map` = {
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{`int32` = 10:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{`int32` = 20:int32}}}}}}}),
-                expected = λ`_`.`term`
+                              map = {
+                                Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}},
+                                Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 20:int32}}}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = true}}}},
+                          boolean = true}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.structuralEquivalence"}]},
@@ -865,9 +865,9 @@ term allTests =
             name = "equal maps, different insertion order",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -879,17 +879,17 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.equal"}},
                                 argument = Term{
-                                  `map` = {
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{`int32` = 10:int32}}},
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{`int32` = 20:int32}}}}}}},
+                                  map = {
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}},
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 20:int32}}}}}}},
                             argument = Term{
-                              `map` = {
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{`int32` = 10:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{`int32` = 20:int32}}}}}}}),
-                expected = λ`_`.`term`
+                              map = {
+                                Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}},
+                                Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 20:int32}}}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = true}}}},
+                          boolean = true}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.structuralEquivalence"}]},
@@ -897,9 +897,9 @@ term allTests =
             name = "missing key",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -911,16 +911,16 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.equal"}},
                                 argument = Term{
-                                  `map` = {
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{`int32` = 10:int32}}}}}}},
+                                  map = {
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}}}}}},
                             argument = Term{
-                              `map` = {
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{`int32` = 10:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{`int32` = 20:int32}}}}}}}),
-                expected = λ`_`.`term`
+                              map = {
+                                Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}},
+                                Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 20:int32}}}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = false}}}},
+                          boolean = false}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.structuralEquivalence"}]},
@@ -928,9 +928,9 @@ term allTests =
             name = "value mismatch",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -942,17 +942,17 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.equal"}},
                                 argument = Term{
-                                  `map` = {
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{`int32` = 10:int32}}},
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{`int32` = 20:int32}}}}}}},
+                                  map = {
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}},
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 20:int32}}}}}}},
                             argument = Term{
-                              `map` = {
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{`int32` = 10:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{`int32` = 21:int32}}}}}}}),
-                expected = λ`_`.`term`
+                              map = {
+                                Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}},
+                                Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 21:int32}}}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = false}}}},
+                          boolean = false}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.structuralEquivalence"}]},
@@ -960,9 +960,9 @@ term allTests =
             name = "nested map value, equal",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -974,19 +974,19 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.equal"}},
                                 argument = Term{
-                                  `map` = {
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}} = Term{
-                                      `map` = {
-                                        Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{`int32` = 20:int32}}}}}}}}},
+                                  map = {
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{
+                                      map = {
+                                        Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 20:int32}}}}}}}}},
                             argument = Term{
-                              `map` = {
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}} = Term{
-                                  `map` = {
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{`int32` = 20:int32}}}}}}}}}),
-                expected = λ`_`.`term`
+                              map = {
+                                Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{
+                                  map = {
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 20:int32}}}}}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = true}}}},
+                          boolean = true}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.structuralEquivalence"}]},
@@ -994,9 +994,9 @@ term allTests =
             name = "nested map value, unequal",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -1008,19 +1008,19 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.equal"}},
                                 argument = Term{
-                                  `map` = {
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}} = Term{
-                                      `map` = {
-                                        Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{`int32` = 20:int32}}}}}}}}},
+                                  map = {
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{
+                                      map = {
+                                        Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 20:int32}}}}}}}}},
                             argument = Term{
-                              `map` = {
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}} = Term{
-                                  `map` = {
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{`int32` = 21:int32}}}}}}}}}),
-                expected = λ`_`.`term`
+                              map = {
+                                Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{
+                                  map = {
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 21:int32}}}}}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = false}}}},
+                          boolean = false}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.structuralEquivalence"}]}]},
@@ -1028,14 +1028,14 @@ term allTests =
         name = "negatesEqual",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "equal integers",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -1049,15 +1049,15 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 5:int32}}}}},
+                                      int32 = 5:int32}}}}},
                             argument = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 5:int32}}}}}),
-                expected = λ`_`.`term`
+                                  int32 = 5:int32}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = false}}}},
+                          boolean = false}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.notEqual.negatesEqual"}]},
@@ -1065,9 +1065,9 @@ term allTests =
             name = "unequal integers",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -1081,15 +1081,15 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 5:int32}}}}},
+                                      int32 = 5:int32}}}}},
                             argument = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 3:int32}}}}}),
-                expected = λ`_`.`term`
+                                  int32 = 3:int32}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = true}}}},
+                          boolean = true}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.notEqual.negatesEqual"}]},
@@ -1097,9 +1097,9 @@ term allTests =
             name = "equal strings",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -1112,14 +1112,14 @@ term allTests =
                                   variable = Name{"hydra.core.lib.equality.notEqual"}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "a"}}}},
+                                    string = "a"}}}},
                             argument = Term{
                               literal = Literal{
-                                `string` = "a"}}}}),
-                expected = λ`_`.`term`
+                                string = "a"}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = false}}}},
+                          boolean = false}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.notEqual.negatesEqual"}]},
@@ -1127,9 +1127,9 @@ term allTests =
             name = "unequal strings",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -1142,14 +1142,14 @@ term allTests =
                                   variable = Name{"hydra.core.lib.equality.notEqual"}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "a"}}}},
+                                    string = "a"}}}},
                             argument = Term{
                               literal = Literal{
-                                `string` = "b"}}}}),
-                expected = λ`_`.`term`
+                                string = "b"}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = true}}}},
+                          boolean = true}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.notEqual.negatesEqual"}]},
@@ -1157,9 +1157,9 @@ term allTests =
             name = "equal floats",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -1173,15 +1173,15 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     float = FloatValue{
-                                      `float64` = 1.5:float64}}}}},
+                                      float64 = 1.5:float64}}}}},
                             argument = Term{
                               literal = Literal{
                                 float = FloatValue{
-                                  `float64` = 1.5:float64}}}}}),
-                expected = λ`_`.`term`
+                                  float64 = 1.5:float64}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = false}}}},
+                          boolean = false}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.notEqual.negatesEqual"}]},
@@ -1189,9 +1189,9 @@ term allTests =
             name = "unequal floats",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -1205,15 +1205,15 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     float = FloatValue{
-                                      `float64` = 1.5:float64}}}}},
+                                      float64 = 1.5:float64}}}}},
                             argument = Term{
                               literal = Literal{
                                 float = FloatValue{
-                                  `float64` = 2.5:float64}}}}}),
-                expected = λ`_`.`term`
+                                  float64 = 2.5:float64}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = true}}}},
+                          boolean = true}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.notEqual.negatesEqual"}]}]},
@@ -1221,14 +1221,14 @@ term allTests =
         name = "negatesEqualOnCollections",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "equal lists",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -1240,19 +1240,19 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.notEqual"}},
                                 argument = Term{
-                                  `list` = [
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 3:int32}}}]}}},
+                                  list = [
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}},
                             argument = Term{
-                              `list` = [
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 3:int32}}}]}}}),
-                expected = λ`_`.`term`
+                              list = [
+                                Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                                Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                                Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = false}}}},
+                          boolean = false}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.notEqual.negatesEqualOnCollections"}]},
@@ -1260,9 +1260,9 @@ term allTests =
             name = "unequal lists (order)",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -1274,19 +1274,19 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.notEqual"}},
                                 argument = Term{
-                                  `list` = [
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 3:int32}}}]}}},
+                                  list = [
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}},
                             argument = Term{
-                              `list` = [
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 3:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}}]}}}),
-                expected = λ`_`.`term`
+                              list = [
+                                Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}},
+                                Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                                Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}]}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = true}}}},
+                          boolean = true}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.notEqual.negatesEqualOnCollections"}]},
@@ -1294,9 +1294,9 @@ term allTests =
             name = "equal sets, different order",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -1308,19 +1308,19 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.notEqual"}},
                                 argument = Term{
-                                  `set` = {
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 3:int32}}}}}}},
+                                  set = {
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}}}}},
                             argument = Term{
-                              `set` = {
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 3:int32}}}}}}}),
-                expected = λ`_`.`term`
+                              set = {
+                                Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                                Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                                Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = false}}}},
+                          boolean = false}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.notEqual.negatesEqualOnCollections"}]},
@@ -1328,9 +1328,9 @@ term allTests =
             name = "unequal sets",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -1342,19 +1342,19 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.notEqual"}},
                                 argument = Term{
-                                  `set` = {
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 3:int32}}}}}}},
+                                  set = {
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}}}}},
                             argument = Term{
-                              `set` = {
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 4:int32}}}}}}}),
-                expected = λ`_`.`term`
+                              set = {
+                                Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                                Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                                Term{literal = Literal{integer = IntegerValue{int32 = 4:int32}}}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = true}}}},
+                          boolean = true}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.notEqual.negatesEqualOnCollections"}]},
@@ -1362,9 +1362,9 @@ term allTests =
             name = "equal maps, different insertion order",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -1376,17 +1376,17 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.notEqual"}},
                                 argument = Term{
-                                  `map` = {
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{`int32` = 10:int32}}},
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{`int32` = 20:int32}}}}}}},
+                                  map = {
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}},
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 20:int32}}}}}}},
                             argument = Term{
-                              `map` = {
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{`int32` = 10:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{`int32` = 20:int32}}}}}}}),
-                expected = λ`_`.`term`
+                              map = {
+                                Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}},
+                                Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 20:int32}}}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = false}}}},
+                          boolean = false}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.notEqual.negatesEqualOnCollections"}]},
@@ -1394,9 +1394,9 @@ term allTests =
             name = "unequal maps",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -1408,17 +1408,17 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.notEqual"}},
                                 argument = Term{
-                                  `map` = {
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{`int32` = 10:int32}}}}}}},
+                                  map = {
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}}}}}},
                             argument = Term{
-                              `map` = {
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{`int32` = 10:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{`int32` = 20:int32}}}}}}}),
-                expected = λ`_`.`term`
+                              map = {
+                                Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}},
+                                Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 20:int32}}}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = true}}}},
+                          boolean = true}}}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.notEqual.negatesEqualOnCollections"}]}]}],
-    `cases` = []}
+    cases = []}

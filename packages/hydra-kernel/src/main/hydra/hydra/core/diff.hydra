@@ -8,7 +8,7 @@ type Edit = forall a, s. union{
   retain: unit,
 
   ## Set this position to the given value (upsert: prior presence is irrelevant)
-  `set`: a,
+  set: a,
 
   ## Remove this position (valid only at a removable position, e.g. a record field or collection element)
   delete: unit,
@@ -32,7 +32,7 @@ type Hole = forall t, s. record{
   path: list<s>,
 
   ## The 'type' a fill must produce at this hole
-  `type`: t}
+  type: t}
 
 ## A value supplied for a residual (deferred) hole, identified by its path (engine-internal)
 type HoleFiller = forall v, s. record{
@@ -98,7 +98,7 @@ type Mistyped = forall t, v. record{
   value: v,
 
   ## The type the value did not inhabit
-  `type`: t}
+  type: t}
 
 ## A hole located within a named type of a schema. A type with several holes yields several SchemaHoles sharing a typeName.
 type SchemaHole = forall n, t, s. record{

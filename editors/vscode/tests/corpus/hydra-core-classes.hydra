@@ -16,16 +16,12 @@ import hydra.core.typing
 ## Check whether a type is an instance of a constraint class, by the class's short name, resolving nominal types through the given schema.
 term classIsSatisfiedByType =
   λschema, className, typ.
-    let isIntegerLiteral := cases(Type){
-        literal = λlt.cases(LiteralType){integer = λ`_`.true, `_` = false}
-              lt,
-        `_` = false}
-        (deannotateType typ) in
-    let isFloatLiteral := cases(Type){
-        literal = λlt.cases(LiteralType){float = λ`_`.true, `_` = false}
-              lt,
-        `_` = false}
-        (deannotateType typ) in
+    let isIntegerLiteral := case Type (deannotateType typ) {
+        literal lt = case LiteralType lt {integer _ = true, _ = false},
+        _ = false} in
+    let isFloatLiteral := case Type (deannotateType typ) {
+        literal lt = case LiteralType lt {float _ = true, _ = false},
+        _ = false} in
     ifElse
       (equal className Name{"equality"})
       (isComparableType schema typ)
@@ -54,92 +50,79 @@ term integral =
 term isComparableType =
   λschema, typ.
     let go := λvisited, env, args, t.
-        let goAll := λvisited2, ts.lists.foldl
-              (λacc, t2.ifElse
+        let goAll := λvisited2, ts. lists.foldl
+              (λacc, t2. ifElse
                   (first acc)
                   (go (second acc) env [] t2)
                   acc)
               (true, visited2)
               ts in
-        let allArgs := lists.foldl (λb1, b2.and b1 b2) true args in
-        cases(Type){
-          application = λat.
-              let argResult := go
-                  visited
-                  env
-                  []
-                  (ApplicationType[argument] at)
-              in go
-                (second argResult)
-                env
-                (lists.cons (first argResult) args)
-                (ApplicationType[function] at),
-          `effect` = λ`_`.(false, visited),
-          `either` = λet.goAll
+        let allArgs := lists.foldl (λb1, b2. and b1 b2) true args in
+        case Type (deannotateType t) {
+          application at = let argResult := go
                 visited
-                [EitherType[`left`] et, EitherType[`right`] et],
-          `forall` = λft.match
-                (lists.uncons args)
-                (go
+                env
+                []
+                (ApplicationType[argument] at)
+            in go
+              (second argResult)
+              env
+              (lists.cons (first argResult) args)
+              (ApplicationType[function] at),
+          effect _ = (false, visited),
+          either et = goAll
+              visited
+              [EitherType[left] et, EitherType[right] et],
+          forall ft = match
+              (lists.uncons args)
+              (go
+                visited
+                (maps.insert (ForallType[parameter] ft) true env)
+                []
+                (ForallType[body] ft))
+              (λargsUc. go
                   visited
                   (maps.insert
                     (ForallType[parameter] ft)
-                    true
+                    (first argsUc)
                     env)
-                  []
-                  (ForallType[body] ft))
-                (λargsUc.go
-                    visited
-                    (maps.insert
-                      (ForallType[parameter] ft)
-                      (first argsUc)
-                      env)
-                    (second argsUc)
-                    (ForallType[body] ft)),
-          function = λ`_`.(false, visited),
-          `list` = λlt.goAll visited [lt],
-          `map` = λmt.goAll
-                visited
-                [MapType[keys] mt, MapType[values] mt],
-          `optional` = λot.goAll visited [ot],
-          pair = λpt.goAll
-                visited
-                [PairType[first] pt, PairType[second] pt],
-          `record` = λfields.goAll
-                visited
-                (lists.map FieldType[`type`] fields),
-          `set` = λst.goAll visited [st],
-          `union` = λfields.goAll
-                visited
-                (lists.map FieldType[`type`] fields),
-          variable = λv.match
-                (maps.lookup v env)
-                (match
-                  (maps.lookup v schema)
-                  (allArgs, visited)
-                  (λts.
-                    let params := TypeScheme[variables] ts in
-                    let key := Name{strings.concat
-                      (lists.cons
-                        (Name[] v)
-                        (lists.map (λb.ifElse b "+" "-") args))} in
-                    ifElse
-                      (sets.member key visited)
-                      (true, visited)
-                      (go
-                        (sets.insert key visited)
-                        (maps.fromList
-                          (lists.zip
-                            params
-                            (lists.concat2
-                              args
-                              (lists.replicate (lists.length params) true))))
-                        (lists.drop (lists.length params) args)
-                        (TypeScheme[body] ts))))
-                (λb.(and b allArgs, visited)),
-          `wrap` = λwt.goAll visited [wt],
-          `_` = (true, visited)}
-          (deannotateType t)
+                  (second argsUc)
+                  (ForallType[body] ft)),
+          function _ = (false, visited),
+          list lt = goAll visited [lt],
+          map mt = goAll visited [MapType[keys] mt, MapType[values] mt],
+          optional ot = goAll visited [ot],
+          pair pt = goAll visited [PairType[first] pt, PairType[second] pt],
+          record fields = goAll visited (lists.map FieldType[type] fields),
+          set st = goAll visited [st],
+          union fields = goAll visited (lists.map FieldType[type] fields),
+          variable v = match
+              (maps.lookup v env)
+              (match
+                (maps.lookup v schema)
+                (allArgs, visited)
+                (λts.
+                  let params := TypeScheme[variables] ts in
+                  let key := Name{strings.concat
+                    (lists.cons
+                      (Name[] v)
+                      (lists.map (λb. ifElse b "+" "-") args))} in
+                  ifElse
+                    (sets.member key visited)
+                    (true, visited)
+                    (go
+                      (sets.insert key visited)
+                      (maps.fromList
+                        (lists.zip
+                          params
+                          (lists.concat2
+                            args
+                            (lists.replicate (lists.length params) true))))
+                      (lists.drop (lists.length params) args)
+                      (TypeScheme[body] ts))))
+              (λb. (and b allArgs, visited)),
+          wrap wt = goAll visited [wt],
+          _ = (true, visited)}
     in first (go sets.empty maps.empty [] typ)
 
 ## The numeric type class: instances support arithmetic (addition, subtraction, multiplication, negation).

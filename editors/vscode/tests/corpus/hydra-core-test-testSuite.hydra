@@ -101,4 +101,4 @@ term allTests =
       unification.allTests,
       validate.all.allTests,
       variables.allTests],
-    `cases` = []}
+    cases = []}

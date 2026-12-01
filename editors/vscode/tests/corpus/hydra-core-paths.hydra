@@ -13,7 +13,7 @@ type LambdaVariableReference = record{
   boundByNode: TermNodeId,
 
   ## The type of the variable
-  `type`: Type}
+  type: Type}
 
 ## A reference to a let-bound variable: the node introducing it is the bound term
 type LetVariableReference = record{
@@ -25,7 +25,7 @@ type LetVariableReference = record{
   bindingNode: TermNodeId,
 
   ## The type of the variable
-  `type`: Type}
+  type: Type}
 
 ## A reference to a named type of the schema (analogous to a let-bound variable)
 type NominalTypeReference = record{
@@ -40,7 +40,7 @@ type PrimitiveReference = record{
   name: Name,
 
   ## The type of the primitive
-  `type`: Type}
+  type: Type}
 
 ## An outgoing link to an immediate subterm, carried inline as a child node
 type SubtermLink = record{
@@ -259,10 +259,10 @@ type TermLink = union{
 type TermNode = record{
 
   ## The subterm as written
-  `term`: Term,
+  term: Term,
 
   ## The subterm's type (a binding's forall type at roots), via hydra.core.checking
-  `type`: Type,
+  type: Type,
 
   ## The outgoing links of the node
   links: list<TermLink>}
@@ -283,10 +283,10 @@ type TermReference = union{
   lambda: LambdaVariableReference,
 
   ## A reference to a let-bound variable
-  `let`: LetVariableReference,
+  let: LetVariableReference,
 
   ## A reference to a primitive function
-  `primitive`: PrimitiveReference}
+  primitive: PrimitiveReference}
 
 ## An outgoing link to a variable or primitive occurrence
 type TermReferenceLink = record{
@@ -331,7 +331,7 @@ type TypeLink = union{
 type TypeNode = record{
 
   ## The subtype as written (needed for linkless leaves: literal types, unit, void)
-  `type`: Type,
+  type: Type,
 
   ## The outgoing links of the node
   links: list<TypeLink>}

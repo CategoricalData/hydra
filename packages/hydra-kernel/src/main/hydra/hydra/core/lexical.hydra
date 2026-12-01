@@ -26,24 +26,24 @@ import hydra.core.typing
 term buildGraph =
   λelements, environment, primitives.
     let elementTerms := maps.fromList
-        (lists.map (λb.(Binding[name] b, Binding[`term`] b)) elements) in
+        (lists.map (λb. (Binding[name] b, Binding[term] b)) elements) in
     let letTerms := maps.fromList
         (optionals.mapOptional
-          (λkv.optionals.map (λt.(first kv, t)) (second kv))
+          (λkv. optionals.map (λt. (first kv, t)) (second kv))
           (maps.toList environment)) in
     let mergedTerms := maps.union elementTerms letTerms in
     let filteredTerms := maps.filterWithKey
-        (λk, `_v`.not (maps.member k primitives))
+        (λk, `_v`. not (maps.member k primitives))
         mergedTerms in
     let elementTypes := maps.fromList
         (optionals.givens
           (lists.map
-            (λb.optionals.map
-                (λts.(Binding[name] b, ts))
+            (λb. optionals.map
+                (λts. (Binding[name] b, ts))
                 (Binding[typeScheme] b))
             elements)) in
     let filteredTypes := maps.filterWithKey
-        (λk, `_v`.not (maps.member k primitives))
+        (λk, `_v`. not (maps.member k primitives))
         elementTypes in
     Graph{
       boundTerms = filteredTerms,
@@ -51,7 +51,7 @@ term buildGraph =
       classConstraints = maps.empty,
       lambdaVariables = sets.fromList
           (maps.keys
-            (maps.filter (λmt.optionals.isNone mt) environment)),
+            (maps.filter (λmt. optionals.isNone mt) environment)),
       metadata = maps.empty,
       primitives = primitives,
       schemaTypes = maps.empty,
@@ -71,26 +71,22 @@ term chooseUniqueName =
 ## Resolve a schema type through a chain of zero or more typedefs
 term dereferenceSchemaType =
   λname, types.
-    let forType := λt.cases(Type){
-          annotated = λat.forType (AnnotatedType[body] at),
-          `forall` = λft.optionals.map
-                (λts.TypeScheme{
-                    variables = lists.cons
-                        (ForallType[parameter] ft)
-                        (TypeScheme[variables] ts),
-                    body = TypeScheme[body] ts,
-                    constraints = TypeScheme[constraints] ts})
-                (forType (ForallType[body] ft)),
-          variable = λv.dereferenceSchemaType v types,
-          `_` = given(TypeScheme{
-              variables = [],
-              body = t,
-              constraints = maps.empty})}
-          t
+    let forType := λt. case Type t {
+          annotated at = forType (AnnotatedType[body] at),
+          forall ft = optionals.map
+              (λts. TypeScheme{
+                  variables = lists.cons
+                      (ForallType[parameter] ft)
+                      (TypeScheme[variables] ts),
+                  body = TypeScheme[body] ts,
+                  constraints = TypeScheme[constraints] ts})
+              (forType (ForallType[body] ft)),
+          variable v = dereferenceSchemaType v types,
+          _ = given(TypeScheme{variables = [], body = t, constraints = maps.empty})}
     in optionals.bind
       (maps.lookup name types)
-      (λts.optionals.map
-          (λts2.TypeScheme{
+      (λts. optionals.map
+          (λts2. TypeScheme{
               variables = lists.concat2 (TypeScheme[variables] ts) (TypeScheme[variables] ts2),
               body = TypeScheme[body] ts2,
               constraints = TypeScheme[constraints] ts2})
@@ -98,10 +94,10 @@ term dereferenceSchemaType =
 
 ## Look up a binding by name in a graph, returning Either an error or the binding
 term dereferenceVariable =
-  λgraph, name.optionals.match
+  λgraph, name. optionals.match
       (lookupBinding graph name)
       left(Error{resolution = ResolutionError{noSuchBinding = NoSuchBindingError{name = name}}})
-      (λ`right_`.right(`right_`))
+      (λ`right_`. right(`right_`))
 
 ## Create a graph from a parent graph, schema types, and list of element bindings
 term elementsToGraph =
@@ -137,186 +133,174 @@ term emptyInferenceContext = InferenceContext{freshTypeVariableCount = 0:int32, 
 term fieldsOf =
   λt.
     let stripped := deannotateType t
-    in cases(Type){
-      `forall` = λforallType.fieldsOf (ForallType[body] forallType),
-      `record` = λrt.rt,
-      `union` = λrt.rt,
-      `_` = []}
-      stripped
+    in case Type stripped {forall forallType = fieldsOf (ForallType[body] forallType), record rt = rt, union rt = rt, _ = []}
 
 ## Look up a field by name in a record's field map and decode its value, failing if the field is missing
 term getField =
-  λm, fname, decode.optionals.match
+  λm, fname, decode. optionals.match
       (maps.lookup fname m)
       left(Error{resolution = ResolutionError{noMatchingField = NoMatchingFieldError{fieldName = fname}}})
       decode
 
 ## Reconstruct a list of Bindings from a Graph's boundTerms and boundTypes
 term graphToBindings =
-  λg.lists.map
+  λg. lists.map
       (λp.
         let name := first p in
         let `term` := second p in
-        Binding{name = name, `term` = `term`, typeScheme = maps.lookup name (Graph[boundTypes] g)})
+        Binding{name = name, term = `term`, typeScheme = maps.lookup name (Graph[boundTypes] g)})
       (maps.toList (Graph[boundTerms] g))
 
 ## Build a graph with primitives assembled from built-in and user-provided lists. User-provided primitives shadow built-in ones.
 term graphWithPrimitives =
   λbuiltIn, userProvided.
-    let toMap := λps.maps.fromList
-          (lists.map (λp.(PrimitiveDefinition[name] (Primitive[definition] p), p)) ps) in
+    let toMap := λps. maps.fromList
+          (lists.map (λp. (PrimitiveDefinition[name] (Primitive[definition] p), p)) ps) in
     let prims := maps.union (toMap userProvided) (toMap builtIn) in
     buildGraph [] maps.empty prims
 
 ## Look up a binding in a graph by name
 term lookupBinding =
-  λgraph, name.optionals.map
-      (λ`term`.Binding{
+  λgraph, name. optionals.map
+      (λ`term`. Binding{
           name = name,
-          `term` = `term`,
+          term = `term`,
           typeScheme = maps.lookup name (Graph[boundTypes] graph)})
       (maps.lookup name (Graph[boundTerms] graph))
 
 ## Look up a primitive function in a graph by name
-term lookupPrimitive = λgraph, name.maps.lookup name (Graph[primitives] graph)
+term lookupPrimitive = λgraph, name. maps.lookup name (Graph[primitives] graph)
 
 ## Look up a term by name in a graph
-term lookupTerm = λgraph, name.maps.lookup name (Graph[boundTerms] graph)
+term lookupTerm = λgraph, name. maps.lookup name (Graph[boundTerms] graph)
 
 ## Match a term against an enum type, dispatching on the variant name to a value from the supplied list
 term matchEnum =
-  λgraph, tname, pairs.matchUnion graph tname (lists.map (λpair.matchUnitField (first pair) (second pair)) pairs)
+  λgraph, tname, pairs. matchUnion graph tname (lists.map (λpair. matchUnitField (first pair) (second pair)) pairs)
 
 ## Match a term against a record type and decode its fields, failing if the term is not a record
 term matchRecord =
   λgraph, decode, `term`.
     let stripped := deannotateAndDetypeTerm `term`
-    in cases(Term){
-      `record` = λ`record`.decode
-            (maps.fromList
-              (lists.map
-                (λfield.(Field[name] field, Field[`term`] field))
-                (Record[fields] `record`))),
-      `_` = left(Error{
+    in case Term stripped {
+      record `record` = decode
+          (maps.fromList
+            (lists.map
+              (λfield. (Field[name] field, Field[term] field))
+              (Record[fields] `record`))),
+      _ = left(Error{
           resolution = ResolutionError{
             unexpectedShape = UnexpectedShapeError{
               expected = "record",
               actual = model.term `term`}}})}
-      stripped
 
 ## Match a term against a union type, dispatching on the injected variant to the appropriate decoder. Variable terms are dereferenced through the graph before matching.
 term matchUnion =
   λgraph, tname, pairs, `term`.
     let stripped := deannotateAndDetypeTerm `term` in
     let mapping := maps.fromList pairs in
-    cases(Term){
-      variable = λname.eithers.bind
-            (requireBinding graph name)
-            (λel.matchUnion graph tname pairs (Binding[`term`] el)),
-      `inject` = λinjection.
-          let exp := let fname := Field[name] (Injection[field] injection) in
-            let val := Field[`term`]
-                (Injection[field] injection) in
-            optionals.match
-              (maps.lookup fname mapping)
-              left(Error{
-                resolution = ResolutionError{
-                  noMatchingField = NoMatchingFieldError{
-                    fieldName = fname}}})
-              (λf.f val)
-          in ifElse
-            (equal
-              (Name[] (Injection[typeName] injection))
-              (Name[] tname))
-            exp
+    case Term stripped {
+      variable name = eithers.bind
+          (requireBinding graph name)
+          (λel. matchUnion graph tname pairs (Binding[term] el)),
+      inject injection = let exp := let fname := Field[name] (Injection[field] injection) in
+          let val := Field[term] (Injection[field] injection) in
+          optionals.match
+            (maps.lookup fname mapping)
             left(Error{
               resolution = ResolutionError{
-                unexpectedShape = UnexpectedShapeError{
-                  expected = strings.concat2
-                      "injection for type "
-                      (Name[] tname),
-                  actual = model.term `term`}}}),
-      `_` = left(Error{
+                noMatchingField = NoMatchingFieldError{
+                  fieldName = fname}}})
+            (λf. f val)
+        in ifElse
+          (equal (Name[] (Injection[typeName] injection)) (Name[] tname))
+          exp
+          left(Error{
+            resolution = ResolutionError{
+              unexpectedShape = UnexpectedShapeError{
+                expected = strings.concat2
+                    "injection for type "
+                    (Name[] tname),
+                actual = model.term `term`}}}),
+      _ = left(Error{
           resolution = ResolutionError{
             unexpectedShape = UnexpectedShapeError{
               expected = strings.concat2
                   "injection for type "
                   (Name[] tname),
               actual = model.term stripped}}})}
-      stripped
 
 ## Build a (fieldName, decoder) pair for a unit-valued union variant: the decoder ignores its argument and returns a fixed value
-term matchUnitField = λfname, x.(fname, λignored.right(x))
+term matchUnitField = λfname, x. (fname, λignored. right(x))
 
 ## Look up a binding in a graph by name, failing with a list of available names if it is not found
 term requireBinding =
   λgraph, name.
     let showAll := false in
-    let ellipsis := λstrings.ifElse
+    let ellipsis := λstrings. ifElse
           (and (gt (lists.length strings) 3:int32) (not showAll))
           (lists.concat2 (lists.take 3:int32 strings) ["..."])
           strings in
     let errMsg := strings.concat2
         (strings.concat2
-          (strings.concat2 (strings.concat2 "no such element: " (Name[] name)) ". Available elements: {")
+          (strings.concat2
+            (strings.concat2 "no such element: " (Name[] name))
+            ". Available elements: {")
           (strings.join ", " (ellipsis (lists.map Name[] (maps.keys (Graph[boundTerms] graph))))))
         "}" in
     optionals.match
       (lookupBinding graph name)
       left(Error{resolution = ResolutionError{other = wrap(OtherResolutionError){errMsg}}})
-      (λx.right(x))
+      (λx. right(x))
 
 ## Look up a primitive in a graph by name, failing if it is not registered
 term requirePrimitive =
-  λgraph, name.optionals.match
+  λgraph, name. optionals.match
       (lookupPrimitive graph name)
       left(Error{resolution = ResolutionError{noSuchPrimitive = NoSuchPrimitiveError{name = name}}})
-      (λx.right(x))
+      (λx. right(x))
 
 ## Look up a primitive's type scheme in a graph by name, failing if the primitive is not registered
 term requirePrimitiveType =
   λtx, name.
     let mts := optionals.map
-        (λ`_p`.termSignatureToTypeScheme (PrimitiveDefinition[signature] (Primitive[definition] `_p`)))
+        (λ`_p`. termSignatureToTypeScheme (PrimitiveDefinition[signature] (Primitive[definition] `_p`)))
         (maps.lookup name (Graph[primitives] tx))
     in optionals.match
       mts
       left(Error{resolution = ResolutionError{noSuchPrimitive = NoSuchPrimitiveError{name = name}}})
-      (λts.right(ts))
+      (λts. right(ts))
 
 ## Resolve a name to a term in the graph, following variable references, and fail if the name is not bound
 term requireTerm =
-  λgraph, name.optionals.match
+  λgraph, name. optionals.match
       (resolveTerm graph name)
       left(Error{resolution = ResolutionError{noSuchBinding = NoSuchBindingError{name = name}}})
-      (λx.right(x))
+      (λx. right(x))
 
 ## TODO: distinguish between lambda-bound and let-bound variables
 term resolveTerm =
   λgraph, name.
     let recurse := λ`term`.
         let stripped := deannotateTerm `term`
-        in cases(Term){variable = λ`name'`.resolveTerm graph `name'`, `_` = given(`term`)}
-          stripped
+        in case Term stripped {variable `name'` = resolveTerm graph `name'`, _ = given(`term`)}
     in optionals.match (lookupTerm graph name) none recurse
 
 ## Strip annotations and type lambdas/applications from a term, then follow variable references through the graph until a non-variable term is reached
 term stripAndDereferenceTerm =
   λgraph, `term`.
     let stripped := deannotateAndDetypeTerm `term`
-    in cases(Term){
-      variable = λv.eithers.bind (requireTerm graph v) (λt.stripAndDereferenceTerm graph t),
-      `_` = right(stripped)}
-      stripped
+    in case Term stripped {
+      variable v = eithers.bind (requireTerm graph v) (λt. stripAndDereferenceTerm graph t),
+      _ = right(stripped)}
 
 ## Strip annotations and dereference variables, returning Either an error or the resolved term
 term stripAndDereferenceTermEither =
   λgraph, `term`.
     let stripped := deannotateAndDetypeTerm `term`
-    in cases(Term){
-      variable = λv.eithers.either
-            (λ`left_`.left(`left_`))
-            (λbinding.stripAndDereferenceTermEither graph (Binding[`term`] binding))
-            (dereferenceVariable graph v),
-      `_` = right(stripped)}
-      stripped
+    in case Term stripped {
+      variable v = eithers.either
+          (λ`left_`. left(`left_`))
+          (λbinding. stripAndDereferenceTermEither graph (Binding[term] binding))
+          (dereferenceVariable graph v),
+      _ = right(stripped)}

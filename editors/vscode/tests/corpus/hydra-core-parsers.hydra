@@ -14,102 +14,87 @@ import hydra.core.parsing
 ## Try the first parser; if it fails without consuming input, try the second
 term alt =
   λp1, p2.
-    let parse := λinput.cases(ParseResult){
-          success = λs.ParseResult{success = s},
-          failure = λe.ifElse
-                (equal
-                  (ParseInput[offset] (ParseError[remainder] e))
-                  (ParseInput[offset] input))
-                (Parser[] p2 input)
-                ParseResult{failure = e}}
-          (Parser[] p1 input)
+    let parse := λinput. case ParseResult (Parser[] p1 input) {
+          success s = ParseResult{success = s},
+          failure e = ifElse
+              (equal
+                (ParseInput[offset] (ParseError[remainder] e))
+                (ParseInput[offset] input))
+              (Parser[] p2 input)
+              ParseResult{failure = e}}
     in wrap(Parser){parse}
 
 ## Parse any single character (codepoint)
-term anyChar = satisfy (λ`_`.true)
+term anyChar = satisfy (λ_. true)
 
 ## Apply a parser containing a function to a parser containing a value
 term apply =
   λpf, pa.
-    let parse := λinput.cases(ParseResult){
-          success = λsf.cases(ParseResult){
-                success = λsa.ParseResult{
-                      success = ParseSuccess{
-                        value = ParseSuccess[value]
-                            sf
-                            (ParseSuccess[value] sa),
-                        remainder = ParseSuccess[remainder] sa}},
-                failure = λe.ParseResult{
-                      failure = e}}
-                (Parser[] pa (ParseSuccess[remainder] sf)),
-          failure = λe.ParseResult{failure = e}}
-          (Parser[] pf input)
+    let parse := λinput. case ParseResult (Parser[] pf input) {
+          success sf = case ParseResult (Parser[] pa (ParseSuccess[remainder] sf)) {
+              success sa = ParseResult{
+                success = ParseSuccess{
+                  value = ParseSuccess[value]
+                      sf
+                      (ParseSuccess[value] sa),
+                  remainder = ParseSuccess[remainder] sa}},
+              failure e = ParseResult{failure = e}},
+          failure e = ParseResult{failure = e}}
     in wrap(Parser){parse}
 
 ## Parse something between an opening and closing parser
-term between = λopen, close, p.bind open (λ`_`.bind p (λx.bind close (λ`_`.pure x)))
+term between = λopen, close, p. bind open (λ_. bind p (λx. bind close (λ_. pure x)))
 
 ## Sequence two parsers, passing the result of the first to a function that produces the second
 term bind =
   λpa, f.
-    let parse := λinput.cases(ParseResult){
-          success = λs.Parser[]
-                (f (ParseSuccess[value] s))
-                (ParseSuccess[remainder] s),
-          failure = λe.ParseResult{failure = e}}
-          (Parser[] pa input)
+    let parse := λinput. case ParseResult (Parser[] pa input) {
+          success s = Parser[] (f (ParseSuccess[value] s)) (ParseSuccess[remainder] s),
+          failure e = ParseResult{failure = e}}
     in wrap(Parser){parse}
 
 ## Parse a specific character (codepoint)
-term char = λc.satisfy (λx.equal x c)
+term char = λc. satisfy (λx. equal x c)
 
 ## Try each parser in the list until one succeeds
-term choice = λps.lists.foldl alt (fail "no choice matched") ps
+term choice = λps. lists.foldl alt (fail "no choice matched") ps
 
 ## A parser that succeeds only at the end of input
 term eof =
-  Parser{λinput.ifElse
+  Parser{λinput. ifElse
       (lists.isEmpty (ParseInput[codepoints] input))
       ParseResult{success = ParseSuccess{value, remainder = input}}
       ParseResult{failure = ParseError{message = "expected end of input", remainder = input}}}
 
 ## A parser that always fails with the given error message
-term fail = λmsg.Parser{λinput.ParseResult{failure = ParseError{message = msg, remainder = input}}}
+term fail = λmsg. Parser{λinput. ParseResult{failure = ParseError{message = msg, remainder = input}}}
 
 ## Create a parser that defers construction of another parser until parsing time. This is essential for breaking recursive parser definitions.
-term lazy = λf.Parser{λinput.Parser[] (f unit) input}
+term lazy = λf. Parser{λinput. Parser[] (f unit) input}
 
 ## Parse zero or more occurrences of the given parser
-term many = λp.let parse := λinput.manyLoop p input [] in wrap(Parser){parse}
+term many = λp. let parse := λinput. manyLoop p input [] in wrap(Parser){parse}
 
 ## Repeatedly apply a parser, accumulating results, until it fails
 term manyLoop =
-  λp, input, acc.cases(ParseResult){
-      success = λs.manyLoop
-            p
-            (ParseSuccess[remainder] s)
-            (lists.cons (ParseSuccess[value] s) acc),
-      failure = λ`_`.ParseResult{
-            success = ParseSuccess{
-              value = lists.reverse acc,
-              remainder = input}}}
-      (Parser[] p input)
+  λp, input, acc. case ParseResult (Parser[] p input) {
+      success s = manyLoop p (ParseSuccess[remainder] s) (lists.cons (ParseSuccess[value] s) acc),
+      failure _ = ParseResult{success = ParseSuccess{value = lists.reverse acc, remainder = input}}}
 
 ## Apply a function to the result of a parser
 term map =
   λf, pa.
-    let parse := λinput.cases(ParseResult){
-          success = λs.ParseResult{
-                success = ParseSuccess{
-                  value = f (ParseSuccess[value] s),
-                  remainder = ParseSuccess[remainder] s}},
-          failure = λe.ParseResult{failure = e}}
-          (Parser[] pa input)
+    let parse := λinput. case ParseResult (Parser[] pa input) {
+          success s = ParseResult{
+            success = ParseSuccess{
+              value = f (ParseSuccess[value] s),
+              remainder = ParseSuccess[remainder] s}},
+          failure e = ParseResult{failure = e}}
     in wrap(Parser){parse}
 
 ## Record that a token has just been completed, so that a surrounding 'spanned' parser can end its span here rather than after any trailing whitespace or comments. Consumes no input.
 term markTokenEnd =
-  Parser{λinput.ParseResult{
+  Parser{λinput. ParseResult{
       success = ParseSuccess{
         value,
         remainder = ParseInput{
@@ -118,21 +103,24 @@ term markTokenEnd =
           codepoints = ParseInput[codepoints] input}}}}
 
 ## Optionally parse something, returning Nothing if it fails
-term optional = λp.alt (`map` `given` p) (pure none)
+term optional = λp. alt (`map` `given` p) (pure none)
 
 ## A parser that always succeeds with the given value without consuming input
-term pure = λa.Parser{λinput.ParseResult{success = ParseSuccess{value = a, remainder = input}}}
+term pure = λa. Parser{λinput. ParseResult{success = ParseSuccess{value = a, remainder = input}}}
 
 ## Run a parser on the given input string. The string is converted to a codepoint list once, up front, so that the parser itself can consume characters in constant time.
 term runParser =
-  λp, input.Parser[] p ParseInput{offset = 0:int32, tokenEnd = 0:int32, codepoints = strings.toList input}
+  λp, input. Parser[] p ParseInput{offset = 0:int32, tokenEnd = 0:int32, codepoints = strings.toList input}
 
 ## Parse a character (codepoint) that satisfies the given predicate
 term satisfy =
   λpred.
-    let parse := λinput.match
+    let parse := λinput. match
           (lists.uncons (ParseInput[codepoints] input))
-          ParseResult{failure = ParseError{message = "unexpected end of input", remainder = input}}
+          ParseResult{
+            failure = ParseError{
+              message = "unexpected end of input",
+              remainder = input}}
           (λuc.
             let c := first uc in
             let rest := second uc in
@@ -152,29 +140,25 @@ term satisfy =
     in wrap(Parser){parse}
 
 ## Parse zero or more occurrences separated by a separator
-term sepBy = λp, sep.alt (sepBy1 p sep) (pure [])
+term sepBy = λp, sep. alt (sepBy1 p sep) (pure [])
 
 ## Parse one or more occurrences separated by a separator
-term sepBy1 = λp, sep.bind p (λx.bind (many (bind sep (λ`_`.p))) (λxs.pure (lists.cons x xs)))
+term sepBy1 = λp, sep. bind p (λx. bind (many (bind sep (λ_. p))) (λxs. pure (lists.cons x xs)))
 
 ## Parse one or more occurrences of the given parser
-term some = λp.bind p (λx.bind (many p) (λxs.pure (lists.cons x xs)))
+term some = λp. bind p (λx. bind (many p) (λxs. pure (lists.cons x xs)))
 
 ## Run a parser and pair its result with the source span it consumed. The span starts at the first codepoint the parser consumed and ends at the end of the last token it completed (see markTokenEnd), so trailing whitespace and comments are excluded.
 term spanned =
   λp.
-    let parse := λinput.cases(ParseResult){
-          success = λs.
-              let start := ParseInput[offset] input in
-              let end := max
-                  start
-                  (ParseInput[tokenEnd] (ParseSuccess[remainder] s)) in
-              ParseResult{
-                success = ParseSuccess{
-                  value = (ParseSuccess[value] s, SourceSpan{start = start, end = end}),
-                  remainder = ParseSuccess[remainder] s}},
-          failure = λe.ParseResult{failure = e}}
-          (Parser[] p input)
+    let parse := λinput. case ParseResult (Parser[] p input) {
+          success s = let start := ParseInput[offset] input in
+            let end := max start (ParseInput[tokenEnd] (ParseSuccess[remainder] s)) in
+            ParseResult{
+              success = ParseSuccess{
+                value = (ParseSuccess[value] s, SourceSpan{start = start, end = end}),
+                remainder = ParseSuccess[remainder] s}},
+          failure e = ParseResult{failure = e}}
     in wrap(Parser){parse}
 
 ## Parse a specific string
@@ -195,16 +179,18 @@ term string =
               codepoints = lists.drop
                   strLen
                   (ParseInput[codepoints] input)}}}
-        ParseResult{failure = ParseError{message = strings.concat2 "expected: " str, remainder = input}}}
+        ParseResult{
+          failure = ParseError{
+            message = strings.concat2 "expected: " str,
+            remainder = input}}}
 
 ## Make a parser's failure backtrackable, rewinding to the original input on failure
 term try =
   λp.
-    let parse := λinput.cases(ParseResult){
-          success = λs.ParseResult{success = s},
-          failure = λe.ParseResult{
-                failure = ParseError{
-                  message = ParseError[message] e,
-                  remainder = input}}}
-          (Parser[] p input)
+    let parse := λinput. case ParseResult (Parser[] p input) {
+          success s = ParseResult{success = s},
+          failure e = ParseResult{
+            failure = ParseError{
+              message = ParseError[message] e,
+              remainder = input}}}
     in wrap(Parser){parse}

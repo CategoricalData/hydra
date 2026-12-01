@@ -24,16 +24,16 @@ term allTests =
         name = "variableOccursInType",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "variable occurs in itself",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (variableOccursInType
                         Name{"a"}
                         Type{variable = Name{"a"}}),
-                expected = λ`_`.printBoolean true}},
+                expected = λ_. printBoolean true}},
             description = none,
             tags = [],
             provisions = []},
@@ -41,11 +41,11 @@ term allTests =
             name = "variable does not occur in different variable",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (variableOccursInType
                         Name{"a"}
                         Type{variable = Name{"b"}}),
-                expected = λ`_`.printBoolean false}},
+                expected = λ_. printBoolean false}},
             description = none,
             tags = [],
             provisions = []},
@@ -53,14 +53,14 @@ term allTests =
             name = "variable does not occur in int32",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (variableOccursInType
                         Name{"a"}
                         Type{
                           literal = LiteralType{
                             integer = IntegerType{
                               `int32`}}}),
-                expected = λ`_`.printBoolean false}},
+                expected = λ_. printBoolean false}},
             description = none,
             tags = [],
             provisions = []},
@@ -68,13 +68,11 @@ term allTests =
             name = "variable does not occur in string",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (variableOccursInType
                         Name{"a"}
-                        Type{
-                          literal = LiteralType{
-                            `string`}}),
-                expected = λ`_`.printBoolean false}},
+                        Type{literal = LiteralType{`string`}}),
+                expected = λ_. printBoolean false}},
             description = none,
             tags = [],
             provisions = []},
@@ -82,13 +80,13 @@ term allTests =
             name = "variable occurs in list element type",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (variableOccursInType
                         Name{"a"}
                         Type{
-                          `list` = Type{
+                          list = Type{
                             variable = Name{"a"}}}),
-                expected = λ`_`.printBoolean true}},
+                expected = λ_. printBoolean true}},
             description = none,
             tags = [],
             provisions = []},
@@ -96,13 +94,13 @@ term allTests =
             name = "variable does not occur in list of different type",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (variableOccursInType
                         Name{"a"}
                         Type{
-                          `list` = Type{
+                          list = Type{
                             variable = Name{"b"}}}),
-                expected = λ`_`.printBoolean false}},
+                expected = λ_. printBoolean false}},
             description = none,
             tags = [],
             provisions = []},
@@ -110,7 +108,7 @@ term allTests =
             name = "variable occurs in function domain",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (variableOccursInType
                         Name{"a"}
                         Type{
@@ -121,7 +119,7 @@ term allTests =
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}}}}),
-                expected = λ`_`.printBoolean true}},
+                expected = λ_. printBoolean true}},
             description = none,
             tags = [],
             provisions = []},
@@ -129,7 +127,7 @@ term allTests =
             name = "variable occurs in function codomain",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (variableOccursInType
                         Name{"a"}
                         Type{
@@ -140,7 +138,7 @@ term allTests =
                                   `int32`}}},
                             codomain = Type{
                               variable = Name{"a"}}}}),
-                expected = λ`_`.printBoolean true}},
+                expected = λ_. printBoolean true}},
             description = none,
             tags = [],
             provisions = []},
@@ -148,7 +146,7 @@ term allTests =
             name = "variable does not occur in function with different vars",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (variableOccursInType
                         Name{"a"}
                         Type{
@@ -157,7 +155,7 @@ term allTests =
                               variable = Name{"b"}},
                             codomain = Type{
                               variable = Name{"c"}}}}),
-                expected = λ`_`.printBoolean false}},
+                expected = λ_. printBoolean false}},
             description = none,
             tags = [],
             provisions = []},
@@ -165,13 +163,13 @@ term allTests =
             name = "variable occurs in optional type",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (variableOccursInType
                         Name{"a"}
                         Type{
-                          `optional` = Type{
+                          optional = Type{
                             variable = Name{"a"}}}),
-                expected = λ`_`.printBoolean true}},
+                expected = λ_. printBoolean true}},
             description = none,
             tags = [],
             provisions = []},
@@ -179,7 +177,7 @@ term allTests =
             name = "variable occurs in pair first",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (variableOccursInType
                         Name{"a"}
                         Type{
@@ -190,7 +188,7 @@ term allTests =
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}}}}),
-                expected = λ`_`.printBoolean true}},
+                expected = λ_. printBoolean true}},
             description = none,
             tags = [],
             provisions = []},
@@ -198,7 +196,7 @@ term allTests =
             name = "variable occurs in pair second",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (variableOccursInType
                         Name{"a"}
                         Type{
@@ -209,7 +207,7 @@ term allTests =
                                   `int32`}}},
                             second = Type{
                               variable = Name{"a"}}}}),
-                expected = λ`_`.printBoolean true}},
+                expected = λ_. printBoolean true}},
             description = none,
             tags = [],
             provisions = []},
@@ -217,18 +215,18 @@ term allTests =
             name = "variable occurs in either left",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (variableOccursInType
                         Name{"a"}
                         Type{
-                          `either` = EitherType{
-                            `left` = Type{
+                          either = EitherType{
+                            left = Type{
                               variable = Name{"a"}},
-                            `right` = Type{
+                            right = Type{
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}}}}),
-                expected = λ`_`.printBoolean true}},
+                expected = λ_. printBoolean true}},
             description = none,
             tags = [],
             provisions = []},
@@ -236,18 +234,18 @@ term allTests =
             name = "variable occurs in either right",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (variableOccursInType
                         Name{"a"}
                         Type{
-                          `either` = EitherType{
-                            `left` = Type{
+                          either = EitherType{
+                            left = Type{
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}},
-                            `right` = Type{
+                            right = Type{
                               variable = Name{"a"}}}}),
-                expected = λ`_`.printBoolean true}},
+                expected = λ_. printBoolean true}},
             description = none,
             tags = [],
             provisions = []},
@@ -255,18 +253,18 @@ term allTests =
             name = "variable occurs in map key type",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (variableOccursInType
                         Name{"a"}
                         Type{
-                          `map` = MapType{
+                          map = MapType{
                             keys = Type{
                               variable = Name{"a"}},
                             values = Type{
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}}}}),
-                expected = λ`_`.printBoolean true}},
+                expected = λ_. printBoolean true}},
             description = none,
             tags = [],
             provisions = []},
@@ -274,17 +272,17 @@ term allTests =
             name = "variable occurs in map value type",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (variableOccursInType
                         Name{"a"}
                         Type{
-                          `map` = MapType{
+                          map = MapType{
                             keys = Type{
                               literal = LiteralType{
                                 `string`}},
                             values = Type{
                               variable = Name{"a"}}}}),
-                expected = λ`_`.printBoolean true}},
+                expected = λ_. printBoolean true}},
             description = none,
             tags = [],
             provisions = []},
@@ -292,13 +290,13 @@ term allTests =
             name = "variable occurs in set type",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (variableOccursInType
                         Name{"a"}
                         Type{
-                          `set` = Type{
+                          set = Type{
                             variable = Name{"a"}}}),
-                expected = λ`_`.printBoolean true}},
+                expected = λ_. printBoolean true}},
             description = none,
             tags = [],
             provisions = []},
@@ -306,14 +304,14 @@ term allTests =
             name = "variable occurs in nested list",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (variableOccursInType
                         Name{"a"}
                         Type{
-                          `list` = Type{
-                            `list` = Type{
+                          list = Type{
+                            list = Type{
                               variable = Name{"a"}}}}),
-                expected = λ`_`.printBoolean true}},
+                expected = λ_. printBoolean true}},
             description = none,
             tags = [],
             provisions = []},
@@ -321,11 +319,11 @@ term allTests =
             name = "variable occurs in list of functions",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (variableOccursInType
                         Name{"a"}
                         Type{
-                          `list` = Type{
+                          list = Type{
                             function = FunctionType{
                               domain = Type{
                                 literal = LiteralType{
@@ -333,7 +331,7 @@ term allTests =
                                     `int32`}}},
                               codomain = Type{
                                 variable = Name{"a"}}}}}),
-                expected = λ`_`.printBoolean true}},
+                expected = λ_. printBoolean true}},
             description = none,
             tags = [],
             provisions = []},
@@ -341,25 +339,25 @@ term allTests =
             name = "variable does not occur in complex type without it",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (variableOccursInType
                         Name{"a"}
                         Type{
                           function = FunctionType{
                             domain = Type{
-                              `list` = Type{
+                              list = Type{
                                 literal = LiteralType{
                                   integer = IntegerType{
                                     `int32`}}}},
                             codomain = Type{
-                              `optional` = Type{
+                              optional = Type{
                                 pair = PairType{
                                   first = Type{
                                     literal = LiteralType{
                                       `string`}},
                                   second = Type{
                                     variable = Name{"b"}}}}}}}),
-                expected = λ`_`.printBoolean false}},
+                expected = λ_. printBoolean false}},
             description = none,
             tags = [],
             provisions = []},
@@ -367,25 +365,25 @@ term allTests =
             name = "variable occurs deep in complex type",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (variableOccursInType
                         Name{"a"}
                         Type{
                           function = FunctionType{
                             domain = Type{
-                              `list` = Type{
+                              list = Type{
                                 literal = LiteralType{
                                   integer = IntegerType{
                                     `int32`}}}},
                             codomain = Type{
-                              `optional` = Type{
+                              optional = Type{
                                 pair = PairType{
                                   first = Type{
                                     literal = LiteralType{
                                       `string`}},
                                   second = Type{
                                     variable = Name{"a"}}}}}}}),
-                expected = λ`_`.printBoolean true}},
+                expected = λ_. printBoolean true}},
             description = none,
             tags = [],
             provisions = []},
@@ -393,11 +391,11 @@ term allTests =
             name = "variable occurs in forAll body",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (variableOccursInType
                         Name{"a"}
                         Type{
-                          `forall` = ForallType{
+                          forall = ForallType{
                             parameter = Name{"b"},
                             body = Type{
                               function = FunctionType{
@@ -405,7 +403,7 @@ term allTests =
                                   variable = Name{"b"}},
                                 codomain = Type{
                                   variable = Name{"a"}}}}}}),
-                expected = λ`_`.printBoolean true}},
+                expected = λ_. printBoolean true}},
             description = none,
             tags = [],
             provisions = []},
@@ -413,11 +411,11 @@ term allTests =
             name = "variable occurs in forAll bound position",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.printBoolean
+                actual = λ_. printBoolean
                       (variableOccursInType
                         Name{"a"}
                         Type{
-                          `forall` = ForallType{
+                          forall = ForallType{
                             parameter = Name{"a"},
                             body = Type{
                               function = FunctionType{
@@ -425,7 +423,7 @@ term allTests =
                                   variable = Name{"a"}},
                                 codomain = Type{
                                   variable = Name{"a"}}}}}}),
-                expected = λ`_`.printBoolean true}},
+                expected = λ_. printBoolean true}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -433,25 +431,25 @@ term allTests =
         name = "unifyTypes",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "unify identical int32 types",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."failure")
-                      (λts.strings.concat
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
                           [
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp.strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn.(n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
                             []))
                         Type{
                           literal = LiteralType{
@@ -462,12 +460,12 @@ term allTests =
                             integer = IntegerType{
                               `int32`}}}
                         "test"),
-                expected = λ`_`.strings.concat
+                expected = λ_. strings.concat
                       [
                         "{",
                         strings.join
                           ", "
-                          (lists.map (λp.strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] TypeSubst{{=}}))),
+                          (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] TypeSubst{{=}}))),
                         "}"]}},
             description = none,
             tags = [],
@@ -476,34 +474,30 @@ term allTests =
             name = "unify identical string types",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."failure")
-                      (λts.strings.concat
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
                           [
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp.strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn.(n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
                             []))
-                        Type{
-                          literal = LiteralType{
-                            `string`}}
-                        Type{
-                          literal = LiteralType{
-                            `string`}}
+                        Type{literal = LiteralType{`string`}}
+                        Type{literal = LiteralType{`string`}}
                         "test"),
-                expected = λ`_`.strings.concat
+                expected = λ_. strings.concat
                       [
                         "{",
                         strings.join
                           ", "
-                          (lists.map (λp.strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] TypeSubst{{=}}))),
+                          (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] TypeSubst{{=}}))),
                         "}"]}},
             description = none,
             tags = [],
@@ -512,30 +506,30 @@ term allTests =
             name = "unify identical variable types",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."failure")
-                      (λts.strings.concat
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
                           [
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp.strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn.(n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
                             []))
                         Type{variable = Name{"a"}}
                         Type{variable = Name{"a"}}
                         "test"),
-                expected = λ`_`.strings.concat
+                expected = λ_. strings.concat
                       [
                         "{",
                         strings.join
                           ", "
-                          (lists.map (λp.strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] TypeSubst{{=}}))),
+                          (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] TypeSubst{{=}}))),
                         "}"]}},
             description = none,
             tags = [],
@@ -544,20 +538,20 @@ term allTests =
             name = "unify variable with int32",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."failure")
-                      (λts.strings.concat
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
                           [
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp.strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn.(n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
                             []))
                         Type{variable = Name{"a"}}
                         Type{
@@ -565,13 +559,13 @@ term allTests =
                             integer = IntegerType{
                               `int32`}}}
                         "test"),
-                expected = λ`_`.strings.concat
+                expected = λ_. strings.concat
                       [
                         "{",
                         strings.join
                           ", "
                           (lists.map
-                            (λp.strings.concat [Name[] (first p), ": ", `type` (second p)])
+                            (λp. strings.concat [Name[] (first p), ": ", `type` (second p)])
                             (maps.toList (TypeSubst[] TypeSubst{{Name{"a"} = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}))),
                         "}"]}},
             description = none,
@@ -581,20 +575,20 @@ term allTests =
             name = "unify int32 with variable",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."failure")
-                      (λts.strings.concat
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
                           [
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp.strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn.(n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
                             []))
                         Type{
                           literal = LiteralType{
@@ -602,13 +596,13 @@ term allTests =
                               `int32`}}}
                         Type{variable = Name{"a"}}
                         "test"),
-                expected = λ`_`.strings.concat
+                expected = λ_. strings.concat
                       [
                         "{",
                         strings.join
                           ", "
                           (lists.map
-                            (λp.strings.concat [Name[] (first p), ": ", `type` (second p)])
+                            (λp. strings.concat [Name[] (first p), ": ", `type` (second p)])
                             (maps.toList (TypeSubst[] TypeSubst{{Name{"a"} = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}))),
                         "}"]}},
             description = none,
@@ -618,31 +612,31 @@ term allTests =
             name = "unify two different variables",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."failure")
-                      (λts.strings.concat
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
                           [
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp.strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn.(n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
                             []))
                         Type{variable = Name{"a"}}
                         Type{variable = Name{"b"}}
                         "test"),
-                expected = λ`_`.strings.concat
+                expected = λ_. strings.concat
                       [
                         "{",
                         strings.join
                           ", "
                           (lists.map
-                            (λp.strings.concat [Name[] (first p), ": ", `type` (second p)])
+                            (λp. strings.concat [Name[] (first p), ": ", `type` (second p)])
                             (maps.toList (TypeSubst[] TypeSubst{{Name{"a"} = Type{variable = Name{"b"}}}}))),
                         "}"]}},
             description = none,
@@ -652,37 +646,37 @@ term allTests =
             name = "unify list of variables with list of int32",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."failure")
-                      (λts.strings.concat
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
                           [
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp.strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn.(n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
                             []))
                         Type{
-                          `list` = Type{
+                          list = Type{
                             variable = Name{"a"}}}
                         Type{
-                          `list` = Type{
+                          list = Type{
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}}
                         "test"),
-                expected = λ`_`.strings.concat
+                expected = λ_. strings.concat
                       [
                         "{",
                         strings.join
                           ", "
                           (lists.map
-                            (λp.strings.concat [Name[] (first p), ": ", `type` (second p)])
+                            (λp. strings.concat [Name[] (first p), ": ", `type` (second p)])
                             (maps.toList (TypeSubst[] TypeSubst{{Name{"a"} = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}))),
                         "}"]}},
             description = none,
@@ -692,36 +686,36 @@ term allTests =
             name = "unify identical list types",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."failure")
-                      (λts.strings.concat
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
                           [
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp.strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn.(n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
                             []))
                         Type{
-                          `list` = Type{
+                          list = Type{
                             literal = LiteralType{
                               `string`}}}
                         Type{
-                          `list` = Type{
+                          list = Type{
                             literal = LiteralType{
                               `string`}}}
                         "test"),
-                expected = λ`_`.strings.concat
+                expected = λ_. strings.concat
                       [
                         "{",
                         strings.join
                           ", "
-                          (lists.map (λp.strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] TypeSubst{{=}}))),
+                          (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] TypeSubst{{=}}))),
                         "}"]}},
             description = none,
             tags = [],
@@ -730,20 +724,20 @@ term allTests =
             name = "unify function types with variables",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."failure")
-                      (λts.strings.concat
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
                           [
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp.strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn.(n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
                             []))
                         Type{
                           function = FunctionType{
@@ -761,13 +755,13 @@ term allTests =
                               literal = LiteralType{
                                 `string`}}}}
                         "test"),
-                expected = λ`_`.strings.concat
+                expected = λ_. strings.concat
                       [
                         "{",
                         strings.join
                           ", "
                           (lists.map
-                            (λp.strings.concat [Name[] (first p), ": ", `type` (second p)])
+                            (λp. strings.concat [Name[] (first p), ": ", `type` (second p)])
                             (maps.toList
                               (TypeSubst[]
                                 TypeSubst{{
@@ -781,20 +775,20 @@ term allTests =
             name = "unify identical function types",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."failure")
-                      (λts.strings.concat
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
                           [
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp.strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn.(n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
                             []))
                         Type{
                           function = FunctionType{
@@ -815,12 +809,12 @@ term allTests =
                               literal = LiteralType{
                                 `string`}}}}
                         "test"),
-                expected = λ`_`.strings.concat
+                expected = λ_. strings.concat
                       [
                         "{",
                         strings.join
                           ", "
-                          (lists.map (λp.strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] TypeSubst{{=}}))),
+                          (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] TypeSubst{{=}}))),
                         "}"]}},
             description = none,
             tags = [],
@@ -829,37 +823,37 @@ term allTests =
             name = "unify optional types",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."failure")
-                      (λts.strings.concat
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
                           [
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp.strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn.(n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
                             []))
                         Type{
-                          `optional` = Type{
+                          optional = Type{
                             variable = Name{"a"}}}
                         Type{
-                          `optional` = Type{
+                          optional = Type{
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}}
                         "test"),
-                expected = λ`_`.strings.concat
+                expected = λ_. strings.concat
                       [
                         "{",
                         strings.join
                           ", "
                           (lists.map
-                            (λp.strings.concat [Name[] (first p), ": ", `type` (second p)])
+                            (λp. strings.concat [Name[] (first p), ": ", `type` (second p)])
                             (maps.toList (TypeSubst[] TypeSubst{{Name{"a"} = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}))),
                         "}"]}},
             description = none,
@@ -869,20 +863,20 @@ term allTests =
             name = "unify pair types",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."failure")
-                      (λts.strings.concat
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
                           [
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp.strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn.(n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
                             []))
                         Type{
                           pair = PairType{
@@ -900,13 +894,13 @@ term allTests =
                               literal = LiteralType{
                                 `string`}}}}
                         "test"),
-                expected = λ`_`.strings.concat
+                expected = λ_. strings.concat
                       [
                         "{",
                         strings.join
                           ", "
                           (lists.map
-                            (λp.strings.concat [Name[] (first p), ": ", `type` (second p)])
+                            (λp. strings.concat [Name[] (first p), ": ", `type` (second p)])
                             (maps.toList
                               (TypeSubst[]
                                 TypeSubst{{
@@ -920,44 +914,44 @@ term allTests =
             name = "unify either types",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."failure")
-                      (λts.strings.concat
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
                           [
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp.strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn.(n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
                             []))
                         Type{
-                          `either` = EitherType{
-                            `left` = Type{
+                          either = EitherType{
+                            left = Type{
                               variable = Name{"a"}},
-                            `right` = Type{
+                            right = Type{
                               variable = Name{"b"}}}}
                         Type{
-                          `either` = EitherType{
-                            `left` = Type{
+                          either = EitherType{
+                            left = Type{
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}},
-                            `right` = Type{
+                            right = Type{
                               literal = LiteralType{
                                 `string`}}}}
                         "test"),
-                expected = λ`_`.strings.concat
+                expected = λ_. strings.concat
                       [
                         "{",
                         strings.join
                           ", "
                           (lists.map
-                            (λp.strings.concat [Name[] (first p), ": ", `type` (second p)])
+                            (λp. strings.concat [Name[] (first p), ": ", `type` (second p)])
                             (maps.toList
                               (TypeSubst[]
                                 TypeSubst{{
@@ -971,29 +965,29 @@ term allTests =
             name = "unify map types",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."failure")
-                      (λts.strings.concat
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
                           [
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp.strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn.(n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
                             []))
                         Type{
-                          `map` = MapType{
+                          map = MapType{
                             keys = Type{
                               variable = Name{"k"}},
                             values = Type{
                               variable = Name{"v"}}}}
                         Type{
-                          `map` = MapType{
+                          map = MapType{
                             keys = Type{
                               literal = LiteralType{
                                 `string`}},
@@ -1002,13 +996,13 @@ term allTests =
                                 integer = IntegerType{
                                   `int32`}}}}}
                         "test"),
-                expected = λ`_`.strings.concat
+                expected = λ_. strings.concat
                       [
                         "{",
                         strings.join
                           ", "
                           (lists.map
-                            (λp.strings.concat [Name[] (first p), ": ", `type` (second p)])
+                            (λp. strings.concat [Name[] (first p), ": ", `type` (second p)])
                             (maps.toList
                               (TypeSubst[]
                                 TypeSubst{{
@@ -1022,37 +1016,37 @@ term allTests =
             name = "unify set types",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."failure")
-                      (λts.strings.concat
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
                           [
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp.strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn.(n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
                             []))
                         Type{
-                          `set` = Type{
+                          set = Type{
                             variable = Name{"a"}}}
                         Type{
-                          `set` = Type{
+                          set = Type{
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}}
                         "test"),
-                expected = λ`_`.strings.concat
+                expected = λ_. strings.concat
                       [
                         "{",
                         strings.join
                           ", "
                           (lists.map
-                            (λp.strings.concat [Name[] (first p), ": ", `type` (second p)])
+                            (λp. strings.concat [Name[] (first p), ": ", `type` (second p)])
                             (maps.toList (TypeSubst[] TypeSubst{{Name{"a"} = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}))),
                         "}"]}},
             description = none,
@@ -1062,30 +1056,30 @@ term allTests =
             name = "unify unit types",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."failure")
-                      (λts.strings.concat
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
                           [
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp.strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn.(n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
                             []))
                         Type{`unit`}
                         Type{`unit`}
                         "test"),
-                expected = λ`_`.strings.concat
+                expected = λ_. strings.concat
                       [
                         "{",
                         strings.join
                           ", "
-                          (lists.map (λp.strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] TypeSubst{{=}}))),
+                          (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] TypeSubst{{=}}))),
                         "}"]}},
             description = none,
             tags = [],
@@ -1094,30 +1088,28 @@ term allTests =
             name = "fail to unify int32 with string",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."failure")
-                      (λts.strings.concat
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
                           [
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp.strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn.(n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
                             []))
                         Type{
                           literal = LiteralType{
                             integer = IntegerType{
                               `int32`}}}
-                        Type{
-                          literal = LiteralType{
-                            `string`}}
+                        Type{literal = LiteralType{`string`}}
                         "test"),
-                expected = λ`_`."failure"}},
+                expected = λ_. "failure"}},
             description = none,
             tags = [],
             provisions = []},
@@ -1125,23 +1117,23 @@ term allTests =
             name = "fail to unify list with function",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."failure")
-                      (λts.strings.concat
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
                           [
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp.strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn.(n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
                             []))
                         Type{
-                          `list` = Type{
+                          list = Type{
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}}
@@ -1156,7 +1148,7 @@ term allTests =
                                 integer = IntegerType{
                                   `int32`}}}}}
                         "test"),
-                expected = λ`_`."failure"}},
+                expected = λ_. "failure"}},
             description = none,
             tags = [],
             provisions = []},
@@ -1164,27 +1156,27 @@ term allTests =
             name = "occur check: variable with list containing it",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."failure")
-                      (λts.strings.concat
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
                           [
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp.strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn.(n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
                             []))
                         Type{variable = Name{"a"}}
                         Type{
-                          `list` = Type{
+                          list = Type{
                             variable = Name{"a"}}}
                         "test"),
-                expected = λ`_`."failure"}},
+                expected = λ_. "failure"}},
             description = none,
             tags = [],
             provisions = []},
@@ -1192,30 +1184,30 @@ term allTests =
             name = "unify a schema name with itself",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."failure")
-                      (λts.strings.concat
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
                           [
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp.strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn.(n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
                             [Name{"Foo"}]))
                         Type{variable = Name{"Foo"}}
                         Type{variable = Name{"Foo"}}
                         "test"),
-                expected = λ`_`.strings.concat
+                expected = λ_. strings.concat
                       [
                         "{",
                         strings.join
                           ", "
-                          (lists.map (λp.strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] TypeSubst{{=}}))),
+                          (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] TypeSubst{{=}}))),
                         "}"]}},
             description = none,
             tags = [],
@@ -1224,31 +1216,31 @@ term allTests =
             name = "unify a schema name (left) with a free variable",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."failure")
-                      (λts.strings.concat
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
                           [
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp.strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn.(n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
                             [Name{"Foo"}]))
                         Type{variable = Name{"Foo"}}
                         Type{variable = Name{"a"}}
                         "test"),
-                expected = λ`_`.strings.concat
+                expected = λ_. strings.concat
                       [
                         "{",
                         strings.join
                           ", "
                           (lists.map
-                            (λp.strings.concat [Name[] (first p), ": ", `type` (second p)])
+                            (λp. strings.concat [Name[] (first p), ": ", `type` (second p)])
                             (maps.toList (TypeSubst[] TypeSubst{{Name{"a"} = Type{variable = Name{"Foo"}}}}))),
                         "}"]}},
             description = none,
@@ -1258,31 +1250,31 @@ term allTests =
             name = "unify a free variable with a schema name (right)",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."failure")
-                      (λts.strings.concat
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
                           [
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp.strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn.(n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
                             [Name{"Foo"}]))
                         Type{variable = Name{"a"}}
                         Type{variable = Name{"Foo"}}
                         "test"),
-                expected = λ`_`.strings.concat
+                expected = λ_. strings.concat
                       [
                         "{",
                         strings.join
                           ", "
                           (lists.map
-                            (λp.strings.concat [Name[] (first p), ": ", `type` (second p)])
+                            (λp. strings.concat [Name[] (first p), ": ", `type` (second p)])
                             (maps.toList (TypeSubst[] TypeSubst{{Name{"a"} = Type{variable = Name{"Foo"}}}}))),
                         "}"]}},
             description = none,
@@ -1292,20 +1284,20 @@ term allTests =
             name = "fail to unify a schema name (left) with an unrelated concrete type",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."failure")
-                      (λts.strings.concat
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
                           [
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp.strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn.(n, TypeScheme{variables = [], body = Type{`record` = []}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{record = []}, constraints = {=}}))
                             [Name{"Foo"}]))
                         Type{variable = Name{"Foo"}}
                         Type{
@@ -1313,7 +1305,7 @@ term allTests =
                             integer = IntegerType{
                               `int32`}}}
                         "test"),
-                expected = λ`_`."failure"}},
+                expected = λ_. "failure"}},
             description = none,
             tags = [],
             provisions = []},
@@ -1321,20 +1313,20 @@ term allTests =
             name = "fail to unify an unrelated concrete type with a schema name (right)",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."failure")
-                      (λts.strings.concat
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
                           [
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp.strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn.(n, TypeScheme{variables = [], body = Type{`record` = []}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{record = []}, constraints = {=}}))
                             [Name{"Foo"}]))
                         Type{
                           literal = LiteralType{
@@ -1342,7 +1334,7 @@ term allTests =
                               `int32`}}}
                         Type{variable = Name{"Foo"}}
                         "test"),
-                expected = λ`_`."failure"}},
+                expected = λ_. "failure"}},
             description = none,
             tags = [],
             provisions = []},
@@ -1350,14 +1342,14 @@ term allTests =
             name = "unify a transparent schema name with a matching concrete type",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."failure")
-                      (λts.strings.concat
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
                           [
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp.strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
@@ -1372,12 +1364,12 @@ term allTests =
                             integer = IntegerType{
                               `int32`}}}
                         "test"),
-                expected = λ`_`.strings.concat
+                expected = λ_. strings.concat
                       [
                         "{",
                         strings.join
                           ", "
-                          (lists.map (λp.strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] TypeSubst{{=}}))),
+                          (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] TypeSubst{{=}}))),
                         "}"]}},
             description = none,
             tags = [],
@@ -1386,34 +1378,34 @@ term allTests =
             name = "unify a schema name nested in a list with itself",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."failure")
-                      (λts.strings.concat
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
                           [
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp.strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn.(n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
                             [Name{"Foo"}]))
                         Type{
-                          `list` = Type{
+                          list = Type{
                             variable = Name{"Foo"}}}
                         Type{
-                          `list` = Type{
+                          list = Type{
                             variable = Name{"Foo"}}}
                         "test"),
-                expected = λ`_`.strings.concat
+                expected = λ_. strings.concat
                       [
                         "{",
                         strings.join
                           ", "
-                          (lists.map (λp.strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] TypeSubst{{=}}))),
+                          (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] TypeSubst{{=}}))),
                         "}"]}},
             description = none,
             tags = [],
@@ -1422,25 +1414,25 @@ term allTests =
             name = "fail to unify two distinct schema names",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."failure")
-                      (λts.strings.concat
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
                           [
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp.strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn.(n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
                             [Name{"Foo"}, Name{"Bar"}]))
                         Type{variable = Name{"Foo"}}
                         Type{variable = Name{"Bar"}}
                         "test"),
-                expected = λ`_`."failure"}},
+                expected = λ_. "failure"}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -1448,21 +1440,19 @@ term allTests =
         name = "joinTypes",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "join identical int32",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."failure")
-                      (λcs.strings.concat
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λcs. strings.concat
                           [
                             "[",
                             strings.join
                               ", "
-                              (lists.map
-                                (λc.strings.concat ["(", `type` (TypeConstraint[`left`] c), " ~ ", `type` (TypeConstraint[`right`] c), ")"])
-                                cs),
+                              (lists.map (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"]) cs),
                             "]"])
                       (joinTypes
                         emptyInferenceContext
@@ -1475,14 +1465,12 @@ term allTests =
                             integer = IntegerType{
                               `int32`}}}
                         "test"),
-                expected = λ`_`.strings.concat
+                expected = λ_. strings.concat
                       [
                         "[",
                         strings.join
                           ", "
-                          (lists.map
-                            (λc.strings.concat ["(", `type` (TypeConstraint[`left`] c), " ~ ", `type` (TypeConstraint[`right`] c), ")"])
-                            []),
+                          (lists.map (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"]) []),
                         "]"]}},
             description = none,
             tags = [],
@@ -1491,34 +1479,26 @@ term allTests =
             name = "join identical string",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."failure")
-                      (λcs.strings.concat
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λcs. strings.concat
                           [
                             "[",
                             strings.join
                               ", "
-                              (lists.map
-                                (λc.strings.concat ["(", `type` (TypeConstraint[`left`] c), " ~ ", `type` (TypeConstraint[`right`] c), ")"])
-                                cs),
+                              (lists.map (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"]) cs),
                             "]"])
                       (joinTypes
                         emptyInferenceContext
-                        Type{
-                          literal = LiteralType{
-                            `string`}}
-                        Type{
-                          literal = LiteralType{
-                            `string`}}
+                        Type{literal = LiteralType{`string`}}
+                        Type{literal = LiteralType{`string`}}
                         "test"),
-                expected = λ`_`.strings.concat
+                expected = λ_. strings.concat
                       [
                         "[",
                         strings.join
                           ", "
-                          (lists.map
-                            (λc.strings.concat ["(", `type` (TypeConstraint[`left`] c), " ~ ", `type` (TypeConstraint[`right`] c), ")"])
-                            []),
+                          (lists.map (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"]) []),
                         "]"]}},
             description = none,
             tags = [],
@@ -1527,39 +1507,37 @@ term allTests =
             name = "join list types",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."failure")
-                      (λcs.strings.concat
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λcs. strings.concat
                           [
                             "[",
                             strings.join
                               ", "
-                              (lists.map
-                                (λc.strings.concat ["(", `type` (TypeConstraint[`left`] c), " ~ ", `type` (TypeConstraint[`right`] c), ")"])
-                                cs),
+                              (lists.map (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"]) cs),
                             "]"])
                       (joinTypes
                         emptyInferenceContext
                         Type{
-                          `list` = Type{
+                          list = Type{
                             variable = Name{"a"}}}
                         Type{
-                          `list` = Type{
+                          list = Type{
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}}
                         "test"),
-                expected = λ`_`.strings.concat
+                expected = λ_. strings.concat
                       [
                         "[",
                         strings.join
                           ", "
                           (lists.map
-                            (λc.strings.concat ["(", `type` (TypeConstraint[`left`] c), " ~ ", `type` (TypeConstraint[`right`] c), ")"])
+                            (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"])
                             [
                               TypeConstraint{
-                                `left` = Type{variable = Name{"a"}},
-                                `right` = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                left = Type{variable = Name{"a"}},
+                                right = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                 comment = "join types; test"}]),
                         "]"]}},
             description = none,
@@ -1569,16 +1547,14 @@ term allTests =
             name = "join function types",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."failure")
-                      (λcs.strings.concat
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λcs. strings.concat
                           [
                             "[",
                             strings.join
                               ", "
-                              (lists.map
-                                (λc.strings.concat ["(", `type` (TypeConstraint[`left`] c), " ~ ", `type` (TypeConstraint[`right`] c), ")"])
-                                cs),
+                              (lists.map (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"]) cs),
                             "]"])
                       (joinTypes
                         emptyInferenceContext
@@ -1598,21 +1574,21 @@ term allTests =
                               literal = LiteralType{
                                 `string`}}}}
                         "test"),
-                expected = λ`_`.strings.concat
+                expected = λ_. strings.concat
                       [
                         "[",
                         strings.join
                           ", "
                           (lists.map
-                            (λc.strings.concat ["(", `type` (TypeConstraint[`left`] c), " ~ ", `type` (TypeConstraint[`right`] c), ")"])
+                            (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"])
                             [
                               TypeConstraint{
-                                `left` = Type{variable = Name{"a"}},
-                                `right` = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                left = Type{variable = Name{"a"}},
+                                right = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                 comment = "join types; test"},
                               TypeConstraint{
-                                `left` = Type{variable = Name{"b"}},
-                                `right` = Type{literal = LiteralType{`string`}},
+                                left = Type{variable = Name{"b"}},
+                                right = Type{literal = LiteralType{`string`}},
                                 comment = "join types; test"}]),
                         "]"]}},
             description = none,
@@ -1622,39 +1598,37 @@ term allTests =
             name = "join optional types",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."failure")
-                      (λcs.strings.concat
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λcs. strings.concat
                           [
                             "[",
                             strings.join
                               ", "
-                              (lists.map
-                                (λc.strings.concat ["(", `type` (TypeConstraint[`left`] c), " ~ ", `type` (TypeConstraint[`right`] c), ")"])
-                                cs),
+                              (lists.map (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"]) cs),
                             "]"])
                       (joinTypes
                         emptyInferenceContext
                         Type{
-                          `optional` = Type{
+                          optional = Type{
                             variable = Name{"a"}}}
                         Type{
-                          `optional` = Type{
+                          optional = Type{
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}}
                         "test"),
-                expected = λ`_`.strings.concat
+                expected = λ_. strings.concat
                       [
                         "[",
                         strings.join
                           ", "
                           (lists.map
-                            (λc.strings.concat ["(", `type` (TypeConstraint[`left`] c), " ~ ", `type` (TypeConstraint[`right`] c), ")"])
+                            (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"])
                             [
                               TypeConstraint{
-                                `left` = Type{variable = Name{"a"}},
-                                `right` = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                left = Type{variable = Name{"a"}},
+                                right = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                 comment = "join types; test"}]),
                         "]"]}},
             description = none,
@@ -1664,16 +1638,14 @@ term allTests =
             name = "join pair types",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."failure")
-                      (λcs.strings.concat
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λcs. strings.concat
                           [
                             "[",
                             strings.join
                               ", "
-                              (lists.map
-                                (λc.strings.concat ["(", `type` (TypeConstraint[`left`] c), " ~ ", `type` (TypeConstraint[`right`] c), ")"])
-                                cs),
+                              (lists.map (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"]) cs),
                             "]"])
                       (joinTypes
                         emptyInferenceContext
@@ -1693,21 +1665,21 @@ term allTests =
                               literal = LiteralType{
                                 `string`}}}}
                         "test"),
-                expected = λ`_`.strings.concat
+                expected = λ_. strings.concat
                       [
                         "[",
                         strings.join
                           ", "
                           (lists.map
-                            (λc.strings.concat ["(", `type` (TypeConstraint[`left`] c), " ~ ", `type` (TypeConstraint[`right`] c), ")"])
+                            (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"])
                             [
                               TypeConstraint{
-                                `left` = Type{variable = Name{"a"}},
-                                `right` = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                left = Type{variable = Name{"a"}},
+                                right = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                 comment = "join types; test"},
                               TypeConstraint{
-                                `left` = Type{variable = Name{"b"}},
-                                `right` = Type{literal = LiteralType{`string`}},
+                                left = Type{variable = Name{"b"}},
+                                right = Type{literal = LiteralType{`string`}},
                                 comment = "join types; test"}]),
                         "]"]}},
             description = none,
@@ -1717,50 +1689,48 @@ term allTests =
             name = "join either types",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."failure")
-                      (λcs.strings.concat
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λcs. strings.concat
                           [
                             "[",
                             strings.join
                               ", "
-                              (lists.map
-                                (λc.strings.concat ["(", `type` (TypeConstraint[`left`] c), " ~ ", `type` (TypeConstraint[`right`] c), ")"])
-                                cs),
+                              (lists.map (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"]) cs),
                             "]"])
                       (joinTypes
                         emptyInferenceContext
                         Type{
-                          `either` = EitherType{
-                            `left` = Type{
+                          either = EitherType{
+                            left = Type{
                               variable = Name{"a"}},
-                            `right` = Type{
+                            right = Type{
                               variable = Name{"b"}}}}
                         Type{
-                          `either` = EitherType{
-                            `left` = Type{
+                          either = EitherType{
+                            left = Type{
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}},
-                            `right` = Type{
+                            right = Type{
                               literal = LiteralType{
                                 `string`}}}}
                         "test"),
-                expected = λ`_`.strings.concat
+                expected = λ_. strings.concat
                       [
                         "[",
                         strings.join
                           ", "
                           (lists.map
-                            (λc.strings.concat ["(", `type` (TypeConstraint[`left`] c), " ~ ", `type` (TypeConstraint[`right`] c), ")"])
+                            (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"])
                             [
                               TypeConstraint{
-                                `left` = Type{variable = Name{"a"}},
-                                `right` = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                left = Type{variable = Name{"a"}},
+                                right = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                 comment = "join types; test"},
                               TypeConstraint{
-                                `left` = Type{variable = Name{"b"}},
-                                `right` = Type{literal = LiteralType{`string`}},
+                                left = Type{variable = Name{"b"}},
+                                right = Type{literal = LiteralType{`string`}},
                                 comment = "join types; test"}]),
                         "]"]}},
             description = none,
@@ -1770,27 +1740,25 @@ term allTests =
             name = "join map types",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."failure")
-                      (λcs.strings.concat
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λcs. strings.concat
                           [
                             "[",
                             strings.join
                               ", "
-                              (lists.map
-                                (λc.strings.concat ["(", `type` (TypeConstraint[`left`] c), " ~ ", `type` (TypeConstraint[`right`] c), ")"])
-                                cs),
+                              (lists.map (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"]) cs),
                             "]"])
                       (joinTypes
                         emptyInferenceContext
                         Type{
-                          `map` = MapType{
+                          map = MapType{
                             keys = Type{
                               variable = Name{"k"}},
                             values = Type{
                               variable = Name{"v"}}}}
                         Type{
-                          `map` = MapType{
+                          map = MapType{
                             keys = Type{
                               literal = LiteralType{
                                 `string`}},
@@ -1799,21 +1767,21 @@ term allTests =
                                 integer = IntegerType{
                                   `int32`}}}}}
                         "test"),
-                expected = λ`_`.strings.concat
+                expected = λ_. strings.concat
                       [
                         "[",
                         strings.join
                           ", "
                           (lists.map
-                            (λc.strings.concat ["(", `type` (TypeConstraint[`left`] c), " ~ ", `type` (TypeConstraint[`right`] c), ")"])
+                            (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"])
                             [
                               TypeConstraint{
-                                `left` = Type{variable = Name{"k"}},
-                                `right` = Type{literal = LiteralType{`string`}},
+                                left = Type{variable = Name{"k"}},
+                                right = Type{literal = LiteralType{`string`}},
                                 comment = "join types; test"},
                               TypeConstraint{
-                                `left` = Type{variable = Name{"v"}},
-                                `right` = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                left = Type{variable = Name{"v"}},
+                                right = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                 comment = "join types; test"}]),
                         "]"]}},
             description = none,
@@ -1823,39 +1791,37 @@ term allTests =
             name = "join set types",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."failure")
-                      (λcs.strings.concat
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λcs. strings.concat
                           [
                             "[",
                             strings.join
                               ", "
-                              (lists.map
-                                (λc.strings.concat ["(", `type` (TypeConstraint[`left`] c), " ~ ", `type` (TypeConstraint[`right`] c), ")"])
-                                cs),
+                              (lists.map (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"]) cs),
                             "]"])
                       (joinTypes
                         emptyInferenceContext
                         Type{
-                          `set` = Type{
+                          set = Type{
                             variable = Name{"a"}}}
                         Type{
-                          `set` = Type{
+                          set = Type{
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}}
                         "test"),
-                expected = λ`_`.strings.concat
+                expected = λ_. strings.concat
                       [
                         "[",
                         strings.join
                           ", "
                           (lists.map
-                            (λc.strings.concat ["(", `type` (TypeConstraint[`left`] c), " ~ ", `type` (TypeConstraint[`right`] c), ")"])
+                            (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"])
                             [
                               TypeConstraint{
-                                `left` = Type{variable = Name{"a"}},
-                                `right` = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                left = Type{variable = Name{"a"}},
+                                right = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                 comment = "join types; test"}]),
                         "]"]}},
             description = none,
@@ -1865,30 +1831,26 @@ term allTests =
             name = "join unit types",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."failure")
-                      (λcs.strings.concat
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λcs. strings.concat
                           [
                             "[",
                             strings.join
                               ", "
-                              (lists.map
-                                (λc.strings.concat ["(", `type` (TypeConstraint[`left`] c), " ~ ", `type` (TypeConstraint[`right`] c), ")"])
-                                cs),
+                              (lists.map (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"]) cs),
                             "]"])
                       (joinTypes
                         emptyInferenceContext
                         Type{`unit`}
                         Type{`unit`}
                         "test"),
-                expected = λ`_`.strings.concat
+                expected = λ_. strings.concat
                       [
                         "[",
                         strings.join
                           ", "
-                          (lists.map
-                            (λc.strings.concat ["(", `type` (TypeConstraint[`left`] c), " ~ ", `type` (TypeConstraint[`right`] c), ")"])
-                            []),
+                          (lists.map (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"]) []),
                         "]"]}},
             description = none,
             tags = [],
@@ -1897,16 +1859,14 @@ term allTests =
             name = "fail to join int32 with string",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."failure")
-                      (λcs.strings.concat
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λcs. strings.concat
                           [
                             "[",
                             strings.join
                               ", "
-                              (lists.map
-                                (λc.strings.concat ["(", `type` (TypeConstraint[`left`] c), " ~ ", `type` (TypeConstraint[`right`] c), ")"])
-                                cs),
+                              (lists.map (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"]) cs),
                             "]"])
                       (joinTypes
                         emptyInferenceContext
@@ -1914,11 +1874,9 @@ term allTests =
                           literal = LiteralType{
                             integer = IntegerType{
                               `int32`}}}
-                        Type{
-                          literal = LiteralType{
-                            `string`}}
+                        Type{literal = LiteralType{`string`}}
                         "test"),
-                expected = λ`_`."failure"}},
+                expected = λ_. "failure"}},
             description = none,
             tags = [],
             provisions = []},
@@ -1926,21 +1884,19 @@ term allTests =
             name = "fail to join list with function",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."failure")
-                      (λcs.strings.concat
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λcs. strings.concat
                           [
                             "[",
                             strings.join
                               ", "
-                              (lists.map
-                                (λc.strings.concat ["(", `type` (TypeConstraint[`left`] c), " ~ ", `type` (TypeConstraint[`right`] c), ")"])
-                                cs),
+                              (lists.map (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"]) cs),
                             "]"])
                       (joinTypes
                         emptyInferenceContext
                         Type{
-                          `list` = Type{
+                          list = Type{
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}}
@@ -1955,7 +1911,7 @@ term allTests =
                                 integer = IntegerType{
                                   `int32`}}}}}
                         "test"),
-                expected = λ`_`."failure"}},
+                expected = λ_. "failure"}},
             description = none,
             tags = [],
             provisions = []},
@@ -1963,16 +1919,14 @@ term allTests =
             name = "fail to join pair with either",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λ`_`."failure")
-                      (λcs.strings.concat
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λcs. strings.concat
                           [
                             "[",
                             strings.join
                               ", "
-                              (lists.map
-                                (λc.strings.concat ["(", `type` (TypeConstraint[`left`] c), " ~ ", `type` (TypeConstraint[`right`] c), ")"])
-                                cs),
+                              (lists.map (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"]) cs),
                             "]"])
                       (joinTypes
                         emptyInferenceContext
@@ -1986,17 +1940,17 @@ term allTests =
                               literal = LiteralType{
                                 `string`}}}}
                         Type{
-                          `either` = EitherType{
-                            `left` = Type{
+                          either = EitherType{
+                            left = Type{
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}},
-                            `right` = Type{
+                            right = Type{
                               literal = LiteralType{
                                 `string`}}}}
                         "test"),
-                expected = λ`_`."failure"}},
+                expected = λ_. "failure"}},
             description = none,
             tags = [],
             provisions = []}]}],
-    `cases` = []}
+    cases = []}

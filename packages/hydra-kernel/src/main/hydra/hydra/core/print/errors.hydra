@@ -17,7 +17,7 @@ import hydra.core.print.variants
 
 ## Show a checking error as a string
 term checkingError =
-  λce.cases(CheckingError){
+  λce. case CheckingError ce {
       incorrectUnification = incorrectUnificationError,
       notAForallType = notAForallTypeError,
       notAFunctionType = notAFunctionTypeError,
@@ -28,14 +28,13 @@ term checkingError =
       unsupportedTermVariant = unsupportedTermVariantError,
       untypedLambda = untypedLambdaError,
       untypedLetBinding = untypedLetBindingError}
-      ce
 
 ## Show a decoding error as a string
-term decodingError = λde.strings.concat2 "decoding error: " (DecodingError[] de)
+term decodingError = λde. strings.concat2 "decoding error: " (DecodingError[] de)
 
 ## Show an error as a string
 term error =
-  λe.cases(Error){
+  λe. case Error e {
       checking = checkingError,
       decoding = decodingError,
       duplicateBinding = duplicateBindingError,
@@ -50,26 +49,18 @@ term error =
       unexpectedTermVariant = unexpectedTermVariantError,
       unexpectedTypeVariant = unexpectedTypeVariantError,
       unification = unificationError}
-      e
 
 ## Show an extraction error as a string
 term extractionError =
-  λe.cases(ExtractionError){
-      emptyList = λ`_`."empty list",
-      multipleBindings = λe.strings.concat2
-            "multiple bindings with name: "
-            (Name[] (MultipleBindingsError[name] e)),
-      multipleFields = λe.strings.concat2
-            "multiple fields with name: "
-            (Name[] (MultipleFieldsError[fieldName] e)),
-      noMatchingField = λe.strings.concat2
-            "no matching field: "
-            (Name[] (NoMatchingFieldError[fieldName] e)),
-      noSuchBinding = λe.strings.concat2 "no such binding: " (Name[] (NoSuchBindingError[name] e)),
-      notEnoughCases = λ`_`."not enough cases",
-      unexpectedShape = λe.strings.concat
-            ["unexpected shape: expected ", UnexpectedShapeError[expected] e, " but got ", UnexpectedShapeError[actual] e]}
-      e
+  λe. case ExtractionError e {
+      emptyList _ = "empty list",
+      multipleBindings e = strings.concat2 "multiple bindings with name: " (Name[] (MultipleBindingsError[name] e)),
+      multipleFields e = strings.concat2 "multiple fields with name: " (Name[] (MultipleFieldsError[fieldName] e)),
+      noMatchingField e = strings.concat2 "no matching field: " (Name[] (NoMatchingFieldError[fieldName] e)),
+      noSuchBinding e = strings.concat2 "no such binding: " (Name[] (NoSuchBindingError[name] e)),
+      notEnoughCases _ = "not enough cases",
+      unexpectedShape e = strings.concat
+          ["unexpected shape: expected ", UnexpectedShapeError[expected] e, " but got ", UnexpectedShapeError[actual] e]}
 
 ## Show an incorrect unification error as a string
 term incorrectUnificationError =
@@ -79,23 +70,19 @@ term incorrectUnificationError =
 
 ## Show an inference error as a string, including the subterm path where applicable
 term inferenceError =
-  λe.cases(InferenceError){
+  λe. case InferenceError e {
       checking = checkingError,
-      other = λe.
-          let path := OtherInferenceError[path] e in
-          let msg := OtherInferenceError[message] e in
-          strings.concat ["inference error at ", subtermPath path, ": ", msg],
-      unification = λe.
-          let path := UnificationInferenceError[path] e in
-          let cause := UnificationInferenceError[cause] e in
-          strings.concat
-            ["inference error at ", subtermPath path, ": ", unificationError cause]}
-      e
+      other e = let path := OtherInferenceError[path] e in
+        let msg := OtherInferenceError[message] e in
+        strings.concat ["inference error at ", subtermPath path, ": ", msg],
+      unification e = let path := UnificationInferenceError[path] e in
+        let cause := UnificationInferenceError[cause] e in
+        strings.concat ["inference error at ", subtermPath path, ": ", unificationError cause]}
 
 ## Show a not-a-forall-type error as a string
 term notAForallTypeError =
   λe.
-    let typ := NotAForallTypeError[`type`] e in
+    let typ := NotAForallTypeError[type] e in
     let args := NotAForallTypeError[typeArguments] e in
     strings.concat
       [
@@ -108,60 +95,54 @@ term notAForallTypeError =
 
 ## Show a not-a-function-type error as a string
 term notAFunctionTypeError =
-  λe.let typ := NotAFunctionTypeError[`type`] e in strings.concat2 "not a function type: " (`type` typ)
+  λe. let typ := NotAFunctionTypeError[type] e in strings.concat2 "not a function type: " (`type` typ)
 
 ## Show an other error as a string
-term otherError = λoe.OtherError[] oe
+term otherError = λoe. OtherError[] oe
 
 ## Show a resolution error as a string, including the offending name or shape
 term resolutionError =
-  λre.cases(ResolutionError){
-      noSuchBinding = λe.strings.concat2 "no such binding: " (Name[] (NoSuchBindingError[name] e)),
-      noSuchPrimitive = λe.strings.concat2
-            "no such primitive: "
-            (Name[] (NoSuchPrimitiveError[name] e)),
-      noMatchingField = λe.strings.concat2
-            "no matching field: "
-            (Name[] (NoMatchingFieldError[fieldName] e)),
-      other = λe.strings.concat2 "resolution error: " (OtherResolutionError[] e),
-      unexpectedShape = λe.strings.concat
-            ["unexpected shape: expected ", UnexpectedShapeError[expected] e, " but got ", UnexpectedShapeError[actual] e]}
-      re
+  λre. case ResolutionError re {
+      noSuchBinding e = strings.concat2 "no such binding: " (Name[] (NoSuchBindingError[name] e)),
+      noSuchPrimitive e = strings.concat2 "no such primitive: " (Name[] (NoSuchPrimitiveError[name] e)),
+      noMatchingField e = strings.concat2 "no matching field: " (Name[] (NoMatchingFieldError[fieldName] e)),
+      other e = strings.concat2 "resolution error: " (OtherResolutionError[] e),
+      unexpectedShape e = strings.concat
+          ["unexpected shape: expected ", UnexpectedShapeError[expected] e, " but got ", UnexpectedShapeError[actual] e]}
 
 ## Print a subterm path as its steps joined by '/'
-term subtermPath = λpath.strings.join "/" (lists.map subtermStep (SubtermPath[] path))
+term subtermPath = λpath. strings.join "/" (lists.map subtermStep (SubtermPath[] path))
 
 ## Print a subterm step in its round-trippable notation
 term subtermStep =
-  λstep.cases(SubtermStep){
-      annotatedAnnotation = λ`_`."annotatedAnnotation",
-      annotatedBody = λ`_`."annotatedBody",
-      applicationArgument = λ`_`."applicationArgument",
-      applicationFunction = λ`_`."applicationFunction",
-      casesCase = λname.strings.concat2 "casesCase:" (Name[] name),
-      casesDefault = λ`_`."casesDefault",
-      eitherLeft = λ`_`."eitherLeft",
-      eitherRight = λ`_`."eitherRight",
-      injectField = λname.strings.concat2 "injectField:" (Name[] name),
-      lambdaBody = λ`_`."lambdaBody",
-      letBinding = λname.strings.concat2 "letBinding:" (Name[] name),
-      letBody = λ`_`."letBody",
-      listElement = λi.strings.concat2 "listElement:" (printInt32 i),
-      mapEntry = λi.strings.concat2 "mapEntry:" (printInt32 i),
-      optionalGiven = λ`_`."optionalGiven",
-      pairFirst = λ`_`."pairFirst",
-      pairSecond = λ`_`."pairSecond",
-      recordField = λname.strings.concat2 "recordField:" (Name[] name),
-      setElement = λi.strings.concat2 "setElement:" (printInt32 i),
-      typeApplicationBody = λ`_`."typeApplicationBody",
-      typeLambdaBody = λ`_`."typeLambdaBody",
-      wrapBody = λ`_`."wrapBody"}
-      step
+  λstep. case SubtermStep step {
+      annotatedAnnotation _ = "annotatedAnnotation",
+      annotatedBody _ = "annotatedBody",
+      applicationArgument _ = "applicationArgument",
+      applicationFunction _ = "applicationFunction",
+      casesCase name = strings.concat2 "casesCase:" (Name[] name),
+      casesDefault _ = "casesDefault",
+      eitherLeft _ = "eitherLeft",
+      eitherRight _ = "eitherRight",
+      injectField name = strings.concat2 "injectField:" (Name[] name),
+      lambdaBody _ = "lambdaBody",
+      letBinding name = strings.concat2 "letBinding:" (Name[] name),
+      letBody _ = "letBody",
+      listElement i = strings.concat2 "listElement:" (printInt32 i),
+      mapEntry i = strings.concat2 "mapEntry:" (printInt32 i),
+      optionalGiven _ = "optionalGiven",
+      pairFirst _ = "pairFirst",
+      pairSecond _ = "pairSecond",
+      recordField name = strings.concat2 "recordField:" (Name[] name),
+      setElement i = strings.concat2 "setElement:" (printInt32 i),
+      typeApplicationBody _ = "typeApplicationBody",
+      typeLambdaBody _ = "typeLambdaBody",
+      wrapBody _ = "wrapBody"}
 
 ## Show a type arity mismatch error as a string
 term typeArityMismatchError =
   λe.
-    let typ := TypeArityMismatchError[`type`] e in
+    let typ := TypeArityMismatchError[type] e in
     let expected := TypeArityMismatchError[expectedArity] e in
     let actual := TypeArityMismatchError[actualArity] e in
     let args := TypeArityMismatchError[typeArguments] e in
@@ -187,7 +168,7 @@ term typeMismatchError =
 term unboundTypeVariablesError =
   λe.
     let vars := UnboundTypeVariablesError[variables] e in
-    let typ := UnboundTypeVariablesError[`type`] e in
+    let typ := UnboundTypeVariablesError[type] e in
     strings.concat
       ["unbound type variables: {", strings.join ", " (lists.map Name[] (sets.toList vars)), "} in type ", `type` typ]
 
@@ -208,11 +189,11 @@ term unificationError =
 
 ## Show an unsupported term variant error as a string
 term unsupportedTermVariantError =
-  λe.strings.concat2 "unsupported term variant: " (termVariant (UnsupportedTermVariantError[termVariant] e))
+  λe. strings.concat2 "unsupported term variant: " (termVariant (UnsupportedTermVariantError[termVariant] e))
 
 ## Show an untyped lambda error as a string
-term untypedLambdaError = λ`_`."untyped lambda"
+term untypedLambdaError = λ_. "untyped lambda"
 
 ## Show an untyped let binding error as a string
 term untypedLetBindingError =
-  λe.let b := UntypedLetBindingError[binding] e in strings.concat2 "untyped let binding: " (binding b)
+  λe. let b := UntypedLetBindingError[binding] e in strings.concat2 "untyped let binding: " (binding b)

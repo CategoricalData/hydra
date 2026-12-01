@@ -20,12 +20,12 @@ term allTests =
         name = "simplifyTerm",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "const application with literal",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (simplifyTerm
                         Term{
                           application = Application{
@@ -35,15 +35,15 @@ term allTests =
                                 domain = none,
                                 body = Term{
                                   literal = Literal{
-                                    `string` = "foo"}}}},
+                                    string = "foo"}}}},
                             argument = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 42:int32}}}}}),
-                expected = λ`_`.`term`
+                                  int32 = 42:int32}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `string` = "foo"}}}},
+                          string = "foo"}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -51,7 +51,7 @@ term allTests =
             name = "identity application",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (simplifyTerm
                         Term{
                           application = Application{
@@ -60,12 +60,12 @@ term allTests =
                                 parameter = Name{"x"},
                                 domain = none,
                                 body = Term{
-                                  `list` = [Term{variable = Name{"x"}}, Term{variable = Name{"x"}}]}}},
+                                  list = [Term{variable = Name{"x"}}, Term{variable = Name{"x"}}]}}},
                             argument = Term{
                               variable = Name{"y"}}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
-                        `list` = [Term{variable = Name{"y"}}, Term{variable = Name{"y"}}]}}},
+                        list = [Term{variable = Name{"y"}}, Term{variable = Name{"y"}}]}}},
             description = none,
             tags = [],
             provisions = []},
@@ -73,7 +73,7 @@ term allTests =
             name = "unused parameter",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (simplifyTerm
                         Term{
                           application = Application{
@@ -83,13 +83,13 @@ term allTests =
                                 domain = none,
                                 body = Term{
                                   literal = Literal{
-                                    `string` = "foo"}}}},
+                                    string = "foo"}}}},
                             argument = Term{
                               variable = Name{"y"}}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `string` = "foo"}}}},
+                          string = "foo"}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -97,7 +97,7 @@ term allTests =
             name = "nested lambda applications",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (simplifyTerm
                         Term{
                           application = Application{
@@ -112,14 +112,14 @@ term allTests =
                                         parameter = Name{"a"},
                                         domain = none,
                                         body = Term{
-                                          `list` = [Term{literal = Literal{`string` = "foo"}}, Term{variable = Name{"a"}}]}}},
+                                          list = [Term{literal = Literal{string = "foo"}}, Term{variable = Name{"a"}}]}}},
                                     argument = Term{
                                       variable = Name{"x"}}}}}},
                             argument = Term{
                               variable = Name{"y"}}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
-                        `list` = [Term{literal = Literal{`string` = "foo"}}, Term{variable = Name{"y"}}]}}},
+                        list = [Term{literal = Literal{string = "foo"}}, Term{variable = Name{"y"}}]}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -127,22 +127,22 @@ term allTests =
         name = "flattenLetTerms",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "non-let term unchanged",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (flattenLetTerms
                         Term{
                           literal = Literal{
                             integer = IntegerValue{
-                              `int32` = 42:int32}}}),
-                expected = λ`_`.`term`
+                              int32 = 42:int32}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = 42:int32}}}}},
+                            int32 = 42:int32}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -150,13 +150,13 @@ term allTests =
             name = "list term unchanged",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (flattenLetTerms
                         Term{
-                          `list` = [Term{literal = Literal{`string` = "foo"}}]}),
-                expected = λ`_`.`term`
+                          list = [Term{literal = Literal{string = "foo"}}]}),
+                expected = λ_. `term`
                       Term{
-                        `list` = [Term{literal = Literal{`string` = "foo"}}]}}},
+                        list = [Term{literal = Literal{string = "foo"}}]}}},
             description = none,
             tags = [],
             provisions = []},
@@ -164,38 +164,38 @@ term allTests =
             name = "sequential lets in body are flattened",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (flattenLetTerms
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"x"},
-                                `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
+                                term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                 typeScheme = none}],
                             body = Term{
-                              `let` = Let{
+                              let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"y"},
-                                    `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
+                                    term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                     typeScheme = none}],
                                 body = Term{
-                                  `list` = [Term{variable = Name{"x"}}, Term{variable = Name{"y"}}]}}}}}),
-                expected = λ`_`.`term`
+                                  list = [Term{variable = Name{"x"}}, Term{variable = Name{"y"}}]}}}}}),
+                expected = λ_. `term`
                       Term{
-                        `let` = Let{
+                        let = Let{
                           bindings = [
                             Binding{
                               name = Name{"x"},
-                              `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
+                              term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                               typeScheme = none},
                             Binding{
                               name = Name{"y"},
-                              `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
+                              term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                               typeScheme = none}],
                           body = Term{
-                            `list` = [Term{variable = Name{"x"}}, Term{variable = Name{"y"}}]}}}}},
+                            list = [Term{variable = Name{"x"}}, Term{variable = Name{"y"}}]}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -203,54 +203,54 @@ term allTests =
             name = "nested binding in let value is flattened",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (flattenLetTerms
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"a"},
-                                `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
+                                term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                 typeScheme = none},
                               Binding{
                                 name = Name{"b"},
-                                `term` = Term{
-                                  `let` = Let{
+                                term = Term{
+                                  let = Let{
                                     bindings = [
                                       Binding{
                                         name = Name{"x"},
-                                        `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
+                                        term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                         typeScheme = none},
                                       Binding{
                                         name = Name{"y"},
-                                        `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
+                                        term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                         typeScheme = none}],
-                                    body = Term{`list` = [Term{variable = Name{"x"}}, Term{variable = Name{"y"}}]}}},
+                                    body = Term{list = [Term{variable = Name{"x"}}, Term{variable = Name{"y"}}]}}},
                                 typeScheme = none}],
                             body = Term{
-                              `list` = [Term{variable = Name{"a"}}, Term{variable = Name{"b"}}]}}}),
-                expected = λ`_`.`term`
+                              list = [Term{variable = Name{"a"}}, Term{variable = Name{"b"}}]}}}),
+                expected = λ_. `term`
                       Term{
-                        `let` = Let{
+                        let = Let{
                           bindings = [
                             Binding{
                               name = Name{"a"},
-                              `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
+                              term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                               typeScheme = none},
                             Binding{
                               name = Name{"b_x"},
-                              `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
+                              term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                               typeScheme = none},
                             Binding{
                               name = Name{"b_y"},
-                              `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
+                              term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                               typeScheme = none},
                             Binding{
                               name = Name{"b"},
-                              `term` = Term{`list` = [Term{variable = Name{"b_x"}}, Term{variable = Name{"b_y"}}]},
+                              term = Term{list = [Term{variable = Name{"b_x"}}, Term{variable = Name{"b_y"}}]},
                               typeScheme = none}],
                           body = Term{
-                            `list` = [Term{variable = Name{"a"}}, Term{variable = Name{"b"}}]}}}}},
+                            list = [Term{variable = Name{"a"}}, Term{variable = Name{"b"}}]}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -258,75 +258,75 @@ term allTests =
             name = "multiple levels of nesting are flattened",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (flattenLetTerms
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"a"},
-                                `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
+                                term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                 typeScheme = none},
                               Binding{
                                 name = Name{"b"},
-                                `term` = Term{
-                                  `let` = Let{
+                                term = Term{
+                                  let = Let{
                                     bindings = [
                                       Binding{
                                         name = Name{"x"},
-                                        `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
+                                        term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                         typeScheme = none},
                                       Binding{
                                         name = Name{"y"},
-                                        `term` = Term{
-                                          `let` = Let{
+                                        term = Term{
+                                          let = Let{
                                             bindings = [
                                               Binding{
                                                 name = Name{"p"},
-                                                `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 137:int32}}},
+                                                term = Term{literal = Literal{integer = IntegerValue{int32 = 137:int32}}},
                                                 typeScheme = none},
                                               Binding{
                                                 name = Name{"q"},
-                                                `term` = Term{
-                                                  `list` = [Term{variable = Name{"x"}}, Term{literal = Literal{integer = IntegerValue{`int32` = 5:int32}}}]},
+                                                term = Term{
+                                                  list = [Term{variable = Name{"x"}}, Term{literal = Literal{integer = IntegerValue{int32 = 5:int32}}}]},
                                                 typeScheme = none}],
-                                            body = Term{`list` = [Term{variable = Name{"a"}}, Term{variable = Name{"q"}}]}}},
+                                            body = Term{list = [Term{variable = Name{"a"}}, Term{variable = Name{"q"}}]}}},
                                         typeScheme = none}],
-                                    body = Term{`list` = [Term{variable = Name{"x"}}, Term{variable = Name{"y"}}]}}},
+                                    body = Term{list = [Term{variable = Name{"x"}}, Term{variable = Name{"y"}}]}}},
                                 typeScheme = none}],
                             body = Term{
-                              `list` = [Term{variable = Name{"a"}}, Term{variable = Name{"b"}}]}}}),
-                expected = λ`_`.`term`
+                              list = [Term{variable = Name{"a"}}, Term{variable = Name{"b"}}]}}}),
+                expected = λ_. `term`
                       Term{
-                        `let` = Let{
+                        let = Let{
                           bindings = [
                             Binding{
                               name = Name{"a"},
-                              `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
+                              term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                               typeScheme = none},
                             Binding{
                               name = Name{"b_x"},
-                              `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
+                              term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                               typeScheme = none},
                             Binding{
                               name = Name{"b_y_p"},
-                              `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 137:int32}}},
+                              term = Term{literal = Literal{integer = IntegerValue{int32 = 137:int32}}},
                               typeScheme = none},
                             Binding{
                               name = Name{"b_y_q"},
-                              `term` = Term{
-                                `list` = [Term{variable = Name{"b_x"}}, Term{literal = Literal{integer = IntegerValue{`int32` = 5:int32}}}]},
+                              term = Term{
+                                list = [Term{variable = Name{"b_x"}}, Term{literal = Literal{integer = IntegerValue{int32 = 5:int32}}}]},
                               typeScheme = none},
                             Binding{
                               name = Name{"b_y"},
-                              `term` = Term{`list` = [Term{variable = Name{"a"}}, Term{variable = Name{"b_y_q"}}]},
+                              term = Term{list = [Term{variable = Name{"a"}}, Term{variable = Name{"b_y_q"}}]},
                               typeScheme = none},
                             Binding{
                               name = Name{"b"},
-                              `term` = Term{`list` = [Term{variable = Name{"b_x"}}, Term{variable = Name{"b_y"}}]},
+                              term = Term{list = [Term{variable = Name{"b_x"}}, Term{variable = Name{"b_y"}}]},
                               typeScheme = none}],
                           body = Term{
-                            `list` = [Term{variable = Name{"a"}}, Term{variable = Name{"b"}}]}}}}},
+                            list = [Term{variable = Name{"a"}}, Term{variable = Name{"b"}}]}}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -334,19 +334,19 @@ term allTests =
         name = "liftLambdaAboveLet",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "simple let with lambda in body",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (liftLambdaAboveLet
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"x"},
-                                `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                 typeScheme = none}],
                             body = Term{
                               lambda = Lambda{
@@ -354,17 +354,17 @@ term allTests =
                                 domain = none,
                                 body = Term{
                                   variable = Name{"x"}}}}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
                         lambda = Lambda{
                           parameter = Name{"y"},
                           domain = none,
                           body = Term{
-                            `let` = Let{
+                            let = Let{
                               bindings = [
                                 Binding{
                                   name = Name{"x"},
-                                  `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                  term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                   typeScheme = none}],
                               body = Term{
                                 variable = Name{"x"}}}}}}}},
@@ -375,7 +375,7 @@ term allTests =
             name = "bare lambda unchanged",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (liftLambdaAboveLet
                         Term{
                           lambda = Lambda{
@@ -383,7 +383,7 @@ term allTests =
                             domain = none,
                             body = Term{
                               variable = Name{"x"}}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
                         lambda = Lambda{
                           parameter = Name{"x"},
@@ -397,24 +397,24 @@ term allTests =
             name = "bare let unchanged",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (liftLambdaAboveLet
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"x"},
-                                `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                 typeScheme = none}],
                             body = Term{
                               variable = Name{"x"}}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
-                        `let` = Let{
+                        let = Let{
                           bindings = [
                             Binding{
                               name = Name{"x"},
-                              `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                              term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                               typeScheme = none}],
                           body = Term{
                             variable = Name{"x"}}}}}},
@@ -425,32 +425,32 @@ term allTests =
             name = "lambda with let in body unchanged",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (liftLambdaAboveLet
                         Term{
                           lambda = Lambda{
                             parameter = Name{"y"},
                             domain = none,
                             body = Term{
-                              `let` = Let{
+                              let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"x"},
-                                    `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                    term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                     typeScheme = none}],
                                 body = Term{
                                   variable = Name{"x"}}}}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
                         lambda = Lambda{
                           parameter = Name{"y"},
                           domain = none,
                           body = Term{
-                            `let` = Let{
+                            let = Let{
                               bindings = [
                                 Binding{
                                   name = Name{"x"},
-                                  `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                  term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                   typeScheme = none}],
                               body = Term{
                                 variable = Name{"x"}}}}}}}},
@@ -461,14 +461,14 @@ term allTests =
             name = "let with two nested lambdas",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (liftLambdaAboveLet
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"x"},
-                                `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                 typeScheme = none}],
                             body = Term{
                               lambda = Lambda{
@@ -480,7 +480,7 @@ term allTests =
                                     domain = none,
                                     body = Term{
                                       variable = Name{"x"}}}}}}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
                         lambda = Lambda{
                           parameter = Name{"y"},
@@ -490,11 +490,11 @@ term allTests =
                               parameter = Name{"z"},
                               domain = none,
                               body = Term{
-                                `let` = Let{
+                                let = Let{
                                   bindings = [
                                     Binding{
                                       name = Name{"x"},
-                                      `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                      term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                       typeScheme = none}],
                                   body = Term{
                                     variable = Name{"x"}}}}}}}}}},
@@ -505,7 +505,7 @@ term allTests =
             name = "lambda inside let body already above let",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (liftLambdaAboveLet
                         Term{
                           lambda = Lambda{
@@ -516,15 +516,15 @@ term allTests =
                                 parameter = Name{"y"},
                                 domain = none,
                                 body = Term{
-                                  `let` = Let{
+                                  let = Let{
                                     bindings = [
                                       Binding{
                                         name = Name{"z"},
-                                        `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                        term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                         typeScheme = none}],
                                     body = Term{
                                       variable = Name{"z"}}}}}}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
                         lambda = Lambda{
                           parameter = Name{"x"},
@@ -534,11 +534,11 @@ term allTests =
                               parameter = Name{"y"},
                               domain = none,
                               body = Term{
-                                `let` = Let{
+                                let = Let{
                                   bindings = [
                                     Binding{
                                       name = Name{"z"},
-                                      `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                      term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                       typeScheme = none}],
                                   body = Term{
                                     variable = Name{"z"}}}}}}}}}},
@@ -549,27 +549,27 @@ term allTests =
             name = "let without lambda in body unchanged",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (liftLambdaAboveLet
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"x"},
-                                `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                 typeScheme = none},
-                              Binding{name = Name{"y"}, `term` = Term{literal = Literal{`string` = "hello"}}, typeScheme = none}],
+                              Binding{name = Name{"y"}, term = Term{literal = Literal{string = "hello"}}, typeScheme = none}],
                             body = Term{
                               pair = (Term{variable = Name{"x"}}, Term{variable = Name{"y"}})}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
-                        `let` = Let{
+                        let = Let{
                           bindings = [
                             Binding{
                               name = Name{"x"},
-                              `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                              term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                               typeScheme = none},
-                            Binding{name = Name{"y"}, `term` = Term{literal = Literal{`string` = "hello"}}, typeScheme = none}],
+                            Binding{name = Name{"y"}, term = Term{literal = Literal{string = "hello"}}, typeScheme = none}],
                           body = Term{
                             pair = (Term{variable = Name{"x"}}, Term{variable = Name{"y"}})}}}}},
             description = none,
@@ -579,35 +579,35 @@ term allTests =
             name = "multiple let bindings with lambda",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (liftLambdaAboveLet
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"x"},
-                                `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                 typeScheme = none},
-                              Binding{name = Name{"y"}, `term` = Term{literal = Literal{`string` = "hello"}}, typeScheme = none}],
+                              Binding{name = Name{"y"}, term = Term{literal = Literal{string = "hello"}}, typeScheme = none}],
                             body = Term{
                               lambda = Lambda{
                                 parameter = Name{"z"},
                                 domain = none,
                                 body = Term{
                                   variable = Name{"x"}}}}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
                         lambda = Lambda{
                           parameter = Name{"z"},
                           domain = none,
                           body = Term{
-                            `let` = Let{
+                            let = Let{
                               bindings = [
                                 Binding{
                                   name = Name{"x"},
-                                  `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                  term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                   typeScheme = none},
-                                Binding{name = Name{"y"}, `term` = Term{literal = Literal{`string` = "hello"}}, typeScheme = none}],
+                                Binding{name = Name{"y"}, term = Term{literal = Literal{string = "hello"}}, typeScheme = none}],
                               body = Term{
                                 variable = Name{"x"}}}}}}}},
             description = none,
@@ -617,39 +617,39 @@ term allTests =
             name = "nested lets with lambda at innermost level",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (liftLambdaAboveLet
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"x"},
-                                `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                 typeScheme = none}],
                             body = Term{
-                              `let` = Let{
-                                bindings = [Binding{name = Name{"y"}, `term` = Term{literal = Literal{`string` = "hello"}}, typeScheme = none}],
+                              let = Let{
+                                bindings = [Binding{name = Name{"y"}, term = Term{literal = Literal{string = "hello"}}, typeScheme = none}],
                                 body = Term{
                                   lambda = Lambda{
                                     parameter = Name{"z"},
                                     domain = none,
                                     body = Term{
                                       variable = Name{"x"}}}}}}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
                         lambda = Lambda{
                           parameter = Name{"z"},
                           domain = none,
                           body = Term{
-                            `let` = Let{
+                            let = Let{
                               bindings = [
                                 Binding{
                                   name = Name{"x"},
-                                  `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                  term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                   typeScheme = none}],
                               body = Term{
-                                `let` = Let{
-                                  bindings = [Binding{name = Name{"y"}, `term` = Term{literal = Literal{`string` = "hello"}}, typeScheme = none}],
+                                let = Let{
+                                  bindings = [Binding{name = Name{"y"}, term = Term{literal = Literal{string = "hello"}}, typeScheme = none}],
                                   body = Term{
                                     variable = Name{"x"}}}}}}}}}},
             description = none,
@@ -659,39 +659,39 @@ term allTests =
             name = "lambda between two lets",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (liftLambdaAboveLet
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"x"},
-                                `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                 typeScheme = none}],
                             body = Term{
                               lambda = Lambda{
                                 parameter = Name{"y"},
                                 domain = none,
                                 body = Term{
-                                  `let` = Let{
-                                    bindings = [Binding{name = Name{"z"}, `term` = Term{literal = Literal{`string` = "hello"}}, typeScheme = none}],
+                                  let = Let{
+                                    bindings = [Binding{name = Name{"z"}, term = Term{literal = Literal{string = "hello"}}, typeScheme = none}],
                                     body = Term{
                                       variable = Name{"x"}}}}}}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
                         lambda = Lambda{
                           parameter = Name{"y"},
                           domain = none,
                           body = Term{
-                            `let` = Let{
+                            let = Let{
                               bindings = [
                                 Binding{
                                   name = Name{"x"},
-                                  `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                  term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                   typeScheme = none}],
                               body = Term{
-                                `let` = Let{
-                                  bindings = [Binding{name = Name{"z"}, `term` = Term{literal = Literal{`string` = "hello"}}, typeScheme = none}],
+                                let = Let{
+                                  bindings = [Binding{name = Name{"z"}, term = Term{literal = Literal{string = "hello"}}, typeScheme = none}],
                                   body = Term{
                                     variable = Name{"x"}}}}}}}}}},
             description = none,
@@ -701,14 +701,14 @@ term allTests =
             name = "multiple lambdas between nested lets",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (liftLambdaAboveLet
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"a"},
-                                `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
+                                term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                 typeScheme = none}],
                             body = Term{
                               lambda = Lambda{
@@ -719,15 +719,15 @@ term allTests =
                                     parameter = Name{"y"},
                                     domain = none,
                                     body = Term{
-                                      `let` = Let{
+                                      let = Let{
                                         bindings = [
                                           Binding{
                                             name = Name{"b"},
-                                            `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
+                                            term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                             typeScheme = none}],
                                         body = Term{
                                           variable = Name{"a"}}}}}}}}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
                         lambda = Lambda{
                           parameter = Name{"x"},
@@ -737,18 +737,18 @@ term allTests =
                               parameter = Name{"y"},
                               domain = none,
                               body = Term{
-                                `let` = Let{
+                                let = Let{
                                   bindings = [
                                     Binding{
                                       name = Name{"a"},
-                                      `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
+                                      term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                       typeScheme = none}],
                                   body = Term{
-                                    `let` = Let{
+                                    let = Let{
                                       bindings = [
                                         Binding{
                                           name = Name{"b"},
-                                          `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
+                                          term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                           typeScheme = none}],
                                       body = Term{
                                         variable = Name{"a"}}}}}}}}}}}},
@@ -759,7 +759,7 @@ term allTests =
             name = "multiple lambdas already above let",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (liftLambdaAboveLet
                         Term{
                           lambda = Lambda{
@@ -770,15 +770,15 @@ term allTests =
                                 parameter = Name{"y"},
                                 domain = none,
                                 body = Term{
-                                  `let` = Let{
+                                  let = Let{
                                     bindings = [
                                       Binding{
                                         name = Name{"z"},
-                                        `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                        term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                         typeScheme = none}],
                                     body = Term{
                                       variable = Name{"z"}}}}}}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
                         lambda = Lambda{
                           parameter = Name{"x"},
@@ -788,11 +788,11 @@ term allTests =
                               parameter = Name{"y"},
                               domain = none,
                               body = Term{
-                                `let` = Let{
+                                let = Let{
                                   bindings = [
                                     Binding{
                                       name = Name{"z"},
-                                      `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                      term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                       typeScheme = none}],
                                   body = Term{
                                     variable = Name{"z"}}}}}}}}}},
@@ -803,16 +803,16 @@ term allTests =
             name = "annotation above let containing lambda",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (liftLambdaAboveLet
                         Term{
                           annotated = AnnotatedTerm{
                             body = Term{
-                              `let` = Let{
+                              let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"x"},
-                                    `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                    term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                     typeScheme = none}],
                                 body = Term{
                                   lambda = Lambda{
@@ -821,11 +821,11 @@ term allTests =
                                     body = Term{
                                       variable = Name{"x"}}}}}},
                             annotation = Term{
-                              `map` = maps.mapKeys
-                                  (λn.Term{
+                              map = maps.mapKeys
+                                  (λn. Term{
                                       variable = n})
                                   {=}}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
                         annotated = AnnotatedTerm{
                           body = Term{
@@ -833,17 +833,17 @@ term allTests =
                               parameter = Name{"y"},
                               domain = none,
                               body = Term{
-                                `let` = Let{
+                                let = Let{
                                   bindings = [
                                     Binding{
                                       name = Name{"x"},
-                                      `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                      term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                       typeScheme = none}],
                                   body = Term{
                                     variable = Name{"x"}}}}}},
                           annotation = Term{
-                            `map` = maps.mapKeys
-                                (λn.Term{
+                            map = maps.mapKeys
+                                (λn. Term{
                                     variable = n})
                                 {=}}}}}},
             description = none,
@@ -853,14 +853,14 @@ term allTests =
             name = "annotation above lambda in let body",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (liftLambdaAboveLet
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"x"},
-                                `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                 typeScheme = none}],
                             body = Term{
                               annotated = AnnotatedTerm{
@@ -871,11 +871,11 @@ term allTests =
                                     body = Term{
                                       variable = Name{"x"}}}},
                                 annotation = Term{
-                                  `map` = maps.mapKeys
-                                      (λn.Term{
+                                  map = maps.mapKeys
+                                      (λn. Term{
                                           variable = n})
                                       {=}}}}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
                         lambda = Lambda{
                           parameter = Name{"y"},
@@ -883,17 +883,17 @@ term allTests =
                           body = Term{
                             annotated = AnnotatedTerm{
                               body = Term{
-                                `let` = Let{
+                                let = Let{
                                   bindings = [
                                     Binding{
                                       name = Name{"x"},
-                                      `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                      term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                       typeScheme = none}],
                                   body = Term{
                                     variable = Name{"x"}}}},
                               annotation = Term{
-                                `map` = maps.mapKeys
-                                    (λn.Term{
+                                map = maps.mapKeys
+                                    (λn. Term{
                                         variable = n})
                                     {=}}}}}}}},
             description = none,
@@ -903,14 +903,14 @@ term allTests =
             name = "annotation between two lambdas",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (liftLambdaAboveLet
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"x"},
-                                `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                 typeScheme = none}],
                             body = Term{
                               lambda = Lambda{
@@ -925,11 +925,11 @@ term allTests =
                                         body = Term{
                                           variable = Name{"x"}}}},
                                     annotation = Term{
-                                      `map` = maps.mapKeys
-                                          (λn.Term{
+                                      map = maps.mapKeys
+                                          (λn. Term{
                                               variable = n})
                                           {=}}}}}}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
                         lambda = Lambda{
                           parameter = Name{"y"},
@@ -941,17 +941,17 @@ term allTests =
                               body = Term{
                                 annotated = AnnotatedTerm{
                                   body = Term{
-                                    `let` = Let{
+                                    let = Let{
                                       bindings = [
                                         Binding{
                                           name = Name{"x"},
-                                          `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                          term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                           typeScheme = none}],
                                       body = Term{
                                         variable = Name{"x"}}}},
                                   annotation = Term{
-                                    `map` = maps.mapKeys
-                                        (λn.Term{
+                                    map = maps.mapKeys
+                                        (λn. Term{
                                             variable = n})
                                         {=}}}}}}}}}},
             description = none,
@@ -961,14 +961,14 @@ term allTests =
             name = "annotation on the body of lambda in let",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (liftLambdaAboveLet
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"x"},
-                                `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                 typeScheme = none}],
                             body = Term{
                               lambda = Lambda{
@@ -979,29 +979,29 @@ term allTests =
                                     body = Term{
                                       variable = Name{"x"}},
                                     annotation = Term{
-                                      `map` = maps.mapKeys
-                                          (λn.Term{
+                                      map = maps.mapKeys
+                                          (λn. Term{
                                               variable = n})
                                           {=}}}}}}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
                         lambda = Lambda{
                           parameter = Name{"y"},
                           domain = none,
                           body = Term{
-                            `let` = Let{
+                            let = Let{
                               bindings = [
                                 Binding{
                                   name = Name{"x"},
-                                  `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                  term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                   typeScheme = none}],
                               body = Term{
                                 annotated = AnnotatedTerm{
                                   body = Term{
                                     variable = Name{"x"}},
                                   annotation = Term{
-                                    `map` = maps.mapKeys
-                                        (λn.Term{
+                                    map = maps.mapKeys
+                                        (λn. Term{
                                             variable = n})
                                         {=}}}}}}}}}},
             description = none,
@@ -1011,7 +1011,7 @@ term allTests =
             name = "annotation on lambda already above let",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (liftLambdaAboveLet
                         Term{
                           annotated = AnnotatedTerm{
@@ -1020,20 +1020,20 @@ term allTests =
                                 parameter = Name{"y"},
                                 domain = none,
                                 body = Term{
-                                  `let` = Let{
+                                  let = Let{
                                     bindings = [
                                       Binding{
                                         name = Name{"x"},
-                                        `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                        term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                         typeScheme = none}],
                                     body = Term{
                                       variable = Name{"x"}}}}}},
                             annotation = Term{
-                              `map` = maps.mapKeys
-                                  (λn.Term{
+                              map = maps.mapKeys
+                                  (λn. Term{
                                       variable = n})
                                   {=}}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
                         annotated = AnnotatedTerm{
                           body = Term{
@@ -1041,17 +1041,17 @@ term allTests =
                               parameter = Name{"y"},
                               domain = none,
                               body = Term{
-                                `let` = Let{
+                                let = Let{
                                   bindings = [
                                     Binding{
                                       name = Name{"x"},
-                                      `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                      term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                       typeScheme = none}],
                                   body = Term{
                                     variable = Name{"x"}}}}}},
                           annotation = Term{
-                            `map` = maps.mapKeys
-                                (λn.Term{
+                            map = maps.mapKeys
+                                (λn. Term{
                                     variable = n})
                                 {=}}}}}},
             description = none,
@@ -1061,41 +1061,37 @@ term allTests =
             name = "let-lambda inside a list",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (liftLambdaAboveLet
                         Term{
-                          `list` = [
-                            Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
+                          list = [
+                            Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                             Term{
-                              `let` = Let{
+                              let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"x"},
-                                    `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                    term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                     typeScheme = none}],
-                                body = Term{
-                                  lambda = Lambda{
-                                    parameter = Name{"y"},
-                                    domain = none,
-                                    body = Term{variable = Name{"x"}}}}}},
-                            Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}}]}),
-                expected = λ`_`.`term`
+                                body = Term{lambda = Lambda{parameter = Name{"y"}, domain = none, body = Term{variable = Name{"x"}}}}}},
+                            Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]}),
+                expected = λ_. `term`
                       Term{
-                        `list` = [
-                          Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
+                        list = [
+                          Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                           Term{
                             lambda = Lambda{
                               parameter = Name{"y"},
                               domain = none,
                               body = Term{
-                                `let` = Let{
+                                let = Let{
                                   bindings = [
                                     Binding{
                                       name = Name{"x"},
-                                      `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                      term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                       typeScheme = none}],
                                   body = Term{variable = Name{"x"}}}}}},
-                          Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}}]}}},
+                          Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1103,47 +1099,39 @@ term allTests =
             name = "let-lambda in multiple list elements",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (liftLambdaAboveLet
                         Term{
-                          `list` = [
+                          list = [
                             Term{
-                              `let` = Let{
+                              let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"x"},
-                                    `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
+                                    term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                     typeScheme = none}],
-                                body = Term{
-                                  lambda = Lambda{
-                                    parameter = Name{"y"},
-                                    domain = none,
-                                    body = Term{variable = Name{"x"}}}}}},
+                                body = Term{lambda = Lambda{parameter = Name{"y"}, domain = none, body = Term{variable = Name{"x"}}}}}},
                             Term{
-                              `let` = Let{
+                              let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"z"},
-                                    `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
+                                    term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                     typeScheme = none}],
-                                body = Term{
-                                  lambda = Lambda{
-                                    parameter = Name{"w"},
-                                    domain = none,
-                                    body = Term{variable = Name{"z"}}}}}}]}),
-                expected = λ`_`.`term`
+                                body = Term{lambda = Lambda{parameter = Name{"w"}, domain = none, body = Term{variable = Name{"z"}}}}}}]}),
+                expected = λ_. `term`
                       Term{
-                        `list` = [
+                        list = [
                           Term{
                             lambda = Lambda{
                               parameter = Name{"y"},
                               domain = none,
                               body = Term{
-                                `let` = Let{
+                                let = Let{
                                   bindings = [
                                     Binding{
                                       name = Name{"x"},
-                                      `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
+                                      term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                       typeScheme = none}],
                                   body = Term{variable = Name{"x"}}}}}},
                           Term{
@@ -1151,11 +1139,11 @@ term allTests =
                               parameter = Name{"w"},
                               domain = none,
                               body = Term{
-                                `let` = Let{
+                                let = Let{
                                   bindings = [
                                     Binding{
                                       name = Name{"z"},
-                                      `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
+                                      term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                       typeScheme = none}],
                                   body = Term{variable = Name{"z"}}}}}}]}}},
             description = none,
@@ -1165,19 +1153,19 @@ term allTests =
             name = "let-lambda in a let binding value",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (liftLambdaAboveLet
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"f"},
-                                `term` = Term{
-                                  `let` = Let{
+                                term = Term{
+                                  let = Let{
                                     bindings = [
                                       Binding{
                                         name = Name{"x"},
-                                        `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                        term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                         typeScheme = none}],
                                     body = Term{
                                       lambda = Lambda{
@@ -1187,22 +1175,22 @@ term allTests =
                                 typeScheme = none}],
                             body = Term{
                               variable = Name{"f"}}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
-                        `let` = Let{
+                        let = Let{
                           bindings = [
                             Binding{
                               name = Name{"f"},
-                              `term` = Term{
+                              term = Term{
                                 lambda = Lambda{
                                   parameter = Name{"y"},
                                   domain = none,
                                   body = Term{
-                                    `let` = Let{
+                                    let = Let{
                                       bindings = [
                                         Binding{
                                           name = Name{"x"},
-                                          `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                          term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                           typeScheme = none}],
                                       body = Term{variable = Name{"x"}}}}}},
                               typeScheme = none}],
@@ -1215,24 +1203,20 @@ term allTests =
             name = "let-lambda inside a pair",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (liftLambdaAboveLet
                         Term{
                           pair = (
                               Term{
-                                `let` = Let{
+                                let = Let{
                                   bindings = [
                                     Binding{
                                       name = Name{"x"},
-                                      `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                      term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                       typeScheme = none}],
-                                  body = Term{
-                                    lambda = Lambda{
-                                      parameter = Name{"y"},
-                                      domain = none,
-                                      body = Term{variable = Name{"x"}}}}}},
-                              Term{literal = Literal{`string` = "test"}})}),
-                expected = λ`_`.`term`
+                                  body = Term{lambda = Lambda{parameter = Name{"y"}, domain = none, body = Term{variable = Name{"x"}}}}}},
+                              Term{literal = Literal{string = "test"}})}),
+                expected = λ_. `term`
                       Term{
                         pair = (
                             Term{
@@ -1240,14 +1224,14 @@ term allTests =
                                 parameter = Name{"y"},
                                 domain = none,
                                 body = Term{
-                                  `let` = Let{
+                                  let = Let{
                                     bindings = [
                                       Binding{
                                         name = Name{"x"},
-                                        `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                        term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                         typeScheme = none}],
                                     body = Term{variable = Name{"x"}}}}}},
-                            Term{literal = Literal{`string` = "test"}})}}},
+                            Term{literal = Literal{string = "test"}})}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1255,35 +1239,27 @@ term allTests =
             name = "let-lambda in both elements of a pair",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (liftLambdaAboveLet
                         Term{
                           pair = (
                               Term{
-                                `let` = Let{
+                                let = Let{
                                   bindings = [
                                     Binding{
                                       name = Name{"x"},
-                                      `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
+                                      term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                       typeScheme = none}],
-                                  body = Term{
-                                    lambda = Lambda{
-                                      parameter = Name{"y"},
-                                      domain = none,
-                                      body = Term{variable = Name{"x"}}}}}},
+                                  body = Term{lambda = Lambda{parameter = Name{"y"}, domain = none, body = Term{variable = Name{"x"}}}}}},
                               Term{
-                                `let` = Let{
+                                let = Let{
                                   bindings = [
                                     Binding{
                                       name = Name{"z"},
-                                      `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
+                                      term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                       typeScheme = none}],
-                                  body = Term{
-                                    lambda = Lambda{
-                                      parameter = Name{"w"},
-                                      domain = none,
-                                      body = Term{variable = Name{"z"}}}}}})}),
-                expected = λ`_`.`term`
+                                  body = Term{lambda = Lambda{parameter = Name{"w"}, domain = none, body = Term{variable = Name{"z"}}}}}})}),
+                expected = λ_. `term`
                       Term{
                         pair = (
                             Term{
@@ -1291,11 +1267,11 @@ term allTests =
                                 parameter = Name{"y"},
                                 domain = none,
                                 body = Term{
-                                  `let` = Let{
+                                  let = Let{
                                     bindings = [
                                       Binding{
                                         name = Name{"x"},
-                                        `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
+                                        term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                         typeScheme = none}],
                                     body = Term{variable = Name{"x"}}}}}},
                             Term{
@@ -1303,11 +1279,11 @@ term allTests =
                                 parameter = Name{"w"},
                                 domain = none,
                                 body = Term{
-                                  `let` = Let{
+                                  let = Let{
                                     bindings = [
                                       Binding{
                                         name = Name{"z"},
-                                        `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
+                                        term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                         typeScheme = none}],
                                     body = Term{variable = Name{"z"}}}}}})}}},
             description = none,
@@ -1317,18 +1293,18 @@ term allTests =
             name = "let-lambda inside lambda body",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (liftLambdaAboveLet
                         Term{
                           lambda = Lambda{
                             parameter = Name{"outer"},
                             domain = none,
                             body = Term{
-                              `let` = Let{
+                              let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"x"},
-                                    `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                    term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                     typeScheme = none}],
                                 body = Term{
                                   lambda = Lambda{
@@ -1336,7 +1312,7 @@ term allTests =
                                     domain = none,
                                     body = Term{
                                       variable = Name{"x"}}}}}}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
                         lambda = Lambda{
                           parameter = Name{"outer"},
@@ -1346,11 +1322,11 @@ term allTests =
                               parameter = Name{"inner"},
                               domain = none,
                               body = Term{
-                                `let` = Let{
+                                let = Let{
                                   bindings = [
                                     Binding{
                                       name = Name{"x"},
-                                      `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                      term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                       typeScheme = none}],
                                   body = Term{
                                     variable = Name{"x"}}}}}}}}}},
@@ -1361,25 +1337,25 @@ term allTests =
         name = "topologicalSortBindings",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "isolated bindings",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`list`
-                      (λgroup.`list`
-                          (λpair.concat
+                actual = λ_. `list`
+                      (λgroup. `list`
+                          (λpair. concat
                               ["(", Name[] (first pair), ", ", `term` (second pair), ")"])
                           group)
                       (topologicalSortBindingMap
                         (maps.fromList
-                          [(Name{"a"}, Term{literal = Literal{`string` = "foo"}}), (Name{"b"}, Term{literal = Literal{`string` = "bar"}})])),
-                expected = λ`_`.`list`
-                      (λgroup.`list`
-                          (λpair.concat
+                          [(Name{"a"}, Term{literal = Literal{string = "foo"}}), (Name{"b"}, Term{literal = Literal{string = "bar"}})])),
+                expected = λ_. `list`
+                      (λgroup. `list`
+                          (λpair. concat
                               ["(", Name[] (first pair), ", ", `term` (second pair), ")"])
                           group)
-                      [[(Name{"a"}, Term{literal = Literal{`string` = "foo"}})], [(Name{"b"}, Term{literal = Literal{`string` = "bar"}})]]}},
+                      [[(Name{"a"}, Term{literal = Literal{string = "foo"}})], [(Name{"b"}, Term{literal = Literal{string = "bar"}})]]}},
             description = none,
             tags = [],
             provisions = []},
@@ -1387,20 +1363,20 @@ term allTests =
             name = "single recursive binding",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`list`
-                      (λgroup.`list`
-                          (λpair.concat
+                actual = λ_. `list`
+                      (λgroup. `list`
+                          (λpair. concat
                               ["(", Name[] (first pair), ", ", `term` (second pair), ")"])
                           group)
                       (topologicalSortBindingMap
                         (maps.fromList
-                          [(Name{"a"}, Term{`list` = [Term{variable = Name{"a"}}]})])),
-                expected = λ`_`.`list`
-                      (λgroup.`list`
-                          (λpair.concat
+                          [(Name{"a"}, Term{list = [Term{variable = Name{"a"}}]})])),
+                expected = λ_. `list`
+                      (λgroup. `list`
+                          (λpair. concat
                               ["(", Name[] (first pair), ", ", `term` (second pair), ")"])
                           group)
-                      [[(Name{"a"}, Term{`list` = [Term{variable = Name{"a"}}]})]]}},
+                      [[(Name{"a"}, Term{list = [Term{variable = Name{"a"}}]})]]}},
             description = none,
             tags = [],
             provisions = []},
@@ -1408,20 +1384,20 @@ term allTests =
             name = "mutually recursive bindings",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`list`
-                      (λgroup.`list`
-                          (λpair.concat
+                actual = λ_. `list`
+                      (λgroup. `list`
+                          (λpair. concat
                               ["(", Name[] (first pair), ", ", `term` (second pair), ")"])
                           group)
                       (topologicalSortBindingMap
                         (maps.fromList
-                          [(Name{"a"}, Term{`list` = [Term{variable = Name{"b"}}]}), (Name{"b"}, Term{`list` = [Term{variable = Name{"a"}}]})])),
-                expected = λ`_`.`list`
-                      (λgroup.`list`
-                          (λpair.concat
+                          [(Name{"a"}, Term{list = [Term{variable = Name{"b"}}]}), (Name{"b"}, Term{list = [Term{variable = Name{"a"}}]})])),
+                expected = λ_. `list`
+                      (λgroup. `list`
+                          (λpair. concat
                               ["(", Name[] (first pair), ", ", `term` (second pair), ")"])
                           group)
-                      [[(Name{"a"}, Term{`list` = [Term{variable = Name{"b"}}]}), (Name{"b"}, Term{`list` = [Term{variable = Name{"a"}}]})]]}},
+                      [[(Name{"a"}, Term{list = [Term{variable = Name{"b"}}]}), (Name{"b"}, Term{list = [Term{variable = Name{"a"}}]})]]}},
             description = none,
             tags = [],
             provisions = []},
@@ -1429,29 +1405,29 @@ term allTests =
             name = "mixed bindings",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`list`
-                      (λgroup.`list`
-                          (λpair.concat
+                actual = λ_. `list`
+                      (λgroup. `list`
+                          (λpair. concat
                               ["(", Name[] (first pair), ", ", `term` (second pair), ")"])
                           group)
                       (topologicalSortBindingMap
                         (maps.fromList
                           [
                             (Name{"a"}, Term{variable = Name{"b"}}),
-                            (Name{"b"}, Term{`list` = [Term{variable = Name{"a"}}, Term{variable = Name{"c"}}]}),
-                            (Name{"c"}, Term{literal = Literal{`string` = "foo"}}),
-                            (Name{"d"}, Term{literal = Literal{`string` = "bar"}})])),
-                expected = λ`_`.`list`
-                      (λgroup.`list`
-                          (λpair.concat
+                            (Name{"b"}, Term{list = [Term{variable = Name{"a"}}, Term{variable = Name{"c"}}]}),
+                            (Name{"c"}, Term{literal = Literal{string = "foo"}}),
+                            (Name{"d"}, Term{literal = Literal{string = "bar"}})])),
+                expected = λ_. `list`
+                      (λgroup. `list`
+                          (λpair. concat
                               ["(", Name[] (first pair), ", ", `term` (second pair), ")"])
                           group)
                       [
-                        [(Name{"c"}, Term{literal = Literal{`string` = "foo"}})],
+                        [(Name{"c"}, Term{literal = Literal{string = "foo"}})],
                         [
                           (Name{"a"}, Term{variable = Name{"b"}}),
-                          (Name{"b"}, Term{`list` = [Term{variable = Name{"a"}}, Term{variable = Name{"c"}}]})],
-                        [(Name{"d"}, Term{literal = Literal{`string` = "bar"}})]]}},
+                          (Name{"b"}, Term{list = [Term{variable = Name{"a"}}, Term{variable = Name{"c"}}]})],
+                        [(Name{"d"}, Term{literal = Literal{string = "bar"}})]]}},
             description = none,
             tags = [],
             provisions = []},
@@ -1459,9 +1435,9 @@ term allTests =
             name = "type-annotated binding is dependency-free",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`list`
-                      (λgroup.`list`
-                          (λpair.concat
+                actual = λ_. `list`
+                      (λgroup. `list`
+                          (λpair. concat
                               ["(", Name[] (first pair), ", ", `term` (second pair), ")"])
                           group)
                       (topologicalSortBindingMap
@@ -1473,13 +1449,13 @@ term allTests =
                                 annotated = AnnotatedTerm{
                                   body = Term{variable = Name{"b"}},
                                   annotation = Term{
-                                    `map` = maps.mapKeys
-                                        (λn.Term{variable = n})
-                                        {keyType = Term{literal = Literal{`string` = "someType"}}}}}}),
-                            (Name{"b"}, Term{literal = Literal{`string` = "bar"}})])),
-                expected = λ`_`.`list`
-                      (λgroup.`list`
-                          (λpair.concat
+                                    map = maps.mapKeys
+                                        (λn. Term{variable = n})
+                                        {keyType = Term{literal = Literal{string = "someType"}}}}}}),
+                            (Name{"b"}, Term{literal = Literal{string = "bar"}})])),
+                expected = λ_. `list`
+                      (λgroup. `list`
+                          (λpair. concat
                               ["(", Name[] (first pair), ", ", `term` (second pair), ")"])
                           group)
                       [
@@ -1490,11 +1466,11 @@ term allTests =
                               annotated = AnnotatedTerm{
                                 body = Term{variable = Name{"b"}},
                                 annotation = Term{
-                                  `map` = maps.mapKeys
-                                      (λn.Term{variable = n})
-                                      {keyType = Term{literal = Literal{`string` = "someType"}}}}}})],
-                        [(Name{"b"}, Term{literal = Literal{`string` = "bar"}})]]}},
+                                  map = maps.mapKeys
+                                      (λn. Term{variable = n})
+                                      {keyType = Term{literal = Literal{string = "someType"}}}}}})],
+                        [(Name{"b"}, Term{literal = Literal{string = "bar"}})]]}},
             description = none,
             tags = [],
             provisions = []}]}],
-    `cases` = []}
+    cases = []}

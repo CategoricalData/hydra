@@ -3,9 +3,9 @@ module hydra.core.ast
 
 ## Operator associativity
 type Associativity = union{
-  `none`: unit,
-  `left`: unit,
-  `right`: unit,
+  none: unit,
+  left: unit,
+  right: unit,
   both: unit}
 
 ## Formatting option for code blocks
@@ -108,10 +108,10 @@ type OpExpr = record{
 type Padding = record{
 
   ## Padding to the left of the operator
-  `left`: Ws,
+  left: Ws,
 
   ## Padding to the right of the operator
-  `right`: Ws}
+  right: Ws}
 
 ## Operator precedence
 type Precedence = wrap(int32)
@@ -132,7 +132,7 @@ type Symbol = wrap(string)
 type Ws = union{
 
   ## No whitespace
-  `none`: unit,
+  none: unit,
 
   ## A single space
   space: unit,

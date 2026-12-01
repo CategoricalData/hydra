@@ -32,43 +32,37 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  `primitive`: PrimitiveDefinition,
+>  primitive: PrimitiveDefinition,
 #^^ source.hydra
-#  ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#   ^^^^^^^^^ source.hydra variable.other.escaped.hydra
-#            ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#             ^ source.hydra punctuation.separator.type.hydra
-#              ^ source.hydra
-#               ^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                  ^^ source.hydra
+#  ^^^^^^^^^ source.hydra variable.other.member.hydra
+#           ^ source.hydra punctuation.separator.type.hydra
+#            ^ source.hydra
+#             ^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
+#                                ^^ source.hydra
 >
 >  ## A term definition
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  `term`: TermDefinition,
+>  term: TermDefinition,
 #^^ source.hydra
-#  ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#   ^^^^ source.hydra variable.other.escaped.hydra
-#       ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#        ^ source.hydra punctuation.separator.type.hydra
-#         ^ source.hydra
-#          ^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                        ^^ source.hydra
+#  ^^^^ source.hydra variable.other.member.hydra
+#      ^ source.hydra punctuation.separator.type.hydra
+#       ^ source.hydra
+#        ^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
+#                      ^^ source.hydra
 >
 >  ## A type definition
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  `type`: TypeDefinition}
+>  type: TypeDefinition}
 #^^ source.hydra
-#  ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#   ^^^^ source.hydra variable.other.escaped.hydra
-#       ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#        ^ source.hydra punctuation.separator.type.hydra
-#         ^ source.hydra
-#          ^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                        ^^ source.hydra
+#  ^^^^ source.hydra variable.other.member.hydra
+#      ^ source.hydra punctuation.separator.type.hydra
+#       ^ source.hydra
+#        ^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
+#                      ^^ source.hydra
 >
 >## A typed reference to a definition: a type, a term, or a primitive, identified by name
 #^^ source.hydra comment.block.documentation.hydra
@@ -87,43 +81,37 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  `primitive`: Name,
+>  primitive: Name,
 #^^ source.hydra
-#  ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#   ^^^^^^^^^ source.hydra variable.other.escaped.hydra
-#            ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#             ^ source.hydra punctuation.separator.type.hydra
-#              ^ source.hydra
-#               ^^^^ source.hydra entity.name.type.hydra
-#                   ^^ source.hydra
+#  ^^^^^^^^^ source.hydra variable.other.member.hydra
+#           ^ source.hydra punctuation.separator.type.hydra
+#            ^ source.hydra
+#             ^^^^ source.hydra entity.name.type.hydra
+#                 ^^ source.hydra
 >
 >  ## A reference to a term definition, by name
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  `term`: Name,
+>  term: Name,
 #^^ source.hydra
-#  ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#   ^^^^ source.hydra variable.other.escaped.hydra
-#       ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#        ^ source.hydra punctuation.separator.type.hydra
-#         ^ source.hydra
-#          ^^^^ source.hydra entity.name.type.hydra
-#              ^^ source.hydra
+#  ^^^^ source.hydra variable.other.member.hydra
+#      ^ source.hydra punctuation.separator.type.hydra
+#       ^ source.hydra
+#        ^^^^ source.hydra entity.name.type.hydra
+#            ^^ source.hydra
 >
 >  ## A reference to a type definition, by name
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  `type`: Name}
+>  type: Name}
 #^^ source.hydra
-#  ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#   ^^^^ source.hydra variable.other.escaped.hydra
-#       ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#        ^ source.hydra punctuation.separator.type.hydra
-#         ^ source.hydra
-#          ^^^^ source.hydra entity.name.type.hydra
-#              ^^ source.hydra
+#  ^^^^ source.hydra variable.other.member.hydra
+#      ^ source.hydra punctuation.separator.type.hydra
+#       ^ source.hydra
+#        ^^^^ source.hydra entity.name.type.hydra
+#            ^^ source.hydra
 >
 >## The scope in which a package dependency is required. Relevant mainly to dependencies on third-party (non-Hydra) artifacts, where build systems distinguish compile-time, runtime, test-only, and build-tool-only dependencies. Hydra inter-package dependencies normally leave the scope unspecified.
 #^^ source.hydra comment.block.documentation.hydra
@@ -303,15 +291,13 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  `module`: ModuleName,
+>  module: ModuleName,
 #^^ source.hydra
-#  ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#   ^^^^^^ source.hydra variable.other.escaped.hydra
-#         ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#          ^ source.hydra punctuation.separator.type.hydra
-#           ^ source.hydra
-#            ^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                      ^^ source.hydra
+#  ^^^^^^ source.hydra variable.other.member.hydra
+#        ^ source.hydra punctuation.separator.type.hydra
+#         ^ source.hydra
+#          ^^^^^^^^^^ source.hydra entity.name.type.hydra
+#                    ^^ source.hydra
 >
 >  ## A reference to a package, by name
 #^^ source.hydra
@@ -479,15 +465,13 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  `module`: ModuleName,
+>  module: ModuleName,
 #^^ source.hydra
-#  ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#   ^^^^^^ source.hydra variable.other.escaped.hydra
-#         ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#          ^ source.hydra punctuation.separator.type.hydra
-#           ^ source.hydra
-#            ^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                      ^^ source.hydra
+#  ^^^^^^ source.hydra variable.other.member.hydra
+#        ^ source.hydra punctuation.separator.type.hydra
+#         ^ source.hydra
+#          ^^^^^^^^^^ source.hydra entity.name.type.hydra
+#                    ^^ source.hydra
 >
 >  ## The package providing the depended-on module, if disambiguation is required
 #^^ source.hydra

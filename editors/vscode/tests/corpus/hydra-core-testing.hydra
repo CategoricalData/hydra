@@ -55,7 +55,7 @@ type TestGroup = record{
   subgroups: list<TestGroup>,
 
   ## Zero or more test cases
-  `cases`: list<TestCaseWithMetadata>}
+  cases: list<TestCaseWithMetadata>}
 
 ## A universal test case: the actual and expected values are thunks producing strings.
 type UniversalTestCase = record{

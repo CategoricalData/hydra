@@ -24,26 +24,26 @@ term allTests =
         name = "foldOverTerm",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "collect labels from single node - pre-order",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       Term{
-                        `list` = lists.map
-                            (λlit.Term{
+                        list = lists.map
+                            (λlit. Term{
                                 literal = lit})
                             (foldOverTerm
                               TraversalOrder{pre}
-                              (λacc, `term`.lists.concat
-                                  [acc, cases(Term){pair = λp.cases(Term){literal = λlit.[lit], `_` = []} (first p), `_` = []} `term`])
+                              (λacc, `term`. lists.concat
+                                  [acc, case Term `term` {pair p = case Term (first p) {literal lit = [lit], _ = []}, _ = []}])
                               []
                               Term{
-                                pair = (Term{literal = Literal{`string` = "a"}}, Term{`list` = []})})},
-                expected = λ`_`.model.term
+                                pair = (Term{literal = Literal{string = "a"}}, Term{list = []})})},
+                expected = λ_. model.term
                       Term{
-                        `list` = [Term{literal = Literal{`string` = "a"}}]}}},
+                        list = [Term{literal = Literal{string = "a"}}]}}},
             description = none,
             tags = [],
             provisions = []},
@@ -51,33 +51,33 @@ term allTests =
             name = "collect labels from tree - pre-order",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       Term{
-                        `list` = lists.map
-                            (λlit.Term{
+                        list = lists.map
+                            (λlit. Term{
                                 literal = lit})
                             (foldOverTerm
                               TraversalOrder{pre}
-                              (λacc, `term`.lists.concat
-                                  [acc, cases(Term){pair = λp.cases(Term){literal = λlit.[lit], `_` = []} (first p), `_` = []} `term`])
+                              (λacc, `term`. lists.concat
+                                  [acc, case Term `term` {pair p = case Term (first p) {literal lit = [lit], _ = []}, _ = []}])
                               []
                               Term{
                                 pair = (
-                                    Term{literal = Literal{`string` = "a"}},
+                                    Term{literal = Literal{string = "a"}},
                                     Term{
-                                      `list` = [
-                                        Term{pair = (Term{literal = Literal{`string` = "b"}}, Term{`list` = []})},
+                                      list = [
+                                        Term{pair = (Term{literal = Literal{string = "b"}}, Term{list = []})},
                                         Term{
                                           pair = (
-                                              Term{literal = Literal{`string` = "c"}},
-                                              Term{`list` = [Term{pair = (Term{literal = Literal{`string` = "d"}}, Term{`list` = []})}]})}]})})},
-                expected = λ`_`.model.term
+                                              Term{literal = Literal{string = "c"}},
+                                              Term{list = [Term{pair = (Term{literal = Literal{string = "d"}}, Term{list = []})}]})}]})})},
+                expected = λ_. model.term
                       Term{
-                        `list` = [
-                          Term{literal = Literal{`string` = "a"}},
-                          Term{literal = Literal{`string` = "b"}},
-                          Term{literal = Literal{`string` = "c"}},
-                          Term{literal = Literal{`string` = "d"}}]}}},
+                        list = [
+                          Term{literal = Literal{string = "a"}},
+                          Term{literal = Literal{string = "b"}},
+                          Term{literal = Literal{string = "c"}},
+                          Term{literal = Literal{string = "d"}}]}}},
             description = none,
             tags = [],
             provisions = []},
@@ -85,21 +85,21 @@ term allTests =
             name = "collect labels from single node - post-order",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       Term{
-                        `list` = lists.map
-                            (λlit.Term{
+                        list = lists.map
+                            (λlit. Term{
                                 literal = lit})
                             (foldOverTerm
                               TraversalOrder{post}
-                              (λacc, `term`.lists.concat
-                                  [acc, cases(Term){pair = λp.cases(Term){literal = λlit.[lit], `_` = []} (first p), `_` = []} `term`])
+                              (λacc, `term`. lists.concat
+                                  [acc, case Term `term` {pair p = case Term (first p) {literal lit = [lit], _ = []}, _ = []}])
                               []
                               Term{
-                                pair = (Term{literal = Literal{`string` = "a"}}, Term{`list` = []})})},
-                expected = λ`_`.model.term
+                                pair = (Term{literal = Literal{string = "a"}}, Term{list = []})})},
+                expected = λ_. model.term
                       Term{
-                        `list` = [Term{literal = Literal{`string` = "a"}}]}}},
+                        list = [Term{literal = Literal{string = "a"}}]}}},
             description = none,
             tags = [],
             provisions = []},
@@ -107,33 +107,33 @@ term allTests =
             name = "collect labels from tree - post-order",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       Term{
-                        `list` = lists.map
-                            (λlit.Term{
+                        list = lists.map
+                            (λlit. Term{
                                 literal = lit})
                             (foldOverTerm
                               TraversalOrder{post}
-                              (λacc, `term`.lists.concat
-                                  [acc, cases(Term){pair = λp.cases(Term){literal = λlit.[lit], `_` = []} (first p), `_` = []} `term`])
+                              (λacc, `term`. lists.concat
+                                  [acc, case Term `term` {pair p = case Term (first p) {literal lit = [lit], _ = []}, _ = []}])
                               []
                               Term{
                                 pair = (
-                                    Term{literal = Literal{`string` = "a"}},
+                                    Term{literal = Literal{string = "a"}},
                                     Term{
-                                      `list` = [
-                                        Term{pair = (Term{literal = Literal{`string` = "b"}}, Term{`list` = []})},
+                                      list = [
+                                        Term{pair = (Term{literal = Literal{string = "b"}}, Term{list = []})},
                                         Term{
                                           pair = (
-                                              Term{literal = Literal{`string` = "c"}},
-                                              Term{`list` = [Term{pair = (Term{literal = Literal{`string` = "d"}}, Term{`list` = []})}]})}]})})},
-                expected = λ`_`.model.term
+                                              Term{literal = Literal{string = "c"}},
+                                              Term{list = [Term{pair = (Term{literal = Literal{string = "d"}}, Term{list = []})}]})}]})})},
+                expected = λ_. model.term
                       Term{
-                        `list` = [
-                          Term{literal = Literal{`string` = "b"}},
-                          Term{literal = Literal{`string` = "d"}},
-                          Term{literal = Literal{`string` = "c"}},
-                          Term{literal = Literal{`string` = "a"}}]}}},
+                        list = [
+                          Term{literal = Literal{string = "b"}},
+                          Term{literal = Literal{string = "d"}},
+                          Term{literal = Literal{string = "c"}},
+                          Term{literal = Literal{string = "a"}}]}}},
             description = none,
             tags = [],
             provisions = []},
@@ -141,29 +141,26 @@ term allTests =
             name = "sum int32 literals",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = foldOverTerm
+                            int32 = foldOverTerm
                                 TraversalOrder{
                                   pre}
-                                (λacc, `term`.add
+                                (λacc, `term`. add
                                     acc
-                                    (cases(Term){
-                                      literal = λlit.cases(Literal){
-                                            integer = λintVal.cases(IntegerValue){
-                                                  `int32` = λn.n,
-                                                  `_` = 0:int32}
-                                                  intVal,
-                                            `_` = 0:int32}
-                                            lit,
-                                      `_` = 0:int32}
-                                      `term`))
+                                    (case Term `term` {
+                                      literal lit = case Literal lit {
+                                          integer intVal = case IntegerValue intVal {
+                                              int32 n = n,
+                                              _ = 0:int32},
+                                          _ = 0:int32},
+                                      _ = 0:int32}))
                                 0:int32
                                 Term{
-                                  `list` = [
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}},
+                                  list = [
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                                     Term{
                                       application = Application{
                                         function = Term{
@@ -171,12 +168,12 @@ term allTests =
                                             parameter = Name{"x"},
                                             domain = none,
                                             body = Term{variable = Name{"x"}}}},
-                                        argument = Term{literal = Literal{integer = IntegerValue{`int32` = 10:int32}}}}}]}}}},
-                expected = λ`_`.model.term
+                                        argument = Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}}}}]}}}},
+                expected = λ_. model.term
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = 52:int32}}}}},
+                            int32 = 52:int32}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -184,21 +181,21 @@ term allTests =
             name = "collect list lengths - pre-order",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       Term{
-                        `list` = lists.map
-                            (λn.Term{
+                        list = lists.map
+                            (λn. Term{
                                 literal = Literal{
                                   integer = IntegerValue{
-                                    `int32` = n}}})
+                                    int32 = n}}})
                             (foldOverTerm
                               TraversalOrder{pre}
-                              (λacc, `term`.lists.concat
-                                  [acc, cases(Term){`list` = λelems.[lists.length elems], `_` = []} `term`])
+                              (λacc, `term`. lists.concat
+                                  [acc, case Term `term` {list elems = [lists.length elems], _ = []}])
                               []
                               Term{
-                                `list` = [
-                                  Term{`list` = [Term{literal = Literal{`string` = "foo"}}, Term{literal = Literal{`string` = "bar"}}]},
+                                list = [
+                                  Term{list = [Term{literal = Literal{string = "foo"}}, Term{literal = Literal{string = "bar"}}]},
                                   Term{
                                     application = Application{
                                       function = Term{
@@ -206,13 +203,13 @@ term allTests =
                                           parameter = Name{"x"},
                                           domain = none,
                                           body = Term{variable = Name{"x"}}}},
-                                      argument = Term{`list` = [Term{literal = Literal{`string` = "quux"}}]}}}]})},
-                expected = λ`_`.model.term
+                                      argument = Term{list = [Term{literal = Literal{string = "quux"}}]}}}]})},
+                expected = λ_. model.term
                       Term{
-                        `list` = [
-                          Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                          Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                          Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}}]}}},
+                        list = [
+                          Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                          Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                          Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}]}}},
             description = none,
             tags = [],
             provisions = []},
@@ -220,21 +217,21 @@ term allTests =
             name = "collect list lengths - post-order",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       Term{
-                        `list` = lists.map
-                            (λn.Term{
+                        list = lists.map
+                            (λn. Term{
                                 literal = Literal{
                                   integer = IntegerValue{
-                                    `int32` = n}}})
+                                    int32 = n}}})
                             (foldOverTerm
                               TraversalOrder{post}
-                              (λacc, `term`.lists.concat
-                                  [acc, cases(Term){`list` = λelems.[lists.length elems], `_` = []} `term`])
+                              (λacc, `term`. lists.concat
+                                  [acc, case Term `term` {list elems = [lists.length elems], _ = []}])
                               []
                               Term{
-                                `list` = [
-                                  Term{`list` = [Term{literal = Literal{`string` = "foo"}}, Term{literal = Literal{`string` = "bar"}}]},
+                                list = [
+                                  Term{list = [Term{literal = Literal{string = "foo"}}, Term{literal = Literal{string = "bar"}}]},
                                   Term{
                                     application = Application{
                                       function = Term{
@@ -242,13 +239,13 @@ term allTests =
                                           parameter = Name{"x"},
                                           domain = none,
                                           body = Term{variable = Name{"x"}}}},
-                                      argument = Term{`list` = [Term{literal = Literal{`string` = "quux"}}]}}}]})},
-                expected = λ`_`.model.term
+                                      argument = Term{list = [Term{literal = Literal{string = "quux"}}]}}}]})},
+                expected = λ_. model.term
                       Term{
-                        `list` = [
-                          Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                          Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                          Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}}]}}},
+                        list = [
+                          Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                          Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                          Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -256,14 +253,14 @@ term allTests =
         name = "rewriteType",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "String type in left side of either is replaced",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.type
+                actual = λ_. model.type
                       (rewriteType
-                        (λrecurse, typ.ifElse
+                        (λrecurse, typ. ifElse
                             (equal
                               typ
                               Type{
@@ -275,22 +272,22 @@ term allTests =
                                   `int32`}}}
                             (recurse typ))
                         Type{
-                          `either` = EitherType{
-                            `left` = Type{
+                          either = EitherType{
+                            left = Type{
                               literal = LiteralType{
                                 `string`}},
-                            `right` = Type{
+                            right = Type{
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}}}}),
-                expected = λ`_`.model.type
+                expected = λ_. model.type
                       Type{
-                        `either` = EitherType{
-                          `left` = Type{
+                        either = EitherType{
+                          left = Type{
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}},
-                          `right` = Type{
+                          right = Type{
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}}}}},
@@ -301,9 +298,9 @@ term allTests =
             name = "String type in right side of either is replaced",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.type
+                actual = λ_. model.type
                       (rewriteType
-                        (λrecurse, typ.ifElse
+                        (λrecurse, typ. ifElse
                             (equal
                               typ
                               Type{
@@ -315,22 +312,22 @@ term allTests =
                                   `int32`}}}
                             (recurse typ))
                         Type{
-                          `either` = EitherType{
-                            `left` = Type{
+                          either = EitherType{
+                            left = Type{
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}},
-                            `right` = Type{
+                            right = Type{
                               literal = LiteralType{
                                 `string`}}}}),
-                expected = λ`_`.model.type
+                expected = λ_. model.type
                       Type{
-                        `either` = EitherType{
-                          `left` = Type{
+                        either = EitherType{
+                          left = Type{
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}},
-                          `right` = Type{
+                          right = Type{
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}}}}},
@@ -341,9 +338,9 @@ term allTests =
             name = "String types in both sides of either are replaced",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.type
+                actual = λ_. model.type
                       (rewriteType
-                        (λrecurse, typ.ifElse
+                        (λrecurse, typ. ifElse
                             (equal
                               typ
                               Type{
@@ -355,21 +352,21 @@ term allTests =
                                   `int32`}}}
                             (recurse typ))
                         Type{
-                          `either` = EitherType{
-                            `left` = Type{
+                          either = EitherType{
+                            left = Type{
                               literal = LiteralType{
                                 `string`}},
-                            `right` = Type{
+                            right = Type{
                               literal = LiteralType{
                                 `string`}}}}),
-                expected = λ`_`.model.type
+                expected = λ_. model.type
                       Type{
-                        `either` = EitherType{
-                          `left` = Type{
+                        either = EitherType{
+                          left = Type{
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}},
-                          `right` = Type{
+                          right = Type{
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}}}}},
@@ -380,9 +377,9 @@ term allTests =
             name = "String type in nested either (left of left) is replaced",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.type
+                actual = λ_. model.type
                       (rewriteType
-                        (λrecurse, typ.ifElse
+                        (λrecurse, typ. ifElse
                             (equal
                               typ
                               Type{
@@ -394,34 +391,34 @@ term allTests =
                                   `int32`}}}
                             (recurse typ))
                         Type{
-                          `either` = EitherType{
-                            `left` = Type{
-                              `either` = EitherType{
-                                `left` = Type{
+                          either = EitherType{
+                            left = Type{
+                              either = EitherType{
+                                left = Type{
                                   literal = LiteralType{
                                     `string`}},
-                                `right` = Type{
+                                right = Type{
                                   literal = LiteralType{
                                     integer = IntegerType{
                                       `int32`}}}}},
-                            `right` = Type{
+                            right = Type{
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int64`}}}}}),
-                expected = λ`_`.model.type
+                expected = λ_. model.type
                       Type{
-                        `either` = EitherType{
-                          `left` = Type{
-                            `either` = EitherType{
-                              `left` = Type{
+                        either = EitherType{
+                          left = Type{
+                            either = EitherType{
+                              left = Type{
                                 literal = LiteralType{
                                   integer = IntegerType{
                                     `int32`}}},
-                              `right` = Type{
+                              right = Type{
                                 literal = LiteralType{
                                   integer = IntegerType{
                                     `int32`}}}}},
-                          `right` = Type{
+                          right = Type{
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int64`}}}}}}},
@@ -432,9 +429,9 @@ term allTests =
             name = "String type in nested either (right of right) is replaced",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.type
+                actual = λ_. model.type
                       (rewriteType
-                        (λrecurse, typ.ifElse
+                        (λrecurse, typ. ifElse
                             (equal
                               typ
                               Type{
@@ -446,34 +443,34 @@ term allTests =
                                   `int32`}}}
                             (recurse typ))
                         Type{
-                          `either` = EitherType{
-                            `left` = Type{
+                          either = EitherType{
+                            left = Type{
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int64`}}},
-                            `right` = Type{
-                              `either` = EitherType{
-                                `left` = Type{
+                            right = Type{
+                              either = EitherType{
+                                left = Type{
                                   literal = LiteralType{
                                     integer = IntegerType{
                                       `int32`}}},
-                                `right` = Type{
+                                right = Type{
                                   literal = LiteralType{
                                     `string`}}}}}}),
-                expected = λ`_`.model.type
+                expected = λ_. model.type
                       Type{
-                        `either` = EitherType{
-                          `left` = Type{
+                        either = EitherType{
+                          left = Type{
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int64`}}},
-                          `right` = Type{
-                            `either` = EitherType{
-                              `left` = Type{
+                          right = Type{
+                            either = EitherType{
+                              left = Type{
                                 literal = LiteralType{
                                   integer = IntegerType{
                                     `int32`}}},
-                              `right` = Type{
+                              right = Type{
                                 literal = LiteralType{
                                   integer = IntegerType{
                                     `int32`}}}}}}}}},
@@ -484,9 +481,9 @@ term allTests =
             name = "String types in complex nested either are all replaced",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.type
+                actual = λ_. model.type
                       (rewriteType
-                        (λrecurse, typ.ifElse
+                        (λrecurse, typ. ifElse
                             (equal
                               typ
                               Type{
@@ -498,44 +495,44 @@ term allTests =
                                   `int32`}}}
                             (recurse typ))
                         Type{
-                          `either` = EitherType{
-                            `left` = Type{
-                              `either` = EitherType{
-                                `left` = Type{
+                          either = EitherType{
+                            left = Type{
+                              either = EitherType{
+                                left = Type{
                                   literal = LiteralType{
                                     `string`}},
-                                `right` = Type{
+                                right = Type{
                                   literal = LiteralType{
                                     `string`}}}},
-                            `right` = Type{
-                              `either` = EitherType{
-                                `left` = Type{
+                            right = Type{
+                              either = EitherType{
+                                left = Type{
                                   literal = LiteralType{
                                     `string`}},
-                                `right` = Type{
+                                right = Type{
                                   literal = LiteralType{
                                     integer = IntegerType{
                                       `int64`}}}}}}}),
-                expected = λ`_`.model.type
+                expected = λ_. model.type
                       Type{
-                        `either` = EitherType{
-                          `left` = Type{
-                            `either` = EitherType{
-                              `left` = Type{
+                        either = EitherType{
+                          left = Type{
+                            either = EitherType{
+                              left = Type{
                                 literal = LiteralType{
                                   integer = IntegerType{
                                     `int32`}}},
-                              `right` = Type{
+                              right = Type{
                                 literal = LiteralType{
                                   integer = IntegerType{
                                     `int32`}}}}},
-                          `right` = Type{
-                            `either` = EitherType{
-                              `left` = Type{
+                          right = Type{
+                            either = EitherType{
+                              left = Type{
                                 literal = LiteralType{
                                   integer = IntegerType{
                                     `int32`}}},
-                              `right` = Type{
+                              right = Type{
                                 literal = LiteralType{
                                   integer = IntegerType{
                                     `int64`}}}}}}}}},
@@ -546,9 +543,9 @@ term allTests =
             name = "String in list type is replaced",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.type
+                actual = λ_. model.type
                       (rewriteType
-                        (λrecurse, typ.ifElse
+                        (λrecurse, typ. ifElse
                             (equal
                               typ
                               Type{
@@ -560,12 +557,12 @@ term allTests =
                                   `int32`}}}
                             (recurse typ))
                         Type{
-                          `list` = Type{
+                          list = Type{
                             literal = LiteralType{
                               `string`}}}),
-                expected = λ`_`.model.type
+                expected = λ_. model.type
                       Type{
-                        `list` = Type{
+                        list = Type{
                           literal = LiteralType{
                             integer = IntegerType{
                               `int32`}}}}}},
@@ -576,9 +573,9 @@ term allTests =
             name = "String in function domain is replaced",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.type
+                actual = λ_. model.type
                       (rewriteType
-                        (λrecurse, typ.ifElse
+                        (λrecurse, typ. ifElse
                             (equal
                               typ
                               Type{
@@ -598,7 +595,7 @@ term allTests =
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int64`}}}}}),
-                expected = λ`_`.model.type
+                expected = λ_. model.type
                       Type{
                         function = FunctionType{
                           domain = Type{
@@ -616,9 +613,9 @@ term allTests =
             name = "String in function codomain is replaced",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.type
+                actual = λ_. model.type
                       (rewriteType
-                        (λrecurse, typ.ifElse
+                        (λrecurse, typ. ifElse
                             (equal
                               typ
                               Type{
@@ -638,7 +635,7 @@ term allTests =
                             codomain = Type{
                               literal = LiteralType{
                                 `string`}}}}),
-                expected = λ`_`.model.type
+                expected = λ_. model.type
                       Type{
                         function = FunctionType{
                           domain = Type{
@@ -656,9 +653,9 @@ term allTests =
             name = "String in optional type is replaced",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.type
+                actual = λ_. model.type
                       (rewriteType
-                        (λrecurse, typ.ifElse
+                        (λrecurse, typ. ifElse
                             (equal
                               typ
                               Type{
@@ -670,12 +667,12 @@ term allTests =
                                   `int32`}}}
                             (recurse typ))
                         Type{
-                          `optional` = Type{
+                          optional = Type{
                             literal = LiteralType{
                               `string`}}}),
-                expected = λ`_`.model.type
+                expected = λ_. model.type
                       Type{
-                        `optional` = Type{
+                        optional = Type{
                           literal = LiteralType{
                             integer = IntegerType{
                               `int32`}}}}}},
@@ -686,30 +683,30 @@ term allTests =
         name = "rewriteTerm",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "string literal foo replaced with bar",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       (rewriteTerm
-                        (λrecurse, `term`.ifElse
+                        (λrecurse, `term`. ifElse
                             (equal
                               `term`
                               Term{
                                 literal = Literal{
-                                  `string` = "foo"}})
+                                  string = "foo"}})
                             Term{
                               literal = Literal{
-                                `string` = "bar"}}
+                                string = "bar"}}
                             (recurse `term`))
                         Term{
                           literal = Literal{
-                            `string` = "foo"}}),
-                expected = λ`_`.model.term
+                            string = "foo"}}),
+                expected = λ_. model.term
                       Term{
                         literal = Literal{
-                          `string` = "bar"}}}},
+                          string = "bar"}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -717,20 +714,20 @@ term allTests =
             name = "string in variable not changed",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       (rewriteTerm
-                        (λrecurse, `term`.ifElse
+                        (λrecurse, `term`. ifElse
                             (equal
                               `term`
                               Term{
                                 literal = Literal{
-                                  `string` = "foo"}})
+                                  string = "foo"}})
                             Term{
                               literal = Literal{
-                                `string` = "bar"}}
+                                string = "bar"}}
                             (recurse `term`))
                         Term{variable = Name{"x"}}),
-                expected = λ`_`.model.term Term{variable = Name{"x"}}}},
+                expected = λ_. model.term Term{variable = Name{"x"}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -738,23 +735,23 @@ term allTests =
             name = "string in list",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       (rewriteTerm
-                        (λrecurse, `term`.ifElse
+                        (λrecurse, `term`. ifElse
                             (equal
                               `term`
                               Term{
                                 literal = Literal{
-                                  `string` = "foo"}})
+                                  string = "foo"}})
                             Term{
                               literal = Literal{
-                                `string` = "bar"}}
+                                string = "bar"}}
                             (recurse `term`))
                         Term{
-                          `list` = [Term{literal = Literal{`string` = "foo"}}, Term{literal = Literal{`string` = "baz"}}]}),
-                expected = λ`_`.model.term
+                          list = [Term{literal = Literal{string = "foo"}}, Term{literal = Literal{string = "baz"}}]}),
+                expected = λ_. model.term
                       Term{
-                        `list` = [Term{literal = Literal{`string` = "bar"}}, Term{literal = Literal{`string` = "baz"}}]}}},
+                        list = [Term{literal = Literal{string = "bar"}}, Term{literal = Literal{string = "baz"}}]}}},
             description = none,
             tags = [],
             provisions = []},
@@ -762,29 +759,29 @@ term allTests =
             name = "multiple strings in list",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       (rewriteTerm
-                        (λrecurse, `term`.ifElse
+                        (λrecurse, `term`. ifElse
                             (equal
                               `term`
                               Term{
                                 literal = Literal{
-                                  `string` = "foo"}})
+                                  string = "foo"}})
                             Term{
                               literal = Literal{
-                                `string` = "bar"}}
+                                string = "bar"}}
                             (recurse `term`))
                         Term{
-                          `list` = [
-                            Term{literal = Literal{`string` = "foo"}},
-                            Term{literal = Literal{`string` = "foo"}},
-                            Term{literal = Literal{`string` = "baz"}}]}),
-                expected = λ`_`.model.term
+                          list = [
+                            Term{literal = Literal{string = "foo"}},
+                            Term{literal = Literal{string = "foo"}},
+                            Term{literal = Literal{string = "baz"}}]}),
+                expected = λ_. model.term
                       Term{
-                        `list` = [
-                          Term{literal = Literal{`string` = "bar"}},
-                          Term{literal = Literal{`string` = "bar"}},
-                          Term{literal = Literal{`string` = "baz"}}]}}},
+                        list = [
+                          Term{literal = Literal{string = "bar"}},
+                          Term{literal = Literal{string = "bar"}},
+                          Term{literal = Literal{string = "baz"}}]}}},
             description = none,
             tags = [],
             provisions = []},
@@ -792,27 +789,27 @@ term allTests =
             name = "string in optional (just)",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       (rewriteTerm
-                        (λrecurse, `term`.ifElse
+                        (λrecurse, `term`. ifElse
                             (equal
                               `term`
                               Term{
                                 literal = Literal{
-                                  `string` = "foo"}})
+                                  string = "foo"}})
                             Term{
                               literal = Literal{
-                                `string` = "bar"}}
+                                string = "bar"}}
                             (recurse `term`))
                         Term{
-                          `optional` = given(Term{
+                          optional = given(Term{
                               literal = Literal{
-                                `string` = "foo"}})}),
-                expected = λ`_`.model.term
+                                string = "foo"}})}),
+                expected = λ_. model.term
                       Term{
-                        `optional` = given(Term{
+                        optional = given(Term{
                             literal = Literal{
-                              `string` = "bar"}})}}},
+                              string = "bar"}})}}},
             description = none,
             tags = [],
             provisions = []},
@@ -820,17 +817,17 @@ term allTests =
             name = "string in function application",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       (rewriteTerm
-                        (λrecurse, `term`.ifElse
+                        (λrecurse, `term`. ifElse
                             (equal
                               `term`
                               Term{
                                 literal = Literal{
-                                  `string` = "foo"}})
+                                  string = "foo"}})
                             Term{
                               literal = Literal{
-                                `string` = "bar"}}
+                                string = "bar"}}
                             (recurse `term`))
                         Term{
                           application = Application{
@@ -838,15 +835,15 @@ term allTests =
                               variable = Name{"print"}},
                             argument = Term{
                               literal = Literal{
-                                `string` = "foo"}}}}),
-                expected = λ`_`.model.term
+                                string = "foo"}}}}),
+                expected = λ_. model.term
                       Term{
                         application = Application{
                           function = Term{
                             variable = Name{"print"}},
                           argument = Term{
                             literal = Literal{
-                              `string` = "bar"}}}}}},
+                              string = "bar"}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -854,17 +851,17 @@ term allTests =
             name = "string in lambda body",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       (rewriteTerm
-                        (λrecurse, `term`.ifElse
+                        (λrecurse, `term`. ifElse
                             (equal
                               `term`
                               Term{
                                 literal = Literal{
-                                  `string` = "foo"}})
+                                  string = "foo"}})
                             Term{
                               literal = Literal{
-                                `string` = "bar"}}
+                                string = "bar"}}
                             (recurse `term`))
                         Term{
                           lambda = Lambda{
@@ -872,15 +869,15 @@ term allTests =
                             domain = none,
                             body = Term{
                               literal = Literal{
-                                `string` = "foo"}}}}),
-                expected = λ`_`.model.term
+                                string = "foo"}}}}),
+                expected = λ_. model.term
                       Term{
                         lambda = Lambda{
                           parameter = Name{"x"},
                           domain = none,
                           body = Term{
                             literal = Literal{
-                              `string` = "bar"}}}}}},
+                              string = "bar"}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -888,17 +885,17 @@ term allTests =
             name = "string in nested applications",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       (rewriteTerm
-                        (λrecurse, `term`.ifElse
+                        (λrecurse, `term`. ifElse
                             (equal
                               `term`
                               Term{
                                 literal = Literal{
-                                  `string` = "foo"}})
+                                  string = "foo"}})
                             Term{
                               literal = Literal{
-                                `string` = "bar"}}
+                                string = "bar"}}
                             (recurse `term`))
                         Term{
                           application = Application{
@@ -910,8 +907,8 @@ term allTests =
                                   variable = Name{"g"}},
                                 argument = Term{
                                   literal = Literal{
-                                    `string` = "foo"}}}}}}),
-                expected = λ`_`.model.term
+                                    string = "foo"}}}}}}),
+                expected = λ_. model.term
                       Term{
                         application = Application{
                           function = Term{
@@ -922,7 +919,7 @@ term allTests =
                                 variable = Name{"g"}},
                               argument = Term{
                                 literal = Literal{
-                                  `string` = "bar"}}}}}}}},
+                                  string = "bar"}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -930,27 +927,27 @@ term allTests =
             name = "string in record field",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       (rewriteTerm
-                        (λrecurse, `term`.ifElse
+                        (λrecurse, `term`. ifElse
                             (equal
                               `term`
                               Term{
                                 literal = Literal{
-                                  `string` = "foo"}})
+                                  string = "foo"}})
                             Term{
                               literal = Literal{
-                                `string` = "bar"}}
+                                string = "bar"}}
                             (recurse `term`))
                         Term{
-                          `record` = Record{
+                          record = Record{
                             typeName = Name{"Person"},
-                            fields = [Field{name = Name{"name"}, `term` = Term{literal = Literal{`string` = "foo"}}}]}}),
-                expected = λ`_`.model.term
+                            fields = [Field{name = Name{"name"}, term = Term{literal = Literal{string = "foo"}}}]}}),
+                expected = λ_. model.term
                       Term{
-                        `record` = Record{
+                        record = Record{
                           typeName = Name{"Person"},
-                          fields = [Field{name = Name{"name"}, `term` = Term{literal = Literal{`string` = "bar"}}}]}}}},
+                          fields = [Field{name = Name{"name"}, term = Term{literal = Literal{string = "bar"}}}]}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -958,33 +955,33 @@ term allTests =
             name = "strings in multiple record fields",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       (rewriteTerm
-                        (λrecurse, `term`.ifElse
+                        (λrecurse, `term`. ifElse
                             (equal
                               `term`
                               Term{
                                 literal = Literal{
-                                  `string` = "foo"}})
+                                  string = "foo"}})
                             Term{
                               literal = Literal{
-                                `string` = "bar"}}
+                                string = "bar"}}
                             (recurse `term`))
                         Term{
-                          `record` = Record{
+                          record = Record{
                             typeName = Name{"Data"},
                             fields = [
-                              Field{name = Name{"a"}, `term` = Term{literal = Literal{`string` = "foo"}}},
-                              Field{name = Name{"b"}, `term` = Term{literal = Literal{`string` = "baz"}}},
-                              Field{name = Name{"c"}, `term` = Term{literal = Literal{`string` = "foo"}}}]}}),
-                expected = λ`_`.model.term
+                              Field{name = Name{"a"}, term = Term{literal = Literal{string = "foo"}}},
+                              Field{name = Name{"b"}, term = Term{literal = Literal{string = "baz"}}},
+                              Field{name = Name{"c"}, term = Term{literal = Literal{string = "foo"}}}]}}),
+                expected = λ_. model.term
                       Term{
-                        `record` = Record{
+                        record = Record{
                           typeName = Name{"Data"},
                           fields = [
-                            Field{name = Name{"a"}, `term` = Term{literal = Literal{`string` = "bar"}}},
-                            Field{name = Name{"b"}, `term` = Term{literal = Literal{`string` = "baz"}}},
-                            Field{name = Name{"c"}, `term` = Term{literal = Literal{`string` = "bar"}}}]}}}},
+                            Field{name = Name{"a"}, term = Term{literal = Literal{string = "bar"}}},
+                            Field{name = Name{"b"}, term = Term{literal = Literal{string = "baz"}}},
+                            Field{name = Name{"c"}, term = Term{literal = Literal{string = "bar"}}}]}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -992,23 +989,23 @@ term allTests =
             name = "string in pair",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       (rewriteTerm
-                        (λrecurse, `term`.ifElse
+                        (λrecurse, `term`. ifElse
                             (equal
                               `term`
                               Term{
                                 literal = Literal{
-                                  `string` = "foo"}})
+                                  string = "foo"}})
                             Term{
                               literal = Literal{
-                                `string` = "bar"}}
+                                string = "bar"}}
                             (recurse `term`))
                         Term{
-                          pair = (Term{literal = Literal{`string` = "foo"}}, Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}})}),
-                expected = λ`_`.model.term
+                          pair = (Term{literal = Literal{string = "foo"}}, Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}})}),
+                expected = λ_. model.term
                       Term{
-                        pair = (Term{literal = Literal{`string` = "bar"}}, Term{literal = Literal{integer = IntegerValue{`int32` = 42:int32}}})}}},
+                        pair = (Term{literal = Literal{string = "bar"}}, Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}})}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1016,27 +1013,27 @@ term allTests =
             name = "string in let binding value",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       (rewriteTerm
-                        (λrecurse, `term`.ifElse
+                        (λrecurse, `term`. ifElse
                             (equal
                               `term`
                               Term{
                                 literal = Literal{
-                                  `string` = "foo"}})
+                                  string = "foo"}})
                             Term{
                               literal = Literal{
-                                `string` = "bar"}}
+                                string = "bar"}}
                             (recurse `term`))
                         Term{
-                          `let` = Let{
-                            bindings = [Binding{name = Name{"x"}, `term` = Term{literal = Literal{`string` = "foo"}}, typeScheme = none}],
+                          let = Let{
+                            bindings = [Binding{name = Name{"x"}, term = Term{literal = Literal{string = "foo"}}, typeScheme = none}],
                             body = Term{
                               variable = Name{"x"}}}}),
-                expected = λ`_`.model.term
+                expected = λ_. model.term
                       Term{
-                        `let` = Let{
-                          bindings = [Binding{name = Name{"x"}, `term` = Term{literal = Literal{`string` = "bar"}}, typeScheme = none}],
+                        let = Let{
+                          bindings = [Binding{name = Name{"x"}, term = Term{literal = Literal{string = "bar"}}, typeScheme = none}],
                           body = Term{
                             variable = Name{"x"}}}}}},
             description = none,
@@ -1046,39 +1043,39 @@ term allTests =
             name = "string in let body",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       (rewriteTerm
-                        (λrecurse, `term`.ifElse
+                        (λrecurse, `term`. ifElse
                             (equal
                               `term`
                               Term{
                                 literal = Literal{
-                                  `string` = "foo"}})
+                                  string = "foo"}})
                             Term{
                               literal = Literal{
-                                `string` = "bar"}}
+                                string = "bar"}}
                             (recurse `term`))
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"x"},
-                                `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
+                                term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                 typeScheme = none}],
                             body = Term{
                               literal = Literal{
-                                `string` = "foo"}}}}),
-                expected = λ`_`.model.term
+                                string = "foo"}}}}),
+                expected = λ_. model.term
                       Term{
-                        `let` = Let{
+                        let = Let{
                           bindings = [
                             Binding{
                               name = Name{"x"},
-                              `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
+                              term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                               typeScheme = none}],
                           body = Term{
                             literal = Literal{
-                              `string` = "bar"}}}}}},
+                              string = "bar"}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1086,33 +1083,33 @@ term allTests =
             name = "string in first case branch",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       (rewriteTerm
-                        (λrecurse, `term`.ifElse
+                        (λrecurse, `term`. ifElse
                             (equal
                               `term`
                               Term{
                                 literal = Literal{
-                                  `string` = "foo"}})
+                                  string = "foo"}})
                             Term{
                               literal = Literal{
-                                `string` = "bar"}}
+                                string = "bar"}}
                             (recurse `term`))
                         Term{
-                          `cases` = CaseStatement{
+                          cases = CaseStatement{
                             typeName = Name{"Result"},
                             default = none,
-                            `cases` = [
-                              CaseAlternative{name = Name{"success"}, handler = Term{literal = Literal{`string` = "foo"}}},
-                              CaseAlternative{name = Name{"error"}, handler = Term{literal = Literal{`string` = "baz"}}}]}}),
-                expected = λ`_`.model.term
+                            cases = [
+                              CaseAlternative{name = Name{"success"}, handler = Term{literal = Literal{string = "foo"}}},
+                              CaseAlternative{name = Name{"error"}, handler = Term{literal = Literal{string = "baz"}}}]}}),
+                expected = λ_. model.term
                       Term{
-                        `cases` = CaseStatement{
+                        cases = CaseStatement{
                           typeName = Name{"Result"},
                           default = none,
-                          `cases` = [
-                            CaseAlternative{name = Name{"success"}, handler = Term{literal = Literal{`string` = "bar"}}},
-                            CaseAlternative{name = Name{"error"}, handler = Term{literal = Literal{`string` = "baz"}}}]}}}},
+                          cases = [
+                            CaseAlternative{name = Name{"success"}, handler = Term{literal = Literal{string = "bar"}}},
+                            CaseAlternative{name = Name{"error"}, handler = Term{literal = Literal{string = "baz"}}}]}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1120,33 +1117,33 @@ term allTests =
             name = "string in second case branch",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       (rewriteTerm
-                        (λrecurse, `term`.ifElse
+                        (λrecurse, `term`. ifElse
                             (equal
                               `term`
                               Term{
                                 literal = Literal{
-                                  `string` = "foo"}})
+                                  string = "foo"}})
                             Term{
                               literal = Literal{
-                                `string` = "bar"}}
+                                string = "bar"}}
                             (recurse `term`))
                         Term{
-                          `cases` = CaseStatement{
+                          cases = CaseStatement{
                             typeName = Name{"Result"},
                             default = none,
-                            `cases` = [
-                              CaseAlternative{name = Name{"success"}, handler = Term{literal = Literal{`string` = "baz"}}},
-                              CaseAlternative{name = Name{"error"}, handler = Term{literal = Literal{`string` = "foo"}}}]}}),
-                expected = λ`_`.model.term
+                            cases = [
+                              CaseAlternative{name = Name{"success"}, handler = Term{literal = Literal{string = "baz"}}},
+                              CaseAlternative{name = Name{"error"}, handler = Term{literal = Literal{string = "foo"}}}]}}),
+                expected = λ_. model.term
                       Term{
-                        `cases` = CaseStatement{
+                        cases = CaseStatement{
                           typeName = Name{"Result"},
                           default = none,
-                          `cases` = [
-                            CaseAlternative{name = Name{"success"}, handler = Term{literal = Literal{`string` = "baz"}}},
-                            CaseAlternative{name = Name{"error"}, handler = Term{literal = Literal{`string` = "bar"}}}]}}}},
+                          cases = [
+                            CaseAlternative{name = Name{"success"}, handler = Term{literal = Literal{string = "baz"}}},
+                            CaseAlternative{name = Name{"error"}, handler = Term{literal = Literal{string = "bar"}}}]}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1154,37 +1151,37 @@ term allTests =
             name = "string in default branch",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       (rewriteTerm
-                        (λrecurse, `term`.ifElse
+                        (λrecurse, `term`. ifElse
                             (equal
                               `term`
                               Term{
                                 literal = Literal{
-                                  `string` = "foo"}})
+                                  string = "foo"}})
                             Term{
                               literal = Literal{
-                                `string` = "bar"}}
+                                string = "bar"}}
                             (recurse `term`))
                         Term{
-                          `cases` = CaseStatement{
+                          cases = CaseStatement{
                             typeName = Name{"Result"},
                             default = given(Term{
                                 literal = Literal{
-                                  `string` = "foo"}}),
-                            `cases` = [
-                              CaseAlternative{name = Name{"success"}, handler = Term{literal = Literal{`string` = "baz"}}},
-                              CaseAlternative{name = Name{"error"}, handler = Term{literal = Literal{`string` = "baz"}}}]}}),
-                expected = λ`_`.model.term
+                                  string = "foo"}}),
+                            cases = [
+                              CaseAlternative{name = Name{"success"}, handler = Term{literal = Literal{string = "baz"}}},
+                              CaseAlternative{name = Name{"error"}, handler = Term{literal = Literal{string = "baz"}}}]}}),
+                expected = λ_. model.term
                       Term{
-                        `cases` = CaseStatement{
+                        cases = CaseStatement{
                           typeName = Name{"Result"},
                           default = given(Term{
                               literal = Literal{
-                                `string` = "bar"}}),
-                          `cases` = [
-                            CaseAlternative{name = Name{"success"}, handler = Term{literal = Literal{`string` = "baz"}}},
-                            CaseAlternative{name = Name{"error"}, handler = Term{literal = Literal{`string` = "baz"}}}]}}}},
+                                string = "bar"}}),
+                          cases = [
+                            CaseAlternative{name = Name{"success"}, handler = Term{literal = Literal{string = "baz"}}},
+                            CaseAlternative{name = Name{"error"}, handler = Term{literal = Literal{string = "baz"}}}]}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1192,39 +1189,39 @@ term allTests =
             name = "string deeply nested in record in list in application",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       (rewriteTerm
-                        (λrecurse, `term`.ifElse
+                        (λrecurse, `term`. ifElse
                             (equal
                               `term`
                               Term{
                                 literal = Literal{
-                                  `string` = "foo"}})
+                                  string = "foo"}})
                             Term{
                               literal = Literal{
-                                `string` = "bar"}}
+                                string = "bar"}}
                             (recurse `term`))
                         Term{
                           application = Application{
                             function = Term{
                               variable = Name{"process"}},
                             argument = Term{
-                              `list` = [
+                              list = [
                                 Term{
-                                  `record` = Record{
+                                  record = Record{
                                     typeName = Name{"Item"},
-                                    fields = [Field{name = Name{"value"}, `term` = Term{literal = Literal{`string` = "foo"}}}]}}]}}}),
-                expected = λ`_`.model.term
+                                    fields = [Field{name = Name{"value"}, term = Term{literal = Literal{string = "foo"}}}]}}]}}}),
+                expected = λ_. model.term
                       Term{
                         application = Application{
                           function = Term{
                             variable = Name{"process"}},
                           argument = Term{
-                            `list` = [
+                            list = [
                               Term{
-                                `record` = Record{
+                                record = Record{
                                   typeName = Name{"Item"},
-                                  fields = [Field{name = Name{"value"}, `term` = Term{literal = Literal{`string` = "bar"}}}]}}]}}}}},
+                                  fields = [Field{name = Name{"value"}, term = Term{literal = Literal{string = "bar"}}}]}}]}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1232,35 +1229,35 @@ term allTests =
             name = "string in union inject value",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       (rewriteTerm
-                        (λrecurse, `term`.ifElse
+                        (λrecurse, `term`. ifElse
                             (equal
                               `term`
                               Term{
                                 literal = Literal{
-                                  `string` = "foo"}})
+                                  string = "foo"}})
                             Term{
                               literal = Literal{
-                                `string` = "bar"}}
+                                string = "bar"}}
                             (recurse `term`))
                         Term{
-                          `inject` = Injection{
+                          inject = Injection{
                             typeName = Name{"Result"},
                             field = Field{
                               name = Name{"success"},
-                              `term` = Term{
+                              term = Term{
                                 literal = Literal{
-                                  `string` = "foo"}}}}}),
-                expected = λ`_`.model.term
+                                  string = "foo"}}}}}),
+                expected = λ_. model.term
                       Term{
-                        `inject` = Injection{
+                        inject = Injection{
                           typeName = Name{"Result"},
                           field = Field{
                             name = Name{"success"},
-                            `term` = Term{
+                            term = Term{
                               literal = Literal{
-                                `string` = "bar"}}}}}}},
+                                string = "bar"}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1268,31 +1265,31 @@ term allTests =
             name = "string in wrapped term",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       (rewriteTerm
-                        (λrecurse, `term`.ifElse
+                        (λrecurse, `term`. ifElse
                             (equal
                               `term`
                               Term{
                                 literal = Literal{
-                                  `string` = "foo"}})
+                                  string = "foo"}})
                             Term{
                               literal = Literal{
-                                `string` = "bar"}}
+                                string = "bar"}}
                             (recurse `term`))
                         Term{
-                          `wrap` = WrappedTerm{
+                          wrap = WrappedTerm{
                             typeName = Name{"Email"},
                             body = Term{
                               literal = Literal{
-                                `string` = "foo"}}}}),
-                expected = λ`_`.model.term
+                                string = "foo"}}}}),
+                expected = λ_. model.term
                       Term{
-                        `wrap` = WrappedTerm{
+                        wrap = WrappedTerm{
                           typeName = Name{"Email"},
                           body = Term{
                             literal = Literal{
-                              `string` = "bar"}}}}}},
+                              string = "bar"}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1300,37 +1297,37 @@ term allTests =
             name = "string in annotated term body",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       (rewriteTerm
-                        (λrecurse, `term`.ifElse
+                        (λrecurse, `term`. ifElse
                             (equal
                               `term`
                               Term{
                                 literal = Literal{
-                                  `string` = "foo"}})
+                                  string = "foo"}})
                             Term{
                               literal = Literal{
-                                `string` = "bar"}}
+                                string = "bar"}}
                             (recurse `term`))
                         Term{
                           annotated = AnnotatedTerm{
                             body = Term{
                               literal = Literal{
-                                `string` = "foo"}},
+                                string = "foo"}},
                             annotation = Term{
-                              `map` = mapKeys
-                                  (λn.Term{
+                              map = mapKeys
+                                  (λn. Term{
                                       variable = n})
                                   {=}}}}),
-                expected = λ`_`.model.term
+                expected = λ_. model.term
                       Term{
                         annotated = AnnotatedTerm{
                           body = Term{
                             literal = Literal{
-                              `string` = "bar"}},
+                              string = "bar"}},
                           annotation = Term{
-                            `map` = mapKeys
-                                (λn.Term{
+                            map = mapKeys
+                                (λn. Term{
                                     variable = n})
                                 {=}}}}}},
             description = none,
@@ -1340,31 +1337,31 @@ term allTests =
             name = "string in first of multiple let bindings",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       (rewriteTerm
-                        (λrecurse, `term`.ifElse
+                        (λrecurse, `term`. ifElse
                             (equal
                               `term`
                               Term{
                                 literal = Literal{
-                                  `string` = "foo"}})
+                                  string = "foo"}})
                             Term{
                               literal = Literal{
-                                `string` = "bar"}}
+                                string = "bar"}}
                             (recurse `term`))
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
-                              Binding{name = Name{"x"}, `term` = Term{literal = Literal{`string` = "foo"}}, typeScheme = none},
-                              Binding{name = Name{"y"}, `term` = Term{literal = Literal{`string` = "baz"}}, typeScheme = none}],
+                              Binding{name = Name{"x"}, term = Term{literal = Literal{string = "foo"}}, typeScheme = none},
+                              Binding{name = Name{"y"}, term = Term{literal = Literal{string = "baz"}}, typeScheme = none}],
                             body = Term{
                               variable = Name{"x"}}}}),
-                expected = λ`_`.model.term
+                expected = λ_. model.term
                       Term{
-                        `let` = Let{
+                        let = Let{
                           bindings = [
-                            Binding{name = Name{"x"}, `term` = Term{literal = Literal{`string` = "bar"}}, typeScheme = none},
-                            Binding{name = Name{"y"}, `term` = Term{literal = Literal{`string` = "baz"}}, typeScheme = none}],
+                            Binding{name = Name{"x"}, term = Term{literal = Literal{string = "bar"}}, typeScheme = none},
+                            Binding{name = Name{"y"}, term = Term{literal = Literal{string = "baz"}}, typeScheme = none}],
                           body = Term{
                             variable = Name{"x"}}}}}},
             description = none,
@@ -1374,31 +1371,31 @@ term allTests =
             name = "string in second of multiple let bindings",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       (rewriteTerm
-                        (λrecurse, `term`.ifElse
+                        (λrecurse, `term`. ifElse
                             (equal
                               `term`
                               Term{
                                 literal = Literal{
-                                  `string` = "foo"}})
+                                  string = "foo"}})
                             Term{
                               literal = Literal{
-                                `string` = "bar"}}
+                                string = "bar"}}
                             (recurse `term`))
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
-                              Binding{name = Name{"x"}, `term` = Term{literal = Literal{`string` = "baz"}}, typeScheme = none},
-                              Binding{name = Name{"y"}, `term` = Term{literal = Literal{`string` = "foo"}}, typeScheme = none}],
+                              Binding{name = Name{"x"}, term = Term{literal = Literal{string = "baz"}}, typeScheme = none},
+                              Binding{name = Name{"y"}, term = Term{literal = Literal{string = "foo"}}, typeScheme = none}],
                             body = Term{
                               variable = Name{"y"}}}}),
-                expected = λ`_`.model.term
+                expected = λ_. model.term
                       Term{
-                        `let` = Let{
+                        let = Let{
                           bindings = [
-                            Binding{name = Name{"x"}, `term` = Term{literal = Literal{`string` = "baz"}}, typeScheme = none},
-                            Binding{name = Name{"y"}, `term` = Term{literal = Literal{`string` = "bar"}}, typeScheme = none}],
+                            Binding{name = Name{"x"}, term = Term{literal = Literal{string = "baz"}}, typeScheme = none},
+                            Binding{name = Name{"y"}, term = Term{literal = Literal{string = "bar"}}, typeScheme = none}],
                           body = Term{
                             variable = Name{"y"}}}}}},
             description = none,
@@ -1408,35 +1405,35 @@ term allTests =
             name = "string in all let bindings and body",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       (rewriteTerm
-                        (λrecurse, `term`.ifElse
+                        (λrecurse, `term`. ifElse
                             (equal
                               `term`
                               Term{
                                 literal = Literal{
-                                  `string` = "foo"}})
+                                  string = "foo"}})
                             Term{
                               literal = Literal{
-                                `string` = "bar"}}
+                                string = "bar"}}
                             (recurse `term`))
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
-                              Binding{name = Name{"x"}, `term` = Term{literal = Literal{`string` = "foo"}}, typeScheme = none},
-                              Binding{name = Name{"y"}, `term` = Term{literal = Literal{`string` = "foo"}}, typeScheme = none}],
+                              Binding{name = Name{"x"}, term = Term{literal = Literal{string = "foo"}}, typeScheme = none},
+                              Binding{name = Name{"y"}, term = Term{literal = Literal{string = "foo"}}, typeScheme = none}],
                             body = Term{
                               literal = Literal{
-                                `string` = "foo"}}}}),
-                expected = λ`_`.model.term
+                                string = "foo"}}}}),
+                expected = λ_. model.term
                       Term{
-                        `let` = Let{
+                        let = Let{
                           bindings = [
-                            Binding{name = Name{"x"}, `term` = Term{literal = Literal{`string` = "bar"}}, typeScheme = none},
-                            Binding{name = Name{"y"}, `term` = Term{literal = Literal{`string` = "bar"}}, typeScheme = none}],
+                            Binding{name = Name{"x"}, term = Term{literal = Literal{string = "bar"}}, typeScheme = none},
+                            Binding{name = Name{"y"}, term = Term{literal = Literal{string = "bar"}}, typeScheme = none}],
                           body = Term{
                             literal = Literal{
-                              `string` = "bar"}}}}}},
+                              string = "bar"}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1444,27 +1441,27 @@ term allTests =
             name = "string in set",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       (rewriteTerm
-                        (λrecurse, `term`.ifElse
+                        (λrecurse, `term`. ifElse
                             (equal
                               `term`
                               Term{
                                 literal = Literal{
-                                  `string` = "foo"}})
+                                  string = "foo"}})
                             Term{
                               literal = Literal{
-                                `string` = "bar"}}
+                                string = "bar"}}
                             (recurse `term`))
                         Term{
-                          `set` = {
-                            Term{literal = Literal{`string` = "baz"}},
-                            Term{literal = Literal{`string` = "foo"}}}}),
-                expected = λ`_`.model.term
+                          set = {
+                            Term{literal = Literal{string = "baz"}},
+                            Term{literal = Literal{string = "foo"}}}}),
+                expected = λ_. model.term
                       Term{
-                        `set` = {
-                          Term{literal = Literal{`string` = "bar"}},
-                          Term{literal = Literal{`string` = "baz"}}}}}},
+                        set = {
+                          Term{literal = Literal{string = "bar"}},
+                          Term{literal = Literal{string = "baz"}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1472,31 +1469,31 @@ term allTests =
             name = "string in type lambda body",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       (rewriteTerm
-                        (λrecurse, `term`.ifElse
+                        (λrecurse, `term`. ifElse
                             (equal
                               `term`
                               Term{
                                 literal = Literal{
-                                  `string` = "foo"}})
+                                  string = "foo"}})
                             Term{
                               literal = Literal{
-                                `string` = "bar"}}
+                                string = "bar"}}
                             (recurse `term`))
                         Term{
                           typeLambda = TypeLambda{
                             parameter = Name{"a"},
                             body = Term{
                               literal = Literal{
-                                `string` = "foo"}}}}),
-                expected = λ`_`.model.term
+                                string = "foo"}}}}),
+                expected = λ_. model.term
                       Term{
                         typeLambda = TypeLambda{
                           parameter = Name{"a"},
                           body = Term{
                             literal = Literal{
-                              `string` = "bar"}}}}}},
+                              string = "bar"}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1504,33 +1501,33 @@ term allTests =
             name = "string in type application body",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       (rewriteTerm
-                        (λrecurse, `term`.ifElse
+                        (λrecurse, `term`. ifElse
                             (equal
                               `term`
                               Term{
                                 literal = Literal{
-                                  `string` = "foo"}})
+                                  string = "foo"}})
                             Term{
                               literal = Literal{
-                                `string` = "bar"}}
+                                string = "bar"}}
                             (recurse `term`))
                         Term{
                           typeApplication = TypeApplicationTerm{
                             body = Term{
                               literal = Literal{
-                                `string` = "foo"}},
-                            `type` = Type{
+                                string = "foo"}},
+                            type = Type{
                               literal = LiteralType{
                                 `string`}}}}),
-                expected = λ`_`.model.term
+                expected = λ_. model.term
                       Term{
                         typeApplication = TypeApplicationTerm{
                           body = Term{
                             literal = Literal{
-                              `string` = "bar"}},
-                          `type` = Type{
+                              string = "bar"}},
+                          type = Type{
                             literal = LiteralType{
                               `string`}}}}}},
             description = none,
@@ -1540,17 +1537,17 @@ term allTests =
             name = "string in nested type lambdas",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       (rewriteTerm
-                        (λrecurse, `term`.ifElse
+                        (λrecurse, `term`. ifElse
                             (equal
                               `term`
                               Term{
                                 literal = Literal{
-                                  `string` = "foo"}})
+                                  string = "foo"}})
                             Term{
                               literal = Literal{
-                                `string` = "bar"}}
+                                string = "bar"}}
                             (recurse `term`))
                         Term{
                           typeLambda = TypeLambda{
@@ -1560,8 +1557,8 @@ term allTests =
                                 parameter = Name{"b"},
                                 body = Term{
                                   literal = Literal{
-                                    `string` = "foo"}}}}}}),
-                expected = λ`_`.model.term
+                                    string = "foo"}}}}}}),
+                expected = λ_. model.term
                       Term{
                         typeLambda = TypeLambda{
                           parameter = Name{"a"},
@@ -1570,7 +1567,7 @@ term allTests =
                               parameter = Name{"b"},
                               body = Term{
                                 literal = Literal{
-                                  `string` = "bar"}}}}}}}},
+                                  string = "bar"}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1578,46 +1575,46 @@ term allTests =
             name = "string in case branch within let binding",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       (rewriteTerm
-                        (λrecurse, `term`.ifElse
+                        (λrecurse, `term`. ifElse
                             (equal
                               `term`
                               Term{
                                 literal = Literal{
-                                  `string` = "foo"}})
+                                  string = "foo"}})
                             Term{
                               literal = Literal{
-                                `string` = "bar"}}
+                                string = "bar"}}
                             (recurse `term`))
                         Term{
-                          `let` = Let{
+                          let = Let{
                             bindings = [
                               Binding{
                                 name = Name{"handler"},
-                                `term` = Term{
-                                  `cases` = CaseStatement{
+                                term = Term{
+                                  cases = CaseStatement{
                                     typeName = Name{"Result"},
                                     default = none,
-                                    `cases` = [
-                                      CaseAlternative{name = Name{"ok"}, handler = Term{literal = Literal{`string` = "foo"}}},
-                                      CaseAlternative{name = Name{"err"}, handler = Term{literal = Literal{`string` = "baz"}}}]}},
+                                    cases = [
+                                      CaseAlternative{name = Name{"ok"}, handler = Term{literal = Literal{string = "foo"}}},
+                                      CaseAlternative{name = Name{"err"}, handler = Term{literal = Literal{string = "baz"}}}]}},
                                 typeScheme = none}],
                             body = Term{
                               variable = Name{"handler"}}}}),
-                expected = λ`_`.model.term
+                expected = λ_. model.term
                       Term{
-                        `let` = Let{
+                        let = Let{
                           bindings = [
                             Binding{
                               name = Name{"handler"},
-                              `term` = Term{
-                                `cases` = CaseStatement{
+                              term = Term{
+                                cases = CaseStatement{
                                   typeName = Name{"Result"},
                                   default = none,
-                                  `cases` = [
-                                    CaseAlternative{name = Name{"ok"}, handler = Term{literal = Literal{`string` = "bar"}}},
-                                    CaseAlternative{name = Name{"err"}, handler = Term{literal = Literal{`string` = "baz"}}}]}},
+                                  cases = [
+                                    CaseAlternative{name = Name{"ok"}, handler = Term{literal = Literal{string = "bar"}}},
+                                    CaseAlternative{name = Name{"err"}, handler = Term{literal = Literal{string = "baz"}}}]}},
                               typeScheme = none}],
                           body = Term{
                             variable = Name{"handler"}}}}}},
@@ -1628,45 +1625,45 @@ term allTests =
             name = "string in annotated wrapped record field",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       (rewriteTerm
-                        (λrecurse, `term`.ifElse
+                        (λrecurse, `term`. ifElse
                             (equal
                               `term`
                               Term{
                                 literal = Literal{
-                                  `string` = "foo"}})
+                                  string = "foo"}})
                             Term{
                               literal = Literal{
-                                `string` = "bar"}}
+                                string = "bar"}}
                             (recurse `term`))
                         Term{
                           annotated = AnnotatedTerm{
                             body = Term{
-                              `wrap` = WrappedTerm{
+                              wrap = WrappedTerm{
                                 typeName = Name{"User"},
                                 body = Term{
-                                  `record` = Record{
+                                  record = Record{
                                     typeName = Name{"UserData"},
-                                    fields = [Field{name = Name{"name"}, `term` = Term{literal = Literal{`string` = "foo"}}}]}}}},
+                                    fields = [Field{name = Name{"name"}, term = Term{literal = Literal{string = "foo"}}}]}}}},
                             annotation = Term{
-                              `map` = mapKeys
-                                  (λn.Term{
+                              map = mapKeys
+                                  (λn. Term{
                                       variable = n})
                                   {=}}}}),
-                expected = λ`_`.model.term
+                expected = λ_. model.term
                       Term{
                         annotated = AnnotatedTerm{
                           body = Term{
-                            `wrap` = WrappedTerm{
+                            wrap = WrappedTerm{
                               typeName = Name{"User"},
                               body = Term{
-                                `record` = Record{
+                                record = Record{
                                   typeName = Name{"UserData"},
-                                  fields = [Field{name = Name{"name"}, `term` = Term{literal = Literal{`string` = "bar"}}}]}}}},
+                                  fields = [Field{name = Name{"name"}, term = Term{literal = Literal{string = "bar"}}}]}}}},
                           annotation = Term{
-                            `map` = mapKeys
-                                (λn.Term{
+                            map = mapKeys
+                                (λn. Term{
                                     variable = n})
                                 {=}}}}}},
             description = none,
@@ -1676,30 +1673,27 @@ term allTests =
         name = "rewriteAndFoldTermWithPath",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "path tracking through application - sum literals",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = foldOverTerm
+                            int32 = foldOverTerm
                                 TraversalOrder{
                                   pre}
-                                (λacc, `term`.add
+                                (λacc, `term`. add
                                     acc
-                                    (cases(Term){
-                                      literal = λlit.cases(Literal){
-                                            integer = λintVal.cases(IntegerValue){
-                                                  `int32` = λn.n,
-                                                  `_` = 0:int32}
-                                                  intVal,
-                                            `_` = 0:int32}
-                                            lit,
-                                      `_` = 0:int32}
-                                      `term`))
+                                    (case Term `term` {
+                                      literal lit = case Literal lit {
+                                          integer intVal = case IntegerValue intVal {
+                                              int32 n = n,
+                                              _ = 0:int32},
+                                          _ = 0:int32},
+                                      _ = 0:int32}))
                                 0:int32
                                 Term{
                                   application = Application{
@@ -1712,12 +1706,12 @@ term allTests =
                                     argument = Term{
                                       literal = Literal{
                                         integer = IntegerValue{
-                                          `int32` = 42:int32}}}}}}}},
-                expected = λ`_`.model.term
+                                          int32 = 42:int32}}}}}}}},
+                expected = λ_. model.term
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = 42:int32}}}}},
+                            int32 = 42:int32}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1725,25 +1719,22 @@ term allTests =
             name = "path tracking through nested applications",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = foldOverTerm
+                            int32 = foldOverTerm
                                 TraversalOrder{
                                   pre}
-                                (λacc, `term`.add
+                                (λacc, `term`. add
                                     acc
-                                    (cases(Term){
-                                      literal = λlit.cases(Literal){
-                                            integer = λintVal.cases(IntegerValue){
-                                                  `int32` = λn.n,
-                                                  `_` = 0:int32}
-                                                  intVal,
-                                            `_` = 0:int32}
-                                            lit,
-                                      `_` = 0:int32}
-                                      `term`))
+                                    (case Term `term` {
+                                      literal lit = case Literal lit {
+                                          integer intVal = case IntegerValue intVal {
+                                              int32 n = n,
+                                              _ = 0:int32},
+                                          _ = 0:int32},
+                                      _ = 0:int32}))
                                 0:int32
                                 Term{
                                   application = Application{
@@ -1758,20 +1749,20 @@ term allTests =
                                                 parameter = Name{"y"},
                                                 domain = none,
                                                 body = Term{
-                                                  `list` = [Term{variable = Name{"x"}}, Term{variable = Name{"y"}}]}}}}},
+                                                  list = [Term{variable = Name{"x"}}, Term{variable = Name{"y"}}]}}}}},
                                         argument = Term{
                                           literal = Literal{
                                             integer = IntegerValue{
-                                              `int32` = 1:int32}}}}},
+                                              int32 = 1:int32}}}}},
                                     argument = Term{
                                       literal = Literal{
                                         integer = IntegerValue{
-                                          `int32` = 2:int32}}}}}}}},
-                expected = λ`_`.model.term
+                                          int32 = 2:int32}}}}}}}},
+                expected = λ_. model.term
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = 3:int32}}}}},
+                            int32 = 3:int32}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1779,40 +1770,37 @@ term allTests =
             name = "path tracking through let bindings",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = foldOverTerm
+                            int32 = foldOverTerm
                                 TraversalOrder{
                                   pre}
-                                (λacc, `term`.add
+                                (λacc, `term`. add
                                     acc
-                                    (cases(Term){
-                                      literal = λlit.cases(Literal){
-                                            integer = λintVal.cases(IntegerValue){
-                                                  `int32` = λn.n,
-                                                  `_` = 0:int32}
-                                                  intVal,
-                                            `_` = 0:int32}
-                                            lit,
-                                      `_` = 0:int32}
-                                      `term`))
+                                    (case Term `term` {
+                                      literal lit = case Literal lit {
+                                          integer intVal = case IntegerValue intVal {
+                                              int32 n = n,
+                                              _ = 0:int32},
+                                          _ = 0:int32},
+                                      _ = 0:int32}))
                                 0:int32
                                 Term{
-                                  `let` = Let{
+                                  let = Let{
                                     bindings = [
                                       Binding{
                                         name = Name{"x"},
-                                        `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 10:int32}}},
+                                        term = Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}},
                                         typeScheme = none}],
                                     body = Term{
-                                      `list` = [Term{variable = Name{"x"}}, Term{literal = Literal{integer = IntegerValue{`int32` = 32:int32}}}]}}}}}},
-                expected = λ`_`.model.term
+                                      list = [Term{variable = Name{"x"}}, Term{literal = Literal{integer = IntegerValue{int32 = 32:int32}}}]}}}}}},
+                expected = λ_. model.term
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = 42:int32}}}}},
+                            int32 = 42:int32}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1820,37 +1808,34 @@ term allTests =
             name = "path tracking through record fields",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = foldOverTerm
+                            int32 = foldOverTerm
                                 TraversalOrder{
                                   pre}
-                                (λacc, `term`.add
+                                (λacc, `term`. add
                                     acc
-                                    (cases(Term){
-                                      literal = λlit.cases(Literal){
-                                            integer = λintVal.cases(IntegerValue){
-                                                  `int32` = λn.n,
-                                                  `_` = 0:int32}
-                                                  intVal,
-                                            `_` = 0:int32}
-                                            lit,
-                                      `_` = 0:int32}
-                                      `term`))
+                                    (case Term `term` {
+                                      literal lit = case Literal lit {
+                                          integer intVal = case IntegerValue intVal {
+                                              int32 n = n,
+                                              _ = 0:int32},
+                                          _ = 0:int32},
+                                      _ = 0:int32}))
                                 0:int32
                                 Term{
-                                  `record` = Record{
+                                  record = Record{
                                     typeName = Name{"Point"},
                                     fields = [
-                                      Field{name = Name{"x"}, `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 10:int32}}}},
-                                      Field{name = Name{"y"}, `term` = Term{literal = Literal{integer = IntegerValue{`int32` = 20:int32}}}}]}}}}},
-                expected = λ`_`.model.term
+                                      Field{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}}},
+                                      Field{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 20:int32}}}}]}}}}},
+                expected = λ_. model.term
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = 30:int32}}}}},
+                            int32 = 30:int32}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1858,38 +1843,35 @@ term allTests =
             name = "path tracking through case branches",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = foldOverTerm
+                            int32 = foldOverTerm
                                 TraversalOrder{
                                   pre}
-                                (λacc, `term`.add
+                                (λacc, `term`. add
                                     acc
-                                    (cases(Term){
-                                      literal = λlit.cases(Literal){
-                                            integer = λintVal.cases(IntegerValue){
-                                                  `int32` = λn.n,
-                                                  `_` = 0:int32}
-                                                  intVal,
-                                            `_` = 0:int32}
-                                            lit,
-                                      `_` = 0:int32}
-                                      `term`))
+                                    (case Term `term` {
+                                      literal lit = case Literal lit {
+                                          integer intVal = case IntegerValue intVal {
+                                              int32 n = n,
+                                              _ = 0:int32},
+                                          _ = 0:int32},
+                                      _ = 0:int32}))
                                 0:int32
                                 Term{
-                                  `cases` = CaseStatement{
+                                  cases = CaseStatement{
                                     typeName = Name{"Result"},
                                     default = none,
-                                    `cases` = [
-                                      CaseAlternative{name = Name{"ok"}, handler = Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}}},
-                                      CaseAlternative{name = Name{"err"}, handler = Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}}}]}}}}},
-                expected = λ`_`.model.term
+                                    cases = [
+                                      CaseAlternative{name = Name{"ok"}, handler = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}},
+                                      CaseAlternative{name = Name{"err"}, handler = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}]}}}}},
+                expected = λ_. model.term
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = 3:int32}}}}},
+                            int32 = 3:int32}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1897,35 +1879,32 @@ term allTests =
             name = "path tracking through pair",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = foldOverTerm
+                            int32 = foldOverTerm
                                 TraversalOrder{
                                   pre}
-                                (λacc, `term`.add
+                                (λacc, `term`. add
                                     acc
-                                    (cases(Term){
-                                      literal = λlit.cases(Literal){
-                                            integer = λintVal.cases(IntegerValue){
-                                                  `int32` = λn.n,
-                                                  `_` = 0:int32}
-                                                  intVal,
-                                            `_` = 0:int32}
-                                            lit,
-                                      `_` = 0:int32}
-                                      `term`))
+                                    (case Term `term` {
+                                      literal lit = case Literal lit {
+                                          integer intVal = case IntegerValue intVal {
+                                              int32 n = n,
+                                              _ = 0:int32},
+                                          _ = 0:int32},
+                                      _ = 0:int32}))
                                 0:int32
                                 Term{
                                   pair = (
-                                      Term{literal = Literal{integer = IntegerValue{`int32` = 5:int32}}},
-                                      Term{literal = Literal{integer = IntegerValue{`int32` = 7:int32}}})}}}},
-                expected = λ`_`.model.term
+                                      Term{literal = Literal{integer = IntegerValue{int32 = 5:int32}}},
+                                      Term{literal = Literal{integer = IntegerValue{int32 = 7:int32}}})}}}},
+                expected = λ_. model.term
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = 12:int32}}}}},
+                            int32 = 12:int32}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1933,36 +1912,33 @@ term allTests =
             name = "path tracking through optional",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = foldOverTerm
+                            int32 = foldOverTerm
                                 TraversalOrder{
                                   pre}
-                                (λacc, `term`.add
+                                (λacc, `term`. add
                                     acc
-                                    (cases(Term){
-                                      literal = λlit.cases(Literal){
-                                            integer = λintVal.cases(IntegerValue){
-                                                  `int32` = λn.n,
-                                                  `_` = 0:int32}
-                                                  intVal,
-                                            `_` = 0:int32}
-                                            lit,
-                                      `_` = 0:int32}
-                                      `term`))
+                                    (case Term `term` {
+                                      literal lit = case Literal lit {
+                                          integer intVal = case IntegerValue intVal {
+                                              int32 n = n,
+                                              _ = 0:int32},
+                                          _ = 0:int32},
+                                      _ = 0:int32}))
                                 0:int32
                                 Term{
-                                  `optional` = given(Term{
+                                  optional = given(Term{
                                       literal = Literal{
                                         integer = IntegerValue{
-                                          `int32` = 42:int32}}})}}}},
-                expected = λ`_`.model.term
+                                          int32 = 42:int32}}})}}}},
+                expected = λ_. model.term
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = 42:int32}}}}},
+                            int32 = 42:int32}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1970,38 +1946,35 @@ term allTests =
             name = "path tracking through wrapped term",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = foldOverTerm
+                            int32 = foldOverTerm
                                 TraversalOrder{
                                   pre}
-                                (λacc, `term`.add
+                                (λacc, `term`. add
                                     acc
-                                    (cases(Term){
-                                      literal = λlit.cases(Literal){
-                                            integer = λintVal.cases(IntegerValue){
-                                                  `int32` = λn.n,
-                                                  `_` = 0:int32}
-                                                  intVal,
-                                            `_` = 0:int32}
-                                            lit,
-                                      `_` = 0:int32}
-                                      `term`))
+                                    (case Term `term` {
+                                      literal lit = case Literal lit {
+                                          integer intVal = case IntegerValue intVal {
+                                              int32 n = n,
+                                              _ = 0:int32},
+                                          _ = 0:int32},
+                                      _ = 0:int32}))
                                 0:int32
                                 Term{
-                                  `wrap` = WrappedTerm{
+                                  wrap = WrappedTerm{
                                     typeName = Name{"Age"},
                                     body = Term{
                                       literal = Literal{
                                         integer = IntegerValue{
-                                          `int32` = 25:int32}}}}}}}},
-                expected = λ`_`.model.term
+                                          int32 = 25:int32}}}}}}}},
+                expected = λ_. model.term
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = 25:int32}}}}},
+                            int32 = 25:int32}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -2009,25 +1982,22 @@ term allTests =
             name = "path tracking through type lambda",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = foldOverTerm
+                            int32 = foldOverTerm
                                 TraversalOrder{
                                   pre}
-                                (λacc, `term`.add
+                                (λacc, `term`. add
                                     acc
-                                    (cases(Term){
-                                      literal = λlit.cases(Literal){
-                                            integer = λintVal.cases(IntegerValue){
-                                                  `int32` = λn.n,
-                                                  `_` = 0:int32}
-                                                  intVal,
-                                            `_` = 0:int32}
-                                            lit,
-                                      `_` = 0:int32}
-                                      `term`))
+                                    (case Term `term` {
+                                      literal lit = case Literal lit {
+                                          integer intVal = case IntegerValue intVal {
+                                              int32 n = n,
+                                              _ = 0:int32},
+                                          _ = 0:int32},
+                                      _ = 0:int32}))
                                 0:int32
                                 Term{
                                   typeLambda = TypeLambda{
@@ -2035,12 +2005,12 @@ term allTests =
                                     body = Term{
                                       literal = Literal{
                                         integer = IntegerValue{
-                                          `int32` = 100:int32}}}}}}}},
-                expected = λ`_`.model.term
+                                          int32 = 100:int32}}}}}}}},
+                expected = λ_. model.term
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = 100:int32}}}}},
+                            int32 = 100:int32}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -2048,40 +2018,37 @@ term allTests =
             name = "path tracking through type application",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = foldOverTerm
+                            int32 = foldOverTerm
                                 TraversalOrder{
                                   pre}
-                                (λacc, `term`.add
+                                (λacc, `term`. add
                                     acc
-                                    (cases(Term){
-                                      literal = λlit.cases(Literal){
-                                            integer = λintVal.cases(IntegerValue){
-                                                  `int32` = λn.n,
-                                                  `_` = 0:int32}
-                                                  intVal,
-                                            `_` = 0:int32}
-                                            lit,
-                                      `_` = 0:int32}
-                                      `term`))
+                                    (case Term `term` {
+                                      literal lit = case Literal lit {
+                                          integer intVal = case IntegerValue intVal {
+                                              int32 n = n,
+                                              _ = 0:int32},
+                                          _ = 0:int32},
+                                      _ = 0:int32}))
                                 0:int32
                                 Term{
                                   typeApplication = TypeApplicationTerm{
                                     body = Term{
                                       literal = Literal{
                                         integer = IntegerValue{
-                                          `int32` = 50:int32}}},
-                                    `type` = Type{
+                                          int32 = 50:int32}}},
+                                    type = Type{
                                       literal = LiteralType{
                                         `string`}}}}}}},
-                expected = λ`_`.model.term
+                expected = λ_. model.term
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = 50:int32}}}}},
+                            int32 = 50:int32}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -2089,36 +2056,33 @@ term allTests =
             name = "path tracking through set elements",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = foldOverTerm
+                            int32 = foldOverTerm
                                 TraversalOrder{
                                   pre}
-                                (λacc, `term`.add
+                                (λacc, `term`. add
                                     acc
-                                    (cases(Term){
-                                      literal = λlit.cases(Literal){
-                                            integer = λintVal.cases(IntegerValue){
-                                                  `int32` = λn.n,
-                                                  `_` = 0:int32}
-                                                  intVal,
-                                            `_` = 0:int32}
-                                            lit,
-                                      `_` = 0:int32}
-                                      `term`))
+                                    (case Term `term` {
+                                      literal lit = case Literal lit {
+                                          integer intVal = case IntegerValue intVal {
+                                              int32 n = n,
+                                              _ = 0:int32},
+                                          _ = 0:int32},
+                                      _ = 0:int32}))
                                 0:int32
                                 Term{
-                                  `set` = {
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 3:int32}}}}}}}},
-                expected = λ`_`.model.term
+                                  set = {
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}}}}}},
+                expected = λ_. model.term
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = 6:int32}}}}},
+                            int32 = 6:int32}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -2126,32 +2090,29 @@ term allTests =
             name = "deep nesting - application in lambda in let",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = foldOverTerm
+                            int32 = foldOverTerm
                                 TraversalOrder{
                                   pre}
-                                (λacc, `term`.add
+                                (λacc, `term`. add
                                     acc
-                                    (cases(Term){
-                                      literal = λlit.cases(Literal){
-                                            integer = λintVal.cases(IntegerValue){
-                                                  `int32` = λn.n,
-                                                  `_` = 0:int32}
-                                                  intVal,
-                                            `_` = 0:int32}
-                                            lit,
-                                      `_` = 0:int32}
-                                      `term`))
+                                    (case Term `term` {
+                                      literal lit = case Literal lit {
+                                          integer intVal = case IntegerValue intVal {
+                                              int32 n = n,
+                                              _ = 0:int32},
+                                          _ = 0:int32},
+                                      _ = 0:int32}))
                                 0:int32
                                 Term{
-                                  `let` = Let{
+                                  let = Let{
                                     bindings = [
                                       Binding{
                                         name = Name{"f"},
-                                        `term` = Term{
+                                        term = Term{
                                           lambda = Lambda{
                                             parameter = Name{"x"},
                                             domain = none,
@@ -2161,17 +2122,17 @@ term allTests =
                                                 argument = Term{
                                                   literal = Literal{
                                                     integer = IntegerValue{
-                                                      `int32` = 5:int32}}}}}}},
+                                                      int32 = 5:int32}}}}}}},
                                         typeScheme = none}],
                                     body = Term{
                                       literal = Literal{
                                         integer = IntegerValue{
-                                          `int32` = 10:int32}}}}}}}},
-                expected = λ`_`.model.term
+                                          int32 = 10:int32}}}}}}}},
+                expected = λ_. model.term
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = 15:int32}}}}},
+                            int32 = 15:int32}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -2179,31 +2140,31 @@ term allTests =
             name = "collect list lengths in nested structure",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       Term{
-                        `list` = lists.map
-                            (λn.Term{
+                        list = lists.map
+                            (λn. Term{
                                 literal = Literal{
                                   integer = IntegerValue{
-                                    `int32` = n}}})
+                                    int32 = n}}})
                             (foldOverTerm
                               TraversalOrder{pre}
-                              (λacc, `term`.lists.concat
-                                  [acc, cases(Term){`list` = λelems.[lists.length elems], `_` = []} `term`])
+                              (λacc, `term`. lists.concat
+                                  [acc, case Term `term` {list elems = [lists.length elems], _ = []}])
                               []
                               Term{
-                                `list` = [
+                                list = [
                                   Term{
-                                    `list` = [
-                                      Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                                      Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}}]},
-                                  Term{`list` = [Term{literal = Literal{integer = IntegerValue{`int32` = 3:int32}}}]}]})},
-                expected = λ`_`.model.term
+                                    list = [
+                                      Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                                      Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]},
+                                  Term{list = [Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}]})},
+                expected = λ_. model.term
                       Term{
-                        `list` = [
-                          Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                          Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                          Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}}]}}},
+                        list = [
+                          Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                          Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                          Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}]}}},
             description = none,
             tags = [],
             provisions = []},
@@ -2211,34 +2172,34 @@ term allTests =
             name = "collect list lengths in let body",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       Term{
-                        `list` = lists.map
-                            (λn.Term{
+                        list = lists.map
+                            (λn. Term{
                                 literal = Literal{
                                   integer = IntegerValue{
-                                    `int32` = n}}})
+                                    int32 = n}}})
                             (foldOverTerm
                               TraversalOrder{pre}
-                              (λacc, `term`.lists.concat
-                                  [acc, cases(Term){`list` = λelems.[lists.length elems], `_` = []} `term`])
+                              (λacc, `term`. lists.concat
+                                  [acc, case Term `term` {list elems = [lists.length elems], _ = []}])
                               []
                               Term{
-                                `let` = Let{
+                                let = Let{
                                   bindings = [
                                     Binding{
                                       name = Name{"xs"},
-                                      `term` = Term{`list` = [Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}}]},
+                                      term = Term{list = [Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}]},
                                       typeScheme = none}],
                                   body = Term{
-                                    `list` = [
-                                      Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                                      Term{literal = Literal{integer = IntegerValue{`int32` = 3:int32}}}]}}})},
-                expected = λ`_`.model.term
+                                    list = [
+                                      Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                                      Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}})},
+                expected = λ_. model.term
                       Term{
-                        `list` = [
-                          Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                          Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}}]}}},
+                        list = [
+                          Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                          Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}]}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -2246,24 +2207,24 @@ term allTests =
         name = "subtermsWithSteps",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "either left child is found",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       Term{
-                        `list` = lists.map
-                            (λst.second st)
+                        list = lists.map
+                            (λst. second st)
                             (subtermsWithSteps
                               Term{
-                                `either` = left(Term{
+                                either = left(Term{
                                     literal = Literal{
                                       integer = IntegerValue{
-                                        `int32` = 1:int32}}})})},
-                expected = λ`_`.model.term
+                                        int32 = 1:int32}}})})},
+                expected = λ_. model.term
                       Term{
-                        `list` = [Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}}]}}},
+                        list = [Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}]}}},
             description = none,
             tags = [],
             provisions = []},
@@ -2271,19 +2232,19 @@ term allTests =
             name = "either right child is found",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       Term{
-                        `list` = lists.map
-                            (λst.second st)
+                        list = lists.map
+                            (λst. second st)
                             (subtermsWithSteps
                               Term{
-                                `either` = right(Term{
+                                either = right(Term{
                                     literal = Literal{
                                       integer = IntegerValue{
-                                        `int32` = 2:int32}}})})},
-                expected = λ`_`.model.term
+                                        int32 = 2:int32}}})})},
+                expected = λ_. model.term
                       Term{
-                        `list` = [Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}}]}}},
+                        list = [Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]}}},
             description = none,
             tags = [],
             provisions = []},
@@ -2291,20 +2252,20 @@ term allTests =
             name = "pair children are found in order",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       Term{
-                        `list` = lists.map
-                            (λst.second st)
+                        list = lists.map
+                            (λst. second st)
                             (subtermsWithSteps
                               Term{
                                 pair = (
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                                    Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}})})},
-                expected = λ`_`.model.term
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}})})},
+                expected = λ_. model.term
                       Term{
-                        `list` = [
-                          Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                          Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}}]}}},
+                        list = [
+                          Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                          Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]}}},
             description = none,
             tags = [],
             provisions = []},
@@ -2312,22 +2273,22 @@ term allTests =
             name = "list elements are found in order",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       Term{
-                        `list` = lists.map
-                            (λst.second st)
+                        list = lists.map
+                            (λst. second st)
                             (subtermsWithSteps
                               Term{
-                                `list` = [
-                                  Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                                  Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                                  Term{literal = Literal{integer = IntegerValue{`int32` = 3:int32}}}]})},
-                expected = λ`_`.model.term
+                                list = [
+                                  Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                                  Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                                  Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]})},
+                expected = λ_. model.term
                       Term{
-                        `list` = [
-                          Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                          Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                          Term{literal = Literal{integer = IntegerValue{`int32` = 3:int32}}}]}}},
+                        list = [
+                          Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                          Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                          Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}},
             description = none,
             tags = [],
             provisions = []},
@@ -2335,22 +2296,22 @@ term allTests =
             name = "set elements are all found",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       Term{
-                        `list` = lists.map
-                            (λst.second st)
+                        list = lists.map
+                            (λst. second st)
                             (subtermsWithSteps
                               Term{
-                                `set` = {
-                                  Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                                  Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                                  Term{literal = Literal{integer = IntegerValue{`int32` = 3:int32}}}}})},
-                expected = λ`_`.model.term
+                                set = {
+                                  Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                                  Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                                  Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}}})},
+                expected = λ_. model.term
                       Term{
-                        `list` = [
-                          Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                          Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}},
-                          Term{literal = Literal{integer = IntegerValue{`int32` = 3:int32}}}]}}},
+                        list = [
+                          Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                          Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
+                          Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}},
             description = none,
             tags = [],
             provisions = []},
@@ -2358,22 +2319,22 @@ term allTests =
             name = "map entries are all found as pairs",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.model.term
+                actual = λ_. model.term
                       Term{
-                        `list` = lists.map
-                            (λst.second st)
+                        list = lists.map
+                            (λst. second st)
                             (subtermsWithSteps
                               Term{
-                                `map` = {
-                                  Term{literal = Literal{`string` = "a"}} = Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}},
-                                  Term{literal = Literal{`string` = "b"}} = Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}}}})},
-                expected = λ`_`.model.term
+                                map = {
+                                  Term{literal = Literal{string = "a"}} = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                                  Term{literal = Literal{string = "b"}} = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}})},
+                expected = λ_. model.term
                       Term{
-                        `list` = [
+                        list = [
                           Term{
-                            pair = (Term{literal = Literal{`string` = "a"}}, Term{literal = Literal{integer = IntegerValue{`int32` = 1:int32}}})},
+                            pair = (Term{literal = Literal{string = "a"}}, Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}})},
                           Term{
-                            pair = (Term{literal = Literal{`string` = "b"}}, Term{literal = Literal{integer = IntegerValue{`int32` = 2:int32}}})}]}}},
+                            pair = (Term{literal = Literal{string = "b"}}, Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}})}]}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -2381,26 +2342,26 @@ term allTests =
         name = "subtypesWithSteps",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "either children are found in order",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.strings.join
+                actual = λ_. strings.join
                       "/"
                       (lists.map
-                        (λst.model.type (second st))
+                        (λst. model.type (second st))
                         (subtypesWithSteps
                           Type{
-                            `either` = EitherType{
-                              `left` = Type{
+                            either = EitherType{
+                              left = Type{
                                 literal = LiteralType{
                                   `string`}},
-                              `right` = Type{
+                              right = Type{
                                 literal = LiteralType{
                                   integer = IntegerType{
                                     `int32`}}}}})),
-                expected = λ`_`."string/int32"}},
+                expected = λ_. "string/int32"}},
             description = none,
             tags = [],
             provisions = []},
@@ -2408,10 +2369,10 @@ term allTests =
             name = "pair children are found in order",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.strings.join
+                actual = λ_. strings.join
                       "/"
                       (lists.map
-                        (λst.model.type (second st))
+                        (λst. model.type (second st))
                         (subtypesWithSteps
                           Type{
                             pair = PairType{
@@ -2422,7 +2383,7 @@ term allTests =
                                 literal = LiteralType{
                                   integer = IntegerType{
                                     `int32`}}}}})),
-                expected = λ`_`."string/int32"}},
+                expected = λ_. "string/int32"}},
             description = none,
             tags = [],
             provisions = []},
@@ -2430,10 +2391,10 @@ term allTests =
             name = "function domain and codomain are found in order",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.strings.join
+                actual = λ_. strings.join
                       "/"
                       (lists.map
-                        (λst.model.type (second st))
+                        (λst. model.type (second st))
                         (subtypesWithSteps
                           Type{
                             function = FunctionType{
@@ -2444,7 +2405,7 @@ term allTests =
                                 literal = LiteralType{
                                   integer = IntegerType{
                                     `int32`}}}}})),
-                expected = λ`_`."string/int32"}},
+                expected = λ_. "string/int32"}},
             description = none,
             tags = [],
             provisions = []},
@@ -2452,13 +2413,13 @@ term allTests =
             name = "map keys and values are found in order",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.strings.join
+                actual = λ_. strings.join
                       "/"
                       (lists.map
-                        (λst.model.type (second st))
+                        (λst. model.type (second st))
                         (subtypesWithSteps
                           Type{
-                            `map` = MapType{
+                            map = MapType{
                               keys = Type{
                                 literal = LiteralType{
                                   `string`}},
@@ -2466,7 +2427,7 @@ term allTests =
                                 literal = LiteralType{
                                   integer = IntegerType{
                                     `int32`}}}}})),
-                expected = λ`_`."string/int32"}},
+                expected = λ_. "string/int32"}},
             description = none,
             tags = [],
             provisions = []},
@@ -2474,16 +2435,16 @@ term allTests =
             name = "list element is found",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.strings.join
+                actual = λ_. strings.join
                       "/"
                       (lists.map
-                        (λst.model.type (second st))
+                        (λst. model.type (second st))
                         (subtypesWithSteps
                           Type{
-                            `list` = Type{
+                            list = Type{
                               literal = LiteralType{
                                 `string`}}})),
-                expected = λ`_`."string"}},
+                expected = λ_. "string"}},
             description = none,
             tags = [],
             provisions = []},
@@ -2491,16 +2452,16 @@ term allTests =
             name = "optional element is found",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.strings.join
+                actual = λ_. strings.join
                       "/"
                       (lists.map
-                        (λst.model.type (second st))
+                        (λst. model.type (second st))
                         (subtypesWithSteps
                           Type{
-                            `optional` = Type{
+                            optional = Type{
                               literal = LiteralType{
                                 `string`}}})),
-                expected = λ`_`."string"}},
+                expected = λ_. "string"}},
             description = none,
             tags = [],
             provisions = []},
@@ -2508,16 +2469,14 @@ term allTests =
             name = "leaf types have no children",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.strings.join
+                actual = λ_. strings.join
                       "/"
                       (lists.map
-                        (λst.model.type (second st))
+                        (λst. model.type (second st))
                         (subtypesWithSteps
-                          Type{
-                            literal = LiteralType{
-                              `string`}})),
-                expected = λ`_`.""}},
+                          Type{literal = LiteralType{`string`}})),
+                expected = λ_. ""}},
             description = none,
             tags = [],
             provisions = []}]}],
-    `cases` = []}
+    cases = []}

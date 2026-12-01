@@ -26,7 +26,10 @@ term chooseUniqueLabel =
             (equal index 1:int32)
             label
             (strings.concat2 label (printInt32 index))
-        in ifElse (sets.member candidate reserved) (tryLabel (add index 1:int32)) candidate
+        in ifElse
+          (sets.member candidate reserved)
+          (tryLabel (add index 1:int32))
+          candidate
     in tryLabel 1:int32
 
 ## Given a mapping of namespaces to prefixes, convert a name to a compact string representation
@@ -36,14 +39,14 @@ term compactName =
     in match
       mns
       (Name[] name)
-      (λns.match (lookup ns namespaces) local (λpre.strings.concat [pre, ":", local]))
+      (λns. match (lookup ns namespaces) local (λpre. strings.concat [pre, ":", local]))
 
 ## Compose a provision's fully-qualified name from its enclosing entity's name and its local segment
-term composeProvisionName = λentityName, localName.Name{strings.concat [Name[] entityName, ".", localName]}
+term composeProvisionName = λentityName, localName. Name{strings.concat [Name[] entityName, ".", localName]}
 
 ## Generate a binding name for a derived function from a type/term name, given the category's namespace segments
 term derivedBindingName =
-  λcategoryPrefix, alwaysDropFirst, n.derivedDefinitionName
+  λcategoryPrefix, alwaysDropFirst, n. derivedDefinitionName
       categoryPrefix
       alwaysDropFirst
       false
@@ -64,7 +67,7 @@ term derivedDefinitionName =
     match
       (lists.init (strings.splitOn "." (Name[] n)))
       noNamespaceResult
-      (λnsParts.match
+      (λnsParts. match
           (lists.uncons nsParts)
           noNamespaceResult
           (λ`_nsHeadTail`.
@@ -99,7 +102,7 @@ term freshName =
 ## Generate multiple fresh type variable names, threading InferenceContext
 term freshNames =
   λn, cx.
-    let go := λacc, `_`.
+    let go := λacc, _.
         let names := first acc in
         let cx0 := second acc in
         let result := freshName cx0 in
@@ -109,10 +112,10 @@ term freshNames =
     in lists.foldl go ([], cx) (lists.replicate n unit)
 
 ## Extract the local part of a name
-term localNameOf = λ`arg_`.QualifiedName[local] (qualifyName `arg_`)
+term localNameOf = λ`arg_`. QualifiedName[local] (qualifyName `arg_`)
 
 ## Extract the module name of a name, if any
-term moduleNameOf = λ`arg_`.QualifiedName[moduleName] (qualifyName `arg_`)
+term moduleNameOf = λ`arg_`. QualifiedName[moduleName] (qualifyName `arg_`)
 
 ## Convert a module name to a file path with the given case convention and file extension
 term moduleNameToFilePath =
@@ -128,12 +131,12 @@ term nameToFilePath =
     let qualName := qualifyName name in
     let ns := QualifiedName[moduleName] qualName in
     let local := QualifiedName[local] qualName in
-    let nsToFilePath := λnsArg.strings.join
+    let nsToFilePath := λnsArg. strings.join
           "/"
           (lists.map
-            (λpart.convertCase CaseConvention{camel} nsConv part)
+            (λpart. convertCase CaseConvention{camel} nsConv part)
             (strings.splitOn "." (ModuleName[] nsArg))) in
-    let prefix := match ns "" (λn.strings.concat2 (nsToFilePath n) "/") in
+    let prefix := match ns "" (λn. strings.concat2 (nsToFilePath n) "/") in
     let suffix := convertCase CaseConvention{pascal} localConv local in
     strings.concat [prefix, suffix, ".", FileExtension[] ext]
 
@@ -146,16 +149,16 @@ term nameToUpperDashed =
     in strings.join "-" parts
 
 ## Type variable naming convention follows Haskell: t0, t1, etc.
-term normalTypeVariable = λi.Name{strings.concat2 "t" (printInt32 i)}
+term normalTypeVariable = λi. Name{strings.concat2 "t" (printInt32 i)}
 
 ## Prepend a SubtermStep to the InferenceContext's trace. The trace is accumulated backwards as inference descends through subterms; at error-emission time the list is reversed and wrapped into a SubtermPath stamped onto the error.
 term pushSubtermStep =
-  λstep, cx.InferenceContext{
+  λstep, cx. InferenceContext{
       freshTypeVariableCount = InferenceContext[freshTypeVariableCount] cx,
       trace = lists.cons step (InferenceContext[trace] cx)}
 
 ## Construct a qualified (dot-separated) name
-term qname = λns, name.Name{strings.concat [ModuleName[] ns, ".", name]}
+term qname = λns, name. Name{strings.concat [ModuleName[] ns, ".", name]}
 
 ## Split a dot-separated name into a namespace and local name
 term qualifyName =
@@ -176,12 +179,12 @@ term qualifyName =
 
 ## Restore the original trace from baseCx, while keeping the freshTypeVariableCount from newCx. Used between sibling sub-inferences (e.g. application LHS vs RHS) so that an error in the second sibling doesn't include the first sibling's trace path. Returns a new InferenceContext.
 term restoreTrace =
-  λbaseCx, newCx.InferenceContext{
+  λbaseCx, newCx. InferenceContext{
       freshTypeVariableCount = InferenceContext[freshTypeVariableCount] newCx,
       trace = InferenceContext[trace] baseCx}
 
 ## Convert a qualified name to a dot-separated name
 term unqualifyName =
   λqname.
-    let prefix := match (QualifiedName[moduleName] qname) "" (λn.strings.concat2 (ModuleName[] n) ".")
+    let prefix := match (QualifiedName[moduleName] qname) "" (λn. strings.concat2 (ModuleName[] n) ".")
     in Name{strings.concat2 prefix (QualifiedName[local] qname)}

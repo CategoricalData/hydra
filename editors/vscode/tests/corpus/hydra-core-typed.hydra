@@ -10,7 +10,7 @@ type TypedBinding = forall a. record{
   name: Name,
 
   ## The term with its phantom type
-  `term`: TypedTerm a}
+  term: TypedTerm a}
 
 ## An association of a name with a phantom type
 type TypedName = forall a. wrap(Name)
@@ -25,4 +25,4 @@ type TypedTermDefinition = forall a. record{
   name: Name,
 
   ## The term with its phantom type
-  `term`: TypedTerm a}
+  term: TypedTerm a}

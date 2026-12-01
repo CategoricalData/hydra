@@ -17,22 +17,22 @@ term allTests =
         name = "deannotateTerm",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "unannotated literal unchanged",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (deannotateTerm
                         Term{
                           literal = Literal{
                             integer = IntegerValue{
-                              `int32` = 42:int32}}}),
-                expected = λ`_`.`term`
+                              int32 = 42:int32}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = 42:int32}}}}},
+                            int32 = 42:int32}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -40,10 +40,10 @@ term allTests =
             name = "unannotated variable unchanged",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (deannotateTerm
                         Term{variable = Name{"x"}}),
-                expected = λ`_`.`term` Term{variable = Name{"x"}}}},
+                expected = λ_. `term` Term{variable = Name{"x"}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -51,7 +51,7 @@ term allTests =
             name = "unannotated lambda unchanged",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (deannotateTerm
                         Term{
                           lambda = Lambda{
@@ -59,7 +59,7 @@ term allTests =
                             domain = none,
                             body = Term{
                               variable = Name{"x"}}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
                         lambda = Lambda{
                           parameter = Name{"x"},
@@ -73,24 +73,24 @@ term allTests =
             name = "single annotation stripped",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (deannotateTerm
                         Term{
                           annotated = AnnotatedTerm{
                             body = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 42:int32}}},
+                                  int32 = 42:int32}}},
                             annotation = Term{
-                              `map` = mapKeys
-                                  (λn.Term{
+                              map = mapKeys
+                                  (λn. Term{
                                       variable = n})
                                   {=}}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = 42:int32}}}}},
+                            int32 = 42:int32}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -98,7 +98,7 @@ term allTests =
             name = "nested annotations stripped",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (deannotateTerm
                         Term{
                           annotated = AnnotatedTerm{
@@ -107,22 +107,22 @@ term allTests =
                                 body = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 42:int32}}},
+                                      int32 = 42:int32}}},
                                 annotation = Term{
-                                  `map` = mapKeys
-                                      (λn.Term{
+                                  map = mapKeys
+                                      (λn. Term{
                                           variable = n})
                                       {=}}}},
                             annotation = Term{
-                              `map` = mapKeys
-                                  (λn.Term{
+                              map = mapKeys
+                                  (λn. Term{
                                       variable = n})
                                   {=}}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
                           integer = IntegerValue{
-                            `int32` = 42:int32}}}}},
+                            int32 = 42:int32}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -130,7 +130,7 @@ term allTests =
             name = "annotated lambda stripped",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (deannotateTerm
                         Term{
                           annotated = AnnotatedTerm{
@@ -141,11 +141,11 @@ term allTests =
                                 body = Term{
                                   variable = Name{"x"}}}},
                             annotation = Term{
-                              `map` = mapKeys
-                                  (λn.Term{
+                              map = mapKeys
+                                  (λn. Term{
                                       variable = n})
                                   {=}}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
                         lambda = Lambda{
                           parameter = Name{"x"},
@@ -159,7 +159,7 @@ term allTests =
             name = "annotated application stripped",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`term`
+                actual = λ_. `term`
                       (deannotateTerm
                         Term{
                           annotated = AnnotatedTerm{
@@ -170,11 +170,11 @@ term allTests =
                                 argument = Term{
                                   variable = Name{"x"}}}},
                             annotation = Term{
-                              `map` = mapKeys
-                                  (λn.Term{
+                              map = mapKeys
+                                  (λn. Term{
                                       variable = n})
                                   {=}}}}),
-                expected = λ`_`.`term`
+                expected = λ_. `term`
                       Term{
                         application = Application{
                           function = Term{
@@ -188,18 +188,18 @@ term allTests =
         name = "deannotateType",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "unannotated primitive type unchanged",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`type`
+                actual = λ_. `type`
                       (deannotateType
                         Type{
                           literal = LiteralType{
                             integer = IntegerType{
                               `int32`}}}),
-                expected = λ`_`.`type`
+                expected = λ_. `type`
                       Type{
                         literal = LiteralType{
                           integer = IntegerType{
@@ -211,12 +211,10 @@ term allTests =
             name = "unannotated string type unchanged",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`type`
+                actual = λ_. `type`
                       (deannotateType
-                        Type{
-                          literal = LiteralType{
-                            `string`}}),
-                expected = λ`_`.`type`
+                        Type{literal = LiteralType{`string`}}),
+                expected = λ_. `type`
                       Type{
                         literal = LiteralType{
                           `string`}}}},
@@ -227,7 +225,7 @@ term allTests =
             name = "unannotated function type unchanged",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`type`
+                actual = λ_. `type`
                       (deannotateType
                         Type{
                           function = FunctionType{
@@ -238,7 +236,7 @@ term allTests =
                             codomain = Type{
                               literal = LiteralType{
                                 `string`}}}}),
-                expected = λ`_`.`type`
+                expected = λ_. `type`
                       Type{
                         function = FunctionType{
                           domain = Type{
@@ -255,7 +253,7 @@ term allTests =
             name = "single annotation stripped",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`type`
+                actual = λ_. `type`
                       (deannotateType
                         Type{
                           annotated = AnnotatedType{
@@ -264,11 +262,11 @@ term allTests =
                                 integer = IntegerType{
                                   `int32`}}},
                             annotation = Term{
-                              `map` = mapKeys
-                                  (λn.Term{
+                              map = mapKeys
+                                  (λn. Term{
                                       variable = n})
                                   {=}}}}),
-                expected = λ`_`.`type`
+                expected = λ_. `type`
                       Type{
                         literal = LiteralType{
                           integer = IntegerType{
@@ -280,7 +278,7 @@ term allTests =
             name = "nested annotations stripped",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`type`
+                actual = λ_. `type`
                       (deannotateType
                         Type{
                           annotated = AnnotatedType{
@@ -290,16 +288,16 @@ term allTests =
                                   literal = LiteralType{
                                     `string`}},
                                 annotation = Term{
-                                  `map` = mapKeys
-                                      (λn.Term{
+                                  map = mapKeys
+                                      (λn. Term{
                                           variable = n})
                                       {=}}}},
                             annotation = Term{
-                              `map` = mapKeys
-                                  (λn.Term{
+                              map = mapKeys
+                                  (λn. Term{
                                       variable = n})
                                   {=}}}}),
-                expected = λ`_`.`type`
+                expected = λ_. `type`
                       Type{
                         literal = LiteralType{
                           `string`}}}},
@@ -310,23 +308,23 @@ term allTests =
             name = "annotated list type stripped",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`type`
+                actual = λ_. `type`
                       (deannotateType
                         Type{
                           annotated = AnnotatedType{
                             body = Type{
-                              `list` = Type{
+                              list = Type{
                                 literal = LiteralType{
                                   integer = IntegerType{
                                     `int32`}}}},
                             annotation = Term{
-                              `map` = mapKeys
-                                  (λn.Term{
+                              map = mapKeys
+                                  (λn. Term{
                                       variable = n})
                                   {=}}}}),
-                expected = λ`_`.`type`
+                expected = λ_. `type`
                       Type{
-                        `list` = Type{
+                        list = Type{
                           literal = LiteralType{
                             integer = IntegerType{
                               `int32`}}}}}},
@@ -337,7 +335,7 @@ term allTests =
             name = "annotated function type stripped",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.`type`
+                actual = λ_. `type`
                       (deannotateType
                         Type{
                           annotated = AnnotatedType{
@@ -351,11 +349,11 @@ term allTests =
                                   literal = LiteralType{
                                     `string`}}}},
                             annotation = Term{
-                              `map` = mapKeys
-                                  (λn.Term{
+                              map = mapKeys
+                                  (λn. Term{
                                       variable = n})
                                   {=}}}}),
-                expected = λ`_`.`type`
+                expected = λ_. `type`
                       Type{
                         function = FunctionType{
                           domain = Type{
@@ -368,4 +366,4 @@ term allTests =
             description = none,
             tags = [],
             provisions = []}]}],
-    `cases` = []}
+    cases = []}

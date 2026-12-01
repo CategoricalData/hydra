@@ -25,7 +25,7 @@ import hydra.core.variants
 
 ## Append a rule-tagged InvalidTermError finding to a ValidationResult, classifying as error or warning per the profile and respecting maxErrors/maxWarnings bounds.
 term appendFinding =
-  λp, acc, finding.optionals.match
+  λp, acc, finding. optionals.match
       finding
       acc
       (λrp.
@@ -49,7 +49,7 @@ term appendFinding =
 
 ## Append a rule-tagged InvalidTypeError finding to a ValidationResult, classifying as error or warning per the profile and respecting maxErrors/maxWarnings bounds.
 term appendFindingType =
-  λp, acc, finding.optionals.match
+  λp, acc, finding. optionals.match
       finding
       acc
       (λrp.
@@ -77,7 +77,7 @@ term checkDuplicateBindings =
     let names := lists.map Binding[name] bindings in
     let dup := findDuplicate names in
     optionals.map
-      (λname.InvalidTermError{duplicateBinding = DuplicateBindingError{location = path, name = name}})
+      (λname. InvalidTermError{duplicateBinding = DuplicateBindingError{location = path, name = name}})
       dup
 
 ## Check for duplicate field names in a list of field types
@@ -85,14 +85,14 @@ term checkDuplicateFieldTypes =
   λfields, mkError.
     let names := lists.map FieldType[name] fields in
     let dup := findDuplicateFieldType names in
-    optionals.match dup none (λname.mkError name)
+    optionals.match dup none (λname. mkError name)
 
 ## Check for duplicate field names in a list of fields
 term checkDuplicateFields =
   λpath, names.
     let dup := findDuplicate names
     in optionals.map
-      (λname.InvalidTermError{duplicateField = DuplicateFieldError{location = path, name = name}})
+      (λname. InvalidTermError{duplicateField = DuplicateFieldError{location = path, name = name}})
       dup
 
 ## Check that a literal value's type matches an expected literal type
@@ -111,7 +111,7 @@ term checkLiteral =
 term checkShadowing =
   λpath, cx, names.
     let result := lists.foldl
-        (λacc, name.optionals.match
+        (λacc, name. optionals.match
             acc
             (ifElse
               (or
@@ -122,694 +122,656 @@ term checkShadowing =
                   location = path,
                   name = name}})
               none)
-            (λ`_`.acc))
+            (λ_. acc))
         none
         names
     in result
 
 ## Check a single term node for validation errors. Rules disabled by the profile are not evaluated.
 term checkTerm =
-  λp, typed, path, cx, `term`.cases(Term){
-      annotated = λann.
-          let body := AnnotatedTerm[body] ann in
-          let annMap := getAnnotationMap (AnnotatedTerm[annotation] ann) in
-          firstFinding
-            [
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.emptyTermAnnotation"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.emptyTermAnnotation"}, f))
-                  (ifElse
-                    (maps.isEmpty annMap)
-                    given(InvalidTermError{emptyTermAnnotation = EmptyTermAnnotationError{location = path}})
-                    none))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.nestedTermAnnotation"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.nestedTermAnnotation"}, f))
-                  (cases(Term){
-                    annotated = λ`_`.given(InvalidTermError{
-                          nestedTermAnnotation = NestedTermAnnotationError{
-                            location = path}}),
-                    `_` = none}
-                    body))
-                none],
-      application = λapp.
-          let fun := Application[function] app in
-          let arg := Application[argument] app in
-          firstFinding
-            [
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.constantCondition"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.constantCondition"}, f))
-                  (cases(Term){
-                    variable = λprimName.ifElse
-                          (equal (Name[] primName) "hydra.core.lib.logic.ifElse")
-                          (cases(Term){
-                            literal = λlit.cases(Literal){
-                                  `boolean` = λboolVal.given(InvalidTermError{
-                                        constantCondition = ConstantConditionError{
-                                          location = path,
-                                          value = boolVal}}),
-                                  `_` = none}
-                                  lit,
-                            `_` = none}
-                            arg)
-                          none,
-                    `_` = none}
-                    fun))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.selfApplication"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.selfApplication"}, f))
-                  (cases(Term){
-                    variable = λfunName.cases(Term){
-                          variable = λargName.ifElse
-                                (equal funName argName)
-                                given(InvalidTermError{
-                                  selfApplication = SelfApplicationError{
-                                    location = path,
-                                    name = funName}})
-                                none,
-                          `_` = none}
-                          arg,
-                    `_` = none}
-                    fun))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.unnecessaryIdentityApplication"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.unnecessaryIdentityApplication"}, f))
-                  (cases(Term){
-                    lambda = λlam.
-                        let param := Lambda[parameter] lam in
-                        let body := Lambda[body] lam in
-                        cases(Term){
-                          variable = λbodyVar.ifElse
-                                (equal param bodyVar)
-                                given(InvalidTermError{
-                                  unnecessaryIdentityApplication = UnnecessaryIdentityApplicationError{
-                                    location = path}})
-                                none,
-                          `_` = none}
-                          body,
-                    `_` = none}
-                    fun))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.redundantWrapUnwrap"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.redundantWrapUnwrap"}, f))
-                  (cases(Term){
-                    `unwrap` = λunwrapName.cases(Term){
-                          `wrap` = λwt.
-                              let wrapName := WrappedTerm[typeName] wt
-                              in ifElse
-                                (equal unwrapName wrapName)
-                                given(InvalidTermError{
-                                  redundantWrapUnwrap = RedundantWrapUnwrapError{
-                                    location = path,
-                                    typeName = unwrapName}})
-                                none,
-                          `_` = none}
-                          arg,
-                    `_` = none}
-                    fun))
-                none],
-      `record` = λrec.
-          let tname := Record[typeName] rec in
-          let flds := Record[fields] rec in
-          let suppliedNames := sets.fromList (lists.map Field[name] flds) in
-          let resolved := resolveNominalType cx tname in
-          firstFinding
-            [
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.emptyTypeNameInTerm"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.emptyTypeNameInTerm"}, f))
-                  (ifElse
-                    (equal (Name[] tname) "")
-                    given(InvalidTermError{emptyTypeNameInTerm = EmptyTypeNameInTermError{location = path}})
-                    none))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.duplicateField"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.duplicateField"}, f))
-                  (checkDuplicateFields path (lists.map Field[name] flds)))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.unresolvedNominalType"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.unresolvedNominalType"}, f))
-                  (optionals.match
-                    resolved
-                    given(InvalidTermError{unresolvedNominalType = UnresolvedNominalTypeError{location = path, typeName = tname}})
-                    (λ`_`.none)))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.nominalTypeKindMismatch"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.nominalTypeKindMismatch"}, f))
-                  (optionals.match
-                    resolved
-                    none
-                    (λtyp.cases(Type){
-                        `record` = λ`_`.none,
-                        `_` = given(InvalidTermError{
-                            nominalTypeKindMismatch = NominalTypeKindMismatchError{
-                              location = path,
-                              typeName = tname,
-                              expectedVariant = TypeVariant{
-                                `record`},
-                              actualVariant = typeVariant typ}})}
-                        typ)))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.missingRecordFields"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.missingRecordFields"}, f))
-                  (optionals.match
-                    (resolveRecordFields cx tname)
-                    none
-                    (λdeclFields.
-                      let declNames := sets.fromList (lists.map FieldType[name] declFields) in
-                      let missing := sets.difference declNames suppliedNames in
-                      ifElse
-                        (sets.isEmpty missing)
-                        none
-                        given(InvalidTermError{
-                          missingRecordFields = MissingRecordFieldsError{
-                            location = path,
-                            typeName = tname,
-                            fieldNames = sets.toList missing}}))))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.extraRecordFields"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.extraRecordFields"}, f))
-                  (optionals.match
-                    (resolveRecordFields cx tname)
-                    none
-                    (λdeclFields.
-                      let declNames := sets.fromList (lists.map FieldType[name] declFields) in
-                      let extra := sets.difference suppliedNames declNames in
-                      ifElse
-                        (sets.isEmpty extra)
-                        none
-                        given(InvalidTermError{
-                          extraRecordFields = ExtraRecordFieldsError{
-                            location = path,
-                            typeName = tname,
-                            fieldNames = sets.toList extra}}))))
-                none],
-      `let` = λlt.
-          let bindings := Let[bindings] lt in
-          let names := lists.map Binding[name] bindings in
-          firstFinding
-            [
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.emptyLetBindings"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.emptyLetBindings"}, f))
-                  (ifElse
-                    (lists.isEmpty bindings)
-                    given(InvalidTermError{emptyLetBindings = EmptyLetBindingsError{location = path}})
-                    none))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.duplicateBinding"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.duplicateBinding"}, f))
-                  (checkDuplicateBindings path bindings))
-                none,
+  λp, typed, path, cx, `term`. case Term `term` {
+      annotated ann = let body := AnnotatedTerm[body] ann in
+        let annMap := getAnnotationMap (AnnotatedTerm[annotation] ann) in
+        firstFinding
+          [
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.emptyTermAnnotation"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.emptyTermAnnotation"}, f))
+                (ifElse
+                  (maps.isEmpty annMap)
+                  given(InvalidTermError{emptyTermAnnotation = EmptyTermAnnotationError{location = path}})
+                  none))
               none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.invalidLetBindingName"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.invalidLetBindingName"}, f))
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.nestedTermAnnotation"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.nestedTermAnnotation"}, f))
+                (case Term body {
+                  annotated _ = given(InvalidTermError{nestedTermAnnotation = NestedTermAnnotationError{location = path}}),
+                  _ = none}))
+              none],
+      application app = let fun := Application[function] app in
+        let arg := Application[argument] app in
+        firstFinding
+          [
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.constantCondition"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.constantCondition"}, f))
+                (case Term fun {
+                  variable primName = ifElse
+                      (equal (Name[] primName) "hydra.core.lib.logic.ifElse")
+                      (case Term arg {
+                        literal lit = case Literal lit {
+                            boolean boolVal = given(InvalidTermError{
+                                constantCondition = ConstantConditionError{
+                                  location = path,
+                                  value = boolVal}}),
+                            _ = none},
+                        _ = none})
+                      none,
+                  _ = none}))
+              none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.selfApplication"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.selfApplication"}, f))
+                (case Term fun {
+                  variable funName = case Term arg {
+                      variable argName = ifElse
+                          (equal funName argName)
+                          given(InvalidTermError{
+                            selfApplication = SelfApplicationError{
+                              location = path,
+                              name = funName}})
+                          none,
+                      _ = none},
+                  _ = none}))
+              none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.unnecessaryIdentityApplication"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.unnecessaryIdentityApplication"}, f))
+                (case Term fun {
+                  lambda lam = let param := Lambda[parameter] lam in
+                    let body := Lambda[body] lam in
+                    case Term body {
+                      variable bodyVar = ifElse
+                          (equal param bodyVar)
+                          given(InvalidTermError{
+                            unnecessaryIdentityApplication = UnnecessaryIdentityApplicationError{
+                              location = path}})
+                          none,
+                      _ = none},
+                  _ = none}))
+              none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.redundantWrapUnwrap"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.redundantWrapUnwrap"}, f))
+                (case Term fun {
+                  unwrap unwrapName = case Term arg {
+                      wrap wt = let wrapName := WrappedTerm[typeName] wt
+                        in ifElse
+                          (equal unwrapName wrapName)
+                          given(InvalidTermError{
+                            redundantWrapUnwrap = RedundantWrapUnwrapError{
+                              location = path,
+                              typeName = unwrapName}})
+                          none,
+                      _ = none},
+                  _ = none}))
+              none],
+      record rec = let tname := Record[typeName] rec in
+        let flds := Record[fields] rec in
+        let suppliedNames := sets.fromList (lists.map Field[name] flds) in
+        let resolved := resolveNominalType cx tname in
+        firstFinding
+          [
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.emptyTypeNameInTerm"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.emptyTypeNameInTerm"}, f))
+                (ifElse
+                  (equal (Name[] tname) "")
+                  given(InvalidTermError{emptyTypeNameInTerm = EmptyTypeNameInTermError{location = path}})
+                  none))
+              none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.duplicateField"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.duplicateField"}, f))
+                (checkDuplicateFields path (lists.map Field[name] flds)))
+              none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.unresolvedNominalType"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.unresolvedNominalType"}, f))
+                (optionals.match
+                  resolved
+                  given(InvalidTermError{unresolvedNominalType = UnresolvedNominalTypeError{location = path, typeName = tname}})
+                  (λ_. none)))
+              none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.nominalTypeKindMismatch"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.nominalTypeKindMismatch"}, f))
+                (optionals.match
+                  resolved
+                  none
+                  (λtyp. case Type typ {
+                      record _ = none,
+                      _ = given(InvalidTermError{
+                          nominalTypeKindMismatch = NominalTypeKindMismatchError{
+                            location = path,
+                            typeName = tname,
+                            expectedVariant = TypeVariant{
+                              `record`},
+                            actualVariant = typeVariant typ}})})))
+              none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.missingRecordFields"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.missingRecordFields"}, f))
+                (optionals.match
+                  (resolveRecordFields cx tname)
+                  none
+                  (λdeclFields.
+                    let declNames := sets.fromList (lists.map FieldType[name] declFields) in
+                    let missing := sets.difference declNames suppliedNames in
+                    ifElse
+                      (sets.isEmpty missing)
+                      none
+                      given(InvalidTermError{
+                        missingRecordFields = MissingRecordFieldsError{
+                          location = path,
+                          typeName = tname,
+                          fieldNames = sets.toList missing}}))))
+              none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.extraRecordFields"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.extraRecordFields"}, f))
+                (optionals.match
+                  (resolveRecordFields cx tname)
+                  none
+                  (λdeclFields.
+                    let declNames := sets.fromList (lists.map FieldType[name] declFields) in
+                    let extra := sets.difference suppliedNames declNames in
+                    ifElse
+                      (sets.isEmpty extra)
+                      none
+                      given(InvalidTermError{
+                        extraRecordFields = ExtraRecordFieldsError{
+                          location = path,
+                          typeName = tname,
+                          fieldNames = sets.toList extra}}))))
+              none],
+      let lt = let bindings := Let[bindings] lt in
+        let names := lists.map Binding[name] bindings in
+        firstFinding
+          [
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.emptyLetBindings"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.emptyLetBindings"}, f))
+                (ifElse
+                  (lists.isEmpty bindings)
+                  given(InvalidTermError{emptyLetBindings = EmptyLetBindingsError{location = path}})
+                  none))
+              none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.duplicateBinding"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.duplicateBinding"}, f))
+                (checkDuplicateBindings path bindings))
+              none,
+            none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.invalidLetBindingName"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.invalidLetBindingName"}, f))
+                (firstError
+                  (lists.map
+                    (λbname. ifElse
+                        (isValidName bname)
+                        none
+                        given(InvalidTermError{invalidLetBindingName = InvalidLetBindingNameError{location = path, name = bname}}))
+                    names)))
+              none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.undefinedTypeVariableInBindingType"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.undefinedTypeVariableInBindingType"}, f))
+                (ifElse
+                  typed
                   (firstError
                     (lists.map
-                      (λbname.ifElse
-                          (isValidName bname)
+                      (λb. optionals.match
+                          (Binding[typeScheme] b)
                           none
-                          given(InvalidTermError{invalidLetBindingName = InvalidLetBindingNameError{location = path, name = bname}}))
-                      names)))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.undefinedTypeVariableInBindingType"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.undefinedTypeVariableInBindingType"}, f))
-                  (ifElse
-                    typed
-                    (firstError
-                      (lists.map
-                        (λb.optionals.match
-                            (Binding[typeScheme] b)
-                            none
-                            (λts.checkUndefinedTypeVariablesInTypeScheme
-                                path
-                                cx
-                                ts
-                                (λuvName.given(InvalidTermError{
-                                    undefinedTypeVariableInBindingType = UndefinedTypeVariableInBindingTypeError{
-                                      location = path,
-                                      name = uvName}}))))
-                        bindings))
-                    none))
-                none],
-      `inject` = λinj.
-          let tname := Injection[typeName] inj in
-          let variantName := Field[name] (Injection[field] inj) in
-          let resolved := resolveNominalType cx tname in
-          firstFinding
-            [
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.emptyTypeNameInTerm"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.emptyTypeNameInTerm"}, f))
-                  (ifElse
-                    (equal (Name[] tname) "")
-                    given(InvalidTermError{emptyTypeNameInTerm = EmptyTypeNameInTermError{location = path}})
-                    none))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.unresolvedNominalType"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.unresolvedNominalType"}, f))
-                  (optionals.match
-                    resolved
-                    given(InvalidTermError{unresolvedNominalType = UnresolvedNominalTypeError{location = path, typeName = tname}})
-                    (λ`_`.none)))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.nominalTypeKindMismatch"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.nominalTypeKindMismatch"}, f))
-                  (optionals.match
-                    resolved
-                    none
-                    (λtyp.cases(Type){
-                        `union` = λ`_`.none,
-                        `_` = given(InvalidTermError{
-                            nominalTypeKindMismatch = NominalTypeKindMismatchError{
-                              location = path,
-                              typeName = tname,
-                              expectedVariant = TypeVariant{
-                                `union`},
-                              actualVariant = typeVariant typ}})}
-                        typ)))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.undeclaredVariant"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.undeclaredVariant"}, f))
-                  (optionals.match
-                    (resolveUnionFields cx tname)
-                    none
-                    (λdeclFields.
-                      let declNames := sets.fromList (lists.map FieldType[name] declFields)
-                      in ifElse
-                        (sets.member variantName declNames)
-                        none
-                        given(InvalidTermError{
-                          undeclaredVariant = UndeclaredVariantError{
+                          (λts. checkUndefinedTypeVariablesInTypeScheme
+                              path
+                              cx
+                              ts
+                              (λuvName. given(InvalidTermError{
+                                  undefinedTypeVariableInBindingType = UndefinedTypeVariableInBindingTypeError{
+                                    location = path,
+                                    name = uvName}}))))
+                      bindings))
+                  none))
+              none],
+      inject inj = let tname := Injection[typeName] inj in
+        let variantName := Field[name] (Injection[field] inj) in
+        let resolved := resolveNominalType cx tname in
+        firstFinding
+          [
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.emptyTypeNameInTerm"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.emptyTypeNameInTerm"}, f))
+                (ifElse
+                  (equal (Name[] tname) "")
+                  given(InvalidTermError{emptyTypeNameInTerm = EmptyTypeNameInTermError{location = path}})
+                  none))
+              none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.unresolvedNominalType"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.unresolvedNominalType"}, f))
+                (optionals.match
+                  resolved
+                  given(InvalidTermError{unresolvedNominalType = UnresolvedNominalTypeError{location = path, typeName = tname}})
+                  (λ_. none)))
+              none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.nominalTypeKindMismatch"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.nominalTypeKindMismatch"}, f))
+                (optionals.match
+                  resolved
+                  none
+                  (λtyp. case Type typ {
+                      union _ = none,
+                      _ = given(InvalidTermError{
+                          nominalTypeKindMismatch = NominalTypeKindMismatchError{
                             location = path,
                             typeName = tname,
-                            variantName = variantName}}))))
-                none],
-      lambda = λlam.
-          let paramName := Lambda[parameter] lam
-          in firstFinding
-            [
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.termVariableShadowing"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.termVariableShadowing"}, f))
-                  (ifElse
-                    (optionals.isGiven (maps.lookup paramName (Graph[boundTerms] cx)))
-                    given(InvalidTermError{termVariableShadowing = TermVariableShadowingError{location = path, name = paramName}})
-                    none))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.invalidLambdaParameterName"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.invalidLambdaParameterName"}, f))
-                  (ifElse
-                    (isValidName paramName)
-                    none
-                    given(InvalidTermError{
-                      invalidLambdaParameterName = InvalidLambdaParameterNameError{
-                        location = path,
-                        name = paramName}})))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.undefinedTypeVariableInLambdaDomain"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.undefinedTypeVariableInLambdaDomain"}, f))
-                  (ifElse
-                    typed
-                    (optionals.match
-                      (Lambda[domain] lam)
+                            expectedVariant = TypeVariant{
+                              `union`},
+                            actualVariant = typeVariant typ}})})))
+              none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.undeclaredVariant"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.undeclaredVariant"}, f))
+                (optionals.match
+                  (resolveUnionFields cx tname)
+                  none
+                  (λdeclFields.
+                    let declNames := sets.fromList (lists.map FieldType[name] declFields)
+                    in ifElse
+                      (sets.member variantName declNames)
                       none
-                      (λdom.checkUndefinedTypeVariablesInType
-                          path
-                          cx
-                          dom
-                          (λuvName.given(InvalidTermError{
-                              undefinedTypeVariableInLambdaDomain = UndefinedTypeVariableInLambdaDomainError{
-                                location = path,
-                                name = uvName}}))))
-                    none))
-                none],
-      `project` = λproj.
-          let tname := Projection[typeName] proj in
-          let fname := Projection[fieldName] proj in
-          let resolved := resolveNominalType cx tname in
-          firstFinding
-            [
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.emptyTypeNameInTerm"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.emptyTypeNameInTerm"}, f))
-                  (ifElse
-                    (equal (Name[] tname) "")
-                    given(InvalidTermError{emptyTypeNameInTerm = EmptyTypeNameInTermError{location = path}})
-                    none))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.unresolvedNominalType"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.unresolvedNominalType"}, f))
+                      given(InvalidTermError{
+                        undeclaredVariant = UndeclaredVariantError{
+                          location = path,
+                          typeName = tname,
+                          variantName = variantName}}))))
+              none],
+      lambda lam = let paramName := Lambda[parameter] lam
+        in firstFinding
+          [
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.termVariableShadowing"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.termVariableShadowing"}, f))
+                (ifElse
+                  (optionals.isGiven (maps.lookup paramName (Graph[boundTerms] cx)))
+                  given(InvalidTermError{termVariableShadowing = TermVariableShadowingError{location = path, name = paramName}})
+                  none))
+              none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.invalidLambdaParameterName"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.invalidLambdaParameterName"}, f))
+                (ifElse
+                  (isValidName paramName)
+                  none
+                  given(InvalidTermError{
+                    invalidLambdaParameterName = InvalidLambdaParameterNameError{
+                      location = path,
+                      name = paramName}})))
+              none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.undefinedTypeVariableInLambdaDomain"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.undefinedTypeVariableInLambdaDomain"}, f))
+                (ifElse
+                  typed
                   (optionals.match
-                    resolved
-                    given(InvalidTermError{unresolvedNominalType = UnresolvedNominalTypeError{location = path, typeName = tname}})
-                    (λ`_`.none)))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.nominalTypeKindMismatch"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.nominalTypeKindMismatch"}, f))
-                  (optionals.match
-                    resolved
+                    (Lambda[domain] lam)
                     none
-                    (λtyp.cases(Type){
-                        `record` = λ`_`.none,
-                        `_` = given(InvalidTermError{
-                            nominalTypeKindMismatch = NominalTypeKindMismatchError{
+                    (λdom. checkUndefinedTypeVariablesInType
+                        path
+                        cx
+                        dom
+                        (λuvName. given(InvalidTermError{
+                            undefinedTypeVariableInLambdaDomain = UndefinedTypeVariableInLambdaDomainError{
                               location = path,
-                              typeName = tname,
-                              expectedVariant = TypeVariant{
-                                `record`},
-                              actualVariant = typeVariant typ}})}
-                        typ)))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.unknownProjectedField"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.unknownProjectedField"}, f))
-                  (optionals.match
-                    (resolveRecordFields cx tname)
-                    none
-                    (λdeclFields.
-                      let declNames := sets.fromList (lists.map FieldType[name] declFields)
-                      in ifElse
-                        (sets.member fname declNames)
-                        none
-                        given(InvalidTermError{
-                          unknownProjectedField = UnknownProjectedFieldError{
+                              name = uvName}}))))
+                  none))
+              none],
+      project proj = let tname := Projection[typeName] proj in
+        let fname := Projection[fieldName] proj in
+        let resolved := resolveNominalType cx tname in
+        firstFinding
+          [
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.emptyTypeNameInTerm"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.emptyTypeNameInTerm"}, f))
+                (ifElse
+                  (equal (Name[] tname) "")
+                  given(InvalidTermError{emptyTypeNameInTerm = EmptyTypeNameInTermError{location = path}})
+                  none))
+              none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.unresolvedNominalType"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.unresolvedNominalType"}, f))
+                (optionals.match
+                  resolved
+                  given(InvalidTermError{unresolvedNominalType = UnresolvedNominalTypeError{location = path, typeName = tname}})
+                  (λ_. none)))
+              none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.nominalTypeKindMismatch"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.nominalTypeKindMismatch"}, f))
+                (optionals.match
+                  resolved
+                  none
+                  (λtyp. case Type typ {
+                      record _ = none,
+                      _ = given(InvalidTermError{
+                          nominalTypeKindMismatch = NominalTypeKindMismatchError{
                             location = path,
                             typeName = tname,
-                            fieldName = fname}}))))
-                none],
-      `cases` = λcs.
-          let tname := CaseStatement[typeName] cs in
-          let csDefault := CaseStatement[default] cs in
-          let csCases := CaseStatement[`cases`] cs in
-          let altNames := sets.fromList
-              (lists.map CaseAlternative[name] csCases) in
-          let unionFields := resolveUnionFields cx tname in
-          let resolved := resolveNominalType cx tname in
-          firstFinding
-            [
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.emptyTypeNameInTerm"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.emptyTypeNameInTerm"}, f))
-                  (ifElse
-                    (equal (Name[] tname) "")
-                    given(InvalidTermError{emptyTypeNameInTerm = EmptyTypeNameInTermError{location = path}})
-                    none))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.unresolvedNominalType"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.unresolvedNominalType"}, f))
-                  (optionals.match
-                    resolved
-                    given(InvalidTermError{unresolvedNominalType = UnresolvedNominalTypeError{location = path, typeName = tname}})
-                    (λ`_`.none)))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.nominalTypeKindMismatch"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.nominalTypeKindMismatch"}, f))
-                  (optionals.match
-                    resolved
-                    none
-                    (λtyp.cases(Type){
-                        `union` = λ`_`.none,
-                        `_` = given(InvalidTermError{
-                            nominalTypeKindMismatch = NominalTypeKindMismatchError{
-                              location = path,
-                              typeName = tname,
-                              expectedVariant = TypeVariant{
-                                `union`},
-                              actualVariant = typeVariant typ}})}
-                        typ)))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.emptyCaseStatement"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.emptyCaseStatement"}, f))
-                  (ifElse
-                    (and (lists.isEmpty csCases) (optionals.isNone csDefault))
-                    given(InvalidTermError{emptyCaseStatement = EmptyCaseStatementError{location = path, typeName = tname}})
-                    none))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.duplicateField"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.duplicateField"}, f))
-                  (checkDuplicateFields path (lists.map CaseAlternative[name] csCases)))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.missingCaseBranches"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.missingCaseBranches"}, f))
-                  (ifElse
-                    (optionals.isNone csDefault)
-                    (optionals.match
-                      unionFields
+                            expectedVariant = TypeVariant{
+                              `record`},
+                            actualVariant = typeVariant typ}})})))
+              none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.unknownProjectedField"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.unknownProjectedField"}, f))
+                (optionals.match
+                  (resolveRecordFields cx tname)
+                  none
+                  (λdeclFields.
+                    let declNames := sets.fromList (lists.map FieldType[name] declFields)
+                    in ifElse
+                      (sets.member fname declNames)
                       none
-                      (λfields.
-                        let variantNames := sets.fromList (lists.map FieldType[name] fields) in
-                        let uncovered := sets.difference variantNames altNames in
-                        ifElse
-                          (sets.isEmpty uncovered)
-                          none
-                          given(InvalidTermError{
-                            missingCaseBranches = MissingCaseBranchesError{
-                              location = path,
-                              typeName = tname,
-                              variantNames = sets.toList uncovered}})))
-                    none))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.unknownCaseAlternative"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.unknownCaseAlternative"}, f))
+                      given(InvalidTermError{
+                        unknownProjectedField = UnknownProjectedFieldError{
+                          location = path,
+                          typeName = tname,
+                          fieldName = fname}}))))
+              none],
+      cases cs = let tname := CaseStatement[typeName] cs in
+        let csDefault := CaseStatement[default] cs in
+        let csCases := CaseStatement[cases] cs in
+        let altNames := sets.fromList (lists.map CaseAlternative[name] csCases) in
+        let unionFields := resolveUnionFields cx tname in
+        let resolved := resolveNominalType cx tname in
+        firstFinding
+          [
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.emptyTypeNameInTerm"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.emptyTypeNameInTerm"}, f))
+                (ifElse
+                  (equal (Name[] tname) "")
+                  given(InvalidTermError{emptyTypeNameInTerm = EmptyTypeNameInTermError{location = path}})
+                  none))
+              none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.unresolvedNominalType"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.unresolvedNominalType"}, f))
+                (optionals.match
+                  resolved
+                  given(InvalidTermError{unresolvedNominalType = UnresolvedNominalTypeError{location = path, typeName = tname}})
+                  (λ_. none)))
+              none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.nominalTypeKindMismatch"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.nominalTypeKindMismatch"}, f))
+                (optionals.match
+                  resolved
+                  none
+                  (λtyp. case Type typ {
+                      union _ = none,
+                      _ = given(InvalidTermError{
+                          nominalTypeKindMismatch = NominalTypeKindMismatchError{
+                            location = path,
+                            typeName = tname,
+                            expectedVariant = TypeVariant{
+                              `union`},
+                            actualVariant = typeVariant typ}})})))
+              none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.emptyCaseStatement"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.emptyCaseStatement"}, f))
+                (ifElse
+                  (and (lists.isEmpty csCases) (optionals.isNone csDefault))
+                  given(InvalidTermError{emptyCaseStatement = EmptyCaseStatementError{location = path, typeName = tname}})
+                  none))
+              none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.duplicateField"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.duplicateField"}, f))
+                (checkDuplicateFields path (lists.map CaseAlternative[name] csCases)))
+              none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.missingCaseBranches"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.missingCaseBranches"}, f))
+                (ifElse
+                  (optionals.isNone csDefault)
                   (optionals.match
                     unionFields
                     none
                     (λfields.
                       let variantNames := sets.fromList (lists.map FieldType[name] fields) in
-                      let unknown := sets.difference altNames variantNames in
-                      optionals.match
-                        (lists.head (sets.toList unknown))
+                      let uncovered := sets.difference variantNames altNames in
+                      ifElse
+                        (sets.isEmpty uncovered)
                         none
-                        (λfirstUnknown.given(InvalidTermError{
-                            unknownCaseAlternative = UnknownCaseAlternativeError{
-                              location = path,
-                              typeName = tname,
-                              name = firstUnknown}})))))
-                none],
-      typeApplication = λta.ifElse
-            (enabled
-              p
-              Name{"hydra.core.error.model.InvalidTermError.undefinedTypeVariableInTypeApplication"})
-            (optionals.map
-              (λf.(Name{"hydra.core.error.model.InvalidTermError.undefinedTypeVariableInTypeApplication"}, f))
-              (ifElse
-                typed
-                (checkUndefinedTypeVariablesInType
-                  path
-                  cx
-                  (TypeApplicationTerm[`type`] ta)
-                  (λuvName.given(InvalidTermError{
-                      undefinedTypeVariableInTypeApplication = UndefinedTypeVariableInTypeApplicationError{
-                        location = path,
-                        name = uvName}})))
-                none))
-            none,
-      typeLambda = λtl.
-          let tvName := TypeLambda[parameter] tl
-          in firstFinding
-            [
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.typeVariableShadowingInTypeLambda"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.typeVariableShadowingInTypeLambda"}, f))
-                  (ifElse
-                    (sets.member tvName (sets.delete tvName (Graph[typeVariables] cx)))
-                    given(InvalidTermError{
-                      typeVariableShadowingInTypeLambda = TypeVariableShadowingInTypeLambdaError{
-                        location = path,
-                        name = tvName}})
-                    none))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.invalidTypeLambdaParameterName"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.invalidTypeLambdaParameterName"}, f))
-                  (ifElse
-                    (isValidName tvName)
-                    none
-                    given(InvalidTermError{
-                      invalidTypeLambdaParameterName = InvalidTypeLambdaParameterNameError{
-                        location = path,
-                        name = tvName}})))
-                none],
-      variable = λvarName.
-          let looksQualified := optionals.isGiven (moduleNameOf varName) in
-          let isBoundTerm := optionals.isGiven
-              (maps.lookup
-                varName
-                (Graph[boundTerms] cx)) in
-          let isPrimitive := optionals.isGiven
-              (maps.lookup
-                varName
-                (Graph[primitives] cx)) in
-          firstFinding
-            [
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.undefinedTermVariable"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.undefinedTermVariable"}, f))
-                  (ifElse
-                    (or looksQualified (or isBoundTerm (or (sets.member varName (Graph[lambdaVariables] cx)) isPrimitive)))
-                    none
-                    given(InvalidTermError{undefinedTermVariable = UndefinedTermVariableError{location = path, name = varName}})))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.unknownPrimitiveName"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.unknownPrimitiveName"}, f))
-                  (ifElse
-                    (and looksQualified (and (not isPrimitive) (not isBoundTerm)))
-                    given(InvalidTermError{unknownPrimitiveName = UnknownPrimitiveNameError{location = path, name = varName}})
-                    none))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.untypedTermVariable"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.untypedTermVariable"}, f))
-                  (ifElse
+                        given(InvalidTermError{
+                          missingCaseBranches = MissingCaseBranchesError{
+                            location = path,
+                            typeName = tname,
+                            variantNames = sets.toList uncovered}})))
+                  none))
+              none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.unknownCaseAlternative"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.unknownCaseAlternative"}, f))
+                (optionals.match
+                  unionFields
+                  none
+                  (λfields.
+                    let variantNames := sets.fromList (lists.map FieldType[name] fields) in
+                    let unknown := sets.difference altNames variantNames in
+                    optionals.match
+                      (lists.head (sets.toList unknown))
+                      none
+                      (λfirstUnknown. given(InvalidTermError{
+                          unknownCaseAlternative = UnknownCaseAlternativeError{
+                            location = path,
+                            typeName = tname,
+                            name = firstUnknown}})))))
+              none],
+      typeApplication ta = ifElse
+          (enabled
+            p
+            Name{"hydra.core.error.model.InvalidTermError.undefinedTypeVariableInTypeApplication"})
+          (optionals.map
+            (λf. (Name{"hydra.core.error.model.InvalidTermError.undefinedTypeVariableInTypeApplication"}, f))
+            (ifElse
+              typed
+              (checkUndefinedTypeVariablesInType
+                path
+                cx
+                (TypeApplicationTerm[type] ta)
+                (λuvName. given(InvalidTermError{
+                    undefinedTypeVariableInTypeApplication = UndefinedTypeVariableInTypeApplicationError{
+                      location = path,
+                      name = uvName}})))
+              none))
+          none,
+      typeLambda tl = let tvName := TypeLambda[parameter] tl
+        in firstFinding
+          [
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.typeVariableShadowingInTypeLambda"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.typeVariableShadowingInTypeLambda"}, f))
+                (ifElse
+                  (sets.member tvName (sets.delete tvName (Graph[typeVariables] cx)))
+                  given(InvalidTermError{
+                    typeVariableShadowingInTypeLambda = TypeVariableShadowingInTypeLambdaError{
+                      location = path,
+                      name = tvName}})
+                  none))
+              none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.invalidTypeLambdaParameterName"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.invalidTypeLambdaParameterName"}, f))
+                (ifElse
+                  (isValidName tvName)
+                  none
+                  given(InvalidTermError{
+                    invalidTypeLambdaParameterName = InvalidTypeLambdaParameterNameError{
+                      location = path,
+                      name = tvName}})))
+              none],
+      variable varName = let looksQualified := optionals.isGiven (moduleNameOf varName) in
+        let isBoundTerm := optionals.isGiven
+            (maps.lookup varName (Graph[boundTerms] cx)) in
+        let isPrimitive := optionals.isGiven
+            (maps.lookup varName (Graph[primitives] cx)) in
+        firstFinding
+          [
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.undefinedTermVariable"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.undefinedTermVariable"}, f))
+                (ifElse
+                  (or looksQualified (or isBoundTerm (or (sets.member varName (Graph[lambdaVariables] cx)) isPrimitive)))
+                  none
+                  given(InvalidTermError{undefinedTermVariable = UndefinedTermVariableError{location = path, name = varName}})))
+              none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.unknownPrimitiveName"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.unknownPrimitiveName"}, f))
+                (ifElse
+                  (and looksQualified (and (not isPrimitive) (not isBoundTerm)))
+                  given(InvalidTermError{unknownPrimitiveName = UnknownPrimitiveNameError{location = path, name = varName}})
+                  none))
+              none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.untypedTermVariable"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.untypedTermVariable"}, f))
+                (ifElse
+                  (and
+                    typed
                     (and
-                      typed
-                      (and
-                        (sets.member varName (Graph[lambdaVariables] cx))
-                        (not (optionals.isGiven (maps.lookup varName (Graph[boundTypes] cx))))))
-                    given(InvalidTermError{untypedTermVariable = UntypedTermVariableError{location = path, name = varName}})
-                    none))
-                none],
-      `wrap` = λwt.
-          let tname := WrappedTerm[typeName] wt in
-          let resolved := resolveNominalType cx tname in
-          firstFinding
-            [
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.emptyTypeNameInTerm"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.emptyTypeNameInTerm"}, f))
-                  (ifElse
-                    (equal (Name[] tname) "")
-                    given(InvalidTermError{emptyTypeNameInTerm = EmptyTypeNameInTermError{location = path}})
-                    none))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.unresolvedNominalType"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.unresolvedNominalType"}, f))
-                  (optionals.match
-                    resolved
-                    given(InvalidTermError{unresolvedNominalType = UnresolvedNominalTypeError{location = path, typeName = tname}})
-                    (λ`_`.none)))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.nominalTypeKindMismatch"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.nominalTypeKindMismatch"}, f))
-                  (optionals.match
-                    resolved
-                    none
-                    (λtyp.cases(Type){
-                        `wrap` = λ`_`.none,
-                        `_` = given(InvalidTermError{
-                            nominalTypeKindMismatch = NominalTypeKindMismatchError{
-                              location = path,
-                              typeName = tname,
-                              expectedVariant = TypeVariant{
-                                `wrap`},
-                              actualVariant = typeVariant typ}})}
-                        typ)))
-                none],
-      `unwrap` = λtname.
-          let resolved := resolveNominalType cx tname
-          in firstFinding
-            [
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.unresolvedNominalType"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.unresolvedNominalType"}, f))
-                  (optionals.match
-                    resolved
-                    given(InvalidTermError{unresolvedNominalType = UnresolvedNominalTypeError{location = path, typeName = tname}})
-                    (λ`_`.none)))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTermError.nominalTypeKindMismatch"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTermError.nominalTypeKindMismatch"}, f))
-                  (optionals.match
-                    resolved
-                    none
-                    (λtyp.cases(Type){
-                        `wrap` = λ`_`.none,
-                        `_` = given(InvalidTermError{
-                            nominalTypeKindMismatch = NominalTypeKindMismatchError{
-                              location = path,
-                              typeName = tname,
-                              expectedVariant = TypeVariant{
-                                `wrap`},
-                              actualVariant = typeVariant typ}})}
-                        typ)))
-                none],
-      `_` = none}
-      `term`
+                      (sets.member varName (Graph[lambdaVariables] cx))
+                      (not (optionals.isGiven (maps.lookup varName (Graph[boundTypes] cx))))))
+                  given(InvalidTermError{untypedTermVariable = UntypedTermVariableError{location = path, name = varName}})
+                  none))
+              none],
+      wrap wt = let tname := WrappedTerm[typeName] wt in
+        let resolved := resolveNominalType cx tname in
+        firstFinding
+          [
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.emptyTypeNameInTerm"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.emptyTypeNameInTerm"}, f))
+                (ifElse
+                  (equal (Name[] tname) "")
+                  given(InvalidTermError{emptyTypeNameInTerm = EmptyTypeNameInTermError{location = path}})
+                  none))
+              none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.unresolvedNominalType"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.unresolvedNominalType"}, f))
+                (optionals.match
+                  resolved
+                  given(InvalidTermError{unresolvedNominalType = UnresolvedNominalTypeError{location = path, typeName = tname}})
+                  (λ_. none)))
+              none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.nominalTypeKindMismatch"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.nominalTypeKindMismatch"}, f))
+                (optionals.match
+                  resolved
+                  none
+                  (λtyp. case Type typ {
+                      wrap _ = none,
+                      _ = given(InvalidTermError{
+                          nominalTypeKindMismatch = NominalTypeKindMismatchError{
+                            location = path,
+                            typeName = tname,
+                            expectedVariant = TypeVariant{
+                              `wrap`},
+                            actualVariant = typeVariant typ}})})))
+              none],
+      unwrap tname = let resolved := resolveNominalType cx tname
+        in firstFinding
+          [
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.unresolvedNominalType"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.unresolvedNominalType"}, f))
+                (optionals.match
+                  resolved
+                  given(InvalidTermError{unresolvedNominalType = UnresolvedNominalTypeError{location = path, typeName = tname}})
+                  (λ_. none)))
+              none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTermError.nominalTypeKindMismatch"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTermError.nominalTypeKindMismatch"}, f))
+                (optionals.match
+                  resolved
+                  none
+                  (λtyp. case Type typ {
+                      wrap _ = none,
+                      _ = given(InvalidTermError{
+                          nominalTypeKindMismatch = NominalTypeKindMismatchError{
+                            location = path,
+                            typeName = tname,
+                            expectedVariant = TypeVariant{
+                              `wrap`},
+                            actualVariant = typeVariant typ}})})))
+              none],
+      _ = none}
 
 ## Check a type for type variables not bound in the current scope
 term checkUndefinedTypeVariablesInType =
@@ -822,7 +784,7 @@ term checkUndefinedTypeVariablesInType =
     optionals.match
       (lists.head (sets.toList undefined))
       none
-      (λfirstUndefined.mkError firstUndefined)
+      (λfirstUndefined. mkError firstUndefined)
 
 ## Check a type scheme for type variables not bound by the scheme or the current scope
 term checkUndefinedTypeVariablesInTypeScheme =
@@ -835,20 +797,19 @@ term checkUndefinedTypeVariablesInTypeScheme =
     optionals.match
       (lists.head (sets.toList undefined))
       none
-      (λfirstUndefined.mkError firstUndefined)
+      (λfirstUndefined. mkError firstUndefined)
 
 ## Return an error if the given type is TypeVoid
 term checkVoid =
-  λtyp.cases(Type){
-      `void` = λ`_`.given(InvalidTypeError{
-            voidInNonBottomPosition = VoidInNonBottomPositionError{
-              location = SubtermPath{[]}}}),
-      `_` = none}
-      typ
+  λtyp. case Type typ {
+      void _ = given(InvalidTypeError{
+          voidInNonBottomPosition = VoidInNonBottomPositionError{
+            location = SubtermPath{[]}}}),
+      _ = none}
 
 ## True iff the given rule name appears in the profile's errorRules or warningRules.
 term enabled =
-  λp, ruleName.or
+  λp, ruleName. or
       (sets.member ruleName (ValidationProfile[errorRules] p))
       (sets.member ruleName (ValidationProfile[warningRules] p))
 
@@ -862,7 +823,7 @@ term findDuplicate =
           optionals.match
             dup
             (ifElse (sets.member name seen) (seen, given(name)) (sets.insert name seen, none))
-            (λ`_`.acc))
+            (λ_. acc))
         (sets.empty, none)
         names
     in second result
@@ -877,25 +838,25 @@ term findDuplicateFieldType =
           optionals.match
             dup
             (ifElse (sets.member name seen) (seen, given(name)) (sets.insert name seen, none))
-            (λ`_`.acc))
+            (λ_. acc))
         (sets.empty, none)
         names
     in second result
 
 ## Return the first error from a list of optional errors, or nothing if all are valid
-term firstError = λchecks.lists.foldl (λacc, check.optionals.match acc check (λ`_`.acc)) none checks
+term firstError = λchecks. lists.foldl (λacc, check. optionals.match acc check (λ_. acc)) none checks
 
 ## Return the first rule-tagged finding from a list, or nothing if all are valid
-term firstFinding = λchecks.lists.foldl (λacc, check.optionals.match acc check (λ`_`.acc)) none checks
+term firstFinding = λchecks. lists.foldl (λacc, check. optionals.match acc check (λ_. acc)) none checks
 
 ## Return the first rule-tagged type finding from a list, or nothing if all are valid
-term firstFindingType = λchecks.lists.foldl (λacc, check.optionals.match acc check (λ`_`.acc)) none checks
+term firstFindingType = λchecks. lists.foldl (λacc, check. optionals.match acc check (λ_. acc)) none checks
 
 ## Return the first type error from a list of optional errors, or nothing if all are valid
-term firstTypeError = λchecks.lists.foldl (λacc, check.optionals.match acc check (λ`_`.acc)) none checks
+term firstTypeError = λchecks. lists.foldl (λacc, check. optionals.match acc check (λ_. acc)) none checks
 
 ## Check whether a name is valid at an introduction site. Currently rejects empty strings.
-term isValidName = λname.not (equal (Name[] name) "")
+term isValidName = λname. not (equal (Name[] name) "")
 
 ## The default validation profile for term and type validation, with every check classified as an error except InvalidTypeError.singleVariantUnion and InvalidTypeError.emptyRecordType (warnings); maxErrors=1, maxWarnings=20.
 term kernelDefaultCoreProfile =
@@ -954,7 +915,7 @@ term kernelDefaultCoreProfile =
 ## Resolve a type name to the annotation-stripped type it names in the current graph scope, or Nothing if it does not resolve.
 term resolveNominalType =
   λcx, tname.
-    let toType := λts.given(deannotateType (TypeScheme[body] ts))
+    let toType := λts. given(deannotateType (TypeScheme[body] ts))
     in optionals.match
       (maps.lookup tname (Graph[schemaTypes] cx))
       (optionals.match (maps.lookup tname (Graph[boundTypes] cx)) none toType)
@@ -962,17 +923,17 @@ term resolveNominalType =
 
 ## Resolve a type name to the field list of the record type it names, or Nothing if it does not resolve to a record type.
 term resolveRecordFields =
-  λcx, tname.optionals.match
+  λcx, tname. optionals.match
       (resolveNominalType cx tname)
       none
-      (λtyp.cases(Type){`record` = λfields.given(fields), `_` = none} typ)
+      (λtyp. case Type typ {record fields = given(fields), _ = none})
 
 ## Resolve a type name to the field list of the union type it names, or Nothing if it does not resolve to a union type.
 term resolveUnionFields =
   λcx, tname.
     let toFields := λts.
         let stripped := deannotateType (TypeScheme[body] ts)
-        in cases(Type){`union` = λfields.given(fields), `_` = none} stripped
+        in case Type stripped {union fields = given(fields), _ = none}
     in optionals.match
       (maps.lookup tname (Graph[schemaTypes] cx))
       (optionals.match (maps.lookup tname (Graph[boundTypes] cx)) none toFields)
@@ -980,8 +941,8 @@ term resolveUnionFields =
 
 ## Validate a term against the given ValidationProfile, returning a ValidationResult. Errors hard-stop traversal once maxErrors is reached; warnings are bounded by maxWarnings without causing termination.
 term term =
-  λp, typed, g, t.foldTermWithGraphAndPath
-      (λrecurse, path, cx, acc, trm.ifElse
+  λp, typed, g, t. foldTermWithGraphAndPath
+      (λrecurse, path, cx, acc, trm. ifElse
           (ordering.gte
             (lists.length (ValidationResult[errors] acc))
             (ValidationProfile[maxErrors] p))
@@ -1002,7 +963,7 @@ term term =
 
 ## Validate a type against the given ValidationProfile, threading a ValidationResult accumulator through subtypes. Nominal types are resolved through the given schema where a check needs them (e.g. comparability of map keys and set elements). Errors hard-stop traversal once maxErrors is reached.
 term type =
-  λp, schema, acc, boundVars, typ.ifElse
+  λp, schema, acc, boundVars, typ. ifElse
       (ordering.gte
         (lists.length (ValidationResult[errors] acc))
         (ValidationProfile[maxErrors] p))
@@ -1013,272 +974,241 @@ term type =
           (lists.length (ValidationResult[errors] acc1))
           (ValidationProfile[maxErrors] p))
         acc1
-        (cases(Type){
-          `forall` = λft.
-              let newBound := sets.insert
-                  (ForallType[parameter] ft)
-                  boundVars
-              in `type` p schema acc1 newBound (ForallType[body] ft),
-          annotated = λann.`type` p schema acc1 boundVars (AnnotatedType[body] ann),
-          application = λat.
-              let acc2 := `type`
-                  p
-                  schema
-                  acc1
-                  boundVars
-                  (ApplicationType[function] at)
-              in `type`
+        (case Type typ {
+          forall ft = let newBound := sets.insert (ForallType[parameter] ft) boundVars
+            in `type` p schema acc1 newBound (ForallType[body] ft),
+          annotated ann = `type` p schema acc1 boundVars (AnnotatedType[body] ann),
+          application at = let acc2 := `type`
                 p
                 schema
-                acc2
+                acc1
                 boundVars
-                (ApplicationType[argument] at),
-          `effect` = λet.`type` p schema acc1 boundVars et,
-          `either` = λet.
-              let acc2 := `type`
-                  p
-                  schema
-                  acc1
-                  boundVars
-                  (EitherType[`left`] et)
-              in `type` p schema acc2 boundVars (EitherType[`right`] et),
-          function = λft.
-              let acc2 := `type`
-                  p
-                  schema
-                  acc1
-                  boundVars
-                  (FunctionType[domain] ft)
-              in `type` p schema acc2 boundVars (FunctionType[codomain] ft),
-          `list` = λlt.`type` p schema acc1 boundVars lt,
-          `map` = λmt.
-              let acc2 := `type` p schema acc1 boundVars (MapType[keys] mt)
-              in `type` p schema acc2 boundVars (MapType[values] mt),
-          `optional` = λmt.`type` p schema acc1 boundVars mt,
-          pair = λpt.
-              let acc2 := `type` p schema acc1 boundVars (PairType[first] pt)
-              in `type` p schema acc2 boundVars (PairType[second] pt),
-          `record` = λfields.lists.foldl
-                (λa, f.`type` p schema a boundVars (FieldType[`type`] f))
-                acc1
-                fields,
-          `set` = λst.`type` p schema acc1 boundVars st,
-          `union` = λfields.lists.foldl
-                (λa, f.`type` p schema a boundVars (FieldType[`type`] f))
-                acc1
-                fields,
-          `wrap` = λwt.`type` p schema acc1 boundVars wt,
-          `_` = acc1}
-          typ))
+                (ApplicationType[function] at)
+            in `type` p schema acc2 boundVars (ApplicationType[argument] at),
+          effect et = `type` p schema acc1 boundVars et,
+          either et = let acc2 := `type` p schema acc1 boundVars (EitherType[left] et)
+            in `type` p schema acc2 boundVars (EitherType[right] et),
+          function ft = let acc2 := `type` p schema acc1 boundVars (FunctionType[domain] ft)
+            in `type` p schema acc2 boundVars (FunctionType[codomain] ft),
+          list lt = `type` p schema acc1 boundVars lt,
+          map mt = let acc2 := `type` p schema acc1 boundVars (MapType[keys] mt)
+            in `type` p schema acc2 boundVars (MapType[values] mt),
+          optional mt = `type` p schema acc1 boundVars mt,
+          pair pt = let acc2 := `type` p schema acc1 boundVars (PairType[first] pt)
+            in `type` p schema acc2 boundVars (PairType[second] pt),
+          record fields = lists.foldl
+              (λa, f. `type` p schema a boundVars (FieldType[type] f))
+              acc1
+              fields,
+          set st = `type` p schema acc1 boundVars st,
+          union fields = lists.foldl
+              (λa, f. `type` p schema a boundVars (FieldType[type] f))
+              acc1
+              fields,
+          wrap wt = `type` p schema acc1 boundVars wt,
+          _ = acc1}))
 
 ## Check a single type node for validation errors. Rules disabled by the profile are not evaluated.
 term validateTypeNode =
-  λp, schema, boundVars, typ.cases(Type){
-      annotated = λann.
-          let body := AnnotatedType[body] ann in
-          let annMap := getAnnotationMap (AnnotatedType[annotation] ann) in
-          firstFindingType
-            [
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTypeError.emptyTypeAnnotation"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTypeError.emptyTypeAnnotation"}, f))
-                  (ifElse
-                    (maps.isEmpty annMap)
-                    given(InvalidTypeError{emptyTypeAnnotation = EmptyTypeAnnotationError{location = SubtermPath{[]}}})
-                    none))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTypeError.nestedTypeAnnotation"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTypeError.nestedTypeAnnotation"}, f))
-                  (cases(Type){
-                    annotated = λ`_`.given(InvalidTypeError{
-                          nestedTypeAnnotation = NestedTypeAnnotationError{
-                            location = SubtermPath{[]}}}),
-                    `_` = none}
-                    body))
-                none],
-      `forall` = λft.
-          let paramName := ForallType[parameter] ft
-          in firstFindingType
-            [
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTypeError.typeVariableShadowingInForall"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTypeError.typeVariableShadowingInForall"}, f))
-                  (ifElse
-                    (sets.member paramName boundVars)
-                    given(InvalidTypeError{
-                      typeVariableShadowingInForall = TypeVariableShadowingInForallError{
+  λp, schema, boundVars, typ. case Type typ {
+      annotated ann = let body := AnnotatedType[body] ann in
+        let annMap := getAnnotationMap (AnnotatedType[annotation] ann) in
+        firstFindingType
+          [
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTypeError.emptyTypeAnnotation"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTypeError.emptyTypeAnnotation"}, f))
+                (ifElse
+                  (maps.isEmpty annMap)
+                  given(InvalidTypeError{emptyTypeAnnotation = EmptyTypeAnnotationError{location = SubtermPath{[]}}})
+                  none))
+              none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTypeError.nestedTypeAnnotation"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTypeError.nestedTypeAnnotation"}, f))
+                (case Type body {
+                  annotated _ = given(InvalidTypeError{nestedTypeAnnotation = NestedTypeAnnotationError{location = SubtermPath{[]}}}),
+                  _ = none}))
+              none],
+      forall ft = let paramName := ForallType[parameter] ft
+        in firstFindingType
+          [
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTypeError.typeVariableShadowingInForall"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTypeError.typeVariableShadowingInForall"}, f))
+                (ifElse
+                  (sets.member paramName boundVars)
+                  given(InvalidTypeError{
+                    typeVariableShadowingInForall = TypeVariableShadowingInForallError{
+                      location = SubtermPath{[]},
+                      name = paramName}})
+                  none))
+              none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTypeError.invalidForallParameterName"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTypeError.invalidForallParameterName"}, f))
+                (ifElse
+                  (isValidName paramName)
+                  none
+                  given(InvalidTypeError{
+                    invalidForallParameterName = InvalidForallParameterNameError{
+                      location = SubtermPath{[]},
+                      name = paramName}})))
+              none],
+      list lt = ifElse
+          (enabled
+            p
+            Name{"hydra.core.error.model.InvalidTypeError.voidInNonBottomPosition"})
+          (optionals.map
+            (λf. (Name{"hydra.core.error.model.InvalidTypeError.voidInNonBottomPosition"}, f))
+            (checkVoid lt))
+          none,
+      map mt = let keyType := MapType[keys] mt
+        in firstFindingType
+          [
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTypeError.nonComparableMapKeyType"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTypeError.nonComparableMapKeyType"}, f))
+                (ifElse
+                  (isComparableType schema keyType)
+                  none
+                  given(InvalidTypeError{
+                    nonComparableMapKeyType = NonComparableMapKeyTypeError{
+                      location = SubtermPath{[]},
+                      keyType = keyType}})))
+              none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTypeError.voidInNonBottomPosition"})
+              (optionals.map (λf. (Name{"hydra.core.error.model.InvalidTypeError.voidInNonBottomPosition"}, f)) (checkVoid keyType))
+              none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTypeError.voidInNonBottomPosition"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTypeError.voidInNonBottomPosition"}, f))
+                (checkVoid (MapType[values] mt)))
+              none],
+      optional ot = ifElse
+          (enabled
+            p
+            Name{"hydra.core.error.model.InvalidTypeError.voidInNonBottomPosition"})
+          (optionals.map
+            (λf. (Name{"hydra.core.error.model.InvalidTypeError.voidInNonBottomPosition"}, f))
+            (checkVoid ot))
+          none,
+      pair pt = firstFindingType
+          [
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTypeError.voidInNonBottomPosition"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTypeError.voidInNonBottomPosition"}, f))
+                (checkVoid (PairType[first] pt)))
+              none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTypeError.voidInNonBottomPosition"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTypeError.voidInNonBottomPosition"}, f))
+                (checkVoid (PairType[second] pt)))
+              none],
+      record fields = firstFindingType
+          [
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTypeError.emptyRecordType"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTypeError.emptyRecordType"}, f))
+                (ifElse
+                  (lists.isEmpty fields)
+                  given(InvalidTypeError{emptyRecordType = EmptyRecordTypeError{location = SubtermPath{[]}}})
+                  none))
+              none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTypeError.duplicateRecordTypeFieldNames"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTypeError.duplicateRecordTypeFieldNames"}, f))
+                (checkDuplicateFieldTypes
+                  fields
+                  (λdupName. given(InvalidTypeError{
+                      duplicateRecordTypeFieldNames = DuplicateRecordTypeFieldNamesError{
                         location = SubtermPath{[]},
-                        name = paramName}})
-                    none))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTypeError.invalidForallParameterName"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTypeError.invalidForallParameterName"}, f))
-                  (ifElse
-                    (isValidName paramName)
+                        name = dupName}}))))
+              none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTypeError.voidInNonBottomPosition"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTypeError.voidInNonBottomPosition"}, f))
+                (firstTypeError (lists.map (λf. checkVoid (FieldType[type] f)) fields)))
+              none],
+      set elemType = firstFindingType
+          [
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTypeError.nonComparableSetElementType"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTypeError.nonComparableSetElementType"}, f))
+                (ifElse
+                  (isComparableType schema elemType)
+                  none
+                  given(InvalidTypeError{
+                    nonComparableSetElementType = NonComparableSetElementTypeError{
+                      location = SubtermPath{[]},
+                      elementType = elemType}})))
+              none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTypeError.voidInNonBottomPosition"})
+              (optionals.map (λf. (Name{"hydra.core.error.model.InvalidTypeError.voidInNonBottomPosition"}, f)) (checkVoid elemType))
+              none],
+      union fields = firstFindingType
+          [
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTypeError.emptyUnionType"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTypeError.emptyUnionType"}, f))
+                (ifElse
+                  (lists.isEmpty fields)
+                  given(InvalidTypeError{emptyUnionType = EmptyUnionTypeError{location = SubtermPath{[]}}})
+                  none))
+              none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTypeError.singleVariantUnion"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTypeError.singleVariantUnion"}, f))
+                (ifElse
+                  (equal (lists.length fields) 1:int32)
+                  (optionals.match
+                    (lists.head fields)
                     none
-                    given(InvalidTypeError{
-                      invalidForallParameterName = InvalidForallParameterNameError{
-                        location = SubtermPath{[]},
-                        name = paramName}})))
-                none],
-      `list` = λlt.ifElse
-            (enabled
-              p
-              Name{"hydra.core.error.model.InvalidTypeError.voidInNonBottomPosition"})
-            (optionals.map
-              (λf.(Name{"hydra.core.error.model.InvalidTypeError.voidInNonBottomPosition"}, f))
-              (checkVoid lt))
-            none,
-      `map` = λmt.
-          let keyType := MapType[keys] mt
-          in firstFindingType
-            [
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTypeError.nonComparableMapKeyType"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTypeError.nonComparableMapKeyType"}, f))
-                  (ifElse
-                    (isComparableType schema keyType)
-                    none
-                    given(InvalidTypeError{
-                      nonComparableMapKeyType = NonComparableMapKeyTypeError{
-                        location = SubtermPath{[]},
-                        keyType = keyType}})))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTypeError.voidInNonBottomPosition"})
-                (optionals.map (λf.(Name{"hydra.core.error.model.InvalidTypeError.voidInNonBottomPosition"}, f)) (checkVoid keyType))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTypeError.voidInNonBottomPosition"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTypeError.voidInNonBottomPosition"}, f))
-                  (checkVoid (MapType[values] mt)))
-                none],
-      `optional` = λot.ifElse
-            (enabled
-              p
-              Name{"hydra.core.error.model.InvalidTypeError.voidInNonBottomPosition"})
-            (optionals.map
-              (λf.(Name{"hydra.core.error.model.InvalidTypeError.voidInNonBottomPosition"}, f))
-              (checkVoid ot))
-            none,
-      pair = λpt.firstFindingType
-            [
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTypeError.voidInNonBottomPosition"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTypeError.voidInNonBottomPosition"}, f))
-                  (checkVoid (PairType[first] pt)))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTypeError.voidInNonBottomPosition"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTypeError.voidInNonBottomPosition"}, f))
-                  (checkVoid (PairType[second] pt)))
-                none],
-      `record` = λfields.firstFindingType
-            [
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTypeError.emptyRecordType"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTypeError.emptyRecordType"}, f))
-                  (ifElse
-                    (lists.isEmpty fields)
-                    given(InvalidTypeError{emptyRecordType = EmptyRecordTypeError{location = SubtermPath{[]}}})
-                    none))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTypeError.duplicateRecordTypeFieldNames"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTypeError.duplicateRecordTypeFieldNames"}, f))
-                  (checkDuplicateFieldTypes
-                    fields
-                    (λdupName.given(InvalidTypeError{
-                        duplicateRecordTypeFieldNames = DuplicateRecordTypeFieldNamesError{
+                    (λsingleField. given(InvalidTypeError{
+                        singleVariantUnion = SingleVariantUnionError{
                           location = SubtermPath{[]},
-                          name = dupName}}))))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTypeError.voidInNonBottomPosition"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTypeError.voidInNonBottomPosition"}, f))
-                  (firstTypeError (lists.map (λf.checkVoid (FieldType[`type`] f)) fields)))
-                none],
-      `set` = λelemType.firstFindingType
-            [
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTypeError.nonComparableSetElementType"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTypeError.nonComparableSetElementType"}, f))
-                  (ifElse
-                    (isComparableType schema elemType)
-                    none
-                    given(InvalidTypeError{
-                      nonComparableSetElementType = NonComparableSetElementTypeError{
+                          fieldName = FieldType[name] singleField}})))
+                  none))
+              none,
+            ifElse
+              (enabled p Name{"hydra.core.error.model.InvalidTypeError.duplicateUnionTypeFieldNames"})
+              (optionals.map
+                (λf. (Name{"hydra.core.error.model.InvalidTypeError.duplicateUnionTypeFieldNames"}, f))
+                (checkDuplicateFieldTypes
+                  fields
+                  (λdupName. given(InvalidTypeError{
+                      duplicateUnionTypeFieldNames = DuplicateUnionTypeFieldNamesError{
                         location = SubtermPath{[]},
-                        elementType = elemType}})))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTypeError.voidInNonBottomPosition"})
-                (optionals.map (λf.(Name{"hydra.core.error.model.InvalidTypeError.voidInNonBottomPosition"}, f)) (checkVoid elemType))
-                none],
-      `union` = λfields.firstFindingType
-            [
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTypeError.emptyUnionType"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTypeError.emptyUnionType"}, f))
-                  (ifElse
-                    (lists.isEmpty fields)
-                    given(InvalidTypeError{emptyUnionType = EmptyUnionTypeError{location = SubtermPath{[]}}})
-                    none))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTypeError.singleVariantUnion"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTypeError.singleVariantUnion"}, f))
-                  (ifElse
-                    (equal (lists.length fields) 1:int32)
-                    (optionals.match
-                      (lists.head fields)
-                      none
-                      (λsingleField.given(InvalidTypeError{
-                          singleVariantUnion = SingleVariantUnionError{
-                            location = SubtermPath{[]},
-                            fieldName = FieldType[name] singleField}})))
-                    none))
-                none,
-              ifElse
-                (enabled p Name{"hydra.core.error.model.InvalidTypeError.duplicateUnionTypeFieldNames"})
-                (optionals.map
-                  (λf.(Name{"hydra.core.error.model.InvalidTypeError.duplicateUnionTypeFieldNames"}, f))
-                  (checkDuplicateFieldTypes
-                    fields
-                    (λdupName.given(InvalidTypeError{
-                        duplicateUnionTypeFieldNames = DuplicateUnionTypeFieldNamesError{
-                          location = SubtermPath{[]},
-                          name = dupName}}))))
-                none],
-      variable = λvarName.ifElse
-            (enabled
-              p
-              Name{"hydra.core.error.model.InvalidTypeError.undefinedTypeVariable"})
-            (optionals.map
-              (λf.(Name{"hydra.core.error.model.InvalidTypeError.undefinedTypeVariable"}, f))
-              (ifElse
-                (sets.member varName boundVars)
-                none
-                given(InvalidTypeError{
-                  undefinedTypeVariable = UndefinedTypeVariableError{
-                    location = SubtermPath{[]},
-                    name = varName}})))
-            none,
-      `_` = none}
-      typ
+                        name = dupName}}))))
+              none],
+      variable varName = ifElse
+          (enabled
+            p
+            Name{"hydra.core.error.model.InvalidTypeError.undefinedTypeVariable"})
+          (optionals.map
+            (λf. (Name{"hydra.core.error.model.InvalidTypeError.undefinedTypeVariable"}, f))
+            (ifElse
+              (sets.member varName boundVars)
+              none
+              given(InvalidTypeError{
+                undefinedTypeVariable = UndefinedTypeVariableError{
+                  location = SubtermPath{[]},
+                  name = varName}})))
+          none,
+      _ = none}

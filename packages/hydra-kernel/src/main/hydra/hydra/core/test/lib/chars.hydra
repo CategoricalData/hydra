@@ -18,14 +18,14 @@ term allTests =
         name = "isAlpha",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "lowercase letter",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -37,11 +37,11 @@ term allTests =
                             argument = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 97:int32}}}}}),
-                expected = λ`_`.`term`
+                                  int32 = 97:int32}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = true}}}},
+                          boolean = true}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -49,9 +49,9 @@ term allTests =
             name = "uppercase letter",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -63,11 +63,11 @@ term allTests =
                             argument = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 65:int32}}}}}),
-                expected = λ`_`.`term`
+                                  int32 = 65:int32}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = true}}}},
+                          boolean = true}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -75,9 +75,9 @@ term allTests =
             name = "digit",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -89,11 +89,11 @@ term allTests =
                             argument = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 53:int32}}}}}),
-                expected = λ`_`.`term`
+                                  int32 = 53:int32}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = false}}}},
+                          boolean = false}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -101,9 +101,9 @@ term allTests =
             name = "space",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -115,11 +115,11 @@ term allTests =
                             argument = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 32:int32}}}}}),
-                expected = λ`_`.`term`
+                                  int32 = 32:int32}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = false}}}},
+                          boolean = false}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -127,9 +127,9 @@ term allTests =
             name = "punctuation",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -141,11 +141,11 @@ term allTests =
                             argument = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 46:int32}}}}}),
-                expected = λ`_`.`term`
+                                  int32 = 46:int32}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = false}}}},
+                          boolean = false}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -157,14 +157,14 @@ term allTests =
             name = "classifiesAlphanumeric",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "letter",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -176,11 +176,11 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 97:int32}}}}}),
-                    expected = λ`_`.`term`
+                                      int32 = 97:int32}}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.isAlphaNum.classifiesAlphanumeric"}]},
@@ -188,9 +188,9 @@ term allTests =
                 name = "digit",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -202,11 +202,11 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 53:int32}}}}}),
-                    expected = λ`_`.`term`
+                                      int32 = 53:int32}}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.isAlphaNum.classifiesAlphanumeric"}]}]},
@@ -214,14 +214,14 @@ term allTests =
             name = "classifiesNonAlphanumeric",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "space",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -233,11 +233,11 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 32:int32}}}}}),
-                    expected = λ`_`.`term`
+                                      int32 = 32:int32}}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = false}}}},
+                              boolean = false}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.isAlphaNum.classifiesNonAlphanumeric"}]},
@@ -245,9 +245,9 @@ term allTests =
                 name = "punctuation",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -259,27 +259,27 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 46:int32}}}}}),
-                    expected = λ`_`.`term`
+                                      int32 = 46:int32}}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = false}}}},
+                              boolean = false}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.isAlphaNum.classifiesNonAlphanumeric"}]}]}],
-        `cases` = []},
+        cases = []},
       TestGroup{
         name = "isDigit",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "ascii digit",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -291,11 +291,11 @@ term allTests =
                             argument = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 53:int32}}}}}),
-                expected = λ`_`.`term`
+                                  int32 = 53:int32}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = true}}}},
+                          boolean = true}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -303,9 +303,9 @@ term allTests =
             name = "ascii zero",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -317,11 +317,11 @@ term allTests =
                             argument = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 48:int32}}}}}),
-                expected = λ`_`.`term`
+                                  int32 = 48:int32}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = true}}}},
+                          boolean = true}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -329,9 +329,9 @@ term allTests =
             name = "ascii nine",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -343,11 +343,11 @@ term allTests =
                             argument = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 57:int32}}}}}),
-                expected = λ`_`.`term`
+                                  int32 = 57:int32}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = true}}}},
+                          boolean = true}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -355,9 +355,9 @@ term allTests =
             name = "letter",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -369,11 +369,11 @@ term allTests =
                             argument = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 97:int32}}}}}),
-                expected = λ`_`.`term`
+                                  int32 = 97:int32}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = false}}}},
+                          boolean = false}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -381,9 +381,9 @@ term allTests =
             name = "non-ascii unicode digit",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe."<<eval error>>")
-                      (λt.`term` t)
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
                       (reduceTerm
                         testContext
                         testGraph
@@ -395,11 +395,11 @@ term allTests =
                             argument = Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  `int32` = 1632:int32}}}}}),
-                expected = λ`_`.`term`
+                                  int32 = 1632:int32}}}}}),
+                expected = λ_. `term`
                       Term{
                         literal = Literal{
-                          `boolean` = false}}}},
+                          boolean = false}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -411,14 +411,14 @@ term allTests =
             name = "classifiesLowercase",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "lowercase",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -430,11 +430,11 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 97:int32}}}}}),
-                    expected = λ`_`.`term`
+                                      int32 = 97:int32}}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.isLower.classifiesLowercase"}]}]},
@@ -442,14 +442,14 @@ term allTests =
             name = "classifiesNonLowercase",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "uppercase",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -461,11 +461,11 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 65:int32}}}}}),
-                    expected = λ`_`.`term`
+                                      int32 = 65:int32}}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = false}}}},
+                              boolean = false}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.isLower.classifiesNonLowercase"}]},
@@ -473,9 +473,9 @@ term allTests =
                 name = "digit",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -487,15 +487,15 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 53:int32}}}}}),
-                    expected = λ`_`.`term`
+                                      int32 = 53:int32}}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = false}}}},
+                              boolean = false}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.isLower.classifiesNonLowercase"}]}]}],
-        `cases` = []},
+        cases = []},
       TestGroup{
         name = "isSpace",
         description = none,
@@ -504,14 +504,14 @@ term allTests =
             name = "classifiesWhitespace",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "space",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -523,11 +523,11 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 32:int32}}}}}),
-                    expected = λ`_`.`term`
+                                      int32 = 32:int32}}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.isSpace.classifiesWhitespace"}]},
@@ -535,9 +535,9 @@ term allTests =
                 name = "tab",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -549,11 +549,11 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 9:int32}}}}}),
-                    expected = λ`_`.`term`
+                                      int32 = 9:int32}}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.isSpace.classifiesWhitespace"}]},
@@ -561,9 +561,9 @@ term allTests =
                 name = "newline",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -575,11 +575,11 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 10:int32}}}}}),
-                    expected = λ`_`.`term`
+                                      int32 = 10:int32}}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.isSpace.classifiesWhitespace"}]}]},
@@ -587,14 +587,14 @@ term allTests =
             name = "classifiesNonWhitespace",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "letter",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -606,15 +606,15 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 97:int32}}}}}),
-                    expected = λ`_`.`term`
+                                      int32 = 97:int32}}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = false}}}},
+                              boolean = false}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.isSpace.classifiesNonWhitespace"}]}]}],
-        `cases` = []},
+        cases = []},
       TestGroup{
         name = "isUpper",
         description = none,
@@ -623,14 +623,14 @@ term allTests =
             name = "classifiesUppercase",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "uppercase",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -642,11 +642,11 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 65:int32}}}}}),
-                    expected = λ`_`.`term`
+                                      int32 = 65:int32}}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = true}}}},
+                              boolean = true}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.isUpper.classifiesUppercase"}]}]},
@@ -654,14 +654,14 @@ term allTests =
             name = "classifiesNonUppercase",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "lowercase",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -673,11 +673,11 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 97:int32}}}}}),
-                    expected = λ`_`.`term`
+                                      int32 = 97:int32}}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = false}}}},
+                              boolean = false}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.isUpper.classifiesNonUppercase"}]},
@@ -685,9 +685,9 @@ term allTests =
                 name = "digit",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -699,15 +699,15 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 53:int32}}}}}),
-                    expected = λ`_`.`term`
+                                      int32 = 53:int32}}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
-                              `boolean` = false}}}},
+                              boolean = false}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.isUpper.classifiesNonUppercase"}]}]}],
-        `cases` = []},
+        cases = []},
       TestGroup{
         name = "toLower",
         description = none,
@@ -716,14 +716,14 @@ term allTests =
             name = "mapsToLowercaseOrUnchanged",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "uppercase",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -735,12 +735,12 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 65:int32}}}}}),
-                    expected = λ`_`.`term`
+                                      int32 = 65:int32}}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
                               integer = IntegerValue{
-                                `int32` = 97:int32}}}}},
+                                int32 = 97:int32}}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.toLower.mapsToLowercaseOrUnchanged"}]},
@@ -748,9 +748,9 @@ term allTests =
                 name = "lowercase",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -762,12 +762,12 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 97:int32}}}}}),
-                    expected = λ`_`.`term`
+                                      int32 = 97:int32}}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
                               integer = IntegerValue{
-                                `int32` = 97:int32}}}}},
+                                int32 = 97:int32}}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.toLower.mapsToLowercaseOrUnchanged"}]},
@@ -775,9 +775,9 @@ term allTests =
                 name = "digit",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -789,12 +789,12 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 53:int32}}}}}),
-                    expected = λ`_`.`term`
+                                      int32 = 53:int32}}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
                               integer = IntegerValue{
-                                `int32` = 53:int32}}}}},
+                                int32 = 53:int32}}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.toLower.mapsToLowercaseOrUnchanged"}]}]},
@@ -802,14 +802,14 @@ term allTests =
             name = "usesSimpleNotFullMapping",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "dotted capital I",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -821,16 +821,16 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 304:int32}}}}}),
-                    expected = λ`_`.`term`
+                                      int32 = 304:int32}}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
                               integer = IntegerValue{
-                                `int32` = 105:int32}}}}},
+                                int32 = 105:int32}}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.toLower.usesSimpleNotFullMapping"}]}]}],
-        `cases` = []},
+        cases = []},
       TestGroup{
         name = "toUpper",
         description = none,
@@ -839,14 +839,14 @@ term allTests =
             name = "mapsToUppercaseOrUnchanged",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "lowercase",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -858,12 +858,12 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 97:int32}}}}}),
-                    expected = λ`_`.`term`
+                                      int32 = 97:int32}}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
                               integer = IntegerValue{
-                                `int32` = 65:int32}}}}},
+                                int32 = 65:int32}}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.toUpper.mapsToUppercaseOrUnchanged"}]},
@@ -871,9 +871,9 @@ term allTests =
                 name = "uppercase",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -885,12 +885,12 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 65:int32}}}}}),
-                    expected = λ`_`.`term`
+                                      int32 = 65:int32}}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
                               integer = IntegerValue{
-                                `int32` = 65:int32}}}}},
+                                int32 = 65:int32}}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.toUpper.mapsToUppercaseOrUnchanged"}]},
@@ -898,9 +898,9 @@ term allTests =
                 name = "digit",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -912,12 +912,12 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 53:int32}}}}}),
-                    expected = λ`_`.`term`
+                                      int32 = 53:int32}}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
                               integer = IntegerValue{
-                                `int32` = 53:int32}}}}},
+                                int32 = 53:int32}}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.toUpper.mapsToUppercaseOrUnchanged"}]}]},
@@ -925,14 +925,14 @@ term allTests =
             name = "usesSimpleNotFullMapping",
             description = none,
             subgroups = [],
-            `cases` = [
+            cases = [
               TestCaseWithMetadata{
                 name = "sharp s",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -944,12 +944,12 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 223:int32}}}}}),
-                    expected = λ`_`.`term`
+                                      int32 = 223:int32}}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
                               integer = IntegerValue{
-                                `int32` = 223:int32}}}}},
+                                int32 = 223:int32}}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.toUpper.usesSimpleNotFullMapping"}]},
@@ -957,9 +957,9 @@ term allTests =
                 name = "n preceded by apostrophe",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -971,12 +971,12 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 329:int32}}}}}),
-                    expected = λ`_`.`term`
+                                      int32 = 329:int32}}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
                               integer = IntegerValue{
-                                `int32` = 329:int32}}}}},
+                                int32 = 329:int32}}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.toUpper.usesSimpleNotFullMapping"}]},
@@ -984,9 +984,9 @@ term allTests =
                 name = "greek alpha with psili and ypogegrammeni",
                 case = TestCase{
                   universal = UniversalTestCase{
-                    actual = λ`_`.eithers.either
-                          (λe."<<eval error>>")
-                          (λt.`term` t)
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
                           (reduceTerm
                             testContext
                             testGraph
@@ -998,14 +998,14 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      `int32` = 8064:int32}}}}}),
-                    expected = λ`_`.`term`
+                                      int32 = 8064:int32}}}}}),
+                    expected = λ_. `term`
                           Term{
                             literal = Literal{
                               integer = IntegerValue{
-                                `int32` = 8072:int32}}}}},
+                                int32 = 8072:int32}}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.toUpper.usesSimpleNotFullMapping"}]}]}],
-        `cases` = []}],
-    `cases` = []}
+        cases = []}],
+    cases = []}

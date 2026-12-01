@@ -27,4 +27,4 @@ term allTests =
       idempotence.allTests,
       kernelExamples.allTests,
       nominalTypes.allTests],
-    `cases` = []}
+    cases = []}

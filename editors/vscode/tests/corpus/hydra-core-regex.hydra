@@ -38,7 +38,7 @@ type CharacterClass = record{
 type CharacterRange = record{
 
   ## The first character of the range (inclusive), as an int32 Unicode scalar value.
-  `from`: int32,
+  from: int32,
 
   ## The last character of the range (inclusive), as an int32 Unicode scalar value.
   to: int32}

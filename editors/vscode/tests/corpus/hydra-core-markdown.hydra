@@ -8,7 +8,7 @@ type Block = union{
   codeBlock: CodeBlock,
 
   ## An ordered or unordered list
-  `list`: List,
+  list: List,
 
   ## A paragraph of inline content
   paragraph: Paragraph,

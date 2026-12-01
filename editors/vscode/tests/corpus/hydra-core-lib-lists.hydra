@@ -25,7 +25,7 @@ import hydra.core.typing
 ##
 ## @param fs: the list of functions to apply
 ## @param xs: the list of values to apply them to
-primitive apply ∀x, y.(fs: list<x → y>, xs: list<x>) : list<y>
+primitive apply ∀x, y. (fs: list<x → y>, xs: list<x>) : list<y>
 
 ## Return the element at the given index, or Nothing if out of bounds.
 ##
@@ -39,7 +39,7 @@ primitive apply ∀x, y.(fs: list<x → y>, xs: list<x>) : list<y>
 ##
 ## @param i: the index to look up
 ## @param xs: the list to index into
-primitive at ∀x.(i: int32, xs: list<x>) : optional<x>
+primitive at ∀x. (i: int32, xs: list<x>) : optional<x>
 
 ## Apply a function that returns lists to each element and flatten the results.
 ##
@@ -52,7 +52,7 @@ primitive at ∀x.(i: int32, xs: list<x>) : optional<x>
 ##
 ## @param xs: the list to bind over
 ## @param f: the function returning a list for each element
-primitive bind ∀x, y.(xs: list<x>, f: (x → list<y>)) : list<y> = λxs, f.foldr (λx, acc.concat2 (f x) acc) [] xs
+primitive bind ∀x, y. (xs: list<x>, f: (x → list<y>)) : list<y> = λxs, f. foldr (λx, acc. concat2 (f x) acc) [] xs
 
 ## Compose two functions that return lists (Kleisli composition in the list monad).
 ##
@@ -64,7 +64,7 @@ primitive bind ∀x, y.(xs: list<x>, f: (x → list<y>)) : list<y> = λxs, f.fol
 ## @param f: the first list-returning function
 ## @param g: the second list-returning function
 ## @param x: the input value
-primitive compose ∀x, y, z.(f: (x → list<y>), g: (y → list<z>), x: x) : list<z> = λf, g, x.bind (f x) g
+primitive compose ∀x, y, z. (f: (x → list<y>), g: (y → list<z>), x: x) : list<z> = λf, g, x. bind (f x) g
 
 ## Concatenate a list of lists.
 ##
@@ -76,7 +76,7 @@ primitive compose ∀x, y, z.(f: (x → list<y>), g: (y → list<z>), x: x) : li
 ## @requirement emptyInputs: concat of a list of lists in which every list is empty, or of an empty list of lists, is the empty list.
 ##
 ## @param xss: the list of lists to concatenate
-primitive concat ∀x.(xss: list<list<x>>) : list<x>
+primitive concat ∀x. (xss: list<list<x>>) : list<x>
 
 ## Concatenate two lists.
 ##
@@ -89,7 +89,7 @@ primitive concat ∀x.(xss: list<list<x>>) : list<x>
 ##
 ## @param xs: the first list
 ## @param ys: the list to append
-primitive concat2 ∀x.(xs: list<x>, ys: list<x>) : list<x>
+primitive concat2 ∀x. (xs: list<x>, ys: list<x>) : list<x>
 
 ## Prepend a value to a list.
 ##
@@ -101,7 +101,7 @@ primitive concat2 ∀x.(xs: list<x>, ys: list<x>) : list<x>
 ##
 ## @param x: the value to prepend
 ## @param xs: the list to prepend to
-primitive cons ∀x.(x: x, xs: list<x>) : list<x>
+primitive cons ∀x. (x: x, xs: list<x>) : list<x>
 
 ## Remove duplicate elements from a list.
 ##
@@ -115,7 +115,7 @@ primitive cons ∀x.(x: x, xs: list<x>) : list<x>
 ## @requirement emptyInput: distinct of an empty list is the empty list.
 ##
 ## @param xs: the list to deduplicate
-primitive distinct ∀x.(equality x) ⇒ (xs: list<x>) : list<x>
+primitive distinct ∀x. (equality x) ⇒ (xs: list<x>) : list<x>
 
 ## Drop the first n elements from a list.
 ##
@@ -128,7 +128,7 @@ primitive distinct ∀x.(equality x) ⇒ (xs: list<x>) : list<x>
 ##
 ## @param n: the number of elements to drop
 ## @param xs: the list to drop from
-primitive drop ∀x.(n: int32, xs: list<x>) : list<x>
+primitive drop ∀x. (n: int32, xs: list<x>) : list<x>
 
 ## Drop elements from the beginning of a list while the predicate is true.
 ##
@@ -140,7 +140,7 @@ primitive drop ∀x.(n: int32, xs: list<x>) : list<x>
 ##
 ## @param p: the predicate to test each element
 ## @param xs: the list to drop from
-primitive dropWhile ∀x.(p: (x → boolean), xs: list<x>) : list<x> = λp, xs.second (span p xs)
+primitive dropWhile ∀x. (p: (x → boolean), xs: list<x>) : list<x> = λp, xs. second (span p xs)
 
 ## Filter a list by a predicate.
 ##
@@ -153,7 +153,7 @@ primitive dropWhile ∀x.(p: (x → boolean), xs: list<x>) : list<x> = λp, xs.s
 ##
 ## @param p: the predicate to test each element
 ## @param xs: the list to filter
-primitive filter ∀x.(p: (x → boolean), xs: list<x>) : list<x> = λp, xs.foldr (λx, acc.ifElse (p x) (cons x acc) acc) [] xs
+primitive filter ∀x. (p: (x → boolean), xs: list<x>) : list<x> = λp, xs. foldr (λx, acc. ifElse (p x) (cons x acc) acc) [] xs
 
 ## Find the first element matching a predicate.
 ##
@@ -166,7 +166,7 @@ primitive filter ∀x.(p: (x → boolean), xs: list<x>) : list<x> = λp, xs.fold
 ##
 ## @param p: the predicate to test each element
 ## @param xs: the list to search
-primitive find ∀x.(p: (x → boolean), xs: list<x>) : optional<x> = λp, xs.foldr (λx, acc.ifElse (p x) given(x) acc) none xs
+primitive find ∀x. (p: (x → boolean), xs: list<x>) : optional<x> = λp, xs. foldr (λx, acc. ifElse (p x) given(x) acc) none xs
 
 ## Left-fold a list in the list monad (a nondeterministic fold).
 ##
@@ -180,7 +180,7 @@ primitive find ∀x.(p: (x → boolean), xs: list<x>) : optional<x> = λp, xs.fo
 ## @param f: the branching step function
 ## @param acc0: the initial accumulator
 ## @param xs: the list to fold
-primitive foldList ∀x, y.(f: (x → y → list<x>), acc0: x, xs: list<y>) : list<x> = λf, acc0, xs.foldl (λmacc, el.bind macc (λacc.f acc el)) [acc0] xs
+primitive foldList ∀x, y. (f: (x → y → list<x>), acc0: x, xs: list<y>) : list<x> = λf, acc0, xs. foldl (λmacc, el. bind macc (λacc. f acc el)) [acc0] xs
 
 ## Left-fold a list with an accumulator.
 ##
@@ -195,7 +195,7 @@ primitive foldList ∀x, y.(f: (x → y → list<x>), acc0: x, xs: list<y>) : li
 ## @param f: the step function combining accumulator and element
 ## @param acc0: the initial accumulator
 ## @param xs: the list to fold
-primitive foldl ∀y, x.(f: (y → x → y), acc0: y, xs: list<x>) : y
+primitive foldl ∀y, x. (f: (y → x → y), acc0: y, xs: list<x>) : y
 
 ## Right-fold a list with an accumulator.
 ##
@@ -209,7 +209,7 @@ primitive foldl ∀y, x.(f: (y → x → y), acc0: y, xs: list<x>) : y
 ## @param f: the step function combining element and accumulator
 ## @param acc0: the initial accumulator
 ## @param xs: the list to fold
-primitive foldr ∀x, y.(f: (x → y → y), acc0: y, xs: list<x>) : y
+primitive foldr ∀x, y. (f: (x → y → y), acc0: y, xs: list<x>) : y
 
 ## Group consecutive equal elements.
 ##
@@ -222,7 +222,7 @@ primitive foldr ∀x, y.(f: (x → y → y), acc0: y, xs: list<x>) : y
 ## @requirement emptyInput: group of an empty list is the empty list.
 ##
 ## @param xs: the list to group
-primitive group ∀x.(equality x) ⇒ (xs: list<x>) : list<list<x>>
+primitive group ∀x. (equality x) ⇒ (xs: list<x>) : list<list<x>>
 
 ## Return the first element, or Nothing if the list is empty.
 ##
@@ -235,7 +235,7 @@ primitive group ∀x.(equality x) ⇒ (xs: list<x>) : list<list<x>>
 ## @requirement noneWhenEmpty: head of an empty list is none, for any element type.
 ##
 ## @param xs: the list to take the head of
-primitive head ∀x.(xs: list<x>) : optional<x>
+primitive head ∀x. (xs: list<x>) : optional<x>
 
 ## Return all elements except the last, or Nothing if the list is empty.
 ##
@@ -248,7 +248,7 @@ primitive head ∀x.(xs: list<x>) : optional<x>
 ## @requirement noneWhenEmpty: init of an empty list is none.
 ##
 ## @param xs: the list to take the initial segment of
-primitive init ∀x.(xs: list<x>) : optional<list<x>>
+primitive init ∀x. (xs: list<x>) : optional<list<x>>
 
 ## Intersperse a value between consecutive elements of a list.
 ##
@@ -261,7 +261,7 @@ primitive init ∀x.(xs: list<x>) : optional<list<x>>
 ##
 ## @param sep: the separator value to insert
 ## @param xs: the list to intersperse into
-primitive intersperse ∀x.(sep: x, xs: list<x>) : list<x>
+primitive intersperse ∀x. (sep: x, xs: list<x>) : list<x>
 
 ## Test whether a list is empty.
 ##
@@ -272,7 +272,7 @@ primitive intersperse ∀x.(sep: x, xs: list<x>) : list<x>
 ## @requirement testsZeroLength: isEmpty returns true exactly when the list has no elements, for any element type.
 ##
 ## @param xs: the list to test
-primitive isEmpty ∀x.(xs: list<x>) : boolean
+primitive isEmpty ∀x. (xs: list<x>) : boolean
 
 ## Intercalate a list of lists with a separator list between each.
 ##
@@ -286,7 +286,7 @@ primitive isEmpty ∀x.(xs: list<x>) : boolean
 ##
 ## @param sep: the separator list to insert
 ## @param xss: the list of lists to join
-primitive join ∀x.(sep: list<x>, xss: list<list<x>>) : list<x>
+primitive join ∀x. (sep: list<x>, xss: list<list<x>>) : list<x>
 
 ## Return the last element, or Nothing if the list is empty.
 ##
@@ -299,7 +299,7 @@ primitive join ∀x.(sep: list<x>, xss: list<list<x>>) : list<x>
 ## @requirement noneWhenEmpty: last of an empty list is none.
 ##
 ## @param xs: the list to take the last element of
-primitive last ∀x.(xs: list<x>) : optional<x>
+primitive last ∀x. (xs: list<x>) : optional<x>
 
 ## Return the length of a list.
 ##
@@ -311,7 +311,7 @@ primitive last ∀x.(xs: list<x>) : optional<x>
 ## @requirement countsElements: length returns the number of elements in the list, for any element type, including zero for the empty list.
 ##
 ## @param xs: the list to measure
-primitive length ∀x.(xs: list<x>) : int32
+primitive length ∀x. (xs: list<x>) : int32
 
 ## Map a function over a list.
 ##
@@ -324,7 +324,7 @@ primitive length ∀x.(xs: list<x>) : int32
 ##
 ## @param f: the function to apply to each element
 ## @param xs: the list to map over
-primitive map ∀x, y.(f: (x → y), xs: list<x>) : list<y>
+primitive map ∀x, y. (f: (x → y), xs: list<x>) : list<y>
 
 ## Map a partial function over a list, keeping only the present results.
 ##
@@ -333,7 +333,7 @@ primitive map ∀x, y.(f: (x → y), xs: list<x>) : list<y>
 ##
 ## @param f: the partial function to apply to each element
 ## @param xs: the list to map over
-primitive mapGivens ∀x, y.(f: (x → optional<y>), xs: list<x>) : list<y> = λf, xs.givens (`map` f xs)
+primitive mapGivens ∀x, y. (f: (x → optional<y>), xs: list<x>) : list<y> = λf, xs. givens (`map` f xs)
 
 ## Traverse a list in the list monad.
 ##
@@ -345,7 +345,7 @@ primitive mapGivens ∀x, y.(f: (x → optional<y>), xs: list<x>) : list<y> = λ
 ##
 ## @param f: the list-returning function to apply to each element
 ## @param xs: the list to traverse
-primitive mapList ∀x, y.(f: (x → list<y>), xs: list<x>) : list<list<y>> = λf, xs.foldr (λx, acc.bind (f x) (λy.bind acc (λys.[cons y ys]))) [[]] xs
+primitive mapList ∀x, y. (f: (x → list<y>), xs: list<x>) : list<list<y>> = λf, xs. foldr (λx, acc. bind (f x) (λy. bind acc (λys. [cons y ys]))) [[]] xs
 
 ## Traverse an optional value in the list monad.
 ##
@@ -356,7 +356,7 @@ primitive mapList ∀x, y.(f: (x → list<y>), xs: list<x>) : list<list<y>> = λ
 ##
 ## @param f: the list-returning function to apply
 ## @param m: the optional value to traverse
-primitive mapOptional ∀x, y.(f: (x → list<y>), m: optional<x>) : list<optional<y>> = λf, m.match m [none] (λx.bind (f x) (λy.[given(y)]))
+primitive mapOptional ∀x, y. (f: (x → list<y>), m: optional<x>) : list<optional<y>> = λf, m. match m [none] (λx. bind (f x) (λy. [given(y)]))
 
 ## Traverse a set in the list monad.
 ##
@@ -368,9 +368,9 @@ primitive mapOptional ∀x, y.(f: (x → list<y>), m: optional<x>) : list<option
 ##
 ## @param f: the list-returning function to apply to each element
 ## @param s: the set to traverse
-primitive mapSet ∀x, y.(ordering x, ordering y) ⇒ (f: (x → list<y>), s: set<x>) : list<set<y>> = λf, s.`map`
-    (λys.sets.fromList ys)
-    (foldr (λx, acc.bind (f x) (λy.bind acc (λys.[cons y ys]))) [[]] (sets.toList s))
+primitive mapSet ∀x, y. (ordering x, ordering y) ⇒ (f: (x → list<y>), s: set<x>) : list<set<y>> = λf, s. `map`
+    (λys. sets.fromList ys)
+    (foldr (λx, acc. bind (f x) (λy. bind acc (λys. [cons y ys]))) [[]] (sets.toList s))
 
 ## Test whether an element is in a list.
 ##
@@ -385,7 +385,7 @@ primitive mapSet ∀x, y.(ordering x, ordering y) ⇒ (f: (x → list<y>), s: se
 ##
 ## @param x: the value to look for
 ## @param xs: the list to search
-primitive member ∀x.(equality x) ⇒ (x: x, xs: list<x>) : boolean
+primitive member ∀x. (equality x) ⇒ (x: x, xs: list<x>) : boolean
 
 ## Partition a list into elements that satisfy a predicate and those that do not.
 ##
@@ -398,7 +398,7 @@ primitive member ∀x.(equality x) ⇒ (x: x, xs: list<x>) : boolean
 ##
 ## @param p: the predicate to test each element
 ## @param xs: the list to partition
-primitive partition ∀x.(p: (x → boolean), xs: list<x>) : (list<x>, list<x>) = λp, xs.foldr (λx, acc.ifElse (p x) (cons x (first acc), second acc) (first acc, cons x (second acc))) ([], []) xs
+primitive partition ∀x. (p: (x → boolean), xs: list<x>) : (list<x>, list<x>) = λp, xs. foldr (λx, acc. ifElse (p x) (cons x (first acc), second acc) (first acc, cons x (second acc))) ([], []) xs
 
 ## Build a list of n copies of a value.
 ##
@@ -410,7 +410,7 @@ primitive partition ∀x.(p: (x → boolean), xs: list<x>) : (list<x>, list<x>) 
 ##
 ## @param n: the number of copies
 ## @param x: the value to replicate
-primitive replicate ∀x.(n: int32, x: x) : list<x>
+primitive replicate ∀x. (n: int32, x: x) : list<x>
 
 ## Reverse a list.
 ##
@@ -421,7 +421,7 @@ primitive replicate ∀x.(n: int32, x: x) : list<x>
 ## @requirement reversesElementOrder: reverse returns the list with its elements in the opposite order, for any element type, including lists of zero or one elements (which are unaffected).
 ##
 ## @param xs: the list to reverse
-primitive reverse ∀x.(xs: list<x>) : list<x>
+primitive reverse ∀x. (xs: list<x>) : list<x>
 
 ## Construct a single-element list.
 ##
@@ -433,7 +433,7 @@ primitive reverse ∀x.(xs: list<x>) : list<x>
 ## @requirement wrapsOneElement: singleton x returns a one-element list containing exactly x, for any value including negative numbers, zero, and strings.
 ##
 ## @param x: the value to wrap in a single-element list
-primitive singleton ∀x.(x: x) : list<x>
+primitive singleton ∀x. (x: x) : list<x>
 
 ## Sort a list.
 ##
@@ -445,7 +445,7 @@ primitive singleton ∀x.(x: x) : list<x>
 ## @requirement ordersAscending: sort returns the list's elements in ascending order under the type's natural ordering, preserving multiplicity (duplicates are kept), and leaves already-sorted or single-element lists unchanged.
 ##
 ## @param xs: the list to sort
-primitive sort ∀x.(ordering x) ⇒ (xs: list<x>) : list<x>
+primitive sort ∀x. (ordering x) ⇒ (xs: list<x>) : list<x>
 
 ## Sort a list using a key-extraction function.
 ##
@@ -460,7 +460,7 @@ primitive sort ∀x.(ordering x) ⇒ (xs: list<x>) : list<x>
 ##
 ## @param f: the key-extraction function
 ## @param xs: the list to sort
-primitive sortBy ∀x, y.(ordering y) ⇒ (f: (x → y), xs: list<x>) : list<x>
+primitive sortBy ∀x, y. (ordering y) ⇒ (f: (x → y), xs: list<x>) : list<x>
 
 ## Split a list at the first element where the predicate fails.
 ##
@@ -472,8 +472,8 @@ primitive sortBy ∀x, y.(ordering y) ⇒ (f: (x → y), xs: list<x>) : list<x>
 ##
 ## @param p: the predicate to test each element
 ## @param xs: the list to split
-primitive span ∀x.(p: (x → boolean), xs: list<x>) : (list<x>, list<x>) = λp, xs.foldl
-    (λacc, x.ifElse
+primitive span ∀x. (p: (x → boolean), xs: list<x>) : (list<x>, list<x>) = λp, xs. foldl
+    (λacc, x. ifElse
         (and (isEmpty (second acc)) (p x))
         (concat2 (first acc) [x], second acc)
         (first acc, concat2 (second acc) [x]))
@@ -491,7 +491,7 @@ primitive span ∀x.(p: (x → boolean), xs: list<x>) : (list<x>, list<x>) = λp
 ## @requirement noneWhenEmpty: tail of an empty list is none.
 ##
 ## @param xs: the list to take the tail of
-primitive tail ∀x.(xs: list<x>) : optional<list<x>>
+primitive tail ∀x. (xs: list<x>) : optional<list<x>>
 
 ## Take the first n elements of a list.
 ##
@@ -504,7 +504,7 @@ primitive tail ∀x.(xs: list<x>) : optional<list<x>>
 ##
 ## @param n: the number of elements to take
 ## @param xs: the list to take from
-primitive take ∀x.(n: int32, xs: list<x>) : list<x>
+primitive take ∀x. (n: int32, xs: list<x>) : list<x>
 
 ## Take elements from the beginning of a list while a predicate holds.
 ##
@@ -516,7 +516,7 @@ primitive take ∀x.(n: int32, xs: list<x>) : list<x>
 ##
 ## @param p: the predicate to test each element
 ## @param xs: the list to take from
-primitive takeWhile ∀x.(p: (x → boolean), xs: list<x>) : list<x> = λp, xs.first (span p xs)
+primitive takeWhile ∀x. (p: (x → boolean), xs: list<x>) : list<x> = λp, xs. first (span p xs)
 
 ## Transpose a list of lists.
 ##
@@ -527,7 +527,7 @@ primitive takeWhile ∀x.(p: (x → boolean), xs: list<x>) : list<x> = λp, xs.f
 ## @requirement swapsRowsAndColumns: transpose converts a list of rows into a list of columns, where column i holds the i-th element of every row that has one; rows need not be the same length (a ragged matrix is handled by omitting absent elements, not by padding or erroring), and an empty list of rows yields the empty list.
 ##
 ## @param xss: the list of lists to transpose
-primitive transpose ∀x.(xss: list<list<x>>) : list<list<x>>
+primitive transpose ∀x. (xss: list<list<x>>) : list<list<x>>
 
 ## Decompose a list into its head and tail, or Nothing if empty.
 ##
@@ -539,7 +539,7 @@ primitive transpose ∀x.(xss: list<list<x>>) : list<list<x>>
 ## @requirement noneWhenEmpty: uncons of an empty list is none.
 ##
 ## @param xs: the list to decompose
-primitive uncons ∀x.(xs: list<x>) : optional<(x, list<x>)>
+primitive uncons ∀x. (xs: list<x>) : optional<(x, list<x>)>
 
 ## Zip two lists element-wise into pairs.
 ##
@@ -552,7 +552,7 @@ primitive uncons ∀x.(xs: list<x>) : optional<(x, list<x>)>
 ##
 ## @param xs: the first list
 ## @param ys: the second list
-primitive zip ∀x, y.(xs: list<x>, ys: list<y>) : list<(x, y)>
+primitive zip ∀x, y. (xs: list<x>, ys: list<y>) : list<(x, y)>
 
 ## Zip two lists with a combining function.
 ##
@@ -566,4 +566,4 @@ primitive zip ∀x, y.(xs: list<x>, ys: list<y>) : list<(x, y)>
 ## @param f: the combining function
 ## @param xs: the first list
 ## @param ys: the second list
-primitive zipWith ∀x, y, z.(f: (x → y → z), xs: list<x>, ys: list<y>) : list<z>
+primitive zipWith ∀x, y, z. (f: (x → y → z), xs: list<x>, ys: list<y>) : list<z>

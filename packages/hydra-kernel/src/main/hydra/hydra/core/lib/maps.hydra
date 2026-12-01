@@ -25,7 +25,7 @@ import hydra.core.typing
 ## @param f: the update function, applied to the optional current value at the key
 ## @param k: the key whose binding to alter
 ## @param m: the map to update
-primitive alter ∀v, k.(ordering k) ⇒ (f: (optional<v> → optional<v>), k: k, m: map<k, v>) : map<k, v> = λf, k, m.match (f (lookup k m)) (delete k m) (λvNew.insert k vNew m)
+primitive alter ∀v, k. (ordering k) ⇒ (f: (optional<v> → optional<v>), k: k, m: map<k, v>) : map<k, v> = λf, k, m. match (f (lookup k m)) (delete k m) (λvNew. insert k vNew m)
 
 ## Map functions over both the keys and values of a map.
 ##
@@ -41,7 +41,7 @@ primitive alter ∀v, k.(ordering k) ⇒ (f: (optional<v> → optional<v>), k: k
 ## @param fk: the function to apply to each key
 ## @param fv: the function to apply to each value
 ## @param m: the map to transform
-primitive bimap ∀k1, k2, v1, v2.(ordering k1, ordering k2) ⇒ (fk: (k1 → k2), fv: (v1 → v2), m: map<k1, v1>) : map<k2, v2> = λfk, fv, m.fromList (lists.map (λp.(fk (first p), fv (second p))) (toList m))
+primitive bimap ∀k1, k2, v1, v2. (ordering k1, ordering k2) ⇒ (fk: (k1 → k2), fv: (v1 → v2), m: map<k1, v1>) : map<k2, v2> = λfk, fv, m. fromList (lists.map (λp. (fk (first p), fv (second p))) (toList m))
 
 ## Remove a key from a map.
 ##
@@ -55,7 +55,7 @@ primitive bimap ∀k1, k2, v1, v2.(ordering k1, ordering k2) ⇒ (fk: (k1 → k2
 ##
 ## @param k: the key to remove
 ## @param m: the map to remove the key from
-primitive delete ∀k, v.(ordering k) ⇒ (k: k, m: map<k, v>) : map<k, v>
+primitive delete ∀k, v. (ordering k) ⇒ (k: k, m: map<k, v>) : map<k, v>
 
 ## Compute the difference of two maps by key.
 ##
@@ -70,7 +70,7 @@ primitive delete ∀k, v.(ordering k) ⇒ (k: k, m: map<k, v>) : map<k, v>
 ##
 ## @param m1: the map whose bindings are retained
 ## @param m2: the map whose keys are subtracted
-primitive difference ∀k, v.(ordering k) ⇒ (m1: map<k, v>, m2: map<k, v>) : map<k, v>
+primitive difference ∀k, v. (ordering k) ⇒ (m1: map<k, v>, m2: map<k, v>) : map<k, v>
 
 ## Return the values of a map (in key order).
 ##
@@ -83,7 +83,7 @@ primitive difference ∀k, v.(ordering k) ⇒ (m1: map<k, v>, m2: map<k, v>) : m
 ## @requirement emptyInput: elems of the empty map is the empty list.
 ##
 ## @param m: the map whose values to return
-primitive elems ∀k, v.(ordering k) ⇒ (m: map<k, v>) : list<v>
+primitive elems ∀k, v. (ordering k) ⇒ (m: map<k, v>) : list<v>
 
 ## The empty map.
 ##
@@ -93,7 +93,7 @@ primitive elems ∀k, v.(ordering k) ⇒ (m: map<k, v>) : list<v>
 ##
 ## @availableSince 0.15
 ## @requirement hasNoBindings: empty is the map containing no bindings.
-primitive empty ∀k, v.(ordering k) ⇒ () : map<k, v>
+primitive empty ∀k, v. (ordering k) ⇒ () : map<k, v>
 
 ## Filter a map by value.
 ##
@@ -107,7 +107,7 @@ primitive empty ∀k, v.(ordering k) ⇒ () : map<k, v>
 ##
 ## @param p: the predicate to test each value
 ## @param m: the map to filter
-primitive filter ∀v, k.(ordering k) ⇒ (p: (v → boolean), m: map<k, v>) : map<k, v> = λp, m.fromList (lists.filter (λpr.p (second pr)) (toList m))
+primitive filter ∀v, k. (ordering k) ⇒ (p: (v → boolean), m: map<k, v>) : map<k, v> = λp, m. fromList (lists.filter (λpr. p (second pr)) (toList m))
 
 ## Filter a map by key and value.
 ##
@@ -121,7 +121,7 @@ primitive filter ∀v, k.(ordering k) ⇒ (p: (v → boolean), m: map<k, v>) : m
 ##
 ## @param p: the predicate to test each key and value
 ## @param m: the map to filter
-primitive filterWithKey ∀k, v.(ordering k) ⇒ (p: (k → v → boolean), m: map<k, v>) : map<k, v> = λp, m.fromList (lists.filter (λpr.p (first pr) (second pr)) (toList m))
+primitive filterWithKey ∀k, v. (ordering k) ⇒ (p: (k → v → boolean), m: map<k, v>) : map<k, v> = λp, m. fromList (lists.filter (λpr. p (first pr) (second pr)) (toList m))
 
 ## Look up a value with a default if the key is absent.
 ##
@@ -135,7 +135,7 @@ primitive filterWithKey ∀k, v.(ordering k) ⇒ (p: (k → v → boolean), m: m
 ## @param def: the default value, returned when the key is absent
 ## @param k: the key to look up
 ## @param m: the map to search
-primitive findWithDefault ∀v, k.(ordering k) ⇒ (def: lazy v, k: k, m: map<k, v>) : v = λdef, k, m.withDefault def (lookup k m)
+primitive findWithDefault ∀v, k. (ordering k) ⇒ (def: lazy v, k: k, m: map<k, v>) : v = λdef, k, m. withDefault def (lookup k m)
 
 ## Build a map from a list of key-value pairs.
 ##
@@ -149,7 +149,7 @@ primitive findWithDefault ∀v, k.(ordering k) ⇒ (def: lazy v, k: k, m: map<k,
 ## @requirement emptyInput: fromList of the empty list of pairs is the empty map.
 ##
 ## @param xs: the list of key-value pairs to build the map from
-primitive fromList ∀k, v.(ordering k) ⇒ (xs: list<(k, v)>) : map<k, v>
+primitive fromList ∀k, v. (ordering k) ⇒ (xs: list<(k, v)>) : map<k, v>
 
 ## Insert a key-value pair into a map.
 ##
@@ -163,7 +163,7 @@ primitive fromList ∀k, v.(ordering k) ⇒ (xs: list<(k, v)>) : map<k, v>
 ## @param k: the key to insert
 ## @param v: the value to bind to the key
 ## @param m: the map to insert into
-primitive insert ∀k, v.(ordering k) ⇒ (k: k, v: v, m: map<k, v>) : map<k, v>
+primitive insert ∀k, v. (ordering k) ⇒ (k: k, v: v, m: map<k, v>) : map<k, v>
 
 ## Compute the intersection of two maps by key.
 ##
@@ -178,7 +178,7 @@ primitive insert ∀k, v.(ordering k) ⇒ (k: k, v: v, m: map<k, v>) : map<k, v>
 ##
 ## @param m1: the map whose bindings are retained
 ## @param m2: the map whose key set is intersected
-primitive intersection ∀k, v.(ordering k) ⇒ (m1: map<k, v>, m2: map<k, v>) : map<k, v>
+primitive intersection ∀k, v. (ordering k) ⇒ (m1: map<k, v>, m2: map<k, v>) : map<k, v>
 
 ## Test whether a map is empty.
 ##
@@ -190,7 +190,7 @@ primitive intersection ∀k, v.(ordering k) ⇒ (m1: map<k, v>, m2: map<k, v>) :
 ## @requirement testsZeroBindings: isEmpty returns true exactly when the map has no bindings.
 ##
 ## @param m: the map to test
-primitive isEmpty ∀k, v.(ordering k) ⇒ (m: map<k, v>) : boolean
+primitive isEmpty ∀k, v. (ordering k) ⇒ (m: map<k, v>) : boolean
 
 ## Return the keys of a map (in key order).
 ##
@@ -203,7 +203,7 @@ primitive isEmpty ∀k, v.(ordering k) ⇒ (m: map<k, v>) : boolean
 ## @requirement emptyInput: keys of the empty map is the empty list.
 ##
 ## @param m: the map whose keys to return
-primitive keys ∀k, v.(ordering k) ⇒ (m: map<k, v>) : list<k>
+primitive keys ∀k, v. (ordering k) ⇒ (m: map<k, v>) : list<k>
 
 ## Look up a value in a map by key, returning Nothing if absent.
 ##
@@ -217,7 +217,7 @@ primitive keys ∀k, v.(ordering k) ⇒ (m: map<k, v>) : list<k>
 ##
 ## @param k: the key to look up
 ## @param m: the map to search
-primitive lookup ∀k, v.(ordering k) ⇒ (k: k, m: map<k, v>) : optional<v>
+primitive lookup ∀k, v. (ordering k) ⇒ (k: k, m: map<k, v>) : optional<v>
 
 ## Map a function over the values of a map.
 ##
@@ -231,7 +231,7 @@ primitive lookup ∀k, v.(ordering k) ⇒ (k: k, m: map<k, v>) : optional<v>
 ##
 ## @param f: the function to apply to each value
 ## @param m: the map to transform
-primitive map ∀v1, v2, k.(ordering k) ⇒ (f: (v1 → v2), m: map<k, v1>) : map<k, v2> = λf, m.fromList (lists.map (λp.(first p, f (second p))) (toList m))
+primitive map ∀v1, v2, k. (ordering k) ⇒ (f: (v1 → v2), m: map<k, v1>) : map<k, v2> = λf, m. fromList (lists.map (λp. (first p, f (second p))) (toList m))
 
 ## Map a function over the keys of a map.
 ##
@@ -245,7 +245,7 @@ primitive map ∀v1, v2, k.(ordering k) ⇒ (f: (v1 → v2), m: map<k, v1>) : ma
 ##
 ## @param f: the function to apply to each key
 ## @param m: the map to transform
-primitive mapKeys ∀k1, k2, v.(ordering k1, ordering k2) ⇒ (f: (k1 → k2), m: map<k1, v>) : map<k2, v> = λf, m.fromList (lists.map (λp.(f (first p), second p)) (toList m))
+primitive mapKeys ∀k1, k2, v. (ordering k1, ordering k2) ⇒ (f: (k1 → k2), m: map<k1, v>) : map<k2, v> = λf, m. fromList (lists.map (λp. (f (first p), second p)) (toList m))
 
 ## Test whether a key is present in a map.
 ##
@@ -259,7 +259,7 @@ primitive mapKeys ∀k1, k2, v.(ordering k1, ordering k2) ⇒ (f: (k1 → k2), m
 ##
 ## @param k: the key to test for
 ## @param m: the map to test
-primitive member ∀k, v.(ordering k) ⇒ (k: k, m: map<k, v>) : boolean
+primitive member ∀k, v. (ordering k) ⇒ (k: k, m: map<k, v>) : boolean
 
 ## Construct a map with a single key-value pair.
 ##
@@ -272,7 +272,7 @@ primitive member ∀k, v.(ordering k) ⇒ (k: k, m: map<k, v>) : boolean
 ##
 ## @param k: the key of the single binding
 ## @param v: the value of the single binding
-primitive singleton ∀k, v.(ordering k) ⇒ (k: k, v: v) : map<k, v>
+primitive singleton ∀k, v. (ordering k) ⇒ (k: k, v: v) : map<k, v>
 
 ## Return the number of key-value pairs in a map.
 ##
@@ -284,7 +284,7 @@ primitive singleton ∀k, v.(ordering k) ⇒ (k: k, v: v) : map<k, v>
 ## @requirement countsBindings: size returns the number of bindings in the map, including zero for the empty map.
 ##
 ## @param m: the map whose bindings to count
-primitive size ∀k, v.(ordering k) ⇒ (m: map<k, v>) : int32
+primitive size ∀k, v. (ordering k) ⇒ (m: map<k, v>) : int32
 
 ## Convert a map to a list of key-value pairs (in key order).
 ##
@@ -297,7 +297,7 @@ primitive size ∀k, v.(ordering k) ⇒ (m: map<k, v>) : int32
 ## @requirement emptyInput: toList of the empty map is the empty list.
 ##
 ## @param m: the map to convert
-primitive toList ∀k, v.(ordering k) ⇒ (m: map<k, v>) : list<(k, v)>
+primitive toList ∀k, v. (ordering k) ⇒ (m: map<k, v>) : list<(k, v)>
 
 ## Compute the union of two maps; the first map's bindings take precedence on key collision.
 ##
@@ -311,7 +311,7 @@ primitive toList ∀k, v.(ordering k) ⇒ (m: map<k, v>) : list<(k, v)>
 ##
 ## @param m1: the map whose bindings take precedence
 ## @param m2: the map whose remaining bindings are added
-primitive union ∀k, v.(ordering k) ⇒ (m1: map<k, v>, m2: map<k, v>) : map<k, v>
+primitive union ∀k, v. (ordering k) ⇒ (m1: map<k, v>, m2: map<k, v>) : map<k, v>
 
 ## Compute the left-biased union of a list of maps.
 ##
@@ -325,4 +325,4 @@ primitive union ∀k, v.(ordering k) ⇒ (m1: map<k, v>, m2: map<k, v>) : map<k,
 ## @requirement emptyListOfMapsYieldsEmptyMap: unions of an empty list of maps is the empty map.
 ##
 ## @param ms: the list of maps to combine
-primitive unions ∀k, v.(ordering k) ⇒ (ms: list<map<k, v>>) : map<k, v>
+primitive unions ∀k, v. (ordering k) ⇒ (ms: list<map<k, v>>) : map<k, v>

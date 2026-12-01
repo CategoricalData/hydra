@@ -13,7 +13,7 @@ term allTests =
     name = "formatting",
     description = none,
     subgroups = [caseConversionTests, nameToUpperDashedTests],
-    `cases` = []}
+    cases = []}
 
 ## Test cases for case conversion
 term caseConversionTests =
@@ -21,16 +21,16 @@ term caseConversionTests =
     name = "case conversion",
     description = none,
     subgroups = [],
-    `cases` = [
+    cases = [
       TestCaseWithMetadata{
         name = "#1 (lower_snake_case -> UPPER_SNAKE_CASE)",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.convertCase
+            actual = λ_. convertCase
                   CaseConvention{lowerSnake}
                   CaseConvention{upperSnake}
                   "a_hello_world_42_a42_42a_b",
-            expected = λ`_`."A_HELLO_WORLD_42_A42_42A_B"}},
+            expected = λ_. "A_HELLO_WORLD_42_A42_42A_B"}},
         description = none,
         tags = [],
         provisions = []},
@@ -38,11 +38,11 @@ term caseConversionTests =
         name = "#2 (lower_snake_case -> camelCase)",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.convertCase
+            actual = λ_. convertCase
                   CaseConvention{lowerSnake}
                   CaseConvention{camel}
                   "a_hello_world_42_a42_42a_b",
-            expected = λ`_`."aHelloWorld42A4242aB"}},
+            expected = λ_. "aHelloWorld42A4242aB"}},
         description = none,
         tags = [],
         provisions = []},
@@ -50,11 +50,11 @@ term caseConversionTests =
         name = "#3 (lower_snake_case -> PascalCase)",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.convertCase
+            actual = λ_. convertCase
                   CaseConvention{lowerSnake}
                   CaseConvention{pascal}
                   "a_hello_world_42_a42_42a_b",
-            expected = λ`_`."AHelloWorld42A4242aB"}},
+            expected = λ_. "AHelloWorld42A4242aB"}},
         description = none,
         tags = [],
         provisions = []},
@@ -62,11 +62,11 @@ term caseConversionTests =
         name = "#4 (lower_snake_case -> lower_snake_case)",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.convertCase
+            actual = λ_. convertCase
                   CaseConvention{lowerSnake}
                   CaseConvention{lowerSnake}
                   "a_hello_world_42_a42_42a_b",
-            expected = λ`_`."a_hello_world_42_a42_42a_b"}},
+            expected = λ_. "a_hello_world_42_a42_42a_b"}},
         description = none,
         tags = [],
         provisions = []},
@@ -74,11 +74,11 @@ term caseConversionTests =
         name = "#17 (lower_snake_case -> UPPER-DASHED-CASE)",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.convertCase
+            actual = λ_. convertCase
                   CaseConvention{lowerSnake}
                   CaseConvention{upperDashed}
                   "a_hello_world_42_a42_42a_b",
-            expected = λ`_`."A-HELLO-WORLD-42-A42-42A-B"}},
+            expected = λ_. "A-HELLO-WORLD-42-A42-42A-B"}},
         description = none,
         tags = [],
         provisions = []},
@@ -86,11 +86,11 @@ term caseConversionTests =
         name = "#5 (UPPER_SNAKE_CASE -> lower_snake_case)",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.convertCase
+            actual = λ_. convertCase
                   CaseConvention{upperSnake}
                   CaseConvention{lowerSnake}
                   "A_HELLO_WORLD_42_A42_42A_B",
-            expected = λ`_`."a_hello_world_42_a42_42a_b"}},
+            expected = λ_. "a_hello_world_42_a42_42a_b"}},
         description = none,
         tags = [],
         provisions = []},
@@ -98,11 +98,11 @@ term caseConversionTests =
         name = "#6 (UPPER_SNAKE_CASE -> camelCase)",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.convertCase
+            actual = λ_. convertCase
                   CaseConvention{upperSnake}
                   CaseConvention{camel}
                   "A_HELLO_WORLD_42_A42_42A_B",
-            expected = λ`_`."aHelloWorld42A4242aB"}},
+            expected = λ_. "aHelloWorld42A4242aB"}},
         description = none,
         tags = [],
         provisions = []},
@@ -110,11 +110,11 @@ term caseConversionTests =
         name = "#7 (UPPER_SNAKE_CASE -> PascalCase)",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.convertCase
+            actual = λ_. convertCase
                   CaseConvention{upperSnake}
                   CaseConvention{pascal}
                   "A_HELLO_WORLD_42_A42_42A_B",
-            expected = λ`_`."AHelloWorld42A4242aB"}},
+            expected = λ_. "AHelloWorld42A4242aB"}},
         description = none,
         tags = [],
         provisions = []},
@@ -122,11 +122,11 @@ term caseConversionTests =
         name = "#8 (UPPER_SNAKE_CASE -> UPPER_SNAKE_CASE)",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.convertCase
+            actual = λ_. convertCase
                   CaseConvention{upperSnake}
                   CaseConvention{upperSnake}
                   "A_HELLO_WORLD_42_A42_42A_B",
-            expected = λ`_`."A_HELLO_WORLD_42_A42_42A_B"}},
+            expected = λ_. "A_HELLO_WORLD_42_A42_42A_B"}},
         description = none,
         tags = [],
         provisions = []},
@@ -134,11 +134,11 @@ term caseConversionTests =
         name = "#18 (UPPER_SNAKE_CASE -> UPPER-DASHED-CASE)",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.convertCase
+            actual = λ_. convertCase
                   CaseConvention{upperSnake}
                   CaseConvention{upperDashed}
                   "A_HELLO_WORLD_42_A42_42A_B",
-            expected = λ`_`."A-HELLO-WORLD-42-A42-42A-B"}},
+            expected = λ_. "A-HELLO-WORLD-42-A42-42A-B"}},
         description = none,
         tags = [],
         provisions = []},
@@ -146,11 +146,11 @@ term caseConversionTests =
         name = "#9 (camelCase -> lower_snake_case)",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.convertCase
+            actual = λ_. convertCase
                   CaseConvention{camel}
                   CaseConvention{lowerSnake}
                   "aHelloWorld42A4242aB",
-            expected = λ`_`."a_hello_world42_a4242a_b"}},
+            expected = λ_. "a_hello_world42_a4242a_b"}},
         description = none,
         tags = [],
         provisions = []},
@@ -158,11 +158,11 @@ term caseConversionTests =
         name = "#10 (camelCase -> UPPER_SNAKE_CASE)",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.convertCase
+            actual = λ_. convertCase
                   CaseConvention{camel}
                   CaseConvention{upperSnake}
                   "aHelloWorld42A4242aB",
-            expected = λ`_`."A_HELLO_WORLD42_A4242A_B"}},
+            expected = λ_. "A_HELLO_WORLD42_A4242A_B"}},
         description = none,
         tags = [],
         provisions = []},
@@ -170,11 +170,11 @@ term caseConversionTests =
         name = "#11 (camelCase -> PascalCase)",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.convertCase
+            actual = λ_. convertCase
                   CaseConvention{camel}
                   CaseConvention{pascal}
                   "aHelloWorld42A4242aB",
-            expected = λ`_`."AHelloWorld42A4242aB"}},
+            expected = λ_. "AHelloWorld42A4242aB"}},
         description = none,
         tags = [],
         provisions = []},
@@ -182,11 +182,11 @@ term caseConversionTests =
         name = "#12 (camelCase -> camelCase)",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.convertCase
+            actual = λ_. convertCase
                   CaseConvention{camel}
                   CaseConvention{camel}
                   "aHelloWorld42A4242aB",
-            expected = λ`_`."aHelloWorld42A4242aB"}},
+            expected = λ_. "aHelloWorld42A4242aB"}},
         description = none,
         tags = [],
         provisions = []},
@@ -194,11 +194,11 @@ term caseConversionTests =
         name = "#19 (camelCase -> UPPER-DASHED-CASE)",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.convertCase
+            actual = λ_. convertCase
                   CaseConvention{camel}
                   CaseConvention{upperDashed}
                   "aHelloWorld42A4242aB",
-            expected = λ`_`."A-HELLO-WORLD42-A4242A-B"}},
+            expected = λ_. "A-HELLO-WORLD42-A4242A-B"}},
         description = none,
         tags = [],
         provisions = []},
@@ -206,11 +206,11 @@ term caseConversionTests =
         name = "#13 (PascalCase -> lower_snake_case)",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.convertCase
+            actual = λ_. convertCase
                   CaseConvention{pascal}
                   CaseConvention{lowerSnake}
                   "AHelloWorld42A4242aB",
-            expected = λ`_`."a_hello_world42_a4242a_b"}},
+            expected = λ_. "a_hello_world42_a4242a_b"}},
         description = none,
         tags = [],
         provisions = []},
@@ -218,11 +218,11 @@ term caseConversionTests =
         name = "#14 (PascalCase -> UPPER_SNAKE_CASE)",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.convertCase
+            actual = λ_. convertCase
                   CaseConvention{pascal}
                   CaseConvention{upperSnake}
                   "AHelloWorld42A4242aB",
-            expected = λ`_`."A_HELLO_WORLD42_A4242A_B"}},
+            expected = λ_. "A_HELLO_WORLD42_A4242A_B"}},
         description = none,
         tags = [],
         provisions = []},
@@ -230,11 +230,11 @@ term caseConversionTests =
         name = "#15 (PascalCase -> camelCase)",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.convertCase
+            actual = λ_. convertCase
                   CaseConvention{pascal}
                   CaseConvention{camel}
                   "AHelloWorld42A4242aB",
-            expected = λ`_`."aHelloWorld42A4242aB"}},
+            expected = λ_. "aHelloWorld42A4242aB"}},
         description = none,
         tags = [],
         provisions = []},
@@ -242,11 +242,11 @@ term caseConversionTests =
         name = "#16 (PascalCase -> PascalCase)",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.convertCase
+            actual = λ_. convertCase
                   CaseConvention{pascal}
                   CaseConvention{pascal}
                   "AHelloWorld42A4242aB",
-            expected = λ`_`."AHelloWorld42A4242aB"}},
+            expected = λ_. "AHelloWorld42A4242aB"}},
         description = none,
         tags = [],
         provisions = []},
@@ -254,11 +254,11 @@ term caseConversionTests =
         name = "#20 (PascalCase -> UPPER-DASHED-CASE)",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.convertCase
+            actual = λ_. convertCase
                   CaseConvention{pascal}
                   CaseConvention{upperDashed}
                   "AHelloWorld42A4242aB",
-            expected = λ`_`."A-HELLO-WORLD42-A4242A-B"}},
+            expected = λ_. "A-HELLO-WORLD42-A4242A-B"}},
         description = none,
         tags = [],
         provisions = []},
@@ -266,11 +266,11 @@ term caseConversionTests =
         name = "#21 (UPPER-DASHED-CASE -> lower_snake_case)",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.convertCase
+            actual = λ_. convertCase
                   CaseConvention{upperDashed}
                   CaseConvention{lowerSnake}
                   "A-HELLO-WORLD-42-A42-42A-B",
-            expected = λ`_`."a_hello_world_42_a42_42a_b"}},
+            expected = λ_. "a_hello_world_42_a42_42a_b"}},
         description = none,
         tags = [],
         provisions = []},
@@ -278,11 +278,11 @@ term caseConversionTests =
         name = "#22 (UPPER-DASHED-CASE -> UPPER_SNAKE_CASE)",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.convertCase
+            actual = λ_. convertCase
                   CaseConvention{upperDashed}
                   CaseConvention{upperSnake}
                   "A-HELLO-WORLD-42-A42-42A-B",
-            expected = λ`_`."A_HELLO_WORLD_42_A42_42A_B"}},
+            expected = λ_. "A_HELLO_WORLD_42_A42_42A_B"}},
         description = none,
         tags = [],
         provisions = []},
@@ -290,11 +290,11 @@ term caseConversionTests =
         name = "#23 (UPPER-DASHED-CASE -> camelCase)",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.convertCase
+            actual = λ_. convertCase
                   CaseConvention{upperDashed}
                   CaseConvention{camel}
                   "A-HELLO-WORLD-42-A42-42A-B",
-            expected = λ`_`."aHelloWorld42A4242aB"}},
+            expected = λ_. "aHelloWorld42A4242aB"}},
         description = none,
         tags = [],
         provisions = []},
@@ -302,11 +302,11 @@ term caseConversionTests =
         name = "#24 (UPPER-DASHED-CASE -> PascalCase)",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.convertCase
+            actual = λ_. convertCase
                   CaseConvention{upperDashed}
                   CaseConvention{pascal}
                   "A-HELLO-WORLD-42-A42-42A-B",
-            expected = λ`_`."AHelloWorld42A4242aB"}},
+            expected = λ_. "AHelloWorld42A4242aB"}},
         description = none,
         tags = [],
         provisions = []},
@@ -314,11 +314,11 @@ term caseConversionTests =
         name = "#25 (UPPER-DASHED-CASE -> UPPER-DASHED-CASE)",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.convertCase
+            actual = λ_. convertCase
                   CaseConvention{upperDashed}
                   CaseConvention{upperDashed}
                   "A-HELLO-WORLD-42-A42-42A-B",
-            expected = λ`_`."A-HELLO-WORLD-42-A42-42A-B"}},
+            expected = λ_. "A-HELLO-WORLD-42-A42-42A-B"}},
         description = none,
         tags = [],
         provisions = []}]}
@@ -329,14 +329,14 @@ term nameToUpperDashedTests =
     name = "name to upper-dashed",
     description = none,
     subgroups = [],
-    `cases` = [
+    cases = [
       TestCaseWithMetadata{
         name = "#1 (hydra.core.lib.lists.concat.emptyLists)",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.nameToUpperDashed
+            actual = λ_. nameToUpperDashed
                   Name{"hydra.core.lib.lists.concat.emptyLists"},
-            expected = λ`_`."HYDRA-CORE-LIB-LISTS-CONCAT-EMPTY-LISTS"}},
+            expected = λ_. "HYDRA-CORE-LIB-LISTS-CONCAT-EMPTY-LISTS"}},
         description = none,
         tags = [],
         provisions = []},
@@ -344,9 +344,9 @@ term nameToUpperDashedTests =
         name = "#2 (hydra.core.model.Name)",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.nameToUpperDashed
+            actual = λ_. nameToUpperDashed
                   Name{"hydra.core.model.Name"},
-            expected = λ`_`."HYDRA-CORE-MODEL-NAME"}},
+            expected = λ_. "HYDRA-CORE-MODEL-NAME"}},
         description = none,
         tags = [],
         provisions = []},
@@ -354,8 +354,8 @@ term nameToUpperDashedTests =
         name = "#3 (singlePart)",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ`_`.nameToUpperDashed Name{"singlePart"},
-            expected = λ`_`."SINGLE-PART"}},
+            actual = λ_. nameToUpperDashed Name{"singlePart"},
+            expected = λ_. "SINGLE-PART"}},
         description = none,
         tags = [],
         provisions = []}]}

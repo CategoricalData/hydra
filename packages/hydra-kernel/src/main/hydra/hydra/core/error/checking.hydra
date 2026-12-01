@@ -58,7 +58,7 @@ type IncorrectUnificationError = record{
 type NotAForallTypeError = record{
 
   ## The actual type encountered
-  `type`: Type,
+  type: Type,
 
   ## The type arguments that were being applied
   typeArguments: list<Type>}
@@ -67,7 +67,7 @@ type NotAForallTypeError = record{
 type NotAFunctionTypeError = record{
 
   ## The actual type encountered
-  `type`: Type}
+  type: Type}
 
 ## A generic checking error: message + subterm path
 type OtherCheckingError = record{
@@ -82,7 +82,7 @@ type OtherCheckingError = record{
 type TypeArityMismatchError = record{
 
   ## The type being checked
-  `type`: Type,
+  type: Type,
 
   ## The expected number of type arguments
   expectedArity: int32,
@@ -109,7 +109,7 @@ type UnboundTypeVariablesError = record{
   variables: set<Name>,
 
   ## The type containing the unbound variables
-  `type`: Type}
+  type: Type}
 
 ## A reference to a term variable that is not bound in scope, encountered during checking
 type UndefinedTermVariableCheckingError = record{

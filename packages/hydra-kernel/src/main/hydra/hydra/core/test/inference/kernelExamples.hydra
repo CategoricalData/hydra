@@ -16,7 +16,7 @@ term allTests =
     name = "Examples from the Hydra kernel",
     description = none,
     subgroups = [testGroupForNestedLet],
-    `cases` = []}
+    cases = []}
 
 term testGroupForNestedLet =
   TestGroup{
@@ -27,14 +27,14 @@ term testGroupForNestedLet =
         name = "hydra.core.formatting.mapFirstLetter",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "#1",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -47,18 +47,18 @@ term testGroupForNestedLet =
                                 parameter = Name{"s"},
                                 domain = none,
                                 body = Term{
-                                  `let` = Let{
+                                  let = Let{
                                     bindings = [
                                       Binding{
                                         name = Name{"list"},
-                                        `term` = Term{
+                                        term = Term{
                                           application = Application{
                                             function = Term{variable = Name{"hydra.core.lib.strings.toList"}},
                                             argument = Term{variable = Name{"s"}}}},
                                         typeScheme = none},
                                       Binding{
                                         name = Name{"firstLetter"},
-                                        `term` = Term{
+                                        term = Term{
                                           application = Application{
                                             function = Term{variable = Name{"mapping"}},
                                             argument = Term{
@@ -70,7 +70,7 @@ term testGroupForNestedLet =
                                                     function = Term{
                                                       variable = Name{"hydra.core.lib.optionals.givens"}},
                                                     argument = Term{
-                                                      `list` = [
+                                                      list = [
                                                         Term{
                                                           application = Application{
                                                             function = Term{variable = Name{"hydra.core.lib.lists.head"}},
@@ -113,10 +113,10 @@ term testGroupForNestedLet =
                                                         argument = Term{
                                                           literal = Literal{
                                                             integer = IntegerValue{
-                                                              `int32` = 1:int32}}}}},
+                                                              int32 = 1:int32}}}}},
                                                     argument = Term{
                                                       variable = Name{"list"}}}}}}}}}}}}}}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
@@ -145,14 +145,14 @@ term testGroupForNestedLet =
         name = "Recursive let with pair return (ifElse)",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "#2",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -161,11 +161,11 @@ term testGroupForNestedLet =
                             parameter = Name{"input"},
                             domain = none,
                             body = Term{
-                              `let` = Let{
+                              let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"go"},
-                                    `term` = Term{
+                                    term = Term{
                                       lambda = Lambda{
                                         parameter = Name{"depth"},
                                         domain = none,
@@ -212,7 +212,7 @@ term testGroupForNestedLet =
                                                                     argument = Term{
                                                                       literal = Literal{
                                                                         integer = IntegerValue{
-                                                                          `int32` = 1:int32}}}}}}},
+                                                                          int32 = 1:int32}}}}}}},
                                                             argument = Term{
                                                               application = Application{
                                                                 function = Term{
@@ -223,21 +223,21 @@ term testGroupForNestedLet =
                                                                           variable = Name{"hydra.core.lib.maps.insert"}},
                                                                         argument = Term{
                                                                           literal = Literal{
-                                                                            `string` = "key"}}}},
+                                                                            string = "key"}}}},
                                                                     argument = Term{
                                                                       literal = Literal{
-                                                                        `string` = "val"}}}},
+                                                                        string = "val"}}}},
                                                                 argument = Term{
                                                                   variable = Name{"subst"}}}}}},
                                                         argument = Term{
                                                           variable = Name{"s"}}}}}}}}}}}},
                                     typeScheme = none}],
                                 body = Term{
-                                  `let` = Let{
+                                  let = Let{
                                     bindings = [
                                       Binding{
                                         name = Name{"result"},
-                                        `term` = Term{
+                                        term = Term{
                                           application = Application{
                                             function = Term{
                                               application = Application{
@@ -248,28 +248,28 @@ term testGroupForNestedLet =
                                                     argument = Term{
                                                       literal = Literal{
                                                         integer = IntegerValue{
-                                                          `int32` = 0:int32}}}}},
+                                                          int32 = 0:int32}}}}},
                                                 argument = Term{
                                                   variable = Name{"hydra.core.lib.maps.empty"}}}},
                                             argument = Term{variable = Name{"input"}}}},
                                         typeScheme = none},
                                       Binding{
                                         name = Name{"subst"},
-                                        `term` = Term{
+                                        term = Term{
                                           application = Application{
                                             function = Term{variable = Name{"hydra.core.lib.pairs.first"}},
                                             argument = Term{variable = Name{"result"}}}},
                                         typeScheme = none},
                                       Binding{
                                         name = Name{"body"},
-                                        `term` = Term{
+                                        term = Term{
                                           application = Application{
                                             function = Term{variable = Name{"hydra.core.lib.pairs.second"}},
                                             argument = Term{variable = Name{"result"}}}},
                                         typeScheme = none}],
                                     body = Term{
                                       pair = (Term{variable = Name{"subst"}}, Term{variable = Name{"body"}})}}}}}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
@@ -280,7 +280,7 @@ term testGroupForNestedLet =
                             codomain = Type{
                               pair = PairType{
                                 first = Type{
-                                  `map` = MapType{
+                                  map = MapType{
                                     keys = Type{
                                       literal = LiteralType{
                                         `string`}},
@@ -298,14 +298,14 @@ term testGroupForNestedLet =
         name = "Recursive let with pair return (case on Type)",
         description = none,
         subgroups = [],
-        `cases` = [
+        cases = [
           TestCaseWithMetadata{
             name = "#3",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ`_`.eithers.either
-                      (λe.concat2 "INFERENCE ERROR: " "failed")
-                      (λresult.typeScheme (second (first result)))
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
                       (inferTypeOf
                         testContext
                         testGraph
@@ -314,11 +314,11 @@ term testGroupForNestedLet =
                             parameter = Name{"typ"},
                             domain = none,
                             body = Term{
-                              `let` = Let{
+                              let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"go"},
-                                    `term` = Term{
+                                    term = Term{
                                       lambda = Lambda{
                                         parameter = Name{"depth"},
                                         domain = none,
@@ -333,11 +333,11 @@ term testGroupForNestedLet =
                                                 body = Term{
                                                   application = Application{
                                                     function = Term{
-                                                      `cases` = CaseStatement{
+                                                      cases = CaseStatement{
                                                         typeName = Name{"hydra.core.model.Type"},
                                                         default = given(Term{
                                                             pair = (Term{variable = Name{"subst"}}, Term{variable = Name{"t"}})}),
-                                                        `cases` = [
+                                                        cases = [
                                                           CaseAlternative{
                                                             name = Name{"forall"},
                                                             handler = Term{
@@ -363,7 +363,7 @@ term testGroupForNestedLet =
                                                                                 argument = Term{
                                                                                   literal = Literal{
                                                                                     integer = IntegerValue{
-                                                                                      `int32` = 1:int32}}}}}}},
+                                                                                      int32 = 1:int32}}}}}}},
                                                                         argument = Term{
                                                                           application = Application{
                                                                             function = Term{
@@ -375,13 +375,13 @@ term testGroupForNestedLet =
                                                                                     argument = Term{
                                                                                       application = Application{
                                                                                         function = Term{
-                                                                                          `project` = Projection{
+                                                                                          project = Projection{
                                                                                             typeName = Name{"hydra.core.model.ForallType"},
                                                                                             fieldName = Name{"parameter"}}},
                                                                                         argument = Term{
                                                                                           variable = Name{"ft"}}}}}},
                                                                                 argument = Term{
-                                                                                  `wrap` = WrappedTerm{
+                                                                                  wrap = WrappedTerm{
                                                                                     typeName = Name{"hydra.core.model.Name"},
                                                                                     body = Term{
                                                                                       application = Application{
@@ -391,7 +391,7 @@ term testGroupForNestedLet =
                                                                                               variable = Name{"hydra.core.lib.strings.concat2"}},
                                                                                             argument = Term{
                                                                                               literal = Literal{
-                                                                                                `string` = "_"}}}},
+                                                                                                string = "_"}}}},
                                                                                         argument = Term{
                                                                                           application = Application{
                                                                                             function = Term{
@@ -403,7 +403,7 @@ term testGroupForNestedLet =
                                                                     argument = Term{
                                                                       application = Application{
                                                                         function = Term{
-                                                                          `project` = Projection{
+                                                                          project = Projection{
                                                                             typeName = Name{"hydra.core.model.ForallType"},
                                                                             fieldName = Name{"body"}}},
                                                                         argument = Term{
@@ -412,11 +412,11 @@ term testGroupForNestedLet =
                                                       variable = Name{"t"}}}}}}}}}},
                                     typeScheme = none}],
                                 body = Term{
-                                  `let` = Let{
+                                  let = Let{
                                     bindings = [
                                       Binding{
                                         name = Name{"result"},
-                                        `term` = Term{
+                                        term = Term{
                                           application = Application{
                                             function = Term{
                                               application = Application{
@@ -427,7 +427,7 @@ term testGroupForNestedLet =
                                                     argument = Term{
                                                       literal = Literal{
                                                         integer = IntegerValue{
-                                                          `int32` = 0:int32}}}}},
+                                                          int32 = 0:int32}}}}},
                                                 argument = Term{
                                                   variable = Name{"hydra.core.lib.maps.empty"}}}},
                                             argument = Term{variable = Name{"typ"}}}},
@@ -442,7 +442,7 @@ term testGroupForNestedLet =
                                             application = Application{
                                               function = Term{variable = Name{"hydra.core.lib.pairs.second"}},
                                               argument = Term{variable = Name{"result"}}}})}}}}}}}),
-                expected = λ`_`.typeScheme
+                expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
@@ -452,7 +452,7 @@ term testGroupForNestedLet =
                             codomain = Type{
                               pair = PairType{
                                 first = Type{
-                                  `map` = MapType{
+                                  map = MapType{
                                     keys = Type{
                                       variable = Name{"hydra.core.model.Name"}},
                                     values = Type{
@@ -463,4 +463,4 @@ term testGroupForNestedLet =
             description = none,
             tags = [],
             provisions = []}]}],
-    `cases` = []}
+    cases = []}

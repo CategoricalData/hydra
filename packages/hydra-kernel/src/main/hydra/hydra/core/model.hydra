@@ -44,7 +44,7 @@ type Binding = record{
   name: Name,
 
   ## The term to which the variable is bound
-  `term`: Term,
+  term: Term,
 
   ## The optional type scheme of the bound term
   typeScheme: optional<TypeScheme>}
@@ -68,16 +68,16 @@ type CaseStatement = record{
   default: optional<Term>,
 
   ## A list of case alternatives, one per union variant being handled
-  `cases`: list<CaseAlternative>}
+  cases: list<CaseAlternative>}
 
 ## A type which provides a choice between a 'left' type and a 'right' type
 type EitherType = record{
 
   ## The 'left' alternative
-  `left`: Type,
+  left: Type,
 
   ## The 'right' alternative
-  `right`: Type}
+  right: Type}
 
 ## A name/term pair
 type Field = record{
@@ -86,7 +86,7 @@ type Field = record{
   name: Name,
 
   ## The value of the field
-  `term`: Term}
+  term: Term}
 
 ## A name/type pair
 type FieldType = record{
@@ -95,25 +95,25 @@ type FieldType = record{
   name: Name,
 
   ## The type of the field
-  `type`: Type}
+  type: Type}
 
 ## A floating-point type
 type FloatType = union{
 
   ## A 32-bit floating-point type
-  `float32`: unit,
+  float32: unit,
 
   ## A 64-bit floating-point type
-  `float64`: unit}
+  float64: unit}
 
 ## A floating-point literal value
 type FloatValue = union{
 
   ## A 32-bit floating-point value
-  `float32`: float32,
+  float32: float32,
 
   ## A 64-bit floating-point value
-  `float64`: float64}
+  float64: float64}
 
 ## A universally quantified type; the System F equivalent of a type scheme, and the type-level equivalent of a lambda term.
 type ForallType = record{
@@ -146,61 +146,61 @@ type Injection = record{
 type IntegerType = union{
 
   ## An arbitrary-precision integer type
-  `bigint`: unit,
+  bigint: unit,
 
   ## An 8-bit signed integer type
-  `int8`: unit,
+  int8: unit,
 
   ## A 16-bit signed integer type
-  `int16`: unit,
+  int16: unit,
 
   ## A 32-bit signed integer type
-  `int32`: unit,
+  int32: unit,
 
   ## A 64-bit signed integer type
-  `int64`: unit,
+  int64: unit,
 
   ## An 8-bit unsigned integer type
-  `uint8`: unit,
+  uint8: unit,
 
   ## A 16-bit unsigned integer type
-  `uint16`: unit,
+  uint16: unit,
 
   ## A 32-bit unsigned integer type
-  `uint32`: unit,
+  uint32: unit,
 
   ## A 64-bit unsigned integer type
-  `uint64`: unit}
+  uint64: unit}
 
 ## An integer literal value
 type IntegerValue = union{
 
   ## An arbitrary-precision integer value
-  `bigint`: bigint,
+  bigint: bigint,
 
   ## An 8-bit signed integer value
-  `int8`: int8,
+  int8: int8,
 
   ## A 16-bit signed integer value (short value)
-  `int16`: int16,
+  int16: int16,
 
   ## A 32-bit signed integer value (int value)
-  `int32`: int32,
+  int32: int32,
 
   ## A 64-bit signed integer value (long value)
-  `int64`: int64,
+  int64: int64,
 
   ## An 8-bit unsigned integer value (byte)
-  `uint8`: uint8,
+  uint8: uint8,
 
   ## A 16-bit unsigned integer value
-  `uint16`: uint16,
+  uint16: uint16,
 
   ## A 32-bit unsigned integer value (unsigned int)
-  `uint32`: uint32,
+  uint32: uint32,
 
   ## A 64-bit unsigned integer value (unsigned long)
-  `uint64`: uint64}
+  uint64: uint64}
 
 ## A function abstraction (lambda)
 type Lambda = record{
@@ -227,13 +227,13 @@ type Let = record{
 type Literal = union{
 
   ## A binary literal
-  `binary`: binary,
+  binary: binary,
 
   ## A boolean literal
-  `boolean`: boolean,
+  boolean: boolean,
 
   ## An arbitrary-precision decimal literal
-  `decimal`: decimal,
+  decimal: decimal,
 
   ## A floating-point literal
   float: FloatValue,
@@ -242,19 +242,19 @@ type Literal = union{
   integer: IntegerValue,
 
   ## A string literal
-  `string`: string}
+  string: string}
 
 ## Any of a fixed set of literal types, also called atomic types, base types, primitive types, or type constants
 type LiteralType = union{
 
   ## The type of a binary (byte string) value
-  `binary`: unit,
+  binary: unit,
 
   ## The type of a boolean (true/false) value
-  `boolean`: unit,
+  boolean: unit,
 
   ## The type of an arbitrary-precision decimal value
-  `decimal`: unit,
+  decimal: unit,
 
   ## The type of a floating-point value
   float: FloatType,
@@ -263,7 +263,7 @@ type LiteralType = union{
   integer: IntegerType,
 
   ## The type of a string value
-  `string`: unit}
+  string: unit}
 
 ## A map type
 type MapType = record{
@@ -314,43 +314,43 @@ type Term = union{
   application: Application,
 
   ## A union elimination; a case statement
-  `cases`: CaseStatement,
+  cases: CaseStatement,
 
   ## An either value
-  `either`: either<Term, Term>,
+  either: either<Term, Term>,
 
   ## An injection; an instance of a union type
-  `inject`: Injection,
+  inject: Injection,
 
   ## A function abstraction (lambda)
   lambda: Lambda,
 
   ## A 'let' term, which binds variables to terms
-  `let`: Let,
+  let: Let,
 
   ## A list
-  `list`: list<Term>,
+  list: list<Term>,
 
   ## A literal value
   literal: Literal,
 
   ## A map of keys to values
-  `map`: map<Term, Term>,
+  map: map<Term, Term>,
 
   ## An optional value
-  `optional`: optional<Term>,
+  optional: optional<Term>,
 
   ## A pair (2-tuple)
   pair: (Term, Term),
 
   ## A record elimination; a projection
-  `project`: Projection,
+  project: Projection,
 
   ## A record term
-  `record`: Record,
+  record: Record,
 
   ## A set of values
-  `set`: set<Term>,
+  set: set<Term>,
 
   ## A System F type application term
   typeApplication: TypeApplicationTerm,
@@ -359,16 +359,16 @@ type Term = union{
   typeLambda: TypeLambda,
 
   ## A unit value; a term with no value
-  `unit`: unit,
+  unit: unit,
 
   ## An unwrap elimination; the inverse of a wrap. Given the name of a wrapper type, unwraps an instance of that type to its underlying body value.
-  `unwrap`: Name,
+  unwrap: Name,
 
   ## A variable reference
   variable: Name,
 
   ## A wrapped term; an instance of a wrapper type (newtype)
-  `wrap`: WrappedTerm}
+  wrap: WrappedTerm}
 
 ## A data type
 type Type = union{
@@ -380,52 +380,52 @@ type Type = union{
   application: ApplicationType,
 
   ## An effectful computation which, when interpreted by a host application, may perform host interactions and produce a value of the given type
-  `effect`: Type,
+  effect: Type,
 
   ## An either (sum) type
-  `either`: EitherType,
+  either: EitherType,
 
   ## A universally quantified (polymorphic) type
-  `forall`: ForallType,
+  forall: ForallType,
 
   ## A function type
   function: FunctionType,
 
   ## A list type
-  `list`: Type,
+  list: Type,
 
   ## A literal type
   literal: LiteralType,
 
   ## A map type
-  `map`: MapType,
+  map: MapType,
 
   ## An optional type
-  `optional`: Type,
+  optional: Type,
 
   ## A pair (2-tuple) type
   pair: PairType,
 
   ## A record type
-  `record`: list<FieldType>,
+  record: list<FieldType>,
 
   ## A set type
-  `set`: Type,
+  set: Type,
 
   ## A union type with field names
-  `union`: list<FieldType>,
+  union: list<FieldType>,
 
   ## The unit type — the nullary conjunction; one inhabitant. Dual to `void`.
-  `unit`: unit,
+  unit: unit,
 
   ## A type variable
   variable: Name,
 
   ## The void (uninhabited, or bottom) type — the nullary disjunction; zero inhabitants. Dual to `unit`.
-  `void`: unit,
+  void: unit,
 
   ## A wrapped type (newtype). There is no corresponding `unwrap` variant at the type level: wrap is the introduction form, and a wrapper type's underlying body type is given by the `wrap` variant's argument.
-  `wrap`: Type}
+  wrap: Type}
 
 ## A term applied to a type; a type application.
 type TypeApplicationTerm = record{
@@ -434,7 +434,7 @@ type TypeApplicationTerm = record{
   body: Term,
 
   ## The type argument
-  `type`: Type}
+  type: Type}
 
 ## A type class constraint on a type variable. Currently has only one variant, but designed to be forward-compatible with multi-parameter type classes and constraints on type expressions.
 type TypeClassConstraint = union{
