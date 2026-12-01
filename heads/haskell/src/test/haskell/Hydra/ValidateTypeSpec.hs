@@ -9,6 +9,7 @@ module Hydra.ValidateTypeSpec where
 import Hydra.Core.Model
 import Hydra.Core.Error.Model
 import Hydra.Core.Validation
+import Hydra.Core.Lexical (emptyGraph)
 import qualified Hydra.Core.Validate.Model as ValidateCore
 
 import qualified Data.Map as M
@@ -58,7 +59,18 @@ spec = do
       firstError (TypeMap (MapType (TypeVariable plainRecord) string)) `H.shouldBe` Nothing
     H.it "rejects a nominal key whose definition contains a function" $
       firstError (TypeMap (MapType (TypeVariable recordWithFunction) string)) `H.shouldSatisfy` isMapKeyError
+  H.describe "schema-level type annotations (#715)" $ do
+    H.it "accepts an annotation term with no variables" $
+      annotationErrors (annotated (TermLiteral (LiteralString "doc"))) `H.shouldBe` []
+    H.it "rejects an unbound variable in an annotation term" $
+      annotationErrors (annotated (TermVariable (Name "unbound"))) `H.shouldSatisfy` (not . null)
+    H.it "rejects an unbound variable in an annotation nested in a field type" $
+      annotationErrors (TypeRecord [FieldType (Name "f") (annotated (TermVariable (Name "unbound")))])
+        `H.shouldSatisfy` (not . null)
   where
+    annotated ann = TypeAnnotated (AnnotatedType string ann)
+    annotationErrors typ = validationResultErrors $
+      ValidateCore.typeAnnotations ValidateCore.kernelDefaultCoreProfile False emptyGraph typ
     string = TypeLiteral LiteralTypeString
     plainRecord = Name "test.PlainRecord"
     recordWithFunction = Name "test.RecordWithFunction"

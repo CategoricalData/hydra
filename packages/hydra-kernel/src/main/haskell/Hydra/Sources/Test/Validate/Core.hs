@@ -41,6 +41,7 @@ module_ = Module {
       Phantoms.toDefinition emptyLetBindingsTests,
       Phantoms.toDefinition identityApplicationTests,
       Phantoms.toDefinition profileBehaviourTests,
+      Phantoms.toDefinition typeAnnotationEnvironmentTests,
       Phantoms.toDefinition unknownPrimitiveTests,
       Phantoms.toDefinition untypedTermVariableTests,
       Phantoms.toDefinition variableShadowingTests]
@@ -219,6 +220,7 @@ allTests = define "allTests" $
   Phantoms.doc "Test cases for core term and type validation" $
   supergroup "validate.core" [
     annotationTests,
+    typeAnnotationEnvironmentTests,
     duplicateBindingsTests,
     duplicateFieldsTests,
     emptyLetBindingsTests,
@@ -570,6 +572,47 @@ caseTerm tname mdflt alts = TypedTerm $ TermCases $ CaseStatement
 -- | Coerce a phantom-typed term to TypedTerm Term
 toTermTerm :: TypedTerm a -> TypedTerm Term
 toTermTerm (TypedTerm t) = TypedTerm t
+
+-- ============================================================================
+-- Annotation terms on types inherit the environment of the enclosing term (#715)
+-- ============================================================================
+
+-- | An int32 type whose annotation map binds the key "k" to the given term
+typeAnnotatedWith :: TypedTerm Term -> TypedTerm Type
+typeAnnotatedWith v = T.annot (Phantoms.map (M.fromList [(nm "k", v)])) T.int32
+
+undefinedVarErr :: String -> TypedTerm (Maybe InvalidTermError)
+undefinedVarErr name = justError $
+  Phantoms.inject _InvalidTermError _InvalidTermError_undefinedTermVariable $
+    Phantoms.record _UndefinedTermVariableError [
+      unName _UndefinedTermVariableError_location Phantoms.>: emptyPath,
+      unName _UndefinedTermVariableError_name Phantoms.>: nm name]
+
+typeAnnotationEnvironmentTests :: TypedTermDefinition TestGroup
+typeAnnotationEnvironmentTests = define "typeAnnotationEnvironmentTests" $
+  subgroup "type annotation environment" [
+    untypedCase "type annotation referring to an enclosing lambda variable is valid"
+      (lambda "y" (lambdaTyped "x" (typeAnnotatedWith (var "y")) (var "x")))
+      noError,
+    untypedCase "type annotation referring to an unbound variable"
+      (lambdaTyped "x" (typeAnnotatedWith (var "unbound")) (lambda "z" (var "z")))
+      (undefinedVarErr "unbound"),
+    -- The environment of a type's annotation is the one enclosing the node that carries the type: the node's own
+    -- binders (a lambda's parameter, a let's bindings) are not in scope there.
+    untypedCase "the lambda's own parameter is not in scope in its domain annotation"
+      (lambdaTyped "x" (typeAnnotatedWith (var "x")) (var "x"))
+      (undefinedVarErr "x"),
+    untypedCase "a let binding's own name is not in scope in its type scheme annotation"
+      (letsTyped [("a", int32 1, T.mono (typeAnnotatedWith (var "a")))] (var "a"))
+      (undefinedVarErr "a"),
+    untypedCase "a type scheme annotation referring to an enclosing lambda variable is valid"
+      (lambda "y" (letsTyped [("a", int32 1, T.mono (typeAnnotatedWith (var "y")))] (var "a")))
+      noError,
+    untypedCase "nested annotation terms are validated at every depth"
+      (lambda "y" (lambdaTyped "x"
+        (typeAnnotatedWith (lambdaTyped "w" (typeAnnotatedWith (var "y")) (var "w")))
+        (var "x")))
+      noError]
 
 unknownPrimitiveTests :: TypedTermDefinition TestGroup
 unknownPrimitiveTests = define "unknownPrimitiveTests" $
