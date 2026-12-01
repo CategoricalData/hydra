@@ -86,7 +86,7 @@ bigintToIntegerValue = define "bigintToIntegerValue" $
 integerValueToBigint :: TypedTermDefinition (IntegerValue -> Integer)
 integerValueToBigint = define "integerValueToBigint" $
   doc "Convert an integer value of any precision to a bigint" $
-  cases _IntegerValue
+  "iv" ~> match _IntegerValue (var "iv")
     Nothing [
     _IntegerValue_bigint>>: "bi" ~> var "bi",
     _IntegerValue_int8>>: "i8" ~> Literals.int8ToBigint $ var "i8",

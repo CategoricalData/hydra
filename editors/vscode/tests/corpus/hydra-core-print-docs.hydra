@@ -10,13 +10,13 @@ import hydra.core.parse.docs
 
 ## Render a DefinitionReference as its fully-qualified name
 term definitionReference =
-  cases(DefinitionReference){primitive n = Name[] n, term n = Name[] n, type n = Name[] n}
+  λref. case DefinitionReference ref {primitive n = Name[] n, term n = Name[] n, type n = Name[] n}
 
 ## Render a single DocSegment back to its source string form
 term docSegment = λseg. docSegmentWith entityReference seg
 
 ## Render a single DocSegment using a custom {@type hydra.core.packaging.EntityReference} renderer
-term docSegmentWith = λrender. cases(DocSegment){ref r = render r, text s = s}
+term docSegmentWith = λrender, seg. case DocSegment seg {ref r = render r, text s = s}
 
 ## Render a list of DocSegments back to a plain documentation string
 term docSegments = λsegs. strings.concat (`map` docSegment segs)
@@ -26,14 +26,14 @@ term docSegmentsWith = λrender, segs. strings.concat (`map` (docSegmentWith ren
 
 ## Render a {@type hydra.core.packaging.EntityReference} as its doc-escape tag string (without the surrounding braces)
 term entityReference =
-  cases(EntityReference){
-    definition d = strings.concat2
-        (case DefinitionReference d {primitive _ = "primitive", term _ = "term", type _ = "type"})
-        (strings.concat2 " " (definitionReference d)),
-    module m = strings.concat2 "module " (ModuleName[] m),
-    package p = strings.concat2 "package " (PackageName[] p),
-    termExpr s = strings.concat2 "term-expr " s,
-    typeExpr s = strings.concat2 "type-expr " s}
+  λref. case EntityReference ref {
+      definition d = strings.concat2
+          (case DefinitionReference d {primitive _ = "primitive", term _ = "term", type _ = "type"})
+          (strings.concat2 " " (definitionReference d)),
+      module m = strings.concat2 "module " (ModuleName[] m),
+      package p = strings.concat2 "package " (PackageName[] p),
+      termExpr s = strings.concat2 "term-expr " s,
+      typeExpr s = strings.concat2 "type-expr " s}
 
 ## Parse a documentation string and re-render it, converting doc-escape tags through their canonical form
 term renderDocString = λs. renderDocStringWith entityReference s

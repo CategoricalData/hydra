@@ -121,7 +121,7 @@ _DefinitionReference_type = Name "type"
 definitionReference :: TypedTermDefinition (Term -> String)
 definitionReference = define "definitionReference" $
   doc "Render a DefinitionReference as its fully-qualified name" $
-  cases _DefinitionReference Nothing [
+  "ref" ~> match _DefinitionReference (var "ref") Nothing [
     _DefinitionReference_primitive>>: lambda "n" $ Core.unName (var "n"),
     _DefinitionReference_term>>:      lambda "n" $ Core.unName (var "n"),
     _DefinitionReference_type>>:      lambda "n" $ Core.unName (var "n")]
@@ -135,7 +135,7 @@ docSegmentWith :: TypedTermDefinition ((Term -> String) -> Term -> String)
 docSegmentWith = define "docSegmentWith" $
   doc "Render a single DocSegment using a custom {@type hydra.core.packaging.EntityReference} renderer" $
   lambda "render" $
-  cases _DocSegment Nothing [
+  "seg" ~> match _DocSegment (var "seg") Nothing [
     _DocSegment_ref>>:  lambda "r" $ var "render" @@ var "r",
     _DocSegment_text>>: lambda "s" $ var "s"]
 
@@ -153,7 +153,7 @@ docSegmentsWith = define "docSegmentsWith" $
 entityReference :: TypedTermDefinition (Term -> String)
 entityReference = define "entityReference" $
   doc "Render a {@type hydra.core.packaging.EntityReference} as its doc-escape tag string (without the surrounding braces)" $
-  cases _EntityReference Nothing [
+  "ref" ~> match _EntityReference (var "ref") Nothing [
     _EntityReference_definition>>: lambda "d" $ Strings.concat2
       (cases _DefinitionReference Nothing [
         _DefinitionReference_primitive>>: constant (string "primitive"),

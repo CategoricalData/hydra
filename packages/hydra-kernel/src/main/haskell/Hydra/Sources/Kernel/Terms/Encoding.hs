@@ -310,7 +310,7 @@ encodeLiteralType = define "encodeLiteralType" $
   -- The literal encoder's input is the native literal value; its domain is the
   -- corresponding literal type (e.g. binary -> literal<binary>, string -> literal<string>,
   -- integer<intType> -> literal<integer<intType>>). (#476)
-  cases _LiteralType (Just identityEncoder) [
+  "lt" ~> match _LiteralType (var "lt") (Just identityEncoder) [
     _LiteralType_binary>>: constant $
       litLam (Core.literalTypeBinary) $ \x -> termLiteral $ DeepCore.injection _Literal (DeepCore.field _Literal_binary x),
     _LiteralType_boolean>>: constant $
@@ -495,7 +495,7 @@ encodeSetType = define "encodeSetType" $
 encodeType :: TypedTermDefinition (Type -> Term)
 encodeType = define "encodeType" $
   doc "Generate an encoder term for a Type" $
-  cases _Type (Just identityEncoder) [
+  "typ" ~> match _Type (var "typ") (Just identityEncoder) [
     _Type_annotated>>: "at" ~>
       encodeType @@ Core.annotatedTypeBody (var "at"),
     -- See decodeType's _Type_application case (#740) for why the function side needs an
@@ -990,7 +990,7 @@ isEncodableBinding = define "isEncodableBinding" $
 isUnitType_ :: TypedTermDefinition (Type -> Bool)
 isUnitType_ = define "isUnitType" $
   doc "Check whether a type is the unit type" $
-  cases _Type (Just $ false) [
+  "typ" ~> match _Type (var "typ") (Just $ false) [
     _Type_unit>>: constant true]
 
 -- | Encode an integer value based on its integer type

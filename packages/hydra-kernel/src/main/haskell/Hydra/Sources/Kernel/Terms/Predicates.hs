@@ -321,12 +321,12 @@ isType = define "isType" $
 isUnitTerm :: TypedTermDefinition (Term -> Bool)
 isUnitTerm = define "isUnitTerm" $
   doc "Check whether a term is the unit term" $
-  cases _Term (Just false) [_Term_unit>>: constant true]
+  "t" ~> match _Term (var "t") (Just false) [_Term_unit>>: constant true]
 
 isUnitType :: TypedTermDefinition (Type -> Bool)
 isUnitType = define "isUnitType" $
   doc "Check whether a type is the unit type" $
-  cases _Type (Just false) [_Type_unit>>: constant true]
+  "typ" ~> match _Type (var "typ") (Just false) [_Type_unit>>: constant true]
 
 typeDependencies :: TypedTermDefinition (InferenceContext -> Graph -> Bool -> (Type -> Type) -> Name -> Either Error (M.Map Name Type))
 typeDependencies = define "typeDependencies" $

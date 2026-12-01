@@ -109,13 +109,13 @@ define label = definitionInModule module_ ("decode" <> label)
 decodeArray :: TypedTermDefinition ((Value -> Either String a) -> Value -> Either String [a])
 decodeArray  = define "Array" $
   doc "Decode a JSON array using a decoder for elements" $
-  lambda "decodeElem" $ cases _Value (Just $ left (string "expected an array")) [
+  lambda "decodeElem" $ "v" ~> match _Value (var "v") (Just $ left (string "expected an array")) [
     _Value_array>>: lambda "a" $ Eithers.mapList (var "decodeElem") $ var "a"]
 
 decodeBoolean :: TypedTermDefinition (Value -> Either String Bool)
 decodeBoolean  = define "Boolean" $
   doc "Decode a JSON boolean value" $
-  cases _Value (Just $ left (string "expected a boolean")) [
+  "v" ~> match _Value (var "v") (Just $ left (string "expected a boolean")) [
     _Value_boolean>>: lambda "b" $ right $ var "b"]
 
 decodeField :: TypedTermDefinition ((Value -> Either String a) -> String -> (M.Map String Value) -> Either String a)
@@ -138,7 +138,7 @@ decodeNumber  = define "Number" $
 decodeObject :: TypedTermDefinition (Value -> Either String (M.Map String Value))
 decodeObject  = define "Object" $
   doc "Decode a JSON object value to a name-keyed map. Field order is not preserved; decoding looks fields up by name." $
-  cases _Value (Just $ left (string "expected an object")) [
+  "v" ~> match _Value (var "v") (Just $ left (string "expected an object")) [
     _Value_object>>: lambda "o" $ right $ (Maps.fromList (var "o") :: TypedTerm (M.Map String Value))]
 
 decodeOptionalField :: TypedTermDefinition ((Value -> Either String a) -> String -> (M.Map String Value) -> Either String (Maybe a))
@@ -153,5 +153,5 @@ decodeOptionalField  = define "OptionalField" $
 decodeString :: TypedTermDefinition (Value -> Either String String)
 decodeString  = define "String" $
   doc "Decode a JSON string value" $
-  cases _Value (Just $ left (string "expected a string")) [
+  "v" ~> match _Value (var "v") (Just $ left (string "expected a string")) [
     _Value_string>>: lambda "s" $ right $ var "s"]

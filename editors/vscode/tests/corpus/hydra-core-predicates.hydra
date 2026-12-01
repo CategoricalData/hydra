@@ -170,10 +170,10 @@ term isType =
       _ = false}
 
 ## Check whether a term is the unit term
-term isUnitTerm = cases(Term){unit _ = true, _ = false}
+term isUnitTerm = λt. case Term t {unit _ = true, _ = false}
 
 ## Check whether a type is the unit type
-term isUnitType = cases(Type){unit _ = true, _ = false}
+term isUnitType = λtyp. case Type typ {unit _ = true, _ = false}
 
 ## Get all type dependencies for a given type name (Either version)
 term typeDependencies =

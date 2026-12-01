@@ -1127,134 +1127,130 @@ term rewriteTypeM =
 
 ## Find the children of a given term
 term subterms =
-  cases(Term){
-    annotated at = [AnnotatedTerm[body] at],
-    application p = [Application[function] p, Application[argument] p],
-    cases cs = lists.concat2
-        (optionals.match (CaseStatement[default] cs) [] (λt. [t]))
-        (lists.map CaseAlternative[handler] (CaseStatement[cases] cs)),
-    either e = eithers.either (λl. [l]) (λr. [r]) e,
-    lambda l = [Lambda[body] l],
-    let lt = lists.cons (Let[body] lt) (lists.map Binding[term] (Let[bindings] lt)),
-    list l = l,
-    literal _ = [],
-    map m = lists.concat (lists.map (λp. [first p, second p]) (maps.toList m)),
-    optional m = optionals.match m [] (λt. [t]),
-    pair p = [first p, second p],
-    project _ = [],
-    record rt = lists.map Field[term] (Record[fields] rt),
-    set l = sets.toList l,
-    typeApplication ta = [TypeApplicationTerm[body] ta],
-    typeLambda ta = [TypeLambda[body] ta],
-    inject ut = [Field[term] (Injection[field] ut)],
-    unit _ = [],
-    unwrap _ = [],
-    variable _ = [],
-    wrap n = [WrappedTerm[body] n]}
+  λt0. case Term t0 {
+      annotated at = [AnnotatedTerm[body] at],
+      application p = [Application[function] p, Application[argument] p],
+      cases cs = lists.concat2
+          (optionals.match (CaseStatement[default] cs) [] (λt. [t]))
+          (lists.map CaseAlternative[handler] (CaseStatement[cases] cs)),
+      either e = eithers.either (λl. [l]) (λr. [r]) e,
+      lambda l = [Lambda[body] l],
+      let lt = lists.cons (Let[body] lt) (lists.map Binding[term] (Let[bindings] lt)),
+      list l = l,
+      literal _ = [],
+      map m = lists.concat (lists.map (λp. [first p, second p]) (maps.toList m)),
+      optional m = optionals.match m [] (λt. [t]),
+      pair p = [first p, second p],
+      project _ = [],
+      record rt = lists.map Field[term] (Record[fields] rt),
+      set l = sets.toList l,
+      typeApplication ta = [TypeApplicationTerm[body] ta],
+      typeLambda ta = [TypeLambda[body] ta],
+      inject ut = [Field[term] (Injection[field] ut)],
+      unit _ = [],
+      unwrap _ = [],
+      variable _ = [],
+      wrap n = [WrappedTerm[body] n]}
 
 ## Find the children of a given term
 term subtermsWithSteps =
-  cases(Term){
-    annotated at = [(SubtermStep{annotatedBody}, AnnotatedTerm[body] at)],
-    application p = [
-      (SubtermStep{applicationFunction}, Application[function] p),
-      (SubtermStep{applicationArgument}, Application[argument] p)],
-    cases cs = lists.concat2
-        (optionals.match (CaseStatement[default] cs) [] (λt. [(SubtermStep{casesDefault}, t)]))
-        (lists.map
-          (λf. (SubtermStep{casesCase = CaseAlternative[name] f}, CaseAlternative[handler] f))
-          (CaseStatement[cases] cs)),
-    either e = eithers.either (λl. [(SubtermStep{eitherLeft}, l)]) (λr. [(SubtermStep{eitherRight}, r)]) e,
-    lambda l = [(SubtermStep{lambdaBody}, Lambda[body] l)],
-    let lt = lists.cons
-        (SubtermStep{letBody}, Let[body] lt)
-        (lists.map
-          (λb. (SubtermStep{letBinding = Binding[name] b}, Binding[term] b))
-          (Let[bindings] lt)),
-    list l = lists.map
-        (λip. (SubtermStep{listElement = first ip}, second ip))
-        (lists.reverse
-          (second
-            (lists.foldl
-              (λr, el. let idx := first r in (add idx 1:int32, lists.cons (idx, el) (second r)))
-              (0:int32, [])
-              l))),
-    literal _ = [],
-    map m = lists.map
-        (λip. (SubtermStep{mapEntry = first ip}, Term{pair = (first (second ip), second (second ip))}))
-        (lists.reverse
-          (second
-            (lists.foldl
-              (λr, el. let idx := first r in (add idx 1:int32, lists.cons (idx, el) (second r)))
-              (0:int32, [])
-              (maps.toList m)))),
-    optional m = optionals.match m [] (λt. [(SubtermStep{optionalGiven}, t)]),
-    pair p = [(SubtermStep{pairFirst}, first p), (SubtermStep{pairSecond}, second p)],
-    project _ = [],
-    record rt = lists.map
-        (λf. (SubtermStep{recordField = Field[name] f}, Field[term] f))
-        (Record[fields] rt),
-    set s = lists.map
-        (λip. (SubtermStep{setElement = first ip}, second ip))
-        (lists.reverse
-          (second
-            (lists.foldl
-              (λr, el. let idx := first r in (add idx 1:int32, lists.cons (idx, el) (second r)))
-              (0:int32, [])
-              (sets.toList s)))),
-    typeApplication ta = [(SubtermStep{typeApplicationBody}, TypeApplicationTerm[body] ta)],
-    typeLambda ta = [(SubtermStep{typeLambdaBody}, TypeLambda[body] ta)],
-    inject ut = [(SubtermStep{injectField = Field[name] (Injection[field] ut)}, Field[term] (Injection[field] ut))],
-    unit _ = [],
-    unwrap _ = [],
-    variable _ = [],
-    wrap n = [(SubtermStep{wrapBody}, WrappedTerm[body] n)]}
+  λt0. case Term t0 {
+      annotated at = [(SubtermStep{annotatedBody}, AnnotatedTerm[body] at)],
+      application p = [
+        (SubtermStep{applicationFunction}, Application[function] p),
+        (SubtermStep{applicationArgument}, Application[argument] p)],
+      cases cs = lists.concat2
+          (optionals.match (CaseStatement[default] cs) [] (λt. [(SubtermStep{casesDefault}, t)]))
+          (lists.map
+            (λf. (SubtermStep{casesCase = CaseAlternative[name] f}, CaseAlternative[handler] f))
+            (CaseStatement[cases] cs)),
+      either e = eithers.either (λl. [(SubtermStep{eitherLeft}, l)]) (λr. [(SubtermStep{eitherRight}, r)]) e,
+      lambda l = [(SubtermStep{lambdaBody}, Lambda[body] l)],
+      let lt = lists.cons
+          (SubtermStep{letBody}, Let[body] lt)
+          (lists.map (λb. (SubtermStep{letBinding = Binding[name] b}, Binding[term] b)) (Let[bindings] lt)),
+      list l = lists.map
+          (λip. (SubtermStep{listElement = first ip}, second ip))
+          (lists.reverse
+            (second
+              (lists.foldl
+                (λr, el. let idx := first r in (add idx 1:int32, lists.cons (idx, el) (second r)))
+                (0:int32, [])
+                l))),
+      literal _ = [],
+      map m = lists.map
+          (λip. (SubtermStep{mapEntry = first ip}, Term{pair = (first (second ip), second (second ip))}))
+          (lists.reverse
+            (second
+              (lists.foldl
+                (λr, el. let idx := first r in (add idx 1:int32, lists.cons (idx, el) (second r)))
+                (0:int32, [])
+                (maps.toList m)))),
+      optional m = optionals.match m [] (λt. [(SubtermStep{optionalGiven}, t)]),
+      pair p = [(SubtermStep{pairFirst}, first p), (SubtermStep{pairSecond}, second p)],
+      project _ = [],
+      record rt = lists.map (λf. (SubtermStep{recordField = Field[name] f}, Field[term] f)) (Record[fields] rt),
+      set s = lists.map
+          (λip. (SubtermStep{setElement = first ip}, second ip))
+          (lists.reverse
+            (second
+              (lists.foldl
+                (λr, el. let idx := first r in (add idx 1:int32, lists.cons (idx, el) (second r)))
+                (0:int32, [])
+                (sets.toList s)))),
+      typeApplication ta = [(SubtermStep{typeApplicationBody}, TypeApplicationTerm[body] ta)],
+      typeLambda ta = [(SubtermStep{typeLambdaBody}, TypeLambda[body] ta)],
+      inject ut = [(SubtermStep{injectField = Field[name] (Injection[field] ut)}, Field[term] (Injection[field] ut))],
+      unit _ = [],
+      unwrap _ = [],
+      variable _ = [],
+      wrap n = [(SubtermStep{wrapBody}, WrappedTerm[body] n)]}
 
 ## Find the children of a given type expression
 term subtypes =
-  cases(Type){
-    annotated at = [AnnotatedType[body] at],
-    application at = [ApplicationType[function] at, ApplicationType[argument] at],
-    effect et = [et],
-    either et = [EitherType[left] et, EitherType[right] et],
-    pair pt = [PairType[first] pt, PairType[second] pt],
-    function ft = [FunctionType[domain] ft, FunctionType[codomain] ft],
-    forall lt = [ForallType[body] lt],
-    list lt = [lt],
-    literal _ = [],
-    map mt = [MapType[keys] mt, MapType[values] mt],
-    optional ot = [ot],
-    record rt = lists.map FieldType[type] rt,
-    set st = [st],
-    union rt = lists.map FieldType[type] rt,
-    unit _ = [],
-    variable _ = [],
-    void _ = [],
-    wrap nt = [nt]}
+  λtyp. case Type typ {
+      annotated at = [AnnotatedType[body] at],
+      application at = [ApplicationType[function] at, ApplicationType[argument] at],
+      effect et = [et],
+      either et = [EitherType[left] et, EitherType[right] et],
+      pair pt = [PairType[first] pt, PairType[second] pt],
+      function ft = [FunctionType[domain] ft, FunctionType[codomain] ft],
+      forall lt = [ForallType[body] lt],
+      list lt = [lt],
+      literal _ = [],
+      map mt = [MapType[keys] mt, MapType[values] mt],
+      optional ot = [ot],
+      record rt = lists.map FieldType[type] rt,
+      set st = [st],
+      union rt = lists.map FieldType[type] rt,
+      unit _ = [],
+      variable _ = [],
+      void _ = [],
+      wrap nt = [nt]}
 
 ## Find the children of a given type expression, each paired with the step by which it is reached
 term subtypesWithSteps =
-  cases(Type){
-    annotated at = [(SubtypeStep{annotatedBody}, AnnotatedType[body] at)],
-    application at = [
-      (SubtypeStep{applicationFunction}, ApplicationType[function] at),
-      (SubtypeStep{applicationArgument}, ApplicationType[argument] at)],
-    effect et = [(SubtypeStep{effectValue}, et)],
-    either et = [(SubtypeStep{eitherLeft}, EitherType[left] et), (SubtypeStep{eitherRight}, EitherType[right] et)],
-    forall lt = [(SubtypeStep{forallBody}, ForallType[body] lt)],
-    function ft = [(SubtypeStep{functionDomain}, FunctionType[domain] ft), (SubtypeStep{functionCodomain}, FunctionType[codomain] ft)],
-    list lt = [(SubtypeStep{listElement}, lt)],
-    literal _ = [],
-    map mt = [(SubtypeStep{mapKeys}, MapType[keys] mt), (SubtypeStep{mapValues}, MapType[values] mt)],
-    optional ot = [(SubtypeStep{optionalElement}, ot)],
-    pair pt = [(SubtypeStep{pairFirst}, PairType[first] pt), (SubtypeStep{pairSecond}, PairType[second] pt)],
-    record rt = lists.map (λf. (SubtypeStep{recordField = FieldType[name] f}, FieldType[type] f)) rt,
-    set st = [(SubtypeStep{setElement}, st)],
-    union rt = lists.map (λf. (SubtypeStep{unionField = FieldType[name] f}, FieldType[type] f)) rt,
-    unit _ = [],
-    variable _ = [],
-    void _ = [],
-    wrap nt = [(SubtypeStep{wrapBody}, nt)]}
+  λtyp. case Type typ {
+      annotated at = [(SubtypeStep{annotatedBody}, AnnotatedType[body] at)],
+      application at = [
+        (SubtypeStep{applicationFunction}, ApplicationType[function] at),
+        (SubtypeStep{applicationArgument}, ApplicationType[argument] at)],
+      effect et = [(SubtypeStep{effectValue}, et)],
+      either et = [(SubtypeStep{eitherLeft}, EitherType[left] et), (SubtypeStep{eitherRight}, EitherType[right] et)],
+      forall lt = [(SubtypeStep{forallBody}, ForallType[body] lt)],
+      function ft = [(SubtypeStep{functionDomain}, FunctionType[domain] ft), (SubtypeStep{functionCodomain}, FunctionType[codomain] ft)],
+      list lt = [(SubtypeStep{listElement}, lt)],
+      literal _ = [],
+      map mt = [(SubtypeStep{mapKeys}, MapType[keys] mt), (SubtypeStep{mapValues}, MapType[values] mt)],
+      optional ot = [(SubtypeStep{optionalElement}, ot)],
+      pair pt = [(SubtypeStep{pairFirst}, PairType[first] pt), (SubtypeStep{pairSecond}, PairType[second] pt)],
+      record rt = lists.map (λf. (SubtypeStep{recordField = FieldType[name] f}, FieldType[type] f)) rt,
+      set st = [(SubtypeStep{setElement}, st)],
+      union rt = lists.map (λf. (SubtypeStep{unionField = FieldType[name] f}, FieldType[type] f)) rt,
+      unit _ = [],
+      variable _ = [],
+      void _ = [],
+      wrap nt = [(SubtypeStep{wrapBody}, nt)]}
 
 ## Convert a wrapped (newtype) term to an equivalent single-field record term, for target languages without a newtype concept
 term wrapTermToRecord =

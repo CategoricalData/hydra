@@ -218,115 +218,121 @@
 #     ^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
 #                         ^ source.hydra
 #                          ^ source.hydra keyword.operator.equals.hydra
->  cases(IntegerValue){
+>  λiv. case IntegerValue iv {
 #^^ source.hydra
-#  ^^^^^ source.hydra keyword.control.hydra
-#       ^ source.hydra
-#        ^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                    ^^^ source.hydra
->    bigint bi = bi,
-#^^^^ source.hydra
-#    ^^^^^^ source.hydra variable.other.member.hydra
+#  ^ source.hydra storage.type.function.lambda.hydra
+#   ^^ source.hydra variable.parameter.hydra
+#     ^ source.hydra punctuation.separator.binder.hydra
+#      ^ source.hydra
+#       ^^^^ source.hydra keyword.control.hydra
+#           ^ source.hydra
+#            ^^^^^^^^^^^^ source.hydra entity.name.type.hydra
+#                        ^ source.hydra
+#                         ^^ source.hydra variable.other.hydra
+#                           ^^^ source.hydra
+>      bigint bi = bi,
+#^^^^^^ source.hydra
+#      ^^^^^^ source.hydra variable.other.member.hydra
+#            ^ source.hydra
+#             ^^ source.hydra variable.parameter.hydra
+#               ^ source.hydra
+#                ^ source.hydra keyword.operator.equals.hydra
+#                 ^ source.hydra
+#                  ^^ source.hydra variable.other.hydra
+#                    ^^ source.hydra
+>      int8 i8 = int8ToBigint i8,
+#^^^^^^ source.hydra
+#      ^^^^ source.hydra variable.other.member.hydra
 #          ^ source.hydra
 #           ^^ source.hydra variable.parameter.hydra
 #             ^ source.hydra
 #              ^ source.hydra keyword.operator.equals.hydra
 #               ^ source.hydra
-#                ^^ source.hydra variable.other.hydra
-#                  ^^ source.hydra
->    int8 i8 = int8ToBigint i8,
-#^^^^ source.hydra
-#    ^^^^ source.hydra variable.other.member.hydra
-#        ^ source.hydra
-#         ^^ source.hydra variable.parameter.hydra
+#                ^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                            ^ source.hydra
+#                             ^^ source.hydra variable.other.hydra
+#                               ^^ source.hydra
+>      int16 i16 = int16ToBigint i16,
+#^^^^^^ source.hydra
+#      ^^^^^ source.hydra variable.other.member.hydra
 #           ^ source.hydra
-#            ^ source.hydra keyword.operator.equals.hydra
-#             ^ source.hydra
-#              ^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                          ^ source.hydra
-#                           ^^ source.hydra variable.other.hydra
-#                             ^^ source.hydra
->    int16 i16 = int16ToBigint i16,
-#^^^^ source.hydra
-#    ^^^^^ source.hydra variable.other.member.hydra
-#         ^ source.hydra
-#          ^^^ source.hydra variable.parameter.hydra
-#             ^ source.hydra
-#              ^ source.hydra keyword.operator.equals.hydra
-#               ^ source.hydra
-#                ^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                             ^ source.hydra
-#                              ^^^ source.hydra variable.other.hydra
-#                                 ^^ source.hydra
->    int32 i32 = int32ToBigint i32,
-#^^^^ source.hydra
-#    ^^^^^ source.hydra variable.other.member.hydra
-#         ^ source.hydra
-#          ^^^ source.hydra variable.parameter.hydra
-#             ^ source.hydra
-#              ^ source.hydra keyword.operator.equals.hydra
-#               ^ source.hydra
-#                ^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                             ^ source.hydra
-#                              ^^^ source.hydra variable.other.hydra
-#                                 ^^ source.hydra
->    int64 i64 = int64ToBigint i64,
-#^^^^ source.hydra
-#    ^^^^^ source.hydra variable.other.member.hydra
-#         ^ source.hydra
-#          ^^^ source.hydra variable.parameter.hydra
-#             ^ source.hydra
-#              ^ source.hydra keyword.operator.equals.hydra
-#               ^ source.hydra
-#                ^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                             ^ source.hydra
-#                              ^^^ source.hydra variable.other.hydra
-#                                 ^^ source.hydra
->    uint8 ui8 = uint8ToBigint ui8,
-#^^^^ source.hydra
-#    ^^^^^ source.hydra variable.other.member.hydra
-#         ^ source.hydra
-#          ^^^ source.hydra variable.parameter.hydra
-#             ^ source.hydra
-#              ^ source.hydra keyword.operator.equals.hydra
-#               ^ source.hydra
-#                ^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                             ^ source.hydra
-#                              ^^^ source.hydra variable.other.hydra
-#                                 ^^ source.hydra
->    uint16 ui16 = uint16ToBigint ui16,
-#^^^^ source.hydra
-#    ^^^^^^ source.hydra variable.other.member.hydra
-#          ^ source.hydra
-#           ^^^^ source.hydra variable.parameter.hydra
+#            ^^^ source.hydra variable.parameter.hydra
 #               ^ source.hydra
 #                ^ source.hydra keyword.operator.equals.hydra
 #                 ^ source.hydra
-#                  ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                ^ source.hydra
-#                                 ^^^^ source.hydra variable.other.hydra
-#                                     ^^ source.hydra
->    uint32 ui32 = uint32ToBigint ui32,
-#^^^^ source.hydra
-#    ^^^^^^ source.hydra variable.other.member.hydra
-#          ^ source.hydra
-#           ^^^^ source.hydra variable.parameter.hydra
+#                  ^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                               ^ source.hydra
+#                                ^^^ source.hydra variable.other.hydra
+#                                   ^^ source.hydra
+>      int32 i32 = int32ToBigint i32,
+#^^^^^^ source.hydra
+#      ^^^^^ source.hydra variable.other.member.hydra
+#           ^ source.hydra
+#            ^^^ source.hydra variable.parameter.hydra
 #               ^ source.hydra
 #                ^ source.hydra keyword.operator.equals.hydra
 #                 ^ source.hydra
-#                  ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                ^ source.hydra
-#                                 ^^^^ source.hydra variable.other.hydra
-#                                     ^^ source.hydra
->    uint64 ui64 = uint64ToBigint ui64}
-#^^^^ source.hydra
-#    ^^^^^^ source.hydra variable.other.member.hydra
-#          ^ source.hydra
-#           ^^^^ source.hydra variable.parameter.hydra
+#                  ^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                               ^ source.hydra
+#                                ^^^ source.hydra variable.other.hydra
+#                                   ^^ source.hydra
+>      int64 i64 = int64ToBigint i64,
+#^^^^^^ source.hydra
+#      ^^^^^ source.hydra variable.other.member.hydra
+#           ^ source.hydra
+#            ^^^ source.hydra variable.parameter.hydra
 #               ^ source.hydra
 #                ^ source.hydra keyword.operator.equals.hydra
 #                 ^ source.hydra
-#                  ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                ^ source.hydra
-#                                 ^^^^ source.hydra variable.other.hydra
-#                                     ^^ source.hydra
+#                  ^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                               ^ source.hydra
+#                                ^^^ source.hydra variable.other.hydra
+#                                   ^^ source.hydra
+>      uint8 ui8 = uint8ToBigint ui8,
+#^^^^^^ source.hydra
+#      ^^^^^ source.hydra variable.other.member.hydra
+#           ^ source.hydra
+#            ^^^ source.hydra variable.parameter.hydra
+#               ^ source.hydra
+#                ^ source.hydra keyword.operator.equals.hydra
+#                 ^ source.hydra
+#                  ^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                               ^ source.hydra
+#                                ^^^ source.hydra variable.other.hydra
+#                                   ^^ source.hydra
+>      uint16 ui16 = uint16ToBigint ui16,
+#^^^^^^ source.hydra
+#      ^^^^^^ source.hydra variable.other.member.hydra
+#            ^ source.hydra
+#             ^^^^ source.hydra variable.parameter.hydra
+#                 ^ source.hydra
+#                  ^ source.hydra keyword.operator.equals.hydra
+#                   ^ source.hydra
+#                    ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                  ^ source.hydra
+#                                   ^^^^ source.hydra variable.other.hydra
+#                                       ^^ source.hydra
+>      uint32 ui32 = uint32ToBigint ui32,
+#^^^^^^ source.hydra
+#      ^^^^^^ source.hydra variable.other.member.hydra
+#            ^ source.hydra
+#             ^^^^ source.hydra variable.parameter.hydra
+#                 ^ source.hydra
+#                  ^ source.hydra keyword.operator.equals.hydra
+#                   ^ source.hydra
+#                    ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                  ^ source.hydra
+#                                   ^^^^ source.hydra variable.other.hydra
+#                                       ^^ source.hydra
+>      uint64 ui64 = uint64ToBigint ui64}
+#^^^^^^ source.hydra
+#      ^^^^^^ source.hydra variable.other.member.hydra
+#            ^ source.hydra
+#             ^^^^ source.hydra variable.parameter.hydra
+#                 ^ source.hydra
+#                  ^ source.hydra keyword.operator.equals.hydra
+#                   ^ source.hydra
+#                    ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                  ^ source.hydra
+#                                   ^^^^ source.hydra variable.other.hydra
+#                                       ^^ source.hydra

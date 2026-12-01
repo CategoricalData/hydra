@@ -193,112 +193,108 @@ term encodeListType =
 
 ## Generate an encoder for a literal type
 term encodeLiteralType =
-  cases(LiteralType){
-    binary _ = Term{
-      lambda = Lambda{
-        parameter = Name{"x"},
-        domain = given(Type{literal = LiteralType{`binary`}}),
-        body = Term{
-          inject = Injection{
-            typeName = Name{"hydra.core.model.Term"},
-            field = Field{
-              name = Name{"literal"},
-              term = Term{
-                inject = Injection{
-                  typeName = Name{"hydra.core.model.Literal"},
-                  field = Field{
-                    name = Name{"binary"},
-                    term = Term{
-                      variable = Name{"x"}}}}}}}}}},
-    boolean _ = Term{
-      lambda = Lambda{
-        parameter = Name{"x"},
-        domain = given(Type{literal = LiteralType{`boolean`}}),
-        body = Term{
-          inject = Injection{
-            typeName = Name{"hydra.core.model.Term"},
-            field = Field{
-              name = Name{"literal"},
-              term = Term{
-                inject = Injection{
-                  typeName = Name{"hydra.core.model.Literal"},
-                  field = Field{
-                    name = Name{"boolean"},
-                    term = Term{
-                      variable = Name{"x"}}}}}}}}}},
-    decimal _ = Term{
-      lambda = Lambda{
-        parameter = Name{"x"},
-        domain = given(Type{literal = LiteralType{`decimal`}}),
-        body = Term{
-          inject = Injection{
-            typeName = Name{"hydra.core.model.Term"},
-            field = Field{
-              name = Name{"literal"},
-              term = Term{
-                inject = Injection{
-                  typeName = Name{"hydra.core.model.Literal"},
-                  field = Field{
-                    name = Name{"decimal"},
-                    term = Term{
-                      variable = Name{"x"}}}}}}}}}},
-    string _ = Term{
-      lambda = Lambda{
-        parameter = Name{"x"},
-        domain = given(Type{literal = LiteralType{`string`}}),
-        body = Term{
-          inject = Injection{
-            typeName = Name{"hydra.core.model.Term"},
-            field = Field{
-              name = Name{"literal"},
-              term = Term{
-                inject = Injection{
-                  typeName = Name{"hydra.core.model.Literal"},
-                  field = Field{
-                    name = Name{"string"},
-                    term = Term{
-                      variable = Name{"x"}}}}}}}}}},
-    integer intType = Term{
-      lambda = Lambda{
-        parameter = Name{"x"},
-        domain = given(Type{
-            literal = LiteralType{
-              integer = intType}}),
-        body = Term{
-          inject = Injection{
-            typeName = Name{"hydra.core.model.Term"},
-            field = Field{
-              name = Name{"literal"},
-              term = Term{
-                inject = Injection{
-                  typeName = Name{"hydra.core.model.Literal"},
-                  field = Field{
-                    name = Name{"integer"},
-                    term = encodeIntegerValue
-                        intType
-                        Term{
-                          variable = Name{"x"}}}}}}}}}},
-    float floatType = Term{
-      lambda = Lambda{
-        parameter = Name{"x"},
-        domain = given(Type{
-            literal = LiteralType{
-              float = floatType}}),
-        body = Term{
-          inject = Injection{
-            typeName = Name{"hydra.core.model.Term"},
-            field = Field{
-              name = Name{"literal"},
-              term = Term{
-                inject = Injection{
-                  typeName = Name{"hydra.core.model.Literal"},
-                  field = Field{
-                    name = Name{"float"},
-                    term = encodeFloatValue
-                        floatType
-                        Term{
-                          variable = Name{"x"}}}}}}}}}},
-    _ = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}}}
+  λlt. case LiteralType lt {
+      binary _ = Term{
+        lambda = Lambda{
+          parameter = Name{"x"},
+          domain = given(Type{literal = LiteralType{`binary`}}),
+          body = Term{
+            inject = Injection{
+              typeName = Name{"hydra.core.model.Term"},
+              field = Field{
+                name = Name{"literal"},
+                term = Term{
+                  inject = Injection{
+                    typeName = Name{"hydra.core.model.Literal"},
+                    field = Field{
+                      name = Name{"binary"},
+                      term = Term{
+                        variable = Name{"x"}}}}}}}}}},
+      boolean _ = Term{
+        lambda = Lambda{
+          parameter = Name{"x"},
+          domain = given(Type{literal = LiteralType{`boolean`}}),
+          body = Term{
+            inject = Injection{
+              typeName = Name{"hydra.core.model.Term"},
+              field = Field{
+                name = Name{"literal"},
+                term = Term{
+                  inject = Injection{
+                    typeName = Name{"hydra.core.model.Literal"},
+                    field = Field{
+                      name = Name{"boolean"},
+                      term = Term{
+                        variable = Name{"x"}}}}}}}}}},
+      decimal _ = Term{
+        lambda = Lambda{
+          parameter = Name{"x"},
+          domain = given(Type{literal = LiteralType{`decimal`}}),
+          body = Term{
+            inject = Injection{
+              typeName = Name{"hydra.core.model.Term"},
+              field = Field{
+                name = Name{"literal"},
+                term = Term{
+                  inject = Injection{
+                    typeName = Name{"hydra.core.model.Literal"},
+                    field = Field{
+                      name = Name{"decimal"},
+                      term = Term{
+                        variable = Name{"x"}}}}}}}}}},
+      string _ = Term{
+        lambda = Lambda{
+          parameter = Name{"x"},
+          domain = given(Type{literal = LiteralType{`string`}}),
+          body = Term{
+            inject = Injection{
+              typeName = Name{"hydra.core.model.Term"},
+              field = Field{
+                name = Name{"literal"},
+                term = Term{
+                  inject = Injection{
+                    typeName = Name{"hydra.core.model.Literal"},
+                    field = Field{
+                      name = Name{"string"},
+                      term = Term{
+                        variable = Name{"x"}}}}}}}}}},
+      integer intType = Term{
+        lambda = Lambda{
+          parameter = Name{"x"},
+          domain = given(Type{literal = LiteralType{integer = intType}}),
+          body = Term{
+            inject = Injection{
+              typeName = Name{"hydra.core.model.Term"},
+              field = Field{
+                name = Name{"literal"},
+                term = Term{
+                  inject = Injection{
+                    typeName = Name{"hydra.core.model.Literal"},
+                    field = Field{
+                      name = Name{"integer"},
+                      term = encodeIntegerValue
+                          intType
+                          Term{
+                            variable = Name{"x"}}}}}}}}}},
+      float floatType = Term{
+        lambda = Lambda{
+          parameter = Name{"x"},
+          domain = given(Type{literal = LiteralType{float = floatType}}),
+          body = Term{
+            inject = Injection{
+              typeName = Name{"hydra.core.model.Term"},
+              field = Field{
+                name = Name{"literal"},
+                term = Term{
+                  inject = Injection{
+                    typeName = Name{"hydra.core.model.Literal"},
+                    field = Field{
+                      name = Name{"float"},
+                      term = encodeFloatValue
+                          floatType
+                          Term{
+                            variable = Name{"x"}}}}}}}}}},
+      _ = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}}}
 
 ## Generate an encoder for a map type
 term encodeMapType =
@@ -569,57 +565,53 @@ term encodeSetType =
 
 ## Generate an encoder term for a Type
 term encodeType =
-  cases(Type){
-    annotated at = encodeType (AnnotatedType[body] at),
-    application appType = Term{
-      application = Application{
-        function = Term{
-          typeApplication = TypeApplicationTerm{
-            body = encodeType
-                (ApplicationType[function] appType),
-            type = encoderFullResultType
-                (ApplicationType[argument] appType)}},
-        argument = encodeType
-            (ApplicationType[argument] appType)}},
-    effect elemType = encodeType elemType,
-    either et = encodeEitherType et,
-    forall ft = encodeForallType ft,
-    function _ = Term{
-      lambda = Lambda{
-        parameter = Name{"x"},
-        domain = none,
-        body = Term{variable = Name{"x"}}}},
-    list elemType = encodeListType elemType,
-    literal lt = encodeLiteralType lt,
-    map mt = encodeMapType mt,
-    optional elemType = encodeOptionalType elemType,
-    pair pt = encodePairType pt,
-    record rt = encodeRecordType rt,
-    set elemType = encodeSetType elemType,
-    union rt = encodeUnionType rt,
-    wrap wt = encodeWrappedType wt,
-    unit _ = Term{
-      lambda = Lambda{
-        parameter = Name{"_"},
-        domain = given(Type{`unit`}),
-        body = Term{
-          inject = Injection{
-            typeName = Name{"hydra.core.model.Term"},
-            field = Field{
-              name = Name{"unit"},
-              term = Term{`unit`}}}}}},
-    void _ = Term{
-      lambda = Lambda{
-        parameter = Name{"_"},
-        domain = given(Type{`unit`}),
-        body = Term{
-          inject = Injection{
-            typeName = Name{"hydra.core.model.Term"},
-            field = Field{
-              name = Name{"unit"},
-              term = Term{`unit`}}}}}},
-    variable typeName = Term{variable = encodeBindingName typeName},
-    _ = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}}}
+  λtyp. case Type typ {
+      annotated at = encodeType (AnnotatedType[body] at),
+      application appType = Term{
+        application = Application{
+          function = Term{
+            typeApplication = TypeApplicationTerm{
+              body = encodeType
+                  (ApplicationType[function] appType),
+              type = encoderFullResultType
+                  (ApplicationType[argument] appType)}},
+          argument = encodeType
+              (ApplicationType[argument] appType)}},
+      effect elemType = encodeType elemType,
+      either et = encodeEitherType et,
+      forall ft = encodeForallType ft,
+      function _ = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
+      list elemType = encodeListType elemType,
+      literal lt = encodeLiteralType lt,
+      map mt = encodeMapType mt,
+      optional elemType = encodeOptionalType elemType,
+      pair pt = encodePairType pt,
+      record rt = encodeRecordType rt,
+      set elemType = encodeSetType elemType,
+      union rt = encodeUnionType rt,
+      wrap wt = encodeWrappedType wt,
+      unit _ = Term{
+        lambda = Lambda{
+          parameter = Name{"_"},
+          domain = given(Type{`unit`}),
+          body = Term{
+            inject = Injection{
+              typeName = Name{"hydra.core.model.Term"},
+              field = Field{
+                name = Name{"unit"},
+                term = Term{`unit`}}}}}},
+      void _ = Term{
+        lambda = Lambda{
+          parameter = Name{"_"},
+          domain = given(Type{`unit`}),
+          body = Term{
+            inject = Injection{
+              typeName = Name{"hydra.core.model.Term"},
+              field = Field{
+                name = Name{"unit"},
+                term = Term{`unit`}}}}}},
+      variable typeName = Term{variable = encodeBindingName typeName},
+      _ = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}}}
 
 ## Generate an encoder term for a Type, with the element name for nominal types
 term encodeTypeNamed =
@@ -917,7 +909,7 @@ term isEncodableBinding =
       (λserializable. right(ifElse serializable given(b) none))
 
 ## Check whether a type is the unit type
-term isUnitType = cases(Type){unit _ = true, _ = false}
+term isUnitType = λtyp. case Type typ {unit _ = true, _ = false}
 
 ## Prepend encoder types for forall parameters to base type
 term prependForallEncoders =

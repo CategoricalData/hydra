@@ -75,115 +75,64 @@
 #     ^^^^^^^^^ source.hydra entity.name.function.hydra
 #              ^ source.hydra
 #               ^ source.hydra keyword.operator.equals.hydra
->  cases(Term){
+>  λt. case Term t {
 #^^ source.hydra
-#  ^^^^^ source.hydra keyword.control.hydra
-#       ^ source.hydra
-#        ^^^^ source.hydra entity.name.type.hydra
-#            ^^^ source.hydra
->    application `arg_` = (λ`arg_`. (λxapp. sub xapp 1:int32) (termArity `arg_`))
-#^^^^ source.hydra
-#    ^^^^^^^^^^^ source.hydra variable.other.hydra
-#               ^ source.hydra
-#                ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                 ^^^^ source.hydra variable.other.escaped.hydra
-#                     ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                      ^ source.hydra
-#                       ^ source.hydra keyword.operator.equals.hydra
-#                        ^^ source.hydra
-#                          ^ source.hydra storage.type.function.lambda.hydra
-#                           ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                            ^^^^ source.hydra variable.other.escaped.hydra
-#                                ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                                 ^ source.hydra punctuation.separator.binder.hydra
-#                                  ^^ source.hydra
-#                                    ^ source.hydra storage.type.function.lambda.hydra
-#                                     ^^^^ source.hydra variable.parameter.hydra
-#                                         ^ source.hydra punctuation.separator.binder.hydra
-#                                          ^ source.hydra
-#                                           ^^^ source.hydra variable.other.hydra
-#                                              ^ source.hydra
-#                                               ^^^^ source.hydra variable.other.hydra
-#                                                   ^ source.hydra
-#                                                    ^ source.hydra constant.numeric.integer.hydra
-#                                                     ^ source.hydra punctuation.separator.type.hydra
-#                                                      ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                           ^^^ source.hydra
-#                                                              ^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                       ^ source.hydra
-#                                                                        ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                                                                         ^^^^ source.hydra variable.other.escaped.hydra
-#                                                                             ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                                                                              ^^^ source.hydra
->        (Application[function] `arg_`),
-#^^^^^^^^^ source.hydra
-#         ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                    ^ source.hydra punctuation.definition.projection.begin.hydra
-#                     ^^^^^^^^ source.hydra variable.other.member.hydra
-#                             ^ source.hydra punctuation.definition.projection.end.hydra
-#                              ^ source.hydra
-#                               ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                                ^^^^ source.hydra variable.other.escaped.hydra
-#                                    ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                                     ^^^ source.hydra
->    cases _ = 1:int32,
-#^^^^ source.hydra
-#    ^^^^^ source.hydra variable.other.member.hydra
-#         ^ source.hydra
-#          ^ source.hydra variable.parameter.hydra
-#           ^ source.hydra
-#            ^ source.hydra keyword.operator.equals.hydra
-#             ^ source.hydra
-#              ^ source.hydra constant.numeric.integer.hydra
-#               ^ source.hydra punctuation.separator.type.hydra
-#                ^^^^^ source.hydra support.type.literal.integer.hydra
-#                     ^^ source.hydra
->    lambda `arg_` = (λi. add 1:int32 i) ((λ`arg_`. termArity (Lambda[body] `arg_`)) `arg_`),
-#^^^^ source.hydra
-#    ^^^^^^ source.hydra variable.other.hydra
+#  ^ source.hydra storage.type.function.lambda.hydra
+#   ^ source.hydra variable.parameter.hydra
+#    ^ source.hydra punctuation.separator.binder.hydra
+#     ^ source.hydra
+#      ^^^^ source.hydra keyword.control.hydra
 #          ^ source.hydra
-#           ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#            ^^^^ source.hydra variable.other.escaped.hydra
-#                ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#           ^^^^ source.hydra entity.name.type.hydra
+#               ^ source.hydra
+#                ^ source.hydra variable.other.hydra
+#                 ^^^ source.hydra
+>      application `arg_` = (λ`arg_`. (λxapp. sub xapp 1:int32) (termArity `arg_`)) (Application[function] `arg_`),
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^^ source.hydra variable.other.hydra
 #                 ^ source.hydra
-#                  ^ source.hydra keyword.operator.equals.hydra
-#                   ^^ source.hydra
-#                     ^ source.hydra storage.type.function.lambda.hydra
-#                      ^ source.hydra variable.parameter.hydra
-#                       ^ source.hydra punctuation.separator.binder.hydra
+#                  ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
+#                   ^^^^ source.hydra variable.other.escaped.hydra
+#                       ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
 #                        ^ source.hydra
-#                         ^^^ source.hydra variable.other.hydra
-#                            ^ source.hydra
-#                             ^ source.hydra constant.numeric.integer.hydra
-#                              ^ source.hydra punctuation.separator.type.hydra
-#                               ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                    ^ source.hydra
-#                                     ^ source.hydra variable.other.hydra
-#                                      ^^^^ source.hydra
-#                                          ^ source.hydra storage.type.function.lambda.hydra
-#                                           ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                                            ^^^^ source.hydra variable.other.escaped.hydra
-#                                                ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                                                 ^ source.hydra punctuation.separator.binder.hydra
-#                                                  ^ source.hydra
-#                                                   ^^^^^^^^^ source.hydra variable.other.hydra
-#                                                            ^^ source.hydra
-#                                                              ^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                                    ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                                     ^^^^ source.hydra variable.other.member.hydra
-#                                                                         ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                                          ^ source.hydra
-#                                                                           ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                                                                            ^^^^ source.hydra variable.other.escaped.hydra
-#                                                                                ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                                                                                 ^^^ source.hydra
-#                                                                                    ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                                                                                     ^^^^ source.hydra variable.other.escaped.hydra
-#                                                                                         ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                                                                                          ^^^ source.hydra
->    project _ = 1:int32,
-#^^^^ source.hydra
-#    ^^^^^^^ source.hydra variable.other.member.hydra
+#                         ^ source.hydra keyword.operator.equals.hydra
+#                          ^^ source.hydra
+#                            ^ source.hydra storage.type.function.lambda.hydra
+#                             ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
+#                              ^^^^ source.hydra variable.other.escaped.hydra
+#                                  ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#                                   ^ source.hydra punctuation.separator.binder.hydra
+#                                    ^^ source.hydra
+#                                      ^ source.hydra storage.type.function.lambda.hydra
+#                                       ^^^^ source.hydra variable.parameter.hydra
+#                                           ^ source.hydra punctuation.separator.binder.hydra
+#                                            ^ source.hydra
+#                                             ^^^ source.hydra variable.other.hydra
+#                                                ^ source.hydra
+#                                                 ^^^^ source.hydra variable.other.hydra
+#                                                     ^ source.hydra
+#                                                      ^ source.hydra constant.numeric.integer.hydra
+#                                                       ^ source.hydra punctuation.separator.type.hydra
+#                                                        ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                             ^^^ source.hydra
+#                                                                ^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                         ^ source.hydra
+#                                                                          ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
+#                                                                           ^^^^ source.hydra variable.other.escaped.hydra
+#                                                                               ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#                                                                                ^^^^ source.hydra
+#                                                                                    ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                                                               ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                                                                                ^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                                                                        ^ source.hydra punctuation.definition.projection.end.hydra
+#                                                                                                         ^ source.hydra
+#                                                                                                          ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
+#                                                                                                           ^^^^ source.hydra variable.other.escaped.hydra
+#                                                                                                               ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#                                                                                                                ^^^ source.hydra
+>      cases _ = 1:int32,
+#^^^^^^ source.hydra
+#      ^^^^^ source.hydra variable.other.member.hydra
 #           ^ source.hydra
 #            ^ source.hydra variable.parameter.hydra
 #             ^ source.hydra
@@ -193,28 +142,83 @@
 #                 ^ source.hydra punctuation.separator.type.hydra
 #                  ^^^^^ source.hydra support.type.literal.integer.hydra
 #                       ^^ source.hydra
->    unwrap _ = 1:int32,
-#^^^^ source.hydra
-#    ^^^^^^ source.hydra variable.other.member.hydra
-#          ^ source.hydra
-#           ^ source.hydra variable.parameter.hydra
+>      lambda `arg_` = (λi. add 1:int32 i) ((λ`arg_`. termArity (Lambda[body] `arg_`)) `arg_`),
+#^^^^^^ source.hydra
+#      ^^^^^^ source.hydra variable.other.hydra
 #            ^ source.hydra
-#             ^ source.hydra keyword.operator.equals.hydra
+#             ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
+#              ^^^^ source.hydra variable.other.escaped.hydra
+#                  ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#                   ^ source.hydra
+#                    ^ source.hydra keyword.operator.equals.hydra
+#                     ^^ source.hydra
+#                       ^ source.hydra storage.type.function.lambda.hydra
+#                        ^ source.hydra variable.parameter.hydra
+#                         ^ source.hydra punctuation.separator.binder.hydra
+#                          ^ source.hydra
+#                           ^^^ source.hydra variable.other.hydra
+#                              ^ source.hydra
+#                               ^ source.hydra constant.numeric.integer.hydra
+#                                ^ source.hydra punctuation.separator.type.hydra
+#                                 ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                      ^ source.hydra
+#                                       ^ source.hydra variable.other.hydra
+#                                        ^^^^ source.hydra
+#                                            ^ source.hydra storage.type.function.lambda.hydra
+#                                             ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
+#                                              ^^^^ source.hydra variable.other.escaped.hydra
+#                                                  ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#                                                   ^ source.hydra punctuation.separator.binder.hydra
+#                                                    ^ source.hydra
+#                                                     ^^^^^^^^^ source.hydra variable.other.hydra
+#                                                              ^^ source.hydra
+#                                                                ^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                                      ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                                                       ^^^^ source.hydra variable.other.member.hydra
+#                                                                           ^ source.hydra punctuation.definition.projection.end.hydra
+#                                                                            ^ source.hydra
+#                                                                             ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
+#                                                                              ^^^^ source.hydra variable.other.escaped.hydra
+#                                                                                  ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#                                                                                   ^^^ source.hydra
+#                                                                                      ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
+#                                                                                       ^^^^ source.hydra variable.other.escaped.hydra
+#                                                                                           ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#                                                                                            ^^^ source.hydra
+>      project _ = 1:int32,
+#^^^^^^ source.hydra
+#      ^^^^^^^ source.hydra variable.other.member.hydra
+#             ^ source.hydra
+#              ^ source.hydra variable.parameter.hydra
+#               ^ source.hydra
+#                ^ source.hydra keyword.operator.equals.hydra
+#                 ^ source.hydra
+#                  ^ source.hydra constant.numeric.integer.hydra
+#                   ^ source.hydra punctuation.separator.type.hydra
+#                    ^^^^^ source.hydra support.type.literal.integer.hydra
+#                         ^^ source.hydra
+>      unwrap _ = 1:int32,
+#^^^^^^ source.hydra
+#      ^^^^^^ source.hydra variable.other.member.hydra
+#            ^ source.hydra
+#             ^ source.hydra variable.parameter.hydra
 #              ^ source.hydra
-#               ^ source.hydra constant.numeric.integer.hydra
-#                ^ source.hydra punctuation.separator.type.hydra
-#                 ^^^^^ source.hydra support.type.literal.integer.hydra
-#                      ^^ source.hydra
->    _ = 0:int32}
-#^^^^ source.hydra
-#    ^ source.hydra keyword.other.wildcard.hydra
-#     ^ source.hydra
-#      ^ source.hydra keyword.operator.equals.hydra
+#               ^ source.hydra keyword.operator.equals.hydra
+#                ^ source.hydra
+#                 ^ source.hydra constant.numeric.integer.hydra
+#                  ^ source.hydra punctuation.separator.type.hydra
+#                   ^^^^^ source.hydra support.type.literal.integer.hydra
+#                        ^^ source.hydra
+>      _ = 0:int32}
+#^^^^^^ source.hydra
+#      ^ source.hydra keyword.other.wildcard.hydra
 #       ^ source.hydra
-#        ^ source.hydra constant.numeric.integer.hydra
-#         ^ source.hydra punctuation.separator.type.hydra
-#          ^^^^^ source.hydra support.type.literal.integer.hydra
-#               ^^ source.hydra
+#        ^ source.hydra keyword.operator.equals.hydra
+#         ^ source.hydra
+#          ^ source.hydra constant.numeric.integer.hydra
+#           ^ source.hydra punctuation.separator.type.hydra
+#            ^^^^^ source.hydra support.type.literal.integer.hydra
+#                 ^^ source.hydra
 >
 >## Find the arity (expected number of arguments) of a type
 #^^ source.hydra comment.block.documentation.hydra
@@ -225,36 +229,21 @@
 #     ^^^^^^^^^ source.hydra entity.name.function.hydra
 #              ^ source.hydra
 #               ^ source.hydra keyword.operator.equals.hydra
->  cases(Type){
+>  λtyp. case Type typ {
 #^^ source.hydra
-#  ^^^^^ source.hydra keyword.control.hydra
+#  ^ source.hydra storage.type.function.lambda.hydra
+#   ^^^ source.hydra variable.parameter.hydra
+#      ^ source.hydra punctuation.separator.binder.hydra
 #       ^ source.hydra
-#        ^^^^ source.hydra entity.name.type.hydra
-#            ^^^ source.hydra
->    annotated `arg_` = typeArity (AnnotatedType[body] `arg_`),
-#^^^^ source.hydra
-#    ^^^^^^^^^ source.hydra variable.other.hydra
-#             ^ source.hydra
-#              ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#               ^^^^ source.hydra variable.other.escaped.hydra
-#                   ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                    ^ source.hydra
-#                     ^ source.hydra keyword.operator.equals.hydra
-#                      ^ source.hydra
-#                       ^^^^^^^^^ source.hydra variable.other.hydra
-#                                ^^ source.hydra
-#                                  ^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                               ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                ^^^^ source.hydra variable.other.member.hydra
-#                                                    ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                     ^ source.hydra
-#                                                      ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                                                       ^^^^ source.hydra variable.other.escaped.hydra
-#                                                           ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                                                            ^^^ source.hydra
->    application `arg_` = typeArity (ApplicationType[function] `arg_`),
-#^^^^ source.hydra
-#    ^^^^^^^^^^^ source.hydra variable.other.hydra
+#        ^^^^ source.hydra keyword.control.hydra
+#            ^ source.hydra
+#             ^^^^ source.hydra entity.name.type.hydra
+#                 ^ source.hydra
+#                  ^^^ source.hydra variable.other.hydra
+#                     ^^^ source.hydra
+>      annotated `arg_` = typeArity (AnnotatedType[body] `arg_`),
+#^^^^^^ source.hydra
+#      ^^^^^^^^^ source.hydra variable.other.hydra
 #               ^ source.hydra
 #                ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
 #                 ^^^^ source.hydra variable.other.escaped.hydra
@@ -264,77 +253,98 @@
 #                        ^ source.hydra
 #                         ^^^^^^^^^ source.hydra variable.other.hydra
 #                                  ^^ source.hydra
-#                                    ^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                   ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                    ^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                            ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                             ^ source.hydra
-#                                                              ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                                                               ^^^^ source.hydra variable.other.escaped.hydra
-#                                                                   ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                                                                    ^^^ source.hydra
->    forall `arg_` = typeArity (ForallType[body] `arg_`),
-#^^^^ source.hydra
-#    ^^^^^^ source.hydra support.type.hydra
-#          ^ source.hydra
-#           ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#            ^^^^ source.hydra variable.other.escaped.hydra
-#                ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                 ^^^ source.hydra
-#                    ^^^^^^^^^ source.hydra variable.parameter.hydra
-#                             ^ source.hydra
-#                              ^ source.hydra
-#                               ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                         ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                          ^^^^ source.hydra variable.other.member.hydra
-#                                              ^ source.hydra punctuation.definition.projection.end.hydra
-#                                               ^ source.hydra
-#                                                ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                                                 ^^^^ source.hydra variable.other.escaped.hydra
-#                                                     ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                                                      ^ source.hydra
-#                                                       ^ source.hydra punctuation.separator.binder.hydra
->    function f = add 1:int32 ((λ`arg_`. typeArity (FunctionType[codomain] `arg_`)) f),
-#^^^^ source.hydra
-#    ^^^^^^^^ source.hydra variable.parameter.hydra
+#                                    ^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                 ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                                  ^^^^ source.hydra variable.other.member.hydra
+#                                                      ^ source.hydra punctuation.definition.projection.end.hydra
+#                                                       ^ source.hydra
+#                                                        ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
+#                                                         ^^^^ source.hydra variable.other.escaped.hydra
+#                                                             ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#                                                              ^^^ source.hydra
+>      application `arg_` = typeArity (ApplicationType[function] `arg_`),
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^^ source.hydra variable.other.hydra
+#                 ^ source.hydra
+#                  ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
+#                   ^^^^ source.hydra variable.other.escaped.hydra
+#                       ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#                        ^ source.hydra
+#                         ^ source.hydra keyword.operator.equals.hydra
+#                          ^ source.hydra
+#                           ^^^^^^^^^ source.hydra variable.other.hydra
+#                                    ^^ source.hydra
+#                                      ^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                     ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                                      ^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                              ^ source.hydra punctuation.definition.projection.end.hydra
+#                                                               ^ source.hydra
+#                                                                ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
+#                                                                 ^^^^ source.hydra variable.other.escaped.hydra
+#                                                                     ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#                                                                      ^^^ source.hydra
+>      forall `arg_` = typeArity (ForallType[body] `arg_`),
+#^^^^^^ source.hydra
+#      ^^^^^^ source.hydra support.type.hydra
 #            ^ source.hydra
-#             ^ source.hydra variable.parameter.hydra
-#              ^^^ source.hydra
-#                 ^^^ source.hydra variable.parameter.hydra
-#                    ^^ source.hydra
-#                      ^ source.hydra punctuation.separator.type.hydra
-#                       ^^^^^ source.hydra support.type.hydra
-#                            ^ source.hydra
-#                             ^ source.hydra
+#             ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
+#              ^^^^ source.hydra variable.other.escaped.hydra
+#                  ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#                   ^^^ source.hydra
+#                      ^^^^^^^^^ source.hydra variable.parameter.hydra
+#                               ^ source.hydra
+#                                ^ source.hydra
+#                                 ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                           ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                            ^^^^ source.hydra variable.other.member.hydra
+#                                                ^ source.hydra punctuation.definition.projection.end.hydra
+#                                                 ^ source.hydra
+#                                                  ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
+#                                                   ^^^^ source.hydra variable.other.escaped.hydra
+#                                                       ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#                                                        ^ source.hydra
+#                                                         ^ source.hydra punctuation.separator.binder.hydra
+>      function f = add 1:int32 ((λ`arg_`. typeArity (FunctionType[codomain] `arg_`)) f),
+#^^^^^^ source.hydra
+#      ^^^^^^^^ source.hydra variable.parameter.hydra
+#              ^ source.hydra
+#               ^ source.hydra variable.parameter.hydra
+#                ^^^ source.hydra
+#                   ^^^ source.hydra variable.parameter.hydra
+#                      ^^ source.hydra
+#                        ^ source.hydra punctuation.separator.type.hydra
+#                         ^^^^^ source.hydra support.type.hydra
 #                              ^ source.hydra
-#                               ^ source.hydra storage.type.function.lambda.hydra
-#                                ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                                 ^^^^ source.hydra variable.other.escaped.hydra
-#                                     ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                                      ^ source.hydra punctuation.separator.binder.hydra
-#                                       ^ source.hydra
-#                                        ^^^^^^^^^ source.hydra variable.other.hydra
-#                                                 ^^ source.hydra
-#                                                   ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                               ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                                ^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                                        ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                                         ^ source.hydra
-#                                                                          ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                                                                           ^^^^ source.hydra variable.other.escaped.hydra
-#                                                                               ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                                                                                ^ source.hydra
-#                                                                                 ^^ source.hydra
-#                                                                                   ^ source.hydra variable.parameter.hydra
-#                                                                                    ^ source.hydra
-#                                                                                     ^ source.hydra punctuation.separator.binder.hydra
->    _ = 0:int32}
-#^^^^ source.hydra
-#    ^ source.hydra variable.parameter.hydra
-#     ^^^^ source.hydra
-#         ^ source.hydra punctuation.separator.type.hydra
-#          ^^^^^ source.hydra support.type.hydra
-#               ^^ source.hydra
+#                               ^ source.hydra
+#                                ^ source.hydra
+#                                 ^ source.hydra storage.type.function.lambda.hydra
+#                                  ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
+#                                   ^^^^ source.hydra variable.other.escaped.hydra
+#                                       ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#                                        ^ source.hydra punctuation.separator.binder.hydra
+#                                         ^ source.hydra
+#                                          ^^^^^^^^^ source.hydra variable.other.hydra
+#                                                   ^^ source.hydra
+#                                                     ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                                 ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                                                  ^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                                          ^ source.hydra punctuation.definition.projection.end.hydra
+#                                                                           ^ source.hydra
+#                                                                            ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
+#                                                                             ^^^^ source.hydra variable.other.escaped.hydra
+#                                                                                 ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#                                                                                  ^ source.hydra
+#                                                                                   ^^ source.hydra
+#                                                                                     ^ source.hydra variable.parameter.hydra
+#                                                                                      ^ source.hydra
+#                                                                                       ^ source.hydra punctuation.separator.binder.hydra
+>      _ = 0:int32}
+#^^^^^^ source.hydra
+#      ^ source.hydra variable.parameter.hydra
+#       ^^^^ source.hydra
+#           ^ source.hydra punctuation.separator.type.hydra
+#            ^^^^^ source.hydra support.type.hydra
+#                 ^^ source.hydra
 >
 >## Find the arity (expected number of arguments) of a type scheme
 #^^ source.hydra comment.block.documentation.hydra

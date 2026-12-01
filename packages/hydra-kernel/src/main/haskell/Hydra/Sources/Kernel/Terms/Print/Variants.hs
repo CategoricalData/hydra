@@ -71,7 +71,7 @@ define = definitionInModule module_
 termVariant :: TypedTermDefinition (TermVariant -> String)
 termVariant = define "termVariant" $
   doc "Show a term variant as a string" $
-  cases _TermVariant Nothing [
+  "v" ~> match _TermVariant (var "v") Nothing [
     _TermVariant_annotated>>: constant $ string "annotated",
     _TermVariant_application>>: constant $ string "application",
     _TermVariant_cases>>: constant $ string "cases",
@@ -97,7 +97,7 @@ termVariant = define "termVariant" $
 typeVariant :: TypedTermDefinition (TypeVariant -> String)
 typeVariant = define "typeVariant" $
   doc "Show a type variant as a string" $
-  cases _TypeVariant Nothing [
+  "v" ~> match _TypeVariant (var "v") Nothing [
     _TypeVariant_annotated>>: constant $ string "annotated",
     _TypeVariant_application>>: constant $ string "application",
     _TypeVariant_effect>>: constant $ string "effect",

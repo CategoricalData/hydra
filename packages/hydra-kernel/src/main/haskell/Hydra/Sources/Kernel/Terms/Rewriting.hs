@@ -1111,7 +1111,7 @@ rewriteTypeM = define "rewriteTypeM" $
 subterms :: TypedTermDefinition (Term -> [Term])
 subterms = define "subterms" $
   doc "Find the children of a given term" $
-  cases _Term Nothing [
+  "t0" ~> match _Term (var "t0") Nothing [
     _Term_annotated>>: "at" ~> list [Core.annotatedTermBody $ var "at"],
     _Term_application>>: "p" ~> list [
       Core.applicationFunction $ var "p",
@@ -1148,7 +1148,7 @@ subterms = define "subterms" $
 subtermsWithSteps :: TypedTermDefinition (Term -> [(SubtermStep, Term)])
 subtermsWithSteps = define "subtermsWithSteps" $
   doc "Find the children of a given term" $
-  cases _Term Nothing [
+  "t0" ~> match _Term (var "t0") Nothing [
     _Term_annotated>>: "at" ~> single Paths.subtermStepAnnotatedBody $ Core.annotatedTermBody $ var "at",
     _Term_application>>: "p" ~> list [
       result Paths.subtermStepApplicationFunction $ Core.applicationFunction $ var "p",
@@ -1214,7 +1214,7 @@ subtermsWithSteps = define "subtermsWithSteps" $
 subtypes :: TypedTermDefinition (Type -> [Type])
 subtypes = define "subtypes" $
   doc "Find the children of a given type expression" $
-  cases _Type Nothing [
+  "typ" ~> match _Type (var "typ") Nothing [
     _Type_annotated>>: "at" ~> list [Core.annotatedTypeBody $ var "at"],
     _Type_application>>: "at" ~> list [
       Core.applicationTypeFunction $ var "at",
@@ -1247,7 +1247,7 @@ subtypes = define "subtypes" $
 subtypesWithSteps :: TypedTermDefinition (Type -> [(SubtypeStep, Type)])
 subtypesWithSteps = define "subtypesWithSteps" $
   doc "Find the children of a given type expression, each paired with the step by which it is reached" $
-  cases _Type Nothing [
+  "typ" ~> match _Type (var "typ") Nothing [
     _Type_annotated>>: "at" ~> single Paths.subtypeStepAnnotatedBody $ Core.annotatedTypeBody $ var "at",
     _Type_application>>: "at" ~> list [
       result Paths.subtypeStepApplicationFunction $ Core.applicationTypeFunction $ var "at",
