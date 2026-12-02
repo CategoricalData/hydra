@@ -862,6 +862,7 @@ requireImportSentence = define "requireImportSentence" $
 --
 -- * `hydra.lib.<mod>.<func>` -> `<mod>.<func>` (with keyword rewrites).
 -- * `Build_hydra.<ns>.<x>`   -> `Build_<sanitizeVar x>`.
+-- * `Build_<ns>.<x>`         -> `<ns>.Build_<x>` for any other namespace.
 -- * `hydra.<ns>.<x>`         -> fully qualified `<ns>.<sanitizeVar x>` when
 --   `<x>` is in `ambiguousNames` and `<ns>` is not the current module's
 --   namespace, or when `<ns>` matches one of the hardcoded
@@ -884,6 +885,21 @@ resolveQualifiedName = define "resolveQualifiedName" $
     -- Build_hydra.<ns>.<x> : strip to Build_<sanitized local>.
     Logic.ifElse (Equality.equal (var "head1") (string "Build_hydra"))
       (Strings.concat2 (string "Build_") (sanitizeStripped @@ (Optionals.withDefault (var "s") (Lists.last (var "parts"))))) $
+    -- Build_<ns>.<x> for any other namespace: the constructor Rocq defines
+    -- is <ns>.Build_<x>, so the prefix goes on the local name, not on the
+    -- whole qualified name.
+    Logic.ifElse (Logic.and
+        (Ordering.gt (Lists.length (var "parts")) (int32 1))
+        (Equality.equal
+          (Strings.fromList (Lists.take (int32 6) (Strings.toList (var "head1"))))
+          (string "Build_")))
+      (lets [
+        "qparts">: Strings.splitOn (string ".")
+          (Strings.fromList (Lists.drop (int32 6) (Strings.toList (var "s"))))] $
+        Strings.concat (list [
+          Strings.join (string ".") (Optionals.withDefault (list ([] :: [TypedTerm String])) (Lists.init (var "qparts"))),
+          string ".Build_",
+          Optionals.withDefault (var "s") (Lists.last (var "qparts"))])) $
     Logic.ifElse (Equality.equal (var "head1") (string "hydra"))
       (lets [
         "rest">: Lists.drop (int32 1) (var "parts"),
