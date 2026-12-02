@@ -19,6 +19,7 @@
 #   --repeat N              Run tests N times (test/all modes)
 #   --run RUN               Use a specific run (test/dashboard modes)
 #   --paths p1,p2,...       Test only specific paths (test mode)
+#   --no-prep               Skip the prep sync; assert dist/ is already fresh instead (#841)
 #   --clean                 Force a fresh wipe + recopy of each target dir
 #                           (default is incremental; use --clean for cold-start
 #                           timing measurements).

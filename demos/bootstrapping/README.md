@@ -186,6 +186,18 @@ scripts honor. You can also set the variable directly when invoking a
 single path. Cache invalidation is content-based (file content hashes),
 not mtime-based, so `touch` does not force a rerun; only real edits do.
 
+#### Skipping the prep sync
+
+Before generating, the demo runs `bin/sync.sh` over its hosts and targets so that `dist/` is current.
+A caller that has just synced the same scope can pass `--no-prep` to skip that sync (#841).
+The demo then runs `bin/lib/check-dist-fresh.sh` instead, which fails the run at stage `prep:assert-fresh` if
+anything in scope is stale, and names each stale tree and the reason (`bin/digest.sh` reports the cause of each
+cache miss).
+
+```bash
+./bin/run-bootstrapping-demo.sh --hosts java,python --targets java,python --no-prep
+```
+
 ### Run a single path
 
 Each path is a `<host>-to-<target>.sh` script under `demos/bootstrapping/bin/`:

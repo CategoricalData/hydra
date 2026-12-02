@@ -26,6 +26,9 @@
 #   --repeat N              Run tests N times (default: 1)
 #   --run RUN               Use a specific run directory (test mode)
 #   --paths p1,p2,...       Test only specific paths (test mode)
+#   --no-prep               Skip the prep sync and instead assert that dist/ is already fresh for the
+#                           selected hosts x targets (bin/lib/check-dist-fresh.sh), failing with the cause if it
+#                           is not. For callers that have just synced, such as the staging land chain (#841).
 #   --clean                 Force a fresh wipe + recopy of each target dir.
 #                           Default is incremental: per-target setup scripts
 #                           skip the wipe when their inputs are unchanged.
@@ -68,6 +71,7 @@ PATH_FILTER=""
 # published host wheel is incompatible with the current kernel (e.g. a
 # pre-release window where hydra-python's published wheel lags the kernel).
 HOST_MODE_FLAG=""
+NO_PREP_SYNC=false
 
 while [ $# -gt 0 ]; do
     case "$1" in
@@ -75,6 +79,7 @@ while [ $# -gt 0 ]; do
         --hosts=*) HOSTS="${1#--hosts=}" ;;
         --local-host) HOST_MODE_FLAG="--local-host" ;;
         --published-host) HOST_MODE_FLAG="--published-host" ;;
+        --no-prep) NO_PREP_SYNC=true ;;
         --targets) TARGETS="$2"; shift ;;
         --targets=*) TARGETS="${1#--targets=}" ;;
         --types-only) EXTRA_FLAGS="$EXTRA_FLAGS --types-only" ;;
@@ -351,9 +356,15 @@ echo "[Pre-sync] Overlaying hand-written Haskell runtime onto dist/haskell/..."
 PREP_STAGE="prep:overlay"
 run_prep_step "$HYDRA_ROOT/heads/haskell/bin/overlay-kernel-runtime.sh"
 echo ""
-echo "[Pre-sync] Ensuring dist/ is fresh for the selected hosts × targets..."
-PREP_STAGE="prep:sync"
-run_prep_step "$HYDRA_ROOT/bin/sync.sh" --hosts "$HOSTS" --targets "$TARGETS" --no-tests $HOST_MODE_FLAG
+if $NO_PREP_SYNC; then
+    echo "[Pre-sync] --no-prep: asserting dist/ is already fresh for the selected hosts × targets..."
+    PREP_STAGE="prep:assert-fresh"
+    run_prep_step "$HYDRA_ROOT/bin/lib/check-dist-fresh.sh" --hosts "$HOSTS" --targets "$TARGETS"
+else
+    echo "[Pre-sync] Ensuring dist/ is fresh for the selected hosts × targets..."
+    PREP_STAGE="prep:sync"
+    run_prep_step "$HYDRA_ROOT/bin/sync.sh" --hosts "$HOSTS" --targets "$TARGETS" --no-tests $HOST_MODE_FLAG
+fi
 echo ""
 PREP_STAGE="prep:env-check"
 
