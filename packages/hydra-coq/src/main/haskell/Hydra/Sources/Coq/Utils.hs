@@ -263,7 +263,7 @@ collectLetBindings = define "collectLetBindings" $
 -- type-level references are picked up.
 collectQualifiedNamesInTerm :: TypedTermDefinition (Term -> S.Set String)
 collectQualifiedNamesInTerm = define "collectQualifiedNamesInTerm" $
-  doc "Collect the set of qualified (hydra.*) Name strings that a Hydra Term references" $
+  doc "Collect the set of qualified Name strings that a Hydra Term references" $
   lambda "tm" $ match _Term (var "tm") (Just (Sets.empty :: TypedTerm (S.Set String))) [
     _Term_annotated>>: "at" ~>
       collectQualifiedNamesInTerm @@ (Core.annotatedTermBody $ var "at"),
@@ -312,11 +312,11 @@ collectQualifiedNamesInTerm = define "collectQualifiedNamesInTerm" $
     _Term_wrap>>: "wt" ~>
       collectQualifiedNamesInTerm @@ (Core.wrappedTermBody $ var "wt")]
 
--- | Walk a Hydra Type and collect every Name occurrence that begins with
--- `"hydra."` (a qualified cross-module reference).
+-- | Walk a Hydra Type and collect every qualified Name occurrence (a
+-- cross-module reference).
 collectQualifiedNamesInType :: TypedTermDefinition (Type -> S.Set String)
 collectQualifiedNamesInType = define "collectQualifiedNamesInType" $
-  doc "Collect the set of qualified (hydra.*) Name strings that a Hydra Type references" $
+  doc "Collect the set of qualified Name strings that a Hydra Type references" $
   lambda "ty" $ match _Type (var "ty") (Just (Sets.empty :: TypedTerm (S.Set String))) [
     _Type_annotated>>: "at" ~>
       collectQualifiedNamesInType @@ (Core.annotatedTypeBody $ var "at"),
@@ -350,7 +350,7 @@ collectQualifiedNamesInType = define "collectQualifiedNamesInType" $
 -- | Walk a Hydra TypeScheme, collecting qualified Names from its body type.
 collectQualifiedNamesInTypeScheme :: TypedTermDefinition (TypeScheme -> S.Set String)
 collectQualifiedNamesInTypeScheme = define "collectQualifiedNamesInTypeScheme" $
-  doc "Collect qualified (hydra.*) Name strings from a TypeScheme's body, after stripping forall binders" $
+  doc "Collect qualified Name strings from a TypeScheme's body, after stripping forall binders" $
   lambda "ts" $ lets [
     "extracted">: extractTypeParams @@ (Core.typeSchemeBody $ var "ts"),
     "body">: Pairs.second (var "extracted")] $
@@ -765,17 +765,15 @@ processLetSCCs = define "processLetSCCs" $
       @@ (var "depVars" :: TypedTerm (Binding -> [String]))
       @@ var "bindings")
 
--- | Return a singleton set containing the given Name's raw string iff it begins
--- with `"hydra."`; empty set otherwise.
+-- | Return a singleton set containing the given Name's raw string iff it is
+-- qualified (has at least two dot-separated parts); empty set otherwise.
 qualifiedFromName :: TypedTermDefinition (Name -> S.Set String)
 qualifiedFromName = define "qualifiedFromName" $
-  doc "Wrap a Hydra Name as a singleton set of its raw string, iff it is a qualified (hydra.*) reference" $
+  doc "Wrap a Hydra Name as a singleton set of its raw string, iff it is a qualified reference" $
   lambda "n" $ lets [
     "raw">: unwrap _Name @@ var "n",
     "parts">: Strings.splitOn (string ".") (var "raw")] $
-    Logic.ifElse (Logic.and
-        (Ordering.gte (Lists.length (var "parts")) (int32 2))
-        (Equality.equal (Optionals.withDefault (string "") (Lists.head (var "parts"))) (string "hydra")))
+    Logic.ifElse (Ordering.gte (Lists.length (var "parts")) (int32 2))
       (Sets.singleton (var "raw"))
       (Sets.empty :: TypedTerm (S.Set String))
 
