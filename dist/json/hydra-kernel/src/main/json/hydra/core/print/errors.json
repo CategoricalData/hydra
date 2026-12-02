@@ -764,6 +764,62 @@
                   "value": {"literal": {"string": "Print a subterm step in its round-trippable notation"}}}]}}}}},
     {
       "term": {
+        "name": "hydra.core.print.errors.termUnificationError",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [{"name": "arg0", "type": {"variable": "hydra.core.errors.TermUnificationError"}, "isLazy": false}],
+          "result": {"type": {"literal": "string"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "e",
+                "domain": {"variable": "hydra.core.errors.TermUnificationError"},
+                "body": {
+                  "let": {
+                    "bindings": [
+                      {
+                        "name": "lt",
+                        "term": {
+                          "application": {
+                            "function": {"project": {"typeName": "hydra.core.errors.TermUnificationError", "fieldName": "leftTerm"}},
+                            "argument": {"variable": "e"}}},
+                        "typeScheme": {"variables": [], "body": {"variable": "hydra.core.model.Term"}, "constraints": []}}],
+                    "body": {
+                      "let": {
+                        "bindings": [
+                          {
+                            "name": "rt",
+                            "term": {
+                              "application": {
+                                "function": {"project": {"typeName": "hydra.core.errors.TermUnificationError", "fieldName": "rightTerm"}},
+                                "argument": {"variable": "e"}}},
+                            "typeScheme": {"variables": [], "body": {"variable": "hydra.core.model.Term"}, "constraints": []}}],
+                        "body": {
+                          "let": {
+                            "bindings": [
+                              {
+                                "name": "msg",
+                                "term": {
+                                  "application": {
+                                    "function": {"project": {"typeName": "hydra.core.errors.TermUnificationError", "fieldName": "message"}},
+                                    "argument": {"variable": "e"}}},
+                                "typeScheme": {"variables": [], "body": {"literal": "string"}, "constraints": []}}],
+                            "body": {
+                              "application": {
+                                "function": {"variable": "hydra.core.lib.strings.concat"},
+                                "argument": {
+                                  "list": [
+                                    {"literal": {"string": "term unification error: cannot unify "}},
+                                    {"application": {"function": {"variable": "hydra.core.print.model.term"}, "argument": {"variable": "lt"}}},
+                                    {"literal": {"string": " with "}},
+                                    {"application": {"function": {"variable": "hydra.core.print.model.term"}, "argument": {"variable": "rt"}}},
+                                    {"literal": {"string": ": "}},
+                                    {"variable": "msg"}]}}}}}}}}}}},
+            "annotation": {
+              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show a term unification error as a string"}}}]}}}}},
+    {
+      "term": {
         "name": "hydra.core.print.errors.typeArityMismatchError",
         "signature": {
           "typeParameters": [],

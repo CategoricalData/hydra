@@ -1,0 +1,527 @@
+{
+  "name": "hydra.core.modal",
+  "metadata": {
+    "description": "A model for modally qualified assertions over typed graphs",
+    "comments": [],
+    "seeAlso": [],
+    "provisions": []},
+  "dependencies": [{"module": "hydra.core.graph"}, {"module": "hydra.core.model"}],
+  "definitions": [
+    {
+      "type": {
+        "name": "hydra.core.modal.Assertion",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "name",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.model.Name"},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "A stable identifier; other assertions may refer to it (hearsay, warrant, retraction)"}}}]}}}},
+                  {
+                    "name": "statement",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.modal.Statement"},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The asserted statement"}}}]}}}},
+                  {
+                    "name": "annotation",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.model.Term"},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "A map term, as in AnnotatedTerm: evidence, mode, basis, capture time, confidence"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {"literal": {"string": "A statement together with a stable identifier and annotations"}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.core.modal.Envelope",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "modality",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.model.Name"},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "The name of a Modality declared in the mode theory"}}}]}}}},
+                  {
+                    "name": "index",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"variable": "hydra.core.model.Term"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "The index of the modality; required if and only if the modality is indexed"}}}]}}}},
+                  {
+                    "name": "body",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.modal.Statement"},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The qualified statement"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {
+                      "literal": {
+                        "string": "A modal operator applied to a statement. Variables in the body are scoped to the world which the envelope denotes."}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.core.modal.Equation",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "left",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.model.Term"},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The left-hand side of the equation"}}}]}}}},
+                  {
+                    "name": "right",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.model.Term"},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The right-hand side of the equation"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {"literal": {"string": "An equation between two terms of the data fragment, solved by unification rather than tested"}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.core.modal.Fiber",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "world",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.modal.World"},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The world of the fiber"}}}]}}}},
+                  {
+                    "name": "graph",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.graph.Graph"},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The bound terms at that world"}}}]}}}},
+                  {
+                    "name": "nulls",
+                    "type": {
+                      "annotated": {
+                        "body": {"set": {"variable": "hydra.core.model.Name"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "The unresolved variables of this fiber; each is an obligation"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {
+                      "literal": {"string": "The projection of a store to a single world: the bound terms at that world, and its unresolved nulls"}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.core.modal.Fragment",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "bindings",
+                    "type": {
+                      "annotated": {
+                        "body": {"list": {"variable": "hydra.core.model.Binding"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {
+                                "literal": {"string": "The bindings of the fragment, e.g. ford := record(Person){name = \"Ford Prefect\", birthPlace = v0}"}}}]}}}},
+                  {
+                    "name": "nulls",
+                    "type": {
+                      "annotated": {
+                        "body": {"set": {"variable": "hydra.core.model.Name"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {
+                                "literal": {
+                                  "string": "The free variables of the bindings which are unknowns. Globally unique; scoped to the world of the enclosing envelope."}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {
+                      "literal": {"string": "A set of bindings, some of whose free variables are nulls (typed unknowns) rather than references"}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.core.modal.FrameCondition",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "union": [
+                  {
+                    "name": "reflexive",
+                    "type": {
+                      "annotated": {
+                        "body": "unit",
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Reflexive (T)"}}}]}}}},
+                  {
+                    "name": "serial",
+                    "type": {
+                      "annotated": {
+                        "body": "unit",
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Serial (D)"}}}]}}}},
+                  {
+                    "name": "transitive",
+                    "type": {
+                      "annotated": {
+                        "body": "unit",
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Transitive (4)"}}}]}}}},
+                  {
+                    "name": "symmetric",
+                    "type": {
+                      "annotated": {
+                        "body": "unit",
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Symmetric (B)"}}}]}}}},
+                  {
+                    "name": "euclidean",
+                    "type": {
+                      "annotated": {
+                        "body": "unit",
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Euclidean (5)"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {
+                      "literal": {"string": "A frame condition on the accessibility relation of a modality (the Sahlqvist menu: T, D, 4, B, 5)"}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.core.modal.Modality",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "name",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.model.Name"},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {
+                                "literal": {"string": "The name by which envelopes and rules refer to the modality, e.g. knows, obligatory, during, at"}}}]}}}},
+                  {
+                    "name": "frameConditions",
+                    "type": {
+                      "annotated": {
+                        "body": {"set": {"variable": "hydra.core.modal.FrameCondition"}},
+                        "annotation": {
+                          "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The frame conditions of the modality"}}}]}}}},
+                  {
+                    "name": "index",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"variable": "hydra.core.model.Type"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "The index type, if any: an agent for knows, a time type for during, a place type for at"}}}]}}}},
+                  {
+                    "name": "accessibility",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"variable": "hydra.core.model.Name"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {
+                                "literal": {
+                                  "string": "A schema record type realizing the accessibility relation (e.g. PartOf), if it is explicit rather than implicit"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {
+                      "literal": {
+                        "string": "A modality, declared by an application as data. No frame conditions means K; S4 is {reflexive, transitive}; KD45 is {serial, transitive, euclidean}."}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.core.modal.ModeTheory",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "modalities",
+                    "type": {
+                      "annotated": {
+                        "body": {"list": {"variable": "hydra.core.modal.Modality"}},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The declared modalities"}}}]}}}},
+                  {
+                    "name": "rules",
+                    "type": {
+                      "annotated": {
+                        "body": {"list": {"variable": "hydra.core.modal.Rule"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "The rules, including bridge rules between modalities"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {"literal": {"string": "The logic of an application: its modalities, and the rules relating them"}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.core.modal.Rule",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "name",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.model.Name"},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The name of the rule"}}}]}}}},
+                  {
+                    "name": "parameters",
+                    "type": {
+                      "annotated": {
+                        "body": {"list": {"variable": "hydra.core.modal.RuleParameter"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {
+                                "literal": {"string": "The pattern variables; consequent-only variables are existential and become fresh nulls on firing"}}}]}}}},
+                  {
+                    "name": "antecedent",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.modal.Statement"},
+                        "annotation": {
+                          "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The condition under which the rule fires"}}}]}}}},
+                  {
+                    "name": "consequent",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.modal.Statement"},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "The statement produced; equations only for an EGD, a different envelope for a bridge rule"}}}]}}}},
+                  {
+                    "name": "defeasible",
+                    "type": {
+                      "annotated": {
+                        "body": {"literal": "boolean"},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {
+                                "literal": {
+                                  "string": "Whether the rule is defeasible, i.e. its consequence is stored as a claim rather than applied unconditionally"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {
+                      "literal": {"string": "A tuple-generating dependency; with only equations in the consequent, an equality-generating dependency"}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.core.modal.RuleParameter",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "name",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.model.Name"},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The name of the variable"}}}]}}}},
+                  {
+                    "name": "type",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.model.Type"},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "The type of the variable; a parameter of type Statement is schematic"}}}]}}}}]},
+              "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A typed pattern variable of a rule"}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.core.modal.Statement",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "union": [
+                  {
+                    "name": "fragment",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.modal.Fragment"},
+                        "annotation": {
+                          "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A partial or complete set of bindings"}}}]}}}},
+                  {
+                    "name": "conjunction",
+                    "type": {
+                      "annotated": {
+                        "body": {"list": {"variable": "hydra.core.modal.Statement"}},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "All of the statements hold"}}}]}}}},
+                  {
+                    "name": "disjunction",
+                    "type": {
+                      "annotated": {
+                        "body": {"list": {"variable": "hydra.core.modal.Statement"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "Store policy: opaque unless a rule case-splits on it"}}}]}}}},
+                  {
+                    "name": "negation",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.modal.Statement"},
+                        "annotation": {
+                          "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Store policy: admitted only under a modality"}}}]}}}},
+                  {
+                    "name": "equation",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.modal.Equation"},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "An equation, solved by unification"}}}]}}}},
+                  {
+                    "name": "modal",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.modal.Envelope"},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A modally qualified statement"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {"literal": {"string": "A statement in the object-level logic. Terms are restricted to the data fragment of Term."}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.core.modal.Store",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "schema",
+                    "type": {
+                      "annotated": {
+                        "body": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.TypeScheme"}}},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The schema, shared by every world"}}}]}}}},
+                  {
+                    "name": "modeTheory",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.modal.ModeTheory"},
+                        "annotation": {
+                          "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The modalities and rules of the application"}}}]}}}},
+                  {
+                    "name": "assertions",
+                    "type": {
+                      "annotated": {
+                        "body": {"list": {"variable": "hydra.core.modal.Assertion"}},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The assertions"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {"literal": {"string": "A set of assertions over one shared schema, with the application's mode theory"}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.core.modal.World",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {"wrap": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {
+                      "literal": {
+                        "string": "A world: an assignment of terms to modality names, e.g. {knows = alice, during = 1946}. The ground world is the empty map."}}}]}}},
+          "constraints": []}}}]}

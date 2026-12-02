@@ -515,6 +515,39 @@
           "constraints": []}}},
     {
       "type": {
+        "name": "hydra.core.errors.TermUnificationError",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "leftTerm",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.model.Term"},
+                        "annotation": {
+                          "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The left-hand term in the unification"}}}]}}}},
+                  {
+                    "name": "rightTerm",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.model.Term"},
+                        "annotation": {
+                          "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The right-hand term in the unification"}}}]}}}},
+                  {
+                    "name": "message",
+                    "type": {
+                      "annotated": {
+                        "body": {"literal": "string"},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A human-readable error message"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {"key": {"variable": "description"}, "value": {"literal": {"string": "An error that occurred during term unification"}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
         "name": "hydra.core.errors.UnexpectedShapeError",
         "body": {
           "variables": [],

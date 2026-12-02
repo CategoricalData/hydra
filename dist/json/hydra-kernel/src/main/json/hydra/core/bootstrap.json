@@ -7244,6 +7244,202 @@
                       "annotation": {"map": [{"key": {"variable": "type"}, "value": {"variable": "hydra.core.model.Type"}}]}}}},
                 {
                   "key": {
+                    "wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "hydra.core.errors.TermUnificationError"}}}},
+                  "value": {
+                    "annotated": {
+                      "body": {
+                        "inject": {
+                          "typeName": "hydra.core.model.Type",
+                          "field": {
+                            "name": "annotated",
+                            "term": {
+                              "record": {
+                                "typeName": "hydra.core.model.AnnotatedType",
+                                "fields": [
+                                  {
+                                    "name": "body",
+                                    "term": {
+                                      "inject": {
+                                        "typeName": "hydra.core.model.Type",
+                                        "field": {
+                                          "name": "record",
+                                          "term": {
+                                            "list": [
+                                              {
+                                                "record": {
+                                                  "typeName": "hydra.core.model.FieldType",
+                                                  "fields": [
+                                                    {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "leftTerm"}}}}},
+                                                    {
+                                                      "name": "type",
+                                                      "term": {
+                                                        "inject": {
+                                                          "typeName": "hydra.core.model.Type",
+                                                          "field": {
+                                                            "name": "annotated",
+                                                            "term": {
+                                                              "record": {
+                                                                "typeName": "hydra.core.model.AnnotatedType",
+                                                                "fields": [
+                                                                  {
+                                                                    "name": "body",
+                                                                    "term": {
+                                                                      "inject": {
+                                                                        "typeName": "hydra.core.model.Type",
+                                                                        "field": {
+                                                                          "name": "variable",
+                                                                          "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "hydra.core.model.Term"}}}}}}}},
+                                                                  {
+                                                                    "name": "annotation",
+                                                                    "term": {
+                                                                      "inject": {
+                                                                        "typeName": "hydra.core.model.Term",
+                                                                        "field": {
+                                                                          "name": "map",
+                                                                          "term": {
+                                                                            "map": [
+                                                                              {
+                                                                                "key": {
+                                                                                  "inject": {
+                                                                                    "typeName": "hydra.core.model.Term",
+                                                                                    "field": {
+                                                                                      "name": "variable",
+                                                                                      "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "description"}}}}}}},
+                                                                                "value": {
+                                                                                  "inject": {
+                                                                                    "typeName": "hydra.core.model.Term",
+                                                                                    "field": {
+                                                                                      "name": "literal",
+                                                                                      "term": {
+                                                                                        "inject": {
+                                                                                          "typeName": "hydra.core.model.Literal",
+                                                                                          "field": {"name": "string", "term": {"literal": {"string": "The left-hand term in the unification"}}}}}}}}}]}}}}}]}}}}}}]}},
+                                              {
+                                                "record": {
+                                                  "typeName": "hydra.core.model.FieldType",
+                                                  "fields": [
+                                                    {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "rightTerm"}}}}},
+                                                    {
+                                                      "name": "type",
+                                                      "term": {
+                                                        "inject": {
+                                                          "typeName": "hydra.core.model.Type",
+                                                          "field": {
+                                                            "name": "annotated",
+                                                            "term": {
+                                                              "record": {
+                                                                "typeName": "hydra.core.model.AnnotatedType",
+                                                                "fields": [
+                                                                  {
+                                                                    "name": "body",
+                                                                    "term": {
+                                                                      "inject": {
+                                                                        "typeName": "hydra.core.model.Type",
+                                                                        "field": {
+                                                                          "name": "variable",
+                                                                          "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "hydra.core.model.Term"}}}}}}}},
+                                                                  {
+                                                                    "name": "annotation",
+                                                                    "term": {
+                                                                      "inject": {
+                                                                        "typeName": "hydra.core.model.Term",
+                                                                        "field": {
+                                                                          "name": "map",
+                                                                          "term": {
+                                                                            "map": [
+                                                                              {
+                                                                                "key": {
+                                                                                  "inject": {
+                                                                                    "typeName": "hydra.core.model.Term",
+                                                                                    "field": {
+                                                                                      "name": "variable",
+                                                                                      "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "description"}}}}}}},
+                                                                                "value": {
+                                                                                  "inject": {
+                                                                                    "typeName": "hydra.core.model.Term",
+                                                                                    "field": {
+                                                                                      "name": "literal",
+                                                                                      "term": {
+                                                                                        "inject": {
+                                                                                          "typeName": "hydra.core.model.Literal",
+                                                                                          "field": {"name": "string", "term": {"literal": {"string": "The right-hand term in the unification"}}}}}}}}}]}}}}}]}}}}}}]}},
+                                              {
+                                                "record": {
+                                                  "typeName": "hydra.core.model.FieldType",
+                                                  "fields": [
+                                                    {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "message"}}}}},
+                                                    {
+                                                      "name": "type",
+                                                      "term": {
+                                                        "inject": {
+                                                          "typeName": "hydra.core.model.Type",
+                                                          "field": {
+                                                            "name": "annotated",
+                                                            "term": {
+                                                              "record": {
+                                                                "typeName": "hydra.core.model.AnnotatedType",
+                                                                "fields": [
+                                                                  {
+                                                                    "name": "body",
+                                                                    "term": {
+                                                                      "inject": {
+                                                                        "typeName": "hydra.core.model.Type",
+                                                                        "field": {
+                                                                          "name": "literal",
+                                                                          "term": {"inject": {"typeName": "hydra.core.model.LiteralType", "field": {"name": "string", "term": "unit"}}}}}}},
+                                                                  {
+                                                                    "name": "annotation",
+                                                                    "term": {
+                                                                      "inject": {
+                                                                        "typeName": "hydra.core.model.Term",
+                                                                        "field": {
+                                                                          "name": "map",
+                                                                          "term": {
+                                                                            "map": [
+                                                                              {
+                                                                                "key": {
+                                                                                  "inject": {
+                                                                                    "typeName": "hydra.core.model.Term",
+                                                                                    "field": {
+                                                                                      "name": "variable",
+                                                                                      "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "description"}}}}}}},
+                                                                                "value": {
+                                                                                  "inject": {
+                                                                                    "typeName": "hydra.core.model.Term",
+                                                                                    "field": {
+                                                                                      "name": "literal",
+                                                                                      "term": {
+                                                                                        "inject": {
+                                                                                          "typeName": "hydra.core.model.Literal",
+                                                                                          "field": {"name": "string", "term": {"literal": {"string": "A human-readable error message"}}}}}}}}}]}}}}}]}}}}}}]}}]}}}}},
+                                  {
+                                    "name": "annotation",
+                                    "term": {
+                                      "inject": {
+                                        "typeName": "hydra.core.model.Term",
+                                        "field": {
+                                          "name": "map",
+                                          "term": {
+                                            "map": [
+                                              {
+                                                "key": {
+                                                  "inject": {
+                                                    "typeName": "hydra.core.model.Term",
+                                                    "field": {
+                                                      "name": "variable",
+                                                      "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "description"}}}}}}},
+                                                "value": {
+                                                  "inject": {
+                                                    "typeName": "hydra.core.model.Term",
+                                                    "field": {
+                                                      "name": "literal",
+                                                      "term": {
+                                                        "inject": {
+                                                          "typeName": "hydra.core.model.Literal",
+                                                          "field": {"name": "string", "term": {"literal": {"string": "An error that occurred during term unification"}}}}}}}}}]}}}}}]}}}}},
+                      "annotation": {"map": [{"key": {"variable": "type"}, "value": {"variable": "hydra.core.model.Type"}}]}}}},
+                {
+                  "key": {
                     "wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "hydra.core.errors.UnexpectedShapeError"}}}},
                   "value": {
                     "annotated": {
@@ -22371,6 +22567,203 @@
                                                           "field": {
                                                             "name": "string",
                                                             "term": {"literal": {"string": "The result of a term, consisting of a type and an optional human-readable description."}}}}}}}}}]}}}}}]}}}}},
+                      "annotation": {"map": [{"key": {"variable": "type"}, "value": {"variable": "hydra.core.model.Type"}}]}}}},
+                {
+                  "key": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "hydra.core.typing.TermConstraint"}}}},
+                  "value": {
+                    "annotated": {
+                      "body": {
+                        "inject": {
+                          "typeName": "hydra.core.model.Type",
+                          "field": {
+                            "name": "annotated",
+                            "term": {
+                              "record": {
+                                "typeName": "hydra.core.model.AnnotatedType",
+                                "fields": [
+                                  {
+                                    "name": "body",
+                                    "term": {
+                                      "inject": {
+                                        "typeName": "hydra.core.model.Type",
+                                        "field": {
+                                          "name": "record",
+                                          "term": {
+                                            "list": [
+                                              {
+                                                "record": {
+                                                  "typeName": "hydra.core.model.FieldType",
+                                                  "fields": [
+                                                    {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "left"}}}}},
+                                                    {
+                                                      "name": "type",
+                                                      "term": {
+                                                        "inject": {
+                                                          "typeName": "hydra.core.model.Type",
+                                                          "field": {
+                                                            "name": "annotated",
+                                                            "term": {
+                                                              "record": {
+                                                                "typeName": "hydra.core.model.AnnotatedType",
+                                                                "fields": [
+                                                                  {
+                                                                    "name": "body",
+                                                                    "term": {
+                                                                      "inject": {
+                                                                        "typeName": "hydra.core.model.Type",
+                                                                        "field": {
+                                                                          "name": "variable",
+                                                                          "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "hydra.core.model.Term"}}}}}}}},
+                                                                  {
+                                                                    "name": "annotation",
+                                                                    "term": {
+                                                                      "inject": {
+                                                                        "typeName": "hydra.core.model.Term",
+                                                                        "field": {
+                                                                          "name": "map",
+                                                                          "term": {
+                                                                            "map": [
+                                                                              {
+                                                                                "key": {
+                                                                                  "inject": {
+                                                                                    "typeName": "hydra.core.model.Term",
+                                                                                    "field": {
+                                                                                      "name": "variable",
+                                                                                      "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "description"}}}}}}},
+                                                                                "value": {
+                                                                                  "inject": {
+                                                                                    "typeName": "hydra.core.model.Term",
+                                                                                    "field": {
+                                                                                      "name": "literal",
+                                                                                      "term": {
+                                                                                        "inject": {
+                                                                                          "typeName": "hydra.core.model.Literal",
+                                                                                          "field": {"name": "string", "term": {"literal": {"string": "The left-hand side of the constraint"}}}}}}}}}]}}}}}]}}}}}}]}},
+                                              {
+                                                "record": {
+                                                  "typeName": "hydra.core.model.FieldType",
+                                                  "fields": [
+                                                    {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "right"}}}}},
+                                                    {
+                                                      "name": "type",
+                                                      "term": {
+                                                        "inject": {
+                                                          "typeName": "hydra.core.model.Type",
+                                                          "field": {
+                                                            "name": "annotated",
+                                                            "term": {
+                                                              "record": {
+                                                                "typeName": "hydra.core.model.AnnotatedType",
+                                                                "fields": [
+                                                                  {
+                                                                    "name": "body",
+                                                                    "term": {
+                                                                      "inject": {
+                                                                        "typeName": "hydra.core.model.Type",
+                                                                        "field": {
+                                                                          "name": "variable",
+                                                                          "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "hydra.core.model.Term"}}}}}}}},
+                                                                  {
+                                                                    "name": "annotation",
+                                                                    "term": {
+                                                                      "inject": {
+                                                                        "typeName": "hydra.core.model.Term",
+                                                                        "field": {
+                                                                          "name": "map",
+                                                                          "term": {
+                                                                            "map": [
+                                                                              {
+                                                                                "key": {
+                                                                                  "inject": {
+                                                                                    "typeName": "hydra.core.model.Term",
+                                                                                    "field": {
+                                                                                      "name": "variable",
+                                                                                      "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "description"}}}}}}},
+                                                                                "value": {
+                                                                                  "inject": {
+                                                                                    "typeName": "hydra.core.model.Term",
+                                                                                    "field": {
+                                                                                      "name": "literal",
+                                                                                      "term": {
+                                                                                        "inject": {
+                                                                                          "typeName": "hydra.core.model.Literal",
+                                                                                          "field": {"name": "string", "term": {"literal": {"string": "The right-hand side of the constraint"}}}}}}}}}]}}}}}]}}}}}}]}},
+                                              {
+                                                "record": {
+                                                  "typeName": "hydra.core.model.FieldType",
+                                                  "fields": [
+                                                    {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "comment"}}}}},
+                                                    {
+                                                      "name": "type",
+                                                      "term": {
+                                                        "inject": {
+                                                          "typeName": "hydra.core.model.Type",
+                                                          "field": {
+                                                            "name": "annotated",
+                                                            "term": {
+                                                              "record": {
+                                                                "typeName": "hydra.core.model.AnnotatedType",
+                                                                "fields": [
+                                                                  {
+                                                                    "name": "body",
+                                                                    "term": {
+                                                                      "inject": {
+                                                                        "typeName": "hydra.core.model.Type",
+                                                                        "field": {
+                                                                          "name": "literal",
+                                                                          "term": {"inject": {"typeName": "hydra.core.model.LiteralType", "field": {"name": "string", "term": "unit"}}}}}}},
+                                                                  {
+                                                                    "name": "annotation",
+                                                                    "term": {
+                                                                      "inject": {
+                                                                        "typeName": "hydra.core.model.Term",
+                                                                        "field": {
+                                                                          "name": "map",
+                                                                          "term": {
+                                                                            "map": [
+                                                                              {
+                                                                                "key": {
+                                                                                  "inject": {
+                                                                                    "typeName": "hydra.core.model.Term",
+                                                                                    "field": {
+                                                                                      "name": "variable",
+                                                                                      "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "description"}}}}}}},
+                                                                                "value": {
+                                                                                  "inject": {
+                                                                                    "typeName": "hydra.core.model.Term",
+                                                                                    "field": {
+                                                                                      "name": "literal",
+                                                                                      "term": {
+                                                                                        "inject": {
+                                                                                          "typeName": "hydra.core.model.Literal",
+                                                                                          "field": {
+                                                                                            "name": "string",
+                                                                                            "term": {"literal": {"string": "A description of the term constraint which may be used for tracing or debugging"}}}}}}}}}]}}}}}]}}}}}}]}}]}}}}},
+                                  {
+                                    "name": "annotation",
+                                    "term": {
+                                      "inject": {
+                                        "typeName": "hydra.core.model.Term",
+                                        "field": {
+                                          "name": "map",
+                                          "term": {
+                                            "map": [
+                                              {
+                                                "key": {
+                                                  "inject": {
+                                                    "typeName": "hydra.core.model.Term",
+                                                    "field": {
+                                                      "name": "variable",
+                                                      "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "description"}}}}}}},
+                                                "value": {
+                                                  "inject": {
+                                                    "typeName": "hydra.core.model.Term",
+                                                    "field": {
+                                                      "name": "literal",
+                                                      "term": {
+                                                        "inject": {
+                                                          "typeName": "hydra.core.model.Literal",
+                                                          "field": {"name": "string", "term": {"literal": {"string": "An assertion that two terms can be unified into a single term"}}}}}}}}}]}}}}}]}}}}},
                       "annotation": {"map": [{"key": {"variable": "type"}, "value": {"variable": "hydra.core.model.Type"}}]}}}},
                 {
                   "key": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "hydra.core.typing.TermSignature"}}}},

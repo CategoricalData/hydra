@@ -263,6 +263,45 @@
           "constraints": []}}},
     {
       "type": {
+        "name": "hydra.core.typing.TermConstraint",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "left",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.model.Term"},
+                        "annotation": {
+                          "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The left-hand side of the constraint"}}}]}}}},
+                  {
+                    "name": "right",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.model.Term"},
+                        "annotation": {
+                          "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The right-hand side of the constraint"}}}]}}}},
+                  {
+                    "name": "comment",
+                    "type": {
+                      "annotated": {
+                        "body": {"literal": "string"},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "A description of the term constraint which may be used for tracing or debugging"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {"literal": {"string": "An assertion that two terms can be unified into a single term"}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
         "name": "hydra.core.typing.TermSignature",
         "body": {
           "variables": [],
