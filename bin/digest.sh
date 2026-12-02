@@ -149,6 +149,26 @@ read_scalar() {
   jq -r --arg f "$field" --arg d "$dflt" '.[$f] // $d' "$file" 2>/dev/null || printf '%s' "$dflt"
 }
 
+# Print how two sorted "key<TAB>hash" lists differ, for a cache-miss report (#841): up to three keys, each marked
+# changed, added (in the current list only) or removed (in the recorded list only), then the total count.
+# $1 = recorded list, $2 = current list.
+report_kv_difference() {
+  local diffs total
+  diffs="$(awk -F'\t' '
+    NR == FNR { if ($1 != "") recorded[$1] = $2; next }
+    $1 != "" { current[$1] = $2 }
+    END {
+      for (k in current) {
+        if (!(k in recorded)) print k "\tadded"
+        else if (recorded[k] != current[k]) print k "\tchanged"
+      }
+      for (k in recorded) if (!(k in current)) print k "\tremoved"
+    }' <(printf '%s\n' "$1") <(printf '%s\n' "$2") | LC_ALL=C sort)"
+  total="$(printf '%s\n' "$diffs" | grep -c .)"
+  printf '%s\n' "$diffs" | head -3 | awk -F'\t' '$1 != "" { print "    " $2 ": " $1 }'
+  [ "$total" -le 3 ] || echo "    ... $total entries differ in all"
+}
+
 # ---------------------------------------------------------------------------
 # The generator stamp + generation record, sourced entirely from the
 # HYDRA_GENERATOR_STAMP / HYDRA_GENERATION_* env vars the shell assembler already
@@ -288,7 +308,9 @@ do_fresh() {
   recorded_inputs="$(read_entry_hashes "$output_digest" inputs | LC_ALL=C sort)"
   current_inputs="$(read_kv_map "$input_digest" moduleHashes | LC_ALL=C sort)"
   if [ "$recorded_inputs" != "$current_inputs" ]; then
-    echo "  digest.sh: input mismatch; cache miss"; return 1
+    echo "  digest.sh: input mismatch ($input_digest vs $output_digest); cache miss"
+    report_kv_difference "$recorded_inputs" "$current_inputs"
+    return 1
   fi
 
   # 2. Generator stamp must match.
@@ -296,7 +318,14 @@ do_fresh() {
   current_gen="$(generator_stamp)"
   recorded_gen="$(read_scalar "$output_digest" generator "v0-unstamped")"
   if [ "$current_gen" != "$recorded_gen" ]; then
-    echo "  digest.sh: generator stamp mismatch ($recorded_gen vs $current_gen); cache miss"; return 1
+    echo "  digest.sh: generator stamp mismatch ($recorded_gen vs $current_gen) for $output_digest; cache miss"
+    echo "    recorded at $(jq -r '"revision \(.generation.revision // "?"), \(.generation.timestamp // "?")"' \
+      "$output_digest" 2>/dev/null)"
+    if [ -n "${HYDRA_GENERATOR_STAMP_INPUTS:-}" ]; then
+      echo "    the current stamp covers:"
+      printf '%s\n' "$HYDRA_GENERATOR_STAMP_INPUTS" | sed 's/^/      /'
+    fi
+    return 1
   fi
 
   # 3. #347 transitive: package selfHash + deps must match.
@@ -309,7 +338,9 @@ do_fresh() {
   input_deps="$(read_kv_map "$input_digest" dependencyHashes | LC_ALL=C sort)"
   recorded_deps="$(read_kv_map "$output_digest" dependencyHashes | LC_ALL=C sort)"
   if [ "$input_deps" != "$recorded_deps" ]; then
-    echo "  digest.sh: package deps mismatch; cache miss"; return 1
+    echo "  digest.sh: package deps mismatch ($input_digest vs $output_digest); cache miss"
+    report_kv_difference "$recorded_deps" "$input_deps"
+    return 1
   fi
 
   # 4. Every recorded output file must exist and hash to the recorded value.
@@ -319,11 +350,11 @@ do_fresh() {
     [ -n "$key" ] || continue
     abs="$output_dir/$key"
     if [ ! -f "$abs" ]; then
-      echo "  digest.sh: output files missing or modified; cache miss"; return 1
+      echo "  digest.sh: output file missing ($abs); cache miss"; return 1
     fi
     actual="$(hash_file "$abs")"
     if [ "$actual" != "$hash" ]; then
-      echo "  digest.sh: output files missing or modified; cache miss"; return 1
+      echo "  digest.sh: output file modified since generation ($abs); cache miss"; return 1
     fi
   done < <(read_entry_hashes "$output_digest" outputs)
 

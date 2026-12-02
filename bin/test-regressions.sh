@@ -19,6 +19,7 @@
 #   bin/test-assembly-plan-conformance.sh     (guards #416, hermetic — apply-assembly-plan.sh ≡ plan oracle)
 #   bin/test-digest-conformance.sh            (guards #416, hermetic — bin/digest.sh ≡ digest-check oracle;
 #                                              oracle opt-in via HYDRA_DIGEST_ORACLE=1 + stack slot)
+#   bin/test-digest-miss-report.sh            (guards #841, hermetic — a digest.sh cache miss names its cause)
 #   bin/test-build-host-independence.sh       (guards #416 Phase-A, hermetic — no production digest-check
 #                                              invocation creeps back into the downstream build path)
 #   bin/test-generator-config-conformance.sh  (guards #559 Phase-A, hermetic — generator/host set stays
@@ -66,6 +67,7 @@ SCRIPTS=(
     "test-header-idempotency.sh"
     "test-assembly-plan-conformance.sh"
     "test-digest-conformance.sh"
+    "test-digest-miss-report.sh"
     "test-build-host-independence.sh"
     "test-generator-config-conformance.sh"
     "test-generator-stamp-coder-copy.sh"

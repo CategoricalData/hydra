@@ -16,6 +16,7 @@
 #   assemble_check_fresh_readonly <input_digest> <output_dir> <output_digest>
 #   assemble_refresh_digest <input_digest> <output_dir> <output_digest>
 #   compute_generator_stamp <target_lang>
+#   generator_stamp_inputs <target_lang>
 #   batch_emit_packages
 #
 # Digest helpers shell out to `digest-check` (Haskell exec). Caller
@@ -86,6 +87,14 @@ warn_if_generator_coder_stale() {
 }
 
 compute_generator_stamp() {
+    local inputs
+    inputs="$(generator_stamp_inputs "$1")" || return 1
+    generator_stamp_of_inputs "$inputs"
+}
+
+# The component identities the generator stamp hashes, one "<component>:<identity>" line each. export_generation_env
+# exports them as HYDRA_GENERATOR_STAMP_INPUTS, so that bin/digest.sh can show what a mismatched stamp covered (#841).
+generator_stamp_inputs() {
     local lang="$1"
     # #559: coder package is consumer config (languages.<lang>.coderPackage), not a hardcoded
     # case — lisp dialects declare "hydra-lisp" as data, a novel host declares its own.
@@ -97,16 +106,20 @@ compute_generator_stamp() {
     # trips `set -e` in the caller, instead of silently hashing an empty
     # string into the stamp. `printf "%s" "$(cmd)"` does NOT propagate a
     # failing $(cmd) under set -e; a plain assignment does.
-    kernel_id="$(component_identity hydra-kernel)"
-    coder_id="$(component_identity "$coder_pkg")"
-    copy_id="$(generator_coder_copy_identity "$coder_pkg")"
-    {
-        printf 'kernel:%s\n'  "$kernel_id"
-        printf 'coder:%s\n'   "$coder_id"
-        printf 'coder-copy:%s\n' "$copy_id"
-        printf 'runtime:%s\n' "$(runtime_identity "$lang")"
-        printf 'driver:%s\n'  "$(driver_identity)"
-    } | shasum -a 256 | awk '{print substr($1,1,16)}'
+    kernel_id="$(component_identity hydra-kernel)" || return 1
+    coder_id="$(component_identity "$coder_pkg")" || return 1
+    copy_id="$(generator_coder_copy_identity "$coder_pkg")" || return 1
+    printf 'kernel:%s\n'  "$kernel_id"
+    printf 'coder:%s\n'   "$coder_id"
+    printf 'coder-copy:%s\n' "$copy_id"
+    printf 'runtime:%s\n' "$(runtime_identity "$lang")"
+    printf 'driver:%s\n'  "$(driver_identity)"
+}
+
+# The 16-hex-digit stamp of generator_stamp_inputs output (passed as one string; command substitution has dropped
+# its final newline, which is restored here so the hash covers exactly the lines printed).
+generator_stamp_of_inputs() {
+    printf '%s\n' "$1" | shasum -a 256 | awk '{print substr($1,1,16)}'
 }
 
 # Export the full generation-provenance environment (#413 / #523) for a
@@ -138,8 +151,9 @@ compute_generator_stamp() {
 # one; publishing simply also records it (harmless, optional for published).
 export_generation_env() {
     local lang="$1"
-    export HYDRA_GENERATOR_STAMP
-    HYDRA_GENERATOR_STAMP="$(compute_generator_stamp "$lang")"
+    export HYDRA_GENERATOR_STAMP HYDRA_GENERATOR_STAMP_INPUTS
+    HYDRA_GENERATOR_STAMP_INPUTS="$(generator_stamp_inputs "$lang")"
+    HYDRA_GENERATOR_STAMP="$(generator_stamp_of_inputs "$HYDRA_GENERATOR_STAMP_INPUTS")"
 
     # Resolve the kernel's identity the same way the stamp does. A published
     # host yields `host:hydra-kernel:<ver>`; anything else is a local content

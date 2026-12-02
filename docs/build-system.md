@@ -600,6 +600,9 @@ hashes are stale anyway, so the next build re-derives them).
 A missing or stale digest is always a cache miss, never a correctness problem. The
 first build after a fresh clone or after a merge runs without cache hits and rebuilds
 the digests as it goes; subsequent runs hit the cache normally.
+Each miss that `bin/digest.sh fresh` reports names its cause (#841): the input or dependency keys that changed,
+appeared or disappeared, the recorded revision plus the components of the current generator stamp, or the path of
+the missing or modified output file.
 
 The self-hosted coders used to have an incomplete input digest: it hashed only the
 `hydra.dsl.<lang>.*` modules, not the native-generator-owned `hydra.<lang>.*` modules
