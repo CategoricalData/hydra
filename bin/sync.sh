@@ -289,6 +289,8 @@ LANG_UNION=$(printf '%s\n' $HOSTS $TARGETS | awk '!seen[$0]++' | xargs)
 #   - haskell is in neither --hosts nor --targets (nothing compiles the Haskell
 #     kernel/coders this run) — this now covers the 4 Lisp dialects too, since
 #     #787 removed Phase 3's Lisp-specific GENERATOR_HOST=haskell override, AND
+#   - go is in neither (heads/go/bin/assemble-distribution.sh generates through the Haskell host,
+#     so a go sync builds GHC however it starts), AND
 #   - HOST_MODE is not 'local' — an explicit --local-host sync is deliberately
 #     asking to build the Haskell host from source, AND
 #   - dist/json is present (the transform source of truth; it is git-tracked, so
@@ -317,7 +319,7 @@ HASKELL_FREE_FAST_PATH=false
 # check-sources-fresh.py compares against the stamp recorded after Phase 1 below or, on a cold tree,
 # against the merge-base with origin/main.
 if [ "$HOST_MODE" != "local" ] \
-   && ! printf '%s\n' $LANG_UNION | grep -qx haskell \
+   && ! printf '%s\n' $LANG_UNION | grep -qxE 'haskell|go' \
    && [ -d "$HYDRA_ROOT/dist/json" ] \
    && python3 "$HYDRA_ROOT/bin/lib/check-sources-fresh.py" "$HYDRA_ROOT"; then
     # bin/digest.sh (the fast path's input-digest seeding below) resolves paths via $HYDRA_ROOT_DIR.
@@ -813,7 +815,7 @@ if [ "$HASKELL_FREE_FAST_PATH" = "true" ]; then
     for L in $LANG_UNION; do
         case "$L" in
             java)                                   _fastpath_pkgs="$_fastpath_pkgs hydra-jvm hydra-java" ;;
-            python|scala|typescript|go)             _fastpath_pkgs="$_fastpath_pkgs hydra-$L" ;;
+            python|scala|typescript)                _fastpath_pkgs="$_fastpath_pkgs hydra-$L" ;;
             clojure|scheme|common-lisp|emacs-lisp)  _fastpath_pkgs="$_fastpath_pkgs hydra-lisp" ;;
         esac
     done

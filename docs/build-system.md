@@ -1239,6 +1239,8 @@ A source edit therefore sends a non-Haskell sync down the full path instead of l
 It no longer also requires a fresh `dist/<lang>/hydra-build` (#797): `hydra-build` seeds through the published Java
 target-driver rather than Haskell (see "Seeding `hydra-build`" under [the genuinely cold case](#the-genuinely-cold-case-seeding-disthaskellhydra-kernel-with-no-host-built-anywhere-yet)), so the
 fast path regenerates it like any other package.
+A sync that includes Go also takes the full path, because Go is generated only by the Haskell host
+(`heads/go/bin/assemble-distribution.sh`).
 One cold case still takes the full path: while the Java host is built locally (`hostOverrides["java"]` is
 `"local"`), the fast path requires every `dist/java` kernel and coder tree that build compiles.
 The local build compiles those trees itself, so it cannot regenerate them from nothing; the Haskell host seeds them.
