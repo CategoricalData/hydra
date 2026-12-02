@@ -10,7 +10,7 @@ allowed-tools:
   - Bash(ls *)
   - Bash(mv *)
   - Bash(cp *)
-  - Bash(bin/spawn-issue-worktree.sh *)
+  - Bash(../../external/agents/bin/spawn-issue-worktree.sh *)
 ---
 
 # Present, discuss, and disposition proposed issues
@@ -58,7 +58,7 @@ a verdict, nothing lingers half-proposed.
    - **Spawn** (usually wanted with file — confirm if the user didn't say):
      check `worktrees/closed/` for a prior worktree on the same issue first;
      then `COORDINATOR=<current-coordinator> TYPE=<bug|feature|task>
-     PARENT=<parent-NNN> bin/spawn-issue-worktree.sh <NNN> <slug> "<title>"`.
+     PARENT=<parent-NNN> ../../external/agents/bin/spawn-issue-worktree.sh <NNN> <slug> "<title>"`.
      COORDINATOR must be the coordinator CURRENT at spawn time — a stale
      value misroutes the worker's briefing (observed failure). If the new
      issue's parent belongs to another coordinator's subtree, spawn under

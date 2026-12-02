@@ -480,7 +480,7 @@ fleet_stalled_design() {
 # every prompt (idle "waiting for input", trust prompts, etc.), so a prompt CAN
 # still block on a sandbox.
 #
-# The signal ALREADY EXISTS: bin/claude-hooks/notification-hook.sh drops a marker at
+# The signal ALREADY EXISTS: hydra-agents' notification-hook.sh drops a marker at
 # ~/.cache/claude-attention/<worktree>.txt (leading `type:` line = idle_prompt /
 # permission / etc.) whenever a session's Notification fires, and stop-hook.sh clears
 # it when the session resumes. The spawn briefing even PROMISED "the coordinator

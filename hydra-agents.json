@@ -12,6 +12,9 @@
 
   "visibility": "public",
 
+  "_unpopulatedSubmodules_comment": "Only the local-only 'external' worktree populates these; spawn opts every new worktree out (submodule.<name>.update=none). bin/sweep-worktree-optout.sh does the same for existing worktrees.",
+  "unpopulatedSubmodules": ["agents", "wiki", "coordination"],
+
   "_doorbells_comment": "SendMessage only: no tmux pings, which type into panes a human may be typing in (Josh, 2026-11-27).",
   "doorbells": "claude-sendmessage"
 }
