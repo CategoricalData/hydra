@@ -272,10 +272,19 @@ buildFullModule = define "buildFullModule" $
           (Strings.concat (list [var "nsC", string "."])) @@
           (var "other")))
       (var "otherList")) $
+  -- A namespace outside hydra.* is required only when the module declares
+  -- it as a dependency (and, being in nsSet, uses it).
+  "declaredDeps" <~ Lists.map
+    ("dep" ~> Packaging.unModuleName (Packaging.moduleDependencyModule (var "dep")))
+    (Packaging.moduleDependencies (var "mod_")) $
   "referencedNs" <~ ((Lists.distinct :: TypedTerm [String] -> TypedTerm [String]) $ Lists.filter
     ("nsC" ~> Logic.and
       (Logic.not (Equality.equal (var "nsC") (var "nsStr")))
-      (Logic.not (var "hasStrictSuffix" @@ var "nsC" @@ (Sets.toList (var "nsSet" :: TypedTerm (S.Set String))))))
+      (Logic.and
+        (Logic.or
+          (var "strStartsWith" @@ string "hydra." @@ var "nsC")
+          ((Lists.member :: TypedTerm String -> TypedTerm [String] -> TypedTerm Bool) (var "nsC") (var "declaredDeps")))
+        (Logic.not (var "hasStrictSuffix" @@ var "nsC" @@ (Sets.toList (var "nsSet" :: TypedTerm (S.Set String)))))))
     (Sets.toList (var "nsSet" :: TypedTerm (S.Set String)))) $
   "depSentences" <~ (dependencyImports @@ var "referencedNs") $
   -- Assemble the final output: header + imports + type sentences + term
