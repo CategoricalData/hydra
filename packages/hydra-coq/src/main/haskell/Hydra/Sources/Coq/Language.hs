@@ -148,6 +148,10 @@ coqReservedWords = define "coqReservedWords" $
       "Hypothesis", "Inductive", "Instance", "Lemma", "Module", "Notation",
       "Proof", "Qed", "Record", "Require", "Import", "Section", "End",
       "Theorem", "Example", "Variable", "Variables",
+      -- Rocq keywords (Print Keywords; reference manual, Lexical conventions)
+      -- and vernacular command words not listed above
+      "by", "is", "of", "CoFixpoint", "SProp",
+      "Parameter", "Parameters", "Conjecture", "Hypotheses", "Variant",
       -- Coq stdlib names that appear as Hydra-generated lambda parameter names
       "cons", "pair", "nil",
       -- Coq stdlib type constructors that can be shadowed by local let bindings,
@@ -181,6 +185,10 @@ coqStrippedReservedWords = define "coqStrippedReservedWords" $
       "Hypothesis", "Inductive", "Instance", "Lemma", "Module", "Notation",
       "Proof", "Qed", "Record", "Require", "Import", "Section", "End",
       "Theorem", "Example", "Variable", "Variables",
+      -- Rocq keywords (Print Keywords; reference manual, Lexical conventions)
+      -- and vernacular command words not listed above
+      "by", "is", "of", "CoFixpoint", "SProp",
+      "Parameter", "Parameters", "Conjecture", "Hypotheses", "Variant",
       -- Coq stdlib type names
       "bool", "nat", "list", "option", "prod", "sum", "unit",
       "string", "String", "Empty_set",
