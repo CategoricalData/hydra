@@ -82,6 +82,7 @@ module_ = Module {
      toDefinition resolutionError,
      toDefinition subtermPath,
      toDefinition subtermStep,
+     toDefinition termUnificationError,
      toDefinition typeArityMismatchError,
      toDefinition typeMismatchError,
      toDefinition unboundTypeVariablesError,
@@ -268,6 +269,21 @@ subtermStep = define "subtermStep" $
     _SubtermStep_typeApplicationBody>>: constant (string "typeApplicationBody"),
     _SubtermStep_typeLambdaBody>>: constant (string "typeLambdaBody"),
     _SubtermStep_wrapBody>>: constant (string "wrapBody")]
+
+termUnificationError :: TypedTermDefinition (TermUnificationError -> String)
+termUnificationError = define "termUnificationError" $
+  doc "Print a term unification error as a string" $
+  "e" ~>
+  "lt" <~ project _TermUnificationError _TermUnificationError_leftTerm @@ var "e" $
+  "rt" <~ project _TermUnificationError _TermUnificationError_rightTerm @@ var "e" $
+  "msg" <~ project _TermUnificationError _TermUnificationError_message @@ var "e" $
+  Strings.concat $ list [
+    string "term unification error: cannot unify ",
+    PrintCore.term @@ var "lt",
+    string " with ",
+    PrintCore.term @@ var "rt",
+    string ": ",
+    var "msg"]
 
 typeArityMismatchError :: TypedTermDefinition (TypeArityMismatchError -> String)
 typeArityMismatchError = define "typeArityMismatchError" $

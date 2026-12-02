@@ -162,6 +162,18 @@ type ResolutionError = union{
   ## A term had a shape other than the one expected (e.g. a record, an injection)
   unexpectedShape: UnexpectedShapeError}
 
+## An error that occurred during term unification
+type TermUnificationError = record{
+
+  ## The left-hand term in the unification
+  leftTerm: Term,
+
+  ## The right-hand term in the unification
+  rightTerm: Term,
+
+  ## A human-readable error message
+  message: string}
+
 ## A term, type, literal, or related value had a shape other than the one expected
 type UnexpectedShapeError = record{
 

@@ -42,6 +42,7 @@ module_ = Module {
       otherInferenceError,
       otherResolutionError,
       resolutionError,
+      termUnificationError,
       unexpectedShapeError,
       unificationError,
       unificationInferenceError]
@@ -250,6 +251,20 @@ unexpectedShapeError = define "UnexpectedShapeError" $
       T.string,
     "actual">:
       doc "A description of the shape actually encountered" $
+      T.string]
+
+termUnificationError :: TypeDefinition
+termUnificationError = define "TermUnificationError" $
+  doc "An error that occurred during term unification" $
+  T.record [
+    "leftTerm">:
+      doc "The left-hand term in the unification" $
+      Core.term,
+    "rightTerm">:
+      doc "The right-hand term in the unification" $
+      Core.term,
+    "message">:
+      doc "A human-readable error message" $
       T.string]
 
 unificationError :: TypeDefinition
