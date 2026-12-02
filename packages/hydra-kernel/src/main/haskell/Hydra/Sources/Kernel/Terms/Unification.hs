@@ -3,7 +3,7 @@
 module Hydra.Sources.Kernel.Terms.Unification where
 
 -- Standard imports for kernel terms modules
-import Hydra.Kernel hiding (joinTypes, unifyTypeConstraints, unifyTypeLists, unifyTypes, variableOccursInType)
+import Hydra.Kernel hiding (joinTerms, joinTypes, unifyTermConstraints, unifyTerms, unifyTypeConstraints, unifyTypeLists, unifyTypes, variableOccursInTerm, variableOccursInType)
 import qualified Hydra.Core.Dsl.Paths    as Paths
 import qualified Hydra.Core.Overlay.Haskell.Dsl.Annotations       as Annotations
 import qualified Hydra.Core.Dsl.Ast          as Ast
@@ -55,6 +55,7 @@ import qualified Hydra.Sources.Kernel.Terms.Rewriting as Rewriting
 import qualified Hydra.Sources.Kernel.Terms.Print.Core as PrintCore
 import qualified Hydra.Sources.Kernel.Terms.Strip as Strip
 import qualified Hydra.Sources.Kernel.Terms.Substitution as Substitution
+import qualified Hydra.Sources.Kernel.Terms.Variables as Variables
 
 
 ns :: ModuleName
@@ -64,18 +65,96 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = Bootstrap.unqualifiedDep <$> ([Rewriting.ns, PrintCore.ns, Strip.ns, Substitution.ns] L.++ kernelTypesModuleNames),
-            moduleMetadata = Bootstrap.descriptionMetadata (Just ("Utilities for type unification."))}
+            moduleDependencies = Bootstrap.unqualifiedDep <$> ([Rewriting.ns, PrintCore.ns, Strip.ns, Substitution.ns, Variables.ns] L.++ kernelTypesModuleNames),
+            moduleMetadata = Bootstrap.descriptionMetadata (Just ("Utilities for type and term unification."))}
   where
    definitions = [
+     toDefinition joinTerms,
      toDefinition joinTypes,
+     toDefinition unifyTermConstraints,
+     toDefinition unifyTerms,
      toDefinition unifyTypeConstraints,
      toDefinition unifyTypeLists,
      toDefinition unifyTypes,
+     toDefinition variableOccursInTerm,
      toDefinition variableOccursInType]
 
 define :: String -> TypedTerm a -> TypedTermDefinition a
 define = definitionInModule module_
+
+joinTerms :: TypedTermDefinition (Term -> Term -> String -> Either TermUnificationError [TermConstraint])
+joinTerms = define "joinTerms" $
+  doc ("Join two terms of the data fragment, producing a list of term constraints."
+    <> " Sets, maps, literals and unit unify only when equal."
+    <> " The comment is used to provide context for the constraints.") $
+  "left" ~> "right" ~> "comment" ~>
+  "sleft" <~ Strip.deannotateTerm @@ var "left" $
+  "sright" <~ Strip.deannotateTerm @@ var "right" $
+  "joinOne" <~ ("l" ~> "r" ~> Typing.termConstraint (var "l") (var "r") ((string "join terms; ") ++ var "comment")) $
+  "cannotUnify" <~ left (Error.termUnificationError (var "sleft") (var "sright")
+      ((string "cannot unify ") ++ (PrintCore.term @@ var "sleft") ++ (string " with ") ++ (PrintCore.term @@ var "sright"))) $
+  "none" <~ right (list ([] :: [TypedTerm TermConstraint])) $
+  "assertEqual" <~ Logic.ifElse
+    (Equality.equal (var "sleft") (var "sright"))
+    (var "none")
+    (var "cannotUnify") $
+  "joinList" <~ ("lefts" ~> "rights" ~> Logic.ifElse
+    (Equality.equal (Lists.length (var "lefts")) (Lists.length (var "rights")))
+    (right (Lists.zipWith (var "joinOne") (var "lefts") (var "rights")))
+    (var "cannotUnify")) $
+  match _Term (var "sleft") (Just (var "cannotUnify")) [
+    _Term_either>>: "l" ~> match _Term (var "sright") (Just (var "cannotUnify")) [
+      _Term_either>>: "r" ~> Eithers.either
+        ("a" ~> Eithers.either
+          ("b" ~> right (list [var "joinOne" @@ var "a" @@ var "b"]))
+          (constant (var "cannotUnify"))
+          (var "r"))
+        ("a" ~> Eithers.either
+          (constant (var "cannotUnify"))
+          ("b" ~> right (list [var "joinOne" @@ var "a" @@ var "b"]))
+          (var "r"))
+        (var "l")],
+    _Term_inject>>: "l" ~> match _Term (var "sright") (Just (var "cannotUnify")) [
+      _Term_inject>>: "r" ~> Logic.ifElse
+        (Logic.and
+          (Core.equalName_ (Core.injectionTypeName (var "l")) (Core.injectionTypeName (var "r")))
+          (Core.equalName_ (Core.fieldName (Core.injectionField (var "l"))) (Core.fieldName (Core.injectionField (var "r")))))
+        (right (list [var "joinOne"
+          @@ (Core.fieldTerm (Core.injectionField (var "l")))
+          @@ (Core.fieldTerm (Core.injectionField (var "r")))]))
+        (var "cannotUnify")],
+    _Term_list>>: "l" ~> match _Term (var "sright") (Just (var "cannotUnify")) [
+      _Term_list>>: "r" ~> var "joinList" @@ var "l" @@ var "r"],
+    _Term_literal>>: constant (var "assertEqual"),
+    _Term_map>>: constant (var "assertEqual"),
+    _Term_optional>>: "l" ~> match _Term (var "sright") (Just (var "cannotUnify")) [
+      _Term_optional>>: "r" ~> optCases (var "l")
+        (optCases (var "r") (var "none") (constant (var "cannotUnify")))
+        ("a" ~> optCases (var "r")
+          (var "cannotUnify")
+          ("b" ~> right (list [var "joinOne" @@ var "a" @@ var "b"])))],
+    _Term_pair>>: "l" ~> match _Term (var "sright") (Just (var "cannotUnify")) [
+      _Term_pair>>: "r" ~> right (list [
+        var "joinOne" @@ (Pairs.first (var "l")) @@ (Pairs.first (var "r")),
+        var "joinOne" @@ (Pairs.second (var "l")) @@ (Pairs.second (var "r"))])],
+    _Term_record>>: "l" ~> match _Term (var "sright") (Just (var "cannotUnify")) [
+      _Term_record>>: "r" ~> Logic.ifElse
+        (Logic.and
+          (Core.equalName_ (Core.recordTypeName (var "l")) (Core.recordTypeName (var "r")))
+          (Core.equalNameList_
+            (Lists.map (reify Core.fieldName) (Core.recordFields (var "l")))
+            (Lists.map (reify Core.fieldName) (Core.recordFields (var "r")))))
+        (var "joinList"
+          @@ (Lists.map (reify Core.fieldTerm) (Core.recordFields (var "l")))
+          @@ (Lists.map (reify Core.fieldTerm) (Core.recordFields (var "r"))))
+        (var "cannotUnify")],
+    _Term_set>>: constant (var "assertEqual"),
+    _Term_unit>>: constant (var "assertEqual"),
+    _Term_wrap>>: "l" ~> match _Term (var "sright") (Just (var "cannotUnify")) [
+      _Term_wrap>>: "r" ~> Logic.ifElse
+        (Core.equalName_ (Core.wrappedTermTypeName (var "l")) (Core.wrappedTermTypeName (var "r")))
+        (right (list [var "joinOne" @@ (Core.wrappedTermBody (var "l")) @@ (Core.wrappedTermBody (var "r"))]))
+        (var "cannotUnify")]]
 
 joinTypes :: TypedTermDefinition (InferenceContext -> Type -> Type -> String -> Either UnificationError [TypeConstraint])
 joinTypes = define "joinTypes" $
@@ -148,6 +227,53 @@ joinTypes = define "joinTypes" $
     _Type_wrap>>: "l" ~> match _Type (var "sright") (Just (var "cannotUnify")) [
       _Type_wrap>>: "r" ~> right (list [
         var "joinOne" @@ (var "l") @@ (var "r")])]]
+
+unifyTermConstraints :: TypedTermDefinition (S.Set Name -> TermSubst -> [TermConstraint] -> Either TermUnificationError TermSubst)
+unifyTermConstraints = define "unifyTermConstraints" $
+  doc (""
+    <> "Robinson-style unification of term constraints over the data fragment.\n"
+    <> "Only the names in the nulls set may be bound; every other variable is a reference and unifies only with itself.\n"
+    <> "The accumulator substitution is threaded through; each new binding is also applied to it.") $
+  "nulls" ~> "acc" ~> "constraints" ~>
+  "withConstraint" <~ ("c" ~> "rest" ~>
+    "sleft" <~ Strip.deannotateTerm @@ (Typing.termConstraintLeft (var "c")) $
+    "sright" <~ Strip.deannotateTerm @@ (Typing.termConstraintRight (var "c")) $
+    "comment" <~ Typing.termConstraintComment (var "c") $
+    "applyToConstraint" <~ ("s" ~> "k" ~> Typing.termConstraint
+      (Substitution.substituteInTerm @@ var "s" @@ (Typing.termConstraintLeft (var "k")))
+      (Substitution.substituteInTerm @@ var "s" @@ (Typing.termConstraintRight (var "k")))
+      (Typing.termConstraintComment (var "k"))) $
+    "bind" <~ ("v" ~> "t" ~>
+      Logic.ifElse (variableOccursInTerm @@ var "v" @@ var "t")
+        (left (Error.termUnificationError (Core.termVariable (var "v")) (var "t")
+          ((string "Variable ") ++ (Core.unName (var "v")) ++ (string " occurs in term ") ++ (PrintCore.term @@ var "t")
+            ++ (string " (") ++ var "comment" ++ (string ")"))))
+        ("s" <~ Typing.termSubst (Maps.singleton (var "v") (var "t")) $
+         "acc2" <~ Typing.termSubst (Maps.insert (var "v" :: TypedTerm Name) (var "t")
+           (Maps.map (Substitution.substituteInTerm @@ var "s") (Typing.unTermSubst (var "acc")))) $
+         unifyTermConstraints @@ var "nulls" @@ var "acc2"
+           @@ (Lists.map (var "applyToConstraint" @@ var "s") (var "rest")))) $
+    "asNull" <~ ("t" ~> match _Term (var "t") (Just nothing) [
+      _Term_variable>>: "v" ~> Logic.ifElse (Sets.member (var "v" :: TypedTerm Name) (var "nulls"))
+        (just (var "v"))
+        nothing]) $
+    "structural" <~ Eithers.bind (joinTerms @@ var "sleft" @@ var "sright" @@ var "comment")
+      ("cs" ~> unifyTermConstraints @@ var "nulls" @@ var "acc" @@ (Lists.concat2 (var "cs") (var "rest"))) $
+    Logic.ifElse (Equality.equal (var "sleft") (var "sright"))
+      (unifyTermConstraints @@ var "nulls" @@ var "acc" @@ var "rest")
+      (Optionals.match (var "asNull" @@ var "sleft")
+        (Optionals.match (var "asNull" @@ var "sright")
+          (var "structural")
+          ("v" ~> var "bind" @@ var "v" @@ var "sleft"))
+        ("v" ~> var "bind" @@ var "v" @@ var "sright"))) $
+  Optionals.match (Lists.uncons $ var "constraints") (right (var "acc"))
+    ("uc" ~> var "withConstraint" @@ (Pairs.first $ var "uc") @@ (Pairs.second $ var "uc"))
+
+unifyTerms :: TypedTermDefinition (S.Set Name -> Term -> Term -> String -> Either TermUnificationError TermSubst)
+unifyTerms = define "unifyTerms" $
+  doc "Unify two terms of the data fragment, producing a substitution of nulls that makes them equal (or an error). The comment is attached to the generated constraint for diagnostics." $
+  "nulls" ~> "l" ~> "r" ~> "comment" ~>
+  unifyTermConstraints @@ var "nulls" @@ (Typing.termSubst Maps.empty) @@ list [Typing.termConstraint (var "l") (var "r") (var "comment")]
 
 unifyTypeConstraints :: TypedTermDefinition (InferenceContext -> M.Map Name TypeScheme -> [TypeConstraint] -> Either UnificationError TypeSubst)
 unifyTypeConstraints = define "unifyTypeConstraints" $
@@ -232,6 +358,11 @@ unifyTypes = define "unifyTypes" $
   doc "Unify two types, producing a substitution that makes them equal (or an error). The comment is attached to the generated constraint for diagnostics." $
   "cx" ~> "schemaTypes" ~> "l" ~> "r" ~> "comment" ~>
   unifyTypeConstraints @@ var "cx" @@ var "schemaTypes" @@ list [Typing.typeConstraint (var "l") (var "r") (var "comment")]
+
+variableOccursInTerm :: TypedTermDefinition (Name -> Term -> Bool)
+variableOccursInTerm = define "variableOccursInTerm" $
+  doc "Determine whether a variable occurs free within a term." $
+  "v" ~> "t" ~> Sets.member (var "v" :: TypedTerm Name) (Variables.freeVariablesInTerm @@ var "t")
 
 variableOccursInType :: TypedTermDefinition (Name -> Type -> Bool)
 variableOccursInType = define "variableOccursInType" $
