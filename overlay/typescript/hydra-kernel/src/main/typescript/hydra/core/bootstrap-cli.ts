@@ -314,12 +314,12 @@ const main = async (): Promise<void> => {
   // allowlist — a by-name list silently drops future subs (this is how TS's list ended
   // up missing "hashing": #524 registered it in every host driver except this one).
   const distJsonRoot = distJsonRootFromKernelDir(opts.jsonDir);
-  const LIB_SUBS_FALLBACK = ["chars","effects","eithers","equality","files","hashing","lists","literals","logic","maps","math","optionals","pairs","regex","sets","strings","system","text"];
+  const LIB_SUBS_FALLBACK = ["chars","effects","eithers","equality","files","functions","hashing","lists","literals","logic","maps","math","optionals","ordering","pairs","regex","sets","strings","system","text"];
   const langSegByTarget: Record<string, string> = {
     "common-lisp": "common_lisp",
     "emacs-lisp":  "emacs_lisp",
   };
-  const nonSubEntryNames = new Set(["libraries", "Libraries", "__init__", "PrimitiveType"]);
+  const nonSubEntryNames = new Set(["libraries", "Libraries", "numerics", "__init__", "PrimitiveType"]);
   const libSubsForTarget = (target: string): string[] => {
     if (target === "haskell" || target === "go") return [];
     const langSeg = langSegByTarget[target] ?? target;
