@@ -25,7 +25,16 @@
 #   bin/with-stack-slot.sh --pin <worktree>              # coordinator: boost that persists across acquisitions
 #   bin/with-stack-slot.sh --unpin <worktree>            # coordinator: withdraw a pin
 #   bin/with-stack-slot.sh --assign <worktree> A|B       # coordinator: pin a worktree to a build lane
-#   bin/with-stack-slot.sh --lanes                       # show lane assignments, holders, free memory
+#   bin/with-stack-slot.sh --lanes                       # show holders, each lane's queue in order, free memory
+#
+# QUEUE ORDER
+#   Waiters get the slot first come, first served. Each waiter writes a ticket to <lockfile>.queue.d, and only the
+#   waiter holding the oldest live ticket calls flock(); the others re-check their place every second. Priority
+#   waiters (--priority, or a worktree a coordinator boosted or pinned) form a tier ahead of ordinary waiters, and
+#   are first come, first served among themselves; a waiter boosted mid-wait joins the back of the priority tier.
+#   A ticket whose process has gone (crash, SIGKILL, reaper) or whose pid was reused is deleted by the next waiter
+#   that scans the queue, and a stopped waiter is skipped, so neither can block the queue. Waiters running an older
+#   copy of this script take no ticket; they are found through /proc and placed by start time (see the wait loop).
 #
 # BUILD LANES
 #   There are two slots ("lanes"), so two Haskell builds can run at once. Lane A
@@ -104,6 +113,111 @@ lane_of() {
 }
 lockfile_of_lane() { if [ "$1" = B ]; then echo "$LOCKFILE_B"; else echo "$LOCKFILE_A"; fi; }
 
+# ---- FIFO queue helpers (used by the wait loop and by --lanes) ---------------
+# Each waiter owns a ticket file in <lockfile>.queue.d named <tier>.<key>.<pid>: tier 0 = priority, 1 = ordinary;
+# key = a 20-digit nanosecond timestamp (arrival time, or the moment a boost or pin made it a priority waiter). The
+# tickets sort into queue order, and only the waiter holding the first live ticket calls flock(), so the slot goes to
+# waiters in arrival order within each tier instead of to whichever poll happens to land first. The file holds
+# "start=<process start time> arrival=<ns> worktree=<name> label=<text>"; the start time lets a reused pid be told
+# apart from the waiter that wrote the ticket.
+
+# q_now_ns: the current time in nanoseconds (whole seconds where date has no %N, e.g. macOS).
+q_now_ns() {
+  local t
+  t="$(date +%s%N 2>/dev/null || true)"
+  case "$t" in ''|*N*) t="$(date +%s)000000000" ;; esac
+  printf '%s' "$t"
+}
+
+# q_proc_stat <pid>: sets Q_STATE (one-letter process state), Q_PPID and Q_START (start time: clock ticks since boot
+# on Linux, the `ps` lstart string elsewhere). Returns 1 if the process does not exist.
+q_proc_stat() {
+  Q_STATE="" Q_PPID="" Q_START=""
+  if [ -r /proc/self/stat ]; then
+    local s
+    read -r s 2>/dev/null < "/proc/$1/stat" || return 1
+    s="${s##*) }"            # drop "pid (comm) "; comm may contain spaces
+    set -f; set -- $s; set +f
+    Q_STATE="$1" Q_PPID="$2" Q_START="${20}"
+  else
+    kill -0 "$1" 2>/dev/null || return 1
+    Q_START="$(ps -o lstart= -p "$1" 2>/dev/null | tr -s ' ' '_')"
+    Q_STATE="$(ps -o state= -p "$1" 2>/dev/null)"; Q_STATE="${Q_STATE:0:1}"
+    Q_PPID="$(ps -o ppid= -p "$1" 2>/dev/null | tr -d ' ')"
+    [ -n "$Q_START" ] || return 1
+  fi
+}
+
+# q_scan_tickets <queuedir>: sets Q_TICKETS to the live tickets in queue order. Deletes a ticket whose process is gone
+# or whose pid now belongs to a different process (a crashed or reaper-killed waiter), so a dead waiter never blocks
+# the queue. A stopped waiter (state T) keeps its ticket but is skipped, so it cannot hold the queue up either.
+q_scan_tickets() {
+  local LC_ALL=C f name pid start
+  Q_TICKETS=()
+  for f in "$1"/*.*.*; do
+    [ -e "$f" ] || continue
+    name="${f##*/}"; pid="${name##*.}"
+    start=""
+    read -r start _ 2>/dev/null < "$f" || true
+    start="${start#start=}"
+    if ! q_proc_stat "$pid" || [ "$Q_START" != "$start" ]; then
+      rm -f "$f"
+      continue
+    fi
+    [ "$Q_STATE" = T ] && continue
+    Q_TICKETS+=("$f")
+  done
+}
+
+# q_scan_legacy <lockfile> <holder pid>: sets Q_LEGACY to "<tier>.<key>.<pid>" entries, one per process waiting on
+# this lock under an older copy of this script (which takes no ticket): a with-stack-slot.sh process with fd 9 open
+# on the lockfile that is neither the holder nor a child of it. Tier 0 if it has an old-style priority pid file;
+# key = its start time in ns, which is when it began waiting. Linux only (needs /proc); elsewhere Q_LEGACY is empty.
+# Start times count clock ticks since boot, so they are converted with the boot time implied by the current clock
+# and /proc/uptime (the same boot-based clock), not /proc/stat's btime, which drifts seconds from the wall clock
+# over weeks of uptime and would misplace old waiters relative to ticketed ones.
+q_scan_legacy() {
+  local lock="$1" holder="$2" d p real tier key boot_ns hz up _rest
+  local -a a
+  Q_LEGACY=()
+  [ -r /proc/self/stat ] || return 0
+  real="$(readlink -f "$lock" 2>/dev/null || printf '%s' "$lock")"
+  hz="$(getconf CLK_TCK 2>/dev/null || echo 100)"
+  read -r up _rest 2>/dev/null < /proc/uptime || return 0
+  case "$up" in *.[0-9][0-9]) ;; *) return 0 ;; esac
+  [ "$hz" -gt 0 ] 2>/dev/null || return 0
+  boot_ns=$(( $(q_now_ns) - 10#${up/./} * 10000000 ))
+  for d in /proc/[0-9]*; do
+    p="${d#/proc/}"
+    [ "$p" = "$$" ] && continue
+    [ "$p" = "$holder" ] && continue
+    mapfile -d '' -t a 2>/dev/null < "$d/cmdline" || continue
+    case "${a[1]:-}" in *with-stack-slot.sh) ;; *) continue ;; esac
+    compgen -G "$lock.queue.d/*.*.$p" >/dev/null && continue
+    [ "$(readlink "$d/fd/9" 2>/dev/null)" = "$real" ] || continue
+    q_proc_stat "$p" || continue
+    [ "$Q_STATE" = T ] && continue
+    [ "$Q_PPID" = "$holder" ] && continue
+    if [ -e "$lock.priority.d/pid-$p" ]; then tier=0; else tier=1; fi
+    key=$(( boot_ns + Q_START * (1000000000 / hz) ))
+    Q_LEGACY+=("$(printf '%d.%020d.%s' "$tier" "$key" "$p")")
+  done
+}
+
+# q_holder_pid <lockfile>: the pid recorded in the holder metafile (empty if none).
+q_holder_pid() {
+  local line=""
+  read -r line 2>/dev/null < "$1.holder" || true
+  line="${line%% *}"
+  case "$line" in pid=[0-9]*) printf '%s' "${line#pid=}" ;; esac
+}
+
+# q_before <a> <b>: true if entry name a ("<tier>.<key>.<pid>", either kind) sorts before b in queue order.
+q_before() {
+  local LC_ALL=C
+  [[ "${1%.*}" < "${2%.*}" ]]
+}
+
 # ---- arg parsing ----------------------------------------------------------
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -163,8 +277,31 @@ fi
 if [ "$SHOW_LANES" = 1 ]; then
   for l in A B; do
     lf="$(lockfile_of_lane "$l")"
+    [ "$LOCK_OVERRIDE" = 1 ] && [ "$l" = A ] && lf="$LOCKFILE"
     h="$(sed -n 's/.*worktree=\([^ ]*\).*started=\([^ ]*\).*/\1 since \2/p' "${lf}.holder" 2>/dev/null | head -1 || true)"
     echo "lane $l: ${h:-free}"
+    # The queue in the order the slot will be granted: ticketed waiters and older-protocol waiters merged.
+    q_scan_tickets "${lf}.queue.d"
+    q_scan_legacy "$lf" "$(q_holder_pid "$lf")"
+    entries=()
+    for t in ${Q_TICKETS[@]+"${Q_TICKETS[@]}"}; do entries+=("${t##*/}"); done
+    entries+=(${Q_LEGACY[@]+"${Q_LEGACY[@]}"})
+    n=0
+    while IFS= read -r e; do
+      [ -n "$e" ] || continue
+      n=$((n + 1))
+      tier="${e%%.*}"; key="${e#*.}"; key="${key%.*}"; pid="${e##*.}"
+      [ "$tier" = 0 ] && kind=priority || kind=ordinary
+      waited=$(( $(date +%s) - 10#${key:0:11} ))
+      if [ -e "${lf}.queue.d/$e" ]; then
+        desc="$(sed -n 's/^start=[^ ]* arrival=[^ ]* //p' "${lf}.queue.d/$e" 2>/dev/null)"
+      else
+        wt="$(readlink "/proc/$pid/cwd" 2>/dev/null | sed 's#.*/worktrees/##')"
+        desc="cwd=${wt:-?} (older copy of with-stack-slot.sh: placed by start time; may still race other old waiters)"
+      fi
+      printf '  %2d. %-8s pid=%s waiting %ds %s\n' "$n" "$kind" "$pid" "$waited" "$desc"
+    done < <(printf '%s\n' ${entries[@]+"${entries[@]}"} | LC_ALL=C sort -t. -k1,1 -k2,2)
+    [ "$n" = 0 ] && echo "  (no waiters)"
   done
   echo "lane B worktrees: $(awk '$2=="B"{printf "%s ", $1}' "$LANES_FILE" 2>/dev/null || true)"
   awk '/^MemAvailable:/{printf "memory available: %d MB\n", $2/1024}' /proc/meminfo 2>/dev/null || true
@@ -274,35 +411,108 @@ METAFILE="${LOCKFILE}.holder"
 
 acquire_epoch=$(date +%s)
 
+# ---- queue ticket -----------------------------------------------------------
+# Waiters started with --priority, or from a worktree a coordinator boosted (--boost) or pinned (--pin), are
+# priority waiters (tier 0); everyone else is ordinary (tier 1). Each tier is first come, first served. A boost or
+# pin applied mid-wait moves the waiter to the back of the priority tier (its key becomes the time of the boost), and
+# withdrawing it returns the waiter to its original place among ordinary waiters.
+PRIODIR="${LOCKFILE}.priority.d"
+QUEUEDIR="${LOCKFILE}.queue.d"
+mkdir -p "$PRIODIR" "$QUEUEDIR"
+
+is_priority_waiter() {
+  [ "$PRIORITY" = "1" ] || [ -e "$PRIODIR/wt-${WORKTREE//\//_}" ] || [ -e "$PRIODIR/pin-${WORKTREE//\//_}" ]
+}
+
+q_proc_stat $$ || { echo "with-stack-slot: cannot read this process's start time" >&2; exit 125; }
+MY_START="$Q_START"
+ARRIVAL="$(q_now_ns)"
+TIER=""
+KEY="$ARRIVAL"
+TICKET=""
+
+# (Re)write this waiter's ticket for the current TIER and KEY. Written to a dotfile first and renamed, so a reader
+# never sees a partial ticket (dotfiles are not matched by the queue glob).
+place_ticket() {
+  local new tmp="$QUEUEDIR/.tmp-$$"
+  new="$QUEUEDIR/${TIER}.$(printf '%020d' "$KEY").$$"
+  printf 'start=%s arrival=%s worktree=%s label=%s\n' "$MY_START" "$ARRIVAL" "$WORKTREE" "${LABEL:-none}" > "$tmp"
+  mv -f "$tmp" "$new"
+  if [ -n "$TICKET" ] && [ "$TICKET" != "$new" ]; then rm -f "$TICKET"; fi
+  TICKET="$new"
+}
+
+update_tier() {
+  if is_priority_waiter; then
+    if [ "$TIER" != 0 ]; then
+      if [ "$PRIORITY" = 1 ] || [ -z "$TIER" ]; then KEY="$ARRIVAL"; else KEY="$(q_now_ns)"; fi
+      TIER=0
+      place_ticket
+    fi
+  elif [ "$TIER" != 1 ]; then
+    TIER=1
+    KEY="$ARRIVAL"
+    place_ticket
+  fi
+  [ -e "$TICKET" ] || place_ticket
+}
+
+# Neither the ticket nor an old-protocol pid file (below) may outlive this waiter.
+trap 'rm -f "$TICKET" "$PRIODIR/pid-$$" "$QUEUEDIR/.tmp-$$" "$QUEUEDIR/.legacy.$$"' EXIT
+update_tier
+
 # fd 9 carries the lock for the life of this shell (and its children, which
 # inherit it). flock releases automatically when fd 9 closes — i.e. when this
 # process and every child that inherited fd 9 have exited. That is exactly the
 # "held for the whole build tree" semantics we want.
 exec 9>"$LOCKFILE"
 
-# ---- priority lane --------------------------------------------------------
-# Waiters started with --priority, or from a worktree a coordinator boosted with
-# `with-stack-slot.sh --boost <worktree>`, go ahead of ordinary waiters. See the
-# wait loop below. Waiters running an older copy of this script ignore the lane
-# and still compete normally.
-PRIODIR="${LOCKFILE}.priority.d"
-mkdir -p "$PRIODIR"
+# ---- waiters running an older copy of this script ---------------------------
+# Every worktree runs its own copy of this script, so until all have this version, some waiters use the old
+# protocol: no ticket, polling flock() directly. They are found through /proc and take their place in the queue by
+# start time (q_scan_legacy). The first ticketed waiter refreshes that list every 10s into $QUEUEDIR/.legacy; other
+# waiters read the file. A ticketed waiter with no old-protocol waiter ahead of it writes the old protocol's
+# priority pid file, which makes old ordinary waiters stand back (they yield to any live pid file), so they keep
+# their arrival order too. Old *priority* waiters ignore pid files and can still win a race; that only lasts while
+# old copies remain in use.
+LEGACY_FILE="$QUEUEDIR/.legacy"
+LEGACY_SCANNED_AT=-1000
 
-is_priority_waiter() {
-  [ "$PRIORITY" = "1" ] || [ -e "$PRIODIR/wt-${WORKTREE//\//_}" ] || [ -e "$PRIODIR/pin-${WORKTREE//\//_}" ]
+refresh_legacy() {
+  q_scan_legacy "$LOCKFILE" "$(q_holder_pid "$LOCKFILE")"
+  printf '%s\n' ${Q_LEGACY[@]+"${Q_LEGACY[@]}"} > "$LEGACY_FILE.$$"
+  mv -f "$LEGACY_FILE.$$" "$LEGACY_FILE"
+  LEGACY_SCANNED_AT=$SECONDS
 }
 
-# True if a live priority waiter other than this process exists. Removes pid
-# files whose process has gone (a waiter killed with SIGKILL leaves one behind).
-other_priority_waiters() {
-  local f pid found=1
-  for f in "$PRIODIR"/pid-*; do
-    [ -e "$f" ] || continue
-    pid="${f##*/pid-}"
-    [ "$pid" = "$$" ] && continue
-    if kill -0 "$pid" 2>/dev/null; then found=0; else rm -f "$f"; fi
+# Sets LEGACY_AHEAD to the number of live old-protocol waiters that come before this waiter.
+count_legacy_ahead() {
+  local e pid mine="${TICKET##*/}"
+  LEGACY_AHEAD=0
+  [ -r "$LEGACY_FILE" ] || return 0
+  while IFS= read -r e; do
+    [ -n "$e" ] || continue
+    pid="${e##*.}"
+    kill -0 "$pid" 2>/dev/null || continue
+    q_before "$e" "$mine" && LEGACY_AHEAD=$((LEGACY_AHEAD + 1))
+  done < "$LEGACY_FILE"
+}
+
+# Sets POSITION (0 = next) and QUEUE_LEN from the live tickets and the old-protocol waiters ahead of this one.
+# Returns 0 if this waiter may try for the slot now.
+queue_position() {
+  local i
+  q_scan_tickets "$QUEUEDIR"
+  POSITION=-1
+  for i in "${!Q_TICKETS[@]}"; do
+    if [ "${Q_TICKETS[$i]}" = "$TICKET" ]; then POSITION=$i; break; fi
   done
-  return $found
+  QUEUE_LEN=${#Q_TICKETS[@]}
+  if [ "$POSITION" = 0 ] && [ $(( SECONDS - LEGACY_SCANNED_AT )) -ge 10 ]; then refresh_legacy; fi
+  count_legacy_ahead
+  if [ "$LEGACY_AHEAD" = 0 ]; then : > "$PRIODIR/pid-$$"; else rm -f "$PRIODIR/pid-$$"; fi
+  POSITION=$(( POSITION + LEGACY_AHEAD ))
+  [ "$POSITION" = 0 ]
 }
 
 # ---- who-holds-it reporting + stale note ----------------------------------
@@ -317,11 +527,8 @@ report_holder() {
   fi
 }
 
-# A priority waiter's pid file must not outlive it.
-trap 'rm -f "$PRIODIR/pid-$$"' EXIT
-
-# Try a non-blocking grab first so we can report who holds it and enforce -w.
-if ! _slot_flock -n 9; then
+# First in line and the lock is free: take it without waiting.
+if ! { queue_position && _slot_flock -n 9; }; then
   report_holder
   # Stale-metadata note (informational only; flock liveness is authoritative).
   if [ "$STALE" != "0" ] && [ -r "$METAFILE" ]; then
@@ -342,32 +549,30 @@ if ! _slot_flock -n 9; then
   else
     echo "with-stack-slot: waiting up to ${WAIT}s for the build slot..." >&2
   fi
-  # flock() wakes waiters in no particular order, so without help a release goes to
-  # an arbitrary waiter. Priority waiters (--priority, or a coordinator --boost of
-  # this worktree) advertise themselves with a pid file in $PRIODIR; ordinary
-  # waiters stand back while any live one exists, and hand the slot straight back
-  # if they win a race against one. Waits are short and re-checked, so a boost
-  # applied mid-wait takes effect within ~30s.
+  # Only the waiter at the head of the queue calls flock(); the rest re-check their place every second. The head
+  # waits in flock() for up to 1s at a time, so the kernel hands it the lock the moment the holder releases, and a
+  # priority waiter that arrives (or is boosted) meanwhile still goes first.
+  last_report=""
   while :; do
-    step=30
     if [ "$WAIT" != "0" ]; then
       left=$(( WAIT - ($(date +%s) - acquire_epoch) ))
       if [ "$left" -le 0 ]; then
         echo "with-stack-slot: timed out after ${WAIT}s waiting for the slot; giving up." >&2
         exit 124
       fi
-      [ "$left" -lt "$step" ] && step="$left"
     fi
-    if is_priority_waiter; then
-      : > "$PRIODIR/pid-$$"
-      _slot_flock -w "$step" 9 && break
-    elif other_priority_waiters; then
-      sleep $(( step < 10 ? step : 10 ))
-    elif _slot_flock -w $(( step < 10 ? step : 10 )) 9; then
-      other_priority_waiters || break
-      _slot_flock -u 9
-      sleep 2
+    update_tier
+    if queue_position; then
+      _slot_flock -w 1 9 && break
+      continue
     fi
+    [ "$TIER" = 0 ] && tier_name=priority || tier_name=ordinary
+    report="$((POSITION + 1)) of $((QUEUE_LEN + LEGACY_AHEAD)) (${tier_name})"
+    if [ "$report" != "$last_report" ]; then
+      echo "with-stack-slot: lane ${LANE} queue position ${report}" >&2
+      last_report="$report"
+    fi
+    sleep 1
   done
 fi
 
@@ -385,8 +590,8 @@ printf '%s\n' "$HOLDER_DESC" > "$METAFILE"
 waited=$(( $(date +%s) - acquire_epoch ))
 echo "with-stack-slot: acquired build slot after ${waited}s — ${HOLDER_DESC}" >&2
 
-# Leave the priority lane: drop this waiter's pid file and consume any boost.
-rm -f "$PRIODIR/pid-$$" "$PRIODIR/wt-${WORKTREE//\//_}"
+# Leave the queue: drop this waiter's ticket and pid file, and consume any boost.
+rm -f "$TICKET" "$PRIODIR/pid-$$" "$PRIODIR/wt-${WORKTREE//\//_}"
 
 # Clear the advisory metafile when we release, whatever the outcome.
 cleanup() { : > "$METAFILE" 2>/dev/null || true; }

@@ -383,6 +383,12 @@ holder crashed.
   therefore safe.
 - **Who holds it:** `cat ~/.hydra-stack-slot.lock.holder` (pid + worktree + label
   + cmd). A blocked caller prints this automatically.
+- **Queue order:** first come, first served, with a priority tier (`--priority`, `--boost`, `--pin`) that is
+  itself first come, first served (#672). Waiters hold tickets in `~/.hydra-stack-slot.lock.queue.d`; a crashed or
+  killed waiter's ticket is pruned by the next scan. `bin/with-stack-slot.sh --lanes` lists each lane's queue in
+  the order the slot will be granted. Waiters running a pre-queue copy of the script (an unrebased worktree) are
+  placed by start time; old *priority* waiters can still win a race until those copies are gone.
+  `bin/test-stack-slot-queue.sh` tests the ordering.
 - **Force-break a wedged holder** (coordinator override): `fuser -k ~/.hydra-stack-slot.lock`
   kills whoever holds it — use with care; a live-but-slow build is not wedged
   (sample %CPU before killing).
