@@ -19,6 +19,7 @@ import qualified Hydra.Core.Dsl.Lib.Eithers   as Eithers
 import qualified Hydra.Core.Dsl.Lib.Lists     as Lists
 import qualified Hydra.Core.Dsl.Lib.Literals  as Literals
 import qualified Hydra.Core.Dsl.Lib.Maps      as Maps
+import qualified Hydra.Core.Dsl.Lib.Sets      as Sets
 import qualified Hydra.Core.Dsl.Lib.Strings   as Strings
 import qualified Hydra.Sources.Test.TestGraph as TestGraph
 import qualified Hydra.Sources.Test.TestTerms as TestTerms
@@ -40,7 +41,7 @@ module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
             moduleDependencies = unqualifiedDep <$> ([UnificationModule.ns, Lexical.ns, PrintCore.ns] ++ kernelTypesModuleNames),
-            moduleMetadata = descriptionMetadata ((Just "Test cases for type unification operations"))}
+            moduleMetadata = descriptionMetadata ((Just "Test cases for type and term unification operations"))}
   where
     definitions = [Phantoms.toDefinition allTests]
 
@@ -55,11 +56,12 @@ nm s = Core.name $ Phantoms.string s
 
 allTests :: TypedTermDefinition TestGroup
 allTests = define "allTests" $
-    Phantoms.doc "Test cases for type unification operations" $
+    Phantoms.doc "Test cases for type and term unification operations" $
     supergroup "unification" [
       variableOccursInTypeTests,
       unifyTypesTests,
-      joinTypesTests]
+      joinTypesTests,
+      unifyTermsTests]
 
 -- | Build schema types map from a list of names.
 -- Each name gets TypeScheme [] (TypeVariable name) mempty -- a transparent (self-referential)
@@ -237,6 +239,106 @@ showTypeSubst ts = Strings.concat (Phantoms.list [
       PrintCore.type_ @@ Pairs.second (Phantoms.var "p")]))
       (Maps.toList (Typing.unTypeSubst ts))),
   Phantoms.string "}"])
+
+-- | Show a TermSubst as a sorted string like "{a: 1:int32, b: \"x\"}"
+showTermSubst :: TypedTerm TermSubst -> TypedTerm String
+showTermSubst ts = Strings.concat (Phantoms.list [
+  Phantoms.string "{",
+  Strings.join (Phantoms.string ", ")
+    (Lists.map (Phantoms.lambda "p" $ Strings.concat (Phantoms.list [
+      Core.unName (Pairs.first (Phantoms.var "p")),
+      Phantoms.string ": ",
+      PrintCore.term @@ Pairs.second (Phantoms.var "p")]))
+      (Maps.toList (Typing.unTermSubst ts))),
+  Phantoms.string "}"])
+
+-- | Universal unifyTerms test case (expecting success); the first argument lists the nulls in scope
+unifyTermsCase :: String -> [String] -> TypedTerm Term -> TypedTerm Term -> [(TypedTerm Name, TypedTerm Term)] -> TypedTerm TestCaseWithMetadata
+unifyTermsCase cname nulls left right substPairs = universalCase cname
+  (Eithers.either
+    (Phantoms.lambda "_" $ Phantoms.string "failure")
+    (Phantoms.lambda "ts" $ showTermSubst (Phantoms.var "ts"))
+    (UnificationModule.unifyTerms @@ Sets.fromList (Phantoms.list (nm <$> nulls)) @@ left @@ right @@ Phantoms.string "test"))
+  (showTermSubst (Phantoms.wrap _TermSubst (Phantoms.map (M.fromList substPairs))))
+
+-- | Universal unifyTerms test case (expecting failure)
+unifyTermsFailCase :: String -> [String] -> TypedTerm Term -> TypedTerm Term -> TypedTerm TestCaseWithMetadata
+unifyTermsFailCase cname nulls left right = universalCase cname
+  (Eithers.either
+    (Phantoms.lambda "_" $ Phantoms.string "failure")
+    (Phantoms.lambda "ts" $ showTermSubst (Phantoms.var "ts"))
+    (UnificationModule.unifyTerms @@ Sets.fromList (Phantoms.list (nm <$> nulls)) @@ left @@ right @@ Phantoms.string "test"))
+  (Phantoms.string "failure")
+
+unifyTermsTests :: TypedTerm TestGroup
+unifyTermsTests = subgroup "unifyTerms" [
+  -- Identical terms unify with the empty substitution
+  unifyTermsCase "unify identical literals" []
+    (Terms.int32 1) (Terms.int32 1) [],
+
+  unifyTermsCase "unify identical references" []
+    (Terms.var "r") (Terms.var "r") [],
+
+  -- A null binds to a term, in either direction
+  unifyTermsCase "unify null with literal" ["x"]
+    (Terms.var "x") (Terms.string "a") [(nm "x", Terms.string "a")],
+
+  unifyTermsCase "unify literal with null" ["x"]
+    (Terms.string "a") (Terms.var "x") [(nm "x", Terms.string "a")],
+
+  unifyTermsCase "unify two nulls" ["x", "y"]
+    (Terms.var "x") (Terms.var "y") [(nm "x", Terms.var "y")],
+
+  -- Structural unification binds nulls inside terms
+  unifyTermsCase "unify lists elementwise" ["x", "y"]
+    (Terms.list [Terms.var "x", Terms.var "y"]) (Terms.list [Terms.int32 1, Terms.int32 2])
+    [(nm "x", Terms.int32 1), (nm "y", Terms.int32 2)],
+
+  unifyTermsCase "unify pairs" ["x"]
+    (Terms.pair (Terms.var "x") (Terms.int32 2)) (Terms.pair (Terms.int32 1) (Terms.int32 2))
+    [(nm "x", Terms.int32 1)],
+
+  unifyTermsCase "unify records fieldwise" ["x"]
+    (Terms.record (nm "Person") [(nm "name", Terms.var "x")])
+    (Terms.record (nm "Person") [(nm "name", Terms.string "Ford")])
+    [(nm "x", Terms.string "Ford")],
+
+  unifyTermsCase "unify optionals" ["x"]
+    (Terms.optional (Phantoms.just (Terms.var "x"))) (Terms.optional (Phantoms.just (Terms.int32 1)))
+    [(nm "x", Terms.int32 1)],
+
+  -- A null shared across a term must bind consistently
+  unifyTermsCase "unify shared null consistently" ["x"]
+    (Terms.pair (Terms.var "x") (Terms.var "x")) (Terms.pair (Terms.int32 1) (Terms.int32 1))
+    [(nm "x", Terms.int32 1)],
+
+  unifyTermsFailCase "unify shared null with conflicting literals" ["x"]
+    (Terms.pair (Terms.var "x") (Terms.var "x")) (Terms.pair (Terms.int32 1) (Terms.int32 2)),
+
+  -- Only nulls bind; other variables are references
+  unifyTermsFailCase "unify reference with literal" []
+    (Terms.var "r") (Terms.string "a"),
+
+  unifyTermsFailCase "unify two different references" []
+    (Terms.var "r") (Terms.var "s"),
+
+  -- Occurs check
+  unifyTermsFailCase "unify null with a term containing it" ["x"]
+    (Terms.var "x") (Terms.list [Terms.var "x"]),
+
+  -- Structural mismatches fail
+  unifyTermsFailCase "unify different literals" []
+    (Terms.int32 1) (Terms.int32 2),
+
+  unifyTermsFailCase "unify lists of different lengths" []
+    (Terms.list [Terms.int32 1]) (Terms.list [Terms.int32 1, Terms.int32 2]),
+
+  unifyTermsFailCase "unify records of different types" []
+    (Terms.record (nm "Person") [(nm "name", Terms.string "a")])
+    (Terms.record (nm "Place") [(nm "name", Terms.string "a")]),
+
+  unifyTermsFailCase "unify optional with empty optional" ["x"]
+    (Terms.optional (Phantoms.just (Terms.var "x"))) (Terms.optional Phantoms.nothing)]
 
 -- | Universal unifyTypes test case (expecting success)
 unifyTypesCase :: String -> TypedTerm [Name] -> TypedTerm Type -> TypedTerm Type -> [(TypedTerm Name, TypedTerm Type)] -> TypedTerm TestCaseWithMetadata
