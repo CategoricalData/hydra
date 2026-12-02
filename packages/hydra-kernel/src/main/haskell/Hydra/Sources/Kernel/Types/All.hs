@@ -24,6 +24,7 @@ import qualified Hydra.Sources.Kernel.Types.Markdown    as Markdown
 import qualified Hydra.Sources.Kernel.Types.Variants    as Variants
 import qualified Hydra.Sources.Kernel.Types.Packaging   as Packaging
 import qualified Hydra.Sources.Kernel.Types.Parsing     as Parsing
+import qualified Hydra.Sources.Kernel.Types.Modal       as Modal
 import qualified Hydra.Sources.Kernel.Types.Query       as Query
 import qualified Hydra.Sources.Kernel.Types.Regex       as Regex
 import qualified Hydra.Sources.Kernel.Types.Relational  as Relational
@@ -59,6 +60,7 @@ kernelTypesModules = fmap alignDependencies [
   Markdown.module_,
   Packaging.module_,
   Parsing.module_,
+  Modal.module_,
   Query.module_,
   Regex.module_,
   Relational.module_,
