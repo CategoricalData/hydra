@@ -1256,6 +1256,37 @@ term typesByName =
             Term{variable = Name{"description"}} = Term{
               literal = Literal{
                 string = "An error that occurred while resolving a name, primitive, or record/union shape in a graph"}}}}}}@{`type` = Type},
+    Name{"hydra.core.errors.TermUnificationError"} = Type{
+      annotated = AnnotatedType{
+        body = Type{
+          record = [
+            FieldType{
+              name = Name{"leftTerm"},
+              type = Type{
+                annotated = AnnotatedType{
+                  body = Type{variable = Name{"hydra.core.model.Term"}},
+                  annotation = Term{
+                    map = {
+                      Term{variable = Name{"description"}} = Term{literal = Literal{string = "The left-hand term in the unification"}}}}}}},
+            FieldType{
+              name = Name{"rightTerm"},
+              type = Type{
+                annotated = AnnotatedType{
+                  body = Type{variable = Name{"hydra.core.model.Term"}},
+                  annotation = Term{
+                    map = {
+                      Term{variable = Name{"description"}} = Term{literal = Literal{string = "The right-hand term in the unification"}}}}}}},
+            FieldType{
+              name = Name{"message"},
+              type = Type{
+                annotated = AnnotatedType{
+                  body = Type{literal = LiteralType{`string`}},
+                  annotation = Term{
+                    map = {
+                      Term{variable = Name{"description"}} = Term{literal = Literal{string = "A human-readable error message"}}}}}}}]},
+        annotation = Term{
+          map = {
+            Term{variable = Name{"description"}} = Term{literal = Literal{string = "An error that occurred during term unification"}}}}}}@{`type` = Type},
     Name{"hydra.core.errors.UnexpectedShapeError"} = Type{
       annotated = AnnotatedType{
         body = Type{
@@ -3812,6 +3843,37 @@ term typesByName =
             Term{variable = Name{"description"}} = Term{
               literal = Literal{
                 string = "The result of a term, consisting of a type and an optional human-readable description."}}}}}}@{`type` = Type},
+    Name{"hydra.core.typing.TermConstraint"} = Type{
+      annotated = AnnotatedType{
+        body = Type{
+          record = [
+            FieldType{
+              name = Name{"left"},
+              type = Type{
+                annotated = AnnotatedType{
+                  body = Type{variable = Name{"hydra.core.model.Term"}},
+                  annotation = Term{
+                    map = {
+                      Term{variable = Name{"description"}} = Term{literal = Literal{string = "The left-hand side of the constraint"}}}}}}},
+            FieldType{
+              name = Name{"right"},
+              type = Type{
+                annotated = AnnotatedType{
+                  body = Type{variable = Name{"hydra.core.model.Term"}},
+                  annotation = Term{
+                    map = {
+                      Term{variable = Name{"description"}} = Term{literal = Literal{string = "The right-hand side of the constraint"}}}}}}},
+            FieldType{
+              name = Name{"comment"},
+              type = Type{
+                annotated = AnnotatedType{
+                  body = Type{literal = LiteralType{`string`}},
+                  annotation = Term{
+                    map = {
+                      Term{variable = Name{"description"}} = Term{literal = Literal{string = "A description of the term constraint which may be used for tracing or debugging"}}}}}}}]},
+        annotation = Term{
+          map = {
+            Term{variable = Name{"description"}} = Term{literal = Literal{string = "An assertion that two terms can be unified into a single term"}}}}}}@{`type` = Type},
     Name{"hydra.core.typing.TermSignature"} = Type{
       annotated = AnnotatedType{
         body = Type{

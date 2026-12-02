@@ -79,6 +79,18 @@ type Result = record{
   ## The type of the result
   type: Type}
 
+## An assertion that two terms can be unified into a single term
+type TermConstraint = record{
+
+  ## The left-hand side of the constraint
+  left: Term,
+
+  ## The right-hand side of the constraint
+  right: Term,
+
+  ## A description of the term constraint which may be used for tracing or debugging
+  comment: string}
+
 ## A structured signature for a term: an ordered list of type parameters (with optional class constraints), an ordered list of value parameters, and a result. TermSignature is a richer view of TypeScheme: every TermSignature can be converted to a TypeScheme by erasing parameter names, descriptions, and laziness flags.
 type TermSignature = record{
 

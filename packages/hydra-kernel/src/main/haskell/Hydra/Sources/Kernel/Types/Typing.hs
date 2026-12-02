@@ -29,6 +29,7 @@ module_ = Module {
       inferenceResult,
       parameter,
       result,
+      termConstraint,
       termSignature,
       termSubst,
       typeClass,
@@ -127,6 +128,20 @@ result = define "Result" $
     "type">:
       doc "The type of the result"
       Core.type_]
+
+termConstraint :: TypeDefinition
+termConstraint = define "TermConstraint" $
+  doc "An assertion that two terms can be unified into a single term" $
+  T.record [
+    "left">:
+      doc "The left-hand side of the constraint"
+      Core.term,
+    "right">:
+      doc "The right-hand side of the constraint"
+      Core.term,
+    "comment">:
+      doc "A description of the term constraint which may be used for tracing or debugging"
+      T.string]
 
 termSignature :: TypeDefinition
 termSignature = define "TermSignature" $
