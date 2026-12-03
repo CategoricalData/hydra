@@ -79,7 +79,9 @@ module_ = Module {
      toDefinition missingDocumentationError,
      toDefinition moduleInMultiplePackagesError,
      toDefinition nestedModuleNameError,
-     toDefinition undeclaredDependencyError]
+     toDefinition parameterNameMismatchError,
+     toDefinition undeclaredDependencyError,
+     toDefinition unnamedPrimitiveParameterError]
 
 define :: String -> TypedTerm a -> TypedTermDefinition a
 define = definitionInModule module_
@@ -165,7 +167,9 @@ invalidModuleError = define "invalidModuleError" $
       _InvalidModuleError_duplicateDefinitionName>>: duplicateDefinitionNameError,
       _InvalidModuleError_invalidDefinitionName>>: invalidDefinitionNameError,
       _InvalidModuleError_invalidModuleNameConvention>>: invalidModuleNameConventionError,
-      _InvalidModuleError_missingDocumentation>>: missingDocumentationError]
+      _InvalidModuleError_missingDocumentation>>: missingDocumentationError,
+      _InvalidModuleError_parameterNameMismatch>>: parameterNameMismatchError,
+      _InvalidModuleError_unnamedPrimitiveParameter>>: unnamedPrimitiveParameterError]
 
 invalidModuleNameConventionError :: TypedTermDefinition (InvalidModuleNameConventionError -> String)
 invalidModuleNameConventionError = define "invalidModuleNameConventionError" $
@@ -226,6 +230,21 @@ nestedModuleNameError = define "nestedModuleNameError" $
     string " is a strict dotted-prefix of module name ",
     Packaging.unModuleName $ project _NestedModuleNameError _NestedModuleNameError_inner @@ var "e"]
 
+parameterNameMismatchError :: TypedTermDefinition (ParameterNameMismatchError -> String)
+parameterNameMismatchError = define "parameterNameMismatchError" $
+  doc "Print a parameter name mismatch error as a string" $
+  "e" ~> Strings.concat $ list [
+    string "in module ",
+    Packaging.unModuleName $ project _ParameterNameMismatchError _ParameterNameMismatchError_moduleName @@ var "e",
+    string ": the signature of ",
+    Core.unName $ project _ParameterNameMismatchError _ParameterNameMismatchError_name @@ var "e",
+    string " names parameter ",
+    Literals.printInt32 $ project _ParameterNameMismatchError _ParameterNameMismatchError_position @@ var "e",
+    string " ",
+    Core.unName $ project _ParameterNameMismatchError _ParameterNameMismatchError_signatureName @@ var "e",
+    string ", but its lambda binds ",
+    Core.unName $ project _ParameterNameMismatchError _ParameterNameMismatchError_binderName @@ var "e"]
+
 undeclaredDependencyError :: TypedTermDefinition (UndeclaredDependencyError -> String)
 undeclaredDependencyError = define "undeclaredDependencyError" $
   doc "Print an undeclared dependency error as a string" $
@@ -237,3 +256,15 @@ undeclaredDependencyError = define "undeclaredDependencyError" $
     string ", whose owning module ",
     Packaging.unModuleName $ project _UndeclaredDependencyError _UndeclaredDependencyError_owningModuleName @@ var "e",
     string " is not among its declared dependencies; add it to moduleDependencies"]
+
+unnamedPrimitiveParameterError :: TypedTermDefinition (UnnamedPrimitiveParameterError -> String)
+unnamedPrimitiveParameterError = define "unnamedPrimitiveParameterError" $
+  doc "Print an unnamed primitive parameter error as a string" $
+  "e" ~> Strings.concat $ list [
+    string "in module ",
+    Packaging.unModuleName $ project _UnnamedPrimitiveParameterError _UnnamedPrimitiveParameterError_moduleName @@ var "e",
+    string ": parameter ",
+    Literals.printInt32 $ project _UnnamedPrimitiveParameterError _UnnamedPrimitiveParameterError_position @@ var "e",
+    string " of primitive ",
+    Core.unName $ project _UnnamedPrimitiveParameterError _UnnamedPrimitiveParameterError_name @@ var "e",
+    string " has no name; primitive signatures must name every parameter"]

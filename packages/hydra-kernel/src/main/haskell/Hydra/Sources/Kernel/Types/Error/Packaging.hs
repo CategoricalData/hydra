@@ -38,7 +38,9 @@ module_ = Module {
       missingDocumentationError,
       moduleInMultiplePackagesError,
       nestedModuleNameError,
-      undeclaredDependencyError]
+      parameterNameMismatchError,
+      undeclaredDependencyError,
+      unnamedPrimitiveParameterError]
 
 conflictingModuleNameError :: TypeDefinition
 conflictingModuleNameError = define "ConflictingModuleNameError" $
@@ -150,7 +152,13 @@ invalidModuleError = define "InvalidModuleError" $
       invalidModuleNameConventionError,
     "missingDocumentation">:
       doc "A top-level definition lacking a description annotation" $
-      missingDocumentationError]
+      missingDocumentationError,
+    "parameterNameMismatch">:
+      doc "A term definition whose signature names a parameter differently from the lambda which binds it" $
+      parameterNameMismatchError,
+    "unnamedPrimitiveParameter">:
+      doc "A primitive definition with an unnamed parameter" $
+      unnamedPrimitiveParameterError]
 
 invalidModuleNameConventionError :: TypeDefinition
 invalidModuleNameConventionError = define "InvalidModuleNameConventionError" $
@@ -230,6 +238,26 @@ nestedModuleNameError = define "NestedModuleNameError" $
       doc "The longer namespace, which has the outer namespace as a strict dotted-prefix" $
       Packaging.moduleNameDef]
 
+parameterNameMismatchError :: TypeDefinition
+parameterNameMismatchError = define "ParameterNameMismatchError" $
+  doc "A term definition whose signature gives a parameter a name different from that of the lambda which binds the parameter in the definition's body. The lambda governs scope, so the signature's name is only documentation, and a mismatch is likely an error." $
+  T.record [
+    "moduleName">:
+      doc "The name of the module containing the definition" $
+      Packaging.moduleNameDef,
+    "name">:
+      doc "The name of the term definition" $
+      Core.name,
+    "position">:
+      doc "The zero-based position of the parameter in the signature" $
+      T.int32,
+    "signatureName">:
+      doc "The name the signature gives the parameter" $
+      Core.name,
+    "binderName">:
+      doc "The name bound by the corresponding lambda" $
+      Core.name]
+
 undeclaredDependencyError :: TypeDefinition
 undeclaredDependencyError = define "UndeclaredDependencyError" $
   doc "A module references a name owned by another module which is not among its declared moduleDependencies. Like a missing import: the reference may still resolve today via another module's transitive dependencies, but the declared dependency list no longer reflects what the module actually uses, and inference-time resolution is not guaranteed." $
@@ -243,3 +271,17 @@ undeclaredDependencyError = define "UndeclaredDependencyError" $
     "owningModuleName">:
       doc "The name of the module that actually defines the referenced name" $
       Packaging.moduleNameDef]
+
+unnamedPrimitiveParameterError :: TypeDefinition
+unnamedPrimitiveParameterError = define "UnnamedPrimitiveParameterError" $
+  doc "A primitive definition whose signature leaves a parameter unnamed. A primitive has no lambda to name its parameters, so its signature must name every one of them." $
+  T.record [
+    "moduleName">:
+      doc "The name of the module containing the primitive definition" $
+      Packaging.moduleNameDef,
+    "name">:
+      doc "The name of the primitive" $
+      Core.name,
+    "position">:
+      doc "The zero-based position of the unnamed parameter in the signature" $
+      T.int32]

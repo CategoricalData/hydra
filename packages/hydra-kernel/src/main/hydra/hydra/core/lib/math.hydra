@@ -20,7 +20,9 @@ import hydra.core.typing
 ## @availableSince 0.15
 ## @requirement preservesMagnitudeAcrossTypes: abs returns the non-negative magnitude of the argument, for every numeric type with a 'numeric' instance (signed/unsigned integers of every width, bigint, float32/float64).
 ## @requirement boundaryAndSpecialValues: abs at the signed-integer minimum value wraps to itself (not representable as its positive magnitude); abs of signed zero preserves sign to +0; abs(NaN) is NaN; abs(-Infinity) is +Infinity.
-primitive abs ∀x. (numeric x) ⇒ (arg0: x) : x
+##
+## @param x: the value whose magnitude is computed
+primitive abs ∀x. (numeric x) ⇒ (x: x) : x
 
 ## The arc cosine of a floating-point number.
 ##
@@ -58,7 +60,10 @@ primitive acosh (x: float64) : float64
 ## @availableSince 0.17.6
 ## @requirement wrapsOrRoundsPerType: add combines two values of a numeric type per that type's own arithmetic: two's-complement wraparound for fixed-width integers, arbitrary precision for bigint, IEEE 754 round-to-nearest for floating-point -- and dispatches correctly regardless of which numeric type is supplied at the call site.
 ## @requirement boundaryWraparoundAndIeeeSpecialValues: add wraps silently at every fixed-width integer type's boundary (no overflow exception); add of two bigints beyond int64/uint64 range remains exact; add on float64/float32 follows IEEE 754 special-value rules (opposite-sign infinities and any NaN operand yield NaN, ties round to even, -0 + -0 = -0).
-primitive add ∀x. (numeric x) ⇒ (arg0: x, arg1: x) : x
+##
+## @param x: the first addend
+## @param y: the second addend
+primitive add ∀x. (numeric x) ⇒ (x: x, y: x) : x
 
 ## Floating-point addition.
 ##
@@ -202,7 +207,10 @@ primitive div ∀x. (integral x) ⇒ (x: x, y: x) : optional<x>
 ## @availableSince 0.17.6
 ## @requirement roundsToNearestPerIeee754: divide computes the IEEE 754 correctly-rounded quotient of its two float32/float64 arguments for finite, non-zero-divisor cases.
 ## @requirement ieeeSpecialValuesAndSignedZeroDivision: divide is total via IEEE 754 sentinels rather than a partial/optional result: dividing a finite non-zero value by signed zero yields signed infinity (sign = XOR of operand signs); zero divided by zero and infinity divided by infinity are NaN; infinity divided by a finite value is infinity (sign XOR); a finite value divided by infinity is signed zero; NaN propagates unconditionally.
-primitive divide ∀x. (fractional x) ⇒ (arg0: x, arg1: x) : x
+##
+## @param x: the dividend
+## @param y: the divisor
+primitive divide ∀x. (fractional x) ⇒ (x: x, y: x) : x
 
 ## Euler's constant (the base of the natural logarithm).
 ##
@@ -303,7 +311,10 @@ primitive mod ∀x. (integral x) ⇒ (x: x, y: x) : optional<x>
 ## @availableSince 0.17.6
 ## @requirement wrapsOrRoundsPerType: mul computes the product of two values of a numeric type per that type's own arithmetic: two's-complement wraparound for fixed-width integers, arbitrary precision for bigint, IEEE 754 round-to-nearest for floating-point -- and dispatches correctly regardless of which numeric type is supplied at the call site.
 ## @requirement boundaryWraparoundAndIeeeSpecialValues: mul wraps silently at every fixed-width integer type's boundary; mul on bigint beyond int64/uint64 range remains exact; mul on float64/float32 follows IEEE 754 special-value rules (zero times infinity is NaN, any NaN operand yields NaN, sign of the result is the XOR of operand signs, results underflow to signed zero or overflow to signed infinity when out of representable range).
-primitive mul ∀x. (numeric x) ⇒ (arg0: x, arg1: x) : x
+##
+## @param x: the first factor
+## @param y: the second factor
+primitive mul ∀x. (numeric x) ⇒ (x: x, y: x) : x
 
 ## Floating-point multiplication.
 ##
@@ -329,7 +340,9 @@ primitive mulFloat64 (x: float64, y: float64) : float64
 ## @availableSince 0.17.6
 ## @requirement arithmeticNegationPerType: negate returns the arithmetic inverse of its argument per the argument's numeric type: two's-complement negation for fixed-width integers, sign-bit flip for floating-point, arbitrary precision for bigint -- and dispatches correctly regardless of which numeric type is supplied at the call site.
 ## @requirement boundaryAndIeeeSpecialValues: negate at a signed fixed-width integer type's minimum value wraps to itself (not representable as its positive magnitude); negate on bigint beyond int64 range remains exact; negate on float64/float32 flips the sign of zero and of infinity, and preserves NaN.
-primitive negate ∀x. (numeric x) ⇒ (arg0: x) : x
+##
+## @param x: the value to negate
+primitive negate ∀x. (numeric x) ⇒ (x: x) : x
 
 ## Negate a floating-point number.
 ##
@@ -459,7 +472,9 @@ primitive roundFloat64 (n: int32, x: float64) : float64
 ## @availableSince 0.15
 ## @requirement signPerType: signum returns the sign of its argument per the argument's numeric type: -1/0/1 (same width) for integers, +-1.0 for nonzero finite or infinite floats -- satisfying abs(x) * signum(x) = x for every integer instance except signed minBound.
 ## @requirement preservesSignedZeroAndNan: signum of signed zero returns that same signed zero (not collapsed to a single zero), and signum(NaN) is NaN -- a naive positive/negative/else-zero branch implementation gets both of these cases wrong and must not be used.
-primitive signum ∀x. (numeric x) ⇒ (arg0: x) : x
+##
+## @param x: the value whose sign is computed
+primitive signum ∀x. (numeric x) ⇒ (x: x) : x
 
 ## The sine of a floating-point number.
 ##
@@ -508,7 +523,10 @@ primitive sqrt (x: float64) : float64
 ## @availableSince 0.17.6
 ## @requirement wrapsOrRoundsPerType: sub computes the difference of two values of a numeric type per that type's own arithmetic: two's-complement wraparound for fixed-width integers, arbitrary precision for bigint, IEEE 754 round-to-nearest for floating-point -- and dispatches correctly regardless of which numeric type is supplied at the call site.
 ## @requirement boundaryWraparoundAndIeeeSpecialValues: sub wraps silently at every fixed-width integer type's boundary; sub on bigint beyond int64/uint64 range remains exact; sub on float64/float32 follows IEEE 754 special-value rules (subtracting same-sign infinities or any NaN operand yields NaN, the difference of two equal finite values is +0, ties round to even).
-primitive sub ∀x. (numeric x) ⇒ (arg0: x, arg1: x) : x
+##
+## @param x: the minuend
+## @param y: the subtrahend
+primitive sub ∀x. (numeric x) ⇒ (x: x, y: x) : x
 
 ## Floating-point subtraction.
 ##

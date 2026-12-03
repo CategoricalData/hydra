@@ -113,15 +113,26 @@ term formatPrimitive =
               strings.join ", " varNames,
               ".",
               ifElse (lists.isEmpty tc) "" (strings.concat ["(", strings.join ", " tc, ") ⇒ "])]) in
-      let paramStr := λp. strings.concat
-            [Name[] (Parameter[name] p), ": ", ifElse (Parameter[isLazy] p) "lazy " "", `type` (Parameter[type] p)] in
+      let paramStr := λi, p. strings.concat
+            [
+              optionals.withDefault (strings.concat2 "arg" (printInt32 i)) (optionals.map (λn. Name[] n) (Parameter[name] p)),
+              ": ",
+              ifElse (Parameter[isLazy] p) "lazy " "",
+              `type` (Parameter[type] p)] in
       let resultStr := `type`
           (Result[type]
             (TermSignature[result] (PrimitiveDefinition[signature] (Primitive[definition] prim)))) in
       ifElse
         (lists.isEmpty params)
         (strings.concat [header, name, " : ", resultStr])
-        (strings.concat [header, name, "(", strings.join ", " (lists.map paramStr params), ") → ", resultStr]))
+        (strings.concat
+          [
+            header,
+            name,
+            "(",
+            strings.join ", " (lists.zipWith paramStr (math.range 0:int32 (lists.length params)) params),
+            ") → ",
+            resultStr]))
 
 ## Format a term binding for the lexicon
 term formatTermBinding =
@@ -259,8 +270,12 @@ term generateModuleDoc =
                         strings.join ", " varNames,
                         ".",
                         ifElse (lists.isEmpty tc) "" (strings.concat ["(", strings.join ", " tc, ") ⇒ "])]) in
-                let paramStr := λp. strings.concat
-                      [Name[] (Parameter[name] p), ": ", ifElse (Parameter[isLazy] p) "lazy " "", `type` (Parameter[type] p)] in
+                let paramStr := λi, p. strings.concat
+                      [
+                        optionals.withDefault (strings.concat2 "arg" (printInt32 i)) (optionals.map (λn. Name[] n) (Parameter[name] p)),
+                        ": ",
+                        ifElse (Parameter[isLazy] p) "lazy " "",
+                        `type` (Parameter[type] p)] in
                 let resultStr := `type`
                     (Result[type] (TermSignature[result] psig)) in
                 ifElse
@@ -272,7 +287,7 @@ term generateModuleDoc =
                       header,
                       localNameOf (PrimitiveDefinition[name] pd),
                       "(",
-                      strings.join ", " (lists.map paramStr params),
+                      strings.join ", " (lists.zipWith paramStr (math.range 0:int32 (lists.length params)) params),
                       ") → ",
                       resultStr]) in
               let provisions := optionals.withDefault
@@ -322,15 +337,21 @@ term generateModuleDoc =
                               ordered = false,
                               items = lists.map
                                   (λc. ListItem{[Block{paragraph = Paragraph{content = c, anchor = none}}]})
-                                  (lists.map
-                                    (λp. lists.concat2
+                                  (lists.zipWith
+                                    (λi, p. lists.concat2
                                         [
-                                          Inline{code = Name[] (Parameter[name] p)},
+                                          Inline{
+                                            code = optionals.withDefault
+                                                (strings.concat2 "arg" (printInt32 i))
+                                                (optionals.map (λn. Name[] n) (Parameter[name] p))},
                                           Inline{text = " ("},
                                           Inline{code = `type` (Parameter[type] p)},
                                           Inline{text = ")"}]
                                         (optionals.toList
-                                          (optionals.map (λd. Inline{text = strings.concat2 ": " d}) (Parameter[description] p))))
+                                          (optionals.map
+                                            (λd. Inline{text = strings.concat2 ": " d})
+                                            (Parameter[description] p))))
+                                    (math.range 0:int32 (lists.length params))
                                     params)}},
                           returns],
                       lists.map
@@ -397,8 +418,12 @@ term generateModuleDoc =
                             strings.join ", " varNames,
                             ".",
                             ifElse (lists.isEmpty tc) "" (strings.concat ["(", strings.join ", " tc, ") ⇒ "])]) in
-                    let paramStr := λp. strings.concat
-                          [Name[] (Parameter[name] p), ": ", ifElse (Parameter[isLazy] p) "lazy " "", `type` (Parameter[type] p)] in
+                    let paramStr := λi, p. strings.concat
+                          [
+                            optionals.withDefault (strings.concat2 "arg" (printInt32 i)) (optionals.map (λn. Name[] n) (Parameter[name] p)),
+                            ": ",
+                            ifElse (Parameter[isLazy] p) "lazy " "",
+                            `type` (Parameter[type] p)] in
                     let resultStr := `type`
                         (Result[type] (TermSignature[result] ts)) in
                     ifElse
@@ -406,7 +431,13 @@ term generateModuleDoc =
                       (strings.concat
                         [header, localNameOf (TermDefinition[name] td), " : ", resultStr])
                       (strings.concat
-                        [header, localNameOf (TermDefinition[name] td), "(", strings.join ", " (lists.map paramStr params), ") → ", resultStr])) in
+                        [
+                          header,
+                          localNameOf (TermDefinition[name] td),
+                          "(",
+                          strings.join ", " (lists.zipWith paramStr (math.range 0:int32 (lists.length params)) params),
+                          ") → ",
+                          resultStr])) in
               let extra := optionals.match
                   msig
                   []
@@ -436,15 +467,21 @@ term generateModuleDoc =
                             ordered = false,
                             items = lists.map
                                 (λc. ListItem{[Block{paragraph = Paragraph{content = c, anchor = none}}]})
-                                (lists.map
-                                  (λp. lists.concat2
+                                (lists.zipWith
+                                  (λi, p. lists.concat2
                                       [
-                                        Inline{code = Name[] (Parameter[name] p)},
+                                        Inline{
+                                          code = optionals.withDefault
+                                              (strings.concat2 "arg" (printInt32 i))
+                                              (optionals.map (λn. Name[] n) (Parameter[name] p))},
                                         Inline{text = " ("},
                                         Inline{code = `type` (Parameter[type] p)},
                                         Inline{text = ")"}]
                                       (optionals.toList
-                                        (optionals.map (λd. Inline{text = strings.concat2 ": " d}) (Parameter[description] p))))
+                                        (optionals.map
+                                          (λd. Inline{text = strings.concat2 ": " d})
+                                          (Parameter[description] p))))
+                                  (math.range 0:int32 (lists.length params))
                                   params)}},
                         returns]) in
               let provisions := optionals.withDefault

@@ -1582,7 +1582,7 @@ typeSchemeAliased = define "typeSchemeAliased" $
 
 -- | Show a primitive's signature as a string: a NAMED, parenthesized parameter list followed by
 -- ': resultType' -- '(name1: type1, name2: type2, ...) : resultType' -- rather than termSignature's
--- bare arrow chain (#837 card 87). Parameter/result DESCRIPTIONS are not printed here; the caller
+-- bare arrow chain (#837 card 87); or, when some parameter is unnamed, the curried form (#857 D3). Parameter/result DESCRIPTIONS are not printed here; the caller
 -- (primitiveDefinitionDoc) emits them as '@param'/'@return' lines in the definition's leading
 -- '##' doc-comment block instead, since descriptions are prose that belongs in a comment, not
 -- in the signature itself. The '∀vars.[constraints⇒]' header is still printed exactly as
@@ -1603,14 +1603,17 @@ primitiveSignatureAliased = define "primitiveSignatureAliased" $
       var "constraintClassName" @@ var "c", string " ", Core.unName (var "v")]) $
     Lists.sortBy (var "constraintClassName") (Typing.typeParameterConstraints $ var "tp")) $
   "tc" <~ Lists.concat (Lists.map (var "toConstraintPairsForParam") (var "typeParams")) $
+  -- A named parameter prints as 'name: [lazy] type' and an unnamed one as '[lazy] type'.
   "paramStr" <~ ("p" ~>
     "tyStr" <~ typeAtPrec @@ var "aliases" @@ int32 precApp @@ (Typing.parameterType $ var "p") $
     "lazyStr" <~ Logic.ifElse (Typing.parameterIsLazy $ var "p")
       (string "lazy ")
       (string "") $
-    Strings.concat $ list [
-      Core.unName (Typing.parameterName $ var "p"), string ": ", var "lazyStr", var "tyStr"]) $
+    Optionals.match (Typing.parameterName $ var "p")
+      (Strings.concat2 (var "lazyStr") (var "tyStr"))
+      ("n" ~> Strings.concat $ list [Core.unName (var "n"), string ": ", var "lazyStr", var "tyStr"])) $
   "paramStrs" <~ Lists.map (var "paramStr") (var "params") $
+  "allNamed" <~ Lists.isEmpty (Lists.filter ("p" ~> Optionals.isNone (Typing.parameterName $ var "p")) (var "params")) $
   "resultStr" <~ typeAtPrec @@ var "aliases" @@ int32 precApp @@ (Typing.resultType $ var "result") $
   "headerStr" <~ Logic.ifElse (Lists.isEmpty $ var "varNames")
     (string "")
@@ -1624,12 +1627,25 @@ primitiveSignatureAliased = define "primitiveSignatureAliased" $
           string "(",
           Strings.join (string ", ") (var "tc"),
           string ") ⇒ "])]) $
-  Strings.concat $ list [
-    var "headerStr",
-    string "(",
-    Strings.join (string ", ") (var "paramStrs"),
-    string ") : ",
-    var "resultStr"]
+  -- The parenthesized form (#837) can only express named parameters; with any unnamed parameter,
+  -- print the curried form (#857 D3) instead: ': [header] (name: type) → type → ... → resultType'.
+  Logic.ifElse (var "allNamed")
+    (Strings.concat $ list [
+      var "headerStr",
+      string "(",
+      Strings.join (string ", ") (var "paramStrs"),
+      string ") : ",
+      var "resultStr"])
+    (Strings.concat $ list [
+      string ": ",
+      var "headerStr",
+      Strings.join (string " → ") (Lists.concat2
+        (Lists.map
+          ("p" ~> Optionals.match (Typing.parameterName $ var "p")
+            (var "paramStr" @@ var "p")
+            (constant $ Strings.concat $ list [string "(", var "paramStr" @@ var "p", string ")"]))
+          (var "params"))
+        (list [var "resultStr"]))])
 
 -- | Show a term signature as a string: like typeScheme's '∀vars.[constraints⇒]' header, but the
 -- arrow chain is printed from the signature's own parameters/result rather than from a bare

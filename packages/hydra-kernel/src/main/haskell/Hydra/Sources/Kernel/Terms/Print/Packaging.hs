@@ -579,10 +579,11 @@ primitiveSignatureDocLines :: TypedTermDefinition (TermSignature -> [String])
 primitiveSignatureDocLines = define "primitiveSignatureDocLines" $
   doc "Render a primitive signature's parameter/result descriptions as '@param'/'@return' lines, sans '##' prefix (#837)" $
   "sig" ~>
+  -- Only a named parameter can carry an '@param' line, since the line refers to it by name.
   "paramLines" <~ Optionals.givens (Lists.map
-    ("p" ~> Optionals.map
-      ("d" ~> Strings.concat $ list [string "@param ", Core.unName (Typing.parameterName $ var "p"), string ": ", var "d"])
-      (Typing.parameterDescription $ var "p"))
+    ("p" ~> Optionals.bind (Typing.parameterName $ var "p") ("n" ~> Optionals.map
+      ("d" ~> Strings.concat $ list [string "@param ", Core.unName (var "n"), string ": ", var "d"])
+      (Typing.parameterDescription $ var "p")))
     (Typing.termSignatureParameters $ var "sig")) $
   "returnLine" <~ Optionals.map
     ("d" ~> Strings.concat $ list [string "@return ", var "d"])

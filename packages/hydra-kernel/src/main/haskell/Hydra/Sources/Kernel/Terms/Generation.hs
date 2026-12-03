@@ -342,9 +342,10 @@ namedSignature lname sig =
       Logic.ifElse (Lists.isEmpty $ var "tc")
         (string "")
         (Strings.concat $ list [string "(", Strings.join (string ", ") (var "tc"), string ") ⇒ "])]) $
-  "paramStr" <~ ("p" ~>
+  -- An unnamed parameter is shown by its position, as arg0, arg1, ...
+  "paramStr" <~ ("i" ~> "p" ~>
     Strings.concat $ list [
-      Core.unName (Typing.parameterName $ var "p"),
+      Optionals.withDefault (Strings.concat2 (string "arg") (Literals.printInt32 $ var "i")) (Optionals.map ("n" ~> Core.unName $ var "n") (Typing.parameterName $ var "p")),
       string ": ",
       Logic.ifElse (Typing.parameterIsLazy $ var "p") (string "lazy ") (string ""),
       PrintCore.type_ @@ (Typing.parameterType $ var "p")]) $
@@ -353,7 +354,7 @@ namedSignature lname sig =
     (Strings.concat $ list [var "header", lname, string " : ", var "resultStr"])
     (Strings.concat $ list [
       var "header", lname, string "(",
-      Strings.join (string ", ") (Lists.map (var "paramStr") (var "params")),
+      Strings.join (string ", ") (Lists.zipWith (var "paramStr") (Math.range (int32 0) (Lists.length $ var "params")) (var "params")),
       string ") → ", var "resultStr"])
 
 -- | The "Parameters" list and "Returns" line for a term signature (G1): one bullet per parameter
@@ -372,10 +373,10 @@ parameterBlocks sig =
       (list ([] :: [TypedTerm Term])))
     (list [
       mdParagraph (list [mdStrong (string "Parameters")]),
-      mdBullets (Lists.map ("p" ~> mdNamedItem
-        (Core.unName (Typing.parameterName $ var "p"))
+      mdBullets (Lists.zipWith ("i" ~> "p" ~> mdNamedItem
+        (Optionals.withDefault (Strings.concat2 (string "arg") (Literals.printInt32 $ var "i")) (Optionals.map ("n" ~> Core.unName $ var "n") (Typing.parameterName $ var "p")))
         (PrintCore.type_ @@ (Typing.parameterType $ var "p"))
-        (Typing.parameterDescription $ var "p")) (var "params")),
+        (Typing.parameterDescription $ var "p")) (Math.range (int32 0) (Lists.length $ var "params")) (var "params")),
       var "returns"])
 
 -- | The "Fields" (record) or "Variants" (union) list for a type body, one bullet per field with its

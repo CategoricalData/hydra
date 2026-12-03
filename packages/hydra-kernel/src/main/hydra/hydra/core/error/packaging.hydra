@@ -99,7 +99,13 @@ type InvalidModuleError = union{
   invalidModuleNameConvention: InvalidModuleNameConventionError,
 
   ## A top-level definition lacking a description annotation
-  missingDocumentation: MissingDocumentationError}
+  missingDocumentation: MissingDocumentationError,
+
+  ## A term definition whose signature names a parameter differently from the lambda which binds it
+  parameterNameMismatch: ParameterNameMismatchError,
+
+  ## A primitive definition with an unnamed parameter
+  unnamedPrimitiveParameter: UnnamedPrimitiveParameterError}
 
 ## A module whose name does not match the dotted-lowercase naming convention. Module names must be dot-separated lowercase segments, each starting with a letter, e.g. hydra.core.model or hydra.core.lib.lists.
 type InvalidModuleNameConventionError = record{
@@ -167,6 +173,24 @@ type NestedModuleNameError = record{
   ## The longer namespace, which has the outer namespace as a strict dotted-prefix
   inner: ModuleName}
 
+## A term definition whose signature gives a parameter a name different from that of the lambda which binds the parameter in the definition's body. The lambda governs scope, so the signature's name is only documentation, and a mismatch is likely an error.
+type ParameterNameMismatchError = record{
+
+  ## The name of the module containing the definition
+  moduleName: ModuleName,
+
+  ## The name of the term definition
+  name: Name,
+
+  ## The zero-based position of the parameter in the signature
+  position: int32,
+
+  ## The name the signature gives the parameter
+  signatureName: Name,
+
+  ## The name bound by the corresponding lambda
+  binderName: Name}
+
 ## A module references a name owned by another module which is not among its declared moduleDependencies. Like a missing import: the reference may still resolve today via another module's transitive dependencies, but the declared dependency list no longer reflects what the module actually uses, and inference-time resolution is not guaranteed.
 type UndeclaredDependencyError = record{
 
@@ -178,3 +202,15 @@ type UndeclaredDependencyError = record{
 
   ## The name of the module that actually defines the referenced name
   owningModuleName: ModuleName}
+
+## A primitive definition whose signature leaves a parameter unnamed. A primitive has no lambda to name its parameters, so its signature must name every one of them.
+type UnnamedPrimitiveParameterError = record{
+
+  ## The name of the module containing the primitive definition
+  moduleName: ModuleName,
+
+  ## The name of the primitive
+  name: Name,
+
+  ## The zero-based position of the unnamed parameter in the signature
+  position: int32}

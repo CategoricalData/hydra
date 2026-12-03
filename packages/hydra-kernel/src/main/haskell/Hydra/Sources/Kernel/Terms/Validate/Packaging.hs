@@ -15,6 +15,8 @@ import Hydra.Core.Error.Packaging (
   _InvalidModuleError_invalidDefinitionName,
   _InvalidModuleError_invalidModuleNameConvention,
   _InvalidModuleError_missingDocumentation,
+  _InvalidModuleError_parameterNameMismatch,
+  _InvalidModuleError_unnamedPrimitiveParameter,
   _InvalidPackageError,
   _InvalidPackageError_conflictingModuleName,
   _InvalidPackageError_duplicateModuleName,
@@ -28,8 +30,10 @@ import qualified Hydra.Core.Overlay.Haskell.Dsl.Meta.Core             as Core
 import qualified Hydra.Core.Dsl.Lib.Equality     as Equality
 import qualified Hydra.Core.Dsl.Lib.Ordering as Ordering
 import qualified Hydra.Core.Dsl.Lib.Lists        as Lists
+import qualified Hydra.Core.Dsl.Lib.Literals     as Literals
 import qualified Hydra.Core.Dsl.Lib.Logic        as Logic
 import qualified Hydra.Core.Dsl.Lib.Maps         as Maps
+import qualified Hydra.Core.Dsl.Lib.Math         as Math
 import qualified Hydra.Core.Dsl.Lib.Optionals       as Optionals
 import qualified Hydra.Core.Dsl.Lib.Pairs        as Pairs
 import qualified Hydra.Core.Dsl.Lib.Regex        as Regex
@@ -37,6 +41,7 @@ import qualified Hydra.Core.Dsl.Lib.Sets         as Sets
 import qualified Hydra.Core.Dsl.Lib.Strings      as Strings
 import qualified Hydra.Core.Dsl.Packaging                as Packaging
 import qualified Hydra.Core.Dsl.Packaging             as Packaging
+import qualified Hydra.Core.Dsl.Typing                as Typing
 import qualified Hydra.Core.Dsl.Util                  as Util
 import qualified Hydra.Core.Dsl.Validation            as Validation
 import           Hydra.Core.Overlay.Haskell.Dsl.Phantoms         as Phantoms
@@ -81,6 +86,8 @@ module_ = Module {
       toDefinition checkModulePartition,
       toDefinition checkNestedModuleNames,
       toDefinition checkPackageNameConvention,
+      toDefinition checkParameterNameMismatch,
+      toDefinition checkPrimitiveParameterNames,
       toDefinition checkUndeclaredDependencies,
       toDefinition definitionName,
       toDefinition enabledPackaging,
@@ -590,6 +597,75 @@ checkPackageNameConvention = define "checkPackageNameConvention" $
     (just $ ErrorPackaging.invalidPackageErrorInvalidPackageName $
       ErrorPackaging.invalidPackageNameError (var "pname"))
 
+
+-- | Check that a term definition's signature names each parameter as the lambda binding it does
+-- (#857). The lambda governs scope, so a signature name is documentation only; a name which
+-- differs from the binder's is reported. Unnamed signature parameters, and parameters beyond the
+-- body's leading lambdas, are not checked. Neither is a name synthesized as arg<i> for position i,
+-- which term signatures carry until every published host reads unnamed parameters. Fails on the
+-- first mismatch found.
+-- TODO(#857): drop the arg<i> exemption once 0.18.2 is published and term signatures are synthesized
+-- unnamed (Scoping.typeSchemeToTermSignature, Parse.Core.termSignature).
+checkParameterNameMismatch :: TypedTermDefinition (Module -> Maybe InvalidModuleError)
+checkParameterNameMismatch = define "checkParameterNameMismatch" $
+  doc "Check that each named parameter in a term definition's signature matches the name bound by the corresponding lambda" $
+  "mod" ~>
+  "ns" <~ Packaging.moduleName (var "mod") $
+  -- The names bound by a term's leading lambdas, looking through annotations and type abstraction.
+  "binders" <~ ("t" ~> match _Term (Strip.deannotateAndDetypeTerm @@ var "t") (Just $ list ([] :: [TypedTerm Name])) [
+    _Term_lambda>>: "l" ~> Lists.cons (Core.lambdaParameter $ var "l") (var "binders" @@ (Core.lambdaBody $ var "l"))]) $
+  Lists.foldl
+    ("acc" ~> "def" ~>
+      Optionals.match (var "acc")
+        (match _Definition (var "def") (Just nothing) [
+          _Definition_term>>: "td" ~>
+            Optionals.bind (Packaging.termDefinitionSignature $ var "td") ("sig" ~>
+              "params" <~ Typing.termSignatureParameters (var "sig") $
+              "positions" <~ Lists.zip (Math.range (int32 0) (Lists.length $ var "params"))
+                (Lists.zip (var "params") (var "binders" @@ (Packaging.termDefinitionBody $ var "td"))) $
+              "mismatches" <~ Optionals.givens (Lists.map
+                ("ipb" ~>
+                  "pb" <~ Pairs.second (var "ipb") $
+                  "binder" <~ Pairs.second (var "pb") $
+                  Optionals.bind (Typing.parameterName $ Pairs.first $ var "pb") ("n" ~>
+                    Logic.ifElse (Logic.or (Equality.equal (var "n") (var "binder"))
+                        (Equality.equal (var "n")
+                          (Core.name $ Strings.concat2 (string "arg") (Literals.printInt32 $ Pairs.first $ var "ipb"))))
+                      nothing
+                      (just $ ErrorPackaging.invalidModuleErrorParameterNameMismatch $
+                        ErrorPackaging.parameterNameMismatchError (var "ns") (Packaging.termDefinitionName $ var "td")
+                          (Pairs.first $ var "ipb") (var "n") (var "binder"))))
+                (var "positions")) $
+              Lists.head (var "mismatches"))])
+        (constant $ var "acc"))
+    nothing
+    (Packaging.moduleDefinitions $ var "mod")
+
+-- | Check that every primitive definition names all of its parameters (#857). A primitive has no
+-- lambda to bind its parameters, so its signature is the only place their names can come from.
+-- Fails on the first unnamed parameter found.
+checkPrimitiveParameterNames :: TypedTermDefinition (Module -> Maybe InvalidModuleError)
+checkPrimitiveParameterNames = define "checkPrimitiveParameterNames" $
+  doc "Check that every primitive definition's signature names all of its parameters" $
+  "mod" ~>
+  "ns" <~ Packaging.moduleName (var "mod") $
+  Lists.foldl
+    ("acc" ~> "def" ~>
+      Optionals.match (var "acc")
+        (match _Definition (var "def") (Just nothing) [
+          _Definition_primitive>>: "pd" ~>
+            "params" <~ Typing.termSignatureParameters (Packaging.primitiveDefinitionSignature $ var "pd") $
+            "unnamed" <~ Lists.filter ("ip" ~> Optionals.isNone (Typing.parameterName $ Pairs.second $ var "ip"))
+              (Lists.zip (Math.range (int32 0) (Lists.length $ var "params")) (var "params")) $
+            Optionals.map
+              ("ip" ~> ErrorPackaging.invalidModuleErrorUnnamedPrimitiveParameter $
+                ErrorPackaging.unnamedPrimitiveParameterError (var "ns") (Packaging.primitiveDefinitionName $ var "pd")
+                  (Pairs.first $ var "ip"))
+              (Lists.head (var "unnamed"))])
+        (constant $ var "acc"))
+    nothing
+    (Packaging.moduleDefinitions $ var "mod")
+
 -- | Build a map from every name defined anywhere in the given universe to
 -- the name of the module that defines it. A name should be defined in at
 -- most one module; if two modules define the same name, this map picks one
@@ -718,10 +794,10 @@ enabledPackaging = define "enabledPackaging" $
 -- should construct their own profile by removing rules from this one.
 kernelDefaultPackagingProfile :: TypedTermDefinition ValidationProfile
 kernelDefaultPackagingProfile = define "kernelDefaultPackagingProfile" $
-  doc "The default validation profile for module/package validation. Every kernel-shipped check classified as an error; no warnings; maxErrors=1, maxWarnings=20." $
+  doc "The default validation profile for module/package validation. Every kernel-shipped check classified as an error, except the warning-only rules in kernelPackagingWarningRuleNames; maxErrors=1, maxWarnings=20." $
   Validation.validationProfile
     (Sets.fromList $ list $ nameLift <$> kernelPackagingRuleNames)
-    Sets.empty
+    (Sets.fromList $ list $ nameLift <$> kernelPackagingWarningRuleNames)
     (int32 1)
     (int32 20)
 
@@ -799,7 +875,7 @@ kernelPackagingProfileWithDocWarnings = define "kernelPackagingProfileWithDocWar
   doc "Non-kernel packaging profile (#575): identical to kernelDefaultPackagingProfile except the rules in kernelPackagingWarningRuleNamesForNonKernel (documentation, ordering, naming convention) are warnings, not errors, so each package's pre-existing backlog does not block sync until that package is promoted to the fully-fatal profile." $
   Validation.validationProfile
     (Sets.fromList $ list $ nameLift <$> L.filter (`L.notElem` kernelPackagingWarningRuleNamesForNonKernel) kernelPackagingRuleNames)
-    (Sets.fromList $ list $ nameLift <$> kernelPackagingWarningRuleNamesForNonKernel)
+    (Sets.fromList $ list $ nameLift <$> (kernelPackagingWarningRuleNamesForNonKernel L.++ kernelPackagingWarningRuleNames))
     (int32 1)
     (int32 10000)
 
@@ -839,6 +915,13 @@ kernelUniverseUndeclaredDependencies = define "kernelUniverseUndeclaredDependenc
 -- only by the same profile via the per-module rules. Including
 -- 'invalidModule' in a profile would have no effect on validator
 -- behaviour and would be misleading to callers.
+-- | Rules which every kernel profile classifies as warnings, never errors (#857). A mismatch
+-- between a signature's parameter name and the lambda binding it is suspicious but harmless,
+-- since the lambda governs scope.
+kernelPackagingWarningRuleNames :: [Name]
+kernelPackagingWarningRuleNames =
+  [ qualifiedRule _InvalidModuleError _InvalidModuleError_parameterNameMismatch ]
+
 kernelPackagingRuleNames :: [Name]
 kernelPackagingRuleNames = L.concat
   [ fmap (qualifiedRule _InvalidModuleError)
@@ -848,7 +931,8 @@ kernelPackagingRuleNames = L.concat
       , _InvalidModuleError_duplicateDefinitionName
       , _InvalidModuleError_invalidDefinitionName
       , _InvalidModuleError_invalidModuleNameConvention
-      , _InvalidModuleError_missingDocumentation]
+      , _InvalidModuleError_missingDocumentation
+      , _InvalidModuleError_unnamedPrimitiveParameter]
   , fmap (qualifiedRule _InvalidPackageError)
       [ _InvalidPackageError_conflictingModuleName
       , _InvalidPackageError_duplicateModuleName
@@ -898,7 +982,11 @@ module' = define "module" $
       guardedModuleRule (var "p") _InvalidModuleError _InvalidModuleError_duplicateDefinitionName
         (checkDuplicateDefinitionNames @@ var "mod"),
       guardedModuleRule (var "p") _InvalidModuleError _InvalidModuleError_invalidModuleNameConvention
-        (checkModuleNameConvention @@ var "mod")])
+        (checkModuleNameConvention @@ var "mod"),
+      guardedModuleRule (var "p") _InvalidModuleError _InvalidModuleError_unnamedPrimitiveParameter
+        (checkPrimitiveParameterNames @@ var "mod"),
+      guardedModuleRule (var "p") _InvalidModuleError _InvalidModuleError_parameterNameMismatch
+        (checkParameterNameMismatch @@ var "mod")])
 
 -- | Validate a package against the given ValidationProfile, threading a
 -- 'ValidationResult InvalidPackageError' accumulator. Runs the

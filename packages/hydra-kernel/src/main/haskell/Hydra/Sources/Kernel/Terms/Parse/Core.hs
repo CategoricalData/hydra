@@ -2001,25 +2001,19 @@ termSignature = define "termSignature" $
           -- domain ends up at the head of the list.
           "fwdParams" <~ Pairs.first (var "chain" :: TypedTerm ([(Bool, Type)], Type)) $
           "resultType" <~ Pairs.second (var "chain") $
-          -- Build Parameters with synthetic names arg0, arg1, ... via a (length-1)-indexed
-          -- fold, since there is no DSL `range` helper -- same idiom as
-          -- Scoping.typeSchemeToTermSignature.
-          "params" <~ Lists.reverse (Pairs.first $ Lists.foldl
-            ("acc" ~> "item" ~>
-              "pairAcc" <~ Pairs.first (var "acc") $
-              "i" <~ Pairs.second (var "acc") $
-              pair
-                (Lists.cons
-                  (Typing.parameter
-                    (Core.name $ Strings.concat (list [string "arg", Literals.printInt32 (var "i")]))
-                    Phantoms.nothing
-                    (Pairs.second (var "item" :: TypedTerm (Bool, Type)))
-                    (Pairs.first (var "item")))
-                  (var "pairAcc"))
-                (Math.add (var "i") (int32 1)))
-            (pair (list ([] :: [TypedTerm Parameter])) (int32 0))
-            (var "fwdParams")) $
-          "result" <~ Typing.result Phantoms.nothing (var "resultType") $
+          -- The synthesized names stay until every published host reads unnamed parameters (#857).
+          -- TODO(#857): once 0.18.2 is published, build unnamed parameters here (Phantoms.nothing), together
+          -- with Scoping.typeSchemeToTermSignature and the arg<i> exemption in checkParameterNameMismatch.
+          "params" <~ Lists.zipWith
+            ("i" ~> "item" ~> Typing.parameter
+              (Phantoms.just $ Core.name $ Strings.concat2 (string "arg") (Literals.printInt32 (var "i")))
+              Phantoms.nothing
+              (Pairs.second (var "item" :: TypedTerm (Bool, Type)))
+              (Pairs.first (var "item"))
+              Phantoms.nothing)
+            (Math.range (int32 0) (Lists.length $ var "fwdParams"))
+            (var "fwdParams") $
+          "result" <~ Typing.result Phantoms.nothing (var "resultType") Phantoms.nothing $
           Typing.termSignature (var "typeParams") (var "params") (var "result")) @@
         (asTerm termSignatureArrowChain)
     constraintsBlock =
@@ -2075,7 +2069,7 @@ primitiveSignature = define "primitiveSignature" $
         (var "vars") $
       P.map @@ ("pr" ~>
           Typing.termSignature (var "typeParams") (Pairs.first (var "pr" :: TypedTerm ([Parameter], Type)))
-            (Typing.result Phantoms.nothing (Pairs.second (var "pr")))) @@
+            (Typing.result Phantoms.nothing (Pairs.second (var "pr")) Phantoms.nothing)) @@
         valueParams
     -- The #837 form: '(' [name ':' [lazy] type (',' ...)] ')' ':' resultType. Still accepted (#857).
     parenthesizedParams :: TypedTerm (Parser ([Parameter], Type))
@@ -2088,7 +2082,7 @@ primitiveSignature = define "primitiveSignature" $
                 (P.map @@ ("typ" ~> Positions.stripTypeSpans @@ var "typ") @@ (asTerm topType))))))
     -- The curried form (#857 D3): positions separated by arrows, each either a named '(name: [lazy] type)'
     -- or an unnamed '[lazy] type'. The last position is the result, which must be unnamed and strict.
-    -- Unnamed parameters get the synthetic names arg0, arg1, ... by position, as in termSignature.
+    -- Unnamed positions give unnamed parameters, which primitive validation rejects (checkPrimitiveParameterNames).
     curriedParams :: TypedTerm (Parser ([Parameter], Type))
     curriedParams =
       P.bind @@ (P.sepBy1 @@ curriedPosition @@ (symbolOrAscii 8594 "->")) @@ ("positions" ~>    -- '→' or '->'
@@ -2099,22 +2093,14 @@ primitiveSignature = define "primitiveSignature" $
             Logic.ifElse (Logic.or (Optionals.isGiven (Pairs.first (var "res"))) (Pairs.first (Pairs.second (var "res"))))
               (P.fail @@ string "the result of a primitive signature cannot be named or lazy")
               (P.pure @@ pair
-                (Lists.reverse (Pairs.first (Lists.foldl
-                  ("acc" ~> "pos" ~>
-                    "i" <~ Pairs.second (var "acc") $
-                    pair
-                      (Lists.cons
-                        (Typing.parameter
-                          (Optionals.withDefault
-                            (Core.name (Strings.concat2 (string "arg") (Literals.printInt32 (var "i"))))
-                            (Pairs.first (var "pos")))
-                          Phantoms.nothing
-                          (Pairs.second (Pairs.second (var "pos")))
-                          (Pairs.first (Pairs.second (var "pos"))))
-                        (Pairs.first (var "acc")))
-                      (Math.add (var "i") (int32 1)))
-                  (pair (list ([] :: [TypedTerm Parameter])) (int32 0))
-                  (Lists.reverse (Pairs.second (var "uc"))))))
+                (Lists.map
+                  ("pos" ~> Typing.parameter
+                    (Pairs.first (var "pos" :: TypedTerm (Maybe Name, (Bool, Type))))
+                    Phantoms.nothing
+                    (Pairs.second (Pairs.second (var "pos")))
+                    (Pairs.first (Pairs.second (var "pos")))
+                    Phantoms.nothing)
+                  (Lists.reverse (Pairs.second (var "uc"))))
                 (Pairs.second (Pairs.second (var "res"))))))
     -- One position of the curried form: (optional name, (isLazy, type)).
     curriedPosition :: TypedTerm (Parser (Maybe Name, (Bool, Type)))
@@ -2132,8 +2118,8 @@ primitiveSignature = define "primitiveSignature" $
     namedParameter =
       P.bind @@ (asTerm binderName) @@ ("pname" ~>
         P.bind @@ (termKeyword @@ string ":") @@ (constant $
-          P.map @@ ("lt" ~> Typing.parameter (var "pname") Phantoms.nothing
-              (Pairs.second (var "lt" :: TypedTerm (Bool, Type))) (Pairs.first (var "lt"))) @@
+          P.map @@ ("lt" ~> Typing.parameter (Phantoms.just (var "pname")) Phantoms.nothing
+              (Pairs.second (var "lt" :: TypedTerm (Bool, Type))) (Pairs.first (var "lt")) Phantoms.nothing) @@
             (asTerm lazyTypeApplicationLevel)))
     constraintsBlock =
       P.bind @@ (termKeyword @@ string "(") @@ (constant $

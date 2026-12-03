@@ -285,9 +285,11 @@ term primitiveSignatureDocLines =
   λsig.
     let paramLines := optionals.givens
         (lists.map
-          (λp. optionals.map
-              (λd. strings.concat ["@param ", Name[] (Parameter[name] p), ": ", d])
-              (Parameter[description] p))
+          (λp. optionals.bind
+              (Parameter[name] p)
+              (λn. optionals.map
+                  (λd. strings.concat ["@param ", Name[] n, ": ", d])
+                  (Parameter[description] p)))
           (TermSignature[parameters] sig)) in
     let returnLine := optionals.map
         (λd. strings.concat ["@return ", d])

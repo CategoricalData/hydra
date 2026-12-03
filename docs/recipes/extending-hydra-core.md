@@ -602,6 +602,24 @@ data Term =
   -- ...
 ```
 
+#### 8.5: Record the seed stamp
+
+`bin/sync.sh` checks each `dist/haskell/<pkg>` against a content hash of `dist/json/<pkg>` before it builds
+the host (#672, #825).
+If the hash differs, which it does once Step 7 has rewritten `dist/json`, the sync reseeds that package
+through the published Java host.
+The published host predates your change, so the reseed throws away every patch from this step and emits
+the old shape again.
+After patching, record the stamp so the sync builds the patched tree instead:
+
+```bash
+python3 bin/lib/check-haskell-seed.py record . hydra-kernel
+python3 bin/lib/check-haskell-seed.py stale . $(python3 bin/lib/hydra-packages.py list)  # prints nothing
+```
+
+Record it again if you rerun anything that rewrites `dist/json/hydra-kernel` before the sync.
+The sync's own regeneration refreshes the stamp afterwards.
+
 ---
 
 ### Step 9: Rebuild

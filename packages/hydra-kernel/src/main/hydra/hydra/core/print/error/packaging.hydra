@@ -2,6 +2,7 @@
 module hydra.core.print.error.packaging
 
 import hydra.core.error.packaging
+import hydra.core.lib.literals
 import hydra.core.lib.strings
 import hydra.core.model
 import hydra.core.packaging
@@ -85,7 +86,9 @@ term invalidModuleError =
         duplicateDefinitionName = duplicateDefinitionNameError,
         invalidDefinitionName = invalidDefinitionNameError,
         invalidModuleNameConvention = invalidModuleNameConventionError,
-        missingDocumentation = missingDocumentationError})
+        missingDocumentation = missingDocumentationError,
+        parameterNameMismatch = parameterNameMismatchError,
+        unnamedPrimitiveParameter = unnamedPrimitiveParameterError})
 
 ## Print an invalid module name convention error as a string
 term invalidModuleNameConventionError =
@@ -146,6 +149,21 @@ term nestedModuleNameError =
         " is a strict dotted-prefix of module name ",
         ModuleName[] (NestedModuleNameError[inner] e)]
 
+## Print a parameter name mismatch error as a string
+term parameterNameMismatchError =
+  λe. concat
+      [
+        "in module ",
+        ModuleName[] (ParameterNameMismatchError[moduleName] e),
+        ": the signature of ",
+        Name[] (ParameterNameMismatchError[name] e),
+        " names parameter ",
+        printInt32 (ParameterNameMismatchError[position] e),
+        " ",
+        Name[] (ParameterNameMismatchError[signatureName] e),
+        ", but its lambda binds ",
+        Name[] (ParameterNameMismatchError[binderName] e)]
+
 ## Print an undeclared dependency error as a string
 term undeclaredDependencyError =
   λe. concat
@@ -157,3 +175,15 @@ term undeclaredDependencyError =
         ", whose owning module ",
         ModuleName[] (UndeclaredDependencyError[owningModuleName] e),
         " is not among its declared dependencies; add it to moduleDependencies"]
+
+## Print an unnamed primitive parameter error as a string
+term unnamedPrimitiveParameterError =
+  λe. concat
+      [
+        "in module ",
+        ModuleName[] (UnnamedPrimitiveParameterError[moduleName] e),
+        ": parameter ",
+        printInt32 (UnnamedPrimitiveParameterError[position] e),
+        " of primitive ",
+        Name[] (UnnamedPrimitiveParameterError[name] e),
+        " has no name; primitive signatures must name every parameter"]

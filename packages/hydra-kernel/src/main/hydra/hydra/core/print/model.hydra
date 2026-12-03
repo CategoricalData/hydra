@@ -654,8 +654,12 @@ term primitiveSignatureAliased =
     let paramStr := λp.
         let tyStr := typeAtPrec aliases 2:int32 (Parameter[type] p) in
         let lazyStr := ifElse (Parameter[isLazy] p) "lazy " "" in
-        strings.concat [Name[] (Parameter[name] p), ": ", lazyStr, tyStr] in
+        match
+          (Parameter[name] p)
+          (strings.concat2 lazyStr tyStr)
+          (λn. strings.concat [Name[] n, ": ", lazyStr, tyStr]) in
     let paramStrs := lists.map paramStr params in
+    let allNamed := lists.isEmpty (lists.filter (λp. isNone (Parameter[name] p)) params) in
     let resultStr := typeAtPrec aliases 2:int32 (Result[type] result) in
     let headerStr := ifElse
         (lists.isEmpty varNames)
@@ -666,7 +670,18 @@ term primitiveSignatureAliased =
             strings.join ", " varNames,
             ". ",
             ifElse (lists.isEmpty tc) "" (strings.concat ["(", strings.join ", " tc, ") ⇒ "])]) in
-    strings.concat [headerStr, "(", strings.join ", " paramStrs, ") : ", resultStr]
+    ifElse
+      allNamed
+      (strings.concat [headerStr, "(", strings.join ", " paramStrs, ") : ", resultStr])
+      (strings.concat
+        [
+          ": ",
+          headerStr,
+          strings.join
+            " → "
+            (lists.concat2
+              (lists.map (λp. match (Parameter[name] p) (paramStr p) (λ_. strings.concat ["(", paramStr p, ")"])) params)
+              [resultStr])])
 
 ## Render a name in backticked form, escaping its content per #2.4.
 term printBacktickedName =

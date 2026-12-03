@@ -103,11 +103,11 @@ inferenceResult = define "InferenceResult" $
 
 parameter :: TypeDefinition
 parameter = define "Parameter" $
-  doc "A named, typed parameter of a term, with optional human-readable description and a flag indicating whether the parameter requires lazy evaluation by hosts which support it." $
+  doc "A typed parameter of a term, with an optional name, an optional human-readable description, a flag indicating whether the parameter requires lazy evaluation by hosts which support it, and any further annotations." $
   T.record [
     "name">:
-      doc "The name of the parameter"
-      Core.name,
+      doc "The name of the parameter, if any. Primitive parameters are always named; a term signature may leave a parameter unnamed, in which case the term's own lambda binder names it" $
+      T.optional Core.name,
     "description">:
       doc "An optional human-readable description of the parameter" $
       T.optional T.string,
@@ -116,18 +116,24 @@ parameter = define "Parameter" $
       Core.type_,
     "isLazy">:
       doc "Whether the parameter must be passed lazily (thunked) at call sites in hosts that distinguish strict from lazy evaluation"
-      T.boolean]
+      T.boolean,
+    "annotations">:
+      doc "Any annotations on the parameter other than its description, which has its own field. Absent when there are none, so that signatures without annotations are encoded as before" $
+      T.optional (T.map Core.name Core.term)]
 
 result :: TypeDefinition
 result = define "Result" $
-  doc "The result of a term, consisting of a type and an optional human-readable description." $
+  doc "The result of a term, consisting of a type, an optional human-readable description, and any further annotations." $
   T.record [
     "description">:
       doc "An optional human-readable description of the result" $
       T.optional T.string,
     "type">:
       doc "The type of the result"
-      Core.type_]
+      Core.type_,
+    "annotations">:
+      doc "Any annotations on the result other than its description, which has its own field. Absent when there are none, so that signatures without annotations are encoded as before" $
+      T.optional (T.map Core.name Core.term)]
 
 termConstraint :: TypeDefinition
 termConstraint = define "TermConstraint" $
@@ -145,7 +151,7 @@ termConstraint = define "TermConstraint" $
 
 termSignature :: TypeDefinition
 termSignature = define "TermSignature" $
-  doc "A structured signature for a term: an ordered list of type parameters (with optional class constraints), an ordered list of value parameters, and a result. TermSignature is a richer view of TypeScheme: every TermSignature can be converted to a TypeScheme by erasing parameter names, descriptions, and laziness flags." $
+  doc "A structured signature for a term: an ordered list of type parameters (with optional class constraints), an ordered list of value parameters, and a result. TermSignature is a richer view of TypeScheme: every TermSignature can be converted to a TypeScheme by erasing parameter names, descriptions, laziness flags, and annotations." $
   T.record [
     "typeParameters">:
       doc "The type parameters of the term, in order" $

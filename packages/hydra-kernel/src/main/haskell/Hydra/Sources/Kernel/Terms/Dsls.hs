@@ -13,6 +13,7 @@ import qualified Hydra.Core.Dsl.Coders       as Coders
 import qualified Hydra.Core.Dsl.Lib.Eithers  as Eithers
 import qualified Hydra.Core.Dsl.Lib.Equality as Equality
 import qualified Hydra.Core.Dsl.Lib.Lists    as Lists
+import qualified Hydra.Core.Dsl.Lib.Literals as Literals
 import qualified Hydra.Core.Dsl.Lib.Logic    as Logic
 import qualified Hydra.Core.Dsl.Lib.Maps     as Maps
 import qualified Hydra.Core.Dsl.Lib.Math     as Math
@@ -590,20 +591,25 @@ generateSignatureRef = define "generateSignatureRef" $
   -- which cannot be applied at any concrete T0, breaking every call site with an "argument
   -- mismatch" compile error (#729 land investigation). Every other parameter keeps the
   -- normal TypedTerm<paramType> wrapping.
-  "paramFlags" <~ (Lists.map
-    ("p" ~> pair
-      (Core.unName (Typing.parameterName (var "p")))
+  -- An unnamed parameter is named by its position, as arg0, arg1, ...
+  "paramName" <~ ("i" ~> "p" ~> Optionals.withDefault
+    (Strings.concat2 (string "arg") (Literals.printInt32 (var "i")))
+    (Optionals.map ("n" ~> Core.unName (var "n")) (Typing.parameterName (var "p")))) $
+  "indices" <~ Math.range (int32 0) (Lists.length (var "params")) $
+  "paramFlags" <~ (Lists.zipWith
+    ("i" ~> "p" ~> pair
+      (var "paramName" @@ var "i" @@ var "p")
       (isTypedNameApplication @@ (Strip.deannotateType @@ (Typing.parameterType (var "p")))))
-    (var "params")) $
-  "paramPairs" <~ (Lists.map
-    ("p" ~>
+    (var "indices") (var "params")) $
+  "paramPairs" <~ (Lists.zipWith
+    ("i" ~> "p" ~>
       "pt" <~ (Typing.parameterType (var "p")) $
       pair
-        (Core.unName (Typing.parameterName (var "p")))
+        (var "paramName" @@ var "i" @@ var "p")
         (Logic.ifElse (isTypedNameApplication @@ (Strip.deannotateType @@ var "pt"))
           (var "pt")
           (wrapInTypedTerm (var "pt"))))
-    (var "params")) $
+    (var "indices") (var "params")) $
   -- Body: apply the deep reference to each argument, left to right. A TypedName-typed
   -- parameter's runtime value is a Name (not a Term), so it must be unwrapped to that Name
   -- and re-wrapped into a Term.Variable node (unwrapTypedNameToVariable) to be a valid

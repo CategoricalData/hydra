@@ -109,18 +109,18 @@ signaturePrintTest testName sig expectedStr = universalCase testName
 
 -- | A parameter with no laziness marking.
 strictParam :: String -> TypedTerm Type -> TypedTerm Parameter
-strictParam n ty = Typing.parameter (Core.name $ Phantoms.string n) nothing ty false
+strictParam n ty = Typing.parameter (just $ Core.name $ Phantoms.string n) nothing ty false nothing
 
 -- | A parameter marked lazy (#800): the position's value is passed thunked at call sites in
 -- hosts that distinguish strict from lazy evaluation.
 lazyParam :: String -> TypedTerm Type -> TypedTerm Parameter
-lazyParam n ty = Typing.parameter (Core.name $ Phantoms.string n) nothing ty true
+lazyParam n ty = Typing.parameter (just $ Core.name $ Phantoms.string n) nothing ty true nothing
 
 sigOf :: [TypedTerm Name] -> [TypedTerm Parameter] -> TypedTerm Type -> TypedTerm TermSignature
 sigOf typeVars params resultTy = Typing.termSignature
   (Phantoms.list $ (\v -> Typing.typeParameter v (Phantoms.list ([] :: [TypedTerm TypeClassConstraint]))) <$> typeVars)
   (Phantoms.list params)
-  (Typing.result nothing resultTy)
+  (Typing.result nothing resultTy nothing)
 
 -- | ifElse's signature (hydra.core.lib.logic.ifElse): boolean -> lazy t -> lazy t -> t. Both
 -- branches (positions 1, 2) are lazy; the condition (position 0) is strict. The original gap
@@ -2065,19 +2065,20 @@ syntaxRevisionGroup = define "syntaxRevisionGroup" $
     signatureParseFailsTest "D4: a trailing constraint on an unbound variable is an error"
       "forall x. x -> boolean where equality y",
 
-    -- D3: curried primitive signatures with optionally named parameters (the printer still writes the #837 form)
+    -- D3: curried primitive signatures with optionally named parameters. The printer writes the #837 form
+    -- when every parameter is named, and the curried form otherwise.
     primitiveFormsEquivTest "D3: curried named primitive signature"
       "primitive add : (x: int32) -> (y: int32) -> int32"
       "primitive add (x: int32, y: int32) : int32",
-    primitiveFormsEquivTest "D3: partial naming gives unnamed parameters positional names"
+    primitiveFormsEquivTest "D3: partial naming leaves the other parameters unnamed"
       "primitive add : (x: int32) -> int32 -> int32"
-      "primitive add (x: int32, arg1: int32) : int32",
+      "primitive add : (x: int32) \8594 int32 \8594 int32",
     primitiveFormsEquivTest "D3: header and a function-typed parameter"
       "primitive bind : forall x, y. (e: effect x) -> (f: x -> effect y) -> effect y"
       "primitive bind \8704x, y. (e: effect x, f: (x \8594 effect y)) : effect y",
     primitiveFormsEquivTest "D3: lazy parameters"
       "primitive pick : forall x. boolean -> (t: lazy x) -> (f: lazy x) -> x"
-      "primitive pick \8704x. (arg0: boolean, t: lazy x, f: lazy x) : x",
+      "primitive pick : \8704x. boolean \8594 (t: lazy x) \8594 (f: lazy x) \8594 x",
     primitiveFormsEquivTest "D3 + D4: curried signature with a trailing where clause"
       "primitive same : forall x. (a: x) -> (b: x) -> boolean where equality x"
       "primitive same \8704x. (equality x) \8658 (a: x, b: x) : boolean"])

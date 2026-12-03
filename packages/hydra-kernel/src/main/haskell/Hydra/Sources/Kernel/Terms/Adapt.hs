@@ -465,13 +465,14 @@ adaptTermSignature = define "adaptTermSignature" $
           (Typing.parameterName (var "p"))
           (Typing.parameterDescription (var "p"))
           (var "ty1")
-          (Typing.parameterIsLazy (var "p")))
+          (Typing.parameterIsLazy (var "p"))
+          (Typing.parameterAnnotations (var "p")))
         (adaptType @@ var "constraints" @@ var "litmap" @@ Typing.parameterType (var "p")))
     (Typing.termSignatureParameters (var "sig0"))) $
   right $ Typing.termSignature
     (Typing.termSignatureTypeParameters (var "sig0"))
     (var "params1")
-    (Typing.result (Typing.resultDescription (var "result0")) (var "resultType1"))
+    (Typing.result (Typing.resultDescription (var "result0")) (var "resultType1") (Typing.resultAnnotations (var "result0")))
 
 adaptType :: TypedTermDefinition (LanguageConstraints -> M.Map LiteralType LiteralType -> Type -> Prelude.Either Error Type)
 adaptType = define "adaptType" $

@@ -39,7 +39,7 @@ testModule = Module (ModuleName "test.GenerateSourceFiles") Nothing []
   [ DefinitionType $ TypeDefinition (Name "test.GenerateSourceFiles.Rec") Nothing
       (TypeScheme [] (TypeRecord [FieldType (Name "value") (TypeLiteral LiteralTypeString)]) M.empty)
   , DefinitionTerm $ TermDefinition (Name "test.GenerateSourceFiles.greet") Nothing
-      (Just (TermSignature [] [] (Result Nothing (TypeLiteral LiteralTypeString))))
+      (Just (TermSignature [] [] (Result Nothing (TypeLiteral LiteralTypeString) Nothing)))
       (TermLiteral (LiteralString "hello"))
   ]
 

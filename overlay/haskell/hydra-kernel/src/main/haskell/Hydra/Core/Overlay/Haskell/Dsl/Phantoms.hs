@@ -477,8 +477,8 @@ markLazyParams idxs ts = ts {
     zipWith (\i p -> if i `elem` idxs then p {parameterIsLazy = True} else p)
       [0..] (termSignatureParameters ts)}
 
--- | Convert a TypeScheme to a TermSignature, replacing the synthesized @arg0, arg1, ...@ parameter
--- names and empty descriptions with an authored @(name, description)@ pair per value parameter.
+-- | Convert a TypeScheme to a TermSignature, naming its (otherwise unnamed) value parameters and
+-- replacing their empty descriptions with an authored @(name, description)@ pair per value parameter.
 -- Arity-checked: fails immediately if the number of pairs does not match the number of value
 -- parameters peeled from the type (this catches signature/name drift at DSL-load time).
 -- Example: sigWithParams [("x", "the value to compare"), ("y", "the value to compare against")] $
@@ -496,7 +496,7 @@ sigWithParams pairs ts =
         termSignatureParameters =
           zipWith
             (\p (nm, desc) -> p {
-              parameterName = Name nm,
+              parameterName = Just (Name nm),
               parameterDescription = if L.null desc then Nothing else Just desc})
             params pairs}
 

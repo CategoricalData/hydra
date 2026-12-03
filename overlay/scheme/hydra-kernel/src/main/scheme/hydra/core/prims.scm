@@ -595,7 +595,8 @@
                                                (hydra_core_typing_parameter-name p)
                                                (hydra_core_typing_parameter-description p)
                                                (hydra_core_typing_parameter-type p)
-                                               #t)
+                                               #t
+                                               (hydra_core_typing_parameter-annotations p))
                                              p)
                                          acc))))))
              (sig2 (make-hydra_core_typing_term_signature

@@ -233,7 +233,7 @@ typeSchemeToFType = define "typeSchemeToFType" $
 typeSchemeToTermSignature :: TypedTermDefinition (TypeScheme -> TermSignature)
 typeSchemeToTermSignature = define "typeSchemeToTermSignature" $
   doc ("Convert a TypeScheme to a TermSignature. Type variables and class constraints are preserved exactly."
-    <> " Value-parameter names are synthesized as arg0, arg1, .... Per-parameter descriptions are nothing"
+    <> " Value-parameter names are synthesized as arg0, arg1, ...; they have no descriptions or annotations,"
     <> " and isLazy defaults to false.") $
   "ts" ~>
   "variables" <~ Core.typeSchemeVariables (var "ts") $
@@ -255,23 +255,15 @@ typeSchemeToTermSignature = define "typeSchemeToTermSignature" $
   "peeled" <~ (var "peel" @@ list ([] :: [TypedTerm Type]) @@ var "body") $
   "paramTypes" <~ Pairs.first (var "peeled") $
   "resultType" <~ Pairs.second (var "peeled") $
-  -- Build Parameters with synthetic names arg0, arg1, .... We iterate via
-  -- (length-1)-indexed fold to assign each parameter an index, since there is
-  -- no DSL `range` helper.
-  "params" <~ Lists.reverse (Pairs.first $ Lists.foldl
-    ("acc" ~> "ty" ~>
-      "pairAcc" <~ Pairs.first (var "acc") $
-      "i" <~ Pairs.second (var "acc") $
-      pair
-        (Lists.cons
-          (Typing.parameter
-            (Core.name $ Strings.concat (list [string "arg", Literals.printInt32 (var "i")]))
-            Phantoms.nothing
-            (var "ty")
-            false)
-          (var "pairAcc"))
-        (Math.add (var "i") (int32 1)))
-    (pair (list ([] :: [TypedTerm Parameter])) (int32 0))
-    (var "paramTypes")) $
-  "result" <~ Typing.result Phantoms.nothing (var "resultType") $
+  -- The synthesized names stay until every published host reads unnamed parameters: the 0.18.1 hosts
+  -- require a name, and the #703 cold seeder reads dist/json through a published host (#857).
+  -- TODO(#857): once 0.18.2 is published, build unnamed parameters here (Phantoms.nothing), and drop the
+  -- arg<i> exemption in Validate/Packaging.checkParameterNameMismatch and the termSignature parser's names.
+  "params" <~ Lists.zipWith
+    ("i" ~> "ty" ~> Typing.parameter
+      (Phantoms.just $ Core.name $ Strings.concat2 (string "arg") (Literals.printInt32 (var "i")))
+      Phantoms.nothing (var "ty") false Phantoms.nothing)
+    (Math.range (int32 0) (Lists.length $ var "paramTypes"))
+    (var "paramTypes") $
+  "result" <~ Typing.result Phantoms.nothing (var "resultType") Phantoms.nothing $
   Typing.termSignature (var "typeParams") (var "params") (var "result")

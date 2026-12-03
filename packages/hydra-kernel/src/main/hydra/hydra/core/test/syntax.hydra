@@ -1415,13 +1415,29 @@ term lazyParameterRoundtripGroup =
                   TermSignature{
                     typeParameters = [TypeParameter{name = Name{"x"}, constraints = []}],
                     parameters = [
-                      Parameter{name = Name{"p"}, description = none, type = Type{literal = LiteralType{`boolean`}}, isLazy = false},
-                      Parameter{name = Name{"t"}, description = none, type = Type{variable = Name{"x"}}, isLazy = true},
-                      Parameter{name = Name{"f"}, description = none, type = Type{variable = Name{"x"}}, isLazy = true}],
+                      Parameter{
+                        name = given(Name{"p"}),
+                        description = none,
+                        type = Type{literal = LiteralType{`boolean`}},
+                        isLazy = false,
+                        annotations = none},
+                      Parameter{
+                        name = given(Name{"t"}),
+                        description = none,
+                        type = Type{variable = Name{"x"}},
+                        isLazy = true,
+                        annotations = none},
+                      Parameter{
+                        name = given(Name{"f"}),
+                        description = none,
+                        type = Type{variable = Name{"x"}},
+                        isLazy = true,
+                        annotations = none}],
                     result = Result{
                       description = none,
                       type = Type{
-                        variable = Name{"x"}}}},
+                        variable = Name{"x"}},
+                      annotations = none}},
             expected = λ_. "∀x. boolean → lazy x → lazy x → x"}},
         description = none,
         tags = [],
@@ -1438,24 +1454,56 @@ term lazyParameterRoundtripGroup =
                       TermSignature{
                         typeParameters = [TypeParameter{name = Name{"x"}, constraints = []}],
                         parameters = [
-                          Parameter{name = Name{"p"}, description = none, type = Type{literal = LiteralType{`boolean`}}, isLazy = false},
-                          Parameter{name = Name{"t"}, description = none, type = Type{variable = Name{"x"}}, isLazy = true},
-                          Parameter{name = Name{"f"}, description = none, type = Type{variable = Name{"x"}}, isLazy = true}],
+                          Parameter{
+                            name = given(Name{"p"}),
+                            description = none,
+                            type = Type{literal = LiteralType{`boolean`}},
+                            isLazy = false,
+                            annotations = none},
+                          Parameter{
+                            name = given(Name{"t"}),
+                            description = none,
+                            type = Type{variable = Name{"x"}},
+                            isLazy = true,
+                            annotations = none},
+                          Parameter{
+                            name = given(Name{"f"}),
+                            description = none,
+                            type = Type{variable = Name{"x"}},
+                            isLazy = true,
+                            annotations = none}],
                         result = Result{
                           description = none,
                           type = Type{
-                            variable = Name{"x"}}}})),
+                            variable = Name{"x"}},
+                          annotations = none}})),
             expected = λ_. model.termSignature
                   TermSignature{
                     typeParameters = [TypeParameter{name = Name{"x"}, constraints = []}],
                     parameters = [
-                      Parameter{name = Name{"p"}, description = none, type = Type{literal = LiteralType{`boolean`}}, isLazy = false},
-                      Parameter{name = Name{"t"}, description = none, type = Type{variable = Name{"x"}}, isLazy = true},
-                      Parameter{name = Name{"f"}, description = none, type = Type{variable = Name{"x"}}, isLazy = true}],
+                      Parameter{
+                        name = given(Name{"p"}),
+                        description = none,
+                        type = Type{literal = LiteralType{`boolean`}},
+                        isLazy = false,
+                        annotations = none},
+                      Parameter{
+                        name = given(Name{"t"}),
+                        description = none,
+                        type = Type{variable = Name{"x"}},
+                        isLazy = true,
+                        annotations = none},
+                      Parameter{
+                        name = given(Name{"f"}),
+                        description = none,
+                        type = Type{variable = Name{"x"}},
+                        isLazy = true,
+                        annotations = none}],
                     result = Result{
                       description = none,
                       type = Type{
-                        variable = Name{"x"}}}}}},
+                        variable = Name{"x"}},
+                      annotations = none}}}},
         description = none,
         tags = [],
         provisions = []},
@@ -1467,10 +1515,20 @@ term lazyParameterRoundtripGroup =
                   TermSignature{
                     typeParameters = [TypeParameter{name = Name{"k"}, constraints = []}, TypeParameter{name = Name{"v"}, constraints = []}],
                     parameters = [
-                      Parameter{name = Name{"def"}, description = none, type = Type{variable = Name{"v"}}, isLazy = true},
-                      Parameter{name = Name{"key"}, description = none, type = Type{variable = Name{"k"}}, isLazy = false},
                       Parameter{
-                        name = Name{"m"},
+                        name = given(Name{"def"}),
+                        description = none,
+                        type = Type{variable = Name{"v"}},
+                        isLazy = true,
+                        annotations = none},
+                      Parameter{
+                        name = given(Name{"key"}),
+                        description = none,
+                        type = Type{variable = Name{"k"}},
+                        isLazy = false,
+                        annotations = none},
+                      Parameter{
+                        name = given(Name{"m"}),
                         description = none,
                         type = Type{
                           application = ApplicationType{
@@ -1481,11 +1539,13 @@ term lazyParameterRoundtripGroup =
                                 argument = Type{
                                   variable = Name{"k"}}}},
                             argument = Type{variable = Name{"v"}}}},
-                        isLazy = false}],
+                        isLazy = false,
+                        annotations = none}],
                     result = Result{
                       description = none,
                       type = Type{
-                        variable = Name{"v"}}}},
+                        variable = Name{"v"}},
+                      annotations = none}},
             expected = λ_. "∀k, v. lazy v → k → Map k v → v"}},
         description = none,
         tags = [],
@@ -1502,10 +1562,20 @@ term lazyParameterRoundtripGroup =
                       TermSignature{
                         typeParameters = [TypeParameter{name = Name{"k"}, constraints = []}, TypeParameter{name = Name{"v"}, constraints = []}],
                         parameters = [
-                          Parameter{name = Name{"def"}, description = none, type = Type{variable = Name{"v"}}, isLazy = true},
-                          Parameter{name = Name{"key"}, description = none, type = Type{variable = Name{"k"}}, isLazy = false},
                           Parameter{
-                            name = Name{"m"},
+                            name = given(Name{"def"}),
+                            description = none,
+                            type = Type{variable = Name{"v"}},
+                            isLazy = true,
+                            annotations = none},
+                          Parameter{
+                            name = given(Name{"key"}),
+                            description = none,
+                            type = Type{variable = Name{"k"}},
+                            isLazy = false,
+                            annotations = none},
+                          Parameter{
+                            name = given(Name{"m"}),
                             description = none,
                             type = Type{
                               application = ApplicationType{
@@ -1516,19 +1586,31 @@ term lazyParameterRoundtripGroup =
                                     argument = Type{
                                       variable = Name{"k"}}}},
                                 argument = Type{variable = Name{"v"}}}},
-                            isLazy = false}],
+                            isLazy = false,
+                            annotations = none}],
                         result = Result{
                           description = none,
                           type = Type{
-                            variable = Name{"v"}}}})),
+                            variable = Name{"v"}},
+                          annotations = none}})),
             expected = λ_. model.termSignature
                   TermSignature{
                     typeParameters = [TypeParameter{name = Name{"k"}, constraints = []}, TypeParameter{name = Name{"v"}, constraints = []}],
                     parameters = [
-                      Parameter{name = Name{"def"}, description = none, type = Type{variable = Name{"v"}}, isLazy = true},
-                      Parameter{name = Name{"key"}, description = none, type = Type{variable = Name{"k"}}, isLazy = false},
                       Parameter{
-                        name = Name{"m"},
+                        name = given(Name{"def"}),
+                        description = none,
+                        type = Type{variable = Name{"v"}},
+                        isLazy = true,
+                        annotations = none},
+                      Parameter{
+                        name = given(Name{"key"}),
+                        description = none,
+                        type = Type{variable = Name{"k"}},
+                        isLazy = false,
+                        annotations = none},
+                      Parameter{
+                        name = given(Name{"m"}),
                         description = none,
                         type = Type{
                           application = ApplicationType{
@@ -1539,11 +1621,13 @@ term lazyParameterRoundtripGroup =
                                 argument = Type{
                                   variable = Name{"k"}}}},
                             argument = Type{variable = Name{"v"}}}},
-                        isLazy = false}],
+                        isLazy = false,
+                        annotations = none}],
                     result = Result{
                       description = none,
                       type = Type{
-                        variable = Name{"v"}}}}}},
+                        variable = Name{"v"}},
+                      annotations = none}}}},
         description = none,
         tags = [],
         provisions = []},
@@ -1555,20 +1639,32 @@ term lazyParameterRoundtripGroup =
                   TermSignature{
                     typeParameters = [TypeParameter{name = Name{"x"}, constraints = []}, TypeParameter{name = Name{"y"}, constraints = []}],
                     parameters = [
-                      Parameter{name = Name{"m"}, description = none, type = Type{optional = Type{variable = Name{"x"}}}, isLazy = false},
-                      Parameter{name = Name{"def"}, description = none, type = Type{variable = Name{"y"}}, isLazy = true},
                       Parameter{
-                        name = Name{"f"},
+                        name = given(Name{"m"}),
+                        description = none,
+                        type = Type{optional = Type{variable = Name{"x"}}},
+                        isLazy = false,
+                        annotations = none},
+                      Parameter{
+                        name = given(Name{"def"}),
+                        description = none,
+                        type = Type{variable = Name{"y"}},
+                        isLazy = true,
+                        annotations = none},
+                      Parameter{
+                        name = given(Name{"f"}),
                         description = none,
                         type = Type{
                           function = FunctionType{
                             domain = Type{variable = Name{"x"}},
                             codomain = Type{variable = Name{"y"}}}},
-                        isLazy = false}],
+                        isLazy = false,
+                        annotations = none}],
                     result = Result{
                       description = none,
                       type = Type{
-                        variable = Name{"y"}}}},
+                        variable = Name{"y"}},
+                      annotations = none}},
             expected = λ_. "∀x, y. optional<x> → lazy y → (x → y) → y"}},
         description = none,
         tags = [],
@@ -1585,38 +1681,62 @@ term lazyParameterRoundtripGroup =
                       TermSignature{
                         typeParameters = [TypeParameter{name = Name{"x"}, constraints = []}, TypeParameter{name = Name{"y"}, constraints = []}],
                         parameters = [
-                          Parameter{name = Name{"m"}, description = none, type = Type{optional = Type{variable = Name{"x"}}}, isLazy = false},
-                          Parameter{name = Name{"def"}, description = none, type = Type{variable = Name{"y"}}, isLazy = true},
                           Parameter{
-                            name = Name{"f"},
+                            name = given(Name{"m"}),
+                            description = none,
+                            type = Type{optional = Type{variable = Name{"x"}}},
+                            isLazy = false,
+                            annotations = none},
+                          Parameter{
+                            name = given(Name{"def"}),
+                            description = none,
+                            type = Type{variable = Name{"y"}},
+                            isLazy = true,
+                            annotations = none},
+                          Parameter{
+                            name = given(Name{"f"}),
                             description = none,
                             type = Type{
                               function = FunctionType{
                                 domain = Type{variable = Name{"x"}},
                                 codomain = Type{variable = Name{"y"}}}},
-                            isLazy = false}],
+                            isLazy = false,
+                            annotations = none}],
                         result = Result{
                           description = none,
                           type = Type{
-                            variable = Name{"y"}}}})),
+                            variable = Name{"y"}},
+                          annotations = none}})),
             expected = λ_. model.termSignature
                   TermSignature{
                     typeParameters = [TypeParameter{name = Name{"x"}, constraints = []}, TypeParameter{name = Name{"y"}, constraints = []}],
                     parameters = [
-                      Parameter{name = Name{"m"}, description = none, type = Type{optional = Type{variable = Name{"x"}}}, isLazy = false},
-                      Parameter{name = Name{"def"}, description = none, type = Type{variable = Name{"y"}}, isLazy = true},
                       Parameter{
-                        name = Name{"f"},
+                        name = given(Name{"m"}),
+                        description = none,
+                        type = Type{optional = Type{variable = Name{"x"}}},
+                        isLazy = false,
+                        annotations = none},
+                      Parameter{
+                        name = given(Name{"def"}),
+                        description = none,
+                        type = Type{variable = Name{"y"}},
+                        isLazy = true,
+                        annotations = none},
+                      Parameter{
+                        name = given(Name{"f"}),
                         description = none,
                         type = Type{
                           function = FunctionType{
                             domain = Type{variable = Name{"x"}},
                             codomain = Type{variable = Name{"y"}}}},
-                        isLazy = false}],
+                        isLazy = false,
+                        annotations = none}],
                     result = Result{
                       description = none,
                       type = Type{
-                        variable = Name{"y"}}}}}},
+                        variable = Name{"y"}},
+                      annotations = none}}}},
         description = none,
         tags = [],
         provisions = []},
@@ -1628,12 +1748,23 @@ term lazyParameterRoundtripGroup =
                   TermSignature{
                     typeParameters = [TypeParameter{name = Name{"x"}, constraints = []}],
                     parameters = [
-                      Parameter{name = Name{"p"}, description = none, type = Type{literal = LiteralType{`boolean`}}, isLazy = false},
-                      Parameter{name = Name{"q"}, description = none, type = Type{variable = Name{"x"}}, isLazy = false}],
+                      Parameter{
+                        name = given(Name{"p"}),
+                        description = none,
+                        type = Type{literal = LiteralType{`boolean`}},
+                        isLazy = false,
+                        annotations = none},
+                      Parameter{
+                        name = given(Name{"q"}),
+                        description = none,
+                        type = Type{variable = Name{"x"}},
+                        isLazy = false,
+                        annotations = none}],
                     result = Result{
                       description = none,
                       type = Type{
-                        variable = Name{"x"}}}},
+                        variable = Name{"x"}},
+                      annotations = none}},
             expected = λ_. "∀x. boolean → x → x"}},
         description = none,
         tags = [],
@@ -1650,22 +1781,44 @@ term lazyParameterRoundtripGroup =
                       TermSignature{
                         typeParameters = [TypeParameter{name = Name{"x"}, constraints = []}],
                         parameters = [
-                          Parameter{name = Name{"p"}, description = none, type = Type{literal = LiteralType{`boolean`}}, isLazy = false},
-                          Parameter{name = Name{"q"}, description = none, type = Type{variable = Name{"x"}}, isLazy = false}],
+                          Parameter{
+                            name = given(Name{"p"}),
+                            description = none,
+                            type = Type{literal = LiteralType{`boolean`}},
+                            isLazy = false,
+                            annotations = none},
+                          Parameter{
+                            name = given(Name{"q"}),
+                            description = none,
+                            type = Type{variable = Name{"x"}},
+                            isLazy = false,
+                            annotations = none}],
                         result = Result{
                           description = none,
                           type = Type{
-                            variable = Name{"x"}}}})),
+                            variable = Name{"x"}},
+                          annotations = none}})),
             expected = λ_. model.termSignature
                   TermSignature{
                     typeParameters = [TypeParameter{name = Name{"x"}, constraints = []}],
                     parameters = [
-                      Parameter{name = Name{"p"}, description = none, type = Type{literal = LiteralType{`boolean`}}, isLazy = false},
-                      Parameter{name = Name{"q"}, description = none, type = Type{variable = Name{"x"}}, isLazy = false}],
+                      Parameter{
+                        name = given(Name{"p"}),
+                        description = none,
+                        type = Type{literal = LiteralType{`boolean`}},
+                        isLazy = false,
+                        annotations = none},
+                      Parameter{
+                        name = given(Name{"q"}),
+                        description = none,
+                        type = Type{variable = Name{"x"}},
+                        isLazy = false,
+                        annotations = none}],
                     result = Result{
                       description = none,
                       type = Type{
-                        variable = Name{"x"}}}}}},
+                        variable = Name{"x"}},
+                      annotations = none}}}},
         description = none,
         tags = [],
         provisions = []}]}
@@ -5557,7 +5710,7 @@ term syntaxRevisionGroup =
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
-        name = "D3: partial naming gives unnamed parameters positional names",
+        name = "D3: partial naming leaves the other parameters unnamed",
         case = TestCase{
           universal = UniversalTestCase{
             actual = λ_. eithers.either
@@ -5569,7 +5722,7 @@ term syntaxRevisionGroup =
                   (λe. e)
                   (λm. moduleDefinition m)
                   (parseModule
-                    "module test.prims\n\nprimitive add (x: int32, arg1: int32) : int32")}},
+                    "module test.prims\n\nprimitive add : (x: int32) → int32 → int32")}},
         description = none,
         tags = [],
         provisions = []},
@@ -5603,7 +5756,7 @@ term syntaxRevisionGroup =
                   (λe. e)
                   (λm. moduleDefinition m)
                   (parseModule
-                    "module test.prims\n\nprimitive pick ∀x. (arg0: boolean, t: lazy x, f: lazy x) : x")}},
+                    "module test.prims\n\nprimitive pick : ∀x. boolean → (t: lazy x) → (f: lazy x) → x")}},
         description = none,
         tags = [],
         provisions = []},

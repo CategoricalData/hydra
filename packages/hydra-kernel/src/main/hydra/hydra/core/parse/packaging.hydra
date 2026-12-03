@@ -34,12 +34,18 @@ term attachPrimitiveSignatureDocs =
     let returnDesc := second docs in
     let attachParam := λp. Parameter{
           name = Parameter[name] p,
-          description = maps.lookup (Parameter[name] p) paramDescs,
+          description = optionals.bind
+              (Parameter[name] p)
+              (λn. maps.lookup n paramDescs),
           type = Parameter[type] p,
-          isLazy = Parameter[isLazy] p} in
+          isLazy = Parameter[isLazy] p,
+          annotations = Parameter[annotations] p} in
     let newParams := lists.map attachParam (TermSignature[parameters] sig) in
     let oldResult := TermSignature[result] sig in
-    let newResult := Result{description = returnDesc, type = Result[type] oldResult} in
+    let newResult := Result{
+      description = returnDesc,
+      type = Result[type] oldResult,
+      annotations = Result[annotations] oldResult} in
     TermSignature{
       typeParameters = TermSignature[typeParameters] sig,
       parameters = newParams,
@@ -395,10 +401,14 @@ term expandAliasesInTermSignature =
               name = Parameter[name] p,
               description = Parameter[description] p,
               type = expand (Parameter[type] p),
-              isLazy = Parameter[isLazy] p})
+              isLazy = Parameter[isLazy] p,
+              annotations = Parameter[annotations] p})
           (TermSignature[parameters] sig),
       result = let r := TermSignature[result] sig
-        in Result{description = Result[description] r, type = expand (Result[type] r)}}
+        in Result{
+          description = Result[description] r,
+          type = expand (Result[type] r),
+          annotations = Result[annotations] r}}
 
 ## Expand every aliased name reference inside a type, per the given alias table
 term expandAliasesInType =
@@ -1225,7 +1235,8 @@ term resolveNameRefsInTermSignatureWith =
               name = Parameter[name] p,
               description = Parameter[description] p,
               type = t,
-              isLazy = Parameter[isLazy] p})
+              isLazy = Parameter[isLazy] p,
+              annotations = Parameter[annotations] p})
           (resolveT (Parameter[type] p)) in
     eithers.bind
       (eithers.mapList mapParam (TermSignature[parameters] sig))
@@ -1237,7 +1248,8 @@ term resolveNameRefsInTermSignatureWith =
               parameters = rparams,
               result = Result{
                 description = Result[description] r,
-                type = rt}})
+                type = rt,
+                annotations = Result[annotations] r}})
           (resolveT (Result[type] r)))
 
 ## Recursively resolve bare name references inside a term against the printer's universe, tracking bound term variables

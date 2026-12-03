@@ -332,12 +332,14 @@ attachPrimitiveSignatureDocs = define "attachPrimitiveSignatureDocs" $
   "returnDesc" <~ Pairs.second (var "docs") $
   "attachParam" <~ ("p" ~> Typing.parameter
       (Typing.parameterName $ var "p")
-      (Maps.lookup (Typing.parameterName $ var "p") (var "paramDescs" :: TypedTerm (M.Map Name String)))
+      (Optionals.bind (Typing.parameterName $ var "p")
+        ("n" ~> Maps.lookup (var "n") (var "paramDescs" :: TypedTerm (M.Map Name String))))
       (Typing.parameterType $ var "p")
-      (Typing.parameterIsLazy $ var "p")) $
+      (Typing.parameterIsLazy $ var "p")
+      (Typing.parameterAnnotations $ var "p")) $
   "newParams" <~ Lists.map (var "attachParam") (Typing.termSignatureParameters $ var "sig") $
   "oldResult" <~ Typing.termSignatureResult (var "sig") $
-  "newResult" <~ Typing.result (var "returnDesc") (Typing.resultType $ var "oldResult") $
+  "newResult" <~ Typing.result (var "returnDesc") (Typing.resultType $ var "oldResult") (Typing.resultAnnotations $ var "oldResult") $
   Typing.termSignature (Typing.termSignatureTypeParameters $ var "sig") (var "newParams") (var "newResult")
 
 -- | Build an 'EntityMetadata' from a doc-comment block's already-captured lines (per
@@ -913,10 +915,10 @@ expandAliasesInTermSignature = define "expandAliasesInTermSignature" $
     (Typing.termSignatureTypeParameters $ var "sig")
     (Lists.map
       ("p" ~> Typing.parameter (Typing.parameterName $ var "p") (Typing.parameterDescription $ var "p")
-        (var "expand" @@ (Typing.parameterType $ var "p")) (Typing.parameterIsLazy $ var "p"))
+        (var "expand" @@ (Typing.parameterType $ var "p")) (Typing.parameterIsLazy $ var "p") (Typing.parameterAnnotations $ var "p"))
       (Typing.termSignatureParameters $ var "sig"))
     ("r" <~ Typing.termSignatureResult (var "sig") $
-      Typing.result (Typing.resultDescription $ var "r") (var "expand" @@ (Typing.resultType $ var "r")))
+      Typing.result (Typing.resultDescription $ var "r") (var "expand" @@ (Typing.resultType $ var "r")) (Typing.resultAnnotations $ var "r"))
 
 -- | Expand every aliased name reference inside a definition's body/signature, per the given
 -- alias table. Dispatches by definition kind, rewriting only the parts that can carry name
@@ -967,13 +969,13 @@ resolveNameRefsInTermSignatureWith = define "resolveNameRefsInTermSignatureWith"
   "boundNames" <~ Sets.fromList (Lists.map ("tp" ~> Core.unName (Typing.typeParameterName $ var "tp")) (Typing.termSignatureTypeParameters $ var "sig")) $
   "resolveT" <~ (resolveNameRefsInTypeWith @@ var "modName" @@ var "ownNames" @@ var "universe" @@ (var "boundNames" :: TypedTerm (S.Set String))) $
   "mapParam" <~ ("p" ~> Eithers.map
-    ("t" ~> Typing.parameter (Typing.parameterName $ var "p") (Typing.parameterDescription $ var "p") (var "t") (Typing.parameterIsLazy $ var "p"))
+    ("t" ~> Typing.parameter (Typing.parameterName $ var "p") (Typing.parameterDescription $ var "p") (var "t") (Typing.parameterIsLazy $ var "p") (Typing.parameterAnnotations $ var "p"))
     (var "resolveT" @@ (Typing.parameterType $ var "p"))) $
   "rparams" <<~ Eithers.mapList (var "mapParam") (Typing.termSignatureParameters $ var "sig") $
   "r" <~ Typing.termSignatureResult (var "sig") $
   Eithers.map
     ("rt" ~> Typing.termSignature (Typing.termSignatureTypeParameters $ var "sig") (var "rparams")
-      (Typing.result (Typing.resultDescription $ var "r") (var "rt")))
+      (Typing.result (Typing.resultDescription $ var "r") (var "rt") (Typing.resultAnnotations $ var "r")))
     (var "resolveT" @@ (Typing.resultType $ var "r"))
 
 -- | Resolve every remaining bare name reference inside a definition's body/signature against the

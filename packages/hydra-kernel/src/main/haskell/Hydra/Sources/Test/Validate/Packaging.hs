@@ -17,6 +17,7 @@ import qualified Hydra.Core.Dsl.Lib.Strings   as Strings
 import qualified Hydra.Core.Overlay.Haskell.Dsl.Phantoms      as Phantoms
 import           Hydra.Core.Overlay.Haskell.Dsl.Phantoms                ((@@))
 import qualified Hydra.Core.Dsl.Packaging          as Packaging
+import qualified Hydra.Core.Dsl.Typing             as Typing
 import qualified Hydra.Core.Dsl.Util               as Util
 import qualified Hydra.Core.Dsl.Validation         as Validation
 import qualified Hydra.Sources.Kernel.Terms.Annotations as Annotations
@@ -51,6 +52,8 @@ module_ = Module {
       Phantoms.toDefinition checkModulePartitionTests,
       Phantoms.toDefinition checkNestedModuleNamesTests,
       Phantoms.toDefinition checkPackageNameConventionTests,
+      Phantoms.toDefinition checkParameterNameMismatchTests,
+      Phantoms.toDefinition checkPrimitiveParameterNamesTests,
       Phantoms.toDefinition checkUndeclaredDependenciesTests,
       Phantoms.toDefinition kernelModuleTests,
       Phantoms.toDefinition kernelPackageTests,
@@ -79,6 +82,8 @@ allTests = define "allTests" $
     checkModulePartitionTests,
     checkNestedModuleNamesTests,
     checkPackageNameConventionTests,
+    checkParameterNameMismatchTests,
+    checkPrimitiveParameterNamesTests,
     checkUndeclaredDependenciesTests,
     kernelModuleTests,
     kernelPackageTests,
@@ -353,6 +358,46 @@ checkPackageNameConventionTests = define "checkPackageNameConventionTests" $
       checkPackageNameConventionRef
       (mkPackage "hydra.kernel" [])
       (invalidPackageNameErr "hydra.kernel")]
+
+checkParameterNameMismatchTests :: TypedTermDefinition TestGroup
+checkParameterNameMismatchTests = define "checkParameterNameMismatchTests" $
+  subgroup "checkParameterNameMismatch" [
+    mc "no signature: no error"
+      checkParameterNameMismatchRef
+      (mkModule "hydra.foo" [mkDocumentedTermDef "hydra.foo.bar"])
+      noModuleError,
+    mc "signature names match the lambdas: no error"
+      checkParameterNameMismatchRef
+      (mkModule "hydra.foo" [mkSignedTermDef "hydra.foo.bar" [Just "x", Just "y"] ["x", "y"]])
+      noModuleError,
+    mc "unnamed signature parameters are not checked"
+      checkParameterNameMismatchRef
+      (mkModule "hydra.foo" [mkSignedTermDef "hydra.foo.bar" [Nothing, Nothing] ["x", "y"]])
+      noModuleError,
+    mc "synthesized arg<i> names are not checked"
+      checkParameterNameMismatchRef
+      (mkModule "hydra.foo" [mkSignedTermDef "hydra.foo.bar" [Just "arg0", Just "arg1"] ["x", "y"]])
+      noModuleError,
+    mc "an arg<i> name at another position is checked"
+      checkParameterNameMismatchRef
+      (mkModule "hydra.foo" [mkSignedTermDef "hydra.foo.bar" [Just "arg1"] ["x"]])
+      (parameterNameMismatchErr "hydra.foo" "hydra.foo.bar" 0 "arg1" "x"),
+    mc "a signature name which differs from its lambda: error"
+      checkParameterNameMismatchRef
+      (mkModule "hydra.foo" [mkSignedTermDef "hydra.foo.bar" [Just "x", Just "y"] ["x", "z"]])
+      (parameterNameMismatchErr "hydra.foo" "hydra.foo.bar" 1 "y" "z")]
+
+checkPrimitiveParameterNamesTests :: TypedTermDefinition TestGroup
+checkPrimitiveParameterNamesTests = define "checkPrimitiveParameterNamesTests" $
+  subgroup "checkPrimitiveParameterNames" [
+    mc "all parameters named: no error"
+      checkPrimitiveParameterNamesRef
+      (mkModule "hydra.foo" [mkPrimitiveDef "hydra.foo.prim" [Just "x", Just "y"]])
+      noModuleError,
+    mc "an unnamed parameter: error"
+      checkPrimitiveParameterNamesRef
+      (mkModule "hydra.foo" [mkPrimitiveDef "hydra.foo.prim" [Just "x", Nothing]])
+      (unnamedPrimitiveParameterErr "hydra.foo" "hydra.foo.prim" 1)]
 
 -- | Regression coverage for #574: a module referencing a symbol owned by
 -- another module, where the reference is not covered by a declared
@@ -829,3 +874,55 @@ twoRuleViolationModule :: TypedTerm Module
 twoRuleViolationModule = mkModule "hydra.foo" [
   mkUndocumentedTermDef "hydra.foo.aaa",
   mkUndocumentedTermDef "hydra.foo.aaa"]
+
+-- | Build a primitive definition over a placeholder type, with the given optional parameter names.
+mkPrimitiveDef :: String -> [Maybe String] -> TypedTerm Definition
+mkPrimitiveDef fullName pnames = Packaging.definitionPrimitive $ Packaging.primitiveDefinition
+  (nm fullName)
+  Phantoms.nothing
+  (mkSignature pnames)
+  Phantoms.true
+  Phantoms.true
+  Phantoms.nothing
+
+-- | Build a documented term definition with a signature having the given optional parameter
+-- names, and a body of nested lambdas binding the given names.
+mkSignedTermDef :: String -> [Maybe String] -> [String] -> TypedTerm Definition
+mkSignedTermDef fullName pnames binders = Packaging.definitionTerm $ Packaging.termDefinition
+  (nm fullName)
+  Phantoms.nothing
+  (Phantoms.just $ mkSignature pnames)
+  (Core.termAnnotated $ Core.annotatedTerm
+    (foldr (\b t -> Core.termLambda $ Core.lambda (nm b) Phantoms.nothing t) placeholderTerm binders)
+    (Annotations.wrapAnnotationMap @@ (Maps.fromList (Phantoms.list [
+      Phantoms.pair (Core.name $ Phantoms.string "description")
+        (Core.termLiteral $ Core.literalString $ Phantoms.string "test description")]))))
+
+-- | A monomorphic term signature over a placeholder type, with the given optional parameter names.
+mkSignature :: [Maybe String] -> TypedTerm TermSignature
+mkSignature pnames = Typing.termSignature
+  (Phantoms.list ([] :: [TypedTerm TypeParameter]))
+  (Phantoms.list $ (\mn -> Typing.parameter (maybe Phantoms.nothing (Phantoms.just . nm) mn) Phantoms.nothing placeholderType
+    Phantoms.false Phantoms.nothing) <$> pnames)
+  (Typing.result Phantoms.nothing placeholderType Phantoms.nothing)
+
+placeholderType :: TypedTerm Type
+placeholderType = Core.typeVariable $ nm "hydra.foo.T"
+
+parameterNameMismatchErr :: String -> String -> Int -> String -> String -> TypedTerm (Maybe InvalidModuleError)
+parameterNameMismatchErr nsStr nameStr pos sigName binderName = justModuleError $
+  Phantoms.inject _InvalidModuleError _InvalidModuleError_parameterNameMismatch $
+    Phantoms.record _ParameterNameMismatchError [
+      unName _ParameterNameMismatchError_moduleName Phantoms.>: nsLit nsStr,
+      unName _ParameterNameMismatchError_name Phantoms.>: nm nameStr,
+      unName _ParameterNameMismatchError_position Phantoms.>: Phantoms.int32 pos,
+      unName _ParameterNameMismatchError_signatureName Phantoms.>: nm sigName,
+      unName _ParameterNameMismatchError_binderName Phantoms.>: nm binderName]
+
+unnamedPrimitiveParameterErr :: String -> String -> Int -> TypedTerm (Maybe InvalidModuleError)
+unnamedPrimitiveParameterErr nsStr nameStr pos = justModuleError $
+  Phantoms.inject _InvalidModuleError _InvalidModuleError_unnamedPrimitiveParameter $
+    Phantoms.record _UnnamedPrimitiveParameterError [
+      unName _UnnamedPrimitiveParameterError_moduleName Phantoms.>: nsLit nsStr,
+      unName _UnnamedPrimitiveParameterError_name Phantoms.>: nm nameStr,
+      unName _UnnamedPrimitiveParameterError_position Phantoms.>: Phantoms.int32 pos]

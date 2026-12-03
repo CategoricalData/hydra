@@ -89,6 +89,12 @@ checkNestedModuleNamesRef = TypedTerm $ TermVariable $ Name "hydra.core.validate
 checkPackageNameConventionRef :: TypedTerm (Package -> Maybe InvalidPackageError)
 checkPackageNameConventionRef = TypedTerm $ TermVariable $ Name "hydra.core.validate.packaging.checkPackageNameConvention"
 
+checkParameterNameMismatchRef :: TypedTerm (Module -> Maybe InvalidModuleError)
+checkParameterNameMismatchRef = TypedTerm $ TermVariable $ Name "hydra.core.validate.packaging.checkParameterNameMismatch"
+
+checkPrimitiveParameterNamesRef :: TypedTerm (Module -> Maybe InvalidModuleError)
+checkPrimitiveParameterNamesRef = TypedTerm $ TermVariable $ Name "hydra.core.validate.packaging.checkPrimitiveParameterNames"
+
 checkUndeclaredDependenciesRef :: TypedTerm (M.Map Name ModuleName -> S.Set Name -> Module -> [InvalidPackageError])
 checkUndeclaredDependenciesRef = TypedTerm $ TermVariable $ Name "hydra.core.validate.packaging.checkUndeclaredDependencies"
 

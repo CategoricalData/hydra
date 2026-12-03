@@ -52,11 +52,11 @@ tx = Types.var "x"
 
 -- Constraint-polymorphic 'numeric' signatures (numeric x => ...).
 -- These mirror the argument-driven pattern used by equality/ordering primitives.
-numericTo :: TermSignature
-numericTo = sig $ Types.polyConstrained [("x", [Name "numeric"])] (tx Types.~> tx)
+numericTo :: [(String, String)] -> TermSignature
+numericTo params = sigWithParams params $ Types.polyConstrained [("x", [Name "numeric"])] (tx Types.~> tx)
 
-numericTo2 :: TermSignature
-numericTo2 = sig $ Types.polyConstrained [("x", [Name "numeric"])] (tx Types.~> tx Types.~> tx)
+numericTo2 :: [(String, String)] -> TermSignature
+numericTo2 params = sigWithParams params $ Types.polyConstrained [("x", [Name "numeric"])] (tx Types.~> tx Types.~> tx)
 
 -- Shared monomorphic signatures.
 f64Const :: TermSignature
@@ -94,8 +94,8 @@ int32ToBool params = sigWithParams params $ TypeScheme [] (Types.int32 Types.~> 
 int32ToMaybe :: [(String, String)] -> TermSignature
 int32ToMaybe params = sigWithParams params $ TypeScheme [] (Types.int32 Types.~> Types.optional Types.int32) mempty
 
-fractionalTo2 :: TermSignature
-fractionalTo2 = sig $ Types.polyConstrained [("x", [Name "fractional"])]
+fractionalTo2 :: [(String, String)] -> TermSignature
+fractionalTo2 params = sigWithParams params $ Types.polyConstrained [("x", [Name "fractional"])]
   (tx Types.~> tx Types.~> tx)
 
 -- Constraint-polymorphic 'integral' signatures (integral x => ...).
@@ -116,7 +116,7 @@ abs = availableSince "0.15" $ withProvisions [
     "abs at the signed-integer minimum value wraps to itself (not representable as its positive\
     \ magnitude); abs of signed zero preserves sign to +0; abs(NaN) is NaN; abs(-Infinity) is\
     \ +Infinity."]
-  $ define "abs" "Numeric absolute value." numericTo
+  $ define "abs" "Numeric absolute value." (numericTo [("x", "the value whose magnitude is computed")])
   ["Constraint-polymorphic absolute value over any type with a 'numeric' instance. The per-type\
   \ semantics live in the instance: for fixed-width signed integers the result is total but not\
   \ injective at the boundary (abs(minBound) = minBound, e.g. abs(-2147483648) = -2147483648 for\
@@ -166,7 +166,7 @@ add = availableSince "0.17.6" $ withComments [
     \ add of two bigints beyond int64/uint64 range remains exact; add on float64/float32 follows\
     \ IEEE 754 special-value rules (opposite-sign infinities and any NaN operand yield NaN, ties\
     \ round to even, -0 + -0 = -0)."]
-  $ define "add" "Numeric addition." numericTo2
+  $ define "add" "Numeric addition." (numericTo2 [("x", "the first addend"), ("y", "the second addend")])
   ["Constraint-polymorphic addition over any type with a 'numeric' instance. The per-type semantics\
   \ live in the instance: two's-complement wraparound for fixed-width integers (e.g. int32 addition\
   \ reduces x + y modulo 2^32 and reinterprets as signed, wrapping silently on overflow),\
@@ -310,7 +310,7 @@ divide = availableSince "0.17.6" $ withComments [
     \ zero divided by zero and infinity divided by infinity are NaN; infinity divided by a\
     \ finite value is infinity (sign XOR); a finite value divided by infinity is signed zero;\
     \ NaN propagates unconditionally."]
-  $ define "divide" "Floating-point division." fractionalTo2
+  $ define "divide" "Floating-point division." (fractionalTo2 [("x", "the dividend"), ("y", "the divisor")])
   ["Constraint-polymorphic division over any type with a 'fractional' instance (float32,\
   \ float64). IEEE 754 division: the result is x / y correctly rounded (roundTiesToEven) for\
   \ finite y \x2260 0.",
@@ -483,7 +483,7 @@ mul = availableSince "0.17.6" $ withComments [
     \ rules (zero times infinity is NaN, any NaN operand yields NaN, sign of the result is the\
     \ XOR of operand signs, results underflow to signed zero or overflow to signed infinity when\
     \ out of representable range)."]
-  $ define "mul" "Numeric multiplication." numericTo2
+  $ define "mul" "Numeric multiplication." (numericTo2 [("x", "the first factor"), ("y", "the second factor")])
   ["Constraint-polymorphic multiplication over any type with a 'numeric' instance. The per-type\
   \ semantics live in the instance: two's-complement wraparound for fixed-width integers (e.g. int32\
   \ multiplication reduces x * y modulo 2^32 and reinterprets as signed, wrapping silently on\
@@ -518,7 +518,7 @@ negate = availableSince "0.17.6" $ withComments [
     \ representable as its positive magnitude); negate on bigint beyond int64 range remains\
     \ exact; negate on float64/float32 flips the sign of zero and of infinity, and preserves\
     \ NaN."]
-  $ define "negate" "Numeric negation." numericTo
+  $ define "negate" "Numeric negation." (numericTo [("x", "the value to negate")])
   ["Constraint-polymorphic arithmetic negation over any type with a 'numeric' instance. The per-type\
   \ semantics live in the instance: for fixed-width integers the result is 0 - x reduced modulo 2^32\
   \ and reinterpreted as signed (total but not injective at the boundary: negate(minBound) = minBound,\
@@ -657,7 +657,7 @@ signum = availableSince "0.15" $ withProvisions [
     "signum of signed zero returns that same signed zero (not collapsed to a single zero), and\
     \ signum(NaN) is NaN -- a naive positive/negative/else-zero branch implementation gets both\
     \ of these cases wrong and must not be used."]
-  $ define "signum" "Numeric sign." numericTo
+  $ define "signum" "Numeric sign." (numericTo [("x", "the value whose sign is computed")])
   ["Constraint-polymorphic sign function over any type with a 'numeric' instance. For integer\
   \ types, signum(x) returns -1 if x < 0, 0 if x = 0, and 1 if x > 0 (same width as the argument);\
   \ unsigned integers return only 0 or 1. The function satisfies abs(x) * signum(x) = x for all\
@@ -724,7 +724,7 @@ sub = availableSince "0.17.6" $ withComments [
     \ int64/uint64 range remains exact; sub on float64/float32 follows IEEE 754 special-value\
     \ rules (subtracting same-sign infinities or any NaN operand yields NaN, the difference of\
     \ two equal finite values is +0, ties round to even)."]
-  $ define "sub" "Numeric subtraction." numericTo2
+  $ define "sub" "Numeric subtraction." (numericTo2 [("x", "the minuend"), ("y", "the subtrahend")])
   ["Constraint-polymorphic subtraction over any type with a 'numeric' instance. The per-type semantics\
   \ live in the instance: two's-complement wraparound for fixed-width integers (e.g. int32 subtraction\
   \ reduces x - y modulo 2^32 and reinterprets as signed, wrapping silently on overflow), IEEE 754\

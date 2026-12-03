@@ -3783,10 +3783,14 @@ term typesByName =
               name = Name{"name"},
               type = Type{
                 annotated = AnnotatedType{
-                  body = Type{variable = Name{"hydra.core.model.Name"}},
+                  body = Type{
+                    optional = Type{
+                      variable = Name{"hydra.core.model.Name"}}},
                   annotation = Term{
                     map = {
-                      Term{variable = Name{"description"}} = Term{literal = Literal{string = "The name of the parameter"}}}}}}},
+                      Term{variable = Name{"description"}} = Term{
+                        literal = Literal{
+                          string = "The name of the parameter, if any. Primitive parameters are always named; a term signature may leave a parameter unnamed, in which case the term's own lambda binder names it"}}}}}}},
             FieldType{
               name = Name{"description"},
               type = Type{
@@ -3812,12 +3816,28 @@ term typesByName =
                     map = {
                       Term{variable = Name{"description"}} = Term{
                         literal = Literal{
-                          string = "Whether the parameter must be passed lazily (thunked) at call sites in hosts that distinguish strict from lazy evaluation"}}}}}}}]},
+                          string = "Whether the parameter must be passed lazily (thunked) at call sites in hosts that distinguish strict from lazy evaluation"}}}}}}},
+            FieldType{
+              name = Name{"annotations"},
+              type = Type{
+                annotated = AnnotatedType{
+                  body = Type{
+                    optional = Type{
+                      map = MapType{
+                        keys = Type{
+                          variable = Name{"hydra.core.model.Name"}},
+                        values = Type{
+                          variable = Name{"hydra.core.model.Term"}}}}},
+                  annotation = Term{
+                    map = {
+                      Term{variable = Name{"description"}} = Term{
+                        literal = Literal{
+                          string = "Any annotations on the parameter other than its description, which has its own field. Absent when there are none, so that signatures without annotations are encoded as before"}}}}}}}]},
         annotation = Term{
           map = {
             Term{variable = Name{"description"}} = Term{
               literal = Literal{
-                string = "A named, typed parameter of a term, with optional human-readable description and a flag indicating whether the parameter requires lazy evaluation by hosts which support it."}}}}}}@{`type` = Type},
+                string = "A typed parameter of a term, with an optional name, an optional human-readable description, a flag indicating whether the parameter requires lazy evaluation by hosts which support it, and any further annotations."}}}}}}@{`type` = Type},
     Name{"hydra.core.typing.Result"} = Type{
       annotated = AnnotatedType{
         body = Type{
@@ -3837,12 +3857,28 @@ term typesByName =
                   body = Type{variable = Name{"hydra.core.model.Type"}},
                   annotation = Term{
                     map = {
-                      Term{variable = Name{"description"}} = Term{literal = Literal{string = "The type of the result"}}}}}}}]},
+                      Term{variable = Name{"description"}} = Term{literal = Literal{string = "The type of the result"}}}}}}},
+            FieldType{
+              name = Name{"annotations"},
+              type = Type{
+                annotated = AnnotatedType{
+                  body = Type{
+                    optional = Type{
+                      map = MapType{
+                        keys = Type{
+                          variable = Name{"hydra.core.model.Name"}},
+                        values = Type{
+                          variable = Name{"hydra.core.model.Term"}}}}},
+                  annotation = Term{
+                    map = {
+                      Term{variable = Name{"description"}} = Term{
+                        literal = Literal{
+                          string = "Any annotations on the result other than its description, which has its own field. Absent when there are none, so that signatures without annotations are encoded as before"}}}}}}}]},
         annotation = Term{
           map = {
             Term{variable = Name{"description"}} = Term{
               literal = Literal{
-                string = "The result of a term, consisting of a type and an optional human-readable description."}}}}}}@{`type` = Type},
+                string = "The result of a term, consisting of a type, an optional human-readable description, and any further annotations."}}}}}}@{`type` = Type},
     Name{"hydra.core.typing.TermConstraint"} = Type{
       annotated = AnnotatedType{
         body = Type{
@@ -3910,7 +3946,7 @@ term typesByName =
           map = {
             Term{variable = Name{"description"}} = Term{
               literal = Literal{
-                string = "A structured signature for a term: an ordered list of type parameters (with optional class constraints), an ordered list of value parameters, and a result. TermSignature is a richer view of TypeScheme: every TermSignature can be converted to a TypeScheme by erasing parameter names, descriptions, and laziness flags."}}}}}}@{`type` = Type},
+                string = "A structured signature for a term: an ordered list of type parameters (with optional class constraints), an ordered list of value parameters, and a result. TermSignature is a richer view of TypeScheme: every TermSignature can be converted to a TypeScheme by erasing parameter names, descriptions, laziness flags, and annotations."}}}}}}@{`type` = Type},
     Name{"hydra.core.typing.TermSubst"} = Type{
       annotated = AnnotatedType{
         body = Type{

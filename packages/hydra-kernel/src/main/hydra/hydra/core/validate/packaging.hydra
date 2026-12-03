@@ -8,8 +8,10 @@ import hydra.core.error.packaging
 import hydra.core.formatting
 import hydra.core.lib.equality
 import hydra.core.lib.lists as lists
+import hydra.core.lib.literals
 import hydra.core.lib.logic
 import hydra.core.lib.maps as maps
+import hydra.core.lib.math
 import hydra.core.lib.optionals as optionals
 import hydra.core.lib.ordering
 import hydra.core.lib.pairs as pairs
@@ -20,6 +22,7 @@ import hydra.core.model
 import hydra.core.names
 import hydra.core.packaging
 import hydra.core.strip
+import hydra.core.typing
 import hydra.core.util
 import hydra.core.validation
 
@@ -385,6 +388,76 @@ term checkPackageNameConvention =
       none
       given(InvalidPackageError{invalidPackageName = InvalidPackageNameError{packageName = pname}})
 
+## Check that each named parameter in a term definition's signature matches the name bound by the corresponding lambda
+term checkParameterNameMismatch =
+  λmod.
+    let ns := Module[name] mod in
+    let binders := λt. case Term (deannotateAndDetypeTerm t) {lambda l = lists.cons (Lambda[parameter] l) (binders (Lambda[body] l)), _ = []} in
+    lists.foldl
+      (λacc, def. optionals.match
+          acc
+          (case Definition def {
+            term td = optionals.bind
+                (TermDefinition[signature] td)
+                (λsig.
+                  let params := TermSignature[parameters] sig in
+                  let positions := lists.zip
+                      (range 0:int32 (lists.length params))
+                      (lists.zip params (binders (TermDefinition[body] td))) in
+                  let mismatches := optionals.givens
+                      (lists.map
+                        (λipb.
+                          let pb := pairs.second ipb in
+                          let binder := pairs.second pb in
+                          optionals.bind
+                            (Parameter[name] (pairs.first pb))
+                            (λn. ifElse
+                                (or
+                                  (equal n binder)
+                                  (equal
+                                    n
+                                    Name{strings.concat2
+                                      "arg"
+                                      (printInt32 (pairs.first ipb))}))
+                                none
+                                given(InvalidModuleError{
+                                  parameterNameMismatch = ParameterNameMismatchError{
+                                    moduleName = ns,
+                                    name = TermDefinition[name] td,
+                                    position = pairs.first ipb,
+                                    signatureName = n,
+                                    binderName = binder}})))
+                        positions) in
+                  lists.head mismatches),
+            _ = none})
+          (λ_. acc))
+      none
+      (Module[definitions] mod)
+
+## Check that every primitive definition's signature names all of its parameters
+term checkPrimitiveParameterNames =
+  λmod.
+    let ns := Module[name] mod
+    in lists.foldl
+      (λacc, def. optionals.match
+          acc
+          (case Definition def {
+            primitive pd = let params := TermSignature[parameters] (PrimitiveDefinition[signature] pd) in
+              let unnamed := lists.filter
+                  (λip. optionals.isNone (Parameter[name] (pairs.second ip)))
+                  (lists.zip (range 0:int32 (lists.length params)) params) in
+              optionals.map
+                (λip. InvalidModuleError{
+                    unnamedPrimitiveParameter = UnnamedPrimitiveParameterError{
+                      moduleName = ns,
+                      name = PrimitiveDefinition[name] pd,
+                      position = pairs.first ip}})
+                (lists.head unnamed),
+            _ = none})
+          (λ_. acc))
+      none
+      (Module[definitions] mod)
+
 ## Check a module's definitions for free names whose owning module is not among its declared dependencies
 term checkUndeclaredDependencies =
   λowners, primNames, mod.
@@ -425,7 +498,7 @@ term enabledPackaging =
       (sets.member ruleName (ValidationProfile[errorRules] p))
       (sets.member ruleName (ValidationProfile[warningRules] p))
 
-## The default validation profile for module/package validation. Every kernel-shipped check classified as an error; no warnings; maxErrors=1, maxWarnings=20.
+## The default validation profile for module/package validation. Every kernel-shipped check classified as an error, except the warning-only rules in kernelPackagingWarningRuleNames; maxErrors=1, maxWarnings=20.
 term kernelDefaultPackagingProfile =
   ValidationProfile{
     errorRules = sets.fromList
@@ -437,11 +510,13 @@ term kernelDefaultPackagingProfile =
           Name{"hydra.core.error.packaging.InvalidModuleError.invalidDefinitionName"},
           Name{"hydra.core.error.packaging.InvalidModuleError.invalidModuleNameConvention"},
           Name{"hydra.core.error.packaging.InvalidModuleError.missingDocumentation"},
+          Name{"hydra.core.error.packaging.InvalidModuleError.unnamedPrimitiveParameter"},
           Name{"hydra.core.error.packaging.InvalidPackageError.conflictingModuleName"},
           Name{"hydra.core.error.packaging.InvalidPackageError.duplicateModuleName"},
           Name{"hydra.core.error.packaging.InvalidPackageError.invalidPackageName"},
           Name{"hydra.core.error.packaging.InvalidPackageError.nestedModuleName"}],
-    warningRules = sets.empty,
+    warningRules = sets.fromList
+        [Name{"hydra.core.error.packaging.InvalidModuleError.parameterNameMismatch"}],
     maxErrors = 1:int32,
     maxWarnings = 20:int32}
 
@@ -464,6 +539,7 @@ term kernelPackagingProfileWithDocWarnings =
           Name{"hydra.core.error.packaging.InvalidModuleError.definitionNotInModuleName"},
           Name{"hydra.core.error.packaging.InvalidModuleError.duplicateDefinitionName"},
           Name{"hydra.core.error.packaging.InvalidModuleError.invalidModuleNameConvention"},
+          Name{"hydra.core.error.packaging.InvalidModuleError.unnamedPrimitiveParameter"},
           Name{"hydra.core.error.packaging.InvalidPackageError.conflictingModuleName"},
           Name{"hydra.core.error.packaging.InvalidPackageError.duplicateModuleName"},
           Name{"hydra.core.error.packaging.InvalidPackageError.invalidPackageName"},
@@ -472,7 +548,8 @@ term kernelPackagingProfileWithDocWarnings =
         [
           Name{"hydra.core.error.packaging.InvalidModuleError.missingDocumentation"},
           Name{"hydra.core.error.packaging.InvalidModuleError.definitionsOutOfOrder"},
-          Name{"hydra.core.error.packaging.InvalidModuleError.invalidDefinitionName"}],
+          Name{"hydra.core.error.packaging.InvalidModuleError.invalidDefinitionName"},
+          Name{"hydra.core.error.packaging.InvalidModuleError.parameterNameMismatch"}],
     maxErrors = 1:int32,
     maxWarnings = 10000:int32}
 
@@ -532,6 +609,18 @@ term module =
           (optionals.map
             (λf. (Name{"hydra.core.error.packaging.InvalidModuleError.invalidModuleNameConvention"}, f))
             (checkModuleNameConvention mod))
+          none,
+        ifElse
+          (enabledPackaging p Name{"hydra.core.error.packaging.InvalidModuleError.unnamedPrimitiveParameter"})
+          (optionals.map
+            (λf. (Name{"hydra.core.error.packaging.InvalidModuleError.unnamedPrimitiveParameter"}, f))
+            (checkPrimitiveParameterNames mod))
+          none,
+        ifElse
+          (enabledPackaging p Name{"hydra.core.error.packaging.InvalidModuleError.parameterNameMismatch"})
+          (optionals.map
+            (λf. (Name{"hydra.core.error.packaging.InvalidModuleError.parameterNameMismatch"}, f))
+            (checkParameterNameMismatch mod))
           none]
 
 ## Validate a package against the given ValidationProfile, accumulating findings into a ValidationResult. Errors hard-stop traversal once maxErrors is reached.
