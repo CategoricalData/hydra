@@ -824,44 +824,72 @@
                                                             "name": "paramStr",
                                                             "term": {
                                                               "lambda": {
-                                                                "parameter": "p",
-                                                                "domain": {"variable": "hydra.core.typing.Parameter"},
+                                                                "parameter": "i",
+                                                                "domain": {"literal": {"integer": "int32"}},
                                                                 "body": {
-                                                                  "application": {
-                                                                    "function": {"variable": "hydra.core.lib.strings.concat"},
-                                                                    "argument": {
-                                                                      "list": [
-                                                                        {
-                                                                          "application": {
-                                                                            "function": {"unwrap": "hydra.core.model.Name"},
-                                                                            "argument": {
-                                                                              "application": {
-                                                                                "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "name"}},
-                                                                                "argument": {"variable": "p"}}}}},
-                                                                        {"literal": {"string": ": "}},
-                                                                        {
-                                                                          "application": {
-                                                                            "function": {
+                                                                  "lambda": {
+                                                                    "parameter": "p",
+                                                                    "domain": {"variable": "hydra.core.typing.Parameter"},
+                                                                    "body": {
+                                                                      "application": {
+                                                                        "function": {"variable": "hydra.core.lib.strings.concat"},
+                                                                        "argument": {
+                                                                          "list": [
+                                                                            {
                                                                               "application": {
                                                                                 "function": {
                                                                                   "application": {
-                                                                                    "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"literal": "string"}}},
+                                                                                    "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.optionals.withDefault"}, "type": {"literal": "string"}}},
                                                                                     "argument": {
                                                                                       "application": {
-                                                                                        "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "isLazy"}},
-                                                                                        "argument": {"variable": "p"}}}}},
-                                                                                "argument": {"literal": {"string": "lazy "}}}},
-                                                                            "argument": {"literal": {"string": ""}}}},
-                                                                        {
-                                                                          "application": {
-                                                                            "function": {"variable": "hydra.core.print.model.type"},
-                                                                            "argument": {
+                                                                                        "function": {
+                                                                                          "application": {"function": {"variable": "hydra.core.lib.strings.concat2"}, "argument": {"literal": {"string": "arg"}}}},
+                                                                                        "argument": {"application": {"function": {"variable": "hydra.core.lib.literals.printInt32"}, "argument": {"variable": "i"}}}}}}},
+                                                                                "argument": {
+                                                                                  "application": {
+                                                                                    "function": {
+                                                                                      "application": {
+                                                                                        "function": {
+                                                                                          "typeApplication": {
+                                                                                            "body": {
+                                                                                              "typeApplication": {"body": {"variable": "hydra.core.lib.optionals.map"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                                            "type": {"literal": "string"}}},
+                                                                                        "argument": {
+                                                                                          "lambda": {
+                                                                                            "parameter": "n",
+                                                                                            "domain": {"variable": "hydra.core.model.Name"},
+                                                                                            "body": {"application": {"function": {"unwrap": "hydra.core.model.Name"}, "argument": {"variable": "n"}}}}}}},
+                                                                                    "argument": {
+                                                                                      "application": {
+                                                                                        "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "name"}},
+                                                                                        "argument": {"variable": "p"}}}}}}},
+                                                                            {"literal": {"string": ": "}},
+                                                                            {
                                                                               "application": {
-                                                                                "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "type"}},
-                                                                                "argument": {"variable": "p"}}}}}]}}}}},
+                                                                                "function": {
+                                                                                  "application": {
+                                                                                    "function": {
+                                                                                      "application": {
+                                                                                        "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"literal": "string"}}},
+                                                                                        "argument": {
+                                                                                          "application": {
+                                                                                            "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "isLazy"}},
+                                                                                            "argument": {"variable": "p"}}}}},
+                                                                                    "argument": {"literal": {"string": "lazy "}}}},
+                                                                                "argument": {"literal": {"string": ""}}}},
+                                                                            {
+                                                                              "application": {
+                                                                                "function": {"variable": "hydra.core.print.model.type"},
+                                                                                "argument": {
+                                                                                  "application": {
+                                                                                    "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "type"}},
+                                                                                    "argument": {"variable": "p"}}}}}]}}}}}}},
                                                             "typeScheme": {
                                                               "variables": [],
-                                                              "body": {"function": {"domain": {"variable": "hydra.core.typing.Parameter"}, "codomain": {"literal": "string"}}},
+                                                              "body": {
+                                                                "function": {
+                                                                  "domain": {"literal": {"integer": "int32"}},
+                                                                  "codomain": {"function": {"domain": {"variable": "hydra.core.typing.Parameter"}, "codomain": {"literal": "string"}}}}},
                                                               "constraints": []}}],
                                                         "body": {
                                                           "let": {
@@ -917,11 +945,24 @@
                                                                                 "function": {
                                                                                   "application": {
                                                                                     "function": {
-                                                                                      "typeApplication": {
-                                                                                        "body": {
-                                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.lists.map"}, "type": {"variable": "hydra.core.typing.Parameter"}}},
-                                                                                        "type": {"literal": "string"}}},
-                                                                                    "argument": {"variable": "paramStr"}}},
+                                                                                      "application": {
+                                                                                        "function": {
+                                                                                          "typeApplication": {
+                                                                                            "body": {
+                                                                                              "typeApplication": {
+                                                                                                "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.zipWith"}, "type": {"literal": {"integer": "int32"}}}},
+                                                                                                "type": {"variable": "hydra.core.typing.Parameter"}}},
+                                                                                            "type": {"literal": "string"}}},
+                                                                                        "argument": {"variable": "paramStr"}}},
+                                                                                    "argument": {
+                                                                                      "application": {
+                                                                                        "function": {
+                                                                                          "application": {"function": {"variable": "hydra.core.lib.math.range"}, "argument": {"literal": {"integer": {"int32": 0}}}}},
+                                                                                        "argument": {
+                                                                                          "application": {
+                                                                                            "function": {
+                                                                                              "typeApplication": {"body": {"variable": "hydra.core.lib.lists.length"}, "type": {"variable": "hydra.core.typing.Parameter"}}},
+                                                                                            "argument": {"variable": "params"}}}}}}},
                                                                                 "argument": {"variable": "params"}}}}},
                                                                         {"literal": {"string": ") → "}},
                                                                         {"variable": "resultStr"}]}}}}}}}}}}}}}}}}}}}}}}}}}}}}},
@@ -2191,44 +2232,72 @@
                                                                                                         "name": "paramStr",
                                                                                                         "term": {
                                                                                                           "lambda": {
-                                                                                                            "parameter": "p",
-                                                                                                            "domain": {"variable": "hydra.core.typing.Parameter"},
+                                                                                                            "parameter": "i",
+                                                                                                            "domain": {"literal": {"integer": "int32"}},
                                                                                                             "body": {
-                                                                                                              "application": {
-                                                                                                                "function": {"variable": "hydra.core.lib.strings.concat"},
-                                                                                                                "argument": {
-                                                                                                                  "list": [
-                                                                                                                    {
-                                                                                                                      "application": {
-                                                                                                                        "function": {"unwrap": "hydra.core.model.Name"},
-                                                                                                                        "argument": {
-                                                                                                                          "application": {
-                                                                                                                            "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "name"}},
-                                                                                                                            "argument": {"variable": "p"}}}}},
-                                                                                                                    {"literal": {"string": ": "}},
-                                                                                                                    {
-                                                                                                                      "application": {
-                                                                                                                        "function": {
+                                                                                                              "lambda": {
+                                                                                                                "parameter": "p",
+                                                                                                                "domain": {"variable": "hydra.core.typing.Parameter"},
+                                                                                                                "body": {
+                                                                                                                  "application": {
+                                                                                                                    "function": {"variable": "hydra.core.lib.strings.concat"},
+                                                                                                                    "argument": {
+                                                                                                                      "list": [
+                                                                                                                        {
                                                                                                                           "application": {
                                                                                                                             "function": {
                                                                                                                               "application": {
-                                                                                                                                "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"literal": "string"}}},
+                                                                                                                                "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.optionals.withDefault"}, "type": {"literal": "string"}}},
                                                                                                                                 "argument": {
                                                                                                                                   "application": {
-                                                                                                                                    "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "isLazy"}},
-                                                                                                                                    "argument": {"variable": "p"}}}}},
-                                                                                                                            "argument": {"literal": {"string": "lazy "}}}},
-                                                                                                                        "argument": {"literal": {"string": ""}}}},
-                                                                                                                    {
-                                                                                                                      "application": {
-                                                                                                                        "function": {"variable": "hydra.core.print.model.type"},
-                                                                                                                        "argument": {
+                                                                                                                                    "function": {
+                                                                                                                                      "application": {"function": {"variable": "hydra.core.lib.strings.concat2"}, "argument": {"literal": {"string": "arg"}}}},
+                                                                                                                                    "argument": {"application": {"function": {"variable": "hydra.core.lib.literals.printInt32"}, "argument": {"variable": "i"}}}}}}},
+                                                                                                                            "argument": {
+                                                                                                                              "application": {
+                                                                                                                                "function": {
+                                                                                                                                  "application": {
+                                                                                                                                    "function": {
+                                                                                                                                      "typeApplication": {
+                                                                                                                                        "body": {
+                                                                                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.optionals.map"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                                                                                        "type": {"literal": "string"}}},
+                                                                                                                                    "argument": {
+                                                                                                                                      "lambda": {
+                                                                                                                                        "parameter": "n",
+                                                                                                                                        "domain": {"variable": "hydra.core.model.Name"},
+                                                                                                                                        "body": {"application": {"function": {"unwrap": "hydra.core.model.Name"}, "argument": {"variable": "n"}}}}}}},
+                                                                                                                                "argument": {
+                                                                                                                                  "application": {
+                                                                                                                                    "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "name"}},
+                                                                                                                                    "argument": {"variable": "p"}}}}}}},
+                                                                                                                        {"literal": {"string": ": "}},
+                                                                                                                        {
                                                                                                                           "application": {
-                                                                                                                            "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "type"}},
-                                                                                                                            "argument": {"variable": "p"}}}}}]}}}}},
+                                                                                                                            "function": {
+                                                                                                                              "application": {
+                                                                                                                                "function": {
+                                                                                                                                  "application": {
+                                                                                                                                    "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"literal": "string"}}},
+                                                                                                                                    "argument": {
+                                                                                                                                      "application": {
+                                                                                                                                        "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "isLazy"}},
+                                                                                                                                        "argument": {"variable": "p"}}}}},
+                                                                                                                                "argument": {"literal": {"string": "lazy "}}}},
+                                                                                                                            "argument": {"literal": {"string": ""}}}},
+                                                                                                                        {
+                                                                                                                          "application": {
+                                                                                                                            "function": {"variable": "hydra.core.print.model.type"},
+                                                                                                                            "argument": {
+                                                                                                                              "application": {
+                                                                                                                                "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "type"}},
+                                                                                                                                "argument": {"variable": "p"}}}}}]}}}}}}},
                                                                                                         "typeScheme": {
                                                                                                           "variables": [],
-                                                                                                          "body": {"function": {"domain": {"variable": "hydra.core.typing.Parameter"}, "codomain": {"literal": "string"}}},
+                                                                                                          "body": {
+                                                                                                            "function": {
+                                                                                                              "domain": {"literal": {"integer": "int32"}},
+                                                                                                              "codomain": {"function": {"domain": {"variable": "hydra.core.typing.Parameter"}, "codomain": {"literal": "string"}}}}},
                                                                                                           "constraints": []}}],
                                                                                                     "body": {
                                                                                                       "let": {
@@ -2295,11 +2364,24 @@
                                                                                                                             "function": {
                                                                                                                               "application": {
                                                                                                                                 "function": {
-                                                                                                                                  "typeApplication": {
-                                                                                                                                    "body": {
-                                                                                                                                      "typeApplication": {"body": {"variable": "hydra.core.lib.lists.map"}, "type": {"variable": "hydra.core.typing.Parameter"}}},
-                                                                                                                                    "type": {"literal": "string"}}},
-                                                                                                                                "argument": {"variable": "paramStr"}}},
+                                                                                                                                  "application": {
+                                                                                                                                    "function": {
+                                                                                                                                      "typeApplication": {
+                                                                                                                                        "body": {
+                                                                                                                                          "typeApplication": {
+                                                                                                                                            "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.zipWith"}, "type": {"literal": {"integer": "int32"}}}},
+                                                                                                                                            "type": {"variable": "hydra.core.typing.Parameter"}}},
+                                                                                                                                        "type": {"literal": "string"}}},
+                                                                                                                                    "argument": {"variable": "paramStr"}}},
+                                                                                                                                "argument": {
+                                                                                                                                  "application": {
+                                                                                                                                    "function": {
+                                                                                                                                      "application": {"function": {"variable": "hydra.core.lib.math.range"}, "argument": {"literal": {"integer": {"int32": 0}}}}},
+                                                                                                                                    "argument": {
+                                                                                                                                      "application": {
+                                                                                                                                        "function": {
+                                                                                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.lists.length"}, "type": {"variable": "hydra.core.typing.Parameter"}}},
+                                                                                                                                        "argument": {"variable": "params"}}}}}}},
                                                                                                                             "argument": {"variable": "params"}}}}},
                                                                                                                     {"literal": {"string": ") → "}},
                                                                                                                     {"variable": "resultStr"}]}}}}}}}}}}}}}}}}}}}}}}},
@@ -2677,77 +2759,115 @@
                                                                                                                                       "function": {
                                                                                                                                         "application": {
                                                                                                                                           "function": {
-                                                                                                                                            "typeApplication": {
-                                                                                                                                              "body": {
-                                                                                                                                                "typeApplication": {"body": {"variable": "hydra.core.lib.lists.map"}, "type": {"variable": "hydra.core.typing.Parameter"}}},
-                                                                                                                                              "type": {"list": {"variable": "hydra.core.markdown.Inline"}}}},
-                                                                                                                                          "argument": {
-                                                                                                                                            "lambda": {
-                                                                                                                                              "parameter": "p",
-                                                                                                                                              "domain": {"variable": "hydra.core.typing.Parameter"},
-                                                                                                                                              "body": {
-                                                                                                                                                "application": {
-                                                                                                                                                  "function": {
-                                                                                                                                                    "application": {
-                                                                                                                                                      "function": {
-                                                                                                                                                        "typeApplication": {"body": {"variable": "hydra.core.lib.lists.concat2"}, "type": {"variable": "hydra.core.markdown.Inline"}}},
-                                                                                                                                                      "argument": {
-                                                                                                                                                        "list": [
-                                                                                                                                                          {
-                                                                                                                                                            "inject": {
-                                                                                                                                                              "typeName": "hydra.core.markdown.Inline",
-                                                                                                                                                              "field": {
-                                                                                                                                                                "name": "code",
-                                                                                                                                                                "term": {
-                                                                                                                                                                  "application": {
-                                                                                                                                                                    "function": {"unwrap": "hydra.core.model.Name"},
-                                                                                                                                                                    "argument": {
-                                                                                                                                                                      "application": {
-                                                                                                                                                                        "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "name"}},
-                                                                                                                                                                        "argument": {"variable": "p"}}}}}}}},
-                                                                                                                                                          {"inject": {"typeName": "hydra.core.markdown.Inline", "field": {"name": "text", "term": {"literal": {"string": " ("}}}}},
-                                                                                                                                                          {
-                                                                                                                                                            "inject": {
-                                                                                                                                                              "typeName": "hydra.core.markdown.Inline",
-                                                                                                                                                              "field": {
-                                                                                                                                                                "name": "code",
-                                                                                                                                                                "term": {
-                                                                                                                                                                  "application": {
-                                                                                                                                                                    "function": {"variable": "hydra.core.print.model.type"},
-                                                                                                                                                                    "argument": {
-                                                                                                                                                                      "application": {
-                                                                                                                                                                        "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "type"}},
-                                                                                                                                                                        "argument": {"variable": "p"}}}}}}}},
-                                                                                                                                                          {"inject": {"typeName": "hydra.core.markdown.Inline", "field": {"name": "text", "term": {"literal": {"string": ")"}}}}}]}}},
-                                                                                                                                                  "argument": {
-                                                                                                                                                    "application": {
-                                                                                                                                                      "function": {
-                                                                                                                                                        "typeApplication": {"body": {"variable": "hydra.core.lib.optionals.toList"}, "type": {"variable": "hydra.core.markdown.Inline"}}},
-                                                                                                                                                      "argument": {
+                                                                                                                                            "application": {
+                                                                                                                                              "function": {
+                                                                                                                                                "typeApplication": {
+                                                                                                                                                  "body": {
+                                                                                                                                                    "typeApplication": {
+                                                                                                                                                      "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.zipWith"}, "type": {"literal": {"integer": "int32"}}}},
+                                                                                                                                                      "type": {"variable": "hydra.core.typing.Parameter"}}},
+                                                                                                                                                  "type": {"list": {"variable": "hydra.core.markdown.Inline"}}}},
+                                                                                                                                              "argument": {
+                                                                                                                                                "lambda": {
+                                                                                                                                                  "parameter": "i",
+                                                                                                                                                  "domain": {"literal": {"integer": "int32"}},
+                                                                                                                                                  "body": {
+                                                                                                                                                    "lambda": {
+                                                                                                                                                      "parameter": "p",
+                                                                                                                                                      "domain": {"variable": "hydra.core.typing.Parameter"},
+                                                                                                                                                      "body": {
                                                                                                                                                         "application": {
                                                                                                                                                           "function": {
                                                                                                                                                             "application": {
                                                                                                                                                               "function": {
-                                                                                                                                                                "typeApplication": {
-                                                                                                                                                                  "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.optionals.map"}, "type": {"literal": "string"}}},
-                                                                                                                                                                  "type": {"variable": "hydra.core.markdown.Inline"}}},
+                                                                                                                                                                "typeApplication": {"body": {"variable": "hydra.core.lib.lists.concat2"}, "type": {"variable": "hydra.core.markdown.Inline"}}},
                                                                                                                                                               "argument": {
-                                                                                                                                                                "lambda": {
-                                                                                                                                                                  "parameter": "d",
-                                                                                                                                                                  "domain": {"literal": "string"},
-                                                                                                                                                                  "body": {
+                                                                                                                                                                "list": [
+                                                                                                                                                                  {
                                                                                                                                                                     "inject": {
                                                                                                                                                                       "typeName": "hydra.core.markdown.Inline",
                                                                                                                                                                       "field": {
-                                                                                                                                                                        "name": "text",
+                                                                                                                                                                        "name": "code",
                                                                                                                                                                         "term": {
                                                                                                                                                                           "application": {
-                                                                                                                                                                            "function": {"application": {"function": {"variable": "hydra.core.lib.strings.concat2"}, "argument": {"literal": {"string": ": "}}}},
-                                                                                                                                                                            "argument": {"variable": "d"}}}}}}}}}},
+                                                                                                                                                                            "function": {
+                                                                                                                                                                              "application": {
+                                                                                                                                                                                "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.optionals.withDefault"}, "type": {"literal": "string"}}},
+                                                                                                                                                                                "argument": {
+                                                                                                                                                                                  "application": {
+                                                                                                                                                                                    "function": {
+                                                                                                                                                                                      "application": {"function": {"variable": "hydra.core.lib.strings.concat2"}, "argument": {"literal": {"string": "arg"}}}},
+                                                                                                                                                                                    "argument": {"application": {"function": {"variable": "hydra.core.lib.literals.printInt32"}, "argument": {"variable": "i"}}}}}}},
+                                                                                                                                                                            "argument": {
+                                                                                                                                                                              "application": {
+                                                                                                                                                                                "function": {
+                                                                                                                                                                                  "application": {
+                                                                                                                                                                                    "function": {
+                                                                                                                                                                                      "typeApplication": {
+                                                                                                                                                                                        "body": {
+                                                                                                                                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.optionals.map"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                                                                                                                                        "type": {"literal": "string"}}},
+                                                                                                                                                                                    "argument": {
+                                                                                                                                                                                      "lambda": {
+                                                                                                                                                                                        "parameter": "n",
+                                                                                                                                                                                        "domain": {"variable": "hydra.core.model.Name"},
+                                                                                                                                                                                        "body": {"application": {"function": {"unwrap": "hydra.core.model.Name"}, "argument": {"variable": "n"}}}}}}},
+                                                                                                                                                                                "argument": {
+                                                                                                                                                                                  "application": {
+                                                                                                                                                                                    "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "name"}},
+                                                                                                                                                                                    "argument": {"variable": "p"}}}}}}}}}},
+                                                                                                                                                                  {"inject": {"typeName": "hydra.core.markdown.Inline", "field": {"name": "text", "term": {"literal": {"string": " ("}}}}},
+                                                                                                                                                                  {
+                                                                                                                                                                    "inject": {
+                                                                                                                                                                      "typeName": "hydra.core.markdown.Inline",
+                                                                                                                                                                      "field": {
+                                                                                                                                                                        "name": "code",
+                                                                                                                                                                        "term": {
+                                                                                                                                                                          "application": {
+                                                                                                                                                                            "function": {"variable": "hydra.core.print.model.type"},
+                                                                                                                                                                            "argument": {
+                                                                                                                                                                              "application": {
+                                                                                                                                                                                "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "type"}},
+                                                                                                                                                                                "argument": {"variable": "p"}}}}}}}},
+                                                                                                                                                                  {"inject": {"typeName": "hydra.core.markdown.Inline", "field": {"name": "text", "term": {"literal": {"string": ")"}}}}}]}}},
                                                                                                                                                           "argument": {
                                                                                                                                                             "application": {
-                                                                                                                                                              "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "description"}},
-                                                                                                                                                              "argument": {"variable": "p"}}}}}}}}}}}}},
+                                                                                                                                                              "function": {
+                                                                                                                                                                "typeApplication": {"body": {"variable": "hydra.core.lib.optionals.toList"}, "type": {"variable": "hydra.core.markdown.Inline"}}},
+                                                                                                                                                              "argument": {
+                                                                                                                                                                "application": {
+                                                                                                                                                                  "function": {
+                                                                                                                                                                    "application": {
+                                                                                                                                                                      "function": {
+                                                                                                                                                                        "typeApplication": {
+                                                                                                                                                                          "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.optionals.map"}, "type": {"literal": "string"}}},
+                                                                                                                                                                          "type": {"variable": "hydra.core.markdown.Inline"}}},
+                                                                                                                                                                      "argument": {
+                                                                                                                                                                        "lambda": {
+                                                                                                                                                                          "parameter": "d",
+                                                                                                                                                                          "domain": {"literal": "string"},
+                                                                                                                                                                          "body": {
+                                                                                                                                                                            "inject": {
+                                                                                                                                                                              "typeName": "hydra.core.markdown.Inline",
+                                                                                                                                                                              "field": {
+                                                                                                                                                                                "name": "text",
+                                                                                                                                                                                "term": {
+                                                                                                                                                                                  "application": {
+                                                                                                                                                                                    "function": {"application": {"function": {"variable": "hydra.core.lib.strings.concat2"}, "argument": {"literal": {"string": ": "}}}},
+                                                                                                                                                                                    "argument": {"variable": "d"}}}}}}}}}},
+                                                                                                                                                                  "argument": {
+                                                                                                                                                                    "application": {
+                                                                                                                                                                      "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "description"}},
+                                                                                                                                                                      "argument": {"variable": "p"}}}}}}}}}}}}}}},
+                                                                                                                                          "argument": {
+                                                                                                                                            "application": {
+                                                                                                                                              "function": {
+                                                                                                                                                "application": {"function": {"variable": "hydra.core.lib.math.range"}, "argument": {"literal": {"integer": {"int32": 0}}}}},
+                                                                                                                                              "argument": {
+                                                                                                                                                "application": {
+                                                                                                                                                  "function": {
+                                                                                                                                                    "typeApplication": {"body": {"variable": "hydra.core.lib.lists.length"}, "type": {"variable": "hydra.core.typing.Parameter"}}},
+                                                                                                                                                  "argument": {"variable": "params"}}}}}}},
                                                                                                                                       "argument": {"variable": "params"}}}}}}]}}}}},
                                                                                                                 {"variable": "returns"}]}}}}}}}}},
                                                                                             {
@@ -3329,44 +3449,72 @@
                                                                                                                 "name": "paramStr",
                                                                                                                 "term": {
                                                                                                                   "lambda": {
-                                                                                                                    "parameter": "p",
-                                                                                                                    "domain": {"variable": "hydra.core.typing.Parameter"},
+                                                                                                                    "parameter": "i",
+                                                                                                                    "domain": {"literal": {"integer": "int32"}},
                                                                                                                     "body": {
-                                                                                                                      "application": {
-                                                                                                                        "function": {"variable": "hydra.core.lib.strings.concat"},
-                                                                                                                        "argument": {
-                                                                                                                          "list": [
-                                                                                                                            {
-                                                                                                                              "application": {
-                                                                                                                                "function": {"unwrap": "hydra.core.model.Name"},
-                                                                                                                                "argument": {
-                                                                                                                                  "application": {
-                                                                                                                                    "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "name"}},
-                                                                                                                                    "argument": {"variable": "p"}}}}},
-                                                                                                                            {"literal": {"string": ": "}},
-                                                                                                                            {
-                                                                                                                              "application": {
-                                                                                                                                "function": {
+                                                                                                                      "lambda": {
+                                                                                                                        "parameter": "p",
+                                                                                                                        "domain": {"variable": "hydra.core.typing.Parameter"},
+                                                                                                                        "body": {
+                                                                                                                          "application": {
+                                                                                                                            "function": {"variable": "hydra.core.lib.strings.concat"},
+                                                                                                                            "argument": {
+                                                                                                                              "list": [
+                                                                                                                                {
                                                                                                                                   "application": {
                                                                                                                                     "function": {
                                                                                                                                       "application": {
-                                                                                                                                        "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"literal": "string"}}},
+                                                                                                                                        "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.optionals.withDefault"}, "type": {"literal": "string"}}},
                                                                                                                                         "argument": {
                                                                                                                                           "application": {
-                                                                                                                                            "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "isLazy"}},
-                                                                                                                                            "argument": {"variable": "p"}}}}},
-                                                                                                                                    "argument": {"literal": {"string": "lazy "}}}},
-                                                                                                                                "argument": {"literal": {"string": ""}}}},
-                                                                                                                            {
-                                                                                                                              "application": {
-                                                                                                                                "function": {"variable": "hydra.core.print.model.type"},
-                                                                                                                                "argument": {
+                                                                                                                                            "function": {
+                                                                                                                                              "application": {"function": {"variable": "hydra.core.lib.strings.concat2"}, "argument": {"literal": {"string": "arg"}}}},
+                                                                                                                                            "argument": {"application": {"function": {"variable": "hydra.core.lib.literals.printInt32"}, "argument": {"variable": "i"}}}}}}},
+                                                                                                                                    "argument": {
+                                                                                                                                      "application": {
+                                                                                                                                        "function": {
+                                                                                                                                          "application": {
+                                                                                                                                            "function": {
+                                                                                                                                              "typeApplication": {
+                                                                                                                                                "body": {
+                                                                                                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.optionals.map"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                                                                                                "type": {"literal": "string"}}},
+                                                                                                                                            "argument": {
+                                                                                                                                              "lambda": {
+                                                                                                                                                "parameter": "n",
+                                                                                                                                                "domain": {"variable": "hydra.core.model.Name"},
+                                                                                                                                                "body": {"application": {"function": {"unwrap": "hydra.core.model.Name"}, "argument": {"variable": "n"}}}}}}},
+                                                                                                                                        "argument": {
+                                                                                                                                          "application": {
+                                                                                                                                            "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "name"}},
+                                                                                                                                            "argument": {"variable": "p"}}}}}}},
+                                                                                                                                {"literal": {"string": ": "}},
+                                                                                                                                {
                                                                                                                                   "application": {
-                                                                                                                                    "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "type"}},
-                                                                                                                                    "argument": {"variable": "p"}}}}}]}}}}},
+                                                                                                                                    "function": {
+                                                                                                                                      "application": {
+                                                                                                                                        "function": {
+                                                                                                                                          "application": {
+                                                                                                                                            "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"literal": "string"}}},
+                                                                                                                                            "argument": {
+                                                                                                                                              "application": {
+                                                                                                                                                "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "isLazy"}},
+                                                                                                                                                "argument": {"variable": "p"}}}}},
+                                                                                                                                        "argument": {"literal": {"string": "lazy "}}}},
+                                                                                                                                    "argument": {"literal": {"string": ""}}}},
+                                                                                                                                {
+                                                                                                                                  "application": {
+                                                                                                                                    "function": {"variable": "hydra.core.print.model.type"},
+                                                                                                                                    "argument": {
+                                                                                                                                      "application": {
+                                                                                                                                        "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "type"}},
+                                                                                                                                        "argument": {"variable": "p"}}}}}]}}}}}}},
                                                                                                                 "typeScheme": {
                                                                                                                   "variables": [],
-                                                                                                                  "body": {"function": {"domain": {"variable": "hydra.core.typing.Parameter"}, "codomain": {"literal": "string"}}},
+                                                                                                                  "body": {
+                                                                                                                    "function": {
+                                                                                                                      "domain": {"literal": {"integer": "int32"}},
+                                                                                                                      "codomain": {"function": {"domain": {"variable": "hydra.core.typing.Parameter"}, "codomain": {"literal": "string"}}}}},
                                                                                                                   "constraints": []}}],
                                                                                                             "body": {
                                                                                                               "let": {
@@ -3433,11 +3581,24 @@
                                                                                                                                     "function": {
                                                                                                                                       "application": {
                                                                                                                                         "function": {
-                                                                                                                                          "typeApplication": {
-                                                                                                                                            "body": {
-                                                                                                                                              "typeApplication": {"body": {"variable": "hydra.core.lib.lists.map"}, "type": {"variable": "hydra.core.typing.Parameter"}}},
-                                                                                                                                            "type": {"literal": "string"}}},
-                                                                                                                                        "argument": {"variable": "paramStr"}}},
+                                                                                                                                          "application": {
+                                                                                                                                            "function": {
+                                                                                                                                              "typeApplication": {
+                                                                                                                                                "body": {
+                                                                                                                                                  "typeApplication": {
+                                                                                                                                                    "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.zipWith"}, "type": {"literal": {"integer": "int32"}}}},
+                                                                                                                                                    "type": {"variable": "hydra.core.typing.Parameter"}}},
+                                                                                                                                                "type": {"literal": "string"}}},
+                                                                                                                                            "argument": {"variable": "paramStr"}}},
+                                                                                                                                        "argument": {
+                                                                                                                                          "application": {
+                                                                                                                                            "function": {
+                                                                                                                                              "application": {"function": {"variable": "hydra.core.lib.math.range"}, "argument": {"literal": {"integer": {"int32": 0}}}}},
+                                                                                                                                            "argument": {
+                                                                                                                                              "application": {
+                                                                                                                                                "function": {
+                                                                                                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.lists.length"}, "type": {"variable": "hydra.core.typing.Parameter"}}},
+                                                                                                                                                "argument": {"variable": "params"}}}}}}},
                                                                                                                                     "argument": {"variable": "params"}}}}},
                                                                                                                             {"literal": {"string": ") → "}},
                                                                                                                             {"variable": "resultStr"}]}}}}}}}}}}}}}}}}}}}}}}}}}}},
@@ -3662,77 +3823,115 @@
                                                                                                                           "function": {
                                                                                                                             "application": {
                                                                                                                               "function": {
-                                                                                                                                "typeApplication": {
-                                                                                                                                  "body": {
-                                                                                                                                    "typeApplication": {"body": {"variable": "hydra.core.lib.lists.map"}, "type": {"variable": "hydra.core.typing.Parameter"}}},
-                                                                                                                                  "type": {"list": {"variable": "hydra.core.markdown.Inline"}}}},
-                                                                                                                              "argument": {
-                                                                                                                                "lambda": {
-                                                                                                                                  "parameter": "p",
-                                                                                                                                  "domain": {"variable": "hydra.core.typing.Parameter"},
-                                                                                                                                  "body": {
-                                                                                                                                    "application": {
-                                                                                                                                      "function": {
-                                                                                                                                        "application": {
-                                                                                                                                          "function": {
-                                                                                                                                            "typeApplication": {"body": {"variable": "hydra.core.lib.lists.concat2"}, "type": {"variable": "hydra.core.markdown.Inline"}}},
-                                                                                                                                          "argument": {
-                                                                                                                                            "list": [
-                                                                                                                                              {
-                                                                                                                                                "inject": {
-                                                                                                                                                  "typeName": "hydra.core.markdown.Inline",
-                                                                                                                                                  "field": {
-                                                                                                                                                    "name": "code",
-                                                                                                                                                    "term": {
-                                                                                                                                                      "application": {
-                                                                                                                                                        "function": {"unwrap": "hydra.core.model.Name"},
-                                                                                                                                                        "argument": {
-                                                                                                                                                          "application": {
-                                                                                                                                                            "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "name"}},
-                                                                                                                                                            "argument": {"variable": "p"}}}}}}}},
-                                                                                                                                              {"inject": {"typeName": "hydra.core.markdown.Inline", "field": {"name": "text", "term": {"literal": {"string": " ("}}}}},
-                                                                                                                                              {
-                                                                                                                                                "inject": {
-                                                                                                                                                  "typeName": "hydra.core.markdown.Inline",
-                                                                                                                                                  "field": {
-                                                                                                                                                    "name": "code",
-                                                                                                                                                    "term": {
-                                                                                                                                                      "application": {
-                                                                                                                                                        "function": {"variable": "hydra.core.print.model.type"},
-                                                                                                                                                        "argument": {
-                                                                                                                                                          "application": {
-                                                                                                                                                            "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "type"}},
-                                                                                                                                                            "argument": {"variable": "p"}}}}}}}},
-                                                                                                                                              {"inject": {"typeName": "hydra.core.markdown.Inline", "field": {"name": "text", "term": {"literal": {"string": ")"}}}}}]}}},
-                                                                                                                                      "argument": {
-                                                                                                                                        "application": {
-                                                                                                                                          "function": {
-                                                                                                                                            "typeApplication": {"body": {"variable": "hydra.core.lib.optionals.toList"}, "type": {"variable": "hydra.core.markdown.Inline"}}},
-                                                                                                                                          "argument": {
+                                                                                                                                "application": {
+                                                                                                                                  "function": {
+                                                                                                                                    "typeApplication": {
+                                                                                                                                      "body": {
+                                                                                                                                        "typeApplication": {
+                                                                                                                                          "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.zipWith"}, "type": {"literal": {"integer": "int32"}}}},
+                                                                                                                                          "type": {"variable": "hydra.core.typing.Parameter"}}},
+                                                                                                                                      "type": {"list": {"variable": "hydra.core.markdown.Inline"}}}},
+                                                                                                                                  "argument": {
+                                                                                                                                    "lambda": {
+                                                                                                                                      "parameter": "i",
+                                                                                                                                      "domain": {"literal": {"integer": "int32"}},
+                                                                                                                                      "body": {
+                                                                                                                                        "lambda": {
+                                                                                                                                          "parameter": "p",
+                                                                                                                                          "domain": {"variable": "hydra.core.typing.Parameter"},
+                                                                                                                                          "body": {
                                                                                                                                             "application": {
                                                                                                                                               "function": {
                                                                                                                                                 "application": {
                                                                                                                                                   "function": {
-                                                                                                                                                    "typeApplication": {
-                                                                                                                                                      "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.optionals.map"}, "type": {"literal": "string"}}},
-                                                                                                                                                      "type": {"variable": "hydra.core.markdown.Inline"}}},
+                                                                                                                                                    "typeApplication": {"body": {"variable": "hydra.core.lib.lists.concat2"}, "type": {"variable": "hydra.core.markdown.Inline"}}},
                                                                                                                                                   "argument": {
-                                                                                                                                                    "lambda": {
-                                                                                                                                                      "parameter": "d",
-                                                                                                                                                      "domain": {"literal": "string"},
-                                                                                                                                                      "body": {
+                                                                                                                                                    "list": [
+                                                                                                                                                      {
                                                                                                                                                         "inject": {
                                                                                                                                                           "typeName": "hydra.core.markdown.Inline",
                                                                                                                                                           "field": {
-                                                                                                                                                            "name": "text",
+                                                                                                                                                            "name": "code",
                                                                                                                                                             "term": {
                                                                                                                                                               "application": {
-                                                                                                                                                                "function": {"application": {"function": {"variable": "hydra.core.lib.strings.concat2"}, "argument": {"literal": {"string": ": "}}}},
-                                                                                                                                                                "argument": {"variable": "d"}}}}}}}}}},
+                                                                                                                                                                "function": {
+                                                                                                                                                                  "application": {
+                                                                                                                                                                    "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.optionals.withDefault"}, "type": {"literal": "string"}}},
+                                                                                                                                                                    "argument": {
+                                                                                                                                                                      "application": {
+                                                                                                                                                                        "function": {
+                                                                                                                                                                          "application": {"function": {"variable": "hydra.core.lib.strings.concat2"}, "argument": {"literal": {"string": "arg"}}}},
+                                                                                                                                                                        "argument": {"application": {"function": {"variable": "hydra.core.lib.literals.printInt32"}, "argument": {"variable": "i"}}}}}}},
+                                                                                                                                                                "argument": {
+                                                                                                                                                                  "application": {
+                                                                                                                                                                    "function": {
+                                                                                                                                                                      "application": {
+                                                                                                                                                                        "function": {
+                                                                                                                                                                          "typeApplication": {
+                                                                                                                                                                            "body": {
+                                                                                                                                                                              "typeApplication": {"body": {"variable": "hydra.core.lib.optionals.map"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                                                                                                                            "type": {"literal": "string"}}},
+                                                                                                                                                                        "argument": {
+                                                                                                                                                                          "lambda": {
+                                                                                                                                                                            "parameter": "n",
+                                                                                                                                                                            "domain": {"variable": "hydra.core.model.Name"},
+                                                                                                                                                                            "body": {"application": {"function": {"unwrap": "hydra.core.model.Name"}, "argument": {"variable": "n"}}}}}}},
+                                                                                                                                                                    "argument": {
+                                                                                                                                                                      "application": {
+                                                                                                                                                                        "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "name"}},
+                                                                                                                                                                        "argument": {"variable": "p"}}}}}}}}}},
+                                                                                                                                                      {"inject": {"typeName": "hydra.core.markdown.Inline", "field": {"name": "text", "term": {"literal": {"string": " ("}}}}},
+                                                                                                                                                      {
+                                                                                                                                                        "inject": {
+                                                                                                                                                          "typeName": "hydra.core.markdown.Inline",
+                                                                                                                                                          "field": {
+                                                                                                                                                            "name": "code",
+                                                                                                                                                            "term": {
+                                                                                                                                                              "application": {
+                                                                                                                                                                "function": {"variable": "hydra.core.print.model.type"},
+                                                                                                                                                                "argument": {
+                                                                                                                                                                  "application": {
+                                                                                                                                                                    "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "type"}},
+                                                                                                                                                                    "argument": {"variable": "p"}}}}}}}},
+                                                                                                                                                      {"inject": {"typeName": "hydra.core.markdown.Inline", "field": {"name": "text", "term": {"literal": {"string": ")"}}}}}]}}},
                                                                                                                                               "argument": {
                                                                                                                                                 "application": {
-                                                                                                                                                  "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "description"}},
-                                                                                                                                                  "argument": {"variable": "p"}}}}}}}}}}}}},
+                                                                                                                                                  "function": {
+                                                                                                                                                    "typeApplication": {"body": {"variable": "hydra.core.lib.optionals.toList"}, "type": {"variable": "hydra.core.markdown.Inline"}}},
+                                                                                                                                                  "argument": {
+                                                                                                                                                    "application": {
+                                                                                                                                                      "function": {
+                                                                                                                                                        "application": {
+                                                                                                                                                          "function": {
+                                                                                                                                                            "typeApplication": {
+                                                                                                                                                              "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.optionals.map"}, "type": {"literal": "string"}}},
+                                                                                                                                                              "type": {"variable": "hydra.core.markdown.Inline"}}},
+                                                                                                                                                          "argument": {
+                                                                                                                                                            "lambda": {
+                                                                                                                                                              "parameter": "d",
+                                                                                                                                                              "domain": {"literal": "string"},
+                                                                                                                                                              "body": {
+                                                                                                                                                                "inject": {
+                                                                                                                                                                  "typeName": "hydra.core.markdown.Inline",
+                                                                                                                                                                  "field": {
+                                                                                                                                                                    "name": "text",
+                                                                                                                                                                    "term": {
+                                                                                                                                                                      "application": {
+                                                                                                                                                                        "function": {"application": {"function": {"variable": "hydra.core.lib.strings.concat2"}, "argument": {"literal": {"string": ": "}}}},
+                                                                                                                                                                        "argument": {"variable": "d"}}}}}}}}}},
+                                                                                                                                                      "argument": {
+                                                                                                                                                        "application": {
+                                                                                                                                                          "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "description"}},
+                                                                                                                                                          "argument": {"variable": "p"}}}}}}}}}}}}}}},
+                                                                                                                              "argument": {
+                                                                                                                                "application": {
+                                                                                                                                  "function": {
+                                                                                                                                    "application": {"function": {"variable": "hydra.core.lib.math.range"}, "argument": {"literal": {"integer": {"int32": 0}}}}},
+                                                                                                                                  "argument": {
+                                                                                                                                    "application": {
+                                                                                                                                      "function": {
+                                                                                                                                        "typeApplication": {"body": {"variable": "hydra.core.lib.lists.length"}, "type": {"variable": "hydra.core.typing.Parameter"}}},
+                                                                                                                                      "argument": {"variable": "params"}}}}}}},
                                                                                                                           "argument": {"variable": "params"}}}}}}]}}}}},
                                                                                                     {"variable": "returns"}]}}}}}}}}}}}}},
                                                                         "typeScheme": {"variables": [], "body": {"list": {"variable": "hydra.core.markdown.Block"}}, "constraints": []}}],

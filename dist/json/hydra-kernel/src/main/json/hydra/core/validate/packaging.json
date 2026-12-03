@@ -9,8 +9,10 @@
     {"module": "hydra.core.formatting"},
     {"module": "hydra.core.lib.equality"},
     {"module": "hydra.core.lib.lists"},
+    {"module": "hydra.core.lib.literals"},
     {"module": "hydra.core.lib.logic"},
     {"module": "hydra.core.lib.maps"},
+    {"module": "hydra.core.lib.math"},
     {"module": "hydra.core.lib.optionals"},
     {"module": "hydra.core.lib.ordering"},
     {"module": "hydra.core.lib.pairs"},
@@ -21,6 +23,7 @@
     {"module": "hydra.core.names"},
     {"module": "hydra.core.packaging"},
     {"module": "hydra.core.strip"},
+    {"module": "hydra.core.typing"},
     {"module": "hydra.core.util"},
     {"module": "hydra.core.validation"}],
   "definitions": [
@@ -3113,6 +3116,576 @@
                   "value": {"literal": {"string": "Check that the package's name matches the hyphen-separated lowercase naming convention"}}}]}}}}},
     {
       "term": {
+        "name": "hydra.core.validate.packaging.checkParameterNameMismatch",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [{"name": "arg0", "type": {"variable": "hydra.core.packaging.Module"}, "isLazy": false}],
+          "result": {"type": {"optional": {"variable": "hydra.core.error.packaging.InvalidModuleError"}}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "mod",
+                "domain": {"variable": "hydra.core.packaging.Module"},
+                "body": {
+                  "let": {
+                    "bindings": [
+                      {
+                        "name": "ns",
+                        "term": {
+                          "application": {
+                            "function": {"project": {"typeName": "hydra.core.packaging.Module", "fieldName": "name"}},
+                            "argument": {"variable": "mod"}}},
+                        "typeScheme": {"variables": [], "body": {"variable": "hydra.core.packaging.ModuleName"}, "constraints": []}}],
+                    "body": {
+                      "let": {
+                        "bindings": [
+                          {
+                            "name": "binders",
+                            "term": {
+                              "lambda": {
+                                "parameter": "t",
+                                "domain": {"variable": "hydra.core.model.Term"},
+                                "body": {
+                                  "application": {
+                                    "function": {
+                                      "cases": {
+                                        "typeName": "hydra.core.model.Term",
+                                        "default": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}},
+                                        "cases": [
+                                          {
+                                            "name": "lambda",
+                                            "handler": {
+                                              "lambda": {
+                                                "parameter": "l",
+                                                "domain": {"variable": "hydra.core.model.Lambda"},
+                                                "body": {
+                                                  "application": {
+                                                    "function": {
+                                                      "application": {
+                                                        "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.cons"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                        "argument": {
+                                                          "application": {
+                                                            "function": {"project": {"typeName": "hydra.core.model.Lambda", "fieldName": "parameter"}},
+                                                            "argument": {"variable": "l"}}}}},
+                                                    "argument": {
+                                                      "application": {
+                                                        "function": {"variable": "binders"},
+                                                        "argument": {
+                                                          "application": {"function": {"project": {"typeName": "hydra.core.model.Lambda", "fieldName": "body"}}, "argument": {"variable": "l"}}}}}}}}}}]}},
+                                    "argument": {"application": {"function": {"variable": "hydra.core.strip.deannotateAndDetypeTerm"}, "argument": {"variable": "t"}}}}}}},
+                            "typeScheme": {
+                              "variables": [],
+                              "body": {
+                                "function": {"domain": {"variable": "hydra.core.model.Term"}, "codomain": {"list": {"variable": "hydra.core.model.Name"}}}},
+                              "constraints": []}}],
+                        "body": {
+                          "application": {
+                            "function": {
+                              "application": {
+                                "function": {
+                                  "application": {
+                                    "function": {
+                                      "typeApplication": {
+                                        "body": {
+                                          "typeApplication": {
+                                            "body": {"variable": "hydra.core.lib.lists.foldl"},
+                                            "type": {"optional": {"variable": "hydra.core.error.packaging.InvalidModuleError"}}}},
+                                        "type": {"variable": "hydra.core.packaging.Definition"}}},
+                                    "argument": {
+                                      "lambda": {
+                                        "parameter": "acc",
+                                        "domain": {"optional": {"variable": "hydra.core.error.packaging.InvalidModuleError"}},
+                                        "body": {
+                                          "lambda": {
+                                            "parameter": "def",
+                                            "domain": {"variable": "hydra.core.packaging.Definition"},
+                                            "body": {
+                                              "application": {
+                                                "function": {
+                                                  "application": {
+                                                    "function": {
+                                                      "application": {
+                                                        "function": {
+                                                          "typeApplication": {
+                                                            "body": {
+                                                              "typeApplication": {
+                                                                "body": {"variable": "hydra.core.lib.optionals.match"},
+                                                                "type": {"variable": "hydra.core.error.packaging.InvalidModuleError"}}},
+                                                            "type": {"optional": {"variable": "hydra.core.error.packaging.InvalidModuleError"}}}},
+                                                        "argument": {"variable": "acc"}}},
+                                                    "argument": {
+                                                      "application": {
+                                                        "function": {
+                                                          "cases": {
+                                                            "typeName": "hydra.core.packaging.Definition",
+                                                            "default": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "hydra.core.error.packaging.InvalidModuleError"}}},
+                                                            "cases": [
+                                                              {
+                                                                "name": "term",
+                                                                "handler": {
+                                                                  "lambda": {
+                                                                    "parameter": "td",
+                                                                    "domain": {"variable": "hydra.core.packaging.TermDefinition"},
+                                                                    "body": {
+                                                                      "application": {
+                                                                        "function": {
+                                                                          "application": {
+                                                                            "function": {
+                                                                              "typeApplication": {
+                                                                                "body": {
+                                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.optionals.bind"}, "type": {"variable": "hydra.core.typing.TermSignature"}}},
+                                                                                "type": {"variable": "hydra.core.error.packaging.InvalidModuleError"}}},
+                                                                            "argument": {
+                                                                              "application": {
+                                                                                "function": {"project": {"typeName": "hydra.core.packaging.TermDefinition", "fieldName": "signature"}},
+                                                                                "argument": {"variable": "td"}}}}},
+                                                                        "argument": {
+                                                                          "lambda": {
+                                                                            "parameter": "sig",
+                                                                            "domain": {"variable": "hydra.core.typing.TermSignature"},
+                                                                            "body": {
+                                                                              "let": {
+                                                                                "bindings": [
+                                                                                  {
+                                                                                    "name": "params",
+                                                                                    "term": {
+                                                                                      "application": {
+                                                                                        "function": {"project": {"typeName": "hydra.core.typing.TermSignature", "fieldName": "parameters"}},
+                                                                                        "argument": {"variable": "sig"}}},
+                                                                                    "typeScheme": {"variables": [], "body": {"list": {"variable": "hydra.core.typing.Parameter"}}, "constraints": []}}],
+                                                                                "body": {
+                                                                                  "let": {
+                                                                                    "bindings": [
+                                                                                      {
+                                                                                        "name": "positions",
+                                                                                        "term": {
+                                                                                          "application": {
+                                                                                            "function": {
+                                                                                              "application": {
+                                                                                                "function": {
+                                                                                                  "typeApplication": {
+                                                                                                    "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.zip"}, "type": {"literal": {"integer": "int32"}}}},
+                                                                                                    "type": {"pair": {"first": {"variable": "hydra.core.typing.Parameter"}, "second": {"variable": "hydra.core.model.Name"}}}}},
+                                                                                                "argument": {
+                                                                                                  "application": {
+                                                                                                    "function": {
+                                                                                                      "application": {"function": {"variable": "hydra.core.lib.math.range"}, "argument": {"literal": {"integer": {"int32": 0}}}}},
+                                                                                                    "argument": {
+                                                                                                      "application": {
+                                                                                                        "function": {
+                                                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.lists.length"}, "type": {"variable": "hydra.core.typing.Parameter"}}},
+                                                                                                        "argument": {"variable": "params"}}}}}}},
+                                                                                            "argument": {
+                                                                                              "application": {
+                                                                                                "function": {
+                                                                                                  "application": {
+                                                                                                    "function": {
+                                                                                                      "typeApplication": {
+                                                                                                        "body": {
+                                                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.lists.zip"}, "type": {"variable": "hydra.core.typing.Parameter"}}},
+                                                                                                        "type": {"variable": "hydra.core.model.Name"}}},
+                                                                                                    "argument": {"variable": "params"}}},
+                                                                                                "argument": {
+                                                                                                  "application": {
+                                                                                                    "function": {"variable": "binders"},
+                                                                                                    "argument": {
+                                                                                                      "application": {
+                                                                                                        "function": {"project": {"typeName": "hydra.core.packaging.TermDefinition", "fieldName": "body"}},
+                                                                                                        "argument": {"variable": "td"}}}}}}}}},
+                                                                                        "typeScheme": {
+                                                                                          "variables": [],
+                                                                                          "body": {
+                                                                                            "list": {
+                                                                                              "pair": {
+                                                                                                "first": {"literal": {"integer": "int32"}},
+                                                                                                "second": {"pair": {"first": {"variable": "hydra.core.typing.Parameter"}, "second": {"variable": "hydra.core.model.Name"}}}}}},
+                                                                                          "constraints": []}}],
+                                                                                    "body": {
+                                                                                      "let": {
+                                                                                        "bindings": [
+                                                                                          {
+                                                                                            "name": "mismatches",
+                                                                                            "term": {
+                                                                                              "application": {
+                                                                                                "function": {
+                                                                                                  "typeApplication": {
+                                                                                                    "body": {"variable": "hydra.core.lib.optionals.givens"},
+                                                                                                    "type": {"variable": "hydra.core.error.packaging.InvalidModuleError"}}},
+                                                                                                "argument": {
+                                                                                                  "application": {
+                                                                                                    "function": {
+                                                                                                      "application": {
+                                                                                                        "function": {
+                                                                                                          "typeApplication": {
+                                                                                                            "body": {
+                                                                                                              "typeApplication": {
+                                                                                                                "body": {"variable": "hydra.core.lib.lists.map"},
+                                                                                                                "type": {
+                                                                                                                  "pair": {
+                                                                                                                    "first": {"literal": {"integer": "int32"}},
+                                                                                                                    "second": {"pair": {"first": {"variable": "hydra.core.typing.Parameter"}, "second": {"variable": "hydra.core.model.Name"}}}}}}},
+                                                                                                            "type": {"optional": {"variable": "hydra.core.error.packaging.InvalidModuleError"}}}},
+                                                                                                        "argument": {
+                                                                                                          "lambda": {
+                                                                                                            "parameter": "ipb",
+                                                                                                            "domain": {
+                                                                                                              "pair": {
+                                                                                                                "first": {"literal": {"integer": "int32"}},
+                                                                                                                "second": {"pair": {"first": {"variable": "hydra.core.typing.Parameter"}, "second": {"variable": "hydra.core.model.Name"}}}}},
+                                                                                                            "body": {
+                                                                                                              "let": {
+                                                                                                                "bindings": [
+                                                                                                                  {
+                                                                                                                    "name": "pb",
+                                                                                                                    "term": {
+                                                                                                                      "application": {
+                                                                                                                        "function": {
+                                                                                                                          "typeApplication": {
+                                                                                                                            "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.pairs.second"}, "type": {"literal": {"integer": "int32"}}}},
+                                                                                                                            "type": {"pair": {"first": {"variable": "hydra.core.typing.Parameter"}, "second": {"variable": "hydra.core.model.Name"}}}}},
+                                                                                                                        "argument": {"variable": "ipb"}}},
+                                                                                                                    "typeScheme": {
+                                                                                                                      "variables": [],
+                                                                                                                      "body": {"pair": {"first": {"variable": "hydra.core.typing.Parameter"}, "second": {"variable": "hydra.core.model.Name"}}},
+                                                                                                                      "constraints": []}}],
+                                                                                                                "body": {
+                                                                                                                  "let": {
+                                                                                                                    "bindings": [
+                                                                                                                      {
+                                                                                                                        "name": "binder",
+                                                                                                                        "term": {
+                                                                                                                          "application": {
+                                                                                                                            "function": {
+                                                                                                                              "typeApplication": {
+                                                                                                                                "body": {
+                                                                                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.second"}, "type": {"variable": "hydra.core.typing.Parameter"}}},
+                                                                                                                                "type": {"variable": "hydra.core.model.Name"}}},
+                                                                                                                            "argument": {"variable": "pb"}}},
+                                                                                                                        "typeScheme": {"variables": [], "body": {"variable": "hydra.core.model.Name"}, "constraints": []}}],
+                                                                                                                    "body": {
+                                                                                                                      "application": {
+                                                                                                                        "function": {
+                                                                                                                          "application": {
+                                                                                                                            "function": {
+                                                                                                                              "typeApplication": {
+                                                                                                                                "body": {
+                                                                                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.optionals.bind"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                                                                                "type": {"variable": "hydra.core.error.packaging.InvalidModuleError"}}},
+                                                                                                                            "argument": {
+                                                                                                                              "application": {
+                                                                                                                                "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "name"}},
+                                                                                                                                "argument": {
+                                                                                                                                  "application": {
+                                                                                                                                    "function": {
+                                                                                                                                      "typeApplication": {
+                                                                                                                                        "body": {
+                                                                                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.first"}, "type": {"variable": "hydra.core.typing.Parameter"}}},
+                                                                                                                                        "type": {"variable": "hydra.core.model.Name"}}},
+                                                                                                                                    "argument": {"variable": "pb"}}}}}}},
+                                                                                                                        "argument": {
+                                                                                                                          "lambda": {
+                                                                                                                            "parameter": "n",
+                                                                                                                            "domain": {"variable": "hydra.core.model.Name"},
+                                                                                                                            "body": {
+                                                                                                                              "application": {
+                                                                                                                                "function": {
+                                                                                                                                  "application": {
+                                                                                                                                    "function": {
+                                                                                                                                      "application": {
+                                                                                                                                        "function": {
+                                                                                                                                          "typeApplication": {
+                                                                                                                                            "body": {"variable": "hydra.core.lib.logic.ifElse"},
+                                                                                                                                            "type": {"optional": {"variable": "hydra.core.error.packaging.InvalidModuleError"}}}},
+                                                                                                                                        "argument": {
+                                                                                                                                          "application": {
+                                                                                                                                            "function": {
+                                                                                                                                              "application": {
+                                                                                                                                                "function": {"variable": "hydra.core.lib.logic.or"},
+                                                                                                                                                "argument": {
+                                                                                                                                                  "application": {
+                                                                                                                                                    "function": {
+                                                                                                                                                      "application": {
+                                                                                                                                                        "function": {
+                                                                                                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.equality.equal"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                                                                                                        "argument": {"variable": "n"}}},
+                                                                                                                                                    "argument": {"variable": "binder"}}}}},
+                                                                                                                                            "argument": {
+                                                                                                                                              "application": {
+                                                                                                                                                "function": {
+                                                                                                                                                  "application": {
+                                                                                                                                                    "function": {
+                                                                                                                                                      "typeApplication": {"body": {"variable": "hydra.core.lib.equality.equal"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                                                                                                    "argument": {"variable": "n"}}},
+                                                                                                                                                "argument": {
+                                                                                                                                                  "wrap": {
+                                                                                                                                                    "typeName": "hydra.core.model.Name",
+                                                                                                                                                    "body": {
+                                                                                                                                                      "application": {
+                                                                                                                                                        "function": {
+                                                                                                                                                          "application": {"function": {"variable": "hydra.core.lib.strings.concat2"}, "argument": {"literal": {"string": "arg"}}}},
+                                                                                                                                                        "argument": {
+                                                                                                                                                          "application": {
+                                                                                                                                                            "function": {"variable": "hydra.core.lib.literals.printInt32"},
+                                                                                                                                                            "argument": {
+                                                                                                                                                              "application": {
+                                                                                                                                                                "function": {
+                                                                                                                                                                  "typeApplication": {
+                                                                                                                                                                    "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.pairs.first"}, "type": {"literal": {"integer": "int32"}}}},
+                                                                                                                                                                    "type": {"pair": {"first": {"variable": "hydra.core.typing.Parameter"}, "second": {"variable": "hydra.core.model.Name"}}}}},
+                                                                                                                                                                "argument": {"variable": "ipb"}}}}}}}}}}}}}}},
+                                                                                                                                    "argument": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "hydra.core.error.packaging.InvalidModuleError"}}}}},
+                                                                                                                                "argument": {
+                                                                                                                                  "optional": {
+                                                                                                                                    "inject": {
+                                                                                                                                      "typeName": "hydra.core.error.packaging.InvalidModuleError",
+                                                                                                                                      "field": {
+                                                                                                                                        "name": "parameterNameMismatch",
+                                                                                                                                        "term": {
+                                                                                                                                          "record": {
+                                                                                                                                            "typeName": "hydra.core.error.packaging.ParameterNameMismatchError",
+                                                                                                                                            "fields": [
+                                                                                                                                              {"name": "moduleName", "term": {"variable": "ns"}},
+                                                                                                                                              {
+                                                                                                                                                "name": "name",
+                                                                                                                                                "term": {
+                                                                                                                                                  "application": {
+                                                                                                                                                    "function": {"project": {"typeName": "hydra.core.packaging.TermDefinition", "fieldName": "name"}},
+                                                                                                                                                    "argument": {"variable": "td"}}}},
+                                                                                                                                              {
+                                                                                                                                                "name": "position",
+                                                                                                                                                "term": {
+                                                                                                                                                  "application": {
+                                                                                                                                                    "function": {
+                                                                                                                                                      "typeApplication": {
+                                                                                                                                                        "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.pairs.first"}, "type": {"literal": {"integer": "int32"}}}},
+                                                                                                                                                        "type": {"pair": {"first": {"variable": "hydra.core.typing.Parameter"}, "second": {"variable": "hydra.core.model.Name"}}}}},
+                                                                                                                                                    "argument": {"variable": "ipb"}}}},
+                                                                                                                                              {"name": "signatureName", "term": {"variable": "n"}},
+                                                                                                                                              {"name": "binderName", "term": {"variable": "binder"}}]}}}}}}}}}}}}}}}}}}}},
+                                                                                                    "argument": {"variable": "positions"}}}}},
+                                                                                            "typeScheme": {"variables": [], "body": {"list": {"variable": "hydra.core.error.packaging.InvalidModuleError"}}, "constraints": []}}],
+                                                                                        "body": {
+                                                                                          "application": {
+                                                                                            "function": {
+                                                                                              "typeApplication": {
+                                                                                                "body": {"variable": "hydra.core.lib.lists.head"},
+                                                                                                "type": {"variable": "hydra.core.error.packaging.InvalidModuleError"}}},
+                                                                                            "argument": {"variable": "mismatches"}}}}}}}}}}}}}}}}]}},
+                                                        "argument": {"variable": "def"}}}}},
+                                                "argument": {
+                                                  "lambda": {"parameter": "_", "domain": {"variable": "hydra.core.error.packaging.InvalidModuleError"}, "body": {"variable": "acc"}}}}}}}}}}},
+                                "argument": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "hydra.core.error.packaging.InvalidModuleError"}}}}},
+                            "argument": {
+                              "application": {
+                                "function": {"project": {"typeName": "hydra.core.packaging.Module", "fieldName": "definitions"}},
+                                "argument": {"variable": "mod"}}}}}}}}}}},
+            "annotation": {
+              "map": [
+                {
+                  "key": {"variable": "description"},
+                  "value": {
+                    "literal": {
+                      "string": "Check that each named parameter in a term definition's signature matches the name bound by the corresponding lambda"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.core.validate.packaging.checkPrimitiveParameterNames",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [{"name": "arg0", "type": {"variable": "hydra.core.packaging.Module"}, "isLazy": false}],
+          "result": {"type": {"optional": {"variable": "hydra.core.error.packaging.InvalidModuleError"}}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "mod",
+                "domain": {"variable": "hydra.core.packaging.Module"},
+                "body": {
+                  "let": {
+                    "bindings": [
+                      {
+                        "name": "ns",
+                        "term": {
+                          "application": {
+                            "function": {"project": {"typeName": "hydra.core.packaging.Module", "fieldName": "name"}},
+                            "argument": {"variable": "mod"}}},
+                        "typeScheme": {"variables": [], "body": {"variable": "hydra.core.packaging.ModuleName"}, "constraints": []}}],
+                    "body": {
+                      "application": {
+                        "function": {
+                          "application": {
+                            "function": {
+                              "application": {
+                                "function": {
+                                  "typeApplication": {
+                                    "body": {
+                                      "typeApplication": {
+                                        "body": {"variable": "hydra.core.lib.lists.foldl"},
+                                        "type": {"optional": {"variable": "hydra.core.error.packaging.InvalidModuleError"}}}},
+                                    "type": {"variable": "hydra.core.packaging.Definition"}}},
+                                "argument": {
+                                  "lambda": {
+                                    "parameter": "acc",
+                                    "domain": {"optional": {"variable": "hydra.core.error.packaging.InvalidModuleError"}},
+                                    "body": {
+                                      "lambda": {
+                                        "parameter": "def",
+                                        "domain": {"variable": "hydra.core.packaging.Definition"},
+                                        "body": {
+                                          "application": {
+                                            "function": {
+                                              "application": {
+                                                "function": {
+                                                  "application": {
+                                                    "function": {
+                                                      "typeApplication": {
+                                                        "body": {
+                                                          "typeApplication": {
+                                                            "body": {"variable": "hydra.core.lib.optionals.match"},
+                                                            "type": {"variable": "hydra.core.error.packaging.InvalidModuleError"}}},
+                                                        "type": {"optional": {"variable": "hydra.core.error.packaging.InvalidModuleError"}}}},
+                                                    "argument": {"variable": "acc"}}},
+                                                "argument": {
+                                                  "application": {
+                                                    "function": {
+                                                      "cases": {
+                                                        "typeName": "hydra.core.packaging.Definition",
+                                                        "default": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "hydra.core.error.packaging.InvalidModuleError"}}},
+                                                        "cases": [
+                                                          {
+                                                            "name": "primitive",
+                                                            "handler": {
+                                                              "lambda": {
+                                                                "parameter": "pd",
+                                                                "domain": {"variable": "hydra.core.packaging.PrimitiveDefinition"},
+                                                                "body": {
+                                                                  "let": {
+                                                                    "bindings": [
+                                                                      {
+                                                                        "name": "params",
+                                                                        "term": {
+                                                                          "application": {
+                                                                            "function": {"project": {"typeName": "hydra.core.typing.TermSignature", "fieldName": "parameters"}},
+                                                                            "argument": {
+                                                                              "application": {
+                                                                                "function": {"project": {"typeName": "hydra.core.packaging.PrimitiveDefinition", "fieldName": "signature"}},
+                                                                                "argument": {"variable": "pd"}}}}},
+                                                                        "typeScheme": {"variables": [], "body": {"list": {"variable": "hydra.core.typing.Parameter"}}, "constraints": []}}],
+                                                                    "body": {
+                                                                      "let": {
+                                                                        "bindings": [
+                                                                          {
+                                                                            "name": "unnamed",
+                                                                            "term": {
+                                                                              "application": {
+                                                                                "function": {
+                                                                                  "application": {
+                                                                                    "function": {
+                                                                                      "typeApplication": {
+                                                                                        "body": {"variable": "hydra.core.lib.lists.filter"},
+                                                                                        "type": {"pair": {"first": {"literal": {"integer": "int32"}}, "second": {"variable": "hydra.core.typing.Parameter"}}}}},
+                                                                                    "argument": {
+                                                                                      "lambda": {
+                                                                                        "parameter": "ip",
+                                                                                        "domain": {"pair": {"first": {"literal": {"integer": "int32"}}, "second": {"variable": "hydra.core.typing.Parameter"}}},
+                                                                                        "body": {
+                                                                                          "application": {
+                                                                                            "function": {
+                                                                                              "typeApplication": {"body": {"variable": "hydra.core.lib.optionals.isNone"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                                            "argument": {
+                                                                                              "application": {
+                                                                                                "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "name"}},
+                                                                                                "argument": {
+                                                                                                  "application": {
+                                                                                                    "function": {
+                                                                                                      "typeApplication": {
+                                                                                                        "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.pairs.second"}, "type": {"literal": {"integer": "int32"}}}},
+                                                                                                        "type": {"variable": "hydra.core.typing.Parameter"}}},
+                                                                                                    "argument": {"variable": "ip"}}}}}}}}}}},
+                                                                                "argument": {
+                                                                                  "application": {
+                                                                                    "function": {
+                                                                                      "application": {
+                                                                                        "function": {
+                                                                                          "typeApplication": {
+                                                                                            "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.zip"}, "type": {"literal": {"integer": "int32"}}}},
+                                                                                            "type": {"variable": "hydra.core.typing.Parameter"}}},
+                                                                                        "argument": {
+                                                                                          "application": {
+                                                                                            "function": {
+                                                                                              "application": {"function": {"variable": "hydra.core.lib.math.range"}, "argument": {"literal": {"integer": {"int32": 0}}}}},
+                                                                                            "argument": {
+                                                                                              "application": {
+                                                                                                "function": {
+                                                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.lists.length"}, "type": {"variable": "hydra.core.typing.Parameter"}}},
+                                                                                                "argument": {"variable": "params"}}}}}}},
+                                                                                    "argument": {"variable": "params"}}}}},
+                                                                            "typeScheme": {
+                                                                              "variables": [],
+                                                                              "body": {"list": {"pair": {"first": {"literal": {"integer": "int32"}}, "second": {"variable": "hydra.core.typing.Parameter"}}}},
+                                                                              "constraints": []}}],
+                                                                        "body": {
+                                                                          "application": {
+                                                                            "function": {
+                                                                              "application": {
+                                                                                "function": {
+                                                                                  "typeApplication": {
+                                                                                    "body": {
+                                                                                      "typeApplication": {
+                                                                                        "body": {"variable": "hydra.core.lib.optionals.map"},
+                                                                                        "type": {"pair": {"first": {"literal": {"integer": "int32"}}, "second": {"variable": "hydra.core.typing.Parameter"}}}}},
+                                                                                    "type": {"variable": "hydra.core.error.packaging.InvalidModuleError"}}},
+                                                                                "argument": {
+                                                                                  "lambda": {
+                                                                                    "parameter": "ip",
+                                                                                    "domain": {"pair": {"first": {"literal": {"integer": "int32"}}, "second": {"variable": "hydra.core.typing.Parameter"}}},
+                                                                                    "body": {
+                                                                                      "inject": {
+                                                                                        "typeName": "hydra.core.error.packaging.InvalidModuleError",
+                                                                                        "field": {
+                                                                                          "name": "unnamedPrimitiveParameter",
+                                                                                          "term": {
+                                                                                            "record": {
+                                                                                              "typeName": "hydra.core.error.packaging.UnnamedPrimitiveParameterError",
+                                                                                              "fields": [
+                                                                                                {"name": "moduleName", "term": {"variable": "ns"}},
+                                                                                                {
+                                                                                                  "name": "name",
+                                                                                                  "term": {
+                                                                                                    "application": {
+                                                                                                      "function": {"project": {"typeName": "hydra.core.packaging.PrimitiveDefinition", "fieldName": "name"}},
+                                                                                                      "argument": {"variable": "pd"}}}},
+                                                                                                {
+                                                                                                  "name": "position",
+                                                                                                  "term": {
+                                                                                                    "application": {
+                                                                                                      "function": {
+                                                                                                        "typeApplication": {
+                                                                                                          "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.pairs.first"}, "type": {"literal": {"integer": "int32"}}}},
+                                                                                                          "type": {"variable": "hydra.core.typing.Parameter"}}},
+                                                                                                      "argument": {"variable": "ip"}}}}]}}}}}}}}},
+                                                                            "argument": {
+                                                                              "application": {
+                                                                                "function": {
+                                                                                  "typeApplication": {
+                                                                                    "body": {"variable": "hydra.core.lib.lists.head"},
+                                                                                    "type": {"pair": {"first": {"literal": {"integer": "int32"}}, "second": {"variable": "hydra.core.typing.Parameter"}}}}},
+                                                                                "argument": {"variable": "unnamed"}}}}}}}}}}}}]}},
+                                                    "argument": {"variable": "def"}}}}},
+                                            "argument": {
+                                              "lambda": {"parameter": "_", "domain": {"variable": "hydra.core.error.packaging.InvalidModuleError"}, "body": {"variable": "acc"}}}}}}}}}}},
+                            "argument": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "hydra.core.error.packaging.InvalidModuleError"}}}}},
+                        "argument": {
+                          "application": {
+                            "function": {"project": {"typeName": "hydra.core.packaging.Module", "fieldName": "definitions"}},
+                            "argument": {"variable": "mod"}}}}}}}}},
+            "annotation": {
+              "map": [
+                {
+                  "key": {"variable": "description"},
+                  "value": {"literal": {"string": "Check that every primitive definition's signature names all of its parameters"}}}]}}}}},
+    {
+      "term": {
         "name": "hydra.core.validate.packaging.checkUndeclaredDependencies",
         "signature": {
           "typeParameters": [],
@@ -3498,6 +4071,10 @@
                             {
                               "wrap": {
                                 "typeName": "hydra.core.model.Name",
+                                "body": {"literal": {"string": "hydra.core.error.packaging.InvalidModuleError.unnamedPrimitiveParameter"}}}},
+                            {
+                              "wrap": {
+                                "typeName": "hydra.core.model.Name",
                                 "body": {"literal": {"string": "hydra.core.error.packaging.InvalidPackageError.conflictingModuleName"}}}},
                             {
                               "wrap": {
@@ -3513,7 +4090,16 @@
                                 "body": {"literal": {"string": "hydra.core.error.packaging.InvalidPackageError.nestedModuleName"}}}}]}}}},
                   {
                     "name": "warningRules",
-                    "term": {"typeApplication": {"body": {"variable": "hydra.core.lib.sets.empty"}, "type": {"variable": "hydra.core.model.Name"}}}},
+                    "term": {
+                      "application": {
+                        "function": {
+                          "typeApplication": {"body": {"variable": "hydra.core.lib.sets.fromList"}, "type": {"variable": "hydra.core.model.Name"}}},
+                        "argument": {
+                          "list": [
+                            {
+                              "wrap": {
+                                "typeName": "hydra.core.model.Name",
+                                "body": {"literal": {"string": "hydra.core.error.packaging.InvalidModuleError.parameterNameMismatch"}}}}]}}}},
                   {"name": "maxErrors", "term": {"literal": {"integer": {"int32": 1}}}},
                   {"name": "maxWarnings", "term": {"literal": {"integer": {"int32": 20}}}}]}},
             "annotation": {
@@ -3522,7 +4108,7 @@
                   "key": {"variable": "description"},
                   "value": {
                     "literal": {
-                      "string": "The default validation profile for module/package validation. Every kernel-shipped check classified as an error; no warnings; maxErrors=1, maxWarnings=20."}}}]}}}}},
+                      "string": "The default validation profile for module/package validation. Every kernel-shipped check classified as an error, except the warning-only rules in kernelPackagingWarningRuleNames; maxErrors=1, maxWarnings=20."}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.validate.packaging.kernelModule",
@@ -3668,6 +4254,10 @@
                             {
                               "wrap": {
                                 "typeName": "hydra.core.model.Name",
+                                "body": {"literal": {"string": "hydra.core.error.packaging.InvalidModuleError.unnamedPrimitiveParameter"}}}},
+                            {
+                              "wrap": {
+                                "typeName": "hydra.core.model.Name",
                                 "body": {"literal": {"string": "hydra.core.error.packaging.InvalidPackageError.conflictingModuleName"}}}},
                             {
                               "wrap": {
@@ -3700,7 +4290,11 @@
                             {
                               "wrap": {
                                 "typeName": "hydra.core.model.Name",
-                                "body": {"literal": {"string": "hydra.core.error.packaging.InvalidModuleError.invalidDefinitionName"}}}}]}}}},
+                                "body": {"literal": {"string": "hydra.core.error.packaging.InvalidModuleError.invalidDefinitionName"}}}},
+                            {
+                              "wrap": {
+                                "typeName": "hydra.core.model.Name",
+                                "body": {"literal": {"string": "hydra.core.error.packaging.InvalidModuleError.parameterNameMismatch"}}}}]}}}},
                   {"name": "maxErrors", "term": {"literal": {"integer": {"int32": 1}}}},
                   {"name": "maxWarnings", "term": {"literal": {"integer": {"int32": 10000}}}}]}},
             "annotation": {
@@ -4338,6 +4932,132 @@
                                                         "type": {"variable": "hydra.core.error.packaging.InvalidModuleError"}}}}}}},
                                             "argument": {
                                               "application": {"function": {"variable": "hydra.core.validate.packaging.checkModuleNameConvention"}, "argument": {"variable": "mod"}}}}}}},
+                                    "argument": {
+                                      "typeApplication": {
+                                        "body": {"optional": null},
+                                        "type": {
+                                          "pair": {
+                                            "first": {"variable": "hydra.core.model.Name"},
+                                            "second": {"variable": "hydra.core.error.packaging.InvalidModuleError"}}}}}}},
+                                {
+                                  "application": {
+                                    "function": {
+                                      "application": {
+                                        "function": {
+                                          "application": {
+                                            "function": {
+                                              "typeApplication": {
+                                                "body": {"variable": "hydra.core.lib.logic.ifElse"},
+                                                "type": {
+                                                  "optional": {
+                                                    "pair": {
+                                                      "first": {"variable": "hydra.core.model.Name"},
+                                                      "second": {"variable": "hydra.core.error.packaging.InvalidModuleError"}}}}}},
+                                            "argument": {
+                                              "application": {
+                                                "function": {
+                                                  "application": {"function": {"variable": "hydra.core.validate.packaging.enabledPackaging"}, "argument": {"variable": "p"}}},
+                                                "argument": {
+                                                  "wrap": {
+                                                    "typeName": "hydra.core.model.Name",
+                                                    "body": {"literal": {"string": "hydra.core.error.packaging.InvalidModuleError.unnamedPrimitiveParameter"}}}}}}}},
+                                        "argument": {
+                                          "application": {
+                                            "function": {
+                                              "application": {
+                                                "function": {
+                                                  "typeApplication": {
+                                                    "body": {
+                                                      "typeApplication": {
+                                                        "body": {"variable": "hydra.core.lib.optionals.map"},
+                                                        "type": {"variable": "hydra.core.error.packaging.InvalidModuleError"}}},
+                                                    "type": {
+                                                      "pair": {
+                                                        "first": {"variable": "hydra.core.model.Name"},
+                                                        "second": {"variable": "hydra.core.error.packaging.InvalidModuleError"}}}}},
+                                                "argument": {
+                                                  "lambda": {
+                                                    "parameter": "f",
+                                                    "domain": {"variable": "hydra.core.error.packaging.InvalidModuleError"},
+                                                    "body": {
+                                                      "typeApplication": {
+                                                        "body": {
+                                                          "typeApplication": {
+                                                            "body": {
+                                                              "pair": {
+                                                                "first": {
+                                                                  "wrap": {
+                                                                    "typeName": "hydra.core.model.Name",
+                                                                    "body": {"literal": {"string": "hydra.core.error.packaging.InvalidModuleError.unnamedPrimitiveParameter"}}}},
+                                                                "second": {"variable": "f"}}},
+                                                            "type": {"variable": "hydra.core.model.Name"}}},
+                                                        "type": {"variable": "hydra.core.error.packaging.InvalidModuleError"}}}}}}},
+                                            "argument": {
+                                              "application": {
+                                                "function": {"variable": "hydra.core.validate.packaging.checkPrimitiveParameterNames"},
+                                                "argument": {"variable": "mod"}}}}}}},
+                                    "argument": {
+                                      "typeApplication": {
+                                        "body": {"optional": null},
+                                        "type": {
+                                          "pair": {
+                                            "first": {"variable": "hydra.core.model.Name"},
+                                            "second": {"variable": "hydra.core.error.packaging.InvalidModuleError"}}}}}}},
+                                {
+                                  "application": {
+                                    "function": {
+                                      "application": {
+                                        "function": {
+                                          "application": {
+                                            "function": {
+                                              "typeApplication": {
+                                                "body": {"variable": "hydra.core.lib.logic.ifElse"},
+                                                "type": {
+                                                  "optional": {
+                                                    "pair": {
+                                                      "first": {"variable": "hydra.core.model.Name"},
+                                                      "second": {"variable": "hydra.core.error.packaging.InvalidModuleError"}}}}}},
+                                            "argument": {
+                                              "application": {
+                                                "function": {
+                                                  "application": {"function": {"variable": "hydra.core.validate.packaging.enabledPackaging"}, "argument": {"variable": "p"}}},
+                                                "argument": {
+                                                  "wrap": {
+                                                    "typeName": "hydra.core.model.Name",
+                                                    "body": {"literal": {"string": "hydra.core.error.packaging.InvalidModuleError.parameterNameMismatch"}}}}}}}},
+                                        "argument": {
+                                          "application": {
+                                            "function": {
+                                              "application": {
+                                                "function": {
+                                                  "typeApplication": {
+                                                    "body": {
+                                                      "typeApplication": {
+                                                        "body": {"variable": "hydra.core.lib.optionals.map"},
+                                                        "type": {"variable": "hydra.core.error.packaging.InvalidModuleError"}}},
+                                                    "type": {
+                                                      "pair": {
+                                                        "first": {"variable": "hydra.core.model.Name"},
+                                                        "second": {"variable": "hydra.core.error.packaging.InvalidModuleError"}}}}},
+                                                "argument": {
+                                                  "lambda": {
+                                                    "parameter": "f",
+                                                    "domain": {"variable": "hydra.core.error.packaging.InvalidModuleError"},
+                                                    "body": {
+                                                      "typeApplication": {
+                                                        "body": {
+                                                          "typeApplication": {
+                                                            "body": {
+                                                              "pair": {
+                                                                "first": {
+                                                                  "wrap": {
+                                                                    "typeName": "hydra.core.model.Name",
+                                                                    "body": {"literal": {"string": "hydra.core.error.packaging.InvalidModuleError.parameterNameMismatch"}}}},
+                                                                "second": {"variable": "f"}}},
+                                                            "type": {"variable": "hydra.core.model.Name"}}},
+                                                        "type": {"variable": "hydra.core.error.packaging.InvalidModuleError"}}}}}}},
+                                            "argument": {
+                                              "application": {"function": {"variable": "hydra.core.validate.packaging.checkParameterNameMismatch"}, "argument": {"variable": "mod"}}}}}}},
                                     "argument": {
                                       "typeApplication": {
                                         "body": {"optional": null},

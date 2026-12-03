@@ -6552,7 +6552,9 @@
                                                                     "record": {
                                                                       "typeName": "hydra.core.typing.Parameter",
                                                                       "fields": [
-                                                                        {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "p"}}}}},
+                                                                        {
+                                                                          "name": "name",
+                                                                          "term": {"optional": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "p"}}}}}},
                                                                         {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                                                                         {
                                                                           "name": "type",
@@ -6562,12 +6564,20 @@
                                                                               "field": {
                                                                                 "name": "literal",
                                                                                 "term": {"inject": {"typeName": "hydra.core.model.LiteralType", "field": {"name": "boolean", "term": "unit"}}}}}}},
-                                                                        {"name": "isLazy", "term": {"literal": {"boolean": false}}}]}},
+                                                                        {"name": "isLazy", "term": {"literal": {"boolean": false}}},
+                                                                        {
+                                                                          "name": "annotations",
+                                                                          "term": {
+                                                                            "typeApplication": {
+                                                                              "body": {"optional": null},
+                                                                              "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}},
                                                                   {
                                                                     "record": {
                                                                       "typeName": "hydra.core.typing.Parameter",
                                                                       "fields": [
-                                                                        {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "t"}}}}},
+                                                                        {
+                                                                          "name": "name",
+                                                                          "term": {"optional": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "t"}}}}}},
                                                                         {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                                                                         {
                                                                           "name": "type",
@@ -6575,12 +6585,20 @@
                                                                             "inject": {
                                                                               "typeName": "hydra.core.model.Type",
                                                                               "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "x"}}}}}}}},
-                                                                        {"name": "isLazy", "term": {"literal": {"boolean": true}}}]}},
+                                                                        {"name": "isLazy", "term": {"literal": {"boolean": true}}},
+                                                                        {
+                                                                          "name": "annotations",
+                                                                          "term": {
+                                                                            "typeApplication": {
+                                                                              "body": {"optional": null},
+                                                                              "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}},
                                                                   {
                                                                     "record": {
                                                                       "typeName": "hydra.core.typing.Parameter",
                                                                       "fields": [
-                                                                        {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "f"}}}}},
+                                                                        {
+                                                                          "name": "name",
+                                                                          "term": {"optional": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "f"}}}}}},
                                                                         {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                                                                         {
                                                                           "name": "type",
@@ -6588,7 +6606,13 @@
                                                                             "inject": {
                                                                               "typeName": "hydra.core.model.Type",
                                                                               "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "x"}}}}}}}},
-                                                                        {"name": "isLazy", "term": {"literal": {"boolean": true}}}]}}]}},
+                                                                        {"name": "isLazy", "term": {"literal": {"boolean": true}}},
+                                                                        {
+                                                                          "name": "annotations",
+                                                                          "term": {
+                                                                            "typeApplication": {
+                                                                              "body": {"optional": null},
+                                                                              "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}}]}},
                                                             {
                                                               "name": "result",
                                                               "term": {
@@ -6601,7 +6625,13 @@
                                                                       "term": {
                                                                         "inject": {
                                                                           "typeName": "hydra.core.model.Type",
-                                                                          "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "x"}}}}}}}}]}}}]}}}}}}},
+                                                                          "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "x"}}}}}}}},
+                                                                    {
+                                                                      "name": "annotations",
+                                                                      "term": {
+                                                                        "typeApplication": {
+                                                                          "body": {"optional": null},
+                                                                          "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}}}]}}}}}}},
                                             {
                                               "name": "expected",
                                               "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "∀x. boolean → lazy x → lazy x → x"}}}}}]}}}}}},
@@ -6681,7 +6711,9 @@
                                                                             "record": {
                                                                               "typeName": "hydra.core.typing.Parameter",
                                                                               "fields": [
-                                                                                {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "p"}}}}},
+                                                                                {
+                                                                                  "name": "name",
+                                                                                  "term": {"optional": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "p"}}}}}},
                                                                                 {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                                                                                 {
                                                                                   "name": "type",
@@ -6691,12 +6723,20 @@
                                                                                       "field": {
                                                                                         "name": "literal",
                                                                                         "term": {"inject": {"typeName": "hydra.core.model.LiteralType", "field": {"name": "boolean", "term": "unit"}}}}}}},
-                                                                                {"name": "isLazy", "term": {"literal": {"boolean": false}}}]}},
+                                                                                {"name": "isLazy", "term": {"literal": {"boolean": false}}},
+                                                                                {
+                                                                                  "name": "annotations",
+                                                                                  "term": {
+                                                                                    "typeApplication": {
+                                                                                      "body": {"optional": null},
+                                                                                      "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}},
                                                                           {
                                                                             "record": {
                                                                               "typeName": "hydra.core.typing.Parameter",
                                                                               "fields": [
-                                                                                {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "t"}}}}},
+                                                                                {
+                                                                                  "name": "name",
+                                                                                  "term": {"optional": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "t"}}}}}},
                                                                                 {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                                                                                 {
                                                                                   "name": "type",
@@ -6704,12 +6744,20 @@
                                                                                     "inject": {
                                                                                       "typeName": "hydra.core.model.Type",
                                                                                       "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "x"}}}}}}}},
-                                                                                {"name": "isLazy", "term": {"literal": {"boolean": true}}}]}},
+                                                                                {"name": "isLazy", "term": {"literal": {"boolean": true}}},
+                                                                                {
+                                                                                  "name": "annotations",
+                                                                                  "term": {
+                                                                                    "typeApplication": {
+                                                                                      "body": {"optional": null},
+                                                                                      "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}},
                                                                           {
                                                                             "record": {
                                                                               "typeName": "hydra.core.typing.Parameter",
                                                                               "fields": [
-                                                                                {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "f"}}}}},
+                                                                                {
+                                                                                  "name": "name",
+                                                                                  "term": {"optional": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "f"}}}}}},
                                                                                 {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                                                                                 {
                                                                                   "name": "type",
@@ -6717,7 +6765,13 @@
                                                                                     "inject": {
                                                                                       "typeName": "hydra.core.model.Type",
                                                                                       "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "x"}}}}}}}},
-                                                                                {"name": "isLazy", "term": {"literal": {"boolean": true}}}]}}]}},
+                                                                                {"name": "isLazy", "term": {"literal": {"boolean": true}}},
+                                                                                {
+                                                                                  "name": "annotations",
+                                                                                  "term": {
+                                                                                    "typeApplication": {
+                                                                                      "body": {"optional": null},
+                                                                                      "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}}]}},
                                                                     {
                                                                       "name": "result",
                                                                       "term": {
@@ -6730,7 +6784,13 @@
                                                                               "term": {
                                                                                 "inject": {
                                                                                   "typeName": "hydra.core.model.Type",
-                                                                                  "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "x"}}}}}}}}]}}}]}}}}}}}}}}},
+                                                                                  "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "x"}}}}}}}},
+                                                                            {
+                                                                              "name": "annotations",
+                                                                              "term": {
+                                                                                "typeApplication": {
+                                                                                  "body": {"optional": null},
+                                                                                  "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}}}]}}}}}}}}}}},
                                             {
                                               "name": "expected",
                                               "term": {
@@ -6764,7 +6824,9 @@
                                                                     "record": {
                                                                       "typeName": "hydra.core.typing.Parameter",
                                                                       "fields": [
-                                                                        {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "p"}}}}},
+                                                                        {
+                                                                          "name": "name",
+                                                                          "term": {"optional": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "p"}}}}}},
                                                                         {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                                                                         {
                                                                           "name": "type",
@@ -6774,12 +6836,20 @@
                                                                               "field": {
                                                                                 "name": "literal",
                                                                                 "term": {"inject": {"typeName": "hydra.core.model.LiteralType", "field": {"name": "boolean", "term": "unit"}}}}}}},
-                                                                        {"name": "isLazy", "term": {"literal": {"boolean": false}}}]}},
+                                                                        {"name": "isLazy", "term": {"literal": {"boolean": false}}},
+                                                                        {
+                                                                          "name": "annotations",
+                                                                          "term": {
+                                                                            "typeApplication": {
+                                                                              "body": {"optional": null},
+                                                                              "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}},
                                                                   {
                                                                     "record": {
                                                                       "typeName": "hydra.core.typing.Parameter",
                                                                       "fields": [
-                                                                        {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "t"}}}}},
+                                                                        {
+                                                                          "name": "name",
+                                                                          "term": {"optional": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "t"}}}}}},
                                                                         {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                                                                         {
                                                                           "name": "type",
@@ -6787,12 +6857,20 @@
                                                                             "inject": {
                                                                               "typeName": "hydra.core.model.Type",
                                                                               "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "x"}}}}}}}},
-                                                                        {"name": "isLazy", "term": {"literal": {"boolean": true}}}]}},
+                                                                        {"name": "isLazy", "term": {"literal": {"boolean": true}}},
+                                                                        {
+                                                                          "name": "annotations",
+                                                                          "term": {
+                                                                            "typeApplication": {
+                                                                              "body": {"optional": null},
+                                                                              "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}},
                                                                   {
                                                                     "record": {
                                                                       "typeName": "hydra.core.typing.Parameter",
                                                                       "fields": [
-                                                                        {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "f"}}}}},
+                                                                        {
+                                                                          "name": "name",
+                                                                          "term": {"optional": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "f"}}}}}},
                                                                         {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                                                                         {
                                                                           "name": "type",
@@ -6800,7 +6878,13 @@
                                                                             "inject": {
                                                                               "typeName": "hydra.core.model.Type",
                                                                               "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "x"}}}}}}}},
-                                                                        {"name": "isLazy", "term": {"literal": {"boolean": true}}}]}}]}},
+                                                                        {"name": "isLazy", "term": {"literal": {"boolean": true}}},
+                                                                        {
+                                                                          "name": "annotations",
+                                                                          "term": {
+                                                                            "typeApplication": {
+                                                                              "body": {"optional": null},
+                                                                              "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}}]}},
                                                             {
                                                               "name": "result",
                                                               "term": {
@@ -6813,7 +6897,13 @@
                                                                       "term": {
                                                                         "inject": {
                                                                           "typeName": "hydra.core.model.Type",
-                                                                          "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "x"}}}}}}}}]}}}]}}}}}}}]}}}}}},
+                                                                          "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "x"}}}}}}}},
+                                                                    {
+                                                                      "name": "annotations",
+                                                                      "term": {
+                                                                        "typeApplication": {
+                                                                          "body": {"optional": null},
+                                                                          "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}}}]}}}}}}}]}}}}}},
                               {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                               {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
                               {
@@ -6876,7 +6966,9 @@
                                                                     "record": {
                                                                       "typeName": "hydra.core.typing.Parameter",
                                                                       "fields": [
-                                                                        {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "def"}}}}},
+                                                                        {
+                                                                          "name": "name",
+                                                                          "term": {"optional": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "def"}}}}}},
                                                                         {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                                                                         {
                                                                           "name": "type",
@@ -6884,12 +6976,20 @@
                                                                             "inject": {
                                                                               "typeName": "hydra.core.model.Type",
                                                                               "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "v"}}}}}}}},
-                                                                        {"name": "isLazy", "term": {"literal": {"boolean": true}}}]}},
+                                                                        {"name": "isLazy", "term": {"literal": {"boolean": true}}},
+                                                                        {
+                                                                          "name": "annotations",
+                                                                          "term": {
+                                                                            "typeApplication": {
+                                                                              "body": {"optional": null},
+                                                                              "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}},
                                                                   {
                                                                     "record": {
                                                                       "typeName": "hydra.core.typing.Parameter",
                                                                       "fields": [
-                                                                        {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "key"}}}}},
+                                                                        {
+                                                                          "name": "name",
+                                                                          "term": {"optional": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "key"}}}}}},
                                                                         {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                                                                         {
                                                                           "name": "type",
@@ -6897,12 +6997,20 @@
                                                                             "inject": {
                                                                               "typeName": "hydra.core.model.Type",
                                                                               "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "k"}}}}}}}},
-                                                                        {"name": "isLazy", "term": {"literal": {"boolean": false}}}]}},
+                                                                        {"name": "isLazy", "term": {"literal": {"boolean": false}}},
+                                                                        {
+                                                                          "name": "annotations",
+                                                                          "term": {
+                                                                            "typeApplication": {
+                                                                              "body": {"optional": null},
+                                                                              "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}},
                                                                   {
                                                                     "record": {
                                                                       "typeName": "hydra.core.typing.Parameter",
                                                                       "fields": [
-                                                                        {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "m"}}}}},
+                                                                        {
+                                                                          "name": "name",
+                                                                          "term": {"optional": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "m"}}}}}},
                                                                         {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                                                                         {
                                                                           "name": "type",
@@ -6944,7 +7052,13 @@
                                                                                           "inject": {
                                                                                             "typeName": "hydra.core.model.Type",
                                                                                             "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "v"}}}}}}}}]}}}}}},
-                                                                        {"name": "isLazy", "term": {"literal": {"boolean": false}}}]}}]}},
+                                                                        {"name": "isLazy", "term": {"literal": {"boolean": false}}},
+                                                                        {
+                                                                          "name": "annotations",
+                                                                          "term": {
+                                                                            "typeApplication": {
+                                                                              "body": {"optional": null},
+                                                                              "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}}]}},
                                                             {
                                                               "name": "result",
                                                               "term": {
@@ -6957,7 +7071,13 @@
                                                                       "term": {
                                                                         "inject": {
                                                                           "typeName": "hydra.core.model.Type",
-                                                                          "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "v"}}}}}}}}]}}}]}}}}}}},
+                                                                          "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "v"}}}}}}}},
+                                                                    {
+                                                                      "name": "annotations",
+                                                                      "term": {
+                                                                        "typeApplication": {
+                                                                          "body": {"optional": null},
+                                                                          "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}}}]}}}}}}},
                                             {
                                               "name": "expected",
                                               "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "∀k, v. lazy v → k → Map k v → v"}}}}}]}}}}}},
@@ -7045,7 +7165,9 @@
                                                                             "record": {
                                                                               "typeName": "hydra.core.typing.Parameter",
                                                                               "fields": [
-                                                                                {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "def"}}}}},
+                                                                                {
+                                                                                  "name": "name",
+                                                                                  "term": {"optional": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "def"}}}}}},
                                                                                 {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                                                                                 {
                                                                                   "name": "type",
@@ -7053,12 +7175,20 @@
                                                                                     "inject": {
                                                                                       "typeName": "hydra.core.model.Type",
                                                                                       "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "v"}}}}}}}},
-                                                                                {"name": "isLazy", "term": {"literal": {"boolean": true}}}]}},
+                                                                                {"name": "isLazy", "term": {"literal": {"boolean": true}}},
+                                                                                {
+                                                                                  "name": "annotations",
+                                                                                  "term": {
+                                                                                    "typeApplication": {
+                                                                                      "body": {"optional": null},
+                                                                                      "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}},
                                                                           {
                                                                             "record": {
                                                                               "typeName": "hydra.core.typing.Parameter",
                                                                               "fields": [
-                                                                                {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "key"}}}}},
+                                                                                {
+                                                                                  "name": "name",
+                                                                                  "term": {"optional": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "key"}}}}}},
                                                                                 {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                                                                                 {
                                                                                   "name": "type",
@@ -7066,12 +7196,20 @@
                                                                                     "inject": {
                                                                                       "typeName": "hydra.core.model.Type",
                                                                                       "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "k"}}}}}}}},
-                                                                                {"name": "isLazy", "term": {"literal": {"boolean": false}}}]}},
+                                                                                {"name": "isLazy", "term": {"literal": {"boolean": false}}},
+                                                                                {
+                                                                                  "name": "annotations",
+                                                                                  "term": {
+                                                                                    "typeApplication": {
+                                                                                      "body": {"optional": null},
+                                                                                      "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}},
                                                                           {
                                                                             "record": {
                                                                               "typeName": "hydra.core.typing.Parameter",
                                                                               "fields": [
-                                                                                {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "m"}}}}},
+                                                                                {
+                                                                                  "name": "name",
+                                                                                  "term": {"optional": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "m"}}}}}},
                                                                                 {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                                                                                 {
                                                                                   "name": "type",
@@ -7113,7 +7251,13 @@
                                                                                                   "inject": {
                                                                                                     "typeName": "hydra.core.model.Type",
                                                                                                     "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "v"}}}}}}}}]}}}}}},
-                                                                                {"name": "isLazy", "term": {"literal": {"boolean": false}}}]}}]}},
+                                                                                {"name": "isLazy", "term": {"literal": {"boolean": false}}},
+                                                                                {
+                                                                                  "name": "annotations",
+                                                                                  "term": {
+                                                                                    "typeApplication": {
+                                                                                      "body": {"optional": null},
+                                                                                      "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}}]}},
                                                                     {
                                                                       "name": "result",
                                                                       "term": {
@@ -7126,7 +7270,13 @@
                                                                               "term": {
                                                                                 "inject": {
                                                                                   "typeName": "hydra.core.model.Type",
-                                                                                  "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "v"}}}}}}}}]}}}]}}}}}}}}}}},
+                                                                                  "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "v"}}}}}}}},
+                                                                            {
+                                                                              "name": "annotations",
+                                                                              "term": {
+                                                                                "typeApplication": {
+                                                                                  "body": {"optional": null},
+                                                                                  "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}}}]}}}}}}}}}}},
                                             {
                                               "name": "expected",
                                               "term": {
@@ -7168,7 +7318,9 @@
                                                                     "record": {
                                                                       "typeName": "hydra.core.typing.Parameter",
                                                                       "fields": [
-                                                                        {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "def"}}}}},
+                                                                        {
+                                                                          "name": "name",
+                                                                          "term": {"optional": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "def"}}}}}},
                                                                         {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                                                                         {
                                                                           "name": "type",
@@ -7176,12 +7328,20 @@
                                                                             "inject": {
                                                                               "typeName": "hydra.core.model.Type",
                                                                               "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "v"}}}}}}}},
-                                                                        {"name": "isLazy", "term": {"literal": {"boolean": true}}}]}},
+                                                                        {"name": "isLazy", "term": {"literal": {"boolean": true}}},
+                                                                        {
+                                                                          "name": "annotations",
+                                                                          "term": {
+                                                                            "typeApplication": {
+                                                                              "body": {"optional": null},
+                                                                              "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}},
                                                                   {
                                                                     "record": {
                                                                       "typeName": "hydra.core.typing.Parameter",
                                                                       "fields": [
-                                                                        {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "key"}}}}},
+                                                                        {
+                                                                          "name": "name",
+                                                                          "term": {"optional": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "key"}}}}}},
                                                                         {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                                                                         {
                                                                           "name": "type",
@@ -7189,12 +7349,20 @@
                                                                             "inject": {
                                                                               "typeName": "hydra.core.model.Type",
                                                                               "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "k"}}}}}}}},
-                                                                        {"name": "isLazy", "term": {"literal": {"boolean": false}}}]}},
+                                                                        {"name": "isLazy", "term": {"literal": {"boolean": false}}},
+                                                                        {
+                                                                          "name": "annotations",
+                                                                          "term": {
+                                                                            "typeApplication": {
+                                                                              "body": {"optional": null},
+                                                                              "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}},
                                                                   {
                                                                     "record": {
                                                                       "typeName": "hydra.core.typing.Parameter",
                                                                       "fields": [
-                                                                        {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "m"}}}}},
+                                                                        {
+                                                                          "name": "name",
+                                                                          "term": {"optional": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "m"}}}}}},
                                                                         {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                                                                         {
                                                                           "name": "type",
@@ -7236,7 +7404,13 @@
                                                                                           "inject": {
                                                                                             "typeName": "hydra.core.model.Type",
                                                                                             "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "v"}}}}}}}}]}}}}}},
-                                                                        {"name": "isLazy", "term": {"literal": {"boolean": false}}}]}}]}},
+                                                                        {"name": "isLazy", "term": {"literal": {"boolean": false}}},
+                                                                        {
+                                                                          "name": "annotations",
+                                                                          "term": {
+                                                                            "typeApplication": {
+                                                                              "body": {"optional": null},
+                                                                              "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}}]}},
                                                             {
                                                               "name": "result",
                                                               "term": {
@@ -7249,7 +7423,13 @@
                                                                       "term": {
                                                                         "inject": {
                                                                           "typeName": "hydra.core.model.Type",
-                                                                          "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "v"}}}}}}}}]}}}]}}}}}}}]}}}}}},
+                                                                          "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "v"}}}}}}}},
+                                                                    {
+                                                                      "name": "annotations",
+                                                                      "term": {
+                                                                        "typeApplication": {
+                                                                          "body": {"optional": null},
+                                                                          "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}}}]}}}}}}}]}}}}}},
                               {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                               {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
                               {
@@ -7312,7 +7492,9 @@
                                                                     "record": {
                                                                       "typeName": "hydra.core.typing.Parameter",
                                                                       "fields": [
-                                                                        {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "m"}}}}},
+                                                                        {
+                                                                          "name": "name",
+                                                                          "term": {"optional": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "m"}}}}}},
                                                                         {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                                                                         {
                                                                           "name": "type",
@@ -7325,12 +7507,20 @@
                                                                                   "inject": {
                                                                                     "typeName": "hydra.core.model.Type",
                                                                                     "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "x"}}}}}}}}}}},
-                                                                        {"name": "isLazy", "term": {"literal": {"boolean": false}}}]}},
+                                                                        {"name": "isLazy", "term": {"literal": {"boolean": false}}},
+                                                                        {
+                                                                          "name": "annotations",
+                                                                          "term": {
+                                                                            "typeApplication": {
+                                                                              "body": {"optional": null},
+                                                                              "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}},
                                                                   {
                                                                     "record": {
                                                                       "typeName": "hydra.core.typing.Parameter",
                                                                       "fields": [
-                                                                        {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "def"}}}}},
+                                                                        {
+                                                                          "name": "name",
+                                                                          "term": {"optional": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "def"}}}}}},
                                                                         {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                                                                         {
                                                                           "name": "type",
@@ -7338,12 +7528,20 @@
                                                                             "inject": {
                                                                               "typeName": "hydra.core.model.Type",
                                                                               "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "y"}}}}}}}},
-                                                                        {"name": "isLazy", "term": {"literal": {"boolean": true}}}]}},
+                                                                        {"name": "isLazy", "term": {"literal": {"boolean": true}}},
+                                                                        {
+                                                                          "name": "annotations",
+                                                                          "term": {
+                                                                            "typeApplication": {
+                                                                              "body": {"optional": null},
+                                                                              "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}},
                                                                   {
                                                                     "record": {
                                                                       "typeName": "hydra.core.typing.Parameter",
                                                                       "fields": [
-                                                                        {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "f"}}}}},
+                                                                        {
+                                                                          "name": "name",
+                                                                          "term": {"optional": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "f"}}}}}},
                                                                         {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                                                                         {
                                                                           "name": "type",
@@ -7368,7 +7566,13 @@
                                                                                           "inject": {
                                                                                             "typeName": "hydra.core.model.Type",
                                                                                             "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "y"}}}}}}}}]}}}}}},
-                                                                        {"name": "isLazy", "term": {"literal": {"boolean": false}}}]}}]}},
+                                                                        {"name": "isLazy", "term": {"literal": {"boolean": false}}},
+                                                                        {
+                                                                          "name": "annotations",
+                                                                          "term": {
+                                                                            "typeApplication": {
+                                                                              "body": {"optional": null},
+                                                                              "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}}]}},
                                                             {
                                                               "name": "result",
                                                               "term": {
@@ -7381,7 +7585,13 @@
                                                                       "term": {
                                                                         "inject": {
                                                                           "typeName": "hydra.core.model.Type",
-                                                                          "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "y"}}}}}}}}]}}}]}}}}}}},
+                                                                          "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "y"}}}}}}}},
+                                                                    {
+                                                                      "name": "annotations",
+                                                                      "term": {
+                                                                        "typeApplication": {
+                                                                          "body": {"optional": null},
+                                                                          "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}}}]}}}}}}},
                                             {
                                               "name": "expected",
                                               "term": {
@@ -7470,7 +7680,9 @@
                                                                             "record": {
                                                                               "typeName": "hydra.core.typing.Parameter",
                                                                               "fields": [
-                                                                                {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "m"}}}}},
+                                                                                {
+                                                                                  "name": "name",
+                                                                                  "term": {"optional": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "m"}}}}}},
                                                                                 {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                                                                                 {
                                                                                   "name": "type",
@@ -7483,12 +7695,20 @@
                                                                                           "inject": {
                                                                                             "typeName": "hydra.core.model.Type",
                                                                                             "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "x"}}}}}}}}}}},
-                                                                                {"name": "isLazy", "term": {"literal": {"boolean": false}}}]}},
+                                                                                {"name": "isLazy", "term": {"literal": {"boolean": false}}},
+                                                                                {
+                                                                                  "name": "annotations",
+                                                                                  "term": {
+                                                                                    "typeApplication": {
+                                                                                      "body": {"optional": null},
+                                                                                      "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}},
                                                                           {
                                                                             "record": {
                                                                               "typeName": "hydra.core.typing.Parameter",
                                                                               "fields": [
-                                                                                {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "def"}}}}},
+                                                                                {
+                                                                                  "name": "name",
+                                                                                  "term": {"optional": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "def"}}}}}},
                                                                                 {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                                                                                 {
                                                                                   "name": "type",
@@ -7496,12 +7716,20 @@
                                                                                     "inject": {
                                                                                       "typeName": "hydra.core.model.Type",
                                                                                       "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "y"}}}}}}}},
-                                                                                {"name": "isLazy", "term": {"literal": {"boolean": true}}}]}},
+                                                                                {"name": "isLazy", "term": {"literal": {"boolean": true}}},
+                                                                                {
+                                                                                  "name": "annotations",
+                                                                                  "term": {
+                                                                                    "typeApplication": {
+                                                                                      "body": {"optional": null},
+                                                                                      "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}},
                                                                           {
                                                                             "record": {
                                                                               "typeName": "hydra.core.typing.Parameter",
                                                                               "fields": [
-                                                                                {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "f"}}}}},
+                                                                                {
+                                                                                  "name": "name",
+                                                                                  "term": {"optional": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "f"}}}}}},
                                                                                 {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                                                                                 {
                                                                                   "name": "type",
@@ -7526,7 +7754,13 @@
                                                                                                   "inject": {
                                                                                                     "typeName": "hydra.core.model.Type",
                                                                                                     "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "y"}}}}}}}}]}}}}}},
-                                                                                {"name": "isLazy", "term": {"literal": {"boolean": false}}}]}}]}},
+                                                                                {"name": "isLazy", "term": {"literal": {"boolean": false}}},
+                                                                                {
+                                                                                  "name": "annotations",
+                                                                                  "term": {
+                                                                                    "typeApplication": {
+                                                                                      "body": {"optional": null},
+                                                                                      "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}}]}},
                                                                     {
                                                                       "name": "result",
                                                                       "term": {
@@ -7539,7 +7773,13 @@
                                                                               "term": {
                                                                                 "inject": {
                                                                                   "typeName": "hydra.core.model.Type",
-                                                                                  "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "y"}}}}}}}}]}}}]}}}}}}}}}}},
+                                                                                  "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "y"}}}}}}}},
+                                                                            {
+                                                                              "name": "annotations",
+                                                                              "term": {
+                                                                                "typeApplication": {
+                                                                                  "body": {"optional": null},
+                                                                                  "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}}}]}}}}}}}}}}},
                                             {
                                               "name": "expected",
                                               "term": {
@@ -7581,7 +7821,9 @@
                                                                     "record": {
                                                                       "typeName": "hydra.core.typing.Parameter",
                                                                       "fields": [
-                                                                        {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "m"}}}}},
+                                                                        {
+                                                                          "name": "name",
+                                                                          "term": {"optional": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "m"}}}}}},
                                                                         {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                                                                         {
                                                                           "name": "type",
@@ -7594,12 +7836,20 @@
                                                                                   "inject": {
                                                                                     "typeName": "hydra.core.model.Type",
                                                                                     "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "x"}}}}}}}}}}},
-                                                                        {"name": "isLazy", "term": {"literal": {"boolean": false}}}]}},
+                                                                        {"name": "isLazy", "term": {"literal": {"boolean": false}}},
+                                                                        {
+                                                                          "name": "annotations",
+                                                                          "term": {
+                                                                            "typeApplication": {
+                                                                              "body": {"optional": null},
+                                                                              "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}},
                                                                   {
                                                                     "record": {
                                                                       "typeName": "hydra.core.typing.Parameter",
                                                                       "fields": [
-                                                                        {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "def"}}}}},
+                                                                        {
+                                                                          "name": "name",
+                                                                          "term": {"optional": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "def"}}}}}},
                                                                         {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                                                                         {
                                                                           "name": "type",
@@ -7607,12 +7857,20 @@
                                                                             "inject": {
                                                                               "typeName": "hydra.core.model.Type",
                                                                               "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "y"}}}}}}}},
-                                                                        {"name": "isLazy", "term": {"literal": {"boolean": true}}}]}},
+                                                                        {"name": "isLazy", "term": {"literal": {"boolean": true}}},
+                                                                        {
+                                                                          "name": "annotations",
+                                                                          "term": {
+                                                                            "typeApplication": {
+                                                                              "body": {"optional": null},
+                                                                              "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}},
                                                                   {
                                                                     "record": {
                                                                       "typeName": "hydra.core.typing.Parameter",
                                                                       "fields": [
-                                                                        {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "f"}}}}},
+                                                                        {
+                                                                          "name": "name",
+                                                                          "term": {"optional": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "f"}}}}}},
                                                                         {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                                                                         {
                                                                           "name": "type",
@@ -7637,7 +7895,13 @@
                                                                                           "inject": {
                                                                                             "typeName": "hydra.core.model.Type",
                                                                                             "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "y"}}}}}}}}]}}}}}},
-                                                                        {"name": "isLazy", "term": {"literal": {"boolean": false}}}]}}]}},
+                                                                        {"name": "isLazy", "term": {"literal": {"boolean": false}}},
+                                                                        {
+                                                                          "name": "annotations",
+                                                                          "term": {
+                                                                            "typeApplication": {
+                                                                              "body": {"optional": null},
+                                                                              "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}}]}},
                                                             {
                                                               "name": "result",
                                                               "term": {
@@ -7650,7 +7914,13 @@
                                                                       "term": {
                                                                         "inject": {
                                                                           "typeName": "hydra.core.model.Type",
-                                                                          "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "y"}}}}}}}}]}}}]}}}}}}}]}}}}}},
+                                                                          "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "y"}}}}}}}},
+                                                                    {
+                                                                      "name": "annotations",
+                                                                      "term": {
+                                                                        "typeApplication": {
+                                                                          "body": {"optional": null},
+                                                                          "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}}}]}}}}}}}]}}}}}},
                               {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                               {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
                               {
@@ -7705,7 +7975,9 @@
                                                                     "record": {
                                                                       "typeName": "hydra.core.typing.Parameter",
                                                                       "fields": [
-                                                                        {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "p"}}}}},
+                                                                        {
+                                                                          "name": "name",
+                                                                          "term": {"optional": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "p"}}}}}},
                                                                         {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                                                                         {
                                                                           "name": "type",
@@ -7715,12 +7987,20 @@
                                                                               "field": {
                                                                                 "name": "literal",
                                                                                 "term": {"inject": {"typeName": "hydra.core.model.LiteralType", "field": {"name": "boolean", "term": "unit"}}}}}}},
-                                                                        {"name": "isLazy", "term": {"literal": {"boolean": false}}}]}},
+                                                                        {"name": "isLazy", "term": {"literal": {"boolean": false}}},
+                                                                        {
+                                                                          "name": "annotations",
+                                                                          "term": {
+                                                                            "typeApplication": {
+                                                                              "body": {"optional": null},
+                                                                              "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}},
                                                                   {
                                                                     "record": {
                                                                       "typeName": "hydra.core.typing.Parameter",
                                                                       "fields": [
-                                                                        {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "q"}}}}},
+                                                                        {
+                                                                          "name": "name",
+                                                                          "term": {"optional": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "q"}}}}}},
                                                                         {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                                                                         {
                                                                           "name": "type",
@@ -7728,7 +8008,13 @@
                                                                             "inject": {
                                                                               "typeName": "hydra.core.model.Type",
                                                                               "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "x"}}}}}}}},
-                                                                        {"name": "isLazy", "term": {"literal": {"boolean": false}}}]}}]}},
+                                                                        {"name": "isLazy", "term": {"literal": {"boolean": false}}},
+                                                                        {
+                                                                          "name": "annotations",
+                                                                          "term": {
+                                                                            "typeApplication": {
+                                                                              "body": {"optional": null},
+                                                                              "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}}]}},
                                                             {
                                                               "name": "result",
                                                               "term": {
@@ -7741,7 +8027,13 @@
                                                                       "term": {
                                                                         "inject": {
                                                                           "typeName": "hydra.core.model.Type",
-                                                                          "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "x"}}}}}}}}]}}}]}}}}}}},
+                                                                          "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "x"}}}}}}}},
+                                                                    {
+                                                                      "name": "annotations",
+                                                                      "term": {
+                                                                        "typeApplication": {
+                                                                          "body": {"optional": null},
+                                                                          "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}}}]}}}}}}},
                                             {
                                               "name": "expected",
                                               "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "∀x. boolean → x → x"}}}}}]}}}}}},
@@ -7821,7 +8113,9 @@
                                                                             "record": {
                                                                               "typeName": "hydra.core.typing.Parameter",
                                                                               "fields": [
-                                                                                {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "p"}}}}},
+                                                                                {
+                                                                                  "name": "name",
+                                                                                  "term": {"optional": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "p"}}}}}},
                                                                                 {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                                                                                 {
                                                                                   "name": "type",
@@ -7831,12 +8125,20 @@
                                                                                       "field": {
                                                                                         "name": "literal",
                                                                                         "term": {"inject": {"typeName": "hydra.core.model.LiteralType", "field": {"name": "boolean", "term": "unit"}}}}}}},
-                                                                                {"name": "isLazy", "term": {"literal": {"boolean": false}}}]}},
+                                                                                {"name": "isLazy", "term": {"literal": {"boolean": false}}},
+                                                                                {
+                                                                                  "name": "annotations",
+                                                                                  "term": {
+                                                                                    "typeApplication": {
+                                                                                      "body": {"optional": null},
+                                                                                      "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}},
                                                                           {
                                                                             "record": {
                                                                               "typeName": "hydra.core.typing.Parameter",
                                                                               "fields": [
-                                                                                {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "q"}}}}},
+                                                                                {
+                                                                                  "name": "name",
+                                                                                  "term": {"optional": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "q"}}}}}},
                                                                                 {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                                                                                 {
                                                                                   "name": "type",
@@ -7844,7 +8146,13 @@
                                                                                     "inject": {
                                                                                       "typeName": "hydra.core.model.Type",
                                                                                       "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "x"}}}}}}}},
-                                                                                {"name": "isLazy", "term": {"literal": {"boolean": false}}}]}}]}},
+                                                                                {"name": "isLazy", "term": {"literal": {"boolean": false}}},
+                                                                                {
+                                                                                  "name": "annotations",
+                                                                                  "term": {
+                                                                                    "typeApplication": {
+                                                                                      "body": {"optional": null},
+                                                                                      "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}}]}},
                                                                     {
                                                                       "name": "result",
                                                                       "term": {
@@ -7857,7 +8165,13 @@
                                                                               "term": {
                                                                                 "inject": {
                                                                                   "typeName": "hydra.core.model.Type",
-                                                                                  "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "x"}}}}}}}}]}}}]}}}}}}}}}}},
+                                                                                  "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "x"}}}}}}}},
+                                                                            {
+                                                                              "name": "annotations",
+                                                                              "term": {
+                                                                                "typeApplication": {
+                                                                                  "body": {"optional": null},
+                                                                                  "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}}}]}}}}}}}}}}},
                                             {
                                               "name": "expected",
                                               "term": {
@@ -7891,7 +8205,9 @@
                                                                     "record": {
                                                                       "typeName": "hydra.core.typing.Parameter",
                                                                       "fields": [
-                                                                        {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "p"}}}}},
+                                                                        {
+                                                                          "name": "name",
+                                                                          "term": {"optional": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "p"}}}}}},
                                                                         {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                                                                         {
                                                                           "name": "type",
@@ -7901,12 +8217,20 @@
                                                                               "field": {
                                                                                 "name": "literal",
                                                                                 "term": {"inject": {"typeName": "hydra.core.model.LiteralType", "field": {"name": "boolean", "term": "unit"}}}}}}},
-                                                                        {"name": "isLazy", "term": {"literal": {"boolean": false}}}]}},
+                                                                        {"name": "isLazy", "term": {"literal": {"boolean": false}}},
+                                                                        {
+                                                                          "name": "annotations",
+                                                                          "term": {
+                                                                            "typeApplication": {
+                                                                              "body": {"optional": null},
+                                                                              "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}},
                                                                   {
                                                                     "record": {
                                                                       "typeName": "hydra.core.typing.Parameter",
                                                                       "fields": [
-                                                                        {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "q"}}}}},
+                                                                        {
+                                                                          "name": "name",
+                                                                          "term": {"optional": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "q"}}}}}},
                                                                         {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                                                                         {
                                                                           "name": "type",
@@ -7914,7 +8238,13 @@
                                                                             "inject": {
                                                                               "typeName": "hydra.core.model.Type",
                                                                               "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "x"}}}}}}}},
-                                                                        {"name": "isLazy", "term": {"literal": {"boolean": false}}}]}}]}},
+                                                                        {"name": "isLazy", "term": {"literal": {"boolean": false}}},
+                                                                        {
+                                                                          "name": "annotations",
+                                                                          "term": {
+                                                                            "typeApplication": {
+                                                                              "body": {"optional": null},
+                                                                              "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}}]}},
                                                             {
                                                               "name": "result",
                                                               "term": {
@@ -7927,7 +8257,13 @@
                                                                       "term": {
                                                                         "inject": {
                                                                           "typeName": "hydra.core.model.Type",
-                                                                          "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "x"}}}}}}}}]}}}]}}}}}}}]}}}}}},
+                                                                          "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "x"}}}}}}}},
+                                                                    {
+                                                                      "name": "annotations",
+                                                                      "term": {
+                                                                        "typeApplication": {
+                                                                          "body": {"optional": null},
+                                                                          "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}}}]}}}}}}}]}}}}}},
                               {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                               {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
                               {
@@ -27139,7 +27475,7 @@
                           "record": {
                             "typeName": "hydra.core.testing.TestCaseWithMetadata",
                             "fields": [
-                              {"name": "name", "term": {"literal": {"string": "D3: partial naming gives unnamed parameters positional names"}}},
+                              {"name": "name", "term": {"literal": {"string": "D3: partial naming leaves the other parameters unnamed"}}},
                               {
                                 "name": "case",
                                 "term": {
@@ -27210,7 +27546,7 @@
                                                       "argument": {
                                                         "application": {
                                                           "function": {"variable": "hydra.core.parse.packaging.parseModule"},
-                                                          "argument": {"literal": {"string": "module test.prims\n\nprimitive add (x: int32, arg1: int32) : int32"}}}}}}}}}]}}}}}},
+                                                          "argument": {"literal": {"string": "module test.prims\n\nprimitive add : (x: int32) → int32 → int32"}}}}}}}}}]}}}}}},
                               {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                               {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
                               {
@@ -27373,7 +27709,7 @@
                                                       "argument": {
                                                         "application": {
                                                           "function": {"variable": "hydra.core.parse.packaging.parseModule"},
-                                                          "argument": {"literal": {"string": "module test.prims\n\nprimitive pick ∀x. (arg0: boolean, t: lazy x, f: lazy x) : x"}}}}}}}}}]}}}}}},
+                                                          "argument": {"literal": {"string": "module test.prims\n\nprimitive pick : ∀x. boolean → (t: lazy x) → (f: lazy x) → x"}}}}}}}}}]}}}}}},
                               {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                               {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
                               {

@@ -12297,7 +12297,13 @@
                                                                                                                                 "body": {
                                                                                                                                   "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.second"}, "type": {"list": {"variable": "hydra.core.typing.Parameter"}}}},
                                                                                                                                 "type": {"variable": "hydra.core.model.Type"}}},
-                                                                                                                            "argument": {"variable": "pr"}}}}]}}}]}}}}}},
+                                                                                                                            "argument": {"variable": "pr"}}}},
+                                                                                                                      {
+                                                                                                                        "name": "annotations",
+                                                                                                                        "term": {
+                                                                                                                          "typeApplication": {
+                                                                                                                            "body": {"optional": null},
+                                                                                                                            "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}}}]}}}}}},
                                                                                                 "argument": {
                                                                                                   "application": {
                                                                                                     "function": {
@@ -12378,7 +12384,7 @@
                                                                                                                                                       "record": {
                                                                                                                                                         "typeName": "hydra.core.typing.Parameter",
                                                                                                                                                         "fields": [
-                                                                                                                                                          {"name": "name", "term": {"variable": "pname"}},
+                                                                                                                                                          {"name": "name", "term": {"optional": {"variable": "pname"}}},
                                                                                                                                                           {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                                                                                                                                                           {
                                                                                                                                                             "name": "type",
@@ -12397,7 +12403,13 @@
                                                                                                                                                                   "typeApplication": {
                                                                                                                                                                     "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.pairs.first"}, "type": {"literal": "boolean"}}},
                                                                                                                                                                     "type": {"variable": "hydra.core.model.Type"}}},
-                                                                                                                                                                "argument": {"variable": "lt"}}}}]}}}}}},
+                                                                                                                                                                "argument": {"variable": "lt"}}}},
+                                                                                                                                                          {
+                                                                                                                                                            "name": "annotations",
+                                                                                                                                                            "term": {
+                                                                                                                                                              "typeApplication": {
+                                                                                                                                                                "body": {"optional": null},
+                                                                                                                                                                "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}}}}}},
                                                                                                                                             "argument": {
                                                                                                                                               "application": {
                                                                                                                                                 "function": {
@@ -12764,7 +12776,13 @@
                                                                                             "body": {
                                                                                               "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.second"}, "type": {"list": {"variable": "hydra.core.typing.Parameter"}}}},
                                                                                             "type": {"variable": "hydra.core.model.Type"}}},
-                                                                                        "argument": {"variable": "pr"}}}}]}}}]}}}}}},
+                                                                                        "argument": {"variable": "pr"}}}},
+                                                                                  {
+                                                                                    "name": "annotations",
+                                                                                    "term": {
+                                                                                      "typeApplication": {
+                                                                                        "body": {"optional": null},
+                                                                                        "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}}}]}}}}}},
                                                             "argument": {
                                                               "application": {
                                                                 "function": {
@@ -12845,7 +12863,7 @@
                                                                                                                   "record": {
                                                                                                                     "typeName": "hydra.core.typing.Parameter",
                                                                                                                     "fields": [
-                                                                                                                      {"name": "name", "term": {"variable": "pname"}},
+                                                                                                                      {"name": "name", "term": {"optional": {"variable": "pname"}}},
                                                                                                                       {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                                                                                                                       {
                                                                                                                         "name": "type",
@@ -12864,7 +12882,13 @@
                                                                                                                               "typeApplication": {
                                                                                                                                 "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.pairs.first"}, "type": {"literal": "boolean"}}},
                                                                                                                                 "type": {"variable": "hydra.core.model.Type"}}},
-                                                                                                                            "argument": {"variable": "lt"}}}}]}}}}}},
+                                                                                                                            "argument": {"variable": "lt"}}}},
+                                                                                                                      {
+                                                                                                                        "name": "annotations",
+                                                                                                                        "term": {
+                                                                                                                          "typeApplication": {
+                                                                                                                            "body": {"optional": null},
+                                                                                                                            "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}}}}}},
                                                                                                         "argument": {
                                                                                                           "application": {
                                                                                                             "function": {
@@ -13457,7 +13481,13 @@
                                                                                                                                 "body": {
                                                                                                                                   "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.second"}, "type": {"list": {"variable": "hydra.core.typing.Parameter"}}}},
                                                                                                                                 "type": {"variable": "hydra.core.model.Type"}}},
-                                                                                                                            "argument": {"variable": "pr"}}}}]}}}]}}}}}},
+                                                                                                                            "argument": {"variable": "pr"}}}},
+                                                                                                                      {
+                                                                                                                        "name": "annotations",
+                                                                                                                        "term": {
+                                                                                                                          "typeApplication": {
+                                                                                                                            "body": {"optional": null},
+                                                                                                                            "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}}}]}}}}}},
                                                                                                 "argument": {
                                                                                                   "application": {
                                                                                                     "function": {
@@ -13998,181 +14028,103 @@
                                                                                                                                         "first": {
                                                                                                                                           "application": {
                                                                                                                                             "function": {
-                                                                                                                                              "typeApplication": {"body": {"variable": "hydra.core.lib.lists.reverse"}, "type": {"variable": "hydra.core.typing.Parameter"}}},
-                                                                                                                                            "argument": {
                                                                                                                                               "application": {
                                                                                                                                                 "function": {
                                                                                                                                                   "typeApplication": {
                                                                                                                                                     "body": {
-                                                                                                                                                      "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.first"}, "type": {"list": {"variable": "hydra.core.typing.Parameter"}}}},
-                                                                                                                                                    "type": {"literal": {"integer": "int32"}}}},
+                                                                                                                                                      "typeApplication": {
+                                                                                                                                                        "body": {"variable": "hydra.core.lib.lists.map"},
+                                                                                                                                                        "type": {
+                                                                                                                                                          "pair": {
+                                                                                                                                                            "first": {"optional": {"variable": "hydra.core.model.Name"}},
+                                                                                                                                                            "second": {"pair": {"first": {"literal": "boolean"}, "second": {"variable": "hydra.core.model.Type"}}}}}}},
+                                                                                                                                                    "type": {"variable": "hydra.core.typing.Parameter"}}},
+                                                                                                                                                "argument": {
+                                                                                                                                                  "lambda": {
+                                                                                                                                                    "parameter": "pos",
+                                                                                                                                                    "domain": {
+                                                                                                                                                      "pair": {
+                                                                                                                                                        "first": {"optional": {"variable": "hydra.core.model.Name"}},
+                                                                                                                                                        "second": {"pair": {"first": {"literal": "boolean"}, "second": {"variable": "hydra.core.model.Type"}}}}},
+                                                                                                                                                    "body": {
+                                                                                                                                                      "record": {
+                                                                                                                                                        "typeName": "hydra.core.typing.Parameter",
+                                                                                                                                                        "fields": [
+                                                                                                                                                          {
+                                                                                                                                                            "name": "name",
+                                                                                                                                                            "term": {
+                                                                                                                                                              "application": {
+                                                                                                                                                                "function": {
+                                                                                                                                                                  "typeApplication": {
+                                                                                                                                                                    "body": {
+                                                                                                                                                                      "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.first"}, "type": {"optional": {"variable": "hydra.core.model.Name"}}}},
+                                                                                                                                                                    "type": {"pair": {"first": {"literal": "boolean"}, "second": {"variable": "hydra.core.model.Type"}}}}},
+                                                                                                                                                                "argument": {"variable": "pos"}}}},
+                                                                                                                                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                                                                                                                                          {
+                                                                                                                                                            "name": "type",
+                                                                                                                                                            "term": {
+                                                                                                                                                              "application": {
+                                                                                                                                                                "function": {
+                                                                                                                                                                  "typeApplication": {
+                                                                                                                                                                    "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.pairs.second"}, "type": {"literal": "boolean"}}},
+                                                                                                                                                                    "type": {"variable": "hydra.core.model.Type"}}},
+                                                                                                                                                                "argument": {
+                                                                                                                                                                  "application": {
+                                                                                                                                                                    "function": {
+                                                                                                                                                                      "typeApplication": {
+                                                                                                                                                                        "body": {
+                                                                                                                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.second"}, "type": {"optional": {"variable": "hydra.core.model.Name"}}}},
+                                                                                                                                                                        "type": {"pair": {"first": {"literal": "boolean"}, "second": {"variable": "hydra.core.model.Type"}}}}},
+                                                                                                                                                                    "argument": {"variable": "pos"}}}}}},
+                                                                                                                                                          {
+                                                                                                                                                            "name": "isLazy",
+                                                                                                                                                            "term": {
+                                                                                                                                                              "application": {
+                                                                                                                                                                "function": {
+                                                                                                                                                                  "typeApplication": {
+                                                                                                                                                                    "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.pairs.first"}, "type": {"literal": "boolean"}}},
+                                                                                                                                                                    "type": {"variable": "hydra.core.model.Type"}}},
+                                                                                                                                                                "argument": {
+                                                                                                                                                                  "application": {
+                                                                                                                                                                    "function": {
+                                                                                                                                                                      "typeApplication": {
+                                                                                                                                                                        "body": {
+                                                                                                                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.second"}, "type": {"optional": {"variable": "hydra.core.model.Name"}}}},
+                                                                                                                                                                        "type": {"pair": {"first": {"literal": "boolean"}, "second": {"variable": "hydra.core.model.Type"}}}}},
+                                                                                                                                                                    "argument": {"variable": "pos"}}}}}},
+                                                                                                                                                          {
+                                                                                                                                                            "name": "annotations",
+                                                                                                                                                            "term": {
+                                                                                                                                                              "typeApplication": {
+                                                                                                                                                                "body": {"optional": null},
+                                                                                                                                                                "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}}}}}},
+                                                                                                                                            "argument": {
+                                                                                                                                              "application": {
+                                                                                                                                                "function": {
+                                                                                                                                                  "typeApplication": {
+                                                                                                                                                    "body": {"variable": "hydra.core.lib.lists.reverse"},
+                                                                                                                                                    "type": {
+                                                                                                                                                      "pair": {
+                                                                                                                                                        "first": {"optional": {"variable": "hydra.core.model.Name"}},
+                                                                                                                                                        "second": {"pair": {"first": {"literal": "boolean"}, "second": {"variable": "hydra.core.model.Type"}}}}}}},
                                                                                                                                                 "argument": {
                                                                                                                                                   "application": {
                                                                                                                                                     "function": {
-                                                                                                                                                      "application": {
-                                                                                                                                                        "function": {
-                                                                                                                                                          "application": {
-                                                                                                                                                            "function": {
-                                                                                                                                                              "typeApplication": {
-                                                                                                                                                                "body": {
-                                                                                                                                                                  "typeApplication": {
-                                                                                                                                                                    "body": {"variable": "hydra.core.lib.lists.foldl"},
-                                                                                                                                                                    "type": {"pair": {"first": {"list": {"variable": "hydra.core.typing.Parameter"}}, "second": {"literal": {"integer": "int32"}}}}}},
-                                                                                                                                                                "type": {
-                                                                                                                                                                  "pair": {
-                                                                                                                                                                    "first": {"optional": {"variable": "hydra.core.model.Name"}},
-                                                                                                                                                                    "second": {"pair": {"first": {"literal": "boolean"}, "second": {"variable": "hydra.core.model.Type"}}}}}}},
-                                                                                                                                                            "argument": {
-                                                                                                                                                              "lambda": {
-                                                                                                                                                                "parameter": "acc",
-                                                                                                                                                                "domain": {"pair": {"first": {"list": {"variable": "hydra.core.typing.Parameter"}}, "second": {"literal": {"integer": "int32"}}}},
-                                                                                                                                                                "body": {
-                                                                                                                                                                  "lambda": {
-                                                                                                                                                                    "parameter": "pos",
-                                                                                                                                                                    "domain": {
-                                                                                                                                                                      "pair": {
-                                                                                                                                                                        "first": {"optional": {"variable": "hydra.core.model.Name"}},
-                                                                                                                                                                        "second": {"pair": {"first": {"literal": "boolean"}, "second": {"variable": "hydra.core.model.Type"}}}}},
-                                                                                                                                                                    "body": {
-                                                                                                                                                                      "let": {
-                                                                                                                                                                        "bindings": [
-                                                                                                                                                                          {
-                                                                                                                                                                            "name": "i",
-                                                                                                                                                                            "term": {
-                                                                                                                                                                              "application": {
-                                                                                                                                                                                "function": {
-                                                                                                                                                                                  "typeApplication": {
-                                                                                                                                                                                    "body": {
-                                                                                                                                                                                      "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.second"}, "type": {"list": {"variable": "hydra.core.typing.Parameter"}}}},
-                                                                                                                                                                                    "type": {"literal": {"integer": "int32"}}}},
-                                                                                                                                                                                "argument": {"variable": "acc"}}},
-                                                                                                                                                                            "typeScheme": {"variables": [], "body": {"literal": {"integer": "int32"}}, "constraints": []}}],
-                                                                                                                                                                        "body": {
-                                                                                                                                                                          "typeApplication": {
-                                                                                                                                                                            "body": {
-                                                                                                                                                                              "typeApplication": {
-                                                                                                                                                                                "body": {
-                                                                                                                                                                                  "pair": {
-                                                                                                                                                                                    "first": {
-                                                                                                                                                                                      "application": {
-                                                                                                                                                                                        "function": {
-                                                                                                                                                                                          "application": {
-                                                                                                                                                                                            "function": {
-                                                                                                                                                                                              "typeApplication": {"body": {"variable": "hydra.core.lib.lists.cons"}, "type": {"variable": "hydra.core.typing.Parameter"}}},
-                                                                                                                                                                                            "argument": {
-                                                                                                                                                                                              "record": {
-                                                                                                                                                                                                "typeName": "hydra.core.typing.Parameter",
-                                                                                                                                                                                                "fields": [
-                                                                                                                                                                                                  {
-                                                                                                                                                                                                    "name": "name",
-                                                                                                                                                                                                    "term": {
-                                                                                                                                                                                                      "application": {
-                                                                                                                                                                                                        "function": {
-                                                                                                                                                                                                          "application": {
-                                                                                                                                                                                                            "function": {
-                                                                                                                                                                                                              "typeApplication": {"body": {"variable": "hydra.core.lib.optionals.withDefault"}, "type": {"variable": "hydra.core.model.Name"}}},
-                                                                                                                                                                                                            "argument": {
-                                                                                                                                                                                                              "wrap": {
-                                                                                                                                                                                                                "typeName": "hydra.core.model.Name",
-                                                                                                                                                                                                                "body": {
-                                                                                                                                                                                                                  "application": {
-                                                                                                                                                                                                                    "function": {
-                                                                                                                                                                                                                      "application": {"function": {"variable": "hydra.core.lib.strings.concat2"}, "argument": {"literal": {"string": "arg"}}}},
-                                                                                                                                                                                                                    "argument": {"application": {"function": {"variable": "hydra.core.lib.literals.printInt32"}, "argument": {"variable": "i"}}}}}}}}},
-                                                                                                                                                                                                        "argument": {
-                                                                                                                                                                                                          "application": {
-                                                                                                                                                                                                            "function": {
-                                                                                                                                                                                                              "typeApplication": {
-                                                                                                                                                                                                                "body": {
-                                                                                                                                                                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.first"}, "type": {"optional": {"variable": "hydra.core.model.Name"}}}},
-                                                                                                                                                                                                                "type": {"pair": {"first": {"literal": "boolean"}, "second": {"variable": "hydra.core.model.Type"}}}}},
-                                                                                                                                                                                                            "argument": {"variable": "pos"}}}}}},
-                                                                                                                                                                                                  {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
-                                                                                                                                                                                                  {
-                                                                                                                                                                                                    "name": "type",
-                                                                                                                                                                                                    "term": {
-                                                                                                                                                                                                      "application": {
-                                                                                                                                                                                                        "function": {
-                                                                                                                                                                                                          "typeApplication": {
-                                                                                                                                                                                                            "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.pairs.second"}, "type": {"literal": "boolean"}}},
-                                                                                                                                                                                                            "type": {"variable": "hydra.core.model.Type"}}},
-                                                                                                                                                                                                        "argument": {
-                                                                                                                                                                                                          "application": {
-                                                                                                                                                                                                            "function": {
-                                                                                                                                                                                                              "typeApplication": {
-                                                                                                                                                                                                                "body": {
-                                                                                                                                                                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.second"}, "type": {"optional": {"variable": "hydra.core.model.Name"}}}},
-                                                                                                                                                                                                                "type": {"pair": {"first": {"literal": "boolean"}, "second": {"variable": "hydra.core.model.Type"}}}}},
-                                                                                                                                                                                                            "argument": {"variable": "pos"}}}}}},
-                                                                                                                                                                                                  {
-                                                                                                                                                                                                    "name": "isLazy",
-                                                                                                                                                                                                    "term": {
-                                                                                                                                                                                                      "application": {
-                                                                                                                                                                                                        "function": {
-                                                                                                                                                                                                          "typeApplication": {
-                                                                                                                                                                                                            "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.pairs.first"}, "type": {"literal": "boolean"}}},
-                                                                                                                                                                                                            "type": {"variable": "hydra.core.model.Type"}}},
-                                                                                                                                                                                                        "argument": {
-                                                                                                                                                                                                          "application": {
-                                                                                                                                                                                                            "function": {
-                                                                                                                                                                                                              "typeApplication": {
-                                                                                                                                                                                                                "body": {
-                                                                                                                                                                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.second"}, "type": {"optional": {"variable": "hydra.core.model.Name"}}}},
-                                                                                                                                                                                                                "type": {"pair": {"first": {"literal": "boolean"}, "second": {"variable": "hydra.core.model.Type"}}}}},
-                                                                                                                                                                                                            "argument": {"variable": "pos"}}}}}}]}}}},
-                                                                                                                                                                                        "argument": {
-                                                                                                                                                                                          "application": {
-                                                                                                                                                                                            "function": {
-                                                                                                                                                                                              "typeApplication": {
-                                                                                                                                                                                                "body": {
-                                                                                                                                                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.first"}, "type": {"list": {"variable": "hydra.core.typing.Parameter"}}}},
-                                                                                                                                                                                                "type": {"literal": {"integer": "int32"}}}},
-                                                                                                                                                                                            "argument": {"variable": "acc"}}}}},
-                                                                                                                                                                                    "second": {
-                                                                                                                                                                                      "application": {
-                                                                                                                                                                                        "function": {
-                                                                                                                                                                                          "application": {
-                                                                                                                                                                                            "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.math.add"}, "type": {"literal": {"integer": "int32"}}}},
-                                                                                                                                                                                            "argument": {"variable": "i"}}},
-                                                                                                                                                                                        "argument": {"literal": {"integer": {"int32": 1}}}}}}},
-                                                                                                                                                                                "type": {"list": {"variable": "hydra.core.typing.Parameter"}}}},
-                                                                                                                                                                            "type": {"literal": {"integer": "int32"}}}}}}}}}}}},
-                                                                                                                                                        "argument": {
+                                                                                                                                                      "typeApplication": {
+                                                                                                                                                        "body": {
                                                                                                                                                           "typeApplication": {
-                                                                                                                                                            "body": {
-                                                                                                                                                              "typeApplication": {
-                                                                                                                                                                "body": {
-                                                                                                                                                                  "pair": {
-                                                                                                                                                                    "first": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.typing.Parameter"}}},
-                                                                                                                                                                    "second": {"literal": {"integer": {"int32": 0}}}}},
-                                                                                                                                                                "type": {"list": {"variable": "hydra.core.typing.Parameter"}}}},
-                                                                                                                                                            "type": {"literal": {"integer": "int32"}}}}}},
-                                                                                                                                                    "argument": {
-                                                                                                                                                      "application": {
-                                                                                                                                                        "function": {
-                                                                                                                                                          "typeApplication": {
-                                                                                                                                                            "body": {"variable": "hydra.core.lib.lists.reverse"},
+                                                                                                                                                            "body": {"variable": "hydra.core.lib.pairs.second"},
                                                                                                                                                             "type": {
                                                                                                                                                               "pair": {
                                                                                                                                                                 "first": {"optional": {"variable": "hydra.core.model.Name"}},
                                                                                                                                                                 "second": {"pair": {"first": {"literal": "boolean"}, "second": {"variable": "hydra.core.model.Type"}}}}}}},
-                                                                                                                                                        "argument": {
-                                                                                                                                                          "application": {
-                                                                                                                                                            "function": {
-                                                                                                                                                              "typeApplication": {
-                                                                                                                                                                "body": {
-                                                                                                                                                                  "typeApplication": {
-                                                                                                                                                                    "body": {"variable": "hydra.core.lib.pairs.second"},
-                                                                                                                                                                    "type": {
-                                                                                                                                                                      "pair": {
-                                                                                                                                                                        "first": {"optional": {"variable": "hydra.core.model.Name"}},
-                                                                                                                                                                        "second": {"pair": {"first": {"literal": "boolean"}, "second": {"variable": "hydra.core.model.Type"}}}}}}},
-                                                                                                                                                                "type": {
-                                                                                                                                                                  "list": {
-                                                                                                                                                                    "pair": {
-                                                                                                                                                                      "first": {"optional": {"variable": "hydra.core.model.Name"}},
-                                                                                                                                                                      "second": {"pair": {"first": {"literal": "boolean"}, "second": {"variable": "hydra.core.model.Type"}}}}}}}},
-                                                                                                                                                            "argument": {"variable": "uc"}}}}}}}}}}},
+                                                                                                                                                        "type": {
+                                                                                                                                                          "list": {
+                                                                                                                                                            "pair": {
+                                                                                                                                                              "first": {"optional": {"variable": "hydra.core.model.Name"}},
+                                                                                                                                                              "second": {"pair": {"first": {"literal": "boolean"}, "second": {"variable": "hydra.core.model.Type"}}}}}}}},
+                                                                                                                                                    "argument": {"variable": "uc"}}}}}}},
                                                                                                                                         "second": {
                                                                                                                                           "application": {
                                                                                                                                             "function": {
@@ -14364,7 +14316,13 @@
                                                                                             "body": {
                                                                                               "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.second"}, "type": {"list": {"variable": "hydra.core.typing.Parameter"}}}},
                                                                                             "type": {"variable": "hydra.core.model.Type"}}},
-                                                                                        "argument": {"variable": "pr"}}}}]}}}]}}}}}},
+                                                                                        "argument": {"variable": "pr"}}}},
+                                                                                  {
+                                                                                    "name": "annotations",
+                                                                                    "term": {
+                                                                                      "typeApplication": {
+                                                                                        "body": {"optional": null},
+                                                                                        "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}}}]}}}}}},
                                                             "argument": {
                                                               "application": {
                                                                 "function": {
@@ -14905,181 +14863,103 @@
                                                                                                     "first": {
                                                                                                       "application": {
                                                                                                         "function": {
-                                                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.lists.reverse"}, "type": {"variable": "hydra.core.typing.Parameter"}}},
-                                                                                                        "argument": {
                                                                                                           "application": {
                                                                                                             "function": {
                                                                                                               "typeApplication": {
                                                                                                                 "body": {
-                                                                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.first"}, "type": {"list": {"variable": "hydra.core.typing.Parameter"}}}},
-                                                                                                                "type": {"literal": {"integer": "int32"}}}},
+                                                                                                                  "typeApplication": {
+                                                                                                                    "body": {"variable": "hydra.core.lib.lists.map"},
+                                                                                                                    "type": {
+                                                                                                                      "pair": {
+                                                                                                                        "first": {"optional": {"variable": "hydra.core.model.Name"}},
+                                                                                                                        "second": {"pair": {"first": {"literal": "boolean"}, "second": {"variable": "hydra.core.model.Type"}}}}}}},
+                                                                                                                "type": {"variable": "hydra.core.typing.Parameter"}}},
+                                                                                                            "argument": {
+                                                                                                              "lambda": {
+                                                                                                                "parameter": "pos",
+                                                                                                                "domain": {
+                                                                                                                  "pair": {
+                                                                                                                    "first": {"optional": {"variable": "hydra.core.model.Name"}},
+                                                                                                                    "second": {"pair": {"first": {"literal": "boolean"}, "second": {"variable": "hydra.core.model.Type"}}}}},
+                                                                                                                "body": {
+                                                                                                                  "record": {
+                                                                                                                    "typeName": "hydra.core.typing.Parameter",
+                                                                                                                    "fields": [
+                                                                                                                      {
+                                                                                                                        "name": "name",
+                                                                                                                        "term": {
+                                                                                                                          "application": {
+                                                                                                                            "function": {
+                                                                                                                              "typeApplication": {
+                                                                                                                                "body": {
+                                                                                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.first"}, "type": {"optional": {"variable": "hydra.core.model.Name"}}}},
+                                                                                                                                "type": {"pair": {"first": {"literal": "boolean"}, "second": {"variable": "hydra.core.model.Type"}}}}},
+                                                                                                                            "argument": {"variable": "pos"}}}},
+                                                                                                                      {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                                                                                                      {
+                                                                                                                        "name": "type",
+                                                                                                                        "term": {
+                                                                                                                          "application": {
+                                                                                                                            "function": {
+                                                                                                                              "typeApplication": {
+                                                                                                                                "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.pairs.second"}, "type": {"literal": "boolean"}}},
+                                                                                                                                "type": {"variable": "hydra.core.model.Type"}}},
+                                                                                                                            "argument": {
+                                                                                                                              "application": {
+                                                                                                                                "function": {
+                                                                                                                                  "typeApplication": {
+                                                                                                                                    "body": {
+                                                                                                                                      "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.second"}, "type": {"optional": {"variable": "hydra.core.model.Name"}}}},
+                                                                                                                                    "type": {"pair": {"first": {"literal": "boolean"}, "second": {"variable": "hydra.core.model.Type"}}}}},
+                                                                                                                                "argument": {"variable": "pos"}}}}}},
+                                                                                                                      {
+                                                                                                                        "name": "isLazy",
+                                                                                                                        "term": {
+                                                                                                                          "application": {
+                                                                                                                            "function": {
+                                                                                                                              "typeApplication": {
+                                                                                                                                "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.pairs.first"}, "type": {"literal": "boolean"}}},
+                                                                                                                                "type": {"variable": "hydra.core.model.Type"}}},
+                                                                                                                            "argument": {
+                                                                                                                              "application": {
+                                                                                                                                "function": {
+                                                                                                                                  "typeApplication": {
+                                                                                                                                    "body": {
+                                                                                                                                      "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.second"}, "type": {"optional": {"variable": "hydra.core.model.Name"}}}},
+                                                                                                                                    "type": {"pair": {"first": {"literal": "boolean"}, "second": {"variable": "hydra.core.model.Type"}}}}},
+                                                                                                                                "argument": {"variable": "pos"}}}}}},
+                                                                                                                      {
+                                                                                                                        "name": "annotations",
+                                                                                                                        "term": {
+                                                                                                                          "typeApplication": {
+                                                                                                                            "body": {"optional": null},
+                                                                                                                            "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}}}}}},
+                                                                                                        "argument": {
+                                                                                                          "application": {
+                                                                                                            "function": {
+                                                                                                              "typeApplication": {
+                                                                                                                "body": {"variable": "hydra.core.lib.lists.reverse"},
+                                                                                                                "type": {
+                                                                                                                  "pair": {
+                                                                                                                    "first": {"optional": {"variable": "hydra.core.model.Name"}},
+                                                                                                                    "second": {"pair": {"first": {"literal": "boolean"}, "second": {"variable": "hydra.core.model.Type"}}}}}}},
                                                                                                             "argument": {
                                                                                                               "application": {
                                                                                                                 "function": {
-                                                                                                                  "application": {
-                                                                                                                    "function": {
-                                                                                                                      "application": {
-                                                                                                                        "function": {
-                                                                                                                          "typeApplication": {
-                                                                                                                            "body": {
-                                                                                                                              "typeApplication": {
-                                                                                                                                "body": {"variable": "hydra.core.lib.lists.foldl"},
-                                                                                                                                "type": {"pair": {"first": {"list": {"variable": "hydra.core.typing.Parameter"}}, "second": {"literal": {"integer": "int32"}}}}}},
-                                                                                                                            "type": {
-                                                                                                                              "pair": {
-                                                                                                                                "first": {"optional": {"variable": "hydra.core.model.Name"}},
-                                                                                                                                "second": {"pair": {"first": {"literal": "boolean"}, "second": {"variable": "hydra.core.model.Type"}}}}}}},
-                                                                                                                        "argument": {
-                                                                                                                          "lambda": {
-                                                                                                                            "parameter": "acc",
-                                                                                                                            "domain": {"pair": {"first": {"list": {"variable": "hydra.core.typing.Parameter"}}, "second": {"literal": {"integer": "int32"}}}},
-                                                                                                                            "body": {
-                                                                                                                              "lambda": {
-                                                                                                                                "parameter": "pos",
-                                                                                                                                "domain": {
-                                                                                                                                  "pair": {
-                                                                                                                                    "first": {"optional": {"variable": "hydra.core.model.Name"}},
-                                                                                                                                    "second": {"pair": {"first": {"literal": "boolean"}, "second": {"variable": "hydra.core.model.Type"}}}}},
-                                                                                                                                "body": {
-                                                                                                                                  "let": {
-                                                                                                                                    "bindings": [
-                                                                                                                                      {
-                                                                                                                                        "name": "i",
-                                                                                                                                        "term": {
-                                                                                                                                          "application": {
-                                                                                                                                            "function": {
-                                                                                                                                              "typeApplication": {
-                                                                                                                                                "body": {
-                                                                                                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.second"}, "type": {"list": {"variable": "hydra.core.typing.Parameter"}}}},
-                                                                                                                                                "type": {"literal": {"integer": "int32"}}}},
-                                                                                                                                            "argument": {"variable": "acc"}}},
-                                                                                                                                        "typeScheme": {"variables": [], "body": {"literal": {"integer": "int32"}}, "constraints": []}}],
-                                                                                                                                    "body": {
-                                                                                                                                      "typeApplication": {
-                                                                                                                                        "body": {
-                                                                                                                                          "typeApplication": {
-                                                                                                                                            "body": {
-                                                                                                                                              "pair": {
-                                                                                                                                                "first": {
-                                                                                                                                                  "application": {
-                                                                                                                                                    "function": {
-                                                                                                                                                      "application": {
-                                                                                                                                                        "function": {
-                                                                                                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.lists.cons"}, "type": {"variable": "hydra.core.typing.Parameter"}}},
-                                                                                                                                                        "argument": {
-                                                                                                                                                          "record": {
-                                                                                                                                                            "typeName": "hydra.core.typing.Parameter",
-                                                                                                                                                            "fields": [
-                                                                                                                                                              {
-                                                                                                                                                                "name": "name",
-                                                                                                                                                                "term": {
-                                                                                                                                                                  "application": {
-                                                                                                                                                                    "function": {
-                                                                                                                                                                      "application": {
-                                                                                                                                                                        "function": {
-                                                                                                                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.optionals.withDefault"}, "type": {"variable": "hydra.core.model.Name"}}},
-                                                                                                                                                                        "argument": {
-                                                                                                                                                                          "wrap": {
-                                                                                                                                                                            "typeName": "hydra.core.model.Name",
-                                                                                                                                                                            "body": {
-                                                                                                                                                                              "application": {
-                                                                                                                                                                                "function": {
-                                                                                                                                                                                  "application": {"function": {"variable": "hydra.core.lib.strings.concat2"}, "argument": {"literal": {"string": "arg"}}}},
-                                                                                                                                                                                "argument": {"application": {"function": {"variable": "hydra.core.lib.literals.printInt32"}, "argument": {"variable": "i"}}}}}}}}},
-                                                                                                                                                                    "argument": {
-                                                                                                                                                                      "application": {
-                                                                                                                                                                        "function": {
-                                                                                                                                                                          "typeApplication": {
-                                                                                                                                                                            "body": {
-                                                                                                                                                                              "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.first"}, "type": {"optional": {"variable": "hydra.core.model.Name"}}}},
-                                                                                                                                                                            "type": {"pair": {"first": {"literal": "boolean"}, "second": {"variable": "hydra.core.model.Type"}}}}},
-                                                                                                                                                                        "argument": {"variable": "pos"}}}}}},
-                                                                                                                                                              {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
-                                                                                                                                                              {
-                                                                                                                                                                "name": "type",
-                                                                                                                                                                "term": {
-                                                                                                                                                                  "application": {
-                                                                                                                                                                    "function": {
-                                                                                                                                                                      "typeApplication": {
-                                                                                                                                                                        "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.pairs.second"}, "type": {"literal": "boolean"}}},
-                                                                                                                                                                        "type": {"variable": "hydra.core.model.Type"}}},
-                                                                                                                                                                    "argument": {
-                                                                                                                                                                      "application": {
-                                                                                                                                                                        "function": {
-                                                                                                                                                                          "typeApplication": {
-                                                                                                                                                                            "body": {
-                                                                                                                                                                              "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.second"}, "type": {"optional": {"variable": "hydra.core.model.Name"}}}},
-                                                                                                                                                                            "type": {"pair": {"first": {"literal": "boolean"}, "second": {"variable": "hydra.core.model.Type"}}}}},
-                                                                                                                                                                        "argument": {"variable": "pos"}}}}}},
-                                                                                                                                                              {
-                                                                                                                                                                "name": "isLazy",
-                                                                                                                                                                "term": {
-                                                                                                                                                                  "application": {
-                                                                                                                                                                    "function": {
-                                                                                                                                                                      "typeApplication": {
-                                                                                                                                                                        "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.pairs.first"}, "type": {"literal": "boolean"}}},
-                                                                                                                                                                        "type": {"variable": "hydra.core.model.Type"}}},
-                                                                                                                                                                    "argument": {
-                                                                                                                                                                      "application": {
-                                                                                                                                                                        "function": {
-                                                                                                                                                                          "typeApplication": {
-                                                                                                                                                                            "body": {
-                                                                                                                                                                              "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.second"}, "type": {"optional": {"variable": "hydra.core.model.Name"}}}},
-                                                                                                                                                                            "type": {"pair": {"first": {"literal": "boolean"}, "second": {"variable": "hydra.core.model.Type"}}}}},
-                                                                                                                                                                        "argument": {"variable": "pos"}}}}}}]}}}},
-                                                                                                                                                    "argument": {
-                                                                                                                                                      "application": {
-                                                                                                                                                        "function": {
-                                                                                                                                                          "typeApplication": {
-                                                                                                                                                            "body": {
-                                                                                                                                                              "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.first"}, "type": {"list": {"variable": "hydra.core.typing.Parameter"}}}},
-                                                                                                                                                            "type": {"literal": {"integer": "int32"}}}},
-                                                                                                                                                        "argument": {"variable": "acc"}}}}},
-                                                                                                                                                "second": {
-                                                                                                                                                  "application": {
-                                                                                                                                                    "function": {
-                                                                                                                                                      "application": {
-                                                                                                                                                        "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.math.add"}, "type": {"literal": {"integer": "int32"}}}},
-                                                                                                                                                        "argument": {"variable": "i"}}},
-                                                                                                                                                    "argument": {"literal": {"integer": {"int32": 1}}}}}}},
-                                                                                                                                            "type": {"list": {"variable": "hydra.core.typing.Parameter"}}}},
-                                                                                                                                        "type": {"literal": {"integer": "int32"}}}}}}}}}}}},
-                                                                                                                    "argument": {
+                                                                                                                  "typeApplication": {
+                                                                                                                    "body": {
                                                                                                                       "typeApplication": {
-                                                                                                                        "body": {
-                                                                                                                          "typeApplication": {
-                                                                                                                            "body": {
-                                                                                                                              "pair": {
-                                                                                                                                "first": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.typing.Parameter"}}},
-                                                                                                                                "second": {"literal": {"integer": {"int32": 0}}}}},
-                                                                                                                            "type": {"list": {"variable": "hydra.core.typing.Parameter"}}}},
-                                                                                                                        "type": {"literal": {"integer": "int32"}}}}}},
-                                                                                                                "argument": {
-                                                                                                                  "application": {
-                                                                                                                    "function": {
-                                                                                                                      "typeApplication": {
-                                                                                                                        "body": {"variable": "hydra.core.lib.lists.reverse"},
+                                                                                                                        "body": {"variable": "hydra.core.lib.pairs.second"},
                                                                                                                         "type": {
                                                                                                                           "pair": {
                                                                                                                             "first": {"optional": {"variable": "hydra.core.model.Name"}},
                                                                                                                             "second": {"pair": {"first": {"literal": "boolean"}, "second": {"variable": "hydra.core.model.Type"}}}}}}},
-                                                                                                                    "argument": {
-                                                                                                                      "application": {
-                                                                                                                        "function": {
-                                                                                                                          "typeApplication": {
-                                                                                                                            "body": {
-                                                                                                                              "typeApplication": {
-                                                                                                                                "body": {"variable": "hydra.core.lib.pairs.second"},
-                                                                                                                                "type": {
-                                                                                                                                  "pair": {
-                                                                                                                                    "first": {"optional": {"variable": "hydra.core.model.Name"}},
-                                                                                                                                    "second": {"pair": {"first": {"literal": "boolean"}, "second": {"variable": "hydra.core.model.Type"}}}}}}},
-                                                                                                                            "type": {
-                                                                                                                              "list": {
-                                                                                                                                "pair": {
-                                                                                                                                  "first": {"optional": {"variable": "hydra.core.model.Name"}},
-                                                                                                                                  "second": {"pair": {"first": {"literal": "boolean"}, "second": {"variable": "hydra.core.model.Type"}}}}}}}},
-                                                                                                                        "argument": {"variable": "uc"}}}}}}}}}}},
+                                                                                                                    "type": {
+                                                                                                                      "list": {
+                                                                                                                        "pair": {
+                                                                                                                          "first": {"optional": {"variable": "hydra.core.model.Name"}},
+                                                                                                                          "second": {"pair": {"first": {"literal": "boolean"}, "second": {"variable": "hydra.core.model.Type"}}}}}}}},
+                                                                                                                "argument": {"variable": "uc"}}}}}}},
                                                                                                     "second": {
                                                                                                       "application": {
                                                                                                         "function": {
@@ -17430,131 +17310,76 @@
                                                                                                             "term": {
                                                                                                               "application": {
                                                                                                                 "function": {
-                                                                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.lists.reverse"}, "type": {"variable": "hydra.core.typing.Parameter"}}},
-                                                                                                                "argument": {
                                                                                                                   "application": {
                                                                                                                     "function": {
-                                                                                                                      "typeApplication": {
-                                                                                                                        "body": {
-                                                                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.first"}, "type": {"list": {"variable": "hydra.core.typing.Parameter"}}}},
-                                                                                                                        "type": {"literal": {"integer": "int32"}}}},
+                                                                                                                      "application": {
+                                                                                                                        "function": {
+                                                                                                                          "typeApplication": {
+                                                                                                                            "body": {
+                                                                                                                              "typeApplication": {
+                                                                                                                                "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.zipWith"}, "type": {"literal": {"integer": "int32"}}}},
+                                                                                                                                "type": {"pair": {"first": {"literal": "boolean"}, "second": {"variable": "hydra.core.model.Type"}}}}},
+                                                                                                                            "type": {"variable": "hydra.core.typing.Parameter"}}},
+                                                                                                                        "argument": {
+                                                                                                                          "lambda": {
+                                                                                                                            "parameter": "i",
+                                                                                                                            "domain": {"literal": {"integer": "int32"}},
+                                                                                                                            "body": {
+                                                                                                                              "lambda": {
+                                                                                                                                "parameter": "item",
+                                                                                                                                "domain": {"pair": {"first": {"literal": "boolean"}, "second": {"variable": "hydra.core.model.Type"}}},
+                                                                                                                                "body": {
+                                                                                                                                  "record": {
+                                                                                                                                    "typeName": "hydra.core.typing.Parameter",
+                                                                                                                                    "fields": [
+                                                                                                                                      {
+                                                                                                                                        "name": "name",
+                                                                                                                                        "term": {
+                                                                                                                                          "optional": {
+                                                                                                                                            "wrap": {
+                                                                                                                                              "typeName": "hydra.core.model.Name",
+                                                                                                                                              "body": {
+                                                                                                                                                "application": {
+                                                                                                                                                  "function": {
+                                                                                                                                                    "application": {"function": {"variable": "hydra.core.lib.strings.concat2"}, "argument": {"literal": {"string": "arg"}}}},
+                                                                                                                                                  "argument": {"application": {"function": {"variable": "hydra.core.lib.literals.printInt32"}, "argument": {"variable": "i"}}}}}}}}},
+                                                                                                                                      {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                                                                                                                      {
+                                                                                                                                        "name": "type",
+                                                                                                                                        "term": {
+                                                                                                                                          "application": {
+                                                                                                                                            "function": {
+                                                                                                                                              "typeApplication": {
+                                                                                                                                                "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.pairs.second"}, "type": {"literal": "boolean"}}},
+                                                                                                                                                "type": {"variable": "hydra.core.model.Type"}}},
+                                                                                                                                            "argument": {"variable": "item"}}}},
+                                                                                                                                      {
+                                                                                                                                        "name": "isLazy",
+                                                                                                                                        "term": {
+                                                                                                                                          "application": {
+                                                                                                                                            "function": {
+                                                                                                                                              "typeApplication": {
+                                                                                                                                                "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.pairs.first"}, "type": {"literal": "boolean"}}},
+                                                                                                                                                "type": {"variable": "hydra.core.model.Type"}}},
+                                                                                                                                            "argument": {"variable": "item"}}}},
+                                                                                                                                      {
+                                                                                                                                        "name": "annotations",
+                                                                                                                                        "term": {
+                                                                                                                                          "typeApplication": {
+                                                                                                                                            "body": {"optional": null},
+                                                                                                                                            "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}}}}}}}},
                                                                                                                     "argument": {
                                                                                                                       "application": {
                                                                                                                         "function": {
+                                                                                                                          "application": {"function": {"variable": "hydra.core.lib.math.range"}, "argument": {"literal": {"integer": {"int32": 0}}}}},
+                                                                                                                        "argument": {
                                                                                                                           "application": {
                                                                                                                             "function": {
-                                                                                                                              "application": {
-                                                                                                                                "function": {
-                                                                                                                                  "typeApplication": {
-                                                                                                                                    "body": {
-                                                                                                                                      "typeApplication": {
-                                                                                                                                        "body": {"variable": "hydra.core.lib.lists.foldl"},
-                                                                                                                                        "type": {"pair": {"first": {"list": {"variable": "hydra.core.typing.Parameter"}}, "second": {"literal": {"integer": "int32"}}}}}},
-                                                                                                                                    "type": {"pair": {"first": {"literal": "boolean"}, "second": {"variable": "hydra.core.model.Type"}}}}},
-                                                                                                                                "argument": {
-                                                                                                                                  "lambda": {
-                                                                                                                                    "parameter": "acc",
-                                                                                                                                    "domain": {"pair": {"first": {"list": {"variable": "hydra.core.typing.Parameter"}}, "second": {"literal": {"integer": "int32"}}}},
-                                                                                                                                    "body": {
-                                                                                                                                      "lambda": {
-                                                                                                                                        "parameter": "item",
-                                                                                                                                        "domain": {"pair": {"first": {"literal": "boolean"}, "second": {"variable": "hydra.core.model.Type"}}},
-                                                                                                                                        "body": {
-                                                                                                                                          "let": {
-                                                                                                                                            "bindings": [
-                                                                                                                                              {
-                                                                                                                                                "name": "pairAcc",
-                                                                                                                                                "term": {
-                                                                                                                                                  "application": {
-                                                                                                                                                    "function": {
-                                                                                                                                                      "typeApplication": {
-                                                                                                                                                        "body": {
-                                                                                                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.first"}, "type": {"list": {"variable": "hydra.core.typing.Parameter"}}}},
-                                                                                                                                                        "type": {"literal": {"integer": "int32"}}}},
-                                                                                                                                                    "argument": {"variable": "acc"}}},
-                                                                                                                                                "typeScheme": {"variables": [], "body": {"list": {"variable": "hydra.core.typing.Parameter"}}, "constraints": []}}],
-                                                                                                                                            "body": {
-                                                                                                                                              "let": {
-                                                                                                                                                "bindings": [
-                                                                                                                                                  {
-                                                                                                                                                    "name": "i",
-                                                                                                                                                    "term": {
-                                                                                                                                                      "application": {
-                                                                                                                                                        "function": {
-                                                                                                                                                          "typeApplication": {
-                                                                                                                                                            "body": {
-                                                                                                                                                              "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.second"}, "type": {"list": {"variable": "hydra.core.typing.Parameter"}}}},
-                                                                                                                                                            "type": {"literal": {"integer": "int32"}}}},
-                                                                                                                                                        "argument": {"variable": "acc"}}},
-                                                                                                                                                    "typeScheme": {"variables": [], "body": {"literal": {"integer": "int32"}}, "constraints": []}}],
-                                                                                                                                                "body": {
-                                                                                                                                                  "typeApplication": {
-                                                                                                                                                    "body": {
-                                                                                                                                                      "typeApplication": {
-                                                                                                                                                        "body": {
-                                                                                                                                                          "pair": {
-                                                                                                                                                            "first": {
-                                                                                                                                                              "application": {
-                                                                                                                                                                "function": {
-                                                                                                                                                                  "application": {
-                                                                                                                                                                    "function": {
-                                                                                                                                                                      "typeApplication": {"body": {"variable": "hydra.core.lib.lists.cons"}, "type": {"variable": "hydra.core.typing.Parameter"}}},
-                                                                                                                                                                    "argument": {
-                                                                                                                                                                      "record": {
-                                                                                                                                                                        "typeName": "hydra.core.typing.Parameter",
-                                                                                                                                                                        "fields": [
-                                                                                                                                                                          {
-                                                                                                                                                                            "name": "name",
-                                                                                                                                                                            "term": {
-                                                                                                                                                                              "wrap": {
-                                                                                                                                                                                "typeName": "hydra.core.model.Name",
-                                                                                                                                                                                "body": {
-                                                                                                                                                                                  "application": {
-                                                                                                                                                                                    "function": {"variable": "hydra.core.lib.strings.concat"},
-                                                                                                                                                                                    "argument": {
-                                                                                                                                                                                      "list": [
-                                                                                                                                                                                        {"literal": {"string": "arg"}},
-                                                                                                                                                                                        {"application": {"function": {"variable": "hydra.core.lib.literals.printInt32"}, "argument": {"variable": "i"}}}]}}}}}},
-                                                                                                                                                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
-                                                                                                                                                                          {
-                                                                                                                                                                            "name": "type",
-                                                                                                                                                                            "term": {
-                                                                                                                                                                              "application": {
-                                                                                                                                                                                "function": {
-                                                                                                                                                                                  "typeApplication": {
-                                                                                                                                                                                    "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.pairs.second"}, "type": {"literal": "boolean"}}},
-                                                                                                                                                                                    "type": {"variable": "hydra.core.model.Type"}}},
-                                                                                                                                                                                "argument": {"variable": "item"}}}},
-                                                                                                                                                                          {
-                                                                                                                                                                            "name": "isLazy",
-                                                                                                                                                                            "term": {
-                                                                                                                                                                              "application": {
-                                                                                                                                                                                "function": {
-                                                                                                                                                                                  "typeApplication": {
-                                                                                                                                                                                    "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.pairs.first"}, "type": {"literal": "boolean"}}},
-                                                                                                                                                                                    "type": {"variable": "hydra.core.model.Type"}}},
-                                                                                                                                                                                "argument": {"variable": "item"}}}}]}}}},
-                                                                                                                                                                "argument": {"variable": "pairAcc"}}},
-                                                                                                                                                            "second": {
-                                                                                                                                                              "application": {
-                                                                                                                                                                "function": {
-                                                                                                                                                                  "application": {
-                                                                                                                                                                    "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.math.add"}, "type": {"literal": {"integer": "int32"}}}},
-                                                                                                                                                                    "argument": {"variable": "i"}}},
-                                                                                                                                                                "argument": {"literal": {"integer": {"int32": 1}}}}}}},
-                                                                                                                                                        "type": {"list": {"variable": "hydra.core.typing.Parameter"}}}},
-                                                                                                                                                    "type": {"literal": {"integer": "int32"}}}}}}}}}}}}}},
-                                                                                                                            "argument": {
                                                                                                                               "typeApplication": {
-                                                                                                                                "body": {
-                                                                                                                                  "typeApplication": {
-                                                                                                                                    "body": {
-                                                                                                                                      "pair": {
-                                                                                                                                        "first": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.typing.Parameter"}}},
-                                                                                                                                        "second": {"literal": {"integer": {"int32": 0}}}}},
-                                                                                                                                    "type": {"list": {"variable": "hydra.core.typing.Parameter"}}}},
-                                                                                                                                "type": {"literal": {"integer": "int32"}}}}}},
-                                                                                                                        "argument": {"variable": "fwdParams"}}}}}}},
+                                                                                                                                "body": {"variable": "hydra.core.lib.lists.length"},
+                                                                                                                                "type": {"pair": {"first": {"literal": "boolean"}, "second": {"variable": "hydra.core.model.Type"}}}}},
+                                                                                                                            "argument": {"variable": "fwdParams"}}}}}}},
+                                                                                                                "argument": {"variable": "fwdParams"}}},
                                                                                                             "typeScheme": {"variables": [], "body": {"list": {"variable": "hydra.core.typing.Parameter"}}, "constraints": []}}],
                                                                                                         "body": {
                                                                                                           "let": {
@@ -17566,7 +17391,13 @@
                                                                                                                     "typeName": "hydra.core.typing.Result",
                                                                                                                     "fields": [
                                                                                                                       {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
-                                                                                                                      {"name": "type", "term": {"variable": "resultType"}}]}},
+                                                                                                                      {"name": "type", "term": {"variable": "resultType"}},
+                                                                                                                      {
+                                                                                                                        "name": "annotations",
+                                                                                                                        "term": {
+                                                                                                                          "typeApplication": {
+                                                                                                                            "body": {"optional": null},
+                                                                                                                            "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}},
                                                                                                                 "typeScheme": {"variables": [], "body": {"variable": "hydra.core.typing.Result"}, "constraints": []}}],
                                                                                                             "body": {
                                                                                                               "record": {
@@ -17767,131 +17598,76 @@
                                                                         "term": {
                                                                           "application": {
                                                                             "function": {
-                                                                              "typeApplication": {"body": {"variable": "hydra.core.lib.lists.reverse"}, "type": {"variable": "hydra.core.typing.Parameter"}}},
-                                                                            "argument": {
                                                                               "application": {
                                                                                 "function": {
-                                                                                  "typeApplication": {
-                                                                                    "body": {
-                                                                                      "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.first"}, "type": {"list": {"variable": "hydra.core.typing.Parameter"}}}},
-                                                                                    "type": {"literal": {"integer": "int32"}}}},
+                                                                                  "application": {
+                                                                                    "function": {
+                                                                                      "typeApplication": {
+                                                                                        "body": {
+                                                                                          "typeApplication": {
+                                                                                            "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.zipWith"}, "type": {"literal": {"integer": "int32"}}}},
+                                                                                            "type": {"pair": {"first": {"literal": "boolean"}, "second": {"variable": "hydra.core.model.Type"}}}}},
+                                                                                        "type": {"variable": "hydra.core.typing.Parameter"}}},
+                                                                                    "argument": {
+                                                                                      "lambda": {
+                                                                                        "parameter": "i",
+                                                                                        "domain": {"literal": {"integer": "int32"}},
+                                                                                        "body": {
+                                                                                          "lambda": {
+                                                                                            "parameter": "item",
+                                                                                            "domain": {"pair": {"first": {"literal": "boolean"}, "second": {"variable": "hydra.core.model.Type"}}},
+                                                                                            "body": {
+                                                                                              "record": {
+                                                                                                "typeName": "hydra.core.typing.Parameter",
+                                                                                                "fields": [
+                                                                                                  {
+                                                                                                    "name": "name",
+                                                                                                    "term": {
+                                                                                                      "optional": {
+                                                                                                        "wrap": {
+                                                                                                          "typeName": "hydra.core.model.Name",
+                                                                                                          "body": {
+                                                                                                            "application": {
+                                                                                                              "function": {
+                                                                                                                "application": {"function": {"variable": "hydra.core.lib.strings.concat2"}, "argument": {"literal": {"string": "arg"}}}},
+                                                                                                              "argument": {"application": {"function": {"variable": "hydra.core.lib.literals.printInt32"}, "argument": {"variable": "i"}}}}}}}}},
+                                                                                                  {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                                                                                  {
+                                                                                                    "name": "type",
+                                                                                                    "term": {
+                                                                                                      "application": {
+                                                                                                        "function": {
+                                                                                                          "typeApplication": {
+                                                                                                            "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.pairs.second"}, "type": {"literal": "boolean"}}},
+                                                                                                            "type": {"variable": "hydra.core.model.Type"}}},
+                                                                                                        "argument": {"variable": "item"}}}},
+                                                                                                  {
+                                                                                                    "name": "isLazy",
+                                                                                                    "term": {
+                                                                                                      "application": {
+                                                                                                        "function": {
+                                                                                                          "typeApplication": {
+                                                                                                            "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.pairs.first"}, "type": {"literal": "boolean"}}},
+                                                                                                            "type": {"variable": "hydra.core.model.Type"}}},
+                                                                                                        "argument": {"variable": "item"}}}},
+                                                                                                  {
+                                                                                                    "name": "annotations",
+                                                                                                    "term": {
+                                                                                                      "typeApplication": {
+                                                                                                        "body": {"optional": null},
+                                                                                                        "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}}}}}}}},
                                                                                 "argument": {
                                                                                   "application": {
                                                                                     "function": {
+                                                                                      "application": {"function": {"variable": "hydra.core.lib.math.range"}, "argument": {"literal": {"integer": {"int32": 0}}}}},
+                                                                                    "argument": {
                                                                                       "application": {
                                                                                         "function": {
-                                                                                          "application": {
-                                                                                            "function": {
-                                                                                              "typeApplication": {
-                                                                                                "body": {
-                                                                                                  "typeApplication": {
-                                                                                                    "body": {"variable": "hydra.core.lib.lists.foldl"},
-                                                                                                    "type": {"pair": {"first": {"list": {"variable": "hydra.core.typing.Parameter"}}, "second": {"literal": {"integer": "int32"}}}}}},
-                                                                                                "type": {"pair": {"first": {"literal": "boolean"}, "second": {"variable": "hydra.core.model.Type"}}}}},
-                                                                                            "argument": {
-                                                                                              "lambda": {
-                                                                                                "parameter": "acc",
-                                                                                                "domain": {"pair": {"first": {"list": {"variable": "hydra.core.typing.Parameter"}}, "second": {"literal": {"integer": "int32"}}}},
-                                                                                                "body": {
-                                                                                                  "lambda": {
-                                                                                                    "parameter": "item",
-                                                                                                    "domain": {"pair": {"first": {"literal": "boolean"}, "second": {"variable": "hydra.core.model.Type"}}},
-                                                                                                    "body": {
-                                                                                                      "let": {
-                                                                                                        "bindings": [
-                                                                                                          {
-                                                                                                            "name": "pairAcc",
-                                                                                                            "term": {
-                                                                                                              "application": {
-                                                                                                                "function": {
-                                                                                                                  "typeApplication": {
-                                                                                                                    "body": {
-                                                                                                                      "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.first"}, "type": {"list": {"variable": "hydra.core.typing.Parameter"}}}},
-                                                                                                                    "type": {"literal": {"integer": "int32"}}}},
-                                                                                                                "argument": {"variable": "acc"}}},
-                                                                                                            "typeScheme": {"variables": [], "body": {"list": {"variable": "hydra.core.typing.Parameter"}}, "constraints": []}}],
-                                                                                                        "body": {
-                                                                                                          "let": {
-                                                                                                            "bindings": [
-                                                                                                              {
-                                                                                                                "name": "i",
-                                                                                                                "term": {
-                                                                                                                  "application": {
-                                                                                                                    "function": {
-                                                                                                                      "typeApplication": {
-                                                                                                                        "body": {
-                                                                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.second"}, "type": {"list": {"variable": "hydra.core.typing.Parameter"}}}},
-                                                                                                                        "type": {"literal": {"integer": "int32"}}}},
-                                                                                                                    "argument": {"variable": "acc"}}},
-                                                                                                                "typeScheme": {"variables": [], "body": {"literal": {"integer": "int32"}}, "constraints": []}}],
-                                                                                                            "body": {
-                                                                                                              "typeApplication": {
-                                                                                                                "body": {
-                                                                                                                  "typeApplication": {
-                                                                                                                    "body": {
-                                                                                                                      "pair": {
-                                                                                                                        "first": {
-                                                                                                                          "application": {
-                                                                                                                            "function": {
-                                                                                                                              "application": {
-                                                                                                                                "function": {
-                                                                                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.lists.cons"}, "type": {"variable": "hydra.core.typing.Parameter"}}},
-                                                                                                                                "argument": {
-                                                                                                                                  "record": {
-                                                                                                                                    "typeName": "hydra.core.typing.Parameter",
-                                                                                                                                    "fields": [
-                                                                                                                                      {
-                                                                                                                                        "name": "name",
-                                                                                                                                        "term": {
-                                                                                                                                          "wrap": {
-                                                                                                                                            "typeName": "hydra.core.model.Name",
-                                                                                                                                            "body": {
-                                                                                                                                              "application": {
-                                                                                                                                                "function": {"variable": "hydra.core.lib.strings.concat"},
-                                                                                                                                                "argument": {
-                                                                                                                                                  "list": [
-                                                                                                                                                    {"literal": {"string": "arg"}},
-                                                                                                                                                    {"application": {"function": {"variable": "hydra.core.lib.literals.printInt32"}, "argument": {"variable": "i"}}}]}}}}}},
-                                                                                                                                      {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
-                                                                                                                                      {
-                                                                                                                                        "name": "type",
-                                                                                                                                        "term": {
-                                                                                                                                          "application": {
-                                                                                                                                            "function": {
-                                                                                                                                              "typeApplication": {
-                                                                                                                                                "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.pairs.second"}, "type": {"literal": "boolean"}}},
-                                                                                                                                                "type": {"variable": "hydra.core.model.Type"}}},
-                                                                                                                                            "argument": {"variable": "item"}}}},
-                                                                                                                                      {
-                                                                                                                                        "name": "isLazy",
-                                                                                                                                        "term": {
-                                                                                                                                          "application": {
-                                                                                                                                            "function": {
-                                                                                                                                              "typeApplication": {
-                                                                                                                                                "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.pairs.first"}, "type": {"literal": "boolean"}}},
-                                                                                                                                                "type": {"variable": "hydra.core.model.Type"}}},
-                                                                                                                                            "argument": {"variable": "item"}}}}]}}}},
-                                                                                                                            "argument": {"variable": "pairAcc"}}},
-                                                                                                                        "second": {
-                                                                                                                          "application": {
-                                                                                                                            "function": {
-                                                                                                                              "application": {
-                                                                                                                                "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.math.add"}, "type": {"literal": {"integer": "int32"}}}},
-                                                                                                                                "argument": {"variable": "i"}}},
-                                                                                                                            "argument": {"literal": {"integer": {"int32": 1}}}}}}},
-                                                                                                                    "type": {"list": {"variable": "hydra.core.typing.Parameter"}}}},
-                                                                                                                "type": {"literal": {"integer": "int32"}}}}}}}}}}}}}},
-                                                                                        "argument": {
                                                                                           "typeApplication": {
-                                                                                            "body": {
-                                                                                              "typeApplication": {
-                                                                                                "body": {
-                                                                                                  "pair": {
-                                                                                                    "first": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.typing.Parameter"}}},
-                                                                                                    "second": {"literal": {"integer": {"int32": 0}}}}},
-                                                                                                "type": {"list": {"variable": "hydra.core.typing.Parameter"}}}},
-                                                                                            "type": {"literal": {"integer": "int32"}}}}}},
-                                                                                    "argument": {"variable": "fwdParams"}}}}}}},
+                                                                                            "body": {"variable": "hydra.core.lib.lists.length"},
+                                                                                            "type": {"pair": {"first": {"literal": "boolean"}, "second": {"variable": "hydra.core.model.Type"}}}}},
+                                                                                        "argument": {"variable": "fwdParams"}}}}}}},
+                                                                            "argument": {"variable": "fwdParams"}}},
                                                                         "typeScheme": {"variables": [], "body": {"list": {"variable": "hydra.core.typing.Parameter"}}, "constraints": []}}],
                                                                     "body": {
                                                                       "let": {
@@ -17903,7 +17679,13 @@
                                                                                 "typeName": "hydra.core.typing.Result",
                                                                                 "fields": [
                                                                                   {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
-                                                                                  {"name": "type", "term": {"variable": "resultType"}}]}},
+                                                                                  {"name": "type", "term": {"variable": "resultType"}},
+                                                                                  {
+                                                                                    "name": "annotations",
+                                                                                    "term": {
+                                                                                      "typeApplication": {
+                                                                                        "body": {"optional": null},
+                                                                                        "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}},
                                                                             "typeScheme": {"variables": [], "body": {"variable": "hydra.core.typing.Result"}, "constraints": []}}],
                                                                         "body": {
                                                                           "record": {

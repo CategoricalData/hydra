@@ -37,7 +37,7 @@
               "statement": "abs at the signed-integer minimum value wraps to itself (not representable as its positive magnitude); abs of signed zero preserves sign to +0; abs(NaN) is NaN; abs(-Infinity) is +Infinity."}]},
         "signature": {
           "typeParameters": [{"name": "x", "constraints": [{"simple": "numeric"}]}],
-          "parameters": [{"name": "arg0", "type": {"variable": "x"}, "isLazy": false}],
+          "parameters": [{"name": "x", "description": "the value whose magnitude is computed", "type": {"variable": "x"}, "isLazy": false}],
           "result": {"type": {"variable": "x"}}},
         "isPure": true,
         "isTotal": true}},
@@ -127,8 +127,8 @@
         "signature": {
           "typeParameters": [{"name": "x", "constraints": [{"simple": "numeric"}]}],
           "parameters": [
-            {"name": "arg0", "type": {"variable": "x"}, "isLazy": false},
-            {"name": "arg1", "type": {"variable": "x"}, "isLazy": false}],
+            {"name": "x", "description": "the first addend", "type": {"variable": "x"}, "isLazy": false},
+            {"name": "y", "description": "the second addend", "type": {"variable": "x"}, "isLazy": false}],
           "result": {"type": {"variable": "x"}}},
         "isPure": true,
         "isTotal": true}},
@@ -448,8 +448,8 @@
         "signature": {
           "typeParameters": [{"name": "x", "constraints": [{"simple": "fractional"}]}],
           "parameters": [
-            {"name": "arg0", "type": {"variable": "x"}, "isLazy": false},
-            {"name": "arg1", "type": {"variable": "x"}, "isLazy": false}],
+            {"name": "x", "description": "the dividend", "type": {"variable": "x"}, "isLazy": false},
+            {"name": "y", "description": "the divisor", "type": {"variable": "x"}, "isLazy": false}],
           "result": {"type": {"variable": "x"}}},
         "isPure": true,
         "isTotal": true}},
@@ -666,8 +666,8 @@
         "signature": {
           "typeParameters": [{"name": "x", "constraints": [{"simple": "numeric"}]}],
           "parameters": [
-            {"name": "arg0", "type": {"variable": "x"}, "isLazy": false},
-            {"name": "arg1", "type": {"variable": "x"}, "isLazy": false}],
+            {"name": "x", "description": "the first factor", "type": {"variable": "x"}, "isLazy": false},
+            {"name": "y", "description": "the second factor", "type": {"variable": "x"}, "isLazy": false}],
           "result": {"type": {"variable": "x"}}},
         "isPure": true,
         "isTotal": true}},
@@ -719,7 +719,7 @@
               "statement": "negate at a signed fixed-width integer type's minimum value wraps to itself (not representable as its positive magnitude); negate on bigint beyond int64 range remains exact; negate on float64/float32 flips the sign of zero and of infinity, and preserves NaN."}]},
         "signature": {
           "typeParameters": [{"name": "x", "constraints": [{"simple": "numeric"}]}],
-          "parameters": [{"name": "arg0", "type": {"variable": "x"}, "isLazy": false}],
+          "parameters": [{"name": "x", "description": "the value to negate", "type": {"variable": "x"}, "isLazy": false}],
           "result": {"type": {"variable": "x"}}},
         "isPure": true,
         "isTotal": true}},
@@ -1004,7 +1004,7 @@
               "statement": "signum of signed zero returns that same signed zero (not collapsed to a single zero), and signum(NaN) is NaN -- a naive positive/negative/else-zero branch implementation gets both of these cases wrong and must not be used."}]},
         "signature": {
           "typeParameters": [{"name": "x", "constraints": [{"simple": "numeric"}]}],
-          "parameters": [{"name": "arg0", "type": {"variable": "x"}, "isLazy": false}],
+          "parameters": [{"name": "x", "description": "the value whose sign is computed", "type": {"variable": "x"}, "isLazy": false}],
           "result": {"type": {"variable": "x"}}},
         "isPure": true,
         "isTotal": true}},
@@ -1118,8 +1118,8 @@
         "signature": {
           "typeParameters": [{"name": "x", "constraints": [{"simple": "numeric"}]}],
           "parameters": [
-            {"name": "arg0", "type": {"variable": "x"}, "isLazy": false},
-            {"name": "arg1", "type": {"variable": "x"}, "isLazy": false}],
+            {"name": "x", "description": "the minuend", "type": {"variable": "x"}, "isLazy": false},
+            {"name": "y", "description": "the subtrahend", "type": {"variable": "x"}, "isLazy": false}],
           "result": {"type": {"variable": "x"}}},
         "isPure": true,
         "isTotal": true}},

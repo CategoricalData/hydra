@@ -3255,6 +3255,12 @@
                                                                             "term": {
                                                                               "application": {
                                                                                 "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "isLazy"}},
+                                                                                "argument": {"variable": "p"}}}},
+                                                                          {
+                                                                            "name": "annotations",
+                                                                            "term": {
+                                                                              "application": {
+                                                                                "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "annotations"}},
                                                                                 "argument": {"variable": "p"}}}}]}}}}}},
                                                             "argument": {
                                                               "application": {
@@ -3303,7 +3309,13 @@
                                                                           "application": {
                                                                             "function": {"project": {"typeName": "hydra.core.typing.Result", "fieldName": "description"}},
                                                                             "argument": {"variable": "result0"}}}},
-                                                                      {"name": "type", "term": {"variable": "resultType1"}}]}}}]}}}},
+                                                                      {"name": "type", "term": {"variable": "resultType1"}},
+                                                                      {
+                                                                        "name": "annotations",
+                                                                        "term": {
+                                                                          "application": {
+                                                                            "function": {"project": {"typeName": "hydra.core.typing.Result", "fieldName": "annotations"}},
+                                                                            "argument": {"variable": "result0"}}}}]}}}]}}}},
                                                     "type": {"variable": "hydra.core.errors.Error"}}},
                                                 "type": {"variable": "hydra.core.typing.TermSignature"}}}}}}}}}}}}}}}}}}},
             "annotation": {

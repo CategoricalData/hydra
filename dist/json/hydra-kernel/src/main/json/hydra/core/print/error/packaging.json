@@ -7,6 +7,7 @@
     "provisions": []},
   "dependencies": [
     {"module": "hydra.core.error.packaging"},
+    {"module": "hydra.core.lib.literals"},
     {"module": "hydra.core.lib.strings"},
     {"module": "hydra.core.model"},
     {"module": "hydra.core.packaging"},
@@ -30,7 +31,7 @@
                     "function": {"variable": "hydra.core.lib.strings.concat"},
                     "argument": {
                       "list": [
-                        {"literal": {"string": "module names conflict when mapped to target language path: "}},
+                        {"literal": {"string": "module namespaces conflict when mapped to target language path: "}},
                         {
                           "application": {
                             "function": {"unwrap": "hydra.core.packaging.ModuleName"},
@@ -50,7 +51,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Print a conflicting module name error as a string"}}}]}}}}},
+                  "value": {"literal": {"string": "Show a conflicting module namespace error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.packaging.conflictingVariantNameError",
@@ -106,7 +107,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Print a conflicting variant name error as a string"}}}]}}}}},
+                  "value": {"literal": {"string": "Show a conflicting variant name error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.packaging.definitionNotInModuleNameError",
@@ -133,7 +134,7 @@
                               "application": {
                                 "function": {"project": {"typeName": "hydra.core.error.packaging.DefinitionNotInModuleNameError", "fieldName": "name"}},
                                 "argument": {"variable": "e"}}}}},
-                        {"literal": {"string": " is not in module name "}},
+                        {"literal": {"string": " is not in module namespace "}},
                         {
                           "application": {
                             "function": {"unwrap": "hydra.core.packaging.ModuleName"},
@@ -145,7 +146,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Print a definition-not-in-module-namespace error as a string"}}}]}}}}},
+                  "value": {"literal": {"string": "Show a definition-not-in-module-namespace error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.packaging.definitionsOutOfOrderError",
@@ -192,7 +193,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Print a definitions-out-of-order error as a string"}}}]}}}}},
+                  "value": {"literal": {"string": "Show a definitions-out-of-order error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.packaging.duplicateDefinitionNameError",
@@ -231,7 +232,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Print a duplicate definition name error as a string"}}}]}}}}},
+                  "value": {"literal": {"string": "Show a duplicate definition name error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.packaging.duplicateModuleNameError",
@@ -250,7 +251,7 @@
                     "function": {"variable": "hydra.core.lib.strings.concat"},
                     "argument": {
                       "list": [
-                        {"literal": {"string": "duplicate module name "}},
+                        {"literal": {"string": "duplicate module namespace "}},
                         {
                           "application": {
                             "function": {"unwrap": "hydra.core.packaging.ModuleName"},
@@ -262,7 +263,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Print a duplicate module name error as a string"}}}]}}}}},
+                  "value": {"literal": {"string": "Show a duplicate module namespace error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.packaging.invalidDefinitionNameError",
@@ -309,7 +310,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Print an invalid definition name error as a string"}}}]}}}}},
+                  "value": {"literal": {"string": "Show an invalid definition name error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.packaging.invalidModuleError",
@@ -351,10 +352,16 @@
                               {
                                 "name": "invalidModuleNameConvention",
                                 "handler": {"variable": "hydra.core.print.error.packaging.invalidModuleNameConventionError"}},
-                              {"name": "missingDocumentation", "handler": {"variable": "hydra.core.print.error.packaging.missingDocumentationError"}}]}},
+                              {"name": "missingDocumentation", "handler": {"variable": "hydra.core.print.error.packaging.missingDocumentationError"}},
+                              {
+                                "name": "parameterNameMismatch",
+                                "handler": {"variable": "hydra.core.print.error.packaging.parameterNameMismatchError"}},
+                              {
+                                "name": "unnamedPrimitiveParameter",
+                                "handler": {"variable": "hydra.core.print.error.packaging.unnamedPrimitiveParameterError"}}]}},
                         "argument": {"variable": "e"}}}}}}},
             "annotation": {
-              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print an invalid module error as a string"}}}]}}}}},
+              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show an invalid module error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.packaging.invalidModuleNameConventionError",
@@ -373,7 +380,7 @@
                     "function": {"variable": "hydra.core.lib.strings.concat"},
                     "argument": {
                       "list": [
-                        {"literal": {"string": "module name "}},
+                        {"literal": {"string": "namespace "}},
                         {
                           "application": {
                             "function": {"unwrap": "hydra.core.packaging.ModuleName"},
@@ -386,7 +393,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Print an invalid module name convention error as a string"}}}]}}}}},
+                  "value": {"literal": {"string": "Show an invalid namespace convention error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.packaging.invalidPackageError",
@@ -423,7 +430,7 @@
                               {"name": "undeclaredDependency", "handler": {"variable": "hydra.core.print.error.packaging.undeclaredDependencyError"}}]}},
                         "argument": {"variable": "e"}}}}}}},
             "annotation": {
-              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print an invalid package error as a string"}}}]}}}}},
+              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show an invalid package error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.packaging.invalidPackageNameError",
@@ -453,9 +460,7 @@
                         {"literal": {"string": " does not match the hyphen-separated lowercase naming convention"}}]}}}}},
             "annotation": {
               "map": [
-                {
-                  "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Print an invalid package name error as a string"}}}]}}}}},
+                {"key": {"variable": "description"}, "value": {"literal": {"string": "Show an invalid package name error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.packaging.missingDocumentationError",
@@ -493,9 +498,7 @@
                         {"literal": {"string": " lacks a description annotation"}}]}}}}},
             "annotation": {
               "map": [
-                {
-                  "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Print a missing documentation error as a string"}}}]}}}}},
+                {"key": {"variable": "description"}, "value": {"literal": {"string": "Show a missing documentation error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.packaging.moduleInMultiplePackagesError",
@@ -514,7 +517,7 @@
                     "function": {"variable": "hydra.core.lib.strings.concat"},
                     "argument": {
                       "list": [
-                        {"literal": {"string": "module name "}},
+                        {"literal": {"string": "module namespace "}},
                         {
                           "application": {
                             "function": {"unwrap": "hydra.core.packaging.ModuleName"},
@@ -542,7 +545,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Print a module-in-multiple-packages error as a string"}}}]}}}}},
+                  "value": {"literal": {"string": "Show a module-in-multiple-packages error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.packaging.nestedModuleNameError",
@@ -561,7 +564,7 @@
                     "function": {"variable": "hydra.core.lib.strings.concat"},
                     "argument": {
                       "list": [
-                        {"literal": {"string": "module name "}},
+                        {"literal": {"string": "module namespace "}},
                         {
                           "application": {
                             "function": {"unwrap": "hydra.core.packaging.ModuleName"},
@@ -569,7 +572,7 @@
                               "application": {
                                 "function": {"project": {"typeName": "hydra.core.error.packaging.NestedModuleNameError", "fieldName": "outer"}},
                                 "argument": {"variable": "e"}}}}},
-                        {"literal": {"string": " is a strict dotted-prefix of module name "}},
+                        {"literal": {"string": " is a strict dotted-prefix of module namespace "}},
                         {
                           "application": {
                             "function": {"unwrap": "hydra.core.packaging.ModuleName"},
@@ -578,7 +581,70 @@
                                 "function": {"project": {"typeName": "hydra.core.error.packaging.NestedModuleNameError", "fieldName": "inner"}},
                                 "argument": {"variable": "e"}}}}}]}}}}},
             "annotation": {
-              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print a nested module name error as a string"}}}]}}}}},
+              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show a nested module name error as a string"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.core.print.error.packaging.parameterNameMismatchError",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [{"name": "arg0", "type": {"variable": "hydra.core.error.packaging.ParameterNameMismatchError"}, "isLazy": false}],
+          "result": {"type": {"literal": "string"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "e",
+                "domain": {"variable": "hydra.core.error.packaging.ParameterNameMismatchError"},
+                "body": {
+                  "application": {
+                    "function": {"variable": "hydra.core.lib.strings.concat"},
+                    "argument": {
+                      "list": [
+                        {"literal": {"string": "in module "}},
+                        {
+                          "application": {
+                            "function": {"unwrap": "hydra.core.packaging.ModuleName"},
+                            "argument": {
+                              "application": {
+                                "function": {"project": {"typeName": "hydra.core.error.packaging.ParameterNameMismatchError", "fieldName": "moduleName"}},
+                                "argument": {"variable": "e"}}}}},
+                        {"literal": {"string": ": the signature of "}},
+                        {
+                          "application": {
+                            "function": {"unwrap": "hydra.core.model.Name"},
+                            "argument": {
+                              "application": {
+                                "function": {"project": {"typeName": "hydra.core.error.packaging.ParameterNameMismatchError", "fieldName": "name"}},
+                                "argument": {"variable": "e"}}}}},
+                        {"literal": {"string": " names parameter "}},
+                        {
+                          "application": {
+                            "function": {"variable": "hydra.core.lib.literals.printInt32"},
+                            "argument": {
+                              "application": {
+                                "function": {"project": {"typeName": "hydra.core.error.packaging.ParameterNameMismatchError", "fieldName": "position"}},
+                                "argument": {"variable": "e"}}}}},
+                        {"literal": {"string": " "}},
+                        {
+                          "application": {
+                            "function": {"unwrap": "hydra.core.model.Name"},
+                            "argument": {
+                              "application": {
+                                "function": {"project": {"typeName": "hydra.core.error.packaging.ParameterNameMismatchError", "fieldName": "signatureName"}},
+                                "argument": {"variable": "e"}}}}},
+                        {"literal": {"string": ", but its lambda binds "}},
+                        {
+                          "application": {
+                            "function": {"unwrap": "hydra.core.model.Name"},
+                            "argument": {
+                              "application": {
+                                "function": {"project": {"typeName": "hydra.core.error.packaging.ParameterNameMismatchError", "fieldName": "binderName"}},
+                                "argument": {"variable": "e"}}}}}]}}}}},
+            "annotation": {
+              "map": [
+                {
+                  "key": {"variable": "description"},
+                  "value": {"literal": {"string": "Show a parameter name mismatch error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.packaging.undeclaredDependencyError",
@@ -626,4 +692,52 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Print an undeclared dependency error as a string"}}}]}}}}}]}
+                  "value": {"literal": {"string": "Show an undeclared dependency error as a string"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.core.print.error.packaging.unnamedPrimitiveParameterError",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [{"name": "arg0", "type": {"variable": "hydra.core.error.packaging.UnnamedPrimitiveParameterError"}, "isLazy": false}],
+          "result": {"type": {"literal": "string"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "e",
+                "domain": {"variable": "hydra.core.error.packaging.UnnamedPrimitiveParameterError"},
+                "body": {
+                  "application": {
+                    "function": {"variable": "hydra.core.lib.strings.concat"},
+                    "argument": {
+                      "list": [
+                        {"literal": {"string": "in module "}},
+                        {
+                          "application": {
+                            "function": {"unwrap": "hydra.core.packaging.ModuleName"},
+                            "argument": {
+                              "application": {
+                                "function": {"project": {"typeName": "hydra.core.error.packaging.UnnamedPrimitiveParameterError", "fieldName": "moduleName"}},
+                                "argument": {"variable": "e"}}}}},
+                        {"literal": {"string": ": parameter "}},
+                        {
+                          "application": {
+                            "function": {"variable": "hydra.core.lib.literals.printInt32"},
+                            "argument": {
+                              "application": {
+                                "function": {"project": {"typeName": "hydra.core.error.packaging.UnnamedPrimitiveParameterError", "fieldName": "position"}},
+                                "argument": {"variable": "e"}}}}},
+                        {"literal": {"string": " of primitive "}},
+                        {
+                          "application": {
+                            "function": {"unwrap": "hydra.core.model.Name"},
+                            "argument": {
+                              "application": {
+                                "function": {"project": {"typeName": "hydra.core.error.packaging.UnnamedPrimitiveParameterError", "fieldName": "name"}},
+                                "argument": {"variable": "e"}}}}},
+                        {"literal": {"string": " has no name; primitive signatures must name every parameter"}}]}}}}},
+            "annotation": {
+              "map": [
+                {
+                  "key": {"variable": "description"},
+                  "value": {"literal": {"string": "Show an unnamed primitive parameter error as a string"}}}]}}}}}]}

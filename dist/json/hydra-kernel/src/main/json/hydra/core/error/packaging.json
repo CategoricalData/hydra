@@ -344,7 +344,28 @@
                           "map": [
                             {
                               "key": {"variable": "description"},
-                              "value": {"literal": {"string": "A top-level definition lacking a description annotation"}}}]}}}}]},
+                              "value": {"literal": {"string": "A top-level definition lacking a description annotation"}}}]}}}},
+                  {
+                    "name": "parameterNameMismatch",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.error.packaging.ParameterNameMismatchError"},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {
+                                "literal": {"string": "A term definition whose signature names a parameter differently from the lambda which binds it"}}}]}}}},
+                  {
+                    "name": "unnamedPrimitiveParameter",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.error.packaging.UnnamedPrimitiveParameterError"},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "A primitive definition with an unnamed parameter"}}}]}}}}]},
               "annotation": {
                 "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "An error indicating that a module is invalid"}}}]}}},
           "constraints": []}}},
@@ -598,6 +619,63 @@
           "constraints": []}}},
     {
       "type": {
+        "name": "hydra.core.error.packaging.ParameterNameMismatchError",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "moduleName",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.packaging.ModuleName"},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "The name of the module containing the definition"}}}]}}}},
+                  {
+                    "name": "name",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.model.Name"},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The name of the term definition"}}}]}}}},
+                  {
+                    "name": "position",
+                    "type": {
+                      "annotated": {
+                        "body": {"literal": {"integer": "int32"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "The zero-based position of the parameter in the signature"}}}]}}}},
+                  {
+                    "name": "signatureName",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.model.Name"},
+                        "annotation": {
+                          "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The name the signature gives the parameter"}}}]}}}},
+                  {
+                    "name": "binderName",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.model.Name"},
+                        "annotation": {
+                          "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The name bound by the corresponding lambda"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {
+                      "literal": {
+                        "string": "A term definition whose signature gives a parameter a name different from that of the lambda which binds the parameter in the definition's body. The lambda governs scope, so the signature's name is only documentation, and a mismatch is likely an error."}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
         "name": "hydra.core.error.packaging.UndeclaredDependencyError",
         "body": {
           "variables": [],
@@ -642,4 +720,47 @@
                     "value": {
                       "literal": {
                         "string": "A module references a name owned by another module which is not among its declared moduleDependencies. Like a missing import: the reference may still resolve today via another module's transitive dependencies, but the declared dependency list no longer reflects what the module actually uses, and inference-time resolution is not guaranteed."}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.core.error.packaging.UnnamedPrimitiveParameterError",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "moduleName",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.packaging.ModuleName"},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "The name of the module containing the primitive definition"}}}]}}}},
+                  {
+                    "name": "name",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.model.Name"},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The name of the primitive"}}}]}}}},
+                  {
+                    "name": "position",
+                    "type": {
+                      "annotated": {
+                        "body": {"literal": {"integer": "int32"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "The zero-based position of the unnamed parameter in the signature"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {
+                      "literal": {
+                        "string": "A primitive definition whose signature leaves a parameter unnamed. A primitive has no lambda to name its parameters, so its signature must name every one of them."}}}]}}},
           "constraints": []}}}]}

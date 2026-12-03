@@ -118,13 +118,27 @@
                                                       "application": {
                                                         "function": {
                                                           "typeApplication": {
-                                                            "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.maps.lookup"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                            "body": {
+                                                              "typeApplication": {"body": {"variable": "hydra.core.lib.optionals.bind"}, "type": {"variable": "hydra.core.model.Name"}}},
                                                             "type": {"literal": "string"}}},
                                                         "argument": {
                                                           "application": {
                                                             "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "name"}},
                                                             "argument": {"variable": "p"}}}}},
-                                                    "argument": {"variable": "paramDescs"}}}},
+                                                    "argument": {
+                                                      "lambda": {
+                                                        "parameter": "n",
+                                                        "domain": {"variable": "hydra.core.model.Name"},
+                                                        "body": {
+                                                          "application": {
+                                                            "function": {
+                                                              "application": {
+                                                                "function": {
+                                                                  "typeApplication": {
+                                                                    "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.maps.lookup"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                    "type": {"literal": "string"}}},
+                                                                "argument": {"variable": "n"}}},
+                                                            "argument": {"variable": "paramDescs"}}}}}}}},
                                               {
                                                 "name": "type",
                                                 "term": {
@@ -136,6 +150,12 @@
                                                 "term": {
                                                   "application": {
                                                     "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "isLazy"}},
+                                                    "argument": {"variable": "p"}}}},
+                                              {
+                                                "name": "annotations",
+                                                "term": {
+                                                  "application": {
+                                                    "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "annotations"}},
                                                     "argument": {"variable": "p"}}}}]}}}},
                                     "typeScheme": {
                                       "variables": [],
@@ -187,6 +207,12 @@
                                                         "term": {
                                                           "application": {
                                                             "function": {"project": {"typeName": "hydra.core.typing.Result", "fieldName": "type"}},
+                                                            "argument": {"variable": "oldResult"}}}},
+                                                      {
+                                                        "name": "annotations",
+                                                        "term": {
+                                                          "application": {
+                                                            "function": {"project": {"typeName": "hydra.core.typing.Result", "fieldName": "annotations"}},
                                                             "argument": {"variable": "oldResult"}}}}]}},
                                                 "typeScheme": {"variables": [], "body": {"variable": "hydra.core.typing.Result"}, "constraints": []}}],
                                             "body": {
@@ -2744,6 +2770,12 @@
                                                     "term": {
                                                       "application": {
                                                         "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "isLazy"}},
+                                                        "argument": {"variable": "p"}}}},
+                                                  {
+                                                    "name": "annotations",
+                                                    "term": {
+                                                      "application": {
+                                                        "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "annotations"}},
                                                         "argument": {"variable": "p"}}}}]}}}}}},
                                     "argument": {
                                       "application": {
@@ -2777,7 +2809,13 @@
                                               "application": {
                                                 "function": {"variable": "expand"},
                                                 "argument": {
-                                                  "application": {"function": {"project": {"typeName": "hydra.core.typing.Result", "fieldName": "type"}}, "argument": {"variable": "r"}}}}}}]}}}}}]}}}}}}}},
+                                                  "application": {"function": {"project": {"typeName": "hydra.core.typing.Result", "fieldName": "type"}}, "argument": {"variable": "r"}}}}}},
+                                          {
+                                            "name": "annotations",
+                                            "term": {
+                                              "application": {
+                                                "function": {"project": {"typeName": "hydra.core.typing.Result", "fieldName": "annotations"}},
+                                                "argument": {"variable": "r"}}}}]}}}}}]}}}}}}}},
             "annotation": {
               "map": [
                 {
@@ -9313,6 +9351,12 @@
                                                                     "term": {
                                                                       "application": {
                                                                         "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "isLazy"}},
+                                                                        "argument": {"variable": "p"}}}},
+                                                                  {
+                                                                    "name": "annotations",
+                                                                    "term": {
+                                                                      "application": {
+                                                                        "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "annotations"}},
                                                                         "argument": {"variable": "p"}}}}]}}}}}},
                                                     "argument": {
                                                       "application": {
@@ -9408,7 +9452,13 @@
                                                                                   "application": {
                                                                                     "function": {"project": {"typeName": "hydra.core.typing.Result", "fieldName": "description"}},
                                                                                     "argument": {"variable": "r"}}}},
-                                                                              {"name": "type", "term": {"variable": "rt"}}]}}}]}}}}}},
+                                                                              {"name": "type", "term": {"variable": "rt"}},
+                                                                              {
+                                                                                "name": "annotations",
+                                                                                "term": {
+                                                                                  "application": {
+                                                                                    "function": {"project": {"typeName": "hydra.core.typing.Result", "fieldName": "annotations"}},
+                                                                                    "argument": {"variable": "r"}}}}]}}}]}}}}}},
                                                         "argument": {
                                                           "application": {
                                                             "function": {"variable": "resolveT"},

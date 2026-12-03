@@ -1426,115 +1426,58 @@
                                                         "term": {
                                                           "application": {
                                                             "function": {
-                                                              "typeApplication": {"body": {"variable": "hydra.core.lib.lists.reverse"}, "type": {"variable": "hydra.core.typing.Parameter"}}},
-                                                            "argument": {
                                                               "application": {
                                                                 "function": {
-                                                                  "typeApplication": {
-                                                                    "body": {
-                                                                      "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.first"}, "type": {"list": {"variable": "hydra.core.typing.Parameter"}}}},
-                                                                    "type": {"literal": {"integer": "int32"}}}},
+                                                                  "application": {
+                                                                    "function": {
+                                                                      "typeApplication": {
+                                                                        "body": {
+                                                                          "typeApplication": {
+                                                                            "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.zipWith"}, "type": {"literal": {"integer": "int32"}}}},
+                                                                            "type": {"variable": "hydra.core.model.Type"}}},
+                                                                        "type": {"variable": "hydra.core.typing.Parameter"}}},
+                                                                    "argument": {
+                                                                      "lambda": {
+                                                                        "parameter": "i",
+                                                                        "domain": {"literal": {"integer": "int32"}},
+                                                                        "body": {
+                                                                          "lambda": {
+                                                                            "parameter": "ty",
+                                                                            "domain": {"variable": "hydra.core.model.Type"},
+                                                                            "body": {
+                                                                              "record": {
+                                                                                "typeName": "hydra.core.typing.Parameter",
+                                                                                "fields": [
+                                                                                  {
+                                                                                    "name": "name",
+                                                                                    "term": {
+                                                                                      "optional": {
+                                                                                        "wrap": {
+                                                                                          "typeName": "hydra.core.model.Name",
+                                                                                          "body": {
+                                                                                            "application": {
+                                                                                              "function": {
+                                                                                                "application": {"function": {"variable": "hydra.core.lib.strings.concat2"}, "argument": {"literal": {"string": "arg"}}}},
+                                                                                              "argument": {"application": {"function": {"variable": "hydra.core.lib.literals.printInt32"}, "argument": {"variable": "i"}}}}}}}}},
+                                                                                  {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                                                                  {"name": "type", "term": {"variable": "ty"}},
+                                                                                  {"name": "isLazy", "term": {"literal": {"boolean": false}}},
+                                                                                  {
+                                                                                    "name": "annotations",
+                                                                                    "term": {
+                                                                                      "typeApplication": {
+                                                                                        "body": {"optional": null},
+                                                                                        "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}}}}}}}},
                                                                 "argument": {
                                                                   "application": {
                                                                     "function": {
+                                                                      "application": {"function": {"variable": "hydra.core.lib.math.range"}, "argument": {"literal": {"integer": {"int32": 0}}}}},
+                                                                    "argument": {
                                                                       "application": {
                                                                         "function": {
-                                                                          "application": {
-                                                                            "function": {
-                                                                              "typeApplication": {
-                                                                                "body": {
-                                                                                  "typeApplication": {
-                                                                                    "body": {"variable": "hydra.core.lib.lists.foldl"},
-                                                                                    "type": {"pair": {"first": {"list": {"variable": "hydra.core.typing.Parameter"}}, "second": {"literal": {"integer": "int32"}}}}}},
-                                                                                "type": {"variable": "hydra.core.model.Type"}}},
-                                                                            "argument": {
-                                                                              "lambda": {
-                                                                                "parameter": "acc",
-                                                                                "domain": {"pair": {"first": {"list": {"variable": "hydra.core.typing.Parameter"}}, "second": {"literal": {"integer": "int32"}}}},
-                                                                                "body": {
-                                                                                  "lambda": {
-                                                                                    "parameter": "ty",
-                                                                                    "domain": {"variable": "hydra.core.model.Type"},
-                                                                                    "body": {
-                                                                                      "let": {
-                                                                                        "bindings": [
-                                                                                          {
-                                                                                            "name": "pairAcc",
-                                                                                            "term": {
-                                                                                              "application": {
-                                                                                                "function": {
-                                                                                                  "typeApplication": {
-                                                                                                    "body": {
-                                                                                                      "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.first"}, "type": {"list": {"variable": "hydra.core.typing.Parameter"}}}},
-                                                                                                    "type": {"literal": {"integer": "int32"}}}},
-                                                                                                "argument": {"variable": "acc"}}},
-                                                                                            "typeScheme": {"variables": [], "body": {"list": {"variable": "hydra.core.typing.Parameter"}}, "constraints": []}}],
-                                                                                        "body": {
-                                                                                          "let": {
-                                                                                            "bindings": [
-                                                                                              {
-                                                                                                "name": "i",
-                                                                                                "term": {
-                                                                                                  "application": {
-                                                                                                    "function": {
-                                                                                                      "typeApplication": {
-                                                                                                        "body": {
-                                                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.second"}, "type": {"list": {"variable": "hydra.core.typing.Parameter"}}}},
-                                                                                                        "type": {"literal": {"integer": "int32"}}}},
-                                                                                                    "argument": {"variable": "acc"}}},
-                                                                                                "typeScheme": {"variables": [], "body": {"literal": {"integer": "int32"}}, "constraints": []}}],
-                                                                                            "body": {
-                                                                                              "typeApplication": {
-                                                                                                "body": {
-                                                                                                  "typeApplication": {
-                                                                                                    "body": {
-                                                                                                      "pair": {
-                                                                                                        "first": {
-                                                                                                          "application": {
-                                                                                                            "function": {
-                                                                                                              "application": {
-                                                                                                                "function": {
-                                                                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.lists.cons"}, "type": {"variable": "hydra.core.typing.Parameter"}}},
-                                                                                                                "argument": {
-                                                                                                                  "record": {
-                                                                                                                    "typeName": "hydra.core.typing.Parameter",
-                                                                                                                    "fields": [
-                                                                                                                      {
-                                                                                                                        "name": "name",
-                                                                                                                        "term": {
-                                                                                                                          "wrap": {
-                                                                                                                            "typeName": "hydra.core.model.Name",
-                                                                                                                            "body": {
-                                                                                                                              "application": {
-                                                                                                                                "function": {"variable": "hydra.core.lib.strings.concat"},
-                                                                                                                                "argument": {
-                                                                                                                                  "list": [
-                                                                                                                                    {"literal": {"string": "arg"}},
-                                                                                                                                    {"application": {"function": {"variable": "hydra.core.lib.literals.printInt32"}, "argument": {"variable": "i"}}}]}}}}}},
-                                                                                                                      {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
-                                                                                                                      {"name": "type", "term": {"variable": "ty"}},
-                                                                                                                      {"name": "isLazy", "term": {"literal": {"boolean": false}}}]}}}},
-                                                                                                            "argument": {"variable": "pairAcc"}}},
-                                                                                                        "second": {
-                                                                                                          "application": {
-                                                                                                            "function": {
-                                                                                                              "application": {
-                                                                                                                "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.math.add"}, "type": {"literal": {"integer": "int32"}}}},
-                                                                                                                "argument": {"variable": "i"}}},
-                                                                                                            "argument": {"literal": {"integer": {"int32": 1}}}}}}},
-                                                                                                    "type": {"list": {"variable": "hydra.core.typing.Parameter"}}}},
-                                                                                                "type": {"literal": {"integer": "int32"}}}}}}}}}}}}}},
-                                                                        "argument": {
-                                                                          "typeApplication": {
-                                                                            "body": {
-                                                                              "typeApplication": {
-                                                                                "body": {
-                                                                                  "pair": {
-                                                                                    "first": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.typing.Parameter"}}},
-                                                                                    "second": {"literal": {"integer": {"int32": 0}}}}},
-                                                                                "type": {"list": {"variable": "hydra.core.typing.Parameter"}}}},
-                                                                            "type": {"literal": {"integer": "int32"}}}}}},
-                                                                    "argument": {"variable": "paramTypes"}}}}}}},
+                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.lists.length"}, "type": {"variable": "hydra.core.model.Type"}}},
+                                                                        "argument": {"variable": "paramTypes"}}}}}}},
+                                                            "argument": {"variable": "paramTypes"}}},
                                                         "typeScheme": {"variables": [], "body": {"list": {"variable": "hydra.core.typing.Parameter"}}, "constraints": []}}],
                                                     "body": {
                                                       "let": {
@@ -1546,7 +1489,13 @@
                                                                 "typeName": "hydra.core.typing.Result",
                                                                 "fields": [
                                                                   {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
-                                                                  {"name": "type", "term": {"variable": "resultType"}}]}},
+                                                                  {"name": "type", "term": {"variable": "resultType"}},
+                                                                  {
+                                                                    "name": "annotations",
+                                                                    "term": {
+                                                                      "typeApplication": {
+                                                                        "body": {"optional": null},
+                                                                        "type": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}}}}}]}},
                                                             "typeScheme": {"variables": [], "body": {"variable": "hydra.core.typing.Result"}, "constraints": []}}],
                                                         "body": {
                                                           "record": {
@@ -1561,4 +1510,4 @@
                   "key": {"variable": "description"},
                   "value": {
                     "literal": {
-                      "string": "Convert a TypeScheme to a TermSignature. Type variables and class constraints are preserved exactly. Value-parameter names are synthesized as arg0, arg1, .... Per-parameter descriptions are nothing and isLazy defaults to false."}}}]}}}}}]}
+                      "string": "Convert a TypeScheme to a TermSignature. Type variables and class constraints are preserved exactly. Value-parameter names are synthesized as arg0, arg1, ...; they have no descriptions or annotations, and isLazy defaults to false."}}}]}}}}}]}
