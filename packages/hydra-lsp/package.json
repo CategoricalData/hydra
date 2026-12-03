@@ -5,5 +5,16 @@
   "sourceLanguage": "haskell",
   "targetLanguages": ["haskell", "typescript"],
   "dependencies": ["hydra-kernel"],
-  "publishable": false
+  "publishable": false,
+  "modules": {
+    "list": {
+      "main": [
+        "hydra.ext.lsp.protocol",
+        "hydra.ext.lsp.wire",
+        "hydra.lsp.analysis"
+      ],
+      "test": []
+    }
+  },
+  "generation": {"dsl": {"select": "types"}}
 }
