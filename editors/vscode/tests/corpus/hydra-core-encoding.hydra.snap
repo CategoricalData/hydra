@@ -4170,9 +4170,9 @@
 #                                                         ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                          ^ source.hydra punctuation.definition.fields.end.hydra
 >
->## Generate an encoder for a Maybe type
+>## Generate an encoder for an optional type
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term encodeOptionalType =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra

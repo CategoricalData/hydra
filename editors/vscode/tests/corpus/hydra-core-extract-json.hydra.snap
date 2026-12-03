@@ -560,9 +560,9 @@
 #                                                             ^^ source.hydra
 #                                                               ^^^^^^^^^^^^ source.hydra variable.other.hydra
 >
->## Show a JSON value as a string
+>## Print a JSON value as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term showValue = λvalue. printJson value
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra

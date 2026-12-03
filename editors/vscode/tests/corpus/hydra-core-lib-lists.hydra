@@ -27,9 +27,9 @@ import hydra.core.typing
 ## @param xs: the list of values to apply them to
 primitive apply ∀x, y. (fs: list<x → y>, xs: list<x>) : list<y>
 
-## Return the element at the given index, or Nothing if out of bounds.
+## Return the element at the given index, or none if out of bounds.
 ##
-## at(i, xs) returns Just(xs[i]) if 0 <= i < length(xs), or Nothing otherwise.
+## at(i, xs) returns given(xs[i]) if 0 <= i < length(xs), or none otherwise.
 ## Total. Wraps the Haskell (!!) operator, which is partial, in maybe to make out-of-bounds total.
 ## Renamed from hydra.lib.lists.maybeAt.
 ##
@@ -157,7 +157,7 @@ primitive filter ∀x. (p: (x → boolean), xs: list<x>) : list<x> = λp, xs. fo
 
 ## Find the first element matching a predicate.
 ##
-## find(p, xs) returns Just(x) where x is the first element of xs for which p(x) is true, or Nothing if no such element exists.
+## find(p, xs) returns given(x) where x is the first element of xs for which p(x) is true, or none if no such element exists.
 ## Total. Corresponds to Haskell's find :: (a -> Bool) -> [a] -> Maybe a.
 ##
 ## @availableSince 0.15
@@ -224,9 +224,9 @@ primitive foldr ∀x, y. (f: (x → y → y), acc0: y, xs: list<x>) : y
 ## @param xs: the list to group
 primitive group ∀x. (equality x) ⇒ (xs: list<x>) : list<list<x>>
 
-## Return the first element, or Nothing if the list is empty.
+## Return the first element, or none if the list is empty.
 ##
-## head(xs) returns Just(x) where x is the first element of xs, or Nothing if xs is empty.
+## head(xs) returns given(x) where x is the first element of xs, or none if xs is empty.
 ## Total. Wraps Haskell's partial head in maybe.
 ## Renamed from hydra.lib.lists.maybeHead.
 ##
@@ -237,9 +237,9 @@ primitive group ∀x. (equality x) ⇒ (xs: list<x>) : list<list<x>>
 ## @param xs: the list to take the head of
 primitive head ∀x. (xs: list<x>) : optional<x>
 
-## Return all elements except the last, or Nothing if the list is empty.
+## Return all elements except the last, or none if the list is empty.
 ##
-## init(xs) returns Just(ys) where ys is xs with its last element removed, or Nothing if xs is empty.
+## init(xs) returns given(ys) where ys is xs with its last element removed, or none if xs is empty.
 ## Total. Wraps Haskell's partial init in maybe.
 ## Renamed from hydra.lib.lists.maybeInit.
 ##
@@ -288,9 +288,9 @@ primitive isEmpty ∀x. (xs: list<x>) : boolean
 ## @param xss: the list of lists to join
 primitive join ∀x. (sep: list<x>, xss: list<list<x>>) : list<x>
 
-## Return the last element, or Nothing if the list is empty.
+## Return the last element, or none if the list is empty.
 ##
-## last(xs) returns Just(x) where x is the last element of xs, or Nothing if xs is empty.
+## last(xs) returns given(x) where x is the last element of xs, or none if xs is empty.
 ## Total. Wraps Haskell's partial last in maybe.
 ## Renamed from hydra.lib.lists.maybeLast.
 ##
@@ -480,9 +480,9 @@ primitive span ∀x. (p: (x → boolean), xs: list<x>) : (list<x>, list<x>) = λ
     ([], [])
     xs
 
-## Return all elements except the first, or Nothing if the list is empty.
+## Return all elements except the first, or none if the list is empty.
 ##
-## tail(xs) returns Just(ys) where ys is xs with its first element removed, or Nothing if xs is empty.
+## tail(xs) returns given(ys) where ys is xs with its first element removed, or none if xs is empty.
 ## Total. Wraps Haskell's partial tail in maybe.
 ## Renamed from hydra.lib.lists.maybeTail.
 ##
@@ -529,9 +529,9 @@ primitive takeWhile ∀x. (p: (x → boolean), xs: list<x>) : list<x> = λp, xs.
 ## @param xss: the list of lists to transpose
 primitive transpose ∀x. (xss: list<list<x>>) : list<list<x>>
 
-## Decompose a list into its head and tail, or Nothing if empty.
+## Decompose a list into its head and tail, or none if empty.
 ##
-## uncons(xs) returns Just(head, tail) where head is the first element of xs and tail is the remaining list, or Nothing if xs is empty.
+## uncons(xs) returns given(head, tail) where head is the first element of xs and tail is the remaining list, or none if xs is empty.
 ## Total. Corresponds to Haskell's Data.List.uncons :: [a] -> Maybe (a, [a]).
 ##
 ## @availableSince 0.15

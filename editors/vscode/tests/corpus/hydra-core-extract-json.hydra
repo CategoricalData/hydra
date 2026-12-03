@@ -57,5 +57,5 @@ term requireNumber = λfname, m. eithers.bind (require fname m) expectNumber
 ## Look up a required string field in a JSON object
 term requireString = λfname, m. eithers.bind (require fname m) expectString
 
-## Show a JSON value as a string
+## Print a JSON value as a string
 term showValue = λvalue. printJson value

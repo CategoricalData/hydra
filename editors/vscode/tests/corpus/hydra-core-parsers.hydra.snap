@@ -1056,9 +1056,9 @@
 #                                                     ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                      ^ source.hydra punctuation.definition.fields.end.hydra
 >
->## Optionally parse something, returning Nothing if it fails
+>## Optionally parse something, returning none if it fails
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term optional = λp. alt (`map` `given` p) (pure none)
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra

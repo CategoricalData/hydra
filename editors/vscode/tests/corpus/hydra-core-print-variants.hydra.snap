@@ -11,9 +11,9 @@
 #      ^ source.hydra
 #       ^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.namespace.hydra
 >
->## Show a term variant as a string
+>## Print a term variant as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term termVariant =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -285,9 +285,9 @@
 #                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                     ^^ source.hydra
 >
->## Show a type variant as a string
+>## Print a type variant as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term typeVariant =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra

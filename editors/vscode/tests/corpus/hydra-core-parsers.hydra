@@ -102,7 +102,7 @@ term markTokenEnd =
           tokenEnd = ParseInput[offset] input,
           codepoints = ParseInput[codepoints] input}}}}
 
-## Optionally parse something, returning Nothing if it fails
+## Optionally parse something, returning none if it fails
 term optional = λp. alt (`map` `given` p) (pure none)
 
 ## A parser that always succeeds with the given value without consuming input

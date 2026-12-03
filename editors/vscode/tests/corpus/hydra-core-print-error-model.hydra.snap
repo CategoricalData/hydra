@@ -43,9 +43,9 @@
 #      ^ source.hydra
 #       ^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.namespace.hydra
 >
->## Show a constant condition error as a string
+>## Print a constant condition error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term constantConditionError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -74,9 +74,9 @@
 #                                                                                                              ^ source.hydra variable.other.hydra
 #                                                                                                               ^^^ source.hydra
 >
->## Show a duplicate binding error as a string
+>## Print a duplicate binding error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term duplicateBindingError = λe. strings.concat ["duplicate binding: ", Name[] (DuplicateBindingError[name] e)]
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -106,9 +106,9 @@
 #                                                                                                            ^ source.hydra variable.other.hydra
 #                                                                                                             ^^^ source.hydra
 >
->## Show a duplicate field error as a string
+>## Print a duplicate field error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term duplicateFieldError = λe. strings.concat ["duplicate field: ", Name[] (DuplicateFieldError[name] e)]
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -138,9 +138,9 @@
 #                                                                                                      ^ source.hydra variable.other.hydra
 #                                                                                                       ^^^ source.hydra
 >
->## Show a duplicate record type field names error as a string
+>## Print a duplicate record type field names error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term duplicateRecordTypeFieldNamesError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -171,9 +171,9 @@
 #                                                                                                           ^ source.hydra variable.other.hydra
 #                                                                                                            ^^^ source.hydra
 >
->## Show a duplicate union type field names error as a string
+>## Print a duplicate union type field names error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term duplicateUnionTypeFieldNamesError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -204,9 +204,9 @@
 #                                                                                                         ^ source.hydra variable.other.hydra
 #                                                                                                          ^^^ source.hydra
 >
->## Show an empty case statement error as a string
+>## Print an empty case statement error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term emptyCaseStatementError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -237,9 +237,9 @@
 #                                                                                                   ^ source.hydra variable.other.hydra
 #                                                                                                    ^^^ source.hydra
 >
->## Show an empty let bindings error as a string
+>## Print an empty let bindings error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term emptyLetBindingsError = λe. "let expression with no bindings"
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -255,9 +255,9 @@
 #                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
 #                                                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 >
->## Show an empty record type error as a string
+>## Print an empty record type error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term emptyRecordTypeError = λe. "record type with no fields (use TypeUnit instead)"
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -273,9 +273,9 @@
 #                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
 #                                                                                  ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 >
->## Show an empty term annotation error as a string
+>## Print an empty term annotation error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term emptyTermAnnotationError = λe. "term annotation with empty annotation map"
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -291,9 +291,9 @@
 #                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
 #                                                                              ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 >
->## Show an empty type annotation error as a string
+>## Print an empty type annotation error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term emptyTypeAnnotationError = λe. "type annotation with empty annotation map"
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -309,9 +309,9 @@
 #                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
 #                                                                              ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 >
->## Show an empty type name in term error as a string
+>## Print an empty type name in term error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term emptyTypeNameInTermError = λe. "term with empty type name"
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -327,9 +327,9 @@
 #                                     ^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
 #                                                              ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 >
->## Show an empty union type error as a string
+>## Print an empty union type error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term emptyUnionTypeError = λe. "union type with no alternatives (use TypeVoid instead)"
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -345,9 +345,9 @@
 #                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
 #                                                                                      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 >
->## Show an extra record fields error as a string
+>## Print an extra record fields error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term extraRecordFieldsError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -433,9 +433,9 @@
 #                                            ^^^^^^^^^^ source.hydra variable.other.hydra
 #                                                      ^^^ source.hydra
 >
->## Show an invalid forall parameter name error as a string
+>## Print an invalid forall parameter name error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term invalidForallParameterNameError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -466,9 +466,9 @@
 #                                                                                                       ^ source.hydra variable.other.hydra
 #                                                                                                        ^^^ source.hydra
 >
->## Show an invalid lambda parameter name error as a string
+>## Print an invalid lambda parameter name error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term invalidLambdaParameterNameError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -499,9 +499,9 @@
 #                                                                                                       ^ source.hydra variable.other.hydra
 #                                                                                                        ^^^ source.hydra
 >
->## Show an invalid let binding name error as a string
+>## Print an invalid let binding name error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term invalidLetBindingNameError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -532,9 +532,9 @@
 #                                                                                             ^ source.hydra variable.other.hydra
 #                                                                                              ^^^ source.hydra
 >
->## Show an invalid term error as a string
+>## Print an invalid term error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term invalidTermError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -802,9 +802,9 @@
 #                              ^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
 #                                                      ^^^ source.hydra
 >
->## Show an invalid type error as a string
+>## Print an invalid type error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term invalidTypeError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -944,9 +944,9 @@
 #                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
 #                                                              ^^^ source.hydra
 >
->## Show an invalid type lambda parameter name error as a string
+>## Print an invalid type lambda parameter name error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term invalidTypeLambdaParameterNameError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -977,9 +977,9 @@
 #                                                                                                                ^ source.hydra variable.other.hydra
 #                                                                                                                 ^^^ source.hydra
 >
->## Show an invalid type scheme variable name error as a string
+>## Print an invalid type scheme variable name error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term invalidTypeSchemeVariableNameError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -1010,9 +1010,9 @@
 #                                                                                                              ^ source.hydra variable.other.hydra
 #                                                                                                               ^^^ source.hydra
 >
->## Show a missing case branches error as a string
+>## Print a missing case branches error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term missingCaseBranchesError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -1098,9 +1098,9 @@
 #                                            ^^^^^^^^^^^^ source.hydra variable.other.hydra
 #                                                        ^^^ source.hydra
 >
->## Show a missing record fields error as a string
+>## Print a missing record fields error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term missingRecordFieldsError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -1186,9 +1186,9 @@
 #                                            ^^^^^^^^^^ source.hydra variable.other.hydra
 #                                                      ^^^ source.hydra
 >
->## Show a nested term annotation error as a string
+>## Print a nested term annotation error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term nestedTermAnnotationError = λe. "nested term annotations should be merged"
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -1204,9 +1204,9 @@
 #                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
 #                                                                              ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 >
->## Show a nested type annotation error as a string
+>## Print a nested type annotation error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term nestedTypeAnnotationError = λe. "nested type annotations should be merged"
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -1222,9 +1222,9 @@
 #                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
 #                                                                              ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 >
->## Show a nominal type kind mismatch error as a string
+>## Print a nominal type kind mismatch error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term nominalTypeKindMismatchError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -1334,9 +1334,9 @@
 #              ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #               ^^ source.hydra
 >
->## Show a non-comparable map key type error as a string
+>## Print a non-comparable map key type error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term nonComparableMapKeyTypeError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -1372,9 +1372,9 @@
 #                                                      ^ source.hydra variable.other.hydra
 #                                                       ^^^ source.hydra
 >
->## Show a non-comparable set element type error as a string
+>## Print a non-comparable set element type error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term nonComparableSetElementTypeError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -1410,9 +1410,9 @@
 #                                                              ^ source.hydra variable.other.hydra
 #                                                               ^^^ source.hydra
 >
->## Show a redundant wrap/unwrap error as a string
+>## Print a redundant wrap/unwrap error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term redundantWrapUnwrapError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -1443,9 +1443,9 @@
 #                                                                                                     ^ source.hydra variable.other.hydra
 #                                                                                                      ^^^ source.hydra
 >
->## Show a self-application error as a string
+>## Print a self-application error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term selfApplicationError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -1476,9 +1476,9 @@
 #                                                                                           ^ source.hydra variable.other.hydra
 #                                                                                            ^^^ source.hydra
 >
->## Show a single variant union error as a string
+>## Print a single variant union error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term singleVariantUnionError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -1509,9 +1509,9 @@
 #                                                                                                     ^ source.hydra variable.other.hydra
 #                                                                                                      ^^^ source.hydra
 >
->## Show a term variable shadowing error as a string
+>## Print a term variable shadowing error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term termVariableShadowingError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -1542,9 +1542,9 @@
 #                                                                                       ^ source.hydra variable.other.hydra
 #                                                                                        ^^^ source.hydra
 >
->## Show a type variable shadowing in forall error as a string
+>## Print a type variable shadowing in forall error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term typeVariableShadowingInForallError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -1575,9 +1575,9 @@
 #                                                                                                              ^ source.hydra variable.other.hydra
 #                                                                                                               ^^^ source.hydra
 >
->## Show a type variable shadowing in type lambda error as a string
+>## Print a type variable shadowing in type lambda error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term typeVariableShadowingInTypeLambdaError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -1608,9 +1608,9 @@
 #                                                                                                                       ^ source.hydra variable.other.hydra
 #                                                                                                                        ^^^ source.hydra
 >
->## Show an undeclared variant error as a string
+>## Print an undeclared variant error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term undeclaredVariantError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -1679,9 +1679,9 @@
 #                                                                                                 ^^^^^ source.hydra variable.other.hydra
 #                                                                                                      ^^ source.hydra
 >
->## Show an undefined field error as a string
+>## Print an undefined field error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term undefinedFieldError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -1757,9 +1757,9 @@
 #                                                                                        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                                                         ^^ source.hydra
 >
->## Show an undefined term variable error as a string
+>## Print an undefined term variable error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term undefinedTermVariableError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -1790,9 +1790,9 @@
 #                                                                                            ^ source.hydra variable.other.hydra
 #                                                                                             ^^^ source.hydra
 >
->## Show an undefined type variable error as a string
+>## Print an undefined type variable error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term undefinedTypeVariableError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -1823,9 +1823,9 @@
 #                                                                                            ^ source.hydra variable.other.hydra
 #                                                                                             ^^^ source.hydra
 >
->## Show an undefined type variable in binding type error as a string
+>## Print an undefined type variable in binding type error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term undefinedTypeVariableInBindingTypeError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -1857,9 +1857,9 @@
 #                                                                                                          ^ source.hydra variable.other.hydra
 #                                                                                                           ^^^ source.hydra
 >
->## Show an undefined type variable in lambda domain error as a string
+>## Print an undefined type variable in lambda domain error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term undefinedTypeVariableInLambdaDomainError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -1891,9 +1891,9 @@
 #                                                                                                            ^ source.hydra variable.other.hydra
 #                                                                                                             ^^^ source.hydra
 >
->## Show an undefined type variable in type application error as a string
+>## Print an undefined type variable in type application error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term undefinedTypeVariableInTypeApplicationError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -1925,9 +1925,9 @@
 #                                                                                                                  ^ source.hydra variable.other.hydra
 #                                                                                                                   ^^^ source.hydra
 >
->## Show an unexpected term variant error as a string
+>## Print an unexpected term variant error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term unexpectedTermVariantError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -1994,9 +1994,9 @@
 #                                                                                  ^^^^^^ source.hydra variable.other.hydra
 #                                                                                        ^^ source.hydra
 >
->## Show an unexpected type variant error as a string
+>## Print an unexpected type variant error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term unexpectedTypeVariantError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -2063,9 +2063,9 @@
 #                                                                                  ^^^^^^ source.hydra variable.other.hydra
 #                                                                                        ^^ source.hydra
 >
->## Show an unknown case alternative error as a string
+>## Print an unknown case alternative error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term unknownCaseAlternativeError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -2134,9 +2134,9 @@
 #                                                                                           ^^^^^ source.hydra variable.other.hydra
 #                                                                                                ^^ source.hydra
 >
->## Show an unknown primitive name error as a string
+>## Print an unknown primitive name error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term unknownPrimitiveNameError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -2167,9 +2167,9 @@
 #                                                                                     ^ source.hydra variable.other.hydra
 #                                                                                      ^^^ source.hydra
 >
->## Show an unknown projected field error as a string
+>## Print an unknown projected field error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term unknownProjectedFieldError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -2238,9 +2238,9 @@
 #                                                                                                 ^^^^^ source.hydra variable.other.hydra
 #                                                                                                      ^^ source.hydra
 >
->## Show an unnecessary identity application error as a string
+>## Print an unnecessary identity application error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term unnecessaryIdentityApplicationError = λe. "unnecessary application of identity lambda"
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -2256,9 +2256,9 @@
 #                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
 #                                                                                          ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 >
->## Show an unresolved nominal type error as a string
+>## Print an unresolved nominal type error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term unresolvedNominalTypeError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -2290,9 +2290,9 @@
 #                                                                                                         ^ source.hydra variable.other.hydra
 #                                                                                                          ^^^ source.hydra
 >
->## Show an untyped term variable error as a string
+>## Print an untyped term variable error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term untypedTermVariableError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -2323,9 +2323,9 @@
 #                                                                                        ^ source.hydra variable.other.hydra
 #                                                                                         ^^^ source.hydra
 >
->## Show a void in non-bottom position error as a string
+>## Print a void in non-bottom position error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term voidInNonBottomPositionError = λe. "TypeVoid in a position where no value can be constructed"
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra

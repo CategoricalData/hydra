@@ -25,7 +25,7 @@ term adjacencyListToMap =
       maps.empty
       pairs
 
-## Given a list of adjacency lists represented as (key, [key]) pairs, construct a graph along with a function mapping each vertex (an Int) back to its original key (Nothing for unknown vertices).
+## Given a list of adjacency lists represented as (key, [key]) pairs, construct a graph along with a function mapping each vertex (an Int) back to its original key (none for unknown vertices).
 term adjacencyListsToGraph =
   λedges0.
     let sortedEdges := lists.sortBy first edges0 in

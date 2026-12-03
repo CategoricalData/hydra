@@ -103,7 +103,7 @@ term jsonHexDigit =
     parsers.anyChar
     (λc. match (jsonHexDigitValue c) (parsers.fail "expected a hex digit") (λv. parsers.pure v))
 
-## Compute the numeric value of a hex digit character code (0-15), or Nothing if not a hex digit
+## Compute the numeric value of a hex digit character code (0-15), or none if not a hex digit
 term jsonHexDigitValue =
   λc. ifElse
       (and (gte c 48:int32) (lte c 57:int32))

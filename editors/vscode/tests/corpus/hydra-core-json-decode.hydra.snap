@@ -1417,14 +1417,14 @@
 #                                   ^ source.hydra
 #                                    ^^^ source.hydra variable.other.hydra
 #                                       ^^ source.hydra
->                        left("expected single-element array for Just")
+>                        left("expected single-element array for given")
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                        ^^^^ source.hydra keyword.control.hydra
 #                            ^ source.hydra
 #                             ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                                     ^^ source.hydra
+#                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                                     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                      ^^ source.hydra
 >                        (λfirstVal. decodeGiven run firstVal))
 #^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                         ^ source.hydra storage.type.function.lambda.hydra
@@ -1437,15 +1437,15 @@
 #                                                   ^ source.hydra
 #                                                    ^^^^^^^^ source.hydra variable.other.hydra
 #                                                            ^^^ source.hydra
->                      left("expected single-element array for Just")),
+>                      left("expected single-element array for given")),
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^^^^ source.hydra keyword.control.hydra
 #                          ^ source.hydra
 #                           ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                                  ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                                   ^^^^ source.hydra
->                _ = left("expected null or single-element array for nested Maybe")}))
+#                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                    ^^^^ source.hydra
+>                _ = left("expected null or single-element array for nested optional")}))
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^ source.hydra keyword.other.wildcard.hydra
 #                 ^ source.hydra
@@ -1454,9 +1454,9 @@
 #                    ^^^^ source.hydra keyword.control.hydra
 #                        ^ source.hydra
 #                         ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                                                ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                                                 ^^^^^ source.hydra
+#                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                                    ^^^^^ source.hydra
 >          (plainNode
 #^^^^^^^^^^^ source.hydra
 #           ^^^^^^^^^ source.hydra variable.other.hydra
@@ -5613,14 +5613,14 @@
 #                             ^ source.hydra
 #                              ^^^ source.hydra variable.other.hydra
 #                                 ^^ source.hydra
->                  left("expected single-element array for Just")
+>                  left("expected single-element array for given")
 #^^^^^^^^^^^^^^^^^^ source.hydra
 #                  ^^^^ source.hydra keyword.control.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                              ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                               ^^ source.hydra
+#                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                               ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                ^^ source.hydra
 >                  (λfirstVal. eithers.map
 #^^^^^^^^^^^^^^^^^^^ source.hydra
 #                   ^ source.hydra storage.type.function.lambda.hydra
@@ -5739,15 +5739,15 @@
 #                               ^ source.hydra
 #                                ^^^ source.hydra variable.other.hydra
 #                                   ^^ source.hydra
->                    left("expected single-element array for Just")) in
+>                    left("expected single-element array for given")) in
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^ source.hydra keyword.control.hydra
 #                        ^ source.hydra
 #                         ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                                ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                                 ^^^ source.hydra
-#                                                                    ^^ source.hydra keyword.control.hydra
+#                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                  ^^^ source.hydra
+#                                                                     ^^ source.hydra keyword.control.hydra
 >            case Value value {
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^ source.hydra keyword.control.hydra
@@ -5787,7 +5787,7 @@
 #                                          ^ source.hydra
 #                                           ^^^ source.hydra variable.other.hydra
 #                                              ^^ source.hydra
->              _ = left("expected null or single-element array for nested Maybe")})
+>              _ = left("expected null or single-element array for nested optional")})
 #^^^^^^^^^^^^^^ source.hydra
 #              ^ source.hydra keyword.other.wildcard.hydra
 #               ^ source.hydra
@@ -5796,9 +5796,9 @@
 #                  ^^^^ source.hydra keyword.control.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                                              ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                                               ^^^^ source.hydra
+#                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                                  ^^^^ source.hydra
 >            (case Value value {
 #^^^^^^^^^^^^^ source.hydra
 #             ^^^^ source.hydra keyword.control.hydra
@@ -8477,9 +8477,9 @@
 #                                                                   ^ source.hydra
 #                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 >
->## Parse an IEEE sentinel string (NaN, Infinity, -Infinity, -0.0) to a float64. Returns Nothing for unrecognized strings.
+>## Parse an IEEE sentinel string (NaN, Infinity, -Infinity, -0.0) to a float64. Returns none for unrecognized strings.
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term parseSpecialFloat =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -8543,9 +8543,9 @@
 #^^^^^^ source.hydra
 #      ^^^^ source.hydra keyword.control.hydra
 >
->## Parse an IEEE sentinel string (NaN, Infinity, -Infinity, -0.0) to a float32. Returns Nothing for unrecognized strings.
+>## Parse an IEEE sentinel string (NaN, Infinity, -Infinity, -0.0) to a float32. Returns none for unrecognized strings.
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term parseSpecialFloat32 =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra

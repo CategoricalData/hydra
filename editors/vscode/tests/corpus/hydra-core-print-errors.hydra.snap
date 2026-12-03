@@ -71,9 +71,9 @@
 #      ^ source.hydra
 #       ^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.namespace.hydra
 >
->## Show a checking error as a string
+>## Print a checking error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term checkingError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -173,9 +173,9 @@
 #                          ^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
 #                                                ^^ source.hydra
 >
->## Show a decoding error as a string
+>## Print a decoding error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term decodingError = λde. strings.concat2 "decoding error: " (DecodingError[] de)
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -200,9 +200,9 @@
 #                                                                              ^^ source.hydra variable.other.hydra
 #                                                                                ^^ source.hydra
 >
->## Show an error as a string
+>## Print an error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term error =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -334,9 +334,9 @@
 #                    ^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
 #                                    ^^ source.hydra
 >
->## Show an extraction error as a string
+>## Print an extraction error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term extractionError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -513,9 +513,9 @@
 #                                                                                                                      ^ source.hydra variable.other.hydra
 #                                                                                                                       ^^^ source.hydra
 >
->## Show an incorrect unification error as a string
+>## Print an incorrect unification error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term incorrectUnificationError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -556,9 +556,9 @@
 #                                                            ^^^^^ source.hydra variable.other.hydra
 #                                                                 ^^ source.hydra
 >
->## Show an inference error as a string, including the subterm path where applicable
+>## Print an inference error as a string, including the subterm path where applicable
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term inferenceError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -700,9 +700,9 @@
 #                                                                                        ^^^^^ source.hydra variable.other.hydra
 #                                                                                             ^^^ source.hydra
 >
->## Show a not-a-forall-type error as a string
+>## Print a not-a-forall-type error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term notAForallTypeError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -796,9 +796,9 @@
 #                        ^^^^ source.hydra variable.other.hydra
 #                            ^^ source.hydra
 >
->## Show a not-a-function-type error as a string
+>## Print a not-a-function-type error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term notAFunctionTypeError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -839,9 +839,9 @@
 #                                                                                                  ^^^ source.hydra variable.other.hydra
 #                                                                                                     ^^ source.hydra
 >
->## Show an other error as a string
+>## Print an other error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term otherError = λoe. OtherError[] oe
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -859,9 +859,9 @@
 #                                   ^ source.hydra
 #                                    ^^ source.hydra variable.other.hydra
 >
->## Show a resolution error as a string, including the offending name or shape
+>## Print a resolution error as a string, including the offending name or shape
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term resolutionError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -1376,9 +1376,9 @@
 #                            ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                             ^^ source.hydra
 >
->## Show a type arity mismatch error as a string
+>## Print a type arity mismatch error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term typeArityMismatchError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -1514,9 +1514,9 @@
 #                        ^^^^ source.hydra variable.other.hydra
 #                            ^^ source.hydra
 >
->## Show a type mismatch error as a string
+>## Print a type mismatch error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term typeMismatchError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -1585,9 +1585,9 @@
 #                                                                                       ^^^^^^ source.hydra variable.other.hydra
 #                                                                                             ^^ source.hydra
 >
->## Show an unbound type variables error as a string
+>## Print an unbound type variables error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term unboundTypeVariablesError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -1667,9 +1667,9 @@
 #                                                                                                                  ^^^ source.hydra variable.other.hydra
 #                                                                                                                     ^^ source.hydra
 >
->## Show an unequal types error as a string
+>## Print an unequal types error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term unequalTypesError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -1736,9 +1736,9 @@
 #                                                                     ^^^^ source.hydra variable.other.hydra
 #                                                                         ^^ source.hydra
 >
->## Show a unification error as a string
+>## Print a unification error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term unificationError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -1829,9 +1829,9 @@
 #                                                                                              ^^^ source.hydra variable.other.hydra
 #                                                                                                 ^^ source.hydra
 >
->## Show an unsupported term variant error as a string
+>## Print an unsupported term variant error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term unsupportedTermVariantError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -1860,9 +1860,9 @@
 #                                                                                                          ^ source.hydra variable.other.hydra
 #                                                                                                           ^^^ source.hydra
 >
->## Show an untyped lambda error as a string
+>## Print an untyped lambda error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term untypedLambdaError = λ_. "untyped lambda"
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -1878,9 +1878,9 @@
 #                               ^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
 #                                             ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 >
->## Show an untyped let binding error as a string
+>## Print an untyped let binding error as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term untypedLetBindingError =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra

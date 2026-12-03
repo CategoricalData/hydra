@@ -142,9 +142,9 @@
 #                                                                                                 ^^^^ source.hydra variable.other.hydra
 #                                                                                                     ^^ source.hydra
 >
->## Show a definition as a string, shortening nominal references via the given import-alias map (#803)
+>## Print a definition as a string, shortening nominal references via the given import-alias map (#803)
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term definition =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -246,9 +246,9 @@
 #                                                                                             ^ source.hydra variable.other.hydra
 #                                                                                              ^^ source.hydra
 >
->## Show an EntityMetadata as a block of '##' doc-comment lines
+>## Print an EntityMetadata as a block of '##' doc-comment lines
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term entityMetadataDoc =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -632,9 +632,9 @@
 #                                                               ^^^^^^^^ source.hydra variable.other.hydra
 #                                                                       ^^ source.hydra
 >
->## Show an EntityReference using the type/term/primitive/module/package/term-expr/type-expr tags
+>## Print an EntityReference using the type/term/primitive/module/package/term-expr/type-expr tags
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term entityReferenceDoc =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -1457,9 +1457,9 @@
 #        ^^^^^^^ source.hydra variable.other.hydra
 #               ^^ source.hydra
 >
->## Show a module dependency as an import declaration, using the given alias map
+>## Print a module dependency as an import declaration, using the given alias map
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term importDecl =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -2329,9 +2329,9 @@
 #                        ^ source.hydra
 #                         ^^^^^^^^^^^^ source.hydra variable.other.hydra
 >
->## Show a module as a string; context-free, so every real dependency stays aliased with a printed import line
+>## Print a module as a string; context-free, so every real dependency stays aliased with a printed import line
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term moduleDefinition = λmod. moduleDefinitionWith maps.empty mod
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -2349,9 +2349,9 @@
 #                                                             ^ source.hydra
 #                                                              ^^^ source.hydra variable.other.hydra
 >
->## Show a module as a string, given the full declared-name universe of modules in scope (#5/#711)
+>## Print a module as a string, given the full declared-name universe of modules in scope (#5/#711)
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term moduleDefinitionWith =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -2616,9 +2616,9 @@
 #                                              ^^^^^^^^ source.hydra variable.other.hydra
 #                                                      ^^ source.hydra
 >
->## Show a module name as a string
+>## Print a module name as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term moduleNameString = λn. ModuleName[] n
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -2636,9 +2636,9 @@
 #                                        ^ source.hydra
 #                                         ^ source.hydra variable.other.hydra
 >
->## Show a primitive definition as a string, shortening nominal references via the given import-alias map (#803)
+>## Print a primitive definition as a string, shortening nominal references via the given import-alias map (#803)
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term primitiveDefinition =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -3087,9 +3087,9 @@
 #                                               ^^^^^^^^^^ source.hydra variable.other.hydra
 #                                                         ^^ source.hydra
 >
->## Show a term definition as a string, shortening nominal references via the given import-alias map (#803)
+>## Print a term definition as a string, shortening nominal references via the given import-alias map (#803)
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term termDefinition =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -3405,9 +3405,9 @@
 #                                                  ^^ source.hydra
 #                                                    ^^^^^^^^^^^ source.hydra variable.other.hydra
 >
->## Show a type definition as a string, shortening nominal references via the given import-alias map (#803)
+>## Print a type definition as a string, shortening nominal references via the given import-alias map (#803)
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term typeDefinition =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra

@@ -103,9 +103,9 @@
 #      ^ source.hydra
 #       ^^^^^^^^^^^^^^^^^ source.hydra entity.name.namespace.hydra
 >
->## Show a binding as a string
+>## Print a binding as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term binding = bindingAliased maps.empty
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -117,9 +117,9 @@
 #                             ^ source.hydra
 #                              ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 >
->## Show a binding as a string, shortening nominal references via the given import-alias map (#803)
+>## Print a binding as a string, shortening nominal references via the given import-alias map (#803)
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term bindingAliased =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -232,9 +232,9 @@
 #                                                               ^ source.hydra variable.other.hydra
 #                                                                ^^ source.hydra
 >
->## Show a binding as a line-layout expression, shortening nominal references via the given import-alias map (#803)
+>## Print a binding as a line-layout expression, shortening nominal references via the given import-alias map (#803)
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term bindingExprAliased =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -507,9 +507,9 @@
 #                                                                   ^^^^^^^^^ source.hydra variable.other.hydra
 #                                                                            ^^^ source.hydra
 >
->## Show a case statement applied to a scrutinee as 'case T x {...}', shortening nominal references via the given import-alias map (#857)
+>## Print a case statement applied to a scrutinee as 'case T x {...}', shortening nominal references via the given import-alias map (#857)
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term caseApplicationExprAliased =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -1022,9 +1022,9 @@
 #                                   ^^^^^^^ source.hydra variable.other.hydra
 #                                          ^^^^ source.hydra
 >
->## Show a case statement as a string, shortening nominal references via the given import-alias map (#803)
+>## Print a case statement as a string, shortening nominal references via the given import-alias map (#803)
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term caseStatement =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -1211,9 +1211,9 @@
 #                                                         ^^^^^^^^^ source.hydra variable.other.hydra
 #                                                                  ^^ source.hydra
 >
->## Show a case statement as a line-layout expression, shortening nominal references via the given import-alias map (#803)
+>## Print a case statement as a line-layout expression, shortening nominal references via the given import-alias map (#803)
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term caseStatementExprAliased =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -1567,9 +1567,9 @@
 #                                             ^^^^^^^^^^ source.hydra variable.other.hydra
 #                                                       ^^^ source.hydra
 >
->## Show an Either value using given functions for left and right
+>## Print an Either value using given functions for left and right
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term either =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -1997,9 +1997,9 @@
 #                                                                                                           ^ source.hydra variable.other.hydra
 #                                                                                                            ^^^^^^^^^^ source.hydra
 >
->## Show a field as a string, shortening nominal references in its term via the given alias map (#803)
+>## Print a field as a string, shortening nominal references in its term via the given alias map (#803)
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term field =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -2048,9 +2048,9 @@
 #                                                                        ^^^^^^ source.hydra variable.other.hydra
 #                                                                              ^^^ source.hydra
 >
->## Show a field as a line-layout expression, shortening nominal references in its term via the given alias map (#803)
+>## Print a field as a line-layout expression, shortening nominal references in its term via the given alias map (#803)
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term fieldExprAliased =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -2302,9 +2302,9 @@
 #                                                           ^^^^^ source.hydra constant.language.boolean.hydra
 #                                                                ^^ source.hydra
 >
->## Show a field type as a string, shortening nominal references in its type via the given alias map (#803)
+>## Print a field type as a string, shortening nominal references in its type via the given alias map (#803)
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term fieldType =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -2385,9 +2385,9 @@
 #                                                             ^^^^^^ source.hydra variable.other.hydra
 #                                                                   ^^^ source.hydra
 >
->## Show a field type as a block-layout expression, with its description (if any) as a preceding '##' comment line
+>## Print a field type as a block-layout expression, with its description (if any) as a preceding '##' comment line
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term fieldTypeExpr =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -2516,9 +2516,9 @@
 #                                                                   ^^^^^^^^ source.hydra variable.other.hydra
 #                                                                           ^^^^ source.hydra
 >
->## Show a list of fields as a string, shortening nominal references via the given alias map (#803)
+>## Print a list of fields as a string, shortening nominal references via the given alias map (#803)
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term fields =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -2571,9 +2571,9 @@
 #                                                           ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                            ^^ source.hydra
 >
->## Show a float value as a string
+>## Print a float value as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term float =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -2629,9 +2629,9 @@
 #                                                            ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                             ^^ source.hydra
 >
->## Show a float type as a string
+>## Print a float type as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term floatType = λft. case FloatType ft {float32 _ = "float32", float64 _ = "float64"}
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -3040,9 +3040,9 @@
 #                                                                                                                ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                                                                                 ^^^ source.hydra
 >
->## Show an injection as a string, shortening the type name via the given import-alias map (#803)
+>## Print an injection as a string, shortening the type name via the given import-alias map (#803)
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term injection =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -3106,9 +3106,9 @@
 #                                                                         ^ source.hydra variable.other.hydra
 #                                                                          ^^^ source.hydra
 >
->## Show an injection as a line-layout expression, shortening the type name via the given import-alias map (#803)
+>## Print an injection as a line-layout expression, shortening the type name via the given import-alias map (#803)
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term injectionExprAliased =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -3272,9 +3272,9 @@
 #                                                                              ^ source.hydra variable.other.hydra
 #                                                                               ^^^ source.hydra
 >
->## Show an integer value as a string
+>## Print an integer value as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term integer =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -3456,9 +3456,9 @@
 #                                                         ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                          ^^ source.hydra
 >
->## Show an integer type as a string
+>## Print an integer type as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term integerType =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -4238,9 +4238,9 @@
 #                                                              ^^^^^ source.hydra constant.language.boolean.hydra
 #                                                                   ^^ source.hydra
 >
->## Show a lambda as a string, shortening nominal references in its domain/body via the given alias map (#803)
+>## Print a lambda as a string, shortening nominal references in its domain/body via the given alias map (#803)
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term lambda =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -4398,9 +4398,9 @@
 #                                                                                                    ^^^^ source.hydra variable.other.hydra
 #                                                                                                        ^^ source.hydra
 >
->## Show a lambda as a line-layout expression, shortening nominal references in its domain/body via the given alias map (#803)
+>## Print a lambda as a line-layout expression, shortening nominal references in its domain/body via the given alias map (#803)
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term lambdaExprAliased =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -4822,9 +4822,9 @@
 #          ^^^^^^^^ source.hydra variable.other.hydra
 #                  ^^^ source.hydra
 >
->## Show a let expression as a string
+>## Print a let expression as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term let = letAliased maps.empty
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -4836,9 +4836,9 @@
 #                     ^ source.hydra
 #                      ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 >
->## Show a let expression as a string, shortening nominal references via the given import-alias map (#803)
+>## Print a let expression as a string, shortening nominal references via the given import-alias map (#803)
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term letAliased =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -4929,9 +4929,9 @@
 #                                                                                       ^^^ source.hydra variable.other.hydra
 #                                                                                          ^^ source.hydra
 >
->## Show a let expression as a line-layout expression, shortening nominal references via the given import-alias map (#803)
+>## Print a let expression as a line-layout expression, shortening nominal references via the given import-alias map (#803)
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term letExprAliased =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -5570,9 +5570,9 @@
 #                                  ^ source.hydra
 #                                   ^^^^^^^^^ source.hydra variable.other.hydra
 >
->## Show a list using a given function to show each element
+>## Print a list using a given function to print each element
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term list = λf, xs. let elementStrs := lists.map f xs in strings.concat ["[", strings.join ", " elementStrs, "]"]
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -5620,9 +5620,9 @@
 #                                                                                                               ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                                                                                ^^ source.hydra
 >
->## Show a literal as a string
+>## Print a literal as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term literal =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -5730,9 +5730,9 @@
 #                                ^ source.hydra variable.other.hydra
 #                                 ^^ source.hydra
 >
->## Show a literal type as a string
+>## Print a literal type as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term literalType =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -5824,9 +5824,9 @@
 #                        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                         ^^ source.hydra
 >
->## Show a map using given functions to show keys and values, in canonical (ascending key) order
+>## Print a map using given functions to print keys and values, in canonical (ascending key) order
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term map =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -5910,9 +5910,9 @@
 #                                                          ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                           ^^ source.hydra
 >
->## Show an optional value using a given function to show the element
+>## Print an optional value using a given function to print the element
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term optional = λf, mx. match mx "none" (λx. strings.concat2 "given(" (strings.concat2 (f x) ")"))
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -5956,9 +5956,9 @@
 #                                                                                               ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                                                                ^^^ source.hydra
 >
->## Show a pair using given functions to show each element
+>## Print a pair using given functions to print each element
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term pair = λshowA, showB, p. strings.concat ["(", showA (first p), ", ", showB (second p), ")"]
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -6581,9 +6581,9 @@
 #                 ^ source.hydra variable.other.hydra
 #                  ^^^ source.hydra
 >
->## Show a primitive's signature as a string: a named parameter list and result type, shortening nominal references via the given alias map (#837)
+>## Print a primitive's signature as a string: a named parameter list and result type, shortening nominal references via the given alias map (#837)
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term primitiveSignatureAliased =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -7046,9 +7046,9 @@
 #                                                                                               ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                                                                ^^ source.hydra
 >
->## Show a binder-head name as a string; a dot forces backtick-escaping here (#2.4 case 3), and '_' is the bare wildcard (#857).
+>## Print a binder-head name as a string; a dot forces backtick-escaping here (#2.4 case 3), and '_' is the bare wildcard (#857).
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term printBinderName =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -7108,9 +7108,9 @@
 #                                                                                                         ^ source.hydra variable.other.hydra
 #                                                                                                          ^^ source.hydra
 >
->## Show a name in field position, backtick-escaping only if it is not a bare name; reserved words stay bare (#857).
+>## Print a name in field position, backtick-escaping only if it is not a bare name; reserved words stay bare (#857).
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term printFieldName = λn. let s := Name[] n in ifElse (isBareName s) s (printBacktickedName s)
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -7149,9 +7149,9 @@
 #                                                                                            ^ source.hydra variable.other.hydra
 #                                                                                             ^^ source.hydra
 >
->## Show a name as a string, backtick-escaping iff it is not bare or is a reserved word (#2.4).
+>## Print a name as a string, backtick-escaping iff it is not bare or is a reserved word (#2.4).
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term printName =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -7199,9 +7199,9 @@
 #                                                                                                       ^ source.hydra variable.other.hydra
 #                                                                                                        ^^ source.hydra
 >
->## Show a nominal name, shortened via the given import-alias map when its module is aliased (#803).
+>## Print a nominal name, shortened via the given import-alias map when its module is aliased (#803).
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term printNameAliased =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -7449,9 +7449,9 @@
 #                                                                                                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                                                                                    ^^ source.hydra
 >
->## Show a projection as a string, shortening the type name via the given import-alias map (#803)
+>## Print a projection as a string, shortening the type name via the given import-alias map (#803)
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term projection =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -7554,9 +7554,9 @@
 #                                         ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                          ^^ source.hydra
 >
->## Show a set using a given function to show each element, in canonical (ascending) order
+>## Print a set using a given function to print each element, in canonical (ascending) order
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term set =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -7612,9 +7612,9 @@
 #                                                             ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                              ^^ source.hydra
 >
->## Show a single field in sugar form: bareword 'name' for a unit value, else 'name = term' (#809)
+>## Print a single field in sugar form: bareword 'name' for a unit value, else 'name = term' (#809)
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term sugarField =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -7689,9 +7689,9 @@
 #                                                                                      ^^^^^ source.hydra variable.other.hydra
 #                                                                                           ^^^ source.hydra
 >
->## Show a single field as a line-layout sugar expression: bareword 'name' for a unit value, else 'name = term' (#809)
+>## Print a single field as a line-layout sugar expression: bareword 'name' for a unit value, else 'name = term' (#809)
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term sugarFieldExprAliased =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -7925,9 +7925,9 @@
 #                                                                 ^^^^^^^^^ source.hydra variable.other.hydra
 #                                                                          ^^^^ source.hydra
 >
->## Show fields as nominal-construction sugar, abbreviating unit-valued fields bareword (#809)
+>## Print fields as nominal-construction sugar, abbreviating unit-valued fields bareword (#809)
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term sugarFields =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -7980,9 +7980,9 @@
 #                                                           ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                            ^^ source.hydra
 >
->## Show fields as a line-layout nominal-construction-sugar expression, abbreviating unit-valued fields bareword (#809)
+>## Print fields as a line-layout nominal-construction-sugar expression, abbreviating unit-valued fields bareword (#809)
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term sugarFieldsExprAliased =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -8052,9 +8052,9 @@
 #                                           ^^^^^^^^^^ source.hydra variable.other.hydra
 #                                                     ^^ source.hydra
 >
->## Show a term as a string
+>## Print a term as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term term = termAliased maps.empty
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -8066,9 +8066,9 @@
 #                       ^ source.hydra
 #                        ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 >
->## Show a term as a string, shortening nominal references via the given import-alias map (#803)
+>## Print a term as a string, shortening nominal references via the given import-alias map (#803)
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term termAliased = λaliases, t. printExpr (termExprAliased aliases t)
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -8092,9 +8092,9 @@
 #                                                                   ^ source.hydra variable.other.hydra
 #                                                                    ^^ source.hydra
 >
->## Show a term as a string at a given minimum context precedence, adding minimal parentheses
+>## Print a term as a string at a given minimum context precedence, adding minimal parentheses
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term termAtPrec = λaliases, ctx, t. printExpr (termExprAtPrec aliases ctx t)
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -8123,9 +8123,9 @@
 #                                                                          ^ source.hydra variable.other.hydra
 #                                                                           ^^ source.hydra
 >
->## Show a term as a line-layout expression at the top-level context, shortening nominal references via the given import-alias map (#803)
+>## Print a term as a line-layout expression at the top-level context, shortening nominal references via the given import-alias map (#803)
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term termExprAliased = λaliases, t. termExprAtPrecBudget maxLineWidth aliases 0:int32 t
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -8152,9 +8152,9 @@
 #                                                                                     ^ source.hydra
 #                                                                                      ^ source.hydra variable.other.hydra
 >
->## Show a term as a line-layout expression at a given minimum context precedence, with a full line-width budget
+>## Print a term as a line-layout expression at a given minimum context precedence, with a full line-width budget
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term termExprAtPrec = λaliases, ctx, t. termExprAtPrecBudget maxLineWidth aliases ctx t
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -8182,9 +8182,9 @@
 #                                                                                     ^ source.hydra
 #                                                                                      ^ source.hydra variable.other.hydra
 >
->## Show a term as a line-layout expression at a given minimum context precedence and available-width budget, adding minimal parentheses
+>## Print a term as a line-layout expression at a given minimum context precedence and available-width budget, adding minimal parentheses
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term termExprAtPrecBudget =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -10719,9 +10719,9 @@
 #                ^^^^^ source.hydra variable.other.hydra
 #                     ^^^^^ source.hydra
 >
->## Show a term signature as a string, preserving each parameter's lazy marking
+>## Print a term signature as a string, preserving each parameter's lazy marking
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term termSignature = termSignatureAliased maps.empty
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -10733,9 +10733,9 @@
 #                                         ^ source.hydra
 #                                          ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 >
->## Show a term signature as a string (preserving lazy markings), shortening nominal references via the given alias map (#803)
+>## Print a term signature as a string (preserving lazy markings), shortening nominal references via the given alias map (#803)
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term termSignatureAliased =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -11202,9 +11202,9 @@
 #                                          ^^ source.hydra variable.other.hydra
 #                                            ^^ source.hydra
 >
->## Show a type as a string
+>## Print a type as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term type = typeAliased maps.empty
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -11216,9 +11216,9 @@
 #                       ^ source.hydra
 #                        ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 >
->## Show a type as a string, shortening nominal references via the given import-alias map (#803)
+>## Print a type as a string, shortening nominal references via the given import-alias map (#803)
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term typeAliased = λaliases, typ. typeAtPrec aliases 0:int32 typ
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -11243,9 +11243,9 @@
 #                                                            ^ source.hydra
 #                                                             ^^^ source.hydra variable.other.hydra
 >
->## Show a type as a string at a given minimum context precedence, adding minimal parentheses
+>## Print a type as a string at a given minimum context precedence, adding minimal parentheses
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term typeAtPrec =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -12457,9 +12457,9 @@
 #                                                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                                    ^^^ source.hydra
 >
->## Show a type scheme as a string
+>## Print a type scheme as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term typeScheme = typeSchemeAliased maps.empty
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -12471,9 +12471,9 @@
 #                                   ^ source.hydra
 #                                    ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 >
->## Show a type scheme as a string, shortening nominal references in its body via the given alias map (#803)
+>## Print a type scheme as a string, shortening nominal references in its body via the given alias map (#803)
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term typeSchemeAliased =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra

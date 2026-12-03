@@ -559,9 +559,9 @@
 #            ^^^ source.hydra variable.other.hydra
 #               ^^^ source.hydra
 >
->## Check for module namespaces that conflict when mapped to target language paths
+>## Check for module names that conflict when mapped to target language paths
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term checkConflictingModuleNames =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -2255,9 +2255,9 @@
 #                ^ source.hydra
 #                 ^^^^^^ source.hydra variable.other.hydra
 >
->## Check for duplicate module namespaces in a package
+>## Check for duplicate module names in a package
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term checkDuplicateModuleNames =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -2477,9 +2477,9 @@
 #                                                                                                              ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                               ^^ source.hydra
 >
->## Check that no module namespace is declared by more than one package, across the whole universe of packages.
+>## Check that no module name is declared by more than one package, across the whole universe of packages.
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term checkModulePartition =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -2732,9 +2732,9 @@
 #                ^ source.hydra
 #                 ^^^^^^ source.hydra variable.other.hydra
 >
->## Check for module namespaces that are a strict dotted-prefix of another module namespace in the same package
+>## Check for module names that are a strict dotted-prefix of another module name in the same package
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term checkNestedModuleNames =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra

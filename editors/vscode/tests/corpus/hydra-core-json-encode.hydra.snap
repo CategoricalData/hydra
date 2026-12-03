@@ -6031,9 +6031,9 @@
 #                                                                ^^^ source.hydra variable.other.hydra
 #                                                                   ^^^^^ source.hydra
 >
->## Encode a Hydra term to a JSON value without type information. Falls back to array-wrapped Maybe encoding.
+>## Encode a Hydra term to a JSON value without type information. Falls back to array-wrapped optional encoding.
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term toJsonUntyped =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra

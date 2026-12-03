@@ -1122,7 +1122,7 @@ term inferTypeOfMap =
                   (lists.concat [kcons, vcons]))
                 (λmcResult. right(mcResult)))))
 
-## Infer the type of a Maybe value. Paper: inference.tex, rules Opt_0 and Opt_1.
+## Infer the type of an optional value. Paper: inference.tex, rules Opt_0 and Opt_1.
 term inferTypeOfOptional =
   λfcx, cx, schema, m.
     let trmCons := λterms. Term{optional = lists.head terms}
@@ -1549,7 +1549,7 @@ term mergeClassConstraints =
       m1
       (maps.toList m2)
 
-## Show an inference result for debugging
+## Print an inference result for debugging
 term showInferenceResult =
   λresult.
     let `term` := InferenceResult[term] result in

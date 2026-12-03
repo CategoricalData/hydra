@@ -6400,9 +6400,9 @@
 #                                                                                               ^ source.hydra variable.other.hydra
 #                                                                                                ^^^ source.hydra
 >
->## Compute the numeric value of a hex digit character code (0-15), or Nothing if not a hex digit
+>## Compute the numeric value of a hex digit character code (0-15), or none if not a hex digit
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term escapeHexDigitValue =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra

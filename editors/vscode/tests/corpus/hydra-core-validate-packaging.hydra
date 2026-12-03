@@ -71,7 +71,7 @@ term appendFindingPackage =
               acc)
             acc))
 
-## Check for module namespaces that conflict when mapped to target language paths
+## Check for module names that conflict when mapped to target language paths
 term checkConflictingModuleNames =
   λpkg.
     let result := lists.foldl
@@ -273,7 +273,7 @@ term checkDuplicateDefinitionNames =
         (Module[definitions] mod) in
     pairs.second result
 
-## Check for duplicate module namespaces in a package
+## Check for duplicate module names in a package
 term checkDuplicateModuleNames =
   λpkg.
     let result := lists.foldl
@@ -301,7 +301,7 @@ term checkModuleNameConvention =
       none
       given(InvalidModuleError{invalidModuleNameConvention = InvalidModuleNameConventionError{moduleName = ns}})
 
-## Check that no module namespace is declared by more than one package, across the whole universe of packages.
+## Check that no module name is declared by more than one package, across the whole universe of packages.
 term checkModulePartition =
   λpkgs.
     let declaredPairs := lists.concat (lists.map (λp. lists.map (λm. (m, pairs.first p)) (pairs.second p)) pkgs) in
@@ -332,7 +332,7 @@ term checkModulePartition =
         declaredPairs in
     pairs.second result
 
-## Check for module namespaces that are a strict dotted-prefix of another module namespace in the same package
+## Check for module names that are a strict dotted-prefix of another module name in the same package
 term checkNestedModuleNames =
   λpkg.
     let isDottedPrefixOf := λa, b.

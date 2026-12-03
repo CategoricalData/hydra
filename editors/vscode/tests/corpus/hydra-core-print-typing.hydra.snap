@@ -47,9 +47,9 @@
 #      ^ source.hydra
 #       ^^^^^^^^^^^^^^^^^ source.hydra entity.name.namespace.hydra
 >
->## Show a type constraint as a string
+>## Print a type constraint as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term typeConstraint =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -109,9 +109,9 @@
 #                                                ^^^^ source.hydra variable.other.hydra
 #                                                    ^^ source.hydra
 >
->## Show a type substitution as a string
+>## Print a type substitution as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term typeSubst =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra

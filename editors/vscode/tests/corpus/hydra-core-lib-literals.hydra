@@ -273,7 +273,7 @@ primitive int8ToBigint (x: int8) : bigint
 
 ## Parse a string as a bigint.
 ##
-## parseBigint(s) returns Just(x) where x is the bigint parsed from s, or Nothing if s is not a valid bigint literal.
+## parseBigint(s) returns given(x) where x is the bigint parsed from s, or none if s is not a valid bigint literal.
 ## Accepted syntax follows the Haskell Show/Read convention: an optional leading minus sign followed by a sequence of decimal digits. Whitespace is not stripped; leading or trailing whitespace causes parse failure.
 ## Total.
 ## Renamed from hydra.lib.literals.readBigint.
@@ -287,7 +287,7 @@ primitive parseBigint (s: string) : optional<bigint>
 
 ## Parse a string as a boolean.
 ##
-## parseBoolean(s) returns Just(true) for "true", Just(false) for "false", and Nothing for any other input (including "True"/"False" with capital initial letter on some hosts; behavior on capitalized forms is host-defined and should not be relied upon).
+## parseBoolean(s) returns given(true) for "true", given(false) for "false", and none for any other input (including "True"/"False" with capital initial letter on some hosts; behavior on capitalized forms is host-defined and should not be relied upon).
 ## Total.
 ## Renamed from hydra.lib.literals.readBoolean.
 ##
@@ -300,7 +300,7 @@ primitive parseBoolean (s: string) : optional<boolean>
 
 ## Parse a string as a decimal.
 ##
-## parseDecimal(s) returns Just(x) where x is the decimal parsed from s, or Nothing on parse failure.
+## parseDecimal(s) returns given(x) where x is the decimal parsed from s, or none on parse failure.
 ## Accepted syntax is the standard decimal literal: an optional sign, an integer part, an optional fractional part, and an optional exponent (e.g. -1.5, 2e10, 0.0).
 ## Total.
 ## Renamed from hydra.lib.literals.readDecimal.
@@ -314,7 +314,7 @@ primitive parseDecimal (s: string) : optional<decimal>
 
 ## Parse a string as a float32.
 ##
-## parseFloat32(s) returns Just(x) where x is the IEEE 754 binary32 value closest to the number parsed from s under roundTiesToEven, or Nothing on parse failure.
+## parseFloat32(s) returns given(x) where x is the IEEE 754 binary32 value closest to the number parsed from s under roundTiesToEven, or none on parse failure.
 ## Accepted special-value literals ("NaN", "Infinity", "-Infinity", etc.) and their capitalization are host-defined.
 ## Total.
 ## Renamed from hydra.lib.literals.readFloat32.
@@ -328,7 +328,7 @@ primitive parseFloat32 (s: string) : optional<float32>
 
 ## Parse a string as a float64.
 ##
-## parseFloat64(s) returns Just(x) where x is the IEEE 754 binary64 value closest to the number parsed from s under roundTiesToEven, or Nothing on parse failure.
+## parseFloat64(s) returns given(x) where x is the IEEE 754 binary64 value closest to the number parsed from s under roundTiesToEven, or none on parse failure.
 ## Accepted special-value literals ("NaN", "Infinity", "-Infinity", etc.) and their capitalization are host-defined.
 ## Total.
 ## Renamed from hydra.lib.literals.readFloat64.
@@ -342,7 +342,7 @@ primitive parseFloat64 (s: string) : optional<float64>
 
 ## Parse a string as an int16.
 ##
-## parseInt16(s) returns Just(x) where x is the int16 parsed from s, or Nothing if s is not a valid integer literal or the parsed value is outside [-2^15, 2^15-1].
+## parseInt16(s) returns given(x) where x is the int16 parsed from s, or none if s is not a valid integer literal or the parsed value is outside [-2^15, 2^15-1].
 ## Total.
 ## Renamed from hydra.lib.literals.readInt16.
 ##
@@ -355,7 +355,7 @@ primitive parseInt16 (s: string) : optional<int16>
 
 ## Parse a string as an int32.
 ##
-## parseInt32(s) returns Just(x) where x is the int32 parsed from s, or Nothing if s is not a valid integer literal or the parsed value is outside [-2^31, 2^31-1].
+## parseInt32(s) returns given(x) where x is the int32 parsed from s, or none if s is not a valid integer literal or the parsed value is outside [-2^31, 2^31-1].
 ## Total.
 ## Renamed from hydra.lib.literals.readInt32.
 ##
@@ -368,7 +368,7 @@ primitive parseInt32 (s: string) : optional<int32>
 
 ## Parse a string as an int64.
 ##
-## parseInt64(s) returns Just(x) where x is the int64 parsed from s, or Nothing if s is not a valid integer literal or the parsed value is outside [-2^63, 2^63-1].
+## parseInt64(s) returns given(x) where x is the int64 parsed from s, or none if s is not a valid integer literal or the parsed value is outside [-2^63, 2^63-1].
 ## Total.
 ## Renamed from hydra.lib.literals.readInt64.
 ##
@@ -381,7 +381,7 @@ primitive parseInt64 (s: string) : optional<int64>
 
 ## Parse a string as an int8.
 ##
-## parseInt8(s) returns Just(x) where x is the int8 parsed from s, or Nothing if s is not a valid integer literal or the parsed value is outside [-128, 127].
+## parseInt8(s) returns given(x) where x is the int8 parsed from s, or none if s is not a valid integer literal or the parsed value is outside [-128, 127].
 ## Total.
 ## Renamed from hydra.lib.literals.readInt8.
 ##
@@ -392,9 +392,9 @@ primitive parseInt64 (s: string) : optional<int64>
 ## @param s: the string to parse
 primitive parseInt8 (s: string) : optional<int8>
 
-## Parse a string-literal token to a plain string (Just) or Nothing on parse failure.
+## Parse a string-literal token to a plain string (given) or none on parse failure.
 ##
-## parseString(s) parses s as a Haskell-syntax string literal token: an opening double-quote, escaped characters per the Haskell lexical grammar (backslash escapes for special characters and Unicode code points), and a closing double-quote. Returns Just of the decoded payload on success or Nothing on malformed input.
+## parseString(s) parses s as a Haskell-syntax string literal token: an opening double-quote, escaped characters per the Haskell lexical grammar (backslash escapes for special characters and Unicode code points), and a closing double-quote. Returns given of the decoded payload on success or none on malformed input.
 ## Total. The inverse of printString.
 ## Renamed from hydra.lib.literals.readString.
 ##
@@ -407,7 +407,7 @@ primitive parseString (s: string) : optional<string>
 
 ## Parse a string as a uint16.
 ##
-## parseUint16(s) returns Just(x) where x is the uint16 parsed from s, or Nothing if s is not a valid non-negative integer literal or the parsed value is outside [0, 2^16-1].
+## parseUint16(s) returns given(x) where x is the uint16 parsed from s, or none if s is not a valid non-negative integer literal or the parsed value is outside [0, 2^16-1].
 ## Total.
 ## Renamed from hydra.lib.literals.readUint16.
 ##
@@ -420,7 +420,7 @@ primitive parseUint16 (s: string) : optional<uint16>
 
 ## Parse a string as a uint32.
 ##
-## parseUint32(s) returns Just(x) where x is the uint32 parsed from s, or Nothing if s is not a valid non-negative integer literal or the parsed value is outside [0, 2^32-1].
+## parseUint32(s) returns given(x) where x is the uint32 parsed from s, or none if s is not a valid non-negative integer literal or the parsed value is outside [0, 2^32-1].
 ## Total.
 ## Renamed from hydra.lib.literals.readUint32.
 ##
@@ -434,7 +434,7 @@ primitive parseUint32 (s: string) : optional<uint32>
 
 ## Parse a string as a uint64.
 ##
-## parseUint64(s) returns Just(x) where x is the uint64 parsed from s, or Nothing if s is not a valid non-negative integer literal or the parsed value is outside [0, 2^64-1].
+## parseUint64(s) returns given(x) where x is the uint64 parsed from s, or none if s is not a valid non-negative integer literal or the parsed value is outside [0, 2^64-1].
 ## Total.
 ## Renamed from hydra.lib.literals.readUint64.
 ##
@@ -448,7 +448,7 @@ primitive parseUint64 (s: string) : optional<uint64>
 
 ## Parse a string as a uint8.
 ##
-## parseUint8(s) returns Just(x) where x is the uint8 parsed from s, or Nothing if s is not a valid non-negative integer literal or the parsed value is outside [0, 255].
+## parseUint8(s) returns given(x) where x is the uint8 parsed from s, or none if s is not a valid non-negative integer literal or the parsed value is outside [0, 255].
 ## Total.
 ## Renamed from hydra.lib.literals.readUint8.
 ##

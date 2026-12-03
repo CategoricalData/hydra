@@ -10582,9 +10582,9 @@
 #                                  ^^^^^^^^ source.hydra variable.other.hydra
 #                                          ^^^^^^ source.hydra
 >
->## Infer the type of a Maybe value. Paper: inference.tex, rules Opt_0 and Opt_1.
+>## Infer the type of an optional value. Paper: inference.tex, rules Opt_0 and Opt_1.
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term inferTypeOfOptional =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -14702,9 +14702,9 @@
 #                   ^^ source.hydra variable.other.hydra
 #                     ^^ source.hydra
 >
->## Show an inference result for debugging
+>## Print an inference result for debugging
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term showInferenceResult =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra

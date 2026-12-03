@@ -11,9 +11,9 @@
 #      ^ source.hydra
 #       ^^^^^^^^^^^^^^^ source.hydra entity.name.namespace.hydra
 >
->## Show a case convention as a string
+>## Print a case convention as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term caseConvention =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -93,9 +93,9 @@
 #                                        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                         ^^ source.hydra
 >
->## Show a comparison result as a string
+>## Print a comparison result as a string
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term comparison =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra

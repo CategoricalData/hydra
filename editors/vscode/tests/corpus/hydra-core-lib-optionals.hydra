@@ -54,7 +54,7 @@ primitive compose ∀x, y, z. (f: (x → optional<y>), g: (y → optional<z>), x
 ##
 ## foldList(f, acc, xs) folds f over xs from the left, iterating while each application yields given, and returns none as soon as any step yields none. If every element is processed, the result is given of the final accumulator.
 ## foldList(f, acc, xs) is lists.foldl(\m y -> bind(m, \x -> f(x, y)), given(acc), xs); this defining equation is the specification, and the default implementation.
-## Total. Corresponds to a short-circuiting foldM specialised to Maybe.
+## Total. Corresponds to a short-circuiting foldM specialised to optional.
 ##
 ## @availableSince 0.17.6
 ##
