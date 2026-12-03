@@ -100,7 +100,7 @@
 ;; map_optional :: (a -> Either e b) -> Maybe a -> Either e (Maybe b)
 (defvar hydra_overlay_emacs_lisp_lib_eithers_map_optional
   (lambda (f)
-    "Map a function returning Either over a Maybe, or return Right Nothing if Nothing."
+    "Map a function returning Either over an optional, or return Right none if none."
     (lambda (m)
       (if (or (null m) (and (consp m) (eq (car m) :none)))
           (list :right (list :none))

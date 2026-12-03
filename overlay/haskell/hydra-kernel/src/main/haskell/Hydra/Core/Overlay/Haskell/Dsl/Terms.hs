@@ -171,7 +171,7 @@ int8 = literal . Literals.int8
 integer :: IntegerValue -> Term
 integer = literal . Literals.integer
 
--- | Create a 'Just' optional value
+-- | Create a 'given' optional value
 -- Example: just (string "found")
 just :: Term -> Term
 just = optional . Just
@@ -227,7 +227,7 @@ map :: M.Map Term Term -> Term
 map = TermMap
 
 -- | Create a pattern match on a union type
--- Example: match (Name "Result") (Just (string "unknown"))
+-- Example: match (Name "Result") (given (string "unknown"))
 --               ["success">: lambda "s" (var "processSuccess" @@ var "s"),
 --                "error">: lambda "e" (var "handleError" @@ var "e")]
 -- This allows handling different cases of a union type with specific logic for each variant.
@@ -239,12 +239,12 @@ match tname def fields = TermCases $ CaseStatement tname def (fieldToCaseAlterna
     -- fields, so call sites still pass [Field]; convert each to a CaseAlternative here.
     fieldToCaseAlternative (Field fname fterm) = CaseAlternative fname fterm
 
--- | Create a 'Nothing' optional value
+-- | Create a 'none' optional value
 nothing :: Term
 nothing = optional Nothing
 
 -- | Create a Maybe (nullable) term
--- Example: optional (Just (string "found"))
+-- Example: optional (given (string "found"))
 optional :: Maybe Term -> Term
 optional = TermOptional
 

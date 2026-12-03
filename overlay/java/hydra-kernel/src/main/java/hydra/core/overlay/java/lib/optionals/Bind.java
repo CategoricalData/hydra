@@ -20,7 +20,7 @@ import hydra.core.overlay.java.util.Either;
 
 /**
  * Monadic bind for optional values (flatMap).
- * If the optional is Just, applies the function; if Nothing, returns Nothing.
+ * If the optional is given, applies the function; if none, returns none.
  */
 public class Bind extends PrimitiveFunction {
     /**

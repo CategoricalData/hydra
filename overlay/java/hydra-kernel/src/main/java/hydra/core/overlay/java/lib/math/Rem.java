@@ -19,7 +19,7 @@ import hydra.core.overlay.java.util.Either;
 
 
 /**
- * Compute the remainder of integer division, returning Nothing if the divisor is zero.
+ * Compute the remainder of integer division, returning none if the divisor is zero.
  *
  * <p>Constraint-polymorphic ('integral') truncated remainder: the type scheme is {@code integral
  * x => x -> x -> optional x} and the implementation dispatches on the operands' runtime integer

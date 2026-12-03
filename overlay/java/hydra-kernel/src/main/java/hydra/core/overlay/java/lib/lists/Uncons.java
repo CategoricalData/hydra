@@ -24,7 +24,7 @@ import hydra.core.overlay.java.util.Either;
 
 
 /**
- * Split a list into its head and tail, returning Nothing if the list is empty.
+ * Split a list into its head and tail, returning none if the list is empty.
  */
 public class Uncons extends PrimitiveFunction {
     public Name name() {

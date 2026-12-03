@@ -17,7 +17,7 @@ import qualified Data.Set as S
 apply :: [a -> b] -> [a] -> [b]
 apply = (<*>)
 
--- | Return the element at the given index, or Nothing if out of bounds. (Alias of maybeAt.)
+-- | Return the element at the given index, or none if out of bounds. (Alias of maybeAt.)
 at :: Int -> [a] -> Maybe a
 at i l
   | i < 0 || i >= L.length l = Nothing
@@ -84,12 +84,12 @@ foldr = L.foldr
 group :: Eq a => [a] -> [[a]]
 group = L.group
 
--- | Return the first element, or Nothing if the list is empty. (Alias of maybeHead.)
+-- | Return the first element, or none if the list is empty. (Alias of maybeHead.)
 head :: [a] -> Maybe a
 head [] = Nothing
 head (x:_) = Just x
 
--- | Return all elements except the last, or Nothing if the list is empty. (Alias of maybeInit.)
+-- | Return all elements except the last, or none if the list is empty. (Alias of maybeInit.)
 init :: [a] -> Maybe [a]
 init [] = Nothing
 init xs = Just (L.init xs)
@@ -122,7 +122,7 @@ mapOptional = traverse
 mapSet :: Ord b => (a -> [b]) -> S.Set a -> [S.Set b]
 mapSet f s = fmap S.fromList (CM.mapM f (S.toList s))
 
--- | Return the last element, or Nothing if the list is empty. (Alias of maybeLast.)
+-- | Return the last element, or none if the list is empty. (Alias of maybeLast.)
 last :: [a] -> Maybe a
 last [] = Nothing
 last xs = Just (L.last xs)
@@ -163,7 +163,7 @@ sortBy = L.sortOn
 span :: (a -> Bool) -> [a] -> ([a], [a])
 span = L.span
 
--- | Return all elements except the first, or Nothing if the list is empty. (Alias of maybeTail.)
+-- | Return all elements except the first, or none if the list is empty. (Alias of maybeTail.)
 tail :: [a] -> Maybe [a]
 tail [] = Nothing
 tail (_:xs) = Just xs
@@ -180,7 +180,7 @@ takeWhile = L.takeWhile
 transpose :: [[a]] -> [[a]]
 transpose = L.transpose
 
--- | Decompose a list into its head and tail, returning Nothing if the list is empty.
+-- | Decompose a list into its head and tail, returning none if the list is empty.
 uncons :: [a] -> Maybe (a, [a])
 uncons [] = Nothing
 uncons (x:xs) = Just (x, xs)

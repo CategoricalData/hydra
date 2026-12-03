@@ -92,7 +92,7 @@
 ;; char_at :: Int -> String -> Maybe Int
 (defvar hydra_overlay_emacs_lisp_lib_strings_char_at
   (lambda (n)
-    "Get the Unicode code point at a specific index, returning Nothing if out of bounds."
+    "Get the Unicode code point at a specific index, returning none if out of bounds."
     (lambda (s)
       (let ((ms (hydra--ensure-multibyte s)))
         (if (and (>= n 0) (< n (length ms)))

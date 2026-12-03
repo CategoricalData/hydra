@@ -49,7 +49,7 @@
               (funcall g (maybe-value result))))))))
 
 ;; with_default :: a -> Maybe a -> a
-;; Thunk-aware: if def is a zero-arg function (thunk), only called when Maybe is Nothing
+;; Thunk-aware: if def is a zero-arg function (thunk), only called when the optional is none
 (defvar hydra_overlay_common_lisp_lib_optionals_with_default
   (lambda (def)
     (lambda (m)
@@ -85,7 +85,7 @@
             collect (maybe-value result)))))
 
 ;; match :: Maybe a -> b -> (a -> b) -> b
-;; Thunk-aware: if def is a zero-arg function (thunk), only called when Maybe is Nothing
+;; Thunk-aware: if def is a zero-arg function (thunk), only called when the optional is none
 (defvar hydra_overlay_common_lisp_lib_optionals_match
   (lambda (m)
     (lambda (def)

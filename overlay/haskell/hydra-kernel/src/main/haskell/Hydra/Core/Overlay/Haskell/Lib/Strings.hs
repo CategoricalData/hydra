@@ -8,7 +8,7 @@ import qualified Data.List as L
 import qualified Data.List.Split as LS
 
 
--- | Get the Unicode code point of the character at a specific index, returning Nothing if out of bounds.
+-- | Get the Unicode code point of the character at a specific index, returning none if out of bounds.
 charAt :: Int -> String -> Maybe Int
 charAt i s
   | i < 0 || i >= L.length s = Nothing

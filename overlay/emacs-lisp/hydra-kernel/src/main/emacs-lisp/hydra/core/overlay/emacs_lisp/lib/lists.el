@@ -181,7 +181,7 @@
 ;; at :: Int -> [a] -> Maybe a
 (defvar hydra_overlay_emacs_lisp_lib_lists_at
   (lambda (n)
-    "Get the element at a specified index, returning Nothing if the index is out of bounds."
+    "Get the element at a specified index, returning none if the index is out of bounds."
     (lambda (xs)
       (if (and (>= n 0) (< n (length xs)))
           (list :given (nth n xs))
@@ -190,7 +190,7 @@
 ;; head :: [a] -> Maybe a
 (defvar hydra_overlay_emacs_lisp_lib_lists_head
   (lambda (xs)
-    "Get the first element of a list, returning Nothing if the list is empty."
+    "Get the first element of a list, returning none if the list is empty."
     (if (null xs)
         (list :none)
         (list :given (car xs)))))
@@ -198,7 +198,7 @@
 ;; init :: [a] -> Maybe [a]
 (defvar hydra_overlay_emacs_lisp_lib_lists_init
   (lambda (xs)
-    "Return all elements except the last, returning Nothing if the list is empty."
+    "Return all elements except the last, returning none if the list is empty."
     (if (null xs)
         (list :none)
         (list :given (butlast xs)))))
@@ -206,7 +206,7 @@
 ;; last :: [a] -> Maybe a
 (defvar hydra_overlay_emacs_lisp_lib_lists_last
   (lambda (xs)
-    "Get the last element of a list, returning Nothing if the list is empty."
+    "Get the last element of a list, returning none if the list is empty."
     (if (null xs)
         (list :none)
         (list :given (car (last xs))))))
@@ -214,7 +214,7 @@
 ;; tail :: [a] -> Maybe [a]
 (defvar hydra_overlay_emacs_lisp_lib_lists_tail
   (lambda (xs)
-    "Get all elements except the first, returning Nothing if the list is empty."
+    "Get all elements except the first, returning none if the list is empty."
     (if (null xs)
         (list :none)
         (list :given (cdr xs)))))
@@ -325,7 +325,7 @@
 ;; uncons :: [a] -> Maybe (a, [a])
 (defvar hydra_overlay_emacs_lisp_lib_lists_uncons
   (lambda (xs)
-    "Split a list into its head and tail, returning Nothing if the list is empty."
+    "Split a list into its head and tail, returning none if the list is empty."
     (if (null xs)
         (list :none)
         (list :given (list (car xs) (cdr xs))))))

@@ -70,7 +70,7 @@ unqualifiedDep ns = ModuleDependency ns Nothing
 
 -- | Wrap an optional description string as entity metadata carrying only that description.
 -- Used to migrate the former Module/Package `description` field into the `metadata` field
--- without data loss; a Nothing description yields no metadata.
+-- without data loss; a none description yields no metadata.
 descriptionMetadata :: Maybe String -> Maybe EntityMetadata
 descriptionMetadata Nothing = Nothing
 descriptionMetadata desc = Just (EntityMetadata desc [] [] Nothing [])

@@ -13,7 +13,7 @@
 // that invariant for TypeScript. See #677 (floor/Knuth division) for how the
 // helpers came to be shared in the first place.
 //
-// Nothing here may import any other hydra module: it must stay a leaf.
+// none here may import any other hydra module: it must stay a leaf.
 
 export const INT_WIDTH_BITS: Record<string, number> =
   { int8: 8, int16: 16, int32: 32, int64: 64 };

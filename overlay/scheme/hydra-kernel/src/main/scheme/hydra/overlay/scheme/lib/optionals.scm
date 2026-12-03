@@ -68,7 +68,7 @@
                   (f (maybe-value result))))))))
 
     ;; from_optional :: a -> Maybe a -> a
-    ;; Thunk-aware: if def is a zero-arg procedure (thunk), only called when Maybe is Nothing
+    ;; Thunk-aware: if def is a zero-arg procedure (thunk), only called when the optional is none
     (define hydra_overlay_scheme_lib_optionals_with_default
       (lambda (def)
         (lambda (m)
@@ -107,7 +107,7 @@
                       (loop (cdr rest) acc))))))))
 
     ;; match :: Maybe a -> b -> (a -> b) -> b
-    ;; Thunk-aware: if def is a zero-arg procedure (thunk), only called when Maybe is Nothing
+    ;; Thunk-aware: if def is a zero-arg procedure (thunk), only called when the optional is none
     (define hydra_overlay_scheme_lib_optionals_match
       (lambda (m)
         (lambda (def)

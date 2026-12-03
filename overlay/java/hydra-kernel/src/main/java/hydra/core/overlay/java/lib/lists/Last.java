@@ -20,7 +20,7 @@ import hydra.core.overlay.java.util.Either;
 
 
 /**
- * Get the last element of a list, returning Nothing if the list is empty.
+ * Get the last element of a list, returning none if the list is empty.
  */
 public class Last extends PrimitiveFunction {
     public Name name() {

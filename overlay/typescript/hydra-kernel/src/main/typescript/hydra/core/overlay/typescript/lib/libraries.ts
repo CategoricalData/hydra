@@ -1188,8 +1188,8 @@ const stringsPrimitives = (): readonly Primitive[] => [
     dString, dString, libStrings.concat2, tString),
   prim("hydra.core.lib.strings.charAt", scheme(tyFnCurried(tyInt32, tyString, tyOptional(tyInt32))),
     (g, args) =>
-      bind(need(args, 0, "maybeCharAt"), (a0) =>
-        bind(need(args, 1, "maybeCharAt"), (a1) =>
+      bind(need(args, 0, "charAt"), (a0) =>
+        bind(need(args, 1, "charAt"), (a1) =>
           bind(dAnyInt(g, a0), (i) =>
             bind(dString(g, a1), (s) => {
               const result = libStrings.charAt(i, s);
@@ -1502,26 +1502,26 @@ const listsPrimitives = (): readonly Primitive[] => {
               bind(asList(xs), (lst) => right(mkList(n <= 0 ? [] : lst.slice(0, n)))))))),
     prim("hydra.core.lib.lists.at", scheme(tyFnCurried(tyInt32, tyList(tyVar("a")), tyOptional(tyVar("a"))), ["a"]),
       (g, args) =>
-        bind(need(args, 0, "maybeAt"), (a0) =>
-          bind(need(args, 1, "maybeAt"), (xs) =>
+        bind(need(args, 0, "at"), (a0) =>
+          bind(need(args, 1, "at"), (xs) =>
             bind(dAnyInt(g, a0), (i) =>
               bind(asList(xs), (lst) =>
                 right(i >= 0 && i < lst.length ? tOptionalGiven(lst[i]!) : tOptionalNone)))))),
     prim("hydra.core.lib.lists.head", scheme(tyFn(tyList(tyVar("a")), tyOptional(tyVar("a"))), ["a"]),
       (_g, args) =>
-        bind(need(args, 0, "maybeHead"), (xs) =>
+        bind(need(args, 0, "head"), (xs) =>
           bind(asList(xs), (lst) => right(lst.length === 0 ? tOptionalNone : tOptionalGiven(lst[0]!))))),
     prim("hydra.core.lib.lists.last", scheme(tyFn(tyList(tyVar("a")), tyOptional(tyVar("a"))), ["a"]),
       (_g, args) =>
-        bind(need(args, 0, "maybeLast"), (xs) =>
+        bind(need(args, 0, "last"), (xs) =>
           bind(asList(xs), (lst) => right(lst.length === 0 ? tOptionalNone : tOptionalGiven(lst[lst.length - 1]!))))),
     prim("hydra.core.lib.lists.tail", scheme(tyFn(tyList(tyVar("a")), tyOptional(tyList(tyVar("a")))), ["a"]),
       (_g, args) =>
-        bind(need(args, 0, "maybeTail"), (xs) =>
+        bind(need(args, 0, "tail"), (xs) =>
           bind(asList(xs), (lst) => right(lst.length === 0 ? tOptionalNone : tOptionalGiven(mkList(lst.slice(1))))))),
     prim("hydra.core.lib.lists.init", scheme(tyFn(tyList(tyVar("a")), tyOptional(tyList(tyVar("a")))), ["a"]),
       (_g, args) =>
-        bind(need(args, 0, "maybeInit"), (xs) =>
+        bind(need(args, 0, "init"), (xs) =>
           bind(asList(xs), (lst) => right(lst.length === 0 ? tOptionalNone : tOptionalGiven(mkList(lst.slice(0, -1))))))),
     prim("hydra.core.lib.lists.uncons", scheme(tyFn(tyList(tyVar("a")), tyOptional(tyPair(tyVar("a"), tyList(tyVar("a"))))), ["a"]),
       (_g, args) =>

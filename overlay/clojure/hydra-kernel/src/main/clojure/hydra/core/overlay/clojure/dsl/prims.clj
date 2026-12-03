@@ -138,7 +138,7 @@
    positions of `prim`'s signature as lazy. Used at registration sites to
    record which arguments coders must thunk in hosts that distinguish strict
    from lazy evaluation (#391). Without this, Lisp-coder emission for
-   maybes_maybe / eithers_fromLeft / etc. inlines the default expression
+   optionals_match / eithers_fromLeft / etc. inlines the default expression
    eagerly, which infinite-recurses for tail-recursive defaults (e.g. the
    primitive_derivative lookup in differentiation.clj)."
   [idxs prim]
@@ -159,7 +159,7 @@
    positions of `prim`'s signature as lazy. Used at registration sites to
    record which arguments coders must thunk in hosts that distinguish strict
    from lazy evaluation (#391). Without this, Lisp-coder emission for
-   maybes_maybe / eithers_fromLeft / etc. inlines the default expression
+   optionals_match / eithers_fromLeft / etc. inlines the default expression
    eagerly, which infinite-recurses for tail-recursive defaults (e.g. the
    primitive_derivative lookup in differentiation.clj)."
   [idxs prim]
@@ -337,15 +337,15 @@
        g) t))
    (fn [cx mv]
      (cond
-       ;; nil or empty list → Nothing
+       ;; nil or empty list → none
        (or (nil? mv) (and (sequential? mv) (empty? mv))) (list :right (list :optional nil))
-       ;; (:none) → Nothing
+       ;; (:none) → none
        (and (sequential? mv) (= (first mv) :none)) (list :right (list :optional nil))
-       ;; (:given val) → Just val
+       ;; (:given val) → given val
        (and (sequential? mv) (= (first mv) :given))
        (let [r ((.decode el-coder) cx (second mv))]
          (if (= (first r) :left) r (list :right (list :optional (second r)))))
-       ;; bare value → Just val
+       ;; bare value → given val
        :else
        (let [r ((.decode el-coder) cx mv)]
          (if (= (first r) :left) r (list :right (list :optional (second r)))))))))

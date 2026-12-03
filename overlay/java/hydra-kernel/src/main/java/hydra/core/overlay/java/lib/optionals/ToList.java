@@ -21,7 +21,7 @@ import hydra.core.overlay.java.util.Either;
 
 
 /**
- * Converts a Optional to a list: Just x becomes [x], Nothing becomes [].
+ * Converts a Optional to a list: given x becomes [x], none becomes [].
  */
 public class ToList extends PrimitiveFunction {
     /**
@@ -56,7 +56,7 @@ public class ToList extends PrimitiveFunction {
      * Converts an optional value to a list.
      * @param <X> the element type
      * @param opt the optional value
-     * @return a singleton list if Just, an empty list if Nothing
+     * @return a singleton list if given, an empty list if none
      */
     public static <X> List<X> apply(Optional<X> opt) {
         return opt.isGiven() ? ConsList.singleton(opt.fromGiven()) : ConsList.empty();

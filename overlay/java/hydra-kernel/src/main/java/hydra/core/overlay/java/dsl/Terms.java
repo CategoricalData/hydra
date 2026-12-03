@@ -791,7 +791,7 @@ public interface Terms {
     }
 
     /**
-     * Create a 'Nothing' optional value.
+     * Create a 'none' optional value.
      * @return the nothing term
      */
     static Term nothing() {
@@ -799,7 +799,7 @@ public interface Terms {
     }
 
     /**
-     * Create a 'Just' optional value.
+     * Create a 'given' optional value.
      * Example: just(string("found"))
      * @param elem the element term
      * @return the just term
@@ -809,7 +809,7 @@ public interface Terms {
     }
 
     /**
-     * Create a 'Just' optional value (with variable).
+     * Create a 'given' optional value (with variable).
      * @param varName the variable name
      * @return the just term
      */

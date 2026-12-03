@@ -33,7 +33,7 @@
             (recur (next rest_) acc)))))))
 
 ;; with_default :: a -> Maybe a -> a
-;; Thunk-aware: if def_ is a zero-arg fn, only called when Maybe is Nothing
+;; Thunk-aware: if def_ is a zero-arg fn, only called when the optional is none
 (def hydra_overlay_clojure_lib_optionals_with_default
   (fn [def_] (fn [m]
     (if (maybe-nothing? m)
@@ -81,7 +81,7 @@
         (list :given ((maybe-value mf) (maybe-value ma))))))))
 
 ;; match :: Maybe a -> b -> (a -> b) -> b
-;; Thunk-aware: if nothing-val is a zero-arg fn, only called when Maybe is Nothing
+;; Thunk-aware: if nothing-val is a zero-arg fn, only called when the optional is none
 (def hydra_overlay_clojure_lib_optionals_match
   (fn [m] (fn [nothing-val] (fn [just-fn]
     (if (maybe-nothing? m)

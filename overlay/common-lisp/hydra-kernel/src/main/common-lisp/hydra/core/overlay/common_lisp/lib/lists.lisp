@@ -183,7 +183,7 @@
       (mapcar f xs))))
 
 ;; at :: Int -> [a] -> Maybe a
-;; Get the element at a specified index, returning Nothing if the index is out of bounds.
+;; Get the element at a specified index, returning none if the index is out of bounds.
 (defvar hydra_overlay_common_lisp_lib_lists_at
   (lambda (n)
     (lambda (xs)
@@ -192,7 +192,7 @@
           (list :none)))))
 
 ;; head :: [a] -> Maybe a
-;; Get the first element of a list, returning Nothing if the list is empty.
+;; Get the first element of a list, returning none if the list is empty.
 (defvar hydra_overlay_common_lisp_lib_lists_head
   (lambda (xs)
     (if (null xs)
@@ -200,7 +200,7 @@
         (list :given (car xs)))))
 
 ;; init :: [a] -> Maybe [a]
-;; Return all elements except the last, returning Nothing if the list is empty.
+;; Return all elements except the last, returning none if the list is empty.
 (defvar hydra_overlay_common_lisp_lib_lists_init
   (lambda (xs)
     (if (null xs)
@@ -208,7 +208,7 @@
         (list :given (butlast xs)))))
 
 ;; last :: [a] -> Maybe a
-;; Get the last element of a list, returning Nothing if the list is empty.
+;; Get the last element of a list, returning none if the list is empty.
 (defvar hydra_overlay_common_lisp_lib_lists_last
   (lambda (xs)
     (if (null xs)
@@ -216,7 +216,7 @@
         (list :given (car (last xs))))))
 
 ;; tail :: [a] -> Maybe [a]
-;; Get all elements except the first, returning Nothing if the list is empty.
+;; Get all elements except the first, returning none if the list is empty.
 (defvar hydra_overlay_common_lisp_lib_lists_tail
   (lambda (xs)
     (if (null xs)
@@ -312,7 +312,7 @@
     (transpose-helper xss)))
 
 ;; uncons :: [a] -> Maybe (a, [a])
-;; Split a list into its head and tail, returning Nothing if the list is empty.
+;; Split a list into its head and tail, returning none if the list is empty.
 (defvar hydra_overlay_common_lisp_lib_lists_uncons
   (lambda (xs)
     (if (null xs)

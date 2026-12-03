@@ -31,7 +31,7 @@
 
 ;; char_at :: Int -> String -> Maybe Int
 (def hydra_overlay_clojure_lib_strings_char_at
-  "Get the Unicode code point at a specific index, returning Nothing if out of bounds."
+  "Get the Unicode code point at a specific index, returning none if out of bounds."
   (fn [n] (fn [s]
     (if (and (>= n 0) (< n (.codePointCount s 0 (.length s))))
       (list :given (.codePointAt s (int (.offsetByCodePoints s 0 (int n)))))

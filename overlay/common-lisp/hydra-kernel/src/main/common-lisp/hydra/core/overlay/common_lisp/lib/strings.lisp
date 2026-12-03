@@ -85,7 +85,7 @@
     (length s)))
 
 ;; char_at :: Int -> String -> Maybe Int
-;; Get the Unicode code point at a specific index, returning Nothing if out of bounds.
+;; Get the Unicode code point at a specific index, returning none if out of bounds.
 (defvar hydra_overlay_common_lisp_lib_strings_char_at
   (lambda (n)
     (lambda (s)

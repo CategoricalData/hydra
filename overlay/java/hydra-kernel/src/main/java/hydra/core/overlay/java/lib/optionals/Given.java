@@ -49,7 +49,7 @@ public class Given extends PrimitiveFunction {
     }
 
     /**
-     * Wraps a value in an optional (Just constructor).
+     * Wraps a value in an optional (given constructor).
      * @param <X> the value type
      * @param arg the value to wrap
      * @return an optional containing the value

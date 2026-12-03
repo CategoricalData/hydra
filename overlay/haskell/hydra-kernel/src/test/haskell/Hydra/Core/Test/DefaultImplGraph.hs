@@ -38,7 +38,7 @@ import qualified Data.Maybe as Y
 
 
 -- | Build a map from primitive Name to PrimitiveDefinition from all DSL lib modules.
--- Only definitions with a Just defaultImplementation are relevant, but we build
+-- Only definitions with a given defaultImplementation are relevant, but we build
 -- the full map to keep it simple.
 dslPrimDefsMap :: M.Map Name PrimitiveDefinition
 dslPrimDefsMap = M.fromList

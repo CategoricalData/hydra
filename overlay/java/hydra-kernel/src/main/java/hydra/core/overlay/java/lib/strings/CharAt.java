@@ -21,7 +21,7 @@ import hydra.core.overlay.java.util.Either;
 
 
 /**
- * Get the character at a given index in a string, returning Nothing if the index is out of bounds.
+ * Get the character at a given index in a string, returning none if the index is out of bounds.
  */
 public class CharAt extends PrimitiveFunction {
     public Name name() {

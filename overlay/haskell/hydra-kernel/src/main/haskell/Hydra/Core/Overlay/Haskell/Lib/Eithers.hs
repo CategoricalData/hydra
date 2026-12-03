@@ -57,7 +57,7 @@ map = fmap
 mapList :: (a -> Either c b) -> [a] -> Either c [b]
 mapList = CM.mapM
 
--- | Map a function returning Either over an optional, or return Right Nothing if Nothing.
+-- | Map a function returning Either over an optional, or return Right none if none.
 mapOptional :: (a -> Either c b) -> Maybe a -> Either c (Maybe b)
 mapOptional = CM.mapM
 

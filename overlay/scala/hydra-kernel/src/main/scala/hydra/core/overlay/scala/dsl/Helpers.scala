@@ -61,7 +61,7 @@ object Helpers:
     modules.map(unqualifiedDep)
 
   /**
-   * Namespaces of all kernel type modules, in the exact order produced by the Haskell pipeline
+   * Module names of all kernel type modules, in the exact order produced by the Haskell pipeline
    * (`Hydra.Sources.Kernel.Types.All.kernelTypesModuleNames`) — keep this order so generated JSON
    * dependency lists stay byte-identical to the Haskell baseline.
    */

@@ -21,7 +21,7 @@ import hydra.core.overlay.java.util.Either;
 
 
 /**
- * Get the element at a given index in a list, returning Nothing if the index is out of bounds.
+ * Get the element at a given index in a list, returning none if the index is out of bounds.
  */
 public class At extends PrimitiveFunction {
     public Name name() {

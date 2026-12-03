@@ -2,7 +2,7 @@
 //
 // Strings are Go string values, but every character-oriented operation works on
 // Unicode code points (Go runes / int32), not bytes: length counts code points,
-// toList/fromList bridge string <-> []any of int32, and maybeCharAt indexes by
+// toList/fromList bridge string <-> []any of int32, and charAt indexes by
 // code point. Lists are []any; optional results use the overlay util.Optional.
 package strings
 

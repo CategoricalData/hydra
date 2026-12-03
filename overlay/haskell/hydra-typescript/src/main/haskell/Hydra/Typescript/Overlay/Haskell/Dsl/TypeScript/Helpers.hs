@@ -223,7 +223,7 @@ awaitExpr :: Expression -> Expression
 awaitExpr = ExpressionAwait
 
 -- | Create a yield expression
--- Example: yieldExpr (Just (intExpr 1))
+-- Example: yieldExpr (given (intExpr 1))
 yieldExpr :: Maybe Expression -> Expression
 yieldExpr = ExpressionYield
 
@@ -257,7 +257,7 @@ asyncArrowExpr params body = ExpressionArrow $ ArrowFunctionExpression
   True
 
 -- | Create an arrow function with a block body
--- Example: arrowBlockExpr ["x"] [returnStmt (Just (identExpr "x"))]
+-- Example: arrowBlockExpr ["x"] [returnStmt (given (identExpr "x"))]
 arrowBlockExpr :: [String] -> [Statement] -> Expression
 arrowBlockExpr params body = ExpressionArrow $ ArrowFunctionExpression
   (fmap identPattern params)
@@ -286,7 +286,7 @@ objectPattern ps = PatternObject $ ObjectPattern $ fmap toProperty ps
     patternToExpr _ = nullExpr
 
 -- | Create an array destructuring pattern
--- Example: arrayPattern [Just (identPattern "a"), Nothing, Just (identPattern "b")]
+-- Example: arrayPattern [given (identPattern "a"), none, given (identPattern "b")]
 arrayPattern :: [Maybe Pattern] -> Pattern
 arrayPattern = PatternArray
 
@@ -315,7 +315,7 @@ blockStmt :: [Statement] -> Statement
 blockStmt = StatementBlock
 
 -- | Create a return statement
--- Example: returnStmt (Just (intExpr 42))
+-- Example: returnStmt (given (intExpr 42))
 returnStmt :: Maybe Expression -> Statement
 returnStmt = StatementReturn
 
@@ -325,52 +325,52 @@ throwStmt :: Expression -> Statement
 throwStmt = StatementThrow . ThrowStatement
 
 -- | Create a break statement
--- Example: breakStmt Nothing
+-- Example: breakStmt none
 breakStmt :: Maybe String -> Statement
 breakStmt = StatementBreak . fmap ident
 
 -- | Create a continue statement
--- Example: continueStmt Nothing
+-- Example: continueStmt none
 continueStmt :: Maybe String -> Statement
 continueStmt = StatementContinue . fmap ident
 
 -- | Create an if statement
--- Example: ifStmt (identExpr "x") (returnStmt (Just (intExpr 1))) Nothing
+-- Example: ifStmt (identExpr "x") (returnStmt (given (intExpr 1))) none
 ifStmt :: Expression -> Statement -> Maybe Statement -> Statement
 ifStmt test consequent alternate = StatementIf $ IfStatement test consequent alternate
 
 -- | Create a while statement
--- Example: whileStmt (boolExpr True) (blockStmt [breakStmt Nothing])
+-- Example: whileStmt (boolExpr True) (blockStmt [breakStmt none])
 whileStmt :: Expression -> Statement -> Statement
 whileStmt test body = StatementWhile $ WhileStatement test body
 
 -- | Create a for statement
--- Example: forStmt (Just (ForInitVariable (constDecl "i" (intExpr 0)))) (Just (binaryExpr BinaryOperatorLessThan (identExpr "i") (intExpr 10))) (Just (unaryExpr UnaryOperatorIncrement (identExpr "i"))) (blockStmt [])
+-- Example: forStmt (given (ForInitVariable (constDecl "i" (intExpr 0)))) (given (binaryExpr BinaryOperatorLessThan (identExpr "i") (intExpr 10))) (given (unaryExpr UnaryOperatorIncrement (identExpr "i"))) (blockStmt [])
 forStmt :: Maybe ForInit -> Maybe Expression -> Maybe Expression -> Statement -> Statement
 forStmt init test update body = StatementFor $ ForStatement init test update body
 
 -- | Create a for-of statement
--- Example: forOfStmt False (ForInLeftVariable (constDecl "item" Nothing)) (identExpr "items") (blockStmt [])
+-- Example: forOfStmt False (ForInLeftVariable (constDecl "item" none)) (identExpr "items") (blockStmt [])
 forOfStmt :: Bool -> ForInLeft -> Expression -> Statement -> Statement
 forOfStmt await left right body = StatementForOf $ ForOfStatement await left right body
 
 -- | Create a try statement
--- Example: tryStmt [exprStmt (callExpr (identExpr "riskyOp") [])] (Just (catchClause (Just (identPattern "e")) [throwStmt (identExpr "e")])) Nothing
+-- Example: tryStmt [exprStmt (callExpr (identExpr "riskyOp") [])] (given (catchClause (given (identPattern "e")) [throwStmt (identExpr "e")])) none
 tryStmt :: [Statement] -> Maybe CatchClause -> Maybe [Statement] -> Statement
 tryStmt block handler finalizer = StatementTry $ TryStatement block handler finalizer
 
 -- | Create a catch clause
--- Example: catchClause (Just (identPattern "e")) [throwStmt (identExpr "e")]
+-- Example: catchClause (given (identPattern "e")) [throwStmt (identExpr "e")]
 catchClause :: Maybe Pattern -> [Statement] -> CatchClause
 catchClause = CatchClause
 
 -- | Create a switch statement
--- Example: switchStmt (identExpr "x") [switchCase (Just (intExpr 1)) [returnStmt (Just (stringExpr "one"))], switchCase Nothing [returnStmt (Just (stringExpr "default"))]]
+-- Example: switchStmt (identExpr "x") [switchCase (given (intExpr 1)) [returnStmt (given (stringExpr "one"))], switchCase none [returnStmt (given (stringExpr "default"))]]
 switchStmt :: Expression -> [SwitchCase] -> Statement
 switchStmt discriminant cases = StatementSwitch $ SwitchStatement discriminant cases
 
 -- | Create a switch case
--- Example: switchCase (Just (intExpr 1)) [returnStmt (Just (stringExpr "one"))]
+-- Example: switchCase (given (intExpr 1)) [returnStmt (given (stringExpr "one"))]
 switchCase :: Maybe Expression -> [Statement] -> SwitchCase
 switchCase = SwitchCase
 
@@ -386,25 +386,25 @@ debuggerStmt = StatementDebugger
 -- * Variable Declarations
 
 -- | Create a const declaration
--- Example: constDecl "x" (Just (intExpr 42))
+-- Example: constDecl "x" (given (intExpr 42))
 constDecl :: String -> Maybe Expression -> VariableDeclaration
 constDecl name init = VariableDeclaration VariableKindConst
   [VariableDeclarator (identPattern name) init]
 
 -- | Create a let declaration
--- Example: letDecl "x" (Just (intExpr 42))
+-- Example: letDecl "x" (given (intExpr 42))
 letDecl :: String -> Maybe Expression -> VariableDeclaration
 letDecl name init = VariableDeclaration VariableKindLet
   [VariableDeclarator (identPattern name) init]
 
 -- | Create a var declaration
--- Example: varDecl "x" (Just (intExpr 42))
+-- Example: varDecl "x" (given (intExpr 42))
 varDecl :: String -> Maybe Expression -> VariableDeclaration
 varDecl name init = VariableDeclaration VariableKindVar
   [VariableDeclarator (identPattern name) init]
 
 -- | Create a variable declaration statement
--- Example: varDeclStmt (constDecl "x" (Just (intExpr 42)))
+-- Example: varDeclStmt (constDecl "x" (given (intExpr 42)))
 varDeclStmt :: VariableDeclaration -> Statement
 varDeclStmt = StatementVariableDeclaration
 
@@ -412,7 +412,7 @@ varDeclStmt = StatementVariableDeclaration
 -- * Function Declarations
 
 -- | Create a function declaration
--- Example: funcDecl "add" ["x", "y"] [returnStmt (Just (addExpr (identExpr "x") (identExpr "y")))]
+-- Example: funcDecl "add" ["x", "y"] [returnStmt (given (addExpr (identExpr "x") (identExpr "y")))]
 funcDecl :: String -> [String] -> [Statement] -> FunctionDeclaration
 funcDecl name params body = FunctionDeclaration
   (ident name)
@@ -423,7 +423,7 @@ funcDecl name params body = FunctionDeclaration
   False
 
 -- | Create an async function declaration
--- Example: asyncFuncDecl "fetchData" ["url"] [returnStmt (Just (awaitExpr (callExpr (identExpr "fetch") [identExpr "url"])))]
+-- Example: asyncFuncDecl "fetchData" ["url"] [returnStmt (given (awaitExpr (callExpr (identExpr "fetch") [identExpr "url"])))]
 asyncFuncDecl :: String -> [String] -> [Statement] -> FunctionDeclaration
 asyncFuncDecl name params body = FunctionDeclaration
   (ident name)
@@ -434,7 +434,7 @@ asyncFuncDecl name params body = FunctionDeclaration
   False
 
 -- | Create a function declaration statement
--- Example: funcDeclStmt (funcDecl "add" ["x", "y"] [returnStmt (Just (addExpr (identExpr "x") (identExpr "y")))])
+-- Example: funcDeclStmt (funcDecl "add" ["x", "y"] [returnStmt (given (addExpr (identExpr "x") (identExpr "y")))])
 funcDeclStmt :: FunctionDeclaration -> Statement
 funcDeclStmt = StatementFunctionDeclaration
 
@@ -442,12 +442,12 @@ funcDeclStmt = StatementFunctionDeclaration
 -- * Class Declarations
 
 -- | Create a class declaration
--- Example: classDecl "Person" Nothing [methodDef "greet" [] [returnStmt (Just (stringExpr "hello"))]]
+-- Example: classDecl "Person" none [methodDef "greet" [] [returnStmt (given (stringExpr "hello"))]]
 classDecl :: String -> Maybe Expression -> [MethodDefinition] -> ClassDeclaration
 classDecl name superClass body = ClassDeclaration (ident name) superClass body
 
 -- | Create a method definition
--- Example: methodDef "greet" [] [returnStmt (Just (stringExpr "hello"))]
+-- Example: methodDef "greet" [] [returnStmt (given (stringExpr "hello"))]
 methodDef :: String -> [String] -> [Statement] -> MethodDefinition
 methodDef name params body = MethodDefinition
   (identExpr name)
@@ -467,7 +467,7 @@ constructorDef params body = MethodDefinition
   False
 
 -- | Create a static method definition
--- Example: staticMethodDef "create" [] [returnStmt (Just (newExpr (identExpr "Person") []))]
+-- Example: staticMethodDef "create" [] [returnStmt (given (newExpr (identExpr "Person") []))]
 staticMethodDef :: String -> [String] -> [Statement] -> MethodDefinition
 staticMethodDef name params body = MethodDefinition
   (identExpr name)
@@ -477,7 +477,7 @@ staticMethodDef name params body = MethodDefinition
   True
 
 -- | Create a class declaration statement
--- Example: classDeclStmt (classDecl "Person" Nothing [])
+-- Example: classDeclStmt (classDecl "Person" none [])
 classDeclStmt :: ClassDeclaration -> Statement
 classDeclStmt = StatementClassDeclaration
 
@@ -485,7 +485,7 @@ classDeclStmt = StatementClassDeclaration
 -- * Module Items
 
 -- | Create a statement module item
--- Example: stmtItem (varDeclStmt (constDecl "x" (Just (intExpr 42))))
+-- Example: stmtItem (varDeclStmt (constDecl "x" (given (intExpr 42))))
 stmtItem :: Statement -> ModuleItem
 stmtItem = ModuleItemStatement
 
@@ -516,7 +516,7 @@ importItem :: ImportDeclaration -> ModuleItem
 importItem = ModuleItemImport
 
 -- | Create a named export declaration
--- Example: namedExportDecl [("foo", "foo")] Nothing
+-- Example: namedExportDecl [("foo", "foo")] none
 namedExportDecl :: [(String, String)] -> Maybe String -> ExportDeclaration
 namedExportDecl specifiers source = ExportDeclarationNamed $ NamedExport
   (fmap (\(local, exported) -> ExportSpecifier (ident local) (ident exported)) specifiers)
@@ -528,7 +528,7 @@ defaultExportDecl :: Expression -> ExportDeclaration
 defaultExportDecl = ExportDeclarationDefault
 
 -- | Create an export declaration for a statement
--- Example: exportDeclStmt (varDeclStmt (constDecl "x" (Just (intExpr 42))))
+-- Example: exportDeclStmt (varDeclStmt (constDecl "x" (given (intExpr 42))))
 exportDeclStmt :: Statement -> ExportDeclaration
 exportDeclStmt = ExportDeclarationDeclaration
 
@@ -541,12 +541,12 @@ exportItem = ModuleItemExport
 -- * Programs
 
 -- | Create a module program
--- Example: moduleProgram [importItem (importDecl [importDefault "foo"] "./foo.js"), stmtItem (varDeclStmt (constDecl "x" (Just (intExpr 42))))]
+-- Example: moduleProgram [importItem (importDecl [importDefault "foo"] "./foo.js"), stmtItem (varDeclStmt (constDecl "x" (given (intExpr 42))))]
 moduleProgram :: [ModuleItem] -> Program
 moduleProgram body = Program body SourceTypeModule
 
 -- | Create a script program
--- Example: scriptProgram [stmtItem (varDeclStmt (constDecl "x" (Just (intExpr 42))))]
+-- Example: scriptProgram [stmtItem (varDeclStmt (constDecl "x" (given (intExpr 42))))]
 scriptProgram :: [ModuleItem] -> Program
 scriptProgram body = Program body SourceTypeScript
 
@@ -605,17 +605,17 @@ blockComment :: String -> Comment
 blockComment = CommentBlock
 
 -- | Create a documentation comment
--- Example: docComment "Description of the function" [paramTag "x" (Just (identType "number")) "The input value"]
+-- Example: docComment "Description of the function" [paramTag "x" (given (identType "number")) "The input value"]
 docComment :: String -> [DocumentationTag] -> Comment
 docComment desc tags = CommentDocumentation $ DocumentationComment desc tags
 
 -- | Create a @param documentation tag
--- Example: paramTag "x" (Just (identType "number")) "The input value"
+-- Example: paramTag "x" (given (identType "number")) "The input value"
 paramTag :: String -> Maybe TypeExpression -> String -> DocumentationTag
 paramTag name typ desc = DocumentationTag "param" typ (Just $ ident name) desc
 
 -- | Create a @returns documentation tag
--- Example: returnsTag (Just (identType "number")) "The result"
+-- Example: returnsTag (given (identType "number")) "The result"
 returnsTag :: Maybe TypeExpression -> String -> DocumentationTag
 returnsTag typ desc = DocumentationTag "returns" typ Nothing desc
 

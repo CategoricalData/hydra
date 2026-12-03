@@ -20,7 +20,7 @@ import hydra.core.overlay.java.util.Either;
 
 
 /**
- * Checks if value is Nothing.
+ * Checks if value is none.
  */
 public class IsNone extends PrimitiveFunction {
     /**
@@ -50,7 +50,7 @@ public class IsNone extends PrimitiveFunction {
     }
 
     /**
-     * Checks if an optional value is empty (Nothing).
+     * Checks if an optional value is empty (none).
      * @param <X> the value type
      * @param opt the optional value to check
      * @return true if the optional is empty, false otherwise

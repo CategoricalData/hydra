@@ -20,7 +20,7 @@ import hydra.core.overlay.java.util.Either;
 
 
 /**
- * Get the first element of a list, returning Nothing if the list is empty.
+ * Get the first element of a list, returning none if the list is empty.
  */
 public class Head extends PrimitiveFunction {
     public Name name() {

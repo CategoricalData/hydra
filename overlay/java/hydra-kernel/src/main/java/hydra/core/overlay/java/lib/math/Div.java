@@ -19,7 +19,7 @@ import hydra.core.overlay.java.util.Either;
 
 
 /**
- * Divides two integers, returning Nothing if the divisor is zero.
+ * Divides two integers, returning none if the divisor is zero.
  *
  * <p>Constraint-polymorphic ('integral') floor division: the type scheme is {@code integral x =>
  * x -> x -> optional x} and the implementation dispatches on the operands' runtime integer variant

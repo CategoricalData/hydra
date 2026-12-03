@@ -74,7 +74,7 @@ infixr 0 >>:
 fname >>: d = field fname (asTerm d)
 
 -- | Add an annotation to a term
--- Example: annot (Name "deprecated") (Just (boolean True)) myFunction
+-- Example: annot (Name "deprecated") (given (boolean True)) myFunction
 annot :: Name -> Maybe Term -> TypedTerm a -> TypedTerm a
 annot key mvalue (TypedTerm term) = TypedTerm $ Ann.annotateTerm key mvalue term
 
@@ -86,7 +86,7 @@ apply (TypedTerm lhs) (TypedTerm rhs) = TypedTerm $ Terms.apply lhs rhs
 
 
 -- | Create an unapplied pattern match on a union term
--- Example: cases (Name "Result") (Just $ string "what?") ["success">: string "yay", "error">: string "boo"]
+-- Example: cases (Name "Result") (given $ string "what?") ["success">: string "yay", "error">: string "boo"]
 -- See also: 'match'
 cases :: AsName n => n -> Maybe (TypedTerm b) -> [Field] -> TypedTerm (a -> b)
 cases n dflt fields = TypedTerm $ Terms.match (asName n) (unTypedTerm <$> dflt) fields
@@ -259,13 +259,13 @@ injectLambda name fname = lambda "injected_" $ inject name fname $ var "injected
 injectUnit :: (AsName t, AsName f) => t -> f -> TypedTerm a
 injectUnit n fn = TypedTerm $ Terms.inject (asName n) (asName fn) Terms.unit
 
--- | Create a 'Just' optional value
+-- | Create a 'given' optional value
 -- Example: just (string "found")
 -- Accepts TypedTerm or TypedBinding (via AsTerm)
 just :: AsTerm t a => t -> TypedTerm (Maybe a)
 just t = TypedTerm $ Terms.just (unTypedTerm $ asTerm t)
 
--- | Function that wraps a value in 'Just'
+-- | Function that wraps a value in 'given'
 -- Example: just_ @@ myValue
 just_ :: TypedTerm (a -> Maybe a)
 just_ = TypedTerm $ Terms.lambda "just_" $ Terms.just $ Terms.var "just_"
@@ -314,7 +314,7 @@ map = TypedTerm . Terms.map . M.fromList . fmap fromTypedTerm . M.toList
     fromTypedTerm (TypedTerm k, TypedTerm v) = (k, v)
 
 -- | Apply a named case match to an argument
--- Example: match resultTypeName myResult Nothing [onSuccess, onError]
+-- Example: match resultTypeName myResult none [onSuccess, onError]
 -- See also: 'cases'
 match :: AsName n => n -> TypedTerm a -> Maybe (TypedTerm b) -> [Field] -> TypedTerm b
 match n arg dflt fields = TypedTerm $ Terms.apply (Terms.match (asName n) (unTypedTerm <$> dflt) fields) (unTypedTerm arg)
@@ -323,13 +323,13 @@ match n arg dflt fields = TypedTerm $ Terms.apply (Terms.match (asName n) (unTyp
 nameLift :: Name -> TypedTerm Name
 nameLift (Name n) = wrap _Name $ string n
 
--- | Create a 'Nothing' optional value
+-- | Create a 'none' optional value
 -- Example: nothing
 nothing :: TypedTerm (Maybe a)
 nothing = TypedTerm Terms.nothing
 
 -- | Create an optional value from a Maybe
--- Example: opt (Just myValue)
+-- Example: opt (given myValue)
 opt :: Maybe (TypedTerm a) -> TypedTerm (Maybe a)
 opt mc = TypedTerm $ Terms.optional (unTypedTerm <$> mc)
 
@@ -588,7 +588,7 @@ seeAlsoPrimitive priorName pd =
 -- (e.g. module-level introductory prose ported from a hand-authored specification page). Mirrors
 -- 'Hydra.Core.Overlay.Haskell.Bootstrap.descriptionMetadata', which hardcodes empty comments; use
 -- this instead when a module has intro prose beyond its one-liner.
--- Example: moduleMetadata = descriptionMetadataWithComments (Just "...") ["The either type is ..."]
+-- Example: moduleMetadata = descriptionMetadataWithComments (given "...") ["The either type is ..."]
 descriptionMetadataWithComments :: Maybe String -> [String] -> Maybe EntityMetadata
 descriptionMetadataWithComments desc comments = Just (EntityMetadata desc comments [] Nothing [])
 

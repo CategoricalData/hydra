@@ -441,49 +441,49 @@ public final class Phantoms {
     // longer be confused with a matched value, because their TypedTerm phantoms disagree
     // (Function<A, B> vs. B) and the branches' own value type doesn't unify with a bare function.
 
-    /** {@code match TypeName x Nothing [branches]} — pattern match on union, applied to {@code arg}. */
+    /** {@code match TypeName x none [branches]} — pattern match on union, applied to {@code arg}. */
     public static <A, B> TypedTerm<B> match(String typeName, TypedTerm<A> arg, Field... branches) {
         Term match = Terms.match(typeName, Optional.<Term>none(), branches);
         return tterm(Terms.apply(match, arg.value));
     }
 
-    /** {@code match TypeName x Nothing [branches]} — Name overload. */
+    /** {@code match TypeName x none [branches]} — Name overload. */
     public static <A, B> TypedTerm<B> match(Name typeName, TypedTerm<A> arg, Field... branches) {
         Term match = Terms.match(typeName.value, Optional.<Term>none(), branches);
         return tterm(Terms.apply(match, arg.value));
     }
 
-    /** {@code match TypeName x (Just default) [branches]} — pattern match with default. */
+    /** {@code match TypeName x (given default) [branches]} — pattern match with default. */
     public static <A, B> TypedTerm<B> matchWithDefault(String typeName, TypedTerm<A> arg,
                                                  TypedTerm<B> defaultBranch, Field... branches) {
         Term match = Terms.match(typeName, Optional.<Term>given(defaultBranch.value), branches);
         return tterm(Terms.apply(match, arg.value));
     }
 
-    /** {@code match TypeName x (Just default) [branches]} — Name overload. */
+    /** {@code match TypeName x (given default) [branches]} — Name overload. */
     public static <A, B> TypedTerm<B> matchWithDefault(Name typeName, TypedTerm<A> arg,
                                                  TypedTerm<B> defaultBranch, Field... branches) {
         Term match = Terms.match(typeName.value, Optional.<Term>given(defaultBranch.value), branches);
         return tterm(Terms.apply(match, arg.value));
     }
 
-    /** {@code cases TypeName Nothing [branches]} — unapplied case-match function. */
+    /** {@code cases TypeName none [branches]} — unapplied case-match function. */
     public static <A, B> TypedTerm<Function<A, B>> cases(String typeName, Field... branches) {
         return tterm(Terms.match(typeName, Optional.<Term>none(), branches));
     }
 
-    /** {@code cases TypeName Nothing [branches]} — Name overload. */
+    /** {@code cases TypeName none [branches]} — Name overload. */
     public static <A, B> TypedTerm<Function<A, B>> cases(Name typeName, Field... branches) {
         return tterm(Terms.match(typeName.value, Optional.<Term>none(), branches));
     }
 
-    /** {@code cases TypeName (Just default) [branches]}. */
+    /** {@code cases TypeName (given default) [branches]}. */
     public static <A, B> TypedTerm<Function<A, B>> casesWithDefault(String typeName, TypedTerm<B> defaultBranch,
                                                  Field... branches) {
         return tterm(Terms.match(typeName, Optional.<Term>given(defaultBranch.value), branches));
     }
 
-    /** {@code cases TypeName (Just default) [branches]} — Name overload. */
+    /** {@code cases TypeName (given default) [branches]} — Name overload. */
     public static <A, B> TypedTerm<Function<A, B>> casesWithDefault(Name typeName, TypedTerm<B> defaultBranch,
                                                  Field... branches) {
         return tterm(Terms.match(typeName.value, Optional.<Term>given(defaultBranch.value), branches));

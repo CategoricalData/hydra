@@ -106,12 +106,12 @@ log = Prelude.log
 logBase :: Double -> Double -> Double
 logBase = Prelude.logBase
 
--- | Divide two integers using integer division, returning Nothing on division by zero.
+-- | Divide two integers using integer division, returning none on division by zero.
 div :: Int -> Int -> Maybe Int
 div _ 0 = Nothing
 div x y = Just (Prelude.div x y)
 
--- | Mathematical modulo, returning Nothing on division by zero.
+-- | Mathematical modulo, returning none on division by zero.
 mod :: Int -> Int -> Maybe Int
 mod _ 0 = Nothing
 mod x y = Just (Prelude.mod x y)
@@ -148,7 +148,7 @@ pow = (Prelude.**)
 range :: (Enum a, Ord a) => a -> a -> [a]
 range start end = if start Prelude.>= end then [] else [start .. Prelude.pred end]
 
--- | Integer remainder, returning Nothing on division by zero.
+-- | Integer remainder, returning none on division by zero.
 rem :: Int -> Int -> Maybe Int
 rem _ 0 = Nothing
 rem x y = Just (Prelude.rem x y)
@@ -391,7 +391,7 @@ floatDivide fx fy = case (fx, fy) of
 -- is discovered by dispatching on the argument's literal variant. div/mod are floor-based
 -- (sign follows the divisor); rem is truncated (sign follows the dividend) — this matches
 -- GHC's own div/mod vs quot/rem split. Both dispatch families guard the zero-divisor case
--- (returning Nothing) BEFORE calling the underlying Integral operation.
+-- (returning none) BEFORE calling the underlying Integral operation.
 --
 -- The (minBound, -1) boundary needs an explicit guard on div only: GHC's div/quot for
 -- Int8/Int16/Int32/Int64 throw "arithmetic overflow" there (the quotient +maxBound+1 is not

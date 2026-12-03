@@ -20,7 +20,7 @@ import hydra.core.overlay.java.util.Either;
 
 
 /**
- * Checks if value is Just.
+ * Checks if value is given.
  */
 public class IsGiven extends PrimitiveFunction {
     /**
@@ -50,7 +50,7 @@ public class IsGiven extends PrimitiveFunction {
     }
 
     /**
-     * Checks if an optional value is present (Just).
+     * Checks if an optional value is present (given).
      * @param <X> the value type
      * @param opt the optional value to check
      * @return true if the optional contains a value, false otherwise

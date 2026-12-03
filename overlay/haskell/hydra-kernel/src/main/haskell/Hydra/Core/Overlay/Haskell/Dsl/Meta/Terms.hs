@@ -257,7 +257,7 @@ int8Lift = Core.termLiteral . Core.literalInteger . Core.integerValueInt8
 integer :: TypedTerm IntegerValue -> TypedTerm Term
 integer = Core.termLiteral . Core.literalInteger
 
--- | Create a term-encoded 'Just' optional value
+-- | Create a term-encoded 'given' optional value
 -- Example: just (string "found")
 just :: TypedTerm Term -> TypedTerm (Maybe Term)
 just = Phantoms.just
@@ -335,7 +335,7 @@ metaref (TypedTermDefinition name _) = Core.termVariable $ Core.nameLift name
 nameTerm :: String -> TypedTerm Term
 nameTerm s = wrap (Core.nameLift _Name) $ string s
 
--- | Create a term-encoded 'Nothing' optional value
+-- | Create a term-encoded 'none' optional value
 nothing :: TypedTerm (Maybe Term)
 nothing = Phantoms.nothing
 

@@ -19,7 +19,7 @@ import hydra.core.overlay.java.util.Either;
 
 
 /**
- * Extracts the value from an optional, or returns a default if Nothing.
+ * Extracts the value from an optional, or returns a default if none.
  */
 public class WithDefault extends PrimitiveFunction {
     /**

@@ -21,7 +21,7 @@ import hydra.core.overlay.java.util.Either;
 
 
 /**
- * Filters and extracts Just values.
+ * Filters and extracts given values.
  */
 public class Givens extends PrimitiveFunction {
     /**
@@ -43,7 +43,7 @@ public class Givens extends PrimitiveFunction {
 
     /**
      * Returns the implementation of this primitive function.
-     * @return a function that filters and extracts Just values from a list
+     * @return a function that filters and extracts given values from a list
      */
     @Override
     protected Function<List<Term>, Function<Graph, Either<Error_, Term>>> implementation() {
@@ -51,7 +51,7 @@ public class Givens extends PrimitiveFunction {
     }
 
     /**
-     * Filters and extracts Just values from a list of optionals.
+     * Filters and extracts given values from a list of optionals.
      * @param <X> the element type
      * @param opt the list of optional values
      * @return a list containing only the present values

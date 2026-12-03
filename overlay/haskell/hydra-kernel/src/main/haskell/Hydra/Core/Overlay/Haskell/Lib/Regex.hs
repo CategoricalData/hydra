@@ -15,7 +15,7 @@ import qualified Hydra.Core.Parse.Regex as ParseRegex
 import qualified Hydra.Core.Print.Posix.Regex as PrintPosixRegex
 
 
--- | Translate a Hydra regex pattern to POSIX ERE syntax via parse.regex |> print.posix.regex. Nothing
+-- | Translate a Hydra regex pattern to POSIX ERE syntax via parse.regex |> print.posix.regex. none
 -- if the pattern does not parse (ill-formed).
 toNative :: String -> Maybe String
 toNative pattern = PrintPosixRegex.printRegex <$> ParseRegex.parseRegex pattern

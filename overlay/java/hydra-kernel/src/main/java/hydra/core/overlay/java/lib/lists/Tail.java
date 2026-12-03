@@ -21,7 +21,7 @@ import hydra.core.overlay.java.util.Either;
 
 
 /**
- * Get all elements except the first, returning Nothing if the list is empty.
+ * Get all elements except the first, returning none if the list is empty.
  */
 public class Tail extends PrimitiveFunction {
     public Name name() {

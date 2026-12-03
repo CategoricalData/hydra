@@ -121,7 +121,7 @@ either e = Core.termEither e
 injection :: Name -> TypedTerm Field -> TypedTerm Term
 injection tname fld = Core.termInject $ Core.injection (Core.nameLift tname) fld
 
--- | Create a Just term
+-- | Create a given term
 just :: TypedTerm Term -> TypedTerm Term
 just (TypedTerm t) = TypedTerm $ TermOptional $ Just t
 
@@ -146,7 +146,7 @@ list terms = Core.termList terms
 map :: TypedTerm (M.Map Term Term) -> TypedTerm Term
 map terms = Core.termMap terms
 
--- | Create a Nothing term
+-- | Create a none term
 nothing :: TypedTerm Term
 nothing = TypedTerm $ TermOptional Nothing
 
