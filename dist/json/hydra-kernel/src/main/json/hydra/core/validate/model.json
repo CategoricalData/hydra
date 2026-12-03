@@ -7432,7 +7432,7 @@
                   "key": {"variable": "description"},
                   "value": {
                     "literal": {
-                      "string": "Resolve a type name to the annotation-stripped type it names in the current graph scope, or Nothing if it does not resolve."}}}]}}}}},
+                      "string": "Resolve a type name to the annotation-stripped type it names in the current graph scope, or none if it does not resolve."}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.validate.model.resolveRecordFields",
@@ -7494,7 +7494,7 @@
                   "key": {"variable": "description"},
                   "value": {
                     "literal": {
-                      "string": "Resolve a type name to the field list of the record type it names, or Nothing if it does not resolve to a record type."}}}]}}}}},
+                      "string": "Resolve a type name to the field list of the record type it names, or none if it does not resolve to a record type."}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.validate.model.resolveUnionFields",
@@ -7615,7 +7615,7 @@
                   "key": {"variable": "description"},
                   "value": {
                     "literal": {
-                      "string": "Resolve a type name to the field list of the union type it names, or Nothing if it does not resolve to a union type."}}}]}}}}},
+                      "string": "Resolve a type name to the field list of the union type it names, or none if it does not resolve to a union type."}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.validate.model.term",

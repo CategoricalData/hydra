@@ -749,7 +749,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Check for module namespaces that conflict when mapped to target language paths"}}}]}}}}},
+                  "value": {"literal": {"string": "Check for module names that conflict when mapped to target language paths"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.validate.packaging.checkConflictingVariantNames",
@@ -2245,9 +2245,7 @@
                         "argument": {"variable": "result"}}}}}}},
             "annotation": {
               "map": [
-                {
-                  "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Check for duplicate module namespaces in a package"}}}]}}}}},
+                {"key": {"variable": "description"}, "value": {"literal": {"string": "Check for duplicate module names in a package"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.validate.packaging.checkModuleNameConvention",
@@ -2641,8 +2639,7 @@
                 {
                   "key": {"variable": "description"},
                   "value": {
-                    "literal": {
-                      "string": "Check that no module namespace is declared by more than one package, across the whole universe of packages."}}}]}}}}},
+                    "literal": {"string": "Check that no module name is declared by more than one package, across the whole universe of packages."}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.validate.packaging.checkNestedModuleNames",
@@ -3056,8 +3053,7 @@
                 {
                   "key": {"variable": "description"},
                   "value": {
-                    "literal": {
-                      "string": "Check for module namespaces that are a strict dotted-prefix of another module namespace in the same package"}}}]}}}}},
+                    "literal": {"string": "Check for module names that are a strict dotted-prefix of another module name in the same package"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.validate.packaging.checkPackageNameConvention",

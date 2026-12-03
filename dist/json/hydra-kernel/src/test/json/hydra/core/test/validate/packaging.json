@@ -11389,7 +11389,7 @@
                       "record": {
                         "typeName": "hydra.core.testing.TestCaseWithMetadata",
                         "fields": [
-                          {"name": "name", "term": {"literal": {"string": "conflicting module namespace surfaces"}}},
+                          {"name": "name", "term": {"literal": {"string": "conflicting module name surfaces"}}},
                           {
                             "name": "case",
                             "term": {
@@ -11575,7 +11575,7 @@
                       "record": {
                         "typeName": "hydra.core.testing.TestCaseWithMetadata",
                         "fields": [
-                          {"name": "name", "term": {"literal": {"string": "nested module namespace surfaces"}}},
+                          {"name": "name", "term": {"literal": {"string": "nested module name surfaces"}}},
                           {
                             "name": "case",
                             "term": {

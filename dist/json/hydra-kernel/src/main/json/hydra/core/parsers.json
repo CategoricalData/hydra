@@ -1157,7 +1157,7 @@
                   "map": [
                     {
                       "key": {"variable": "description"},
-                      "value": {"literal": {"string": "Optionally parse something, returning Nothing if it fails"}}}]}}}}}}},
+                      "value": {"literal": {"string": "Optionally parse something, returning none if it fails"}}}]}}}}}}},
     {
       "term": {
         "name": "hydra.core.parsers.pure",

@@ -1204,7 +1204,7 @@
                   "map": [
                     {
                       "key": {"variable": "description"},
-                      "value": {"literal": {"string": "Decode a Maybe value using the provided element decoder"}}}]}}}}}}},
+                      "value": {"literal": {"string": "Decode an optional value using the provided element decoder"}}}]}}}}}}},
     {
       "term": {
         "name": "hydra.core.extract.model.decodePair",

@@ -48,7 +48,7 @@
                             {"application": {"function": {"variable": "hydra.core.print.model.type"}, "argument": {"variable": "ltyp"}}},
                             {"literal": {"string": "≡"}},
                             {"application": {"function": {"variable": "hydra.core.print.model.type"}, "argument": {"variable": "rtyp"}}}]}}}}}}},
-            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show a type constraint as a string"}}}]}}}}},
+            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print a type constraint as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.typing.typeSubst",
@@ -161,4 +161,4 @@
                                 "argument": {"variable": "pairStrs"}}},
                             {"literal": {"string": "}"}}]}}}}}}},
             "annotation": {
-              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show a type substitution as a string"}}}]}}}}}]}
+              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print a type substitution as a string"}}}]}}}}}]}

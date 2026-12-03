@@ -38,7 +38,7 @@
                     "body": {
                       "typeApplication": {"body": {"variable": "hydra.core.lib.maps.empty"}, "type": {"variable": "hydra.core.packaging.ModuleName"}}},
                     "type": {"literal": "string"}}}}},
-            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show a binding as a string"}}}]}}}}},
+            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print a binding as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.bindingAliased",
@@ -135,7 +135,7 @@
                 {
                   "key": {"variable": "description"},
                   "value": {
-                    "literal": {"string": "Show a binding as a string, shortening nominal references via the given import-alias map (#803)"}}}]}}}}},
+                    "literal": {"string": "Print a binding as a string, shortening nominal references via the given import-alias map (#803)"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.bindingExprAliased",
@@ -321,7 +321,7 @@
                   "key": {"variable": "description"},
                   "value": {
                     "literal": {
-                      "string": "Show a binding as a line-layout expression, shortening nominal references via the given import-alias map (#803)"}}}]}}}}},
+                      "string": "Print a binding as a line-layout expression, shortening nominal references via the given import-alias map (#803)"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.caseApplicationExprAliased",
@@ -593,7 +593,7 @@
                   "key": {"variable": "description"},
                   "value": {
                     "literal": {
-                      "string": "Show a case statement applied to a scrutinee as 'case T x {...}', shortening nominal references via the given import-alias map (#857)"}}}]}}}}},
+                      "string": "Print a case statement applied to a scrutinee as 'case T x {...}', shortening nominal references via the given import-alias map (#857)"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.caseBranch",
@@ -882,7 +882,7 @@
                 {
                   "key": {"variable": "description"},
                   "value": {
-                    "literal": {"string": "Show a case statement as a string, shortening nominal references via the given import-alias map (#803)"}}}]}}}}},
+                    "literal": {"string": "Print a case statement as a string, shortening nominal references via the given import-alias map (#803)"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.caseStatementExprAliased",
@@ -1138,7 +1138,7 @@
                   "key": {"variable": "description"},
                   "value": {
                     "literal": {
-                      "string": "Show a case statement as a line-layout expression, shortening nominal references via the given import-alias map (#803)"}}}]}}}}},
+                      "string": "Print a case statement as a line-layout expression, shortening nominal references via the given import-alias map (#803)"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.either",
@@ -1223,7 +1223,7 @@
                       "map": [
                         {
                           "key": {"variable": "description"},
-                          "value": {"literal": {"string": "Show an Either value using given functions for left and right"}}}]}}}}}}}}},
+                          "value": {"literal": {"string": "Print an Either value using given functions for left and right"}}}]}}}}}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.escapeBacktickChar",
@@ -1532,7 +1532,7 @@
                 {
                   "key": {"variable": "description"},
                   "value": {
-                    "literal": {"string": "Show a field as a string, shortening nominal references in its term via the given alias map (#803)"}}}]}}}}},
+                    "literal": {"string": "Print a field as a string, shortening nominal references in its term via the given alias map (#803)"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.fieldExprAliased",
@@ -1693,7 +1693,7 @@
                   "key": {"variable": "description"},
                   "value": {
                     "literal": {
-                      "string": "Show a field as a line-layout expression, shortening nominal references in its term via the given alias map (#803)"}}}]}}}}},
+                      "string": "Print a field as a line-layout expression, shortening nominal references in its term via the given alias map (#803)"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.fieldTermIsUnit",
@@ -1798,7 +1798,7 @@
                 {
                   "key": {"variable": "description"},
                   "value": {
-                    "literal": {"string": "Show a field type as a string, shortening nominal references in its type via the given alias map (#803)"}}}]}}}}},
+                    "literal": {"string": "Print a field type as a string, shortening nominal references in its type via the given alias map (#803)"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.fieldTypeExpr",
@@ -1920,7 +1920,7 @@
                   "key": {"variable": "description"},
                   "value": {
                     "literal": {
-                      "string": "Show a field type as a block-layout expression, with its description (if any) as a preceding '##' comment line"}}}]}}}}},
+                      "string": "Print a field type as a block-layout expression, with its description (if any) as a preceding '##' comment line"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.fields",
@@ -1975,7 +1975,7 @@
                 {
                   "key": {"variable": "description"},
                   "value": {
-                    "literal": {"string": "Show a list of fields as a string, shortening nominal references via the given alias map (#803)"}}}]}}}}},
+                    "literal": {"string": "Print a list of fields as a string, shortening nominal references via the given alias map (#803)"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.float",
@@ -2022,7 +2022,7 @@
                                         "argument": {"application": {"function": {"variable": "hydra.core.lib.literals.printFloat64"}, "argument": {"variable": "v"}}}}},
                                     "argument": {"literal": {"string": ":float64"}}}}}}}]}},
                     "argument": {"variable": "fv"}}}}},
-            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show a float value as a string"}}}]}}}}},
+            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print a float value as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.floatType",
@@ -2049,7 +2049,7 @@
                             "name": "float64",
                             "handler": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "float64"}}}}}]}},
                     "argument": {"variable": "ft"}}}}},
-            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show a float type as a string"}}}]}}}}},
+            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print a float type as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.gatherLambdaBinders",
@@ -2445,7 +2445,8 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show an injection as a string, shortening the type name via the given import-alias map (#803)"}}}]}}}}},
+                  "value": {
+                    "literal": {"string": "Print an injection as a string, shortening the type name via the given import-alias map (#803)"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.injectionExprAliased",
@@ -2555,7 +2556,7 @@
                   "key": {"variable": "description"},
                   "value": {
                     "literal": {
-                      "string": "Show an injection as a line-layout expression, shortening the type name via the given import-alias map (#803)"}}}]}}}}},
+                      "string": "Print an injection as a line-layout expression, shortening the type name via the given import-alias map (#803)"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.integer",
@@ -2693,7 +2694,7 @@
                                         "argument": {"application": {"function": {"variable": "hydra.core.lib.literals.printUint64"}, "argument": {"variable": "v"}}}}},
                                     "argument": {"literal": {"string": ":uint64"}}}}}}}]}},
                     "argument": {"variable": "iv"}}}}},
-            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show an integer value as a string"}}}]}}}}},
+            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print an integer value as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.integerType",
@@ -2731,7 +2732,7 @@
                             "name": "uint64",
                             "handler": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "uint64"}}}}}]}},
                     "argument": {"variable": "it"}}}}},
-            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show an integer type as a string"}}}]}}}}},
+            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print an integer type as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.isBareName",
@@ -3251,7 +3252,8 @@
                 {
                   "key": {"variable": "description"},
                   "value": {
-                    "literal": {"string": "Show a lambda as a string, shortening nominal references in its domain/body via the given alias map (#803)"}}}]}}}}},
+                    "literal": {
+                      "string": "Print a lambda as a string, shortening nominal references in its domain/body via the given alias map (#803)"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.lambdaExprAliased",
@@ -3601,7 +3603,7 @@
                   "key": {"variable": "description"},
                   "value": {
                     "literal": {
-                      "string": "Show a lambda as a line-layout expression, shortening nominal references in its domain/body via the given alias map (#803)"}}}]}}}}},
+                      "string": "Print a lambda as a line-layout expression, shortening nominal references in its domain/body via the given alias map (#803)"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.let",
@@ -3619,7 +3621,7 @@
                     "body": {
                       "typeApplication": {"body": {"variable": "hydra.core.lib.maps.empty"}, "type": {"variable": "hydra.core.packaging.ModuleName"}}},
                     "type": {"literal": "string"}}}}},
-            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show a let expression as a string"}}}]}}}}},
+            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print a let expression as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.letAliased",
@@ -3696,7 +3698,7 @@
                 {
                   "key": {"variable": "description"},
                   "value": {
-                    "literal": {"string": "Show a let expression as a string, shortening nominal references via the given import-alias map (#803)"}}}]}}}}},
+                    "literal": {"string": "Print a let expression as a string, shortening nominal references via the given import-alias map (#803)"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.letExprAliased",
@@ -4112,7 +4114,7 @@
                   "key": {"variable": "description"},
                   "value": {
                     "literal": {
-                      "string": "Show a let expression as a line-layout expression, shortening nominal references via the given import-alias map (#803)"}}}]}}}}},
+                      "string": "Print a let expression as a line-layout expression, shortening nominal references via the given import-alias map (#803)"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.list",
@@ -4169,7 +4171,7 @@
                   "map": [
                     {
                       "key": {"variable": "description"},
-                      "value": {"literal": {"string": "Show a list using a given function to show each element"}}}]}}}}}}},
+                      "value": {"literal": {"string": "Print a list using a given function to print each element"}}}]}}}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.literal",
@@ -4250,7 +4252,7 @@
                                 "domain": {"literal": "string"},
                                 "body": {"application": {"function": {"variable": "hydra.core.print.model.printStringLit"}, "argument": {"variable": "s"}}}}}}]}},
                     "argument": {"variable": "l"}}}}},
-            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show a literal as a string"}}}]}}}}},
+            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print a literal as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.literalType",
@@ -4297,7 +4299,7 @@
                             "name": "string",
                             "handler": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "string"}}}}}]}},
                     "argument": {"variable": "lt"}}}}},
-            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show a literal type as a string"}}}]}}}}},
+            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print a literal type as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.map",
@@ -4418,7 +4420,8 @@
                       "map": [
                         {
                           "key": {"variable": "description"},
-                          "value": {"literal": {"string": "Show a map using given functions to show keys and values, in canonical (ascending key) order"}}}]}}}}}}}}},
+                          "value": {
+                            "literal": {"string": "Print a map using given functions to print keys and values, in canonical (ascending key) order"}}}]}}}}}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.optional",
@@ -4475,7 +4478,7 @@
                   "map": [
                     {
                       "key": {"variable": "description"},
-                      "value": {"literal": {"string": "Show an optional value using a given function to show the element"}}}]}}}}}}},
+                      "value": {"literal": {"string": "Print an optional value using a given function to print the element"}}}]}}}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.pair",
@@ -4544,7 +4547,7 @@
                       "map": [
                         {
                           "key": {"variable": "description"},
-                          "value": {"literal": {"string": "Show a pair using given functions to show each element"}}}]}}}}}}}}},
+                          "value": {"literal": {"string": "Print a pair using given functions to print each element"}}}]}}}}}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.peelDescriptionAnnotation",
@@ -5435,7 +5438,7 @@
                   "key": {"variable": "description"},
                   "value": {
                     "literal": {
-                      "string": "Show a primitive's signature as a string: a named parameter list and result type, shortening nominal references via the given alias map (#837)"}}}]}}}}},
+                      "string": "Print a primitive's signature as a string: a named parameter list and result type, shortening nominal references via the given alias map (#837)"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.printBacktickedName",
@@ -5531,7 +5534,7 @@
                   "key": {"variable": "description"},
                   "value": {
                     "literal": {
-                      "string": "Show a binder-head name as a string; a dot forces backtick-escaping here (#2.4 case 3), and '_' is the bare wildcard (#857)."}}}]}}}}},
+                      "string": "Print a binder-head name as a string; a dot forces backtick-escaping here (#2.4 case 3), and '_' is the bare wildcard (#857)."}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.printFieldName",
@@ -5568,7 +5571,7 @@
                   "key": {"variable": "description"},
                   "value": {
                     "literal": {
-                      "string": "Show a name in field position, backtick-escaping only if it is not a bare name; reserved words stay bare (#857)."}}}]}}}}},
+                      "string": "Print a name in field position, backtick-escaping only if it is not a bare name; reserved words stay bare (#857)."}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.printName",
@@ -5612,7 +5615,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show a name as a string, backtick-escaping iff it is not bare or is a reserved word (#2.4)."}}}]}}}}},
+                  "value": {"literal": {"string": "Print a name as a string, backtick-escaping iff it is not bare or is a reserved word (#2.4)."}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.printNameAliased",
@@ -5782,7 +5785,7 @@
                 {
                   "key": {"variable": "description"},
                   "value": {
-                    "literal": {"string": "Show a nominal name, shortened via the given import-alias map when its module is aliased (#803)."}}}]}}}}},
+                    "literal": {"string": "Print a nominal name, shortened via the given import-alias map when its module is aliased (#803)."}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.printStringLit",
@@ -5903,7 +5906,8 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show a projection as a string, shortening the type name via the given import-alias map (#803)"}}}]}}}}},
+                  "value": {
+                    "literal": {"string": "Print a projection as a string, shortening the type name via the given import-alias map (#803)"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.set",
@@ -5966,7 +5970,7 @@
                   "map": [
                     {
                       "key": {"variable": "description"},
-                      "value": {"literal": {"string": "Show a set using a given function to show each element, in canonical (ascending) order"}}}]}}}}}}},
+                      "value": {"literal": {"string": "Print a set using a given function to print each element, in canonical (ascending) order"}}}]}}}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.sugarField",
@@ -6036,7 +6040,7 @@
                 {
                   "key": {"variable": "description"},
                   "value": {
-                    "literal": {"string": "Show a single field in sugar form: bareword 'name' for a unit value, else 'name = term' (#809)"}}}]}}}}},
+                    "literal": {"string": "Print a single field in sugar form: bareword 'name' for a unit value, else 'name = term' (#809)"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.sugarFieldExprAliased",
@@ -6202,7 +6206,7 @@
                   "key": {"variable": "description"},
                   "value": {
                     "literal": {
-                      "string": "Show a single field as a line-layout sugar expression: bareword 'name' for a unit value, else 'name = term' (#809)"}}}]}}}}},
+                      "string": "Print a single field as a line-layout sugar expression: bareword 'name' for a unit value, else 'name = term' (#809)"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.sugarFields",
@@ -6256,7 +6260,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show fields as nominal-construction sugar, abbreviating unit-valued fields bareword (#809)"}}}]}}}}},
+                  "value": {"literal": {"string": "Print fields as nominal-construction sugar, abbreviating unit-valued fields bareword (#809)"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.sugarFieldsExprAliased",
@@ -6343,7 +6347,7 @@
                   "key": {"variable": "description"},
                   "value": {
                     "literal": {
-                      "string": "Show fields as a line-layout nominal-construction-sugar expression, abbreviating unit-valued fields bareword (#809)"}}}]}}}}},
+                      "string": "Print fields as a line-layout nominal-construction-sugar expression, abbreviating unit-valued fields bareword (#809)"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.term",
@@ -6361,7 +6365,7 @@
                     "body": {
                       "typeApplication": {"body": {"variable": "hydra.core.lib.maps.empty"}, "type": {"variable": "hydra.core.packaging.ModuleName"}}},
                     "type": {"literal": "string"}}}}},
-            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show a term as a string"}}}]}}}}},
+            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print a term as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.termAliased",
@@ -6396,7 +6400,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show a term as a string, shortening nominal references via the given import-alias map (#803)"}}}]}}}}},
+                  "value": {"literal": {"string": "Print a term as a string, shortening nominal references via the given import-alias map (#803)"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.termAtPrec",
@@ -6439,7 +6443,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show a term as a string at a given minimum context precedence, adding minimal parentheses"}}}]}}}}},
+                  "value": {"literal": {"string": "Print a term as a string at a given minimum context precedence, adding minimal parentheses"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.termExprAliased",
@@ -6481,7 +6485,7 @@
                   "key": {"variable": "description"},
                   "value": {
                     "literal": {
-                      "string": "Show a term as a line-layout expression at the top-level context, shortening nominal references via the given import-alias map (#803)"}}}]}}}}},
+                      "string": "Print a term as a line-layout expression at the top-level context, shortening nominal references via the given import-alias map (#803)"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.termExprAtPrec",
@@ -6528,7 +6532,7 @@
                   "key": {"variable": "description"},
                   "value": {
                     "literal": {
-                      "string": "Show a term as a line-layout expression at a given minimum context precedence, with a full line-width budget"}}}]}}}}},
+                      "string": "Print a term as a line-layout expression at a given minimum context precedence, with a full line-width budget"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.termExprAtPrecBudget",
@@ -8277,7 +8281,7 @@
                   "key": {"variable": "description"},
                   "value": {
                     "literal": {
-                      "string": "Show a term as a line-layout expression at a given minimum context precedence and available-width budget, adding minimal parentheses"}}}]}}}}},
+                      "string": "Print a term as a line-layout expression at a given minimum context precedence and available-width budget, adding minimal parentheses"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.termSignature",
@@ -8299,7 +8303,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show a term signature as a string, preserving each parameter's lazy marking"}}}]}}}}},
+                  "value": {"literal": {"string": "Print a term signature as a string, preserving each parameter's lazy marking"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.termSignatureAliased",
@@ -8632,7 +8636,7 @@
                   "key": {"variable": "description"},
                   "value": {
                     "literal": {
-                      "string": "Show a term signature as a string (preserving lazy markings), shortening nominal references via the given alias map (#803)"}}}]}}}}},
+                      "string": "Print a term signature as a string (preserving lazy markings), shortening nominal references via the given alias map (#803)"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.toHex2",
@@ -8715,7 +8719,7 @@
                     "body": {
                       "typeApplication": {"body": {"variable": "hydra.core.lib.maps.empty"}, "type": {"variable": "hydra.core.packaging.ModuleName"}}},
                     "type": {"literal": "string"}}}}},
-            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show a type as a string"}}}]}}}}},
+            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print a type as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.typeAliased",
@@ -8749,7 +8753,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show a type as a string, shortening nominal references via the given import-alias map (#803)"}}}]}}}}},
+                  "value": {"literal": {"string": "Print a type as a string, shortening nominal references via the given import-alias map (#803)"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.typeAtPrec",
@@ -9727,7 +9731,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show a type as a string at a given minimum context precedence, adding minimal parentheses"}}}]}}}}},
+                  "value": {"literal": {"string": "Print a type as a string at a given minimum context precedence, adding minimal parentheses"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.typeScheme",
@@ -9745,7 +9749,7 @@
                     "body": {
                       "typeApplication": {"body": {"variable": "hydra.core.lib.maps.empty"}, "type": {"variable": "hydra.core.packaging.ModuleName"}}},
                     "type": {"literal": "string"}}}}},
-            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show a type scheme as a string"}}}]}}}}},
+            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print a type scheme as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.typeSchemeAliased",
@@ -10031,4 +10035,4 @@
                 {
                   "key": {"variable": "description"},
                   "value": {
-                    "literal": {"string": "Show a type scheme as a string, shortening nominal references in its body via the given alias map (#803)"}}}]}}}}}]}
+                    "literal": {"string": "Print a type scheme as a string, shortening nominal references in its body via the given alias map (#803)"}}}]}}}}}]}

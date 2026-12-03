@@ -70,7 +70,7 @@
                             "handler": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "variable"}}}}},
                           {"name": "wrap", "handler": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "wrap"}}}}}]}},
                     "argument": {"variable": "v"}}}}},
-            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show a term variant as a string"}}}]}}}}},
+            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print a term variant as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.variants.typeVariant",
@@ -129,4 +129,4 @@
                           {"name": "void", "handler": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "void"}}}}},
                           {"name": "wrap", "handler": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "wrap"}}}}}]}},
                     "argument": {"variable": "v"}}}}},
-            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show a type variant as a string"}}}]}}}}}]}
+            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print a type variant as a string"}}}]}}}}}]}

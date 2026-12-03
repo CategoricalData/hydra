@@ -10453,7 +10453,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Infer the type of a Maybe value. Paper: inference.tex, rules Opt_0 and Opt_1."}}}]}}}}},
+                  "value": {"literal": {"string": "Infer the type of an optional value. Paper: inference.tex, rules Opt_0 and Opt_1."}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.inference.inferTypeOfPair",
@@ -14936,7 +14936,7 @@
                                     {"application": {"function": {"variable": "hydra.core.print.typing.typeSubst"}, "argument": {"variable": "subst"}}},
                                     {"literal": {"string": "}"}}]}}}}}}}}}}},
             "annotation": {
-              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show an inference result for debugging"}}}]}}}}},
+              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print an inference result for debugging"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.inference.yield",

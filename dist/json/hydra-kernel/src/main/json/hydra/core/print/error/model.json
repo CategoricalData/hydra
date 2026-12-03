@@ -41,7 +41,7 @@
                                 "function": {"project": {"typeName": "hydra.core.error.model.ConstantConditionError", "fieldName": "value"}},
                                 "argument": {"variable": "e"}}}}}]}}}}},
             "annotation": {
-              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show a constant condition error as a string"}}}]}}}}},
+              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print a constant condition error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.duplicateBindingError",
@@ -69,7 +69,7 @@
                                 "function": {"project": {"typeName": "hydra.core.error.model.DuplicateBindingError", "fieldName": "name"}},
                                 "argument": {"variable": "e"}}}}}]}}}}},
             "annotation": {
-              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show a duplicate binding error as a string"}}}]}}}}},
+              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print a duplicate binding error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.duplicateFieldError",
@@ -97,7 +97,7 @@
                                 "function": {"project": {"typeName": "hydra.core.error.model.DuplicateFieldError", "fieldName": "name"}},
                                 "argument": {"variable": "e"}}}}}]}}}}},
             "annotation": {
-              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show a duplicate field error as a string"}}}]}}}}},
+              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print a duplicate field error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.duplicateRecordTypeFieldNamesError",
@@ -128,7 +128,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show a duplicate record type field names error as a string"}}}]}}}}},
+                  "value": {"literal": {"string": "Print a duplicate record type field names error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.duplicateUnionTypeFieldNamesError",
@@ -159,7 +159,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show a duplicate union type field names error as a string"}}}]}}}}},
+                  "value": {"literal": {"string": "Print a duplicate union type field names error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.emptyCaseStatementError",
@@ -188,7 +188,9 @@
                                 "argument": {"variable": "e"}}}}}]}}}}},
             "annotation": {
               "map": [
-                {"key": {"variable": "description"}, "value": {"literal": {"string": "Show an empty case statement error as a string"}}}]}}}}},
+                {
+                  "key": {"variable": "description"},
+                  "value": {"literal": {"string": "Print an empty case statement error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.emptyLetBindingsError",
@@ -204,7 +206,8 @@
                 "body": {
                   "lambda": {"parameter": "e", "domain": {"variable": "t0"}, "body": {"literal": {"string": "let expression with no bindings"}}}},
                 "annotation": {
-                  "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show an empty let bindings error as a string"}}}]}}}}}}},
+                  "map": [
+                    {"key": {"variable": "description"}, "value": {"literal": {"string": "Print an empty let bindings error as a string"}}}]}}}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.emptyRecordTypeError",
@@ -223,7 +226,7 @@
                     "domain": {"variable": "t0"},
                     "body": {"literal": {"string": "record type with no fields (use TypeUnit instead)"}}}},
                 "annotation": {
-                  "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show an empty record type error as a string"}}}]}}}}}}},
+                  "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print an empty record type error as a string"}}}]}}}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.emptyTermAnnotationError",
@@ -245,7 +248,7 @@
                   "map": [
                     {
                       "key": {"variable": "description"},
-                      "value": {"literal": {"string": "Show an empty term annotation error as a string"}}}]}}}}}}},
+                      "value": {"literal": {"string": "Print an empty term annotation error as a string"}}}]}}}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.emptyTypeAnnotationError",
@@ -267,7 +270,7 @@
                   "map": [
                     {
                       "key": {"variable": "description"},
-                      "value": {"literal": {"string": "Show an empty type annotation error as a string"}}}]}}}}}}},
+                      "value": {"literal": {"string": "Print an empty type annotation error as a string"}}}]}}}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.emptyTypeNameInTermError",
@@ -286,7 +289,7 @@
                   "map": [
                     {
                       "key": {"variable": "description"},
-                      "value": {"literal": {"string": "Show an empty type name in term error as a string"}}}]}}}}}}},
+                      "value": {"literal": {"string": "Print an empty type name in term error as a string"}}}]}}}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.emptyUnionTypeError",
@@ -305,7 +308,7 @@
                     "domain": {"variable": "t0"},
                     "body": {"literal": {"string": "union type with no alternatives (use TypeVoid instead)"}}}},
                 "annotation": {
-                  "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show an empty union type error as a string"}}}]}}}}}}},
+                  "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print an empty union type error as a string"}}}]}}}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.extraRecordFieldsError",
@@ -362,7 +365,7 @@
                                         "argument": {"variable": "fieldNames"}}}}}]}}}}}}}}},
             "annotation": {
               "map": [
-                {"key": {"variable": "description"}, "value": {"literal": {"string": "Show an extra record fields error as a string"}}}]}}}}},
+                {"key": {"variable": "description"}, "value": {"literal": {"string": "Print an extra record fields error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.invalidForallParameterNameError",
@@ -393,7 +396,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show an invalid forall parameter name error as a string"}}}]}}}}},
+                  "value": {"literal": {"string": "Print an invalid forall parameter name error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.invalidLambdaParameterNameError",
@@ -424,7 +427,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show an invalid lambda parameter name error as a string"}}}]}}}}},
+                  "value": {"literal": {"string": "Print an invalid lambda parameter name error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.invalidLetBindingNameError",
@@ -455,7 +458,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show an invalid let binding name error as a string"}}}]}}}}},
+                  "value": {"literal": {"string": "Print an invalid let binding name error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.invalidTermError",
@@ -550,7 +553,7 @@
                               {"name": "untypedTermVariable", "handler": {"variable": "hydra.core.print.error.model.untypedTermVariableError"}}]}},
                         "argument": {"variable": "e"}}}}}}},
             "annotation": {
-              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show an invalid term error as a string"}}}]}}}}},
+              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print an invalid term error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.invalidTypeError",
@@ -629,7 +632,7 @@
                                     "type": {"variable": "hydra.core.error.model.VoidInNonBottomPositionError"}}}}]}},
                         "argument": {"variable": "e"}}}}}}},
             "annotation": {
-              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show an invalid type error as a string"}}}]}}}}},
+              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print an invalid type error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.invalidTypeLambdaParameterNameError",
@@ -660,7 +663,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show an invalid type lambda parameter name error as a string"}}}]}}}}},
+                  "value": {"literal": {"string": "Print an invalid type lambda parameter name error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.invalidTypeSchemeVariableNameError",
@@ -691,7 +694,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show an invalid type scheme variable name error as a string"}}}]}}}}},
+                  "value": {"literal": {"string": "Print an invalid type scheme variable name error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.missingCaseBranchesError",
@@ -748,7 +751,9 @@
                                         "argument": {"variable": "variantNames"}}}}}]}}}}}}}}},
             "annotation": {
               "map": [
-                {"key": {"variable": "description"}, "value": {"literal": {"string": "Show a missing case branches error as a string"}}}]}}}}},
+                {
+                  "key": {"variable": "description"},
+                  "value": {"literal": {"string": "Print a missing case branches error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.missingRecordFieldsError",
@@ -805,7 +810,9 @@
                                         "argument": {"variable": "fieldNames"}}}}}]}}}}}}}}},
             "annotation": {
               "map": [
-                {"key": {"variable": "description"}, "value": {"literal": {"string": "Show a missing record fields error as a string"}}}]}}}}},
+                {
+                  "key": {"variable": "description"},
+                  "value": {"literal": {"string": "Print a missing record fields error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.nestedTermAnnotationError",
@@ -827,7 +834,7 @@
                   "map": [
                     {
                       "key": {"variable": "description"},
-                      "value": {"literal": {"string": "Show a nested term annotation error as a string"}}}]}}}}}}},
+                      "value": {"literal": {"string": "Print a nested term annotation error as a string"}}}]}}}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.nestedTypeAnnotationError",
@@ -849,7 +856,7 @@
                   "map": [
                     {
                       "key": {"variable": "description"},
-                      "value": {"literal": {"string": "Show a nested type annotation error as a string"}}}]}}}}}}},
+                      "value": {"literal": {"string": "Print a nested type annotation error as a string"}}}]}}}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.nominalTypeKindMismatchError",
@@ -910,7 +917,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show a nominal type kind mismatch error as a string"}}}]}}}}},
+                  "value": {"literal": {"string": "Print a nominal type kind mismatch error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.nonComparableMapKeyTypeError",
@@ -941,7 +948,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show a non-comparable map key type error as a string"}}}]}}}}},
+                  "value": {"literal": {"string": "Print a non-comparable map key type error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.nonComparableSetElementTypeError",
@@ -972,7 +979,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show a non-comparable set element type error as a string"}}}]}}}}},
+                  "value": {"literal": {"string": "Print a non-comparable set element type error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.redundantWrapUnwrapError",
@@ -1001,7 +1008,9 @@
                                 "argument": {"variable": "e"}}}}}]}}}}},
             "annotation": {
               "map": [
-                {"key": {"variable": "description"}, "value": {"literal": {"string": "Show a redundant wrap/unwrap error as a string"}}}]}}}}},
+                {
+                  "key": {"variable": "description"},
+                  "value": {"literal": {"string": "Print a redundant wrap/unwrap error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.selfApplicationError",
@@ -1029,7 +1038,7 @@
                                 "function": {"project": {"typeName": "hydra.core.error.model.SelfApplicationError", "fieldName": "name"}},
                                 "argument": {"variable": "e"}}}}}]}}}}},
             "annotation": {
-              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show a self-application error as a string"}}}]}}}}},
+              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print a self-application error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.singleVariantUnionError",
@@ -1058,7 +1067,7 @@
                                 "argument": {"variable": "e"}}}}}]}}}}},
             "annotation": {
               "map": [
-                {"key": {"variable": "description"}, "value": {"literal": {"string": "Show a single variant union error as a string"}}}]}}}}},
+                {"key": {"variable": "description"}, "value": {"literal": {"string": "Print a single variant union error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.termVariableShadowingError",
@@ -1089,7 +1098,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show a term variable shadowing error as a string"}}}]}}}}},
+                  "value": {"literal": {"string": "Print a term variable shadowing error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.typeVariableShadowingInForallError",
@@ -1120,7 +1129,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show a type variable shadowing in forall error as a string"}}}]}}}}},
+                  "value": {"literal": {"string": "Print a type variable shadowing in forall error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.typeVariableShadowingInTypeLambdaError",
@@ -1152,7 +1161,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show a type variable shadowing in type lambda error as a string"}}}]}}}}},
+                  "value": {"literal": {"string": "Print a type variable shadowing in type lambda error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.undeclaredVariantError",
@@ -1196,7 +1205,8 @@
                                 {"literal": {"string": " is not declared by union type "}},
                                 {"application": {"function": {"unwrap": "hydra.core.model.Name"}, "argument": {"variable": "tname"}}}]}}}}}}}}},
             "annotation": {
-              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show an undeclared variant error as a string"}}}]}}}}},
+              "map": [
+                {"key": {"variable": "description"}, "value": {"literal": {"string": "Print an undeclared variant error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.undefinedFieldError",
@@ -1241,7 +1251,7 @@
                                 {"application": {"function": {"unwrap": "hydra.core.model.Name"}, "argument": {"variable": "tname"}}},
                                 {"literal": {"string": "\""}}]}}}}}}}}},
             "annotation": {
-              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show an undefined field error as a string"}}}]}}}}},
+              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print an undefined field error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.undefinedTermVariableError",
@@ -1272,7 +1282,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show an undefined term variable error as a string"}}}]}}}}},
+                  "value": {"literal": {"string": "Print an undefined term variable error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.undefinedTypeVariableError",
@@ -1303,7 +1313,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show an undefined type variable error as a string"}}}]}}}}},
+                  "value": {"literal": {"string": "Print an undefined type variable error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.undefinedTypeVariableInBindingTypeError",
@@ -1338,7 +1348,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show an undefined type variable in binding type error as a string"}}}]}}}}},
+                  "value": {"literal": {"string": "Print an undefined type variable in binding type error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.undefinedTypeVariableInLambdaDomainError",
@@ -1373,7 +1383,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show an undefined type variable in lambda domain error as a string"}}}]}}}}},
+                  "value": {"literal": {"string": "Print an undefined type variable in lambda domain error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.undefinedTypeVariableInTypeApplicationError",
@@ -1408,7 +1418,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show an undefined type variable in type application error as a string"}}}]}}}}},
+                  "value": {"literal": {"string": "Print an undefined type variable in type application error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.unexpectedTermVariantError",
@@ -1456,7 +1466,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show an unexpected term variant error as a string"}}}]}}}}},
+                  "value": {"literal": {"string": "Print an unexpected term variant error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.unexpectedTypeVariantError",
@@ -1504,7 +1514,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show an unexpected type variant error as a string"}}}]}}}}},
+                  "value": {"literal": {"string": "Print an unexpected type variant error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.unknownCaseAlternativeError",
@@ -1551,7 +1561,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show an unknown case alternative error as a string"}}}]}}}}},
+                  "value": {"literal": {"string": "Print an unknown case alternative error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.unknownPrimitiveNameError",
@@ -1582,7 +1592,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show an unknown primitive name error as a string"}}}]}}}}},
+                  "value": {"literal": {"string": "Print an unknown primitive name error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.unknownProjectedFieldError",
@@ -1629,7 +1639,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show an unknown projected field error as a string"}}}]}}}}},
+                  "value": {"literal": {"string": "Print an unknown projected field error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.unnecessaryIdentityApplicationError",
@@ -1651,7 +1661,7 @@
                   "map": [
                     {
                       "key": {"variable": "description"},
-                      "value": {"literal": {"string": "Show an unnecessary identity application error as a string"}}}]}}}}}}},
+                      "value": {"literal": {"string": "Print an unnecessary identity application error as a string"}}}]}}}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.unresolvedNominalTypeError",
@@ -1682,7 +1692,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show an unresolved nominal type error as a string"}}}]}}}}},
+                  "value": {"literal": {"string": "Print an unresolved nominal type error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.untypedTermVariableError",
@@ -1713,7 +1723,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show an untyped term variable error as a string"}}}]}}}}},
+                  "value": {"literal": {"string": "Print an untyped term variable error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.error.model.voidInNonBottomPositionError",
@@ -1735,4 +1745,4 @@
                   "map": [
                     {
                       "key": {"variable": "description"},
-                      "value": {"literal": {"string": "Show a void in non-bottom position error as a string"}}}]}}}}}}}]}
+                      "value": {"literal": {"string": "Print a void in non-bottom position error as a string"}}}]}}}}}}}]}

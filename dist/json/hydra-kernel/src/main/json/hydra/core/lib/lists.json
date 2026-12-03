@@ -57,9 +57,9 @@
       "primitive": {
         "name": "hydra.core.lib.lists.at",
         "metadata": {
-          "description": "Return the element at the given index, or Nothing if out of bounds.",
+          "description": "Return the element at the given index, or none if out of bounds.",
           "comments": [
-            "at(i, xs) returns Just(xs[i]) if 0 <= i < length(xs), or Nothing otherwise.",
+            "at(i, xs) returns given(xs[i]) if 0 <= i < length(xs), or none otherwise.",
             "Total. Wraps the Haskell (!!) operator, which is partial, in maybe to make out-of-bounds total.",
             "Renamed from hydra.lib.lists.maybeAt."],
           "seeAlso": [],
@@ -431,7 +431,7 @@
         "metadata": {
           "description": "Find the first element matching a predicate.",
           "comments": [
-            "find(p, xs) returns Just(x) where x is the first element of xs for which p(x) is true, or Nothing if no such element exists.",
+            "find(p, xs) returns given(x) where x is the first element of xs for which p(x) is true, or none if no such element exists.",
             "Total. Corresponds to Haskell's find :: (a -> Bool) -> [a] -> Maybe a."],
           "seeAlso": [],
           "lifecycle": {"availableSince": "0.15"},
@@ -647,9 +647,9 @@
       "primitive": {
         "name": "hydra.core.lib.lists.head",
         "metadata": {
-          "description": "Return the first element, or Nothing if the list is empty.",
+          "description": "Return the first element, or none if the list is empty.",
           "comments": [
-            "head(xs) returns Just(x) where x is the first element of xs, or Nothing if xs is empty.",
+            "head(xs) returns given(x) where x is the first element of xs, or none if xs is empty.",
             "Total. Wraps Haskell's partial head in maybe.",
             "Renamed from hydra.lib.lists.maybeHead."],
           "seeAlso": [],
@@ -673,9 +673,9 @@
       "primitive": {
         "name": "hydra.core.lib.lists.init",
         "metadata": {
-          "description": "Return all elements except the last, or Nothing if the list is empty.",
+          "description": "Return all elements except the last, or none if the list is empty.",
           "comments": [
-            "init(xs) returns Just(ys) where ys is xs with its last element removed, or Nothing if xs is empty.",
+            "init(xs) returns given(ys) where ys is xs with its last element removed, or none if xs is empty.",
             "Total. Wraps Haskell's partial init in maybe.",
             "Renamed from hydra.lib.lists.maybeInit."],
           "seeAlso": [],
@@ -782,9 +782,9 @@
       "primitive": {
         "name": "hydra.core.lib.lists.last",
         "metadata": {
-          "description": "Return the last element, or Nothing if the list is empty.",
+          "description": "Return the last element, or none if the list is empty.",
           "comments": [
-            "last(xs) returns Just(x) where x is the last element of xs, or Nothing if xs is empty.",
+            "last(xs) returns given(x) where x is the last element of xs, or none if xs is empty.",
             "Total. Wraps Haskell's partial last in maybe.",
             "Renamed from hydra.lib.lists.maybeLast."],
           "seeAlso": [],
@@ -1394,9 +1394,9 @@
       "primitive": {
         "name": "hydra.core.lib.lists.tail",
         "metadata": {
-          "description": "Return all elements except the first, or Nothing if the list is empty.",
+          "description": "Return all elements except the first, or none if the list is empty.",
           "comments": [
-            "tail(xs) returns Just(ys) where ys is xs with its first element removed, or Nothing if xs is empty.",
+            "tail(xs) returns given(ys) where ys is xs with its first element removed, or none if xs is empty.",
             "Total. Wraps Haskell's partial tail in maybe.",
             "Renamed from hydra.lib.lists.maybeTail."],
           "seeAlso": [],
@@ -1514,9 +1514,9 @@
       "primitive": {
         "name": "hydra.core.lib.lists.uncons",
         "metadata": {
-          "description": "Decompose a list into its head and tail, or Nothing if empty.",
+          "description": "Decompose a list into its head and tail, or none if empty.",
           "comments": [
-            "uncons(xs) returns Just(head, tail) where head is the first element of xs and tail is the remaining list, or Nothing if xs is empty.",
+            "uncons(xs) returns given(head, tail) where head is the first element of xs and tail is the remaining list, or none if xs is empty.",
             "Total. Corresponds to Haskell's Data.List.uncons :: [a] -> Maybe (a, [a])."],
           "seeAlso": [],
           "lifecycle": {"availableSince": "0.15"},

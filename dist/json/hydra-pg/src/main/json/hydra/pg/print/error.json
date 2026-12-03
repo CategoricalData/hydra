@@ -116,7 +116,7 @@
                                   "application": {"function": {"variable": "hydra.pg.print.error.invalidElementPropertyError"}, "argument": {"variable": "p"}}}}}}]}},
                     "argument": {"variable": "e"}}}}},
             "annotation": {
-              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show an invalid edge error as a string"}}}]}}}}},
+              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print an invalid edge error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.pg.print.error.invalidElementPropertyError",
@@ -155,7 +155,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show an invalid element property error as a string"}}}]}}}}},
+                  "value": {"literal": {"string": "Print an invalid element property error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.pg.print.error.invalidGraphEdgeError",
@@ -217,7 +217,7 @@
                   "map": [
                     {
                       "key": {"variable": "description"},
-                      "value": {"literal": {"string": "Show an invalid graph edge error as a string, given a value printer"}}}]}}}}}}},
+                      "value": {"literal": {"string": "Print an invalid graph edge error as a string, given a value printer"}}}]}}}}}}},
     {
       "term": {
         "name": "hydra.pg.print.error.invalidGraphError",
@@ -288,7 +288,7 @@
                   "map": [
                     {
                       "key": {"variable": "description"},
-                      "value": {"literal": {"string": "Show an invalid graph error as a string, given a value printer"}}}]}}}}}}},
+                      "value": {"literal": {"string": "Print an invalid graph error as a string, given a value printer"}}}]}}}}}}},
     {
       "term": {
         "name": "hydra.pg.print.error.invalidGraphVertexError",
@@ -350,7 +350,7 @@
                   "map": [
                     {
                       "key": {"variable": "description"},
-                      "value": {"literal": {"string": "Show an invalid graph vertex error as a string, given a value printer"}}}]}}}}}}},
+                      "value": {"literal": {"string": "Print an invalid graph vertex error as a string, given a value printer"}}}]}}}}}}},
     {
       "term": {
         "name": "hydra.pg.print.error.invalidPropertyError",
@@ -409,7 +409,7 @@
                                     "argument": {"application": {"function": {"unwrap": "hydra.pg.model.PropertyKey"}, "argument": {"variable": "k"}}}}}}}}]}},
                     "argument": {"variable": "e"}}}}},
             "annotation": {
-              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show an invalid property error as a string"}}}]}}}}},
+              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print an invalid property error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.pg.print.error.invalidValueError",
@@ -439,7 +439,7 @@
                             "function": {"project": {"typeName": "hydra.pg.error.model.InvalidValueError", "fieldName": "value"}},
                             "argument": {"variable": "e"}}}]}}}}},
             "annotation": {
-              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show an invalid value error as a string"}}}]}}}}},
+              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print an invalid value error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.pg.print.error.invalidVertexError",
@@ -488,7 +488,7 @@
                                   "application": {"function": {"variable": "hydra.pg.print.error.invalidElementPropertyError"}, "argument": {"variable": "p"}}}}}}]}},
                     "argument": {"variable": "e"}}}}},
             "annotation": {
-              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show an invalid vertex error as a string"}}}]}}}}},
+              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print an invalid vertex error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.pg.print.error.noSuchEdgeLabelError",
@@ -516,7 +516,7 @@
                                 "function": {"project": {"typeName": "hydra.pg.error.model.NoSuchEdgeLabelError", "fieldName": "label"}},
                                 "argument": {"variable": "e"}}}}}]}}}}},
             "annotation": {
-              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show a no-such-edge-label error as a string"}}}]}}}}},
+              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print a no-such-edge-label error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.pg.print.error.noSuchVertexLabelError",
@@ -545,7 +545,7 @@
                                 "argument": {"variable": "e"}}}}}]}}}}},
             "annotation": {
               "map": [
-                {"key": {"variable": "description"}, "value": {"literal": {"string": "Show a no-such-vertex-label error as a string"}}}]}}}}},
+                {"key": {"variable": "description"}, "value": {"literal": {"string": "Print a no-such-vertex-label error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.pg.print.error.wrongVertexLabelError",
@@ -581,4 +581,4 @@
                                 "function": {"project": {"typeName": "hydra.pg.error.model.WrongVertexLabelError", "fieldName": "actual"}},
                                 "argument": {"variable": "e"}}}}}]}}}}},
             "annotation": {
-              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show a wrong-vertex-label error as a string"}}}]}}}}}]}
+              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print a wrong-vertex-label error as a string"}}}]}}}}}]}

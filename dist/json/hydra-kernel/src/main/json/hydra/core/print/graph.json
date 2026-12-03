@@ -44,4 +44,5 @@
                                 "function": {"application": {"function": {"variable": "hydra.core.lib.strings.join"}, "argument": {"literal": {"string": ", "}}}},
                                 "argument": {"variable": "elementStrs"}}},
                             {"literal": {"string": "}"}}]}}}}}}},
-            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show a list of bindings as a string"}}}]}}}}}]}
+            "annotation": {
+              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print a list of bindings as a string"}}}]}}}}}]}

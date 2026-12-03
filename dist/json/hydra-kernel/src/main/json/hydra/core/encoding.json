@@ -2369,7 +2369,7 @@
                                                                       "typeName": "hydra.core.model.Term",
                                                                       "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "opt"}}}}}}}}]}}}}}}]}}}]}}}}}}]}}}}}}},
             "annotation": {
-              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Generate an encoder for a Maybe type"}}}]}}}}},
+              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Generate an encoder for an optional type"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.encoding.encodePairType",

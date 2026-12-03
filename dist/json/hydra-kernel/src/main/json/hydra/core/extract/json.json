@@ -684,4 +684,4 @@
                 "parameter": "value",
                 "domain": {"variable": "hydra.core.json.model.Value"},
                 "body": {"application": {"function": {"variable": "hydra.core.json.writer.printJson"}, "argument": {"variable": "value"}}}}},
-            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show a JSON value as a string"}}}]}}}}}]}
+            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print a JSON value as a string"}}}]}}}}}]}

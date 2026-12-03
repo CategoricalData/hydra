@@ -1691,7 +1691,7 @@
                                                                                                                                       "typeApplication": {
                                                                                                                                         "body": {
                                                                                                                                           "typeApplication": {
-                                                                                                                                            "body": {"either": {"left": {"literal": {"string": "expected null or single-element array for nested Maybe"}}}},
+                                                                                                                                            "body": {"either": {"left": {"literal": {"string": "expected null or single-element array for nested optional"}}}},
                                                                                                                                             "type": {"literal": "string"}}},
                                                                                                                                         "type": {"variable": "hydra.core.model.Term"}}},
                                                                                                                                     "cases": [
@@ -1800,7 +1800,7 @@
                                                                                                                                                                       "typeApplication": {
                                                                                                                                                                         "body": {
                                                                                                                                                                           "typeApplication": {
-                                                                                                                                                                            "body": {"either": {"left": {"literal": {"string": "expected single-element array for Just"}}}},
+                                                                                                                                                                            "body": {"either": {"left": {"literal": {"string": "expected single-element array for given"}}}},
                                                                                                                                                                             "type": {"literal": "string"}}},
                                                                                                                                                                         "type": {"variable": "hydra.core.model.Term"}}}}},
                                                                                                                                                                 "argument": {
@@ -1815,7 +1815,7 @@
                                                                                                                                                           "typeApplication": {
                                                                                                                                                             "body": {
                                                                                                                                                               "typeApplication": {
-                                                                                                                                                                "body": {"either": {"left": {"literal": {"string": "expected single-element array for Just"}}}},
+                                                                                                                                                                "body": {"either": {"left": {"literal": {"string": "expected single-element array for given"}}}},
                                                                                                                                                                 "type": {"literal": "string"}}},
                                                                                                                                                             "type": {"variable": "hydra.core.model.Term"}}}}}}}}}}}}]}},
                                                                                                                                 "argument": {"variable": "value"}}}}}}}}}}},
@@ -6644,7 +6644,7 @@
                                                                                                               "typeApplication": {
                                                                                                                 "body": {
                                                                                                                   "typeApplication": {
-                                                                                                                    "body": {"either": {"left": {"literal": {"string": "expected single-element array for Just"}}}},
+                                                                                                                    "body": {"either": {"left": {"literal": {"string": "expected single-element array for given"}}}},
                                                                                                                     "type": {"literal": "string"}}},
                                                                                                                 "type": {"variable": "hydra.core.model.Term"}}}}},
                                                                                                         "argument": {
@@ -6761,7 +6761,7 @@
                                                                                                                       "typeApplication": {
                                                                                                                         "body": {
                                                                                                                           "typeApplication": {
-                                                                                                                            "body": {"either": {"left": {"literal": {"string": "expected single-element array for Just"}}}},
+                                                                                                                            "body": {"either": {"left": {"literal": {"string": "expected single-element array for given"}}}},
                                                                                                                             "type": {"literal": "string"}}},
                                                                                                                         "type": {"variable": "hydra.core.model.Term"}}}}}}}}}}},
                                                                                                     "typeScheme": {
@@ -6780,7 +6780,7 @@
                                                                                                           "typeApplication": {
                                                                                                             "body": {
                                                                                                               "typeApplication": {
-                                                                                                                "body": {"either": {"left": {"literal": {"string": "expected null or single-element array for nested Maybe"}}}},
+                                                                                                                "body": {"either": {"left": {"literal": {"string": "expected null or single-element array for nested optional"}}}},
                                                                                                                 "type": {"literal": "string"}}},
                                                                                                             "type": {"variable": "hydra.core.model.Term"}}},
                                                                                                         "cases": [
@@ -10118,7 +10118,7 @@
                   "key": {"variable": "description"},
                   "value": {
                     "literal": {
-                      "string": "Parse an IEEE sentinel string (NaN, Infinity, -Infinity, -0.0) to a float64. Returns Nothing for unrecognized strings."}}}]}}}}},
+                      "string": "Parse an IEEE sentinel string (NaN, Infinity, -Infinity, -0.0) to a float64. Returns none for unrecognized strings."}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.json.decode.parseSpecialFloat32",
@@ -10191,4 +10191,4 @@
                   "key": {"variable": "description"},
                   "value": {
                     "literal": {
-                      "string": "Parse an IEEE sentinel string (NaN, Infinity, -Infinity, -0.0) to a float32. Returns Nothing for unrecognized strings."}}}]}}}}}]}
+                      "string": "Parse an IEEE sentinel string (NaN, Infinity, -Infinity, -0.0) to a float32. Returns none for unrecognized strings."}}}]}}}}}]}

@@ -6103,7 +6103,7 @@
                         "map": [
                           {
                             "key": {"variable": "description"},
-                            "value": {"literal": {"string": "A module namespace declared by more than one package"}}}]}}}}},
+                            "value": {"literal": {"string": "A module name declared by more than one package"}}}]}}}}},
               "isLazy": false}],
           "result": {
             "type": {
@@ -6125,7 +6125,7 @@
                           "map": [
                             {
                               "key": {"variable": "description"},
-                              "value": {"literal": {"string": "A module namespace declared by more than one package"}}}]}}}}},
+                              "value": {"literal": {"string": "A module name declared by more than one package"}}}]}}}}},
                 "body": {
                   "wrap": {
                     "typeName": "hydra.core.typed.TypedTerm",
@@ -6178,8 +6178,7 @@
                         "map": [
                           {
                             "key": {"variable": "description"},
-                            "value": {
-                              "literal": {"string": "A module namespace that is a strict dotted-prefix of another module namespace in the same package"}}}]}}}}},
+                            "value": {"literal": {"string": "A module name that is a strict dotted-prefix of another module name in the same package"}}}]}}}}},
               "isLazy": false}],
           "result": {
             "type": {
@@ -6201,8 +6200,7 @@
                           "map": [
                             {
                               "key": {"variable": "description"},
-                              "value": {
-                                "literal": {"string": "A module namespace that is a strict dotted-prefix of another module namespace in the same package"}}}]}}}}},
+                              "value": {"literal": {"string": "A module name that is a strict dotted-prefix of another module name in the same package"}}}]}}}}},
                 "body": {
                   "wrap": {
                     "typeName": "hydra.core.typed.TypedTerm",
@@ -7140,7 +7138,7 @@
                         "map": [
                           {
                             "key": {"variable": "description"},
-                            "value": {"literal": {"string": "The module namespace declared by more than one package"}}}]}}}}},
+                            "value": {"literal": {"string": "The module name declared by more than one package"}}}]}}}}},
               "isLazy": false},
             {
               "name": "arg1",
@@ -7190,7 +7188,7 @@
                           "map": [
                             {
                               "key": {"variable": "description"},
-                              "value": {"literal": {"string": "The module namespace declared by more than one package"}}}]}}}}},
+                              "value": {"literal": {"string": "The module name declared by more than one package"}}}]}}}}},
                 "body": {
                   "lambda": {
                     "parameter": "firstPackage",
@@ -7298,7 +7296,7 @@
                       "map": [
                         {
                           "key": {"variable": "description"},
-                          "value": {"literal": {"string": "The module namespace declared by more than one package"}}}]}}}}}}},
+                          "value": {"literal": {"string": "The module name declared by more than one package"}}}]}}}}}}},
         "body": {
           "annotated": {
             "body": {
@@ -7524,7 +7522,7 @@
                         "map": [
                           {
                             "key": {"variable": "description"},
-                            "value": {"literal": {"string": "The module namespace declared by more than one package"}}}]}}}}},
+                            "value": {"literal": {"string": "The module name declared by more than one package"}}}]}}}}},
               "isLazy": false}],
           "result": {
             "type": {
@@ -7553,7 +7551,7 @@
                               "map": [
                                 {
                                   "key": {"variable": "description"},
-                                  "value": {"literal": {"string": "The module namespace declared by more than one package"}}}]}}}}},
+                                  "value": {"literal": {"string": "The module name declared by more than one package"}}}]}}}}},
                     "body": {
                       "wrap": {
                         "typeName": "hydra.core.typed.TypedTerm",

@@ -427,7 +427,7 @@
                           "map": [
                             {
                               "key": {"variable": "description"},
-                              "value": {"literal": {"string": "A module namespace declared by more than one package"}}}]}}}},
+                              "value": {"literal": {"string": "A module name declared by more than one package"}}}]}}}},
                   {
                     "name": "nestedModuleName",
                     "type": {
@@ -437,8 +437,7 @@
                           "map": [
                             {
                               "key": {"variable": "description"},
-                              "value": {
-                                "literal": {"string": "A module namespace that is a strict dotted-prefix of another module namespace in the same package"}}}]}}}},
+                              "value": {"literal": {"string": "A module name that is a strict dotted-prefix of another module name in the same package"}}}]}}}},
                   {
                     "name": "undeclaredDependency",
                     "type": {
@@ -531,7 +530,7 @@
                           "map": [
                             {
                               "key": {"variable": "description"},
-                              "value": {"literal": {"string": "The module namespace declared by more than one package"}}}]}}}},
+                              "value": {"literal": {"string": "The module name declared by more than one package"}}}]}}}},
                   {
                     "name": "firstPackage",
                     "type": {
@@ -558,7 +557,7 @@
                     "key": {"variable": "description"},
                     "value": {
                       "literal": {
-                        "string": "A module namespace declared by more than one package. Module-to-package routing requires each package's declared module set to partition the module universe; a namespace declared by two packages would otherwise be routed to one of them arbitrarily, with the other declaration silently ignored."}}}]}}},
+                        "string": "A module name declared by more than one package. Module-to-package routing requires each package's declared module set to partition the module universe; a namespace declared by two packages would otherwise be routed to one of them arbitrarily, with the other declaration silently ignored."}}}]}}},
           "constraints": []}}},
     {
       "type": {
@@ -595,7 +594,7 @@
                     "key": {"variable": "description"},
                     "value": {
                       "literal": {
-                        "string": "A module namespace which is a strict dotted-prefix of another module namespace in the same package, e.g. hydra.core.codegen and hydra.core.codegen.docs. When two such namespaces coexist, a definition name that is prefix-valid for both modules cannot be unambiguously assigned to one."}}}]}}},
+                        "string": "A module name which is a strict dotted-prefix of another module name in the same package, e.g. hydra.core.codegen and hydra.core.codegen.docs. When two such namespaces coexist, a definition name that is prefix-valid for both modules cannot be unambiguously assigned to one."}}}]}}},
           "constraints": []}}},
     {
       "type": {

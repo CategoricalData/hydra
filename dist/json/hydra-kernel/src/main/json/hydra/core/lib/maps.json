@@ -22,7 +22,7 @@
         "metadata": {
           "description": "Alter a value at a key using a function which sees the optional current value.",
           "comments": [
-            "alter(f, k, m) applies f to Just(v) when m contains key k with value v, or to Nothing when k is absent. If f returns Just(v'), the binding (k, v') is set in the result; if f returns Nothing, k is removed from the result.",
+            "alter(f, k, m) applies f to given(v) when m contains key k with value v, or to none when k is absent. If f returns given(v'), the binding (k, v') is set in the result; if f returns none, k is removed from the result.",
             "A single primitive that subsumes insert, delete, and adjust.",
             "Requires an 'ordering' constraint on the key type.",
             "Total. Corresponds to Haskell's Data.Map.alter :: Ord k => (Maybe v -> Maybe v) -> k -> Map k v -> Map k v."],
@@ -620,9 +620,9 @@
       "primitive": {
         "name": "hydra.core.lib.maps.lookup",
         "metadata": {
-          "description": "Look up a value in a map by key, returning Nothing if absent.",
+          "description": "Look up a value in a map by key, returning none if absent.",
           "comments": [
-            "lookup(k, m) returns Just(v) where v is the value bound to k in m, or Nothing if k is not present.",
+            "lookup(k, m) returns given(v) where v is the value bound to k in m, or none if k is not present.",
             "Requires an 'ordering' constraint on the key type.",
             "Total. Corresponds to Haskell's Data.Map.lookup :: Ord k => k -> Map k v -> Maybe v."],
           "seeAlso": [],

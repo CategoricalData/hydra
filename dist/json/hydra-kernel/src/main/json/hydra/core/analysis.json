@@ -3594,7 +3594,7 @@
                   "key": {"variable": "description"},
                   "value": {
                     "literal": {
-                      "string": "Lower a self-tail-recursive function body into an explicit TcoLoopPlan, or Nothing if the body is not self-tail-recursive. Mirrors the traversal of isTailRecursiveInTailPosition, but builds a TcoStep tree instead of a boolean verdict."}}}]}}}}},
+                      "string": "Lower a self-tail-recursive function body into an explicit TcoLoopPlan, or none if the body is not self-tail-recursive. Mirrors the traversal of isTailRecursiveInTailPosition, but builds a TcoStep tree instead of a boolean verdict."}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.analysis.lowerTcoStep",

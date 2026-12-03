@@ -976,7 +976,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Compute the numeric value of a hex digit character code (0-15), or Nothing if not a hex digit"}}}]}}}}},
+                  "value": {"literal": {"string": "Compute the numeric value of a hex digit character code (0-15), or none if not a hex digit"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.json.parser.jsonIntegerPart",

@@ -51,7 +51,7 @@
                                 "type": {"variable": "hydra.core.error.checking.UntypedLambdaError"}}}},
                           {"name": "untypedLetBinding", "handler": {"variable": "hydra.core.print.errors.untypedLetBindingError"}}]}},
                     "argument": {"variable": "ce"}}}}},
-            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show a checking error as a string"}}}]}}}}},
+            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print a checking error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.errors.decodingError",
@@ -70,7 +70,7 @@
                     "function": {
                       "application": {"function": {"variable": "hydra.core.lib.strings.concat2"}, "argument": {"literal": {"string": "decoding error: "}}}},
                     "argument": {"application": {"function": {"unwrap": "hydra.core.errors.DecodingError"}, "argument": {"variable": "de"}}}}}}},
-            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show a decoding error as a string"}}}]}}}}},
+            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print a decoding error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.errors.error",
@@ -105,7 +105,7 @@
                           {"name": "unexpectedTypeVariant", "handler": {"variable": "hydra.core.print.error.model.unexpectedTypeVariantError"}},
                           {"name": "unification", "handler": {"variable": "hydra.core.print.errors.unificationError"}}]}},
                     "argument": {"variable": "e"}}}}},
-            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show an error as a string"}}}]}}}}},
+            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print an error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.errors.extractionError",
@@ -234,7 +234,7 @@
                                             "argument": {"variable": "e"}}}]}}}}}}]}},
                     "argument": {"variable": "e"}}}}},
             "annotation": {
-              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show an extraction error as a string"}}}]}}}}},
+              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print an extraction error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.errors.incorrectUnificationError",
@@ -269,7 +269,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show an incorrect unification error as a string"}}}]}}}}},
+                  "value": {"literal": {"string": "Print an incorrect unification error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.errors.inferenceError",
@@ -366,7 +366,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show an inference error as a string, including the subterm path where applicable"}}}]}}}}},
+                  "value": {"literal": {"string": "Print an inference error as a string, including the subterm path where applicable"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.errors.notAForallTypeError",
@@ -426,7 +426,7 @@
                                         "argument": {"variable": "hydra.core.print.model.type"}}},
                                     "argument": {"variable": "args"}}}]}}}}}}}}},
             "annotation": {
-              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show a not-a-forall-type error as a string"}}}]}}}}},
+              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print a not-a-forall-type error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.errors.notAFunctionTypeError",
@@ -458,7 +458,8 @@
                             "argument": {"literal": {"string": "not a function type: "}}}},
                         "argument": {"application": {"function": {"variable": "hydra.core.print.model.type"}, "argument": {"variable": "typ"}}}}}}}}},
             "annotation": {
-              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show a not-a-function-type error as a string"}}}]}}}}},
+              "map": [
+                {"key": {"variable": "description"}, "value": {"literal": {"string": "Print a not-a-function-type error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.errors.otherError",
@@ -473,7 +474,7 @@
                 "parameter": "oe",
                 "domain": {"variable": "hydra.core.errors.OtherError"},
                 "body": {"application": {"function": {"unwrap": "hydra.core.errors.OtherError"}, "argument": {"variable": "oe"}}}}},
-            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show an other error as a string"}}}]}}}}},
+            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print an other error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.errors.resolutionError",
@@ -581,7 +582,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show a resolution error as a string, including the offending name or shape"}}}]}}}}},
+                  "value": {"literal": {"string": "Print a resolution error as a string, including the offending name or shape"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.errors.subtermPath",
@@ -835,7 +836,8 @@
                                                 "argument": {"variable": "hydra.core.print.model.type"}}},
                                             "argument": {"variable": "args"}}}]}}}}}}}}}}}}},
             "annotation": {
-              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show a type arity mismatch error as a string"}}}]}}}}},
+              "map": [
+                {"key": {"variable": "description"}, "value": {"literal": {"string": "Print a type arity mismatch error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.errors.typeMismatchError",
@@ -879,7 +881,7 @@
                                 {"literal": {"string": " but found "}},
                                 {"application": {"function": {"variable": "hydra.core.print.model.type"}, "argument": {"variable": "actual"}}}]}}}}}}}}},
             "annotation": {
-              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show a type mismatch error as a string"}}}]}}}}},
+              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print a type mismatch error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.errors.unboundTypeVariablesError",
@@ -941,7 +943,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show an unbound type variables error as a string"}}}]}}}}},
+                  "value": {"literal": {"string": "Print an unbound type variables error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.errors.unequalTypesError",
@@ -992,7 +994,7 @@
                                 {"literal": {"string": " in "}},
                                 {"variable": "desc"}]}}}}}}}}},
             "annotation": {
-              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show an unequal types error as a string"}}}]}}}}},
+              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print an unequal types error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.errors.unificationError",
@@ -1048,7 +1050,7 @@
                                     {"literal": {"string": ": "}},
                                     {"variable": "msg"}]}}}}}}}}}}},
             "annotation": {
-              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show a unification error as a string"}}}]}}}}},
+              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print a unification error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.errors.unsupportedTermVariantError",
@@ -1079,7 +1081,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show an unsupported term variant error as a string"}}}]}}}}},
+                  "value": {"literal": {"string": "Print an unsupported term variant error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.errors.untypedLambdaError",
@@ -1094,7 +1096,7 @@
               "annotated": {
                 "body": {"lambda": {"parameter": "_", "domain": {"variable": "t0"}, "body": {"literal": {"string": "untyped lambda"}}}},
                 "annotation": {
-                  "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show an untyped lambda error as a string"}}}]}}}}}}},
+                  "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print an untyped lambda error as a string"}}}]}}}}}}},
     {
       "term": {
         "name": "hydra.core.print.errors.untypedLetBindingError",
@@ -1127,4 +1129,4 @@
                         "argument": {"application": {"function": {"variable": "hydra.core.print.model.binding"}, "argument": {"variable": "b"}}}}}}}}},
             "annotation": {
               "map": [
-                {"key": {"variable": "description"}, "value": {"literal": {"string": "Show an untyped let binding error as a string"}}}]}}}}}]}
+                {"key": {"variable": "description"}, "value": {"literal": {"string": "Print an untyped let binding error as a string"}}}]}}}}}]}

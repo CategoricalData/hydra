@@ -38,7 +38,7 @@
                             "name": "upperDashed",
                             "handler": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "UPPER-DASHED-CASE"}}}}}]}},
                     "argument": {"variable": "c"}}}}},
-            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show a case convention as a string"}}}]}}}}},
+            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print a case convention as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.util.comparison",
@@ -69,4 +69,4 @@
                             "handler": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "greaterThan"}}}}}]}},
                     "argument": {"variable": "c"}}}}},
             "annotation": {
-              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show a comparison result as a string"}}}]}}}}}]}
+              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print a comparison result as a string"}}}]}}}}}]}

@@ -137,7 +137,7 @@
                 {
                   "key": {"variable": "description"},
                   "value": {
-                    "literal": {"string": "Show a definition as a string, shortening nominal references via the given import-alias map (#803)"}}}]}}}}},
+                    "literal": {"string": "Print a definition as a string, shortening nominal references via the given import-alias map (#803)"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.packaging.docCommentLinesOf",
@@ -499,7 +499,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show an EntityMetadata as a block of '##' doc-comment lines"}}}]}}}}},
+                  "value": {"literal": {"string": "Print an EntityMetadata as a block of '##' doc-comment lines"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.packaging.entityReferenceDoc",
@@ -614,7 +614,8 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show an EntityReference using the type/term/primitive/module/package/term-expr/type-expr tags"}}}]}}}}},
+                  "value": {
+                    "literal": {"string": "Print an EntityReference using the type/term/primitive/module/package/term-expr/type-expr tags"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.packaging.growAliasesStep",
@@ -1717,7 +1718,7 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Show a module dependency as an import declaration, using the given alias map"}}}]}}}}},
+                  "value": {"literal": {"string": "Print a module dependency as an import declaration, using the given alias map"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.packaging.moduleAliases",
@@ -2605,7 +2606,8 @@
                 {
                   "key": {"variable": "description"},
                   "value": {
-                    "literal": {"string": "Show a module as a string; context-free, so every real dependency stays aliased with a printed import line"}}}]}}}}},
+                    "literal": {
+                      "string": "Print a module as a string; context-free, so every real dependency stays aliased with a printed import line"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.packaging.moduleDefinitionWith",
@@ -2887,7 +2889,7 @@
                 {
                   "key": {"variable": "description"},
                   "value": {
-                    "literal": {"string": "Show a module as a string, given the full declared-name universe of modules in scope (#5/#711)"}}}]}}}}},
+                    "literal": {"string": "Print a module as a string, given the full declared-name universe of modules in scope (#5/#711)"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.packaging.moduleNameString",
@@ -2902,7 +2904,7 @@
                 "parameter": "n",
                 "domain": {"variable": "hydra.core.packaging.ModuleName"},
                 "body": {"application": {"function": {"unwrap": "hydra.core.packaging.ModuleName"}, "argument": {"variable": "n"}}}}},
-            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show a module name as a string"}}}]}}}}},
+            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print a module name as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.packaging.primitiveDefinition",
@@ -3161,7 +3163,7 @@
                   "key": {"variable": "description"},
                   "value": {
                     "literal": {
-                      "string": "Show a primitive definition as a string, shortening nominal references via the given import-alias map (#803)"}}}]}}}}},
+                      "string": "Print a primitive definition as a string, shortening nominal references via the given import-alias map (#803)"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.packaging.primitiveSignatureDocLines",
@@ -3553,7 +3555,7 @@
                 {
                   "key": {"variable": "description"},
                   "value": {
-                    "literal": {"string": "Show a term definition as a string, shortening nominal references via the given import-alias map (#803)"}}}]}}}}},
+                    "literal": {"string": "Print a term definition as a string, shortening nominal references via the given import-alias map (#803)"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.packaging.typeDefinition",
@@ -3735,7 +3737,7 @@
                 {
                   "key": {"variable": "description"},
                   "value": {
-                    "literal": {"string": "Show a type definition as a string, shortening nominal references via the given import-alias map (#803)"}}}]}}}}},
+                    "literal": {"string": "Print a type definition as a string, shortening nominal references via the given import-alias map (#803)"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.packaging.withDefinitionDoc",
