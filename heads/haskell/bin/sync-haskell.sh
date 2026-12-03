@@ -238,7 +238,9 @@ else
         echo ""
         echo "  Verify reported JSON kernel drift; reconciling via update-json-kernel..."
         echo ""
-        stack exec update-json-kernel -- $RTS_FLAGS
+        # The full-kernel reconcile needs more heap than common.sh's -M6G default; on a cold worktree it
+        # overflows (update-json-kernel.sh defaults to -M10G for the same reason).
+        stack exec update-json-kernel -- ${KERNEL_RTS_FLAGS:-+RTS -K256M -A32M -M10G -RTS}
         echo ""
         echo "  Regenerated kernel JSON (drift reconciled). Changed files:"
         git -C "$HYDRA_ROOT_DIR" diff --stat -- dist/json/hydra-kernel || true
