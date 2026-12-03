@@ -157,6 +157,7 @@ hydra.lib.NAME library, i.e. hydra_overlay_emacs_lisp_lib_<name>_*."
   (dolist (base bases)
     (dolist (f '("test/build/libraries.el"
                  "test/build/modules.el"
+                 "test/build/profiles.el"
                  "test/build/reconcile.el"
                  "test/build/routing.el"))
       (let ((path (expand-file-name f base)))
