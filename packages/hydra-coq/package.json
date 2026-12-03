@@ -5,5 +5,20 @@
   "sourceLanguage": "haskell",
   "targetLanguages": ["haskell"],
   "dependencies": ["hydra-kernel"],
-  "publishable": false
+  "publishable": false,
+  "modules": {
+    "list": {
+      "main": [
+        "hydra.coq.coder",
+        "hydra.coq.environment",
+        "hydra.coq.generate",
+        "hydra.coq.language",
+        "hydra.coq.serde",
+        "hydra.coq.syntax",
+        "hydra.coq.utils"
+      ],
+      "test": []
+    }
+  },
+  "generation": {"dsl": {"select": "types", "exclude": ["hydra.coq.environment"]}}
 }

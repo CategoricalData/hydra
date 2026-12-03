@@ -5,5 +5,23 @@
   "sourceLanguage": "haskell",
   "targetLanguages": ["haskell", "java", "python", "typescript"],
   "registries": ["haskell", "java", "python", "typescript", "scala"],
-  "dependencies": ["hydra-kernel"]
+  "dependencies": ["hydra-kernel"],
+  "modules": {
+    "list": {
+      "main": [
+        "hydra.rdf.owl.syntax",
+        "hydra.rdf.serde",
+        "hydra.rdf.shacl.coder",
+        "hydra.rdf.shacl.language",
+        "hydra.rdf.shacl.model",
+        "hydra.rdf.shaclRdf",
+        "hydra.rdf.shex.syntax",
+        "hydra.rdf.syntax",
+        "hydra.rdf.utils",
+        "hydra.rdf.xml.schema"
+      ],
+      "test": []
+    }
+  },
+  "generation": {"dsl": {"select": "none", "include": ["hydra.rdf.shacl.model", "hydra.rdf.syntax"]}}
 }

@@ -4,5 +4,7 @@
   "description": "Common JVM support for Hydra (shared by hydra-java, hydra-scala, hydra-clojure)",
   "sourceLanguage": "java",
   "registries": ["haskell", "java", "scala"],
-  "dependencies": ["hydra-kernel"]
+  "dependencies": ["hydra-kernel"],
+  "modules": {"list": {"main": ["hydra.jvm.serde"], "test": []}},
+  "generation": {"dsl": {"select": "all"}}
 }

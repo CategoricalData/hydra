@@ -5,5 +5,11 @@
   "sourceLanguage": "haskell",
   "targetLanguages": ["haskell", "java", "python"],
   "dependencies": ["hydra-kernel"],
-  "publishable": false
+  "publishable": false,
+  "modules": {
+    "list": {
+      "main": ["hydra.bench.fanOut", "hydra.bench.linearChain", "hydra.bench.polymorphicChain"],
+      "test": []
+    }
+  }
 }

@@ -4,5 +4,12 @@
   "description": "Lisp support for Hydra (shared across Clojure, Scheme, Common Lisp, and Emacs Lisp)",
   "sourceLanguage": "haskell",
   "registries": ["haskell", "java", "scala"],
-  "dependencies": ["hydra-kernel"]
+  "dependencies": ["hydra-kernel"],
+  "modules": {
+    "list": {
+      "main": ["hydra.lisp.coder", "hydra.lisp.language", "hydra.lisp.serde", "hydra.lisp.syntax"],
+      "test": []
+    }
+  },
+  "generation": {"dsl": {"select": "types"}}
 }

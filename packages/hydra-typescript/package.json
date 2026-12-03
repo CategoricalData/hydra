@@ -4,5 +4,18 @@
   "description": "TypeScript support for Hydra",
   "sourceLanguage": "haskell",
   "registries": ["haskell", "java", "scala", "typescript"],
-  "dependencies": ["hydra-kernel"]
+  "dependencies": ["hydra-kernel"],
+  "modules": {
+    "list": {
+      "main": [
+        "hydra.typescript.coder",
+        "hydra.typescript.language",
+        "hydra.typescript.operators",
+        "hydra.typescript.serde",
+        "hydra.typescript.syntax"
+      ],
+      "test": []
+    }
+  },
+  "generation": {"dsl": {"select": "types"}}
 }

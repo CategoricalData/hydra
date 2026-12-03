@@ -3,6 +3,50 @@
   "name": "hydra-build",
   "description": "Hydra's build system, promoted into Hydra",
   "sourceLanguage": "haskell",
-  "targetLanguages": ["haskell", "java", "python", "scala", "typescript", "clojure", "common-lisp", "emacs-lisp", "scheme"],
-  "dependencies": ["hydra-kernel"]
+  "targetLanguages": [
+    "haskell",
+    "java",
+    "python",
+    "scala",
+    "typescript",
+    "clojure",
+    "common-lisp",
+    "emacs-lisp",
+    "scheme"
+  ],
+  "dependencies": ["hydra-kernel"],
+  "modules": {
+    "list": {
+      "main": [
+        "hydra.build.assembly",
+        "hydra.build.assemblyplan",
+        "hydra.build.benchresult",
+        "hydra.build.comparereport",
+        "hydra.build.comparereportlogic",
+        "hydra.build.format",
+        "hydra.build.langexpansion",
+        "hydra.build.libraries",
+        "hydra.build.manifests",
+        "hydra.build.modules",
+        "hydra.build.packaging",
+        "hydra.build.profiles",
+        "hydra.build.publishsets",
+        "hydra.build.reconcile",
+        "hydra.build.registry",
+        "hydra.build.routing",
+        "hydra.build.syncmatrix",
+        "hydra.build.versionconsistency",
+        "hydra.build.walk"
+      ],
+      "test": [
+        "hydra.build.test.libraries",
+        "hydra.build.test.modules",
+        "hydra.build.test.profiles",
+        "hydra.build.test.reconcile",
+        "hydra.build.test.routing",
+        "hydra.build.test.testSuite"
+      ]
+    }
+  },
+  "generation": {"dsl": {"select": "types"}, "encode": {"select": "types"}, "decode": {"select": "types"}}
 }

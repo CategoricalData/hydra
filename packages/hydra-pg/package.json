@@ -5,5 +5,51 @@
   "sourceLanguage": "haskell",
   "targetLanguages": ["haskell", "java", "python", "typescript"],
   "registries": ["haskell", "java", "python", "typescript", "scala"],
-  "dependencies": ["hydra-kernel", "hydra-rdf"]
+  "dependencies": ["hydra-kernel", "hydra-rdf"],
+  "modules": {
+    "list": {
+      "main": [
+        "hydra.pg.coder",
+        "hydra.pg.cypher.features",
+        "hydra.pg.cypher.openCypher",
+        "hydra.pg.demos.genpg.transform",
+        "hydra.pg.error.model",
+        "hydra.pg.error.neo4j",
+        "hydra.pg.gdblab.pathAlgebra.expressions",
+        "hydra.pg.gdblab.pathAlgebra.syntax",
+        "hydra.pg.graphson.coder",
+        "hydra.pg.graphson.construct",
+        "hydra.pg.graphson.syntax",
+        "hydra.pg.graphson.utils",
+        "hydra.pg.graphviz.coder",
+        "hydra.pg.graphviz.dot",
+        "hydra.pg.graphviz.serde",
+        "hydra.pg.mapping",
+        "hydra.pg.model",
+        "hydra.pg.neo4j.core",
+        "hydra.pg.neo4j.model",
+        "hydra.pg.openGql.grammar",
+        "hydra.pg.print.error",
+        "hydra.pg.printing",
+        "hydra.pg.query",
+        "hydra.pg.rdf.environment",
+        "hydra.pg.rdf.mappings",
+        "hydra.pg.subtermGraph",
+        "hydra.pg.termsToElements",
+        "hydra.pg.tinkerpop.examples.modern",
+        "hydra.pg.tinkerpop.features",
+        "hydra.pg.tinkerpop.gremlin",
+        "hydra.pg.tinkerpop.language",
+        "hydra.pg.utils",
+        "hydra.pg.validate.model",
+        "hydra.pg.validate.neo4j"
+      ],
+      "test": ["hydra.pg.test.subtermGraph", "hydra.pg.test.testSuite"]
+    }
+  },
+  "generation": {
+    "dsl": {"select": "none", "include": ["hydra.pg.model"]},
+    "encode": {"select": "none", "include": ["hydra.pg.mapping", "hydra.pg.model", "hydra.pg.neo4j.model"]},
+    "decode": {"select": "none", "include": ["hydra.pg.mapping", "hydra.pg.model", "hydra.pg.neo4j.model"]}
+  }
 }

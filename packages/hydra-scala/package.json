@@ -4,5 +4,18 @@
   "description": "Scala support for Hydra",
   "sourceLanguage": "scala",
   "registries": ["haskell", "java", "scala"],
-  "dependencies": ["hydra-kernel", "hydra-jvm"]
+  "dependencies": ["hydra-kernel", "hydra-jvm"],
+  "modules": {
+    "list": {
+      "main": [
+        "hydra.scala.coder",
+        "hydra.scala.language",
+        "hydra.scala.serde",
+        "hydra.scala.syntax",
+        "hydra.scala.utils"
+      ],
+      "test": []
+    }
+  },
+  "generation": {"dsl": {"select": "types"}}
 }

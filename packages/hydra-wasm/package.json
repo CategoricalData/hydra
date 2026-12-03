@@ -5,5 +5,12 @@
   "sourceLanguage": "haskell",
   "targetLanguages": ["haskell"],
   "dependencies": ["hydra-kernel"],
-  "publishable": false
+  "publishable": false,
+  "modules": {
+    "list": {
+      "main": ["hydra.wasm.coder", "hydra.wasm.language", "hydra.wasm.serde", "hydra.wasm.syntax"],
+      "test": []
+    }
+  },
+  "generation": {"dsl": {"select": "types"}}
 }

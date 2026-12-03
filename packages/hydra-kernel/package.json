@@ -8,5 +8,65 @@
   "hydraAuthored": [
     "hydra.core.query",
     "hydra.core.test.query"
-  ]
+  ],
+  "modules": {
+    "scan": {
+      "test": {
+        "include": ["hydra.core.test.*"],
+        "exclude": ["hydra.core.test.transform", "hydra.core.test.utils"]
+      }
+    }
+  },
+  "generation": {
+    "dsl": {
+      "select": "types",
+      "include": [
+        "hydra.core.analysis",
+        "hydra.core.annotations",
+        "hydra.core.arity",
+        "hydra.core.checking",
+        "hydra.core.constants",
+        "hydra.core.dependencies",
+        "hydra.core.environment",
+        "hydra.core.extract.json",
+        "hydra.core.formatting",
+        "hydra.core.json.*",
+        "hydra.core.lexical",
+        "hydra.core.lib.*",
+        "hydra.core.names",
+        "hydra.core.predicates",
+        "hydra.core.print.docs",
+        "hydra.core.reduction",
+        "hydra.core.refs",
+        "hydra.core.resolution",
+        "hydra.core.rewriting",
+        "hydra.core.scoping",
+        "hydra.core.serialization",
+        "hydra.core.sorting",
+        "hydra.core.strip",
+        "hydra.core.test.transform",
+        "hydra.core.test.utils",
+        "hydra.core.variables"
+      ],
+      "exclude": ["hydra.core.lib.hashing"]
+    },
+    "encode": {
+      "select": "types",
+      "include": [
+        "hydra.core.extract.json",
+        "hydra.core.json.*",
+        "hydra.core.test.transform",
+        "hydra.core.test.utils"
+      ]
+    },
+    "decode": {
+      "select": "types",
+      "include": [
+        "hydra.core.extract.json",
+        "hydra.core.json.*",
+        "hydra.core.test.transform",
+        "hydra.core.test.utils"
+      ]
+    }
+  }
 }

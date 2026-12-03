@@ -4,5 +4,26 @@
   "description": "Java support for Hydra",
   "sourceLanguage": "java",
   "registries": ["haskell", "java", "scala"],
-  "dependencies": ["hydra-kernel", "hydra-jvm"]
+  "dependencies": ["hydra-kernel", "hydra-jvm"],
+  "modules": {
+    "list": {
+      "main": [
+        "hydra.java.coder",
+        "hydra.java.environment",
+        "hydra.java.gradle",
+        "hydra.java.language",
+        "hydra.java.names",
+        "hydra.java.serde",
+        "hydra.java.syntax",
+        "hydra.java.testing",
+        "hydra.java.utils"
+      ],
+      "test": []
+    }
+  },
+  "generation": {
+    "dsl": {"select": "types", "include": ["hydra.java.language"], "exclude": ["hydra.java.gradle"]},
+    "encode": {"select": "none", "include": ["hydra.java.gradle"]},
+    "decode": {"select": "none", "include": ["hydra.java.gradle"]}
+  }
 }

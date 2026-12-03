@@ -4,5 +4,28 @@
   "description": "Python support for Hydra",
   "sourceLanguage": "python",
   "registries": ["haskell", "java", "scala", "python"],
-  "dependencies": ["hydra-kernel"]
+  "dependencies": ["hydra-kernel"],
+  "modules": {
+    "list": {
+      "main": [
+        "hydra.python.coder",
+        "hydra.python.environment",
+        "hydra.python.language",
+        "hydra.python.names",
+        "hydra.python.pyproject",
+        "hydra.python.serde",
+        "hydra.python.syntax",
+        "hydra.python.testing",
+        "hydra.python.utils"
+      ],
+      "test": []
+    }
+  },
+  "generation": {
+    "dsl": {
+      "select": "types",
+      "include": ["hydra.python.names", "hydra.python.utils"],
+      "exclude": ["hydra.python.pyproject"]
+    }
+  }
 }
