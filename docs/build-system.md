@@ -320,7 +320,7 @@ compiled DSL module in the inference universe, so validation, inference, routing
 The scope is a property of the package, in its `package.json`:
 
 - `"textualSources"`: `"all"` (every module that has a `.hydra` file), `"main"` (like `"all"` but excluding
-  `hydra.core.test.*`), or an explicit list of module names.
+  `hydra.core.test.*`), or `{"only": [...]}` with an explicit list of module names.
 - `"textualSourcesExclude"`: module-name prefixes that stay DSL-sourced.
   `hydra-kernel` has no exclusions (it was `["hydra.core.lib."]` until primitive parameter names and descriptions
   gained a textual form).
@@ -372,6 +372,34 @@ No separate bootstrap of the parser is needed unless the change is to the parser
 those are `.hydra`-sourced too, so break the loop with a regeneration from the DSL
 (remove the `textualSources` field from `packages/hydra-kernel/package.json` for that one sync;
 an empty list would trip the zero-substitution failure), then rebuild, then restore it.
+
+## Package modules and generation profiles
+
+Each `packages/<pkg>/package.json` declares which modules the package has and which derived modules are generated
+from them (#851).
+These are the declarative replacement for the module lists in the Haskell `Manifest.hs` files and the hardcoded
+selections in the native Java, Python and Scala drivers.
+
+- `"modules"` is one of:
+  - `{"scan": {"test": <filter>}}` for `.hydra`-sourced packages.
+    The modules are every `src/main/hydra/**.hydra` file (path → dotted name); those matched by `test` are test
+    modules, and the rest are main modules.
+  - `{"list": {"main": [...], "test": [...]}}` for packages authored in a host DSL (Haskell, Java, Python, Scala).
+    These list the declared source modules, without derived encode/decode names.
+- `"generation"` selects, per derived family (`dsl`, `encode`, `decode`), which main modules get one.
+  Each family is `{"select": "none" | "types" | "all", "include": [...], "exclude": [...]}`, where `"types"` means
+  modules with at least one type definition.
+  The result is `(base ∪ include) − exclude`.
+  A family the profile omits generates nothing, so any new derived family is opt-in.
+
+A filter's patterns are exact module names, or `prefix.*`.
+An `include` pattern that matches no main module is an error.
+`bin/lib/generation_profile.py` is the Python reference reader.
+
+**Current state (P0).** The descriptors are declarative, but nothing reads them yet:
+`manifest.json` is still written from the `Manifest.hs` lists and the native drivers.
+`bin/check-generation-profiles.py` (run in CI) fails if a descriptor and its package's generated `manifest.json` disagree.
+So a change to a package's module set or derived lists must be made in both places until the readers switch over.
 
 ## Phases of `bin/sync.sh`
 

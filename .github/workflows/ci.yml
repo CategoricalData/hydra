@@ -189,6 +189,14 @@ jobs:
       # bootstrap. Needs only python3 + git, both preinstalled on the runner.
       - name: Check manifest-declared module JSON is tracked in git (#541)
         run: python3 bin/check-manifest-json-tracked.py
+      # #851: cheap, toolchain-free gate. Each packages/<pkg>/package.json declares its
+      # modules and generation profile; until every reader consumes those descriptors, the
+      # generated manifest.json lists still come from the Haskell Manifest.hs files and the
+      # native drivers, so this asserts the two agree (and unit-tests the reference reader).
+      - name: Check package descriptors reproduce manifest.json (#851)
+        run: |
+          python3 bin/test/generation_profile_test.py
+          python3 bin/check-generation-profiles.py
       # #608/#617: cheap, toolchain-free gate. Check 1 (#608) fails if any
       # published-host driver (heads/**/package.yaml) links a published hydra-*
       # package while ALSO source-dirring the matching
