@@ -8,6 +8,7 @@
   "dependencies": [
     {"module": "hydra.build.test.libraries"},
     {"module": "hydra.build.test.modules"},
+    {"module": "hydra.build.test.profiles"},
     {"module": "hydra.build.test.reconcile"},
     {"module": "hydra.build.test.routing"},
     {"module": "hydra.core.paths"},
@@ -62,6 +63,7 @@
                       "list": [
                         {"variable": "hydra.build.test.libraries.allTests"},
                         {"variable": "hydra.build.test.modules.allTests"},
+                        {"variable": "hydra.build.test.profiles.allTests"},
                         {"variable": "hydra.build.test.reconcile.allTests"},
                         {"variable": "hydra.build.test.routing.allTests"}]}},
                   {

@@ -21,6 +21,7 @@
     "hydra.build.manifests",
     "hydra.build.modules",
     "hydra.build.packaging",
+    "hydra.build.profiles",
     "hydra.build.publishsets",
     "hydra.build.reconcile",
     "hydra.build.registry",
@@ -34,6 +35,7 @@
   "testModules": [
     "hydra.build.test.libraries",
     "hydra.build.test.modules",
+    "hydra.build.test.profiles",
     "hydra.build.test.reconcile",
     "hydra.build.test.routing",
     "hydra.build.test.testSuite"]}

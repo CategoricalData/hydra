@@ -1,0 +1,1574 @@
+{
+  "name": "hydra.build.test.profiles",
+  "metadata": {
+    "description": "Test cases for the generation-profile evaluator in hydra.build.profiles",
+    "comments": [],
+    "seeAlso": [],
+    "provisions": []},
+  "dependencies": [
+    {"module": "hydra.build.profiles"},
+    {"module": "hydra.core.print.model"},
+    {"module": "hydra.core.paths"},
+    {"module": "hydra.core.ast"},
+    {"module": "hydra.core.coders"},
+    {"module": "hydra.core.constraints.model"},
+    {"module": "hydra.core.model"},
+    {"module": "hydra.core.diff"},
+    {"module": "hydra.core.docs"},
+    {"module": "hydra.core.error.checking"},
+    {"module": "hydra.core.error.model"},
+    {"module": "hydra.core.error.file"},
+    {"module": "hydra.core.error.packaging"},
+    {"module": "hydra.core.error.system"},
+    {"module": "hydra.core.errors"},
+    {"module": "hydra.core.file"},
+    {"module": "hydra.core.graph"},
+    {"module": "hydra.core.json.model"},
+    {"module": "hydra.core.markdown"},
+    {"module": "hydra.core.packaging"},
+    {"module": "hydra.core.parsing"},
+    {"module": "hydra.core.query"},
+    {"module": "hydra.core.regex"},
+    {"module": "hydra.core.relational"},
+    {"module": "hydra.core.system"},
+    {"module": "hydra.core.tabular"},
+    {"module": "hydra.core.testing"},
+    {"module": "hydra.core.time"},
+    {"module": "hydra.core.topology"},
+    {"module": "hydra.core.typed"},
+    {"module": "hydra.core.typing"},
+    {"module": "hydra.core.util"},
+    {"module": "hydra.core.validation"},
+    {"module": "hydra.core.variants"}],
+  "definitions": [
+    {
+      "term": {
+        "name": "hydra.build.test.profiles.allTests",
+        "signature": {"typeParameters": [], "parameters": [], "result": {"type": {"variable": "hydra.core.testing.TestGroup"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "record": {
+                "typeName": "hydra.core.testing.TestGroup",
+                "fields": [
+                  {"name": "name", "term": {"literal": {"string": "build.profiles"}}},
+                  {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                  {
+                    "name": "subgroups",
+                    "term": {
+                      "list": [
+                        {
+                          "record": {
+                            "typeName": "hydra.core.testing.TestGroup",
+                            "fields": [
+                              {"name": "name", "term": {"literal": {"string": "filterModuleNames"}}},
+                              {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                              {
+                                "name": "subgroups",
+                                "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.TestGroup"}}}},
+                              {
+                                "name": "cases",
+                                "term": {
+                                  "list": [
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "include minus exclude, in input order"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "typeApplication": {"body": {"variable": "hydra.core.print.model.list"}, "type": {"variable": "hydra.core.packaging.ModuleName"}}},
+                                                                      "argument": {
+                                                                        "lambda": {
+                                                                          "parameter": "n",
+                                                                          "domain": {"variable": "hydra.core.packaging.ModuleName"},
+                                                                          "body": {"application": {"function": {"unwrap": "hydra.core.packaging.ModuleName"}, "argument": {"variable": "n"}}}}}}},
+                                                                  "argument": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "application": {
+                                                                          "function": {"variable": "hydra.build.profiles.filterModuleNames"},
+                                                                          "argument": {
+                                                                            "record": {
+                                                                              "typeName": "hydra.build.format.ModuleFilter",
+                                                                              "fields": [
+                                                                                {
+                                                                                  "name": "include",
+                                                                                  "term": {"optional": {"list": [{"literal": {"string": "a.b.lib.*"}}, {"literal": {"string": "a.b.model"}}]}}},
+                                                                                {"name": "exclude", "term": {"optional": {"list": [{"literal": {"string": "a.b.lib.two"}}]}}}]}}}},
+                                                                      "argument": {
+                                                                        "list": [
+                                                                          {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.lib.one"}}}},
+                                                                          {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.lib.two"}}}},
+                                                                          {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.model"}}}},
+                                                                          {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.terms"}}}},
+                                                                          {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.util"}}}}]}}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "typeApplication": {"body": {"variable": "hydra.core.print.model.list"}, "type": {"variable": "hydra.core.packaging.ModuleName"}}},
+                                                                      "argument": {
+                                                                        "lambda": {
+                                                                          "parameter": "n",
+                                                                          "domain": {"variable": "hydra.core.packaging.ModuleName"},
+                                                                          "body": {"application": {"function": {"unwrap": "hydra.core.packaging.ModuleName"}, "argument": {"variable": "n"}}}}}}},
+                                                                  "argument": {
+                                                                    "list": [
+                                                                      {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.lib.one"}}}},
+                                                                      {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.model"}}}}]}}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "no include patterns pass nothing"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "typeApplication": {"body": {"variable": "hydra.core.print.model.list"}, "type": {"variable": "hydra.core.packaging.ModuleName"}}},
+                                                                      "argument": {
+                                                                        "lambda": {
+                                                                          "parameter": "n",
+                                                                          "domain": {"variable": "hydra.core.packaging.ModuleName"},
+                                                                          "body": {"application": {"function": {"unwrap": "hydra.core.packaging.ModuleName"}, "argument": {"variable": "n"}}}}}}},
+                                                                  "argument": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "application": {
+                                                                          "function": {"variable": "hydra.build.profiles.filterModuleNames"},
+                                                                          "argument": {
+                                                                            "record": {
+                                                                              "typeName": "hydra.build.format.ModuleFilter",
+                                                                              "fields": [
+                                                                                {"name": "include", "term": {"typeApplication": {"body": {"optional": null}, "type": {"list": {"literal": "string"}}}}},
+                                                                                {"name": "exclude", "term": {"typeApplication": {"body": {"optional": null}, "type": {"list": {"literal": "string"}}}}}]}}}},
+                                                                      "argument": {
+                                                                        "list": [
+                                                                          {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.lib.one"}}}},
+                                                                          {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.lib.two"}}}},
+                                                                          {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.model"}}}},
+                                                                          {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.terms"}}}},
+                                                                          {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.util"}}}}]}}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "typeApplication": {"body": {"variable": "hydra.core.print.model.list"}, "type": {"variable": "hydra.core.packaging.ModuleName"}}},
+                                                                      "argument": {
+                                                                        "lambda": {
+                                                                          "parameter": "n",
+                                                                          "domain": {"variable": "hydra.core.packaging.ModuleName"},
+                                                                          "body": {"application": {"function": {"unwrap": "hydra.core.packaging.ModuleName"}, "argument": {"variable": "n"}}}}}}},
+                                                                  "argument": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.packaging.ModuleName"}}}}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}}]}}]}},
+                        {
+                          "record": {
+                            "typeName": "hydra.core.testing.TestGroup",
+                            "fields": [
+                              {"name": "name", "term": {"literal": {"string": "moduleNameMatches"}}},
+                              {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                              {
+                                "name": "subgroups",
+                                "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.TestGroup"}}}},
+                              {
+                                "name": "cases",
+                                "term": {
+                                  "list": [
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "prefix pattern matches a submodule"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "application": {
+                                                                          "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"literal": "string"}}},
+                                                                          "argument": {
+                                                                            "application": {
+                                                                              "function": {
+                                                                                "application": {"function": {"variable": "hydra.build.profiles.moduleNameMatches"}, "argument": {"literal": {"string": "a.b.lib.*"}}}},
+                                                                              "argument": {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.lib.one"}}}}}}}},
+                                                                      "argument": {"literal": {"string": "true"}}}},
+                                                                  "argument": {"literal": {"string": "false"}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "application": {
+                                                                          "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"literal": "string"}}},
+                                                                          "argument": {"literal": {"boolean": true}}}},
+                                                                      "argument": {"literal": {"string": "true"}}}},
+                                                                  "argument": {"literal": {"string": "false"}}}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {
+                                            "name": "name",
+                                            "term": {"literal": {"string": "prefix pattern does not match a sibling with the same leading characters"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "application": {
+                                                                          "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"literal": "string"}}},
+                                                                          "argument": {
+                                                                            "application": {
+                                                                              "function": {
+                                                                                "application": {"function": {"variable": "hydra.build.profiles.moduleNameMatches"}, "argument": {"literal": {"string": "a.b.lib.*"}}}},
+                                                                              "argument": {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.library"}}}}}}}},
+                                                                      "argument": {"literal": {"string": "true"}}}},
+                                                                  "argument": {"literal": {"string": "false"}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "application": {
+                                                                          "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"literal": "string"}}},
+                                                                          "argument": {"literal": {"boolean": false}}}},
+                                                                      "argument": {"literal": {"string": "true"}}}},
+                                                                  "argument": {"literal": {"string": "false"}}}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "exact pattern matches itself"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "application": {
+                                                                          "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"literal": "string"}}},
+                                                                          "argument": {
+                                                                            "application": {
+                                                                              "function": {
+                                                                                "application": {"function": {"variable": "hydra.build.profiles.moduleNameMatches"}, "argument": {"literal": {"string": "a.b.model"}}}},
+                                                                              "argument": {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.model"}}}}}}}},
+                                                                      "argument": {"literal": {"string": "true"}}}},
+                                                                  "argument": {"literal": {"string": "false"}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "application": {
+                                                                          "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"literal": "string"}}},
+                                                                          "argument": {"literal": {"boolean": true}}}},
+                                                                      "argument": {"literal": {"string": "true"}}}},
+                                                                  "argument": {"literal": {"string": "false"}}}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "exact pattern does not match a submodule"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "application": {
+                                                                          "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"literal": "string"}}},
+                                                                          "argument": {
+                                                                            "application": {
+                                                                              "function": {
+                                                                                "application": {"function": {"variable": "hydra.build.profiles.moduleNameMatches"}, "argument": {"literal": {"string": "a.b.model"}}}},
+                                                                              "argument": {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.model.x"}}}}}}}},
+                                                                      "argument": {"literal": {"string": "true"}}}},
+                                                                  "argument": {"literal": {"string": "false"}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "application": {
+                                                                          "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"literal": "string"}}},
+                                                                          "argument": {"literal": {"boolean": false}}}},
+                                                                      "argument": {"literal": {"string": "true"}}}},
+                                                                  "argument": {"literal": {"string": "false"}}}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}}]}}]}},
+                        {
+                          "record": {
+                            "typeName": "hydra.core.testing.TestGroup",
+                            "fields": [
+                              {"name": "name", "term": {"literal": {"string": "partitionScannedModules"}}},
+                              {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                              {
+                                "name": "subgroups",
+                                "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.TestGroup"}}}},
+                              {
+                                "name": "cases",
+                                "term": {
+                                  "list": [
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "test filter splits main from test, both sorted"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "typeApplication": {
+                                                                              "body": {
+                                                                                "typeApplication": {"body": {"variable": "hydra.core.print.model.pair"}, "type": {"list": {"variable": "hydra.core.packaging.ModuleName"}}}},
+                                                                              "type": {"list": {"variable": "hydra.core.packaging.ModuleName"}}}},
+                                                                          "argument": {
+                                                                            "lambda": {
+                                                                              "parameter": "xs",
+                                                                              "domain": {"list": {"variable": "hydra.core.packaging.ModuleName"}},
+                                                                              "body": {
+                                                                                "application": {
+                                                                                  "function": {
+                                                                                    "application": {
+                                                                                      "function": {
+                                                                                        "typeApplication": {"body": {"variable": "hydra.core.print.model.list"}, "type": {"variable": "hydra.core.packaging.ModuleName"}}},
+                                                                                      "argument": {
+                                                                                        "lambda": {
+                                                                                          "parameter": "n",
+                                                                                          "domain": {"variable": "hydra.core.packaging.ModuleName"},
+                                                                                          "body": {"application": {"function": {"unwrap": "hydra.core.packaging.ModuleName"}, "argument": {"variable": "n"}}}}}}},
+                                                                                  "argument": {"variable": "xs"}}}}}}},
+                                                                      "argument": {
+                                                                        "lambda": {
+                                                                          "parameter": "ys",
+                                                                          "domain": {"list": {"variable": "hydra.core.packaging.ModuleName"}},
+                                                                          "body": {
+                                                                            "application": {
+                                                                              "function": {
+                                                                                "application": {
+                                                                                  "function": {
+                                                                                    "typeApplication": {"body": {"variable": "hydra.core.print.model.list"}, "type": {"variable": "hydra.core.packaging.ModuleName"}}},
+                                                                                  "argument": {
+                                                                                    "lambda": {
+                                                                                      "parameter": "n",
+                                                                                      "domain": {"variable": "hydra.core.packaging.ModuleName"},
+                                                                                      "body": {"application": {"function": {"unwrap": "hydra.core.packaging.ModuleName"}, "argument": {"variable": "n"}}}}}}},
+                                                                              "argument": {"variable": "ys"}}}}}}},
+                                                                  "argument": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "application": {
+                                                                          "function": {"variable": "hydra.build.profiles.partitionScannedModules"},
+                                                                          "argument": {
+                                                                            "record": {
+                                                                              "typeName": "hydra.build.format.ModuleScan",
+                                                                              "fields": [
+                                                                                {
+                                                                                  "name": "test",
+                                                                                  "term": {
+                                                                                    "optional": {
+                                                                                      "record": {
+                                                                                        "typeName": "hydra.build.format.ModuleFilter",
+                                                                                        "fields": [
+                                                                                          {"name": "include", "term": {"optional": {"list": [{"literal": {"string": "x.core.test.*"}}]}}},
+                                                                                          {"name": "exclude", "term": {"optional": {"list": [{"literal": {"string": "x.core.test.utils"}}]}}}]}}}}]}}}},
+                                                                      "argument": {
+                                                                        "list": [
+                                                                          {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "x.core.test.utils"}}}},
+                                                                          {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "x.core.model"}}}},
+                                                                          {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "x.core.test.suite"}}}}]}}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "typeApplication": {
+                                                                              "body": {
+                                                                                "typeApplication": {"body": {"variable": "hydra.core.print.model.pair"}, "type": {"list": {"variable": "hydra.core.packaging.ModuleName"}}}},
+                                                                              "type": {"list": {"variable": "hydra.core.packaging.ModuleName"}}}},
+                                                                          "argument": {
+                                                                            "lambda": {
+                                                                              "parameter": "xs",
+                                                                              "domain": {"list": {"variable": "hydra.core.packaging.ModuleName"}},
+                                                                              "body": {
+                                                                                "application": {
+                                                                                  "function": {
+                                                                                    "application": {
+                                                                                      "function": {
+                                                                                        "typeApplication": {"body": {"variable": "hydra.core.print.model.list"}, "type": {"variable": "hydra.core.packaging.ModuleName"}}},
+                                                                                      "argument": {
+                                                                                        "lambda": {
+                                                                                          "parameter": "n",
+                                                                                          "domain": {"variable": "hydra.core.packaging.ModuleName"},
+                                                                                          "body": {"application": {"function": {"unwrap": "hydra.core.packaging.ModuleName"}, "argument": {"variable": "n"}}}}}}},
+                                                                                  "argument": {"variable": "xs"}}}}}}},
+                                                                      "argument": {
+                                                                        "lambda": {
+                                                                          "parameter": "ys",
+                                                                          "domain": {"list": {"variable": "hydra.core.packaging.ModuleName"}},
+                                                                          "body": {
+                                                                            "application": {
+                                                                              "function": {
+                                                                                "application": {
+                                                                                  "function": {
+                                                                                    "typeApplication": {"body": {"variable": "hydra.core.print.model.list"}, "type": {"variable": "hydra.core.packaging.ModuleName"}}},
+                                                                                  "argument": {
+                                                                                    "lambda": {
+                                                                                      "parameter": "n",
+                                                                                      "domain": {"variable": "hydra.core.packaging.ModuleName"},
+                                                                                      "body": {"application": {"function": {"unwrap": "hydra.core.packaging.ModuleName"}, "argument": {"variable": "n"}}}}}}},
+                                                                              "argument": {"variable": "ys"}}}}}}},
+                                                                  "argument": {
+                                                                    "typeApplication": {
+                                                                      "body": {
+                                                                        "typeApplication": {
+                                                                          "body": {
+                                                                            "pair": {
+                                                                              "first": {
+                                                                                "list": [
+                                                                                  {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "x.core.model"}}}},
+                                                                                  {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "x.core.test.utils"}}}}]},
+                                                                              "second": {
+                                                                                "list": [{"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "x.core.test.suite"}}}}]}}},
+                                                                          "type": {"list": {"variable": "hydra.core.packaging.ModuleName"}}}},
+                                                                      "type": {"list": {"variable": "hydra.core.packaging.ModuleName"}}}}}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "no test filter means no test modules"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "typeApplication": {
+                                                                              "body": {
+                                                                                "typeApplication": {"body": {"variable": "hydra.core.print.model.pair"}, "type": {"list": {"variable": "hydra.core.packaging.ModuleName"}}}},
+                                                                              "type": {"list": {"variable": "hydra.core.packaging.ModuleName"}}}},
+                                                                          "argument": {
+                                                                            "lambda": {
+                                                                              "parameter": "xs",
+                                                                              "domain": {"list": {"variable": "hydra.core.packaging.ModuleName"}},
+                                                                              "body": {
+                                                                                "application": {
+                                                                                  "function": {
+                                                                                    "application": {
+                                                                                      "function": {
+                                                                                        "typeApplication": {"body": {"variable": "hydra.core.print.model.list"}, "type": {"variable": "hydra.core.packaging.ModuleName"}}},
+                                                                                      "argument": {
+                                                                                        "lambda": {
+                                                                                          "parameter": "n",
+                                                                                          "domain": {"variable": "hydra.core.packaging.ModuleName"},
+                                                                                          "body": {"application": {"function": {"unwrap": "hydra.core.packaging.ModuleName"}, "argument": {"variable": "n"}}}}}}},
+                                                                                  "argument": {"variable": "xs"}}}}}}},
+                                                                      "argument": {
+                                                                        "lambda": {
+                                                                          "parameter": "ys",
+                                                                          "domain": {"list": {"variable": "hydra.core.packaging.ModuleName"}},
+                                                                          "body": {
+                                                                            "application": {
+                                                                              "function": {
+                                                                                "application": {
+                                                                                  "function": {
+                                                                                    "typeApplication": {"body": {"variable": "hydra.core.print.model.list"}, "type": {"variable": "hydra.core.packaging.ModuleName"}}},
+                                                                                  "argument": {
+                                                                                    "lambda": {
+                                                                                      "parameter": "n",
+                                                                                      "domain": {"variable": "hydra.core.packaging.ModuleName"},
+                                                                                      "body": {"application": {"function": {"unwrap": "hydra.core.packaging.ModuleName"}, "argument": {"variable": "n"}}}}}}},
+                                                                              "argument": {"variable": "ys"}}}}}}},
+                                                                  "argument": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "application": {
+                                                                          "function": {"variable": "hydra.build.profiles.partitionScannedModules"},
+                                                                          "argument": {
+                                                                            "record": {
+                                                                              "typeName": "hydra.build.format.ModuleScan",
+                                                                              "fields": [
+                                                                                {
+                                                                                  "name": "test",
+                                                                                  "term": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "hydra.build.format.ModuleFilter"}}}}]}}}},
+                                                                      "argument": {
+                                                                        "list": [
+                                                                          {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "x.b"}}}},
+                                                                          {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "x.a"}}}}]}}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "typeApplication": {
+                                                                              "body": {
+                                                                                "typeApplication": {"body": {"variable": "hydra.core.print.model.pair"}, "type": {"list": {"variable": "hydra.core.packaging.ModuleName"}}}},
+                                                                              "type": {"list": {"variable": "hydra.core.packaging.ModuleName"}}}},
+                                                                          "argument": {
+                                                                            "lambda": {
+                                                                              "parameter": "xs",
+                                                                              "domain": {"list": {"variable": "hydra.core.packaging.ModuleName"}},
+                                                                              "body": {
+                                                                                "application": {
+                                                                                  "function": {
+                                                                                    "application": {
+                                                                                      "function": {
+                                                                                        "typeApplication": {"body": {"variable": "hydra.core.print.model.list"}, "type": {"variable": "hydra.core.packaging.ModuleName"}}},
+                                                                                      "argument": {
+                                                                                        "lambda": {
+                                                                                          "parameter": "n",
+                                                                                          "domain": {"variable": "hydra.core.packaging.ModuleName"},
+                                                                                          "body": {"application": {"function": {"unwrap": "hydra.core.packaging.ModuleName"}, "argument": {"variable": "n"}}}}}}},
+                                                                                  "argument": {"variable": "xs"}}}}}}},
+                                                                      "argument": {
+                                                                        "lambda": {
+                                                                          "parameter": "ys",
+                                                                          "domain": {"list": {"variable": "hydra.core.packaging.ModuleName"}},
+                                                                          "body": {
+                                                                            "application": {
+                                                                              "function": {
+                                                                                "application": {
+                                                                                  "function": {
+                                                                                    "typeApplication": {"body": {"variable": "hydra.core.print.model.list"}, "type": {"variable": "hydra.core.packaging.ModuleName"}}},
+                                                                                  "argument": {
+                                                                                    "lambda": {
+                                                                                      "parameter": "n",
+                                                                                      "domain": {"variable": "hydra.core.packaging.ModuleName"},
+                                                                                      "body": {"application": {"function": {"unwrap": "hydra.core.packaging.ModuleName"}, "argument": {"variable": "n"}}}}}}},
+                                                                              "argument": {"variable": "ys"}}}}}}},
+                                                                  "argument": {
+                                                                    "typeApplication": {
+                                                                      "body": {
+                                                                        "typeApplication": {
+                                                                          "body": {
+                                                                            "pair": {
+                                                                              "first": {
+                                                                                "list": [
+                                                                                  {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "x.a"}}}},
+                                                                                  {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "x.b"}}}}]},
+                                                                              "second": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.packaging.ModuleName"}}}}},
+                                                                          "type": {"list": {"variable": "hydra.core.packaging.ModuleName"}}}},
+                                                                      "type": {"list": {"variable": "hydra.core.packaging.ModuleName"}}}}}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}}]}}]}},
+                        {
+                          "record": {
+                            "typeName": "hydra.core.testing.TestGroup",
+                            "fields": [
+                              {"name": "name", "term": {"literal": {"string": "selectFamilyModules"}}},
+                              {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                              {
+                                "name": "subgroups",
+                                "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.TestGroup"}}}},
+                              {
+                                "name": "cases",
+                                "term": {
+                                  "list": [
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "none selects nothing"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "typeApplication": {
+                                                                              "body": {
+                                                                                "typeApplication": {
+                                                                                  "body": {
+                                                                                    "typeApplication": {"body": {"variable": "hydra.core.lib.eithers.either"}, "type": {"variable": "hydra.core.errors.Error"}}},
+                                                                                  "type": {"list": {"variable": "hydra.core.packaging.ModuleName"}}}},
+                                                                              "type": {"literal": "string"}}},
+                                                                          "argument": {
+                                                                            "lambda": {"parameter": "_", "domain": {"variable": "hydra.core.errors.Error"}, "body": {"literal": {"string": "left"}}}}}},
+                                                                      "argument": {
+                                                                        "lambda": {
+                                                                          "parameter": "r",
+                                                                          "domain": {"list": {"variable": "hydra.core.packaging.ModuleName"}},
+                                                                          "body": {
+                                                                            "application": {
+                                                                              "function": {
+                                                                                "application": {
+                                                                                  "function": {
+                                                                                    "typeApplication": {"body": {"variable": "hydra.core.print.model.list"}, "type": {"variable": "hydra.core.packaging.ModuleName"}}},
+                                                                                  "argument": {
+                                                                                    "lambda": {
+                                                                                      "parameter": "n",
+                                                                                      "domain": {"variable": "hydra.core.packaging.ModuleName"},
+                                                                                      "body": {"application": {"function": {"unwrap": "hydra.core.packaging.ModuleName"}, "argument": {"variable": "n"}}}}}}},
+                                                                              "argument": {"variable": "r"}}}}}}},
+                                                                  "argument": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "application": {
+                                                                              "function": {"variable": "hydra.build.profiles.selectFamilyModules"},
+                                                                              "argument": {
+                                                                                "record": {
+                                                                                  "typeName": "hydra.build.format.FamilySelection",
+                                                                                  "fields": [
+                                                                                    {
+                                                                                      "name": "select",
+                                                                                      "term": {"inject": {"typeName": "hydra.build.format.ModuleSelector", "field": {"name": "none", "term": "unit"}}}},
+                                                                                    {"name": "include", "term": {"typeApplication": {"body": {"optional": null}, "type": {"list": {"literal": "string"}}}}},
+                                                                                    {"name": "exclude", "term": {"typeApplication": {"body": {"optional": null}, "type": {"list": {"literal": "string"}}}}}]}}}},
+                                                                          "argument": {
+                                                                            "list": [
+                                                                              {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.lib.one"}}}},
+                                                                              {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.lib.two"}}}},
+                                                                              {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.model"}}}},
+                                                                              {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.terms"}}}},
+                                                                              {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.util"}}}}]}}},
+                                                                      "argument": {
+                                                                        "list": [
+                                                                          {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.model"}}}},
+                                                                          {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.util"}}}}]}}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "typeApplication": {"body": {"variable": "hydra.core.print.model.list"}, "type": {"variable": "hydra.core.packaging.ModuleName"}}},
+                                                                      "argument": {
+                                                                        "lambda": {
+                                                                          "parameter": "n",
+                                                                          "domain": {"variable": "hydra.core.packaging.ModuleName"},
+                                                                          "body": {"application": {"function": {"unwrap": "hydra.core.packaging.ModuleName"}, "argument": {"variable": "n"}}}}}}},
+                                                                  "argument": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.packaging.ModuleName"}}}}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "types selects the type-defining modules"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "typeApplication": {
+                                                                              "body": {
+                                                                                "typeApplication": {
+                                                                                  "body": {
+                                                                                    "typeApplication": {"body": {"variable": "hydra.core.lib.eithers.either"}, "type": {"variable": "hydra.core.errors.Error"}}},
+                                                                                  "type": {"list": {"variable": "hydra.core.packaging.ModuleName"}}}},
+                                                                              "type": {"literal": "string"}}},
+                                                                          "argument": {
+                                                                            "lambda": {"parameter": "_", "domain": {"variable": "hydra.core.errors.Error"}, "body": {"literal": {"string": "left"}}}}}},
+                                                                      "argument": {
+                                                                        "lambda": {
+                                                                          "parameter": "r",
+                                                                          "domain": {"list": {"variable": "hydra.core.packaging.ModuleName"}},
+                                                                          "body": {
+                                                                            "application": {
+                                                                              "function": {
+                                                                                "application": {
+                                                                                  "function": {
+                                                                                    "typeApplication": {"body": {"variable": "hydra.core.print.model.list"}, "type": {"variable": "hydra.core.packaging.ModuleName"}}},
+                                                                                  "argument": {
+                                                                                    "lambda": {
+                                                                                      "parameter": "n",
+                                                                                      "domain": {"variable": "hydra.core.packaging.ModuleName"},
+                                                                                      "body": {"application": {"function": {"unwrap": "hydra.core.packaging.ModuleName"}, "argument": {"variable": "n"}}}}}}},
+                                                                              "argument": {"variable": "r"}}}}}}},
+                                                                  "argument": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "application": {
+                                                                              "function": {"variable": "hydra.build.profiles.selectFamilyModules"},
+                                                                              "argument": {
+                                                                                "record": {
+                                                                                  "typeName": "hydra.build.format.FamilySelection",
+                                                                                  "fields": [
+                                                                                    {
+                                                                                      "name": "select",
+                                                                                      "term": {"inject": {"typeName": "hydra.build.format.ModuleSelector", "field": {"name": "types", "term": "unit"}}}},
+                                                                                    {"name": "include", "term": {"typeApplication": {"body": {"optional": null}, "type": {"list": {"literal": "string"}}}}},
+                                                                                    {"name": "exclude", "term": {"typeApplication": {"body": {"optional": null}, "type": {"list": {"literal": "string"}}}}}]}}}},
+                                                                          "argument": {
+                                                                            "list": [
+                                                                              {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.lib.one"}}}},
+                                                                              {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.lib.two"}}}},
+                                                                              {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.model"}}}},
+                                                                              {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.terms"}}}},
+                                                                              {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.util"}}}}]}}},
+                                                                      "argument": {
+                                                                        "list": [
+                                                                          {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.model"}}}},
+                                                                          {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.util"}}}}]}}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "typeApplication": {"body": {"variable": "hydra.core.print.model.list"}, "type": {"variable": "hydra.core.packaging.ModuleName"}}},
+                                                                      "argument": {
+                                                                        "lambda": {
+                                                                          "parameter": "n",
+                                                                          "domain": {"variable": "hydra.core.packaging.ModuleName"},
+                                                                          "body": {"application": {"function": {"unwrap": "hydra.core.packaging.ModuleName"}, "argument": {"variable": "n"}}}}}}},
+                                                                  "argument": {
+                                                                    "list": [
+                                                                      {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.model"}}}},
+                                                                      {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.util"}}}}]}}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "all selects every main module"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "typeApplication": {
+                                                                              "body": {
+                                                                                "typeApplication": {
+                                                                                  "body": {
+                                                                                    "typeApplication": {"body": {"variable": "hydra.core.lib.eithers.either"}, "type": {"variable": "hydra.core.errors.Error"}}},
+                                                                                  "type": {"list": {"variable": "hydra.core.packaging.ModuleName"}}}},
+                                                                              "type": {"literal": "string"}}},
+                                                                          "argument": {
+                                                                            "lambda": {"parameter": "_", "domain": {"variable": "hydra.core.errors.Error"}, "body": {"literal": {"string": "left"}}}}}},
+                                                                      "argument": {
+                                                                        "lambda": {
+                                                                          "parameter": "r",
+                                                                          "domain": {"list": {"variable": "hydra.core.packaging.ModuleName"}},
+                                                                          "body": {
+                                                                            "application": {
+                                                                              "function": {
+                                                                                "application": {
+                                                                                  "function": {
+                                                                                    "typeApplication": {"body": {"variable": "hydra.core.print.model.list"}, "type": {"variable": "hydra.core.packaging.ModuleName"}}},
+                                                                                  "argument": {
+                                                                                    "lambda": {
+                                                                                      "parameter": "n",
+                                                                                      "domain": {"variable": "hydra.core.packaging.ModuleName"},
+                                                                                      "body": {"application": {"function": {"unwrap": "hydra.core.packaging.ModuleName"}, "argument": {"variable": "n"}}}}}}},
+                                                                              "argument": {"variable": "r"}}}}}}},
+                                                                  "argument": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "application": {
+                                                                              "function": {"variable": "hydra.build.profiles.selectFamilyModules"},
+                                                                              "argument": {
+                                                                                "record": {
+                                                                                  "typeName": "hydra.build.format.FamilySelection",
+                                                                                  "fields": [
+                                                                                    {
+                                                                                      "name": "select",
+                                                                                      "term": {"inject": {"typeName": "hydra.build.format.ModuleSelector", "field": {"name": "all", "term": "unit"}}}},
+                                                                                    {"name": "include", "term": {"typeApplication": {"body": {"optional": null}, "type": {"list": {"literal": "string"}}}}},
+                                                                                    {"name": "exclude", "term": {"typeApplication": {"body": {"optional": null}, "type": {"list": {"literal": "string"}}}}}]}}}},
+                                                                          "argument": {
+                                                                            "list": [
+                                                                              {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.lib.one"}}}},
+                                                                              {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.lib.two"}}}},
+                                                                              {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.model"}}}},
+                                                                              {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.terms"}}}},
+                                                                              {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.util"}}}}]}}},
+                                                                      "argument": {
+                                                                        "list": [
+                                                                          {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.model"}}}},
+                                                                          {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.util"}}}}]}}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "typeApplication": {"body": {"variable": "hydra.core.print.model.list"}, "type": {"variable": "hydra.core.packaging.ModuleName"}}},
+                                                                      "argument": {
+                                                                        "lambda": {
+                                                                          "parameter": "n",
+                                                                          "domain": {"variable": "hydra.core.packaging.ModuleName"},
+                                                                          "body": {"application": {"function": {"unwrap": "hydra.core.packaging.ModuleName"}, "argument": {"variable": "n"}}}}}}},
+                                                                  "argument": {
+                                                                    "list": [
+                                                                      {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.lib.one"}}}},
+                                                                      {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.lib.two"}}}},
+                                                                      {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.model"}}}},
+                                                                      {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.terms"}}}},
+                                                                      {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.util"}}}}]}}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "include adds and exclude removes, sorted"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "typeApplication": {
+                                                                              "body": {
+                                                                                "typeApplication": {
+                                                                                  "body": {
+                                                                                    "typeApplication": {"body": {"variable": "hydra.core.lib.eithers.either"}, "type": {"variable": "hydra.core.errors.Error"}}},
+                                                                                  "type": {"list": {"variable": "hydra.core.packaging.ModuleName"}}}},
+                                                                              "type": {"literal": "string"}}},
+                                                                          "argument": {
+                                                                            "lambda": {"parameter": "_", "domain": {"variable": "hydra.core.errors.Error"}, "body": {"literal": {"string": "left"}}}}}},
+                                                                      "argument": {
+                                                                        "lambda": {
+                                                                          "parameter": "r",
+                                                                          "domain": {"list": {"variable": "hydra.core.packaging.ModuleName"}},
+                                                                          "body": {
+                                                                            "application": {
+                                                                              "function": {
+                                                                                "application": {
+                                                                                  "function": {
+                                                                                    "typeApplication": {"body": {"variable": "hydra.core.print.model.list"}, "type": {"variable": "hydra.core.packaging.ModuleName"}}},
+                                                                                  "argument": {
+                                                                                    "lambda": {
+                                                                                      "parameter": "n",
+                                                                                      "domain": {"variable": "hydra.core.packaging.ModuleName"},
+                                                                                      "body": {"application": {"function": {"unwrap": "hydra.core.packaging.ModuleName"}, "argument": {"variable": "n"}}}}}}},
+                                                                              "argument": {"variable": "r"}}}}}}},
+                                                                  "argument": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "application": {
+                                                                              "function": {"variable": "hydra.build.profiles.selectFamilyModules"},
+                                                                              "argument": {
+                                                                                "record": {
+                                                                                  "typeName": "hydra.build.format.FamilySelection",
+                                                                                  "fields": [
+                                                                                    {
+                                                                                      "name": "select",
+                                                                                      "term": {"inject": {"typeName": "hydra.build.format.ModuleSelector", "field": {"name": "types", "term": "unit"}}}},
+                                                                                    {"name": "include", "term": {"optional": {"list": [{"literal": {"string": "a.b.lib.*"}}]}}},
+                                                                                    {"name": "exclude", "term": {"optional": {"list": [{"literal": {"string": "a.b.lib.two"}}]}}}]}}}},
+                                                                          "argument": {
+                                                                            "list": [
+                                                                              {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.lib.one"}}}},
+                                                                              {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.lib.two"}}}},
+                                                                              {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.model"}}}},
+                                                                              {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.terms"}}}},
+                                                                              {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.util"}}}}]}}},
+                                                                      "argument": {
+                                                                        "list": [
+                                                                          {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.model"}}}},
+                                                                          {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.util"}}}}]}}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "typeApplication": {"body": {"variable": "hydra.core.print.model.list"}, "type": {"variable": "hydra.core.packaging.ModuleName"}}},
+                                                                      "argument": {
+                                                                        "lambda": {
+                                                                          "parameter": "n",
+                                                                          "domain": {"variable": "hydra.core.packaging.ModuleName"},
+                                                                          "body": {"application": {"function": {"unwrap": "hydra.core.packaging.ModuleName"}, "argument": {"variable": "n"}}}}}}},
+                                                                  "argument": {
+                                                                    "list": [
+                                                                      {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.lib.one"}}}},
+                                                                      {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.model"}}}},
+                                                                      {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.util"}}}}]}}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "exclude wins over include"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "typeApplication": {
+                                                                              "body": {
+                                                                                "typeApplication": {
+                                                                                  "body": {
+                                                                                    "typeApplication": {"body": {"variable": "hydra.core.lib.eithers.either"}, "type": {"variable": "hydra.core.errors.Error"}}},
+                                                                                  "type": {"list": {"variable": "hydra.core.packaging.ModuleName"}}}},
+                                                                              "type": {"literal": "string"}}},
+                                                                          "argument": {
+                                                                            "lambda": {"parameter": "_", "domain": {"variable": "hydra.core.errors.Error"}, "body": {"literal": {"string": "left"}}}}}},
+                                                                      "argument": {
+                                                                        "lambda": {
+                                                                          "parameter": "r",
+                                                                          "domain": {"list": {"variable": "hydra.core.packaging.ModuleName"}},
+                                                                          "body": {
+                                                                            "application": {
+                                                                              "function": {
+                                                                                "application": {
+                                                                                  "function": {
+                                                                                    "typeApplication": {"body": {"variable": "hydra.core.print.model.list"}, "type": {"variable": "hydra.core.packaging.ModuleName"}}},
+                                                                                  "argument": {
+                                                                                    "lambda": {
+                                                                                      "parameter": "n",
+                                                                                      "domain": {"variable": "hydra.core.packaging.ModuleName"},
+                                                                                      "body": {"application": {"function": {"unwrap": "hydra.core.packaging.ModuleName"}, "argument": {"variable": "n"}}}}}}},
+                                                                              "argument": {"variable": "r"}}}}}}},
+                                                                  "argument": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "application": {
+                                                                              "function": {"variable": "hydra.build.profiles.selectFamilyModules"},
+                                                                              "argument": {
+                                                                                "record": {
+                                                                                  "typeName": "hydra.build.format.FamilySelection",
+                                                                                  "fields": [
+                                                                                    {
+                                                                                      "name": "select",
+                                                                                      "term": {"inject": {"typeName": "hydra.build.format.ModuleSelector", "field": {"name": "none", "term": "unit"}}}},
+                                                                                    {"name": "include", "term": {"optional": {"list": [{"literal": {"string": "a.b.terms"}}]}}},
+                                                                                    {"name": "exclude", "term": {"optional": {"list": [{"literal": {"string": "a.b.terms"}}]}}}]}}}},
+                                                                          "argument": {
+                                                                            "list": [
+                                                                              {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.lib.one"}}}},
+                                                                              {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.lib.two"}}}},
+                                                                              {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.model"}}}},
+                                                                              {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.terms"}}}},
+                                                                              {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.util"}}}}]}}},
+                                                                      "argument": {
+                                                                        "list": [
+                                                                          {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.model"}}}},
+                                                                          {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.util"}}}}]}}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "typeApplication": {"body": {"variable": "hydra.core.print.model.list"}, "type": {"variable": "hydra.core.packaging.ModuleName"}}},
+                                                                      "argument": {
+                                                                        "lambda": {
+                                                                          "parameter": "n",
+                                                                          "domain": {"variable": "hydra.core.packaging.ModuleName"},
+                                                                          "body": {"application": {"function": {"unwrap": "hydra.core.packaging.ModuleName"}, "argument": {"variable": "n"}}}}}}},
+                                                                  "argument": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.packaging.ModuleName"}}}}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "an include pattern matching no main module is an error"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "typeApplication": {
+                                                                              "body": {
+                                                                                "typeApplication": {
+                                                                                  "body": {
+                                                                                    "typeApplication": {"body": {"variable": "hydra.core.lib.eithers.either"}, "type": {"variable": "hydra.core.errors.Error"}}},
+                                                                                  "type": {"list": {"variable": "hydra.core.packaging.ModuleName"}}}},
+                                                                              "type": {"literal": "string"}}},
+                                                                          "argument": {
+                                                                            "lambda": {"parameter": "_", "domain": {"variable": "hydra.core.errors.Error"}, "body": {"literal": {"string": "left"}}}}}},
+                                                                      "argument": {
+                                                                        "lambda": {
+                                                                          "parameter": "r",
+                                                                          "domain": {"list": {"variable": "hydra.core.packaging.ModuleName"}},
+                                                                          "body": {
+                                                                            "application": {
+                                                                              "function": {
+                                                                                "application": {
+                                                                                  "function": {
+                                                                                    "typeApplication": {"body": {"variable": "hydra.core.print.model.list"}, "type": {"variable": "hydra.core.packaging.ModuleName"}}},
+                                                                                  "argument": {
+                                                                                    "lambda": {
+                                                                                      "parameter": "n",
+                                                                                      "domain": {"variable": "hydra.core.packaging.ModuleName"},
+                                                                                      "body": {"application": {"function": {"unwrap": "hydra.core.packaging.ModuleName"}, "argument": {"variable": "n"}}}}}}},
+                                                                              "argument": {"variable": "r"}}}}}}},
+                                                                  "argument": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "application": {
+                                                                              "function": {"variable": "hydra.build.profiles.selectFamilyModules"},
+                                                                              "argument": {
+                                                                                "record": {
+                                                                                  "typeName": "hydra.build.format.FamilySelection",
+                                                                                  "fields": [
+                                                                                    {
+                                                                                      "name": "select",
+                                                                                      "term": {"inject": {"typeName": "hydra.build.format.ModuleSelector", "field": {"name": "none", "term": "unit"}}}},
+                                                                                    {"name": "include", "term": {"optional": {"list": [{"literal": {"string": "a.b.missing"}}]}}},
+                                                                                    {"name": "exclude", "term": {"typeApplication": {"body": {"optional": null}, "type": {"list": {"literal": "string"}}}}}]}}}},
+                                                                          "argument": {
+                                                                            "list": [
+                                                                              {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.lib.one"}}}},
+                                                                              {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.lib.two"}}}},
+                                                                              {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.model"}}}},
+                                                                              {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.terms"}}}},
+                                                                              {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.util"}}}}]}}},
+                                                                      "argument": {
+                                                                        "list": [
+                                                                          {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.model"}}}},
+                                                                          {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.b.util"}}}}]}}}}}}}},
+                                                        {"name": "expected", "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "left"}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}}]}}]}},
+                        {
+                          "record": {
+                            "typeName": "hydra.core.testing.TestGroup",
+                            "fields": [
+                              {"name": "name", "term": {"literal": {"string": "typeDefiningModuleNames"}}},
+                              {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                              {
+                                "name": "subgroups",
+                                "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.TestGroup"}}}},
+                              {
+                                "name": "cases",
+                                "term": {
+                                  "list": [
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "modules without type definitions are dropped"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "typeApplication": {"body": {"variable": "hydra.core.print.model.list"}, "type": {"variable": "hydra.core.packaging.ModuleName"}}},
+                                                                      "argument": {
+                                                                        "lambda": {
+                                                                          "parameter": "n",
+                                                                          "domain": {"variable": "hydra.core.packaging.ModuleName"},
+                                                                          "body": {"application": {"function": {"unwrap": "hydra.core.packaging.ModuleName"}, "argument": {"variable": "n"}}}}}}},
+                                                                  "argument": {
+                                                                    "application": {
+                                                                      "function": {"variable": "hydra.build.profiles.typeDefiningModuleNames"},
+                                                                      "argument": {
+                                                                        "list": [
+                                                                          {
+                                                                            "record": {
+                                                                              "typeName": "hydra.core.packaging.Module",
+                                                                              "fields": [
+                                                                                {
+                                                                                  "name": "name",
+                                                                                  "term": {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.types"}}}}},
+                                                                                {
+                                                                                  "name": "metadata",
+                                                                                  "term": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "hydra.core.packaging.EntityMetadata"}}}},
+                                                                                {
+                                                                                  "name": "dependencies",
+                                                                                  "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.packaging.ModuleDependency"}}}},
+                                                                                {
+                                                                                  "name": "definitions",
+                                                                                  "term": {
+                                                                                    "list": [
+                                                                                      {
+                                                                                        "inject": {
+                                                                                          "typeName": "hydra.core.packaging.Definition",
+                                                                                          "field": {
+                                                                                            "name": "type",
+                                                                                            "term": {
+                                                                                              "record": {
+                                                                                                "typeName": "hydra.core.packaging.TypeDefinition",
+                                                                                                "fields": [
+                                                                                                  {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "a.types.T"}}}}},
+                                                                                                  {
+                                                                                                    "name": "metadata",
+                                                                                                    "term": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "hydra.core.packaging.EntityMetadata"}}}},
+                                                                                                  {
+                                                                                                    "name": "body",
+                                                                                                    "term": {
+                                                                                                      "record": {
+                                                                                                        "typeName": "hydra.core.model.TypeScheme",
+                                                                                                        "fields": [
+                                                                                                          {
+                                                                                                            "name": "variables",
+                                                                                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}},
+                                                                                                          {
+                                                                                                            "name": "body",
+                                                                                                            "term": {
+                                                                                                              "inject": {
+                                                                                                                "typeName": "hydra.core.model.Type",
+                                                                                                                "field": {
+                                                                                                                  "name": "literal",
+                                                                                                                  "term": {
+                                                                                                                    "inject": {
+                                                                                                                      "typeName": "hydra.core.model.LiteralType",
+                                                                                                                      "field": {
+                                                                                                                        "name": "integer",
+                                                                                                                        "term": {"inject": {"typeName": "hydra.core.model.IntegerType", "field": {"name": "int32", "term": "unit"}}}}}}}}}},
+                                                                                                          {
+                                                                                                            "name": "constraints",
+                                                                                                            "term": {
+                                                                                                              "typeApplication": {
+                                                                                                                "body": {"typeApplication": {"body": {"map": []}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                                                                "type": {"variable": "hydra.core.model.TypeVariableConstraints"}}}}]}}}]}}}}}]}}]}},
+                                                                          {
+                                                                            "record": {
+                                                                              "typeName": "hydra.core.packaging.Module",
+                                                                              "fields": [
+                                                                                {
+                                                                                  "name": "name",
+                                                                                  "term": {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.empty"}}}}},
+                                                                                {
+                                                                                  "name": "metadata",
+                                                                                  "term": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "hydra.core.packaging.EntityMetadata"}}}},
+                                                                                {
+                                                                                  "name": "dependencies",
+                                                                                  "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.packaging.ModuleDependency"}}}},
+                                                                                {
+                                                                                  "name": "definitions",
+                                                                                  "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.packaging.Definition"}}}}]}}]}}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "typeApplication": {"body": {"variable": "hydra.core.print.model.list"}, "type": {"variable": "hydra.core.packaging.ModuleName"}}},
+                                                                      "argument": {
+                                                                        "lambda": {
+                                                                          "parameter": "n",
+                                                                          "domain": {"variable": "hydra.core.packaging.ModuleName"},
+                                                                          "body": {"application": {"function": {"unwrap": "hydra.core.packaging.ModuleName"}, "argument": {"variable": "n"}}}}}}},
+                                                                  "argument": {"list": [{"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "a.types"}}}}]}}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}}]}}]}}]}},
+                  {
+                    "name": "cases",
+                    "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.TestCaseWithMetadata"}}}}]}},
+            "annotation": {
+              "map": [
+                {
+                  "key": {"variable": "description"},
+                  "value": {"literal": {"string": "Test cases for the generation-profile evaluator in hydra.build.profiles"}}}]}}}}}]}

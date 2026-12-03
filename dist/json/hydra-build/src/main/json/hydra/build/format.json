@@ -1,7 +1,7 @@
 {
   "name": "hydra.build.format",
   "metadata": {
-    "description": "Type-level specifications of the JSON formats used by Hydra's build system: the repository descriptor (hydra.json), per-package descriptors (package.json), per-source-set input and output digests (digest.json), generated-source manifests (manifest.json), and per-package validation configuration. Each on-disk file is the canonical JSON encoding of the corresponding type. Overlay build configuration (overlay/<lang>/<pkg>/build.json) is specified separately, by hydra.java.gradle and hydra.python.pyproject. See https://github.com/CategoricalData/hydra/issues/512",
+    "description": "Type-level specifications of the JSON formats used by Hydra's build system: the repository descriptor (hydra.json), per-package descriptors (package.json), per-source-set input and output digests (digest.json), generated-source manifests (manifest.json), per-package module membership and generation profiles, and per-package validation configuration. Each on-disk file is the canonical JSON encoding of the corresponding type. Overlay build configuration (overlay/<lang>/<pkg>/build.json) is specified separately, by hydra.java.gradle and hydra.python.pyproject. See https://github.com/CategoricalData/hydra/issues/512",
     "comments": [],
     "seeAlso": [],
     "provisions": []},
@@ -228,6 +228,46 @@
           "constraints": []}}},
     {
       "type": {
+        "name": "hydra.build.format.FamilySelection",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "select",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.build.format.ModuleSelector"},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The base set of selected modules"}}}]}}}},
+                  {
+                    "name": "include",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"list": {"literal": "string"}}},
+                        "annotation": {
+                          "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Patterns for additional modules to select"}}}]}}}},
+                  {
+                    "name": "exclude",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"list": {"literal": "string"}}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "Patterns for modules to remove from the selection, applied after include"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {
+                      "literal": {
+                        "string": "The selection of a package's main modules for which one family of derived modules (DSL wrappers, encoders, or decoders) is generated. The selected modules are (base ∪ include) − exclude, sorted and distinct, where base is determined by the selector. Patterns are exact module names or \"prefix.*\"; an include pattern which matches no main module is an error."}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
         "name": "hydra.build.format.Generation",
         "body": {
           "variables": [],
@@ -331,6 +371,53 @@
                               "value": {"literal": {"string": "Produced by a locally-built migration shim, ahead of any published host"}}}]}}}}]},
               "annotation": {
                 "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The provenance class of a generated artifact"}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.build.format.GenerationProfile",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "dsl",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"variable": "hydra.build.format.FamilySelection"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "The modules for which DSL wrapper modules (hydra.<pkg>.dsl.*) are generated"}}}]}}}},
+                  {
+                    "name": "encode",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"variable": "hydra.build.format.FamilySelection"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "The modules for which term encoder modules (hydra.<pkg>.encode.*) are generated"}}}]}}}},
+                  {
+                    "name": "decode",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"variable": "hydra.build.format.FamilySelection"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "The modules for which term decoder modules (hydra.<pkg>.decode.*) are generated"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {
+                      "literal": {
+                        "string": "A package's generation profile: for each family of derived modules, the main modules for which that family is generated. An absent family is generated for no module, so every family is opt-in."}}}]}}},
           "constraints": []}}},
     {
       "type": {
@@ -496,6 +583,162 @@
                     "value": {
                       "literal": {
                         "string": "The build identity of a source/target language: how the build system treats it. See https://github.com/CategoricalData/hydra/issues/559"}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.build.format.ModuleFilter",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "include",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"list": {"literal": "string"}}},
+                        "annotation": {
+                          "map": [
+                            {"key": {"variable": "description"}, "value": {"literal": {"string": "Patterns for the modules which pass the filter"}}}]}}}},
+                  {
+                    "name": "exclude",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"list": {"literal": "string"}}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "Patterns for modules which fail the filter even if they match an include pattern"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {
+                      "literal": {
+                        "string": "A filter over module names: a module passes if it matches some include pattern and no exclude pattern. Patterns are exact module names or \"prefix.*\"."}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.build.format.ModuleLists",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "main",
+                    "type": {
+                      "annotated": {
+                        "body": {"list": {"variable": "hydra.core.packaging.ModuleName"}},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The package's main source modules"}}}]}}}},
+                  {
+                    "name": "test",
+                    "type": {
+                      "annotated": {
+                        "body": {"list": {"variable": "hydra.core.packaging.ModuleName"}},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The package's test source modules"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {
+                      "literal": {
+                        "string": "Explicit lists of a package's source modules, for packages authored in a host-language DSL. Derived modules (encoders, decoders, DSL wrappers) are not listed."}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.build.format.ModuleScan",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "test",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"variable": "hydra.build.format.ModuleFilter"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {
+                                "literal": {
+                                  "string": "The scanned modules which are test modules; the others are main modules. When absent, there are no test modules."}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {
+                      "literal": {
+                        "string": "Module membership by directory scan: every .hydra file under the package's src/main/hydra tree is a module, named after its path."}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.build.format.ModuleSelector",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "union": [
+                  {
+                    "name": "none",
+                    "type": {
+                      "annotated": {
+                        "body": "unit",
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "No modules"}}}]}}}},
+                  {
+                    "name": "types",
+                    "type": {
+                      "annotated": {
+                        "body": "unit",
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "The main modules which contain at least one type definition"}}}]}}}},
+                  {
+                    "name": "all",
+                    "type": {
+                      "annotated": {
+                        "body": "unit",
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "All main modules"}}}]}}}}]},
+              "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The base set of a family selection"}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.build.format.ModuleSource",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "union": [
+                  {
+                    "name": "scan",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.build.format.ModuleScan"},
+                        "annotation": {
+                          "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "By scanning the package's .hydra source tree"}}}]}}}},
+                  {
+                    "name": "list",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.build.format.ModuleLists"},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "By explicit lists, for packages authored in a host-language DSL"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {"key": {"variable": "description"}, "value": {"literal": {"string": "How a package's source modules are determined"}}}]}}},
           "constraints": []}}},
     {
       "type": {
@@ -695,6 +938,18 @@
                                 "literal": {
                                   "string": "The target languages for which distributions of this package are generated. When absent, the default target set applies."}}}]}}}},
                   {
+                    "name": "registries",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"list": {"variable": "hydra.build.format.LanguageName"}}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {
+                                "literal": {
+                                  "string": "The package registries (by host language) to which the package is published. When absent, the default registries apply."}}}]}}}},
+                  {
                     "name": "dependencies",
                     "type": {
                       "annotated": {
@@ -704,6 +959,56 @@
                             {
                               "key": {"variable": "description"},
                               "value": {"literal": {"string": "The names of the packages this package depends upon"}}}]}}}},
+                  {
+                    "name": "publishable",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"literal": "boolean"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "Whether the package is published. When absent, the package is published."}}}]}}}},
+                  {
+                    "name": "textualSources",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"variable": "hydra.build.format.TextualSources"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "Which of the package's modules are sourced from .hydra files. When absent, none are."}}}]}}}},
+                  {
+                    "name": "textualSourcesExclude",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"list": {"literal": "string"}}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "Module-name prefixes which stay DSL-sourced even when textualSources selects them"}}}]}}}},
+                  {
+                    "name": "modules",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"variable": "hydra.build.format.ModuleSource"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "How the package's source modules are determined"}}}]}}}},
+                  {
+                    "name": "generation",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"variable": "hydra.build.format.GenerationProfile"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "Which derived modules are generated from the package's main modules. When absent, none are."}}}]}}}},
                   {
                     "name": "validation",
                     "type": {
@@ -782,8 +1087,7 @@
                           "map": [
                             {
                               "key": {"variable": "description"},
-                              "value": {
-                                "literal": {"string": "The subset of main modules which define type schemas and give rise to generated DSL wrapper modules"}}}]}}}},
+                              "value": {"literal": {"string": "The subset of main modules which give rise to generated DSL wrapper modules"}}}]}}}},
                   {
                     "name": "mainEncodingModules",
                     "type": {
@@ -1054,6 +1358,48 @@
                     "value": {
                       "literal": {
                         "string": "Validation rules applying to term-definition bodies. Absent fields mean the corresponding check is not configured."}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.build.format.TextualSources",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "union": [
+                  {
+                    "name": "all",
+                    "type": {
+                      "annotated": {
+                        "body": "unit",
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "Every module of the package which has a .hydra file"}}}]}}}},
+                  {
+                    "name": "main",
+                    "type": {
+                      "annotated": {
+                        "body": "unit",
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "Like all, but excluding the hydra.core.test.* test modules"}}}]}}}},
+                  {
+                    "name": "only",
+                    "type": {
+                      "annotated": {
+                        "body": {"list": {"variable": "hydra.core.packaging.ModuleName"}},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Only the listed modules"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {
+                      "literal": {"string": "Which of a package's modules are sourced from .hydra files rather than from a host-language DSL"}}}]}}},
           "constraints": []}}},
     {
       "type": {
