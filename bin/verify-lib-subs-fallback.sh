@@ -15,7 +15,8 @@ dir_subs() {
   for e in "$dir"/*; do
     e="$(basename "$e")"; e="${e%.*}"
     case "$e" in
-      Libraries|libraries|numerics|__init__|PrimitiveType|OrderKeys) continue ;;
+      # __pycache__ appears once Python tests have run; it is a cache, not a namespace.
+      Libraries|libraries|numerics|__init__|__pycache__|PrimitiveType|OrderKeys) continue ;;
     esac
     echo "$e"
   done | sort -u
