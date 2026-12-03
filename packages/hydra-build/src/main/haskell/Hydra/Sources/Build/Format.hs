@@ -3,11 +3,11 @@ module Hydra.Sources.Build.Format where
 -- Standard imports for type-level sources outside of the kernel
 import           Hydra.Kernel                    hiding (
   definitionNameConventionProfile, definitionValidationProfile, digestEntry, digestKind,
-  documentationProfile, generation, generationMode, hostOverride, inputDigest, languageName,
-  languageProfile,
-  moduleValidationProfile, outputDigest, packageDescriptor, packageManifest,
+  documentationProfile, familySelection, generation, generationMode, generationProfile, hostOverride,
+  inputDigest, languageName, languageProfile, moduleFilter, moduleLists, moduleScan, moduleSelector,
+  moduleSource, moduleValidationProfile, outputDigest, packageDescriptor, packageManifest,
   packageValidationConfiguration, packageValidationProfile, repositoryDescriptor, severity,
-  sha256Hash, termValidationProfile, typeValidationProfile)
+  sha256Hash, termValidationProfile, textualSources, typeValidationProfile)
 import           Hydra.Core.Overlay.Haskell.Dsl.Annotations
 import           Hydra.Core.Overlay.Haskell.Bootstrap
 import           Hydra.Core.Overlay.Haskell.Dsl.Types                 ((>:))
@@ -33,7 +33,7 @@ module_ = Module {
             moduleMetadata = descriptionMetadata (Just ("Type-level specifications of the JSON formats used by Hydra's build system:"
               ++ " the repository descriptor (hydra.json), per-package descriptors (package.json),"
               ++ " per-source-set input and output digests (digest.json), generated-source manifests (manifest.json),"
-              ++ " and per-package validation configuration."
+              ++ " per-package module membership and generation profiles, and per-package validation configuration."
               ++ " Each on-disk file is the canonical JSON encoding of the corresponding type."
               ++ " Overlay build configuration (overlay/<lang>/<pkg>/build.json) is specified separately, by"
               ++ " hydra.java.gradle and hydra.python.pyproject. See https://github.com/CategoricalData/hydra/issues/512"))}
@@ -44,12 +44,19 @@ module_ = Module {
       digestEntry,
       digestKind,
       documentationProfile,
+      familySelection,
       generation,
       generationMode,
+      generationProfile,
       hostOverride,
       inputDigest,
       languageName,
       languageProfile,
+      moduleFilter,
+      moduleLists,
+      moduleScan,
+      moduleSelector,
+      moduleSource,
       moduleValidationProfile,
       outputDigest,
       packageDescriptor,
@@ -60,6 +67,7 @@ module_ = Module {
       severity,
       sha256Hash,
       termValidationProfile,
+      textualSources,
       typeValidationProfile]
 
 definitionNameConventionProfile :: TypeDefinition
@@ -136,6 +144,23 @@ documentationProfile = define "DocumentationProfile" $
       doc "Whether deprecated definitions are exempt from the documentation requirement"
       T.boolean]
 
+familySelection :: TypeDefinition
+familySelection = define "FamilySelection" $
+  doc ("The selection of a package's main modules for which one family of derived modules (DSL wrappers,"
+    ++ " encoders, or decoders) is generated. The selected modules are (base ∪ include) − exclude, sorted and"
+    ++ " distinct, where base is determined by the selector. Patterns are exact module names or \"prefix.*\";"
+    ++ " an include pattern which matches no main module is an error.") $
+  T.record [
+    "select">:
+      doc "The base set of selected modules"
+      moduleSelector,
+    "include">:
+      doc "Patterns for additional modules to select" $
+      T.optional (T.list T.string),
+    "exclude">:
+      doc "Patterns for modules to remove from the selection, applied after include" $
+      T.optional (T.list T.string)]
+
 generation :: TypeDefinition
 generation = define "Generation" $
   doc ("A structured generation-provenance record for generated artifacts, separating gating identity"
@@ -174,6 +199,21 @@ generationMode = define "GenerationMode" $
     "shim">:
       doc "Produced by a locally-built migration shim, ahead of any published host"
       T.unit]
+
+generationProfile :: TypeDefinition
+generationProfile = define "GenerationProfile" $
+  doc ("A package's generation profile: for each family of derived modules, the main modules for which that"
+    ++ " family is generated. An absent family is generated for no module, so every family is opt-in.") $
+  T.record [
+    "dsl">:
+      doc "The modules for which DSL wrapper modules (hydra.<pkg>.dsl.*) are generated" $
+      T.optional familySelection,
+    "encode">:
+      doc "The modules for which term encoder modules (hydra.<pkg>.encode.*) are generated" $
+      T.optional familySelection,
+    "decode">:
+      doc "The modules for which term decoder modules (hydra.<pkg>.decode.*) are generated" $
+      T.optional familySelection]
 
 hostOverride :: TypeDefinition
 hostOverride = define "HostOverride" $
@@ -243,6 +283,64 @@ languageProfile = define "LanguageProfile" $
       doc "The build-treatment group the language belongs to, e.g. \"jvm\", \"python\", \"lisp\" (an open string: adding a host must not edit a type)"
       T.string]
 
+moduleFilter :: TypeDefinition
+moduleFilter = define "ModuleFilter" $
+  doc ("A filter over module names: a module passes if it matches some include pattern and no exclude pattern."
+    ++ " Patterns are exact module names or \"prefix.*\".") $
+  T.record [
+    "include">:
+      doc "Patterns for the modules which pass the filter" $
+      T.optional (T.list T.string),
+    "exclude">:
+      doc "Patterns for modules which fail the filter even if they match an include pattern" $
+      T.optional (T.list T.string)]
+
+moduleLists :: TypeDefinition
+moduleLists = define "ModuleLists" $
+  doc ("Explicit lists of a package's source modules, for packages authored in a host-language DSL."
+    ++ " Derived modules (encoders, decoders, DSL wrappers) are not listed.") $
+  T.record [
+    "main">:
+      doc "The package's main source modules"
+      (T.list Packaging.moduleNameDef),
+    "test">:
+      doc "The package's test source modules"
+      (T.list Packaging.moduleNameDef)]
+
+moduleScan :: TypeDefinition
+moduleScan = define "ModuleScan" $
+  doc ("Module membership by directory scan: every .hydra file under the package's src/main/hydra tree is a"
+    ++ " module, named after its path.") $
+  T.record [
+    "test">:
+      doc "The scanned modules which are test modules; the others are main modules. When absent, there are no test modules." $
+      T.optional moduleFilter]
+
+moduleSelector :: TypeDefinition
+moduleSelector = define "ModuleSelector" $
+  doc "The base set of a family selection" $
+  T.union [
+    "none">:
+      doc "No modules"
+      T.unit,
+    "types">:
+      doc "The main modules which contain at least one type definition"
+      T.unit,
+    "all">:
+      doc "All main modules"
+      T.unit]
+
+moduleSource :: TypeDefinition
+moduleSource = define "ModuleSource" $
+  doc "How a package's source modules are determined" $
+  T.union [
+    "scan">:
+      doc "By scanning the package's .hydra source tree"
+      moduleScan,
+    "list">:
+      doc "By explicit lists, for packages authored in a host-language DSL"
+      moduleLists]
+
 moduleValidationProfile :: TypeDefinition
 moduleValidationProfile = define "ModuleValidationProfile" $
   doc "Validation rules applying to a module as a whole. Absent fields mean the corresponding check is not configured." $
@@ -310,9 +408,27 @@ packageDescriptor = define "PackageDescriptor" $
     "targetLanguages">:
       doc "The target languages for which distributions of this package are generated. When absent, the default target set applies." $
       T.optional (T.list languageName),
+    "registries">:
+      doc "The package registries (by host language) to which the package is published. When absent, the default registries apply." $
+      T.optional (T.list languageName),
     "dependencies">:
       doc "The names of the packages this package depends upon"
       (T.list Packaging.packageName),
+    "publishable">:
+      doc "Whether the package is published. When absent, the package is published." $
+      T.optional T.boolean,
+    "textualSources">:
+      doc "Which of the package's modules are sourced from .hydra files. When absent, none are." $
+      T.optional textualSources,
+    "textualSourcesExclude">:
+      doc "Module-name prefixes which stay DSL-sourced even when textualSources selects them" $
+      T.optional (T.list T.string),
+    "modules">:
+      doc "How the package's source modules are determined" $
+      T.optional moduleSource,
+    "generation">:
+      doc "Which derived modules are generated from the package's main modules. When absent, none are." $
+      T.optional generationProfile,
     "validation">:
       doc "Optional per-package validation configuration. When absent, the validation engine's defaults apply." $
       T.optional packageValidationConfiguration]
@@ -338,7 +454,7 @@ packageManifest = define "PackageManifest" $
       doc "All test-source-set modules in the package"
       (T.list Packaging.moduleNameDef),
     "mainDslModules">:
-      doc "The subset of main modules which define type schemas and give rise to generated DSL wrapper modules"
+      doc "The subset of main modules which give rise to generated DSL wrapper modules"
       (T.list Packaging.moduleNameDef),
     "mainEncodingModules">:
       doc "The subset of main modules for which encoding and decoding modules are generated"
@@ -430,6 +546,20 @@ termValidationProfile = define "TermValidationProfile" $
     "undefinedVariable">:
       doc "Whether references to undefined variables are reported" $
       T.optional severity]
+
+textualSources :: TypeDefinition
+textualSources = define "TextualSources" $
+  doc "Which of a package's modules are sourced from .hydra files rather than from a host-language DSL" $
+  T.union [
+    "all">:
+      doc "Every module of the package which has a .hydra file"
+      T.unit,
+    "main">:
+      doc "Like all, but excluding the hydra.core.test.* test modules"
+      T.unit,
+    "only">:
+      doc "Only the listed modules" $
+      T.list Packaging.moduleNameDef]
 
 typeValidationProfile :: TypeDefinition
 typeValidationProfile = define "TypeValidationProfile" $

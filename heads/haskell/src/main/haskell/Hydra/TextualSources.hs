@@ -2,7 +2,8 @@
 --
 -- A package declares which of its modules are sourced from .hydra text with a "textualSources" field in
 -- its package.json: the string "all" (every module of the package that has a .hydra file), the string "main"
--- (like "all" but excluding the hydra.core.test.* test modules), or an explicit list of module names. 'substituteTextualSources' replaces those modules' compiled DSL
+-- (like "all" but excluding the hydra.core.test.* test modules), or {"only": [...]} with an explicit list of module names
+-- (the canonical JSON encoding of hydra.build.format.TextualSources, #851). 'substituteTextualSources' replaces those modules' compiled DSL
 -- definitions in the universe with the modules parsed from their .hydra files; everything downstream
 -- (validation, inference, routing, JSON writing) is unchanged, so a correctly flipped module yields
 -- byte-identical JSON (see the verify-hydra-sources guard).
@@ -61,8 +62,9 @@ readTextualSources pkgDir = do
         Nothing -> return TextualNone
         Just (A.String t) | T.unpack t == "all" -> return TextualAll
         Just (A.String t) | T.unpack t == "main" -> return TextualMain
-        Just (A.Array a) -> TextualOnly <$> mapM (asModuleName file) (V.toList a)
-        Just _ -> fail $ file ++ ": \"textualSources\" must be \"all\", \"main\" or a list of module names"
+        Just (A.Object v) | [(k, A.Array a)] <- AKM.toList v, AK.toString k == "only" ->
+          TextualOnly <$> mapM (asModuleName file) (V.toList a)
+        Just _ -> fail $ file ++ ": \"textualSources\" must be \"all\", \"main\" or {\"only\": [<module name>, ...]}"
       Right _ -> fail $ file ++ ": expected a JSON object"
   where
     asModuleName file v = case v of

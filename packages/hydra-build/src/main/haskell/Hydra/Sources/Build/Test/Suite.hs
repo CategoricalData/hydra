@@ -15,6 +15,7 @@ import Hydra.Sources.Kernel.Types.All
 
 import qualified Hydra.Sources.Build.Test.Libraries as BuildLibraries
 import qualified Hydra.Sources.Build.Test.Modules as BuildModules
+import qualified Hydra.Sources.Build.Test.Profiles as BuildProfiles
 import qualified Hydra.Sources.Build.Test.Reconcile as BuildReconcile
 import qualified Hydra.Sources.Build.Test.Routing as BuildRouting
 
@@ -43,5 +44,6 @@ testPairs :: [(ModuleName, TypedTermDefinition TestGroup)]
 testPairs = [
   (BuildLibraries.ns, BuildLibraries.allTests),
   (BuildModules.ns, BuildModules.allTests),
+  (BuildProfiles.ns, BuildProfiles.allTests),
   (BuildReconcile.ns, BuildReconcile.allTests),
   (BuildRouting.ns, BuildRouting.allTests)]

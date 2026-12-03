@@ -44,6 +44,7 @@ import qualified Hydra.Sources.Build.Libraries as BuildLibraries
 import qualified Hydra.Sources.Build.Manifests as BuildManifests
 import qualified Hydra.Sources.Build.Modules as BuildModules
 import qualified Hydra.Sources.Build.Packaging as BuildPackaging
+import qualified Hydra.Sources.Build.Profiles as BuildProfiles
 import qualified Hydra.Sources.Build.PublishSets as BuildPublishSets
 import qualified Hydra.Sources.Build.Reconcile as BuildReconcile
 import qualified Hydra.Sources.Build.Registry as BuildRegistry
@@ -53,6 +54,7 @@ import qualified Hydra.Sources.Build.VersionConsistency as BuildVersionConsisten
 import qualified Hydra.Sources.Build.Walk as BuildWalk
 import qualified Hydra.Sources.Build.Test.Libraries as TestBuildLibraries
 import qualified Hydra.Sources.Build.Test.Modules as TestBuildModules
+import qualified Hydra.Sources.Build.Test.Profiles as TestBuildProfiles
 import qualified Hydra.Sources.Build.Test.Reconcile as TestBuildReconcile
 import qualified Hydra.Sources.Build.Test.Routing as TestBuildRouting
 import qualified Hydra.Sources.Build.Test.Suite as BuildTestSuite
@@ -70,6 +72,7 @@ mainModules = [
   BuildManifests.module_,
   BuildModules.module_,
   BuildPackaging.module_,
+  BuildProfiles.module_,
   BuildPublishSets.module_,
   BuildReconcile.module_,
   BuildRegistry.module_,
@@ -100,6 +103,7 @@ testModules :: [Module]
 testModules = [
   TestBuildLibraries.module_,
   TestBuildModules.module_,
+  TestBuildProfiles.module_,
   TestBuildReconcile.module_,
   TestBuildRouting.module_,
   BuildTestSuite.module_]
