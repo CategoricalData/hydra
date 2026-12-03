@@ -967,6 +967,16 @@
                         "body": {"list": {"variable": "hydra.typescript.syntax.Pattern"}},
                         "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Function parameters"}}}]}}}},
                   {
+                    "name": "returnType",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"variable": "hydra.typescript.syntax.TypeExpression"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "Return type annotation, if any; printed as `any` when absent"}}}]}}}},
+                  {
                     "name": "body",
                     "type": {
                       "annotated": {

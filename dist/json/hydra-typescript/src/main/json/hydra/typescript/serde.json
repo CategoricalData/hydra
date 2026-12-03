@@ -2693,9 +2693,39 @@
                                 "argument": {"variable": "params"}}}}},
                         "typeScheme": {"variables": [], "body": {"variable": "hydra.core.ast.Expr"}, "constraints": []}},
                       {
+                        "name": "returnType",
+                        "term": {
+                          "application": {
+                            "function": {"project": {"typeName": "hydra.typescript.syntax.FunctionDeclaration", "fieldName": "returnType"}},
+                            "argument": {"variable": "fn"}}},
+                        "typeScheme": {"variables": [], "body": {"optional": {"variable": "hydra.typescript.syntax.TypeExpression"}}, "constraints": []}},
+                      {
                         "name": "retAnnot",
                         "term": {
-                          "application": {"function": {"variable": "hydra.core.serialization.cst"}, "argument": {"literal": {"string": ": any"}}}},
+                          "application": {
+                            "function": {"variable": "hydra.core.serialization.cst"},
+                            "argument": {
+                              "application": {
+                                "function": {
+                                  "application": {
+                                    "function": {
+                                      "application": {
+                                        "function": {
+                                          "typeApplication": {
+                                            "body": {
+                                              "typeApplication": {"body": {"variable": "hydra.core.lib.optionals.match"}, "type": {"variable": "hydra.typescript.syntax.TypeExpression"}}},
+                                            "type": {"literal": "string"}}},
+                                        "argument": {"variable": "returnType"}}},
+                                    "argument": {"literal": {"string": ": any"}}}},
+                                "argument": {
+                                  "lambda": {
+                                    "parameter": "rt",
+                                    "domain": {"variable": "hydra.typescript.syntax.TypeExpression"},
+                                    "body": {
+                                      "application": {
+                                        "function": {"application": {"function": {"variable": "hydra.core.lib.strings.concat2"}, "argument": {"literal": {"string": ": "}}}},
+                                        "argument": {
+                                          "application": {"function": {"variable": "hydra.typescript.serde.tsTypeExpressionToString"}, "argument": {"variable": "rt"}}}}}}}}}}},
                         "typeScheme": {"variables": [], "body": {"variable": "hydra.core.ast.Expr"}, "constraints": []}}],
                     "body": {
                       "application": {
@@ -5349,7 +5379,7 @@
                     "function": {
                       "cases": {
                         "typeName": "hydra.typescript.syntax.TypeExpression",
-                        "default": {"literal": {"string": "unknown"}},
+                        "default": {"literal": {"string": "any"}},
                         "cases": [
                           {
                             "name": "identifier",
