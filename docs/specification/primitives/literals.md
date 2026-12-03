@@ -342,6 +342,8 @@ Total.
 
 **[HYDRA-CORE-LIB-LITERALS-FLOAT32-TO-DECIMAL-CONVERTS-EXACTLY-REPRESENTABLE-VALUES] (requirement)** float32ToDecimal returns the exact decimal representation of a binary32 value, for zero and whole-number values.
 
+**[HYDRA-CORE-LIB-LITERALS-FLOAT32-TO-DECIMAL-CONVERTS-TO-MINIMAL-SCALE] (requirement)** float32ToDecimal returns the decimal at minimal scale (no trailing fractional zeros) for every finite value, including exponential-notation magnitudes and subnormals, not only zero and whole numbers.
+
 ## float32ToFloat64
 
 Convert a float32 to a float64.
@@ -381,6 +383,8 @@ float64ToDecimal(x) returns the exact decimal representation of the binary64 val
 Total.
 
 **[HYDRA-CORE-LIB-LITERALS-FLOAT64-TO-DECIMAL-CONVERTS-EXACTLY-REPRESENTABLE-VALUES] (requirement)** float64ToDecimal returns the exact decimal representation of a binary64 value, for zero and whole-number values.
+
+**[HYDRA-CORE-LIB-LITERALS-FLOAT64-TO-DECIMAL-CONVERTS-TO-MINIMAL-SCALE] (requirement)** float64ToDecimal returns the decimal at minimal scale (no trailing fractional zeros) for every finite value, including exponential-notation magnitudes and subnormals, not only zero and whole numbers.
 
 ## float64ToFloat32
 
@@ -496,7 +500,7 @@ Parse a string as a bigint.
 
 *Since: 0.17.6.*
 
-parseBigint(s) returns Just(x) where x is the bigint parsed from s, or Nothing if s is not a valid bigint literal.
+parseBigint(s) returns given(x) where x is the bigint parsed from s, or none if s is not a valid bigint literal.
 
 Accepted syntax follows the Haskell Show/Read convention: an optional leading minus sign followed by a sequence of decimal digits. Whitespace is not stripped; leading or trailing whitespace causes parse failure.
 
@@ -522,7 +526,7 @@ Parse a string as a boolean.
 
 *Since: 0.17.6.*
 
-parseBoolean(s) returns Just(true) for "true", Just(false) for "false", and Nothing for any other input (including "True"/"False" with capital initial letter on some hosts; behavior on capitalized forms is host-defined and should not be relied upon).
+parseBoolean(s) returns given(true) for "true", given(false) for "false", and none for any other input (including "True"/"False" with capital initial letter on some hosts; behavior on capitalized forms is host-defined and should not be relied upon).
 
 Total.
 
@@ -546,7 +550,7 @@ Parse a string as a decimal.
 
 *Since: 0.17.6.*
 
-parseDecimal(s) returns Just(x) where x is the decimal parsed from s, or Nothing on parse failure.
+parseDecimal(s) returns given(x) where x is the decimal parsed from s, or none on parse failure.
 
 Accepted syntax is the standard decimal literal: an optional sign, an integer part, an optional fractional part, and an optional exponent (e.g. -1.5, 2e10, 0.0).
 
@@ -572,7 +576,7 @@ Parse a string as a float32.
 
 *Since: 0.17.6.*
 
-parseFloat32(s) returns Just(x) where x is the IEEE 754 binary32 value closest to the number parsed from s under roundTiesToEven, or Nothing on parse failure.
+parseFloat32(s) returns given(x) where x is the IEEE 754 binary32 value closest to the number parsed from s under roundTiesToEven, or none on parse failure.
 
 Accepted special-value literals ("NaN", "Infinity", "-Infinity", etc.) and their capitalization are host-defined.
 
@@ -598,7 +602,7 @@ Parse a string as a float64.
 
 *Since: 0.17.6.*
 
-parseFloat64(s) returns Just(x) where x is the IEEE 754 binary64 value closest to the number parsed from s under roundTiesToEven, or Nothing on parse failure.
+parseFloat64(s) returns given(x) where x is the IEEE 754 binary64 value closest to the number parsed from s under roundTiesToEven, or none on parse failure.
 
 Accepted special-value literals ("NaN", "Infinity", "-Infinity", etc.) and their capitalization are host-defined.
 
@@ -624,7 +628,7 @@ Parse a string as an int16.
 
 *Since: 0.17.6.*
 
-parseInt16(s) returns Just(x) where x is the int16 parsed from s, or Nothing if s is not a valid integer literal or the parsed value is outside [-2^15, 2^15-1].
+parseInt16(s) returns given(x) where x is the int16 parsed from s, or none if s is not a valid integer literal or the parsed value is outside [-2^15, 2^15-1].
 
 Total.
 
@@ -648,7 +652,7 @@ Parse a string as an int32.
 
 *Since: 0.17.6.*
 
-parseInt32(s) returns Just(x) where x is the int32 parsed from s, or Nothing if s is not a valid integer literal or the parsed value is outside [-2^31, 2^31-1].
+parseInt32(s) returns given(x) where x is the int32 parsed from s, or none if s is not a valid integer literal or the parsed value is outside [-2^31, 2^31-1].
 
 Total.
 
@@ -672,7 +676,7 @@ Parse a string as an int64.
 
 *Since: 0.17.6.*
 
-parseInt64(s) returns Just(x) where x is the int64 parsed from s, or Nothing if s is not a valid integer literal or the parsed value is outside [-2^63, 2^63-1].
+parseInt64(s) returns given(x) where x is the int64 parsed from s, or none if s is not a valid integer literal or the parsed value is outside [-2^63, 2^63-1].
 
 Total.
 
@@ -696,7 +700,7 @@ Parse a string as an int8.
 
 *Since: 0.17.6.*
 
-parseInt8(s) returns Just(x) where x is the int8 parsed from s, or Nothing if s is not a valid integer literal or the parsed value is outside [-128, 127].
+parseInt8(s) returns given(x) where x is the int8 parsed from s, or none if s is not a valid integer literal or the parsed value is outside [-128, 127].
 
 Total.
 
@@ -708,7 +712,7 @@ Renamed from hydra.lib.literals.readInt8.
 
 ## parseString
 
-Parse a string-literal token to a plain string (Just) or Nothing on parse failure.
+Parse a string-literal token to a plain string (given) or none on parse failure.
 
 `parseString(s: string) → optional<string>`
 
@@ -720,7 +724,7 @@ Parse a string-literal token to a plain string (Just) or Nothing on parse failur
 
 *Since: 0.17.6.*
 
-parseString(s) parses s as a Haskell-syntax string literal token: an opening double-quote, escaped characters per the Haskell lexical grammar (backslash escapes for special characters and Unicode code points), and a closing double-quote. Returns Just of the decoded payload on success or Nothing on malformed input.
+parseString(s) parses s as a Haskell-syntax string literal token: an opening double-quote, escaped characters per the Haskell lexical grammar (backslash escapes for special characters and Unicode code points), and a closing double-quote. Returns given of the decoded payload on success or none on malformed input.
 
 Total. The inverse of printString.
 
@@ -744,7 +748,7 @@ Parse a string as a uint16.
 
 *Since: 0.17.6.*
 
-parseUint16(s) returns Just(x) where x is the uint16 parsed from s, or Nothing if s is not a valid non-negative integer literal or the parsed value is outside [0, 2^16-1].
+parseUint16(s) returns given(x) where x is the uint16 parsed from s, or none if s is not a valid non-negative integer literal or the parsed value is outside [0, 2^16-1].
 
 Total.
 
@@ -768,7 +772,7 @@ Parse a string as a uint32.
 
 *Since: 0.17.6.*
 
-parseUint32(s) returns Just(x) where x is the uint32 parsed from s, or Nothing if s is not a valid non-negative integer literal or the parsed value is outside [0, 2^32-1].
+parseUint32(s) returns given(x) where x is the uint32 parsed from s, or none if s is not a valid non-negative integer literal or the parsed value is outside [0, 2^32-1].
 
 Total.
 
@@ -794,7 +798,7 @@ Parse a string as a uint64.
 
 *Since: 0.17.6.*
 
-parseUint64(s) returns Just(x) where x is the uint64 parsed from s, or Nothing if s is not a valid non-negative integer literal or the parsed value is outside [0, 2^64-1].
+parseUint64(s) returns given(x) where x is the uint64 parsed from s, or none if s is not a valid non-negative integer literal or the parsed value is outside [0, 2^64-1].
 
 Total.
 
@@ -820,7 +824,7 @@ Parse a string as a uint8.
 
 *Since: 0.17.6.*
 
-parseUint8(s) returns Just(x) where x is the uint8 parsed from s, or Nothing if s is not a valid non-negative integer literal or the parsed value is outside [0, 255].
+parseUint8(s) returns given(x) where x is the uint8 parsed from s, or none if s is not a valid non-negative integer literal or the parsed value is outside [0, 255].
 
 Total.
 

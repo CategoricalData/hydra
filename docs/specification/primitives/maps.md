@@ -24,7 +24,7 @@ Alter a value at a key using a function which sees the optional current value.
 
 *Since: 0.15.*
 
-alter(f, k, m) applies f to Just(v) when m contains key k with value v, or to Nothing when k is absent. If f returns Just(v'), the binding (k, v') is set in the result; if f returns Nothing, k is removed from the result.
+alter(f, k, m) applies f to given(v) when m contains key k with value v, or to none when k is absent. If f returns given(v'), the binding (k, v') is set in the result; if f returns none, k is removed from the result.
 
 A single primitive that subsumes insert, delete, and adjust.
 
@@ -353,7 +353,7 @@ Total. Corresponds to Haskell's Data.Map.keys :: Map k v -> [k].
 
 ## lookup
 
-Look up a value in a map by key, returning Nothing if absent.
+Look up a value in a map by key, returning none if absent.
 
 `∀k, v.(ordering k) ⇒ lookup(k: k, m: map<k, v>) → optional<v>`
 
@@ -366,7 +366,7 @@ Look up a value in a map by key, returning Nothing if absent.
 
 *Since: 0.15.*
 
-lookup(k, m) returns Just(v) where v is the value bound to k in m, or Nothing if k is not present.
+lookup(k, m) returns given(v) where v is the value bound to k in m, or none if k is not present.
 
 Requires an 'ordering' constraint on the key type.
 

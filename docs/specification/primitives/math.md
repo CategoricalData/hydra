@@ -319,7 +319,7 @@ Corresponds to the IEEE 754 ੹.2 cosh operation and to Haskell's cosh :: Double
 
 ## div
 
-Integral division, or Nothing if dividing by zero.
+Integral division, or none if dividing by zero.
 
 `∀x.(integral x) ⇒ div(x: x, y: x) → optional<x>`
 
@@ -332,9 +332,9 @@ Integral division, or Nothing if dividing by zero.
 
 *Since: 0.17.6.*
 
-Constraint-polymorphic total integer division over any type with an 'integral' instance: div(x, y) returns Just(x divided by y, rounded toward negative infinity) when y is non-zero, and Nothing when y = 0.
+Constraint-polymorphic total integer division over any type with an 'integral' instance: div(x, y) returns given(x divided by y, rounded toward negative infinity) when y is non-zero, and none when y = 0.
 
-The division rounds toward negative infinity (floor), so for example div(-7, 2) = Just(-4).
+The division rounds toward negative infinity (floor), so for example div(-7, 2) = given(-4).
 
 For fixed-width signed integers, the boundary case div(minBound, -1) wraps to minBound (the two's-complement overflow), since the mathematical result is not representable at that width.
 
@@ -510,7 +510,7 @@ Corresponds to Haskell's logBase :: Double -> Double -> Double.
 
 ## mod
 
-Integral modulus, or Nothing if dividing by zero.
+Integral modulus, or none if dividing by zero.
 
 `∀x.(integral x) ⇒ mod(x: x, y: x) → optional<x>`
 
@@ -523,9 +523,9 @@ Integral modulus, or Nothing if dividing by zero.
 
 *Since: 0.17.6.*
 
-Constraint-polymorphic total integer modulus over any type with an 'integral' instance: mod(x, y) returns Just(x mod y) when y is non-zero, and Nothing when y = 0.
+Constraint-polymorphic total integer modulus over any type with an 'integral' instance: mod(x, y) returns given(x mod y) when y is non-zero, and none when y = 0.
 
-The result satisfies the identity x = (div(x, y) result) * y + (mod(x, y) result), so the sign of the result matches the sign of y (Knuth-style floor division). For example mod(-7, 2) = Just(1).
+The result satisfies the identity x = (div(x, y) result) * y + (mod(x, y) result), so the sign of the result matches the sign of y (Knuth-style floor division). For example mod(-7, 2) = given(1).
 
 Requires an 'integral' type-class constraint on the argument type.
 
@@ -723,7 +723,7 @@ Does not directly correspond to Haskell's enumFromTo :: Int32 -> Int32 -> [Int32
 
 ## rem
 
-Integral remainder, or Nothing if dividing by zero.
+Integral remainder, or none if dividing by zero.
 
 `∀x.(integral x) ⇒ rem(x: x, y: x) → optional<x>`
 
@@ -736,9 +736,9 @@ Integral remainder, or Nothing if dividing by zero.
 
 *Since: 0.17.6.*
 
-Constraint-polymorphic total integer remainder over any type with an 'integral' instance: rem(x, y) returns Just(x rem y) when y is non-zero, and Nothing when y = 0.
+Constraint-polymorphic total integer remainder over any type with an 'integral' instance: rem(x, y) returns given(x rem y) when y is non-zero, and none when y = 0.
 
-The result satisfies x = (truncate(x / y)) * y + (rem(x, y) result), so the sign of the result matches the sign of x (truncated division, C-style remainder). For example rem(-7, 2) = Just(-1).
+The result satisfies x = (truncate(x / y)) * y + (rem(x, y) result), so the sign of the result matches the sign of x (truncated division, C-style remainder). For example rem(-7, 2) = given(-1).
 
 For fixed-width signed integers, the boundary case rem(minBound, -1) is 0 (no overflow, since the quotient overflow is absorbed by div, not rem).
 

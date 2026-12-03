@@ -23,7 +23,7 @@ Find the first regex match within a string, returning the matched substring if a
 
 *Since: 0.15.*
 
-find(pat, s) returns Just(t) where t is the leftmost-longest substring of s matching pat, or Nothing if pat does not match anywhere in s.
+find(pat, s) returns given(t) where t is the leftmost-longest substring of s matching pat, or none if pat does not match anywhere in s.
 
 Pattern syntax and semantics are Hydra-defined and translingual; see docs/specification/regex.md.
 

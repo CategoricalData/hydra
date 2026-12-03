@@ -8,7 +8,7 @@ The general split/join pair (splitOn and join) is the primary line-and-token mac
 
 ## charAt
 
-Get the Unicode code point of the character at a specific index, returning Nothing if out of bounds.
+Get the Unicode code point of the character at a specific index, returning none if out of bounds.
 
 `charAt(i: int32, s: string) → optional<int32>`
 
@@ -21,7 +21,7 @@ Get the Unicode code point of the character at a specific index, returning Nothi
 
 *Since: 0.17.6.*
 
-charAt(i, s) returns Just(c) where c is the Unicode code point at position i in s, or Nothing if i is negative or i >= length(s).
+charAt(i, s) returns given(c) where c is the Unicode code point at position i in s, or none if i is negative or i >= length(s).
 
 Total.
 

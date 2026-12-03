@@ -96,7 +96,7 @@ foldList(f, acc, xs) folds f over xs from the left, iterating while each applica
 
 foldList(f, acc, xs) is lists.foldl(\m y -> bind(m, \x -> f(x, y)), given(acc), xs); this defining equation is the specification, and the default implementation.
 
-Total. Corresponds to a short-circuiting foldM specialised to Maybe.
+Total. Corresponds to a short-circuiting foldM specialised to optional.
 
 ## given
 
