@@ -9,7 +9,10 @@
 #         exit); without it the package.json flag decides.
 # --dsl   the OTHER direction of the dual-edit check: temporarily removes the "textualSources" fields so Phase 1
 #         regenerates from the Haskell DSL modules, and diffs that against the committed dist/json (which came from
-#         the .hydra sources). A difference means the DSL copy has drifted from its .hydra file.
+#         the .hydra sources). A difference means the DSL copy has drifted from its .hydra file. Code that exists
+#         only in .hydra (no DSL twin; new kernel code is .hydra-only) is NOT a difference: it is listed as
+#         "hydra-only: N definitions" and ignored, while a definition both sides share but differ on, or one that
+#         only the DSL defines, still fails (see bin/compare-dist-json-dsl.py; test: bin/test-compare-dist-json-dsl.sh).
 #
 # Writes ONLY under the scratch root (digests and per-package caches live under the dist root); this script checks
 # that nothing under dist/ or heads/haskell/.stack-work was modified outside it.
@@ -124,8 +127,12 @@ fi
 
 echo "verify-hydra-sources: comparing hydra-kernel JSON ..."
 RC=0
-if diff -r -q "$ROOT/dist/json/hydra-kernel/src/main/json" "$SCRATCH/json/hydra-kernel/src/main/json"; then
-  echo "verify-hydra-sources: main modules OK (byte-identical to dist/json)"
+# --dsl compares structurally so .hydra-only definitions are tolerated; --flip/default stay byte-identical.
+same_tree() {
+  if [ "$DSL" = 1 ]; then python3 "$ROOT/bin/compare-dist-json-dsl.py" "$1" "$2"; else diff -r -q "$1" "$2"; fi
+}
+if same_tree "$ROOT/dist/json/hydra-kernel/src/main/json" "$SCRATCH/json/hydra-kernel/src/main/json"; then
+  if [ "$DSL" = 1 ]; then echo "verify-hydra-sources: main modules OK (no drift from the DSL twins)"; else echo "verify-hydra-sources: main modules OK (byte-identical to dist/json)"; fi
 else
   echo "verify-hydra-sources: FAILED: main modules differ (see above)" >&2
   report_diffs "$ROOT/dist/json/hydra-kernel/src/main/json" "$SCRATCH/json/hydra-kernel/src/main/json"
@@ -140,14 +147,15 @@ if [ -n "$STRAY" ]; then
   echo "$STRAY" >&2
   exit 3
 fi
-if diff -r -q "$ROOT/dist/json/hydra-kernel/src/test/json" "$SCRATCH/json/hydra-kernel/src/test/json"; then
-  echo "verify-hydra-sources: test modules OK (byte-identical to dist/json)"
+if same_tree "$ROOT/dist/json/hydra-kernel/src/test/json" "$SCRATCH/json/hydra-kernel/src/test/json"; then
+  if [ "$DSL" = 1 ]; then echo "verify-hydra-sources: test modules OK (no drift from the DSL twins)"; else echo "verify-hydra-sources: test modules OK (byte-identical to dist/json)"; fi
 else
   echo "verify-hydra-sources: FAILED: test modules differ (see above)" >&2
   report_diffs "$ROOT/dist/json/hydra-kernel/src/test/json" "$SCRATCH/json/hydra-kernel/src/test/json"
   RC=1
 fi
 if [ "$RC" = 0 ]; then
-  echo "verify-hydra-sources: OK (the .hydra-sourced regeneration of main and test modules is byte-identical to dist/json)"
+  if [ "$DSL" = 1 ]; then echo "verify-hydra-sources: OK (the DSL regeneration agrees with dist/json; .hydra-only code is listed above, not an error)"
+  else echo "verify-hydra-sources: OK (the .hydra-sourced regeneration of main and test modules is byte-identical to dist/json)"; fi
 fi
 exit $RC

@@ -4,5 +4,9 @@
   "description": "Hydra programming language kernel",
   "sourceLanguage": "haskell",
   "dependencies": [],
-  "textualSources": "all"
+  "textualSources": "all",
+  "hydraAuthored": [
+    "hydra.core.query",
+    "hydra.core.test.query"
+  ]
 }

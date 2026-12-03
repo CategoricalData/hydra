@@ -187,6 +187,21 @@ Two tools enforce and support the dual-edit rule, one per direction:
   preservation safe-write guard, #842 card 83, is planned but not yet implemented) — don't run it
   against a file you know carries hand-added comments until that guard lands.
 
+**`.hydra`-only code and the print tool.** New kernel code is written in `.hydra` only, with no DSL twin. Because the
+print tool regenerates each `.hydra` from its DSL, two safeguards (`bin/guard-hydra-print.py`, wrapped around
+`print-hydra-sources.sh` and so `bin/reprint-hydra-sources.sh`) keep it from deleting such code:
+
+- **Refusal.** After the print, a module whose previous `.hydra` defined `term`/`type`/`primitive` names that the DSL
+  lacks is restored, and the tool exits non-zero naming the module and the definitions. Pass `--force` (to either
+  script) to overwrite anyway; the loss is then only a warning. Definitions the DSL adds are fine.
+- **`hydraAuthored`.** A package's `package.json` may list module names under `"hydraAuthored"` (next to
+  `"textualSources"`). The print and reprint tools skip those modules entirely (the file is restored untouched).
+  `hydra-kernel` seeds it with `hydra.core.query` and `hydra.core.test.query`.
+
+On the verify side, `bin/verify-hydra-sources.sh --dsl` lists `.hydra`-only definitions as `hydra-only: N definitions`
+instead of failing, while still failing when a shared definition differs or only the DSL defines something
+(`bin/compare-dist-json-dsl.py`). Fixture tests: `bin/test-guard-hydra-print.sh`, `bin/test-compare-dist-json-dsl.sh`.
+
 ## Layers and scripts
 
 The sync infrastructure is layered. Each layer is content-hash gated, so a warm run

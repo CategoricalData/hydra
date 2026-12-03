@@ -12,7 +12,9 @@
 #   3. bin/verify-hydra-sources.sh --dsl: the Haskell DSL twins still agree with dist/json.
 #   4. editors/vscode/tests/refresh-corpus.sh: refresh the VS Code grammar corpus copies and snapshots.
 #
-# Usage: bin/reprint-hydra-sources.sh [--no-verify] [--no-corpus]
+# Usage: bin/reprint-hydra-sources.sh [--no-verify] [--no-corpus] [--force]
+#   --force: let the print overwrite .hydra files that define things their DSL twin lacks (default: refuse; see
+#   bin/guard-hydra-print.py). Modules in package.json "hydraAuthored" are always skipped.
 # Prerequisites: a built host whose printer is the one to reprint with (run bin/sync.sh --hosts haskell
 # --targets haskell first), dist/json current for the branch, and npx (for step 4).
 # Afterwards, commit the .hydra and corpus changes as their own commit, separate from source changes.
@@ -27,10 +29,12 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 VERIFY=1
 CORPUS=1
+FORCE=()
 for arg in "$@"; do
   case "$arg" in
     --no-verify) VERIFY=0 ;;
     --no-corpus) CORPUS=0 ;;
+    --force) FORCE=(--force) ;;
     -h|--help) sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "reprint-hydra-sources: unknown argument: $arg" >&2; exit 2 ;;
   esac
@@ -45,7 +49,7 @@ if [ -n "$HAND_COMMENTS" ]; then
 fi
 
 echo "=== 1/4: reprinting .hydra sources from the DSL ==="
-"$ROOT/heads/haskell/bin/print-hydra-sources.sh"
+"$ROOT/heads/haskell/bin/print-hydra-sources.sh" "${FORCE[@]}"
 
 if [ "$VERIFY" = 1 ]; then
   echo "=== 2/4: verify-hydra-sources --flip (.hydra -> dist/json identity) ==="

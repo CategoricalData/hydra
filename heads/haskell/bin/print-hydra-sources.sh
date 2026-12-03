@@ -16,6 +16,12 @@
 #                                                        already be in the textual-sources scope
 # Exits non-zero if any selected module fails to round-trip, or a named module is out of scope.
 #
+# Safety (bin/guard-hydra-print.py): new kernel code is authored in .hydra only, and this tool regenerates each
+# .hydra from its DSL twin, so it would silently delete .hydra-only definitions. After the print, any module whose
+# old .hydra defined (term|type|primitive) names the DSL lacks is restored and reported (non-zero exit), unless
+# --force is given (keeps the printed file, warns). Modules listed in a package.json "hydraAuthored" array are
+# skipped entirely (restored untouched). --force is consumed here and not passed to the executable.
+#
 # Does not yet respect the comment safe-write rule (#842 card 83): once hand-added '#' comments
 # exist in a .hydra file, overwriting it here would silently drop them. That guard is planned but
 # not yet implemented -- for now, do not run this against a file you know carries hand-added
@@ -31,10 +37,44 @@ fi
 set -e
 
 cd "$(dirname "$0")/.."
+ROOT="$(cd ../.. && pwd)"
+GUARD="$ROOT/bin/guard-hydra-print.py"
+
+FORCE=()
+ARGS=()
+for a in "$@"; do
+  if [ "$a" = "--force" ]; then FORCE=(--force); else ARGS+=("$a"); fi
+done
+
+SNAP="$(mktemp -d "${TMPDIR:-/tmp}/print-hydra-snapshot.XXXXXX")"
+GUARDED=0
+# A print that is interrupted or crashes midway must never leave a .hydra-authored or definition-losing file
+# truncated: unless the normal post-print check already ran, run it on the way out, WITHOUT --force (an aborted
+# run is never a deliberate overwrite). INT/TERM are trapped explicitly so the EXIT trap also covers them.
+cleanup() {
+  local rc=$?
+  trap - EXIT
+  if [ "$GUARDED" = 0 ]; then
+    echo "print-hydra-sources: aborted before the post-print check; restoring guarded files" >&2
+    python3 "$GUARD" check "$ROOT/packages" "$SNAP" >&2 || true
+  fi
+  rm -rf "$SNAP"
+  exit $rc
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+python3 "$GUARD" snapshot "$ROOT/packages" "$SNAP"
 
 echo "Building print-hydra-sources executable..."
 stack build hydra:print-hydra-sources
 
 echo ""
 echo "Running print-hydra-sources..."
-stack exec print-hydra-sources -- "$@"
+RC=0
+stack exec print-hydra-sources -- "${ARGS[@]}" || RC=$?
+
+# Restore hydraAuthored modules and refuse (restore) modules that would lose .hydra-only definitions.
+GUARDED=1
+python3 "$GUARD" check "$ROOT/packages" "$SNAP" "${FORCE[@]}" || RC=$?
+exit $RC
