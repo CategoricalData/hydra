@@ -817,7 +817,7 @@
                                     {"literal": {"string": ": "}},
                                     {"variable": "msg"}]}}}}}}}}}}},
             "annotation": {
-              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Show a term unification error as a string"}}}]}}}}},
+              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Print a term unification error as a string"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.errors.typeArityMismatchError",
