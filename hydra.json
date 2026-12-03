@@ -2,7 +2,8 @@
   "currentVersion": "0.18.2",
   "hostVersion": "0.18.1",
   "hostOverrides": {
-    "java": "local"
+    "java": "local",
+    "python": "local"
   },
   "generators": {
     "default": "java",

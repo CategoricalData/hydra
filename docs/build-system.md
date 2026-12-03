@@ -1213,12 +1213,20 @@ that already contains the import. A patch that survives a subsequent regeneratio
 the coder still lacks the fix; one that gets cleanly overwritten (as verified during #703's own landing) is
 the correct, expected outcome.
 
+`heads/java/bin/patch-parameter-shape.sh` is a second patch of the same kind, for #857's change to
+`hydra.core.typing.Parameter` (an optional `name`) and `Parameter`/`Result` (new `annotations` fields).
+The published coder emits primitive signatures in the old shape. The patch wraps each bare parameter name
+in `Just` and adds `annotations = Nothing` where a record lacks it, across every seeded package.
+It goes away once a published host carries the new shape (0.18.2).
+So does its companion shim, `hostOverrides["python"] = "local"` in `hydra.json`: the published 0.18.1 `hydra-python`
+cannot encode an optional `Parameter.name`, so the Phase 1.5 native coder heal runs on the local Python host.
+
 **Sequencing, seed to fully-native:**
 
 1. `heads/java/bin/seed-dist-haskell.sh` — Java-host, schema-walking seed of all 16 `dist/haskell/<pkg>/`
    trees from tracked `dist/json/`, published Java host only, no local build required.
-2. `heads/java/bin/patch-void-import.sh` — the one known bootstrap patch (see above); a no-op once
-   unneeded.
+2. `heads/java/bin/patch-void-import.sh` and `heads/java/bin/patch-parameter-shape.sh` — the known bootstrap
+   patches (see above); each is a no-op once unneeded.
 3. `heads/haskell/bin/overlay-kernel-runtime.sh` — restores hand-written overlay source (including the
    `Hydra.Core.Test.{TestEnv,DefaultImplGraph}` test bridge files) that step 1's `--prune-stale` removed, since
    those files are copied, not generated. **Must run after step 1**, not before.

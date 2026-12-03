@@ -504,6 +504,7 @@ if [ -n "$HASKELL_SEED_STALE" ]; then
     "$HYDRA_ROOT/heads/java/bin/seed-dist-haskell.sh" --repo-root "$HYDRA_ROOT" \
         --packages "$(printf '%s\n' "$HASKELL_SEED_STALE" | cut -f1 | paste -sd, -)"
     "$HYDRA_ROOT/heads/java/bin/patch-void-import.sh" --repo-root "$HYDRA_ROOT"
+    "$HYDRA_ROOT/heads/java/bin/patch-parameter-shape.sh" --repo-root "$HYDRA_ROOT"
     echo ""
 fi
 

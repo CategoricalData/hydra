@@ -582,6 +582,10 @@ jobs:
       # own header. Idempotent; a no-op once a local host regenerates this file.
       - name: Apply Void-import bootstrap patch
         run: heads/java/bin/patch-void-import.sh
+      # #857: bootstrap patch for the Parameter/Result shape change; see the script's own header.
+      # Idempotent; a no-op once the published host carries the new shape. TODO(#857): drop after 0.18.2.
+      - name: Apply Parameter-shape bootstrap patch
+        run: heads/java/bin/patch-parameter-shape.sh
       # Post-#418 the overlay/haskell/hydra-kernel runtime files are untracked,
       # so a fresh checkout alone can't build the Haskell project (GHC fails
       # with "Could not find module 'Hydra.Overlay.Haskell.Lib.*'"). git
@@ -716,6 +720,10 @@ jobs:
       # own header. Idempotent; a no-op once a local host regenerates this file.
       - name: Apply Void-import bootstrap patch
         run: heads/java/bin/patch-void-import.sh
+      # #857: bootstrap patch for the Parameter/Result shape change; see the script's own header.
+      # Idempotent; a no-op once the published host carries the new shape. TODO(#857): drop after 0.18.2.
+      - name: Apply Parameter-shape bootstrap patch
+        run: heads/java/bin/patch-parameter-shape.sh
       - name: Verify all 16 package trees were seeded
         run: |
           FAIL=0
