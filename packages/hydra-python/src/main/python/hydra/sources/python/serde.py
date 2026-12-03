@@ -1721,11 +1721,61 @@ def _string_to_expr():
                     ]))),
                 ),
                 field("tripleDouble",
-                    constant(_no_sep(list_([
-                        hydra.core.dsl.serialization.cst(Strings.concat2(var("prefix"), string('"""'))),
-                        hydra.core.dsl.serialization.cst(var("content")),
-                        hydra.core.dsl.serialization.cst(string('"""')),
-                    ]))),
+                    constant(lets(
+                        [
+                            field("split",
+                                lambdas(
+                                    ["old", "str"],
+                                    Strings.split_on(var("old"), var("str")),
+                                ),
+                            ),
+                            field("endsWith",
+                                lambdas(
+                                    ["suffix", "str"],
+                                    Optionals.match(Lists.last(var("split")(var("suffix"), var("str"))), false(),
+                                        lam("x", Equality.equal(var("x"), string("")))),
+                                ),
+                            ),
+                            # A raw triple-double-quoted string cannot represent """, nor end with " or a backslash
+                            field("unsafe",
+                                Logic.and_(
+                                    Logic.not_(Strings.is_empty(var("content"))),
+                                    Logic.or_(
+                                        Logic.or_(
+                                            Logic.not_(Equality.equal(Lists.length(var("split")(string('"""'), var("content"))), int32(1))),
+                                            var("endsWith")(string('"'), var("content")),
+                                        ),
+                                        var("endsWith")(string("\\"), var("content")),
+                                    ),
+                                ),
+                            ),
+                            # Fall back to a non-raw string, with backslashes and double quotes escaped
+                            field("fallbackPrefix",
+                                Optionals.match(_proj("String", "prefix", "s"), string(""),
+                                    lam("p", match(
+                                        _ty("StringPrefix"), var("p"), None_(),
+                                        [
+                                            field("raw", constant(string(""))),
+                                            field("bytes", constant(string("b"))),
+                                            field("rawBytes", constant(string("b"))),
+                                            field("unicode", constant(string("u"))),
+                                        ],
+                                    ))),
+                            ),
+                            field("escaped",
+                                Strings.join(string('\\"'),
+                                    Strings.split_on(string('"'),
+                                        Strings.join(string("\\\\"), Strings.split_on(string("\\"), var("content"))))),
+                            ),
+                            field("openPrefix", Logic.if_else(var("unsafe"), var("fallbackPrefix"), var("prefix"))),
+                            field("body", Logic.if_else(var("unsafe"), var("escaped"), var("content"))),
+                        ],
+                        _no_sep(list_([
+                            hydra.core.dsl.serialization.cst(Strings.concat2(var("openPrefix"), string('"""'))),
+                            hydra.core.dsl.serialization.cst(var("body")),
+                            hydra.core.dsl.serialization.cst(string('"""')),
+                        ])),
+                    )),
                 ),
             ],
         ),
