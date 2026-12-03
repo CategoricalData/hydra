@@ -666,6 +666,55 @@
 #                   ^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
 #                                       ^^ source.hydra
 >
+>## An error that occurred during term unification
+#^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>type TermUnificationError = record{
+#^^^^ source.hydra keyword.other.definition.hydra
+#    ^ source.hydra
+#     ^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
+#                         ^ source.hydra
+#                          ^ source.hydra keyword.operator.equals.hydra
+#                           ^ source.hydra
+#                            ^^^^^^ source.hydra support.type.hydra
+#                                  ^^ source.hydra
+>
+>  ## The left-hand term in the unification
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  leftTerm: Term,
+#^^ source.hydra
+#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#          ^ source.hydra punctuation.separator.type.hydra
+#           ^ source.hydra
+#            ^^^^ source.hydra entity.name.type.hydra
+#                ^^ source.hydra
+>
+>  ## The right-hand term in the unification
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  rightTerm: Term,
+#^^ source.hydra
+#  ^^^^^^^^^ source.hydra variable.other.member.hydra
+#           ^ source.hydra punctuation.separator.type.hydra
+#            ^ source.hydra
+#             ^^^^ source.hydra entity.name.type.hydra
+#                 ^^ source.hydra
+>
+>  ## A human-readable error message
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  message: string}
+#^^ source.hydra
+#  ^^^^^^^ source.hydra variable.other.member.hydra
+#         ^ source.hydra punctuation.separator.type.hydra
+#          ^ source.hydra
+#           ^^^^^^ source.hydra support.type.hydra
+#                 ^^ source.hydra
+>
 >## A term, type, literal, or related value had a shape other than the one expected
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra

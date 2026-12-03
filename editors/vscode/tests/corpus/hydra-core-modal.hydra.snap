@@ -1,0 +1,718 @@
+>## A model for modally qualified assertions over typed graphs
+#^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>module hydra.core.modal
+#^^^^^^ source.hydra keyword.control.module.hydra
+#      ^ source.hydra
+#       ^^^^^^^^^^^^^^^^ source.hydra entity.name.namespace.hydra
+>
+>import hydra.core.graph
+#^^^^^^ source.hydra keyword.control.import.hydra
+#      ^ source.hydra
+#       ^^^^^^^^^^^^^^^^ source.hydra entity.name.namespace.hydra
+>import hydra.core.model
+#^^^^^^ source.hydra keyword.control.import.hydra
+#      ^ source.hydra
+#       ^^^^^^^^^^^^^^^^ source.hydra entity.name.namespace.hydra
+>
+>## A statement together with a stable identifier and annotations
+#^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>type Assertion = record{
+#^^^^ source.hydra keyword.other.definition.hydra
+#    ^ source.hydra
+#     ^^^^^^^^^ source.hydra entity.name.type.hydra
+#              ^ source.hydra
+#               ^ source.hydra keyword.operator.equals.hydra
+#                ^ source.hydra
+#                 ^^^^^^ source.hydra support.type.hydra
+#                       ^^ source.hydra
+>
+>  ## A stable identifier; other assertions may refer to it (hearsay, warrant, retraction)
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  name: Name,
+#^^ source.hydra
+#  ^^^^ source.hydra variable.other.member.hydra
+#      ^ source.hydra punctuation.separator.type.hydra
+#       ^ source.hydra
+#        ^^^^ source.hydra entity.name.type.hydra
+#            ^^ source.hydra
+>
+>  ## The asserted statement
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  statement: Statement,
+#^^ source.hydra
+#  ^^^^^^^^^ source.hydra variable.other.member.hydra
+#           ^ source.hydra punctuation.separator.type.hydra
+#            ^ source.hydra
+#             ^^^^^^^^^ source.hydra entity.name.type.hydra
+#                      ^^ source.hydra
+>
+>  ## A map term, as in AnnotatedTerm: evidence, mode, basis, capture time, confidence
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  annotation: Term}
+#^^ source.hydra
+#  ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#            ^ source.hydra punctuation.separator.type.hydra
+#             ^ source.hydra
+#              ^^^^ source.hydra entity.name.type.hydra
+#                  ^^ source.hydra
+>
+>## A modal operator applied to a statement. Variables in the body are scoped to the world which the envelope denotes.
+#^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>type Envelope = record{
+#^^^^ source.hydra keyword.other.definition.hydra
+#    ^ source.hydra
+#     ^^^^^^^^ source.hydra entity.name.type.hydra
+#             ^ source.hydra
+#              ^ source.hydra keyword.operator.equals.hydra
+#               ^ source.hydra
+#                ^^^^^^ source.hydra support.type.hydra
+#                      ^^ source.hydra
+>
+>  ## The name of a Modality declared in the mode theory
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  modality: Name,
+#^^ source.hydra
+#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#          ^ source.hydra punctuation.separator.type.hydra
+#           ^ source.hydra
+#            ^^^^ source.hydra entity.name.type.hydra
+#                ^^ source.hydra
+>
+>  ## The index of the modality; required if and only if the modality is indexed
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  index: optional<Term>,
+#^^ source.hydra
+#  ^^^^^ source.hydra variable.other.member.hydra
+#       ^ source.hydra punctuation.separator.type.hydra
+#        ^ source.hydra
+#         ^^^^^^^^ source.hydra support.type.hydra
+#                 ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                  ^^^^ source.hydra entity.name.type.hydra
+#                      ^ source.hydra punctuation.definition.typeargs.end.hydra
+#                       ^^ source.hydra
+>
+>  ## The qualified statement
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  body: Statement}
+#^^ source.hydra
+#  ^^^^ source.hydra variable.other.member.hydra
+#      ^ source.hydra punctuation.separator.type.hydra
+#       ^ source.hydra
+#        ^^^^^^^^^ source.hydra entity.name.type.hydra
+#                 ^^ source.hydra
+>
+>## An equation between two terms of the data fragment, solved by unification rather than tested
+#^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>type Equation = record{
+#^^^^ source.hydra keyword.other.definition.hydra
+#    ^ source.hydra
+#     ^^^^^^^^ source.hydra entity.name.type.hydra
+#             ^ source.hydra
+#              ^ source.hydra keyword.operator.equals.hydra
+#               ^ source.hydra
+#                ^^^^^^ source.hydra support.type.hydra
+#                      ^^ source.hydra
+>
+>  ## The left-hand side of the equation
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  left: Term,
+#^^ source.hydra
+#  ^^^^ source.hydra variable.other.member.hydra
+#      ^ source.hydra punctuation.separator.type.hydra
+#       ^ source.hydra
+#        ^^^^ source.hydra entity.name.type.hydra
+#            ^^ source.hydra
+>
+>  ## The right-hand side of the equation
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  right: Term}
+#^^ source.hydra
+#  ^^^^^ source.hydra variable.other.member.hydra
+#       ^ source.hydra punctuation.separator.type.hydra
+#        ^ source.hydra
+#         ^^^^ source.hydra entity.name.type.hydra
+#             ^^ source.hydra
+>
+>## The projection of a store to a single world: the bound terms at that world, and its unresolved nulls
+#^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>type Fiber = record{
+#^^^^ source.hydra keyword.other.definition.hydra
+#    ^ source.hydra
+#     ^^^^^ source.hydra entity.name.type.hydra
+#          ^ source.hydra
+#           ^ source.hydra keyword.operator.equals.hydra
+#            ^ source.hydra
+#             ^^^^^^ source.hydra support.type.hydra
+#                   ^^ source.hydra
+>
+>  ## The world of the fiber
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  world: World,
+#^^ source.hydra
+#  ^^^^^ source.hydra variable.other.member.hydra
+#       ^ source.hydra punctuation.separator.type.hydra
+#        ^ source.hydra
+#         ^^^^^ source.hydra entity.name.type.hydra
+#              ^^ source.hydra
+>
+>  ## The bound terms at that world
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  graph: Graph,
+#^^ source.hydra
+#  ^^^^^ source.hydra variable.other.member.hydra
+#       ^ source.hydra punctuation.separator.type.hydra
+#        ^ source.hydra
+#         ^^^^^ source.hydra entity.name.type.hydra
+#              ^^ source.hydra
+>
+>  ## The unresolved variables of this fiber; each is an obligation
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  nulls: set<Name>}
+#^^ source.hydra
+#  ^^^^^ source.hydra variable.other.member.hydra
+#       ^ source.hydra punctuation.separator.type.hydra
+#        ^ source.hydra
+#         ^^^ source.hydra support.type.hydra
+#            ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#             ^^^^ source.hydra entity.name.type.hydra
+#                 ^ source.hydra punctuation.definition.typeargs.end.hydra
+#                  ^^ source.hydra
+>
+>## A set of bindings, some of whose free variables are nulls (typed unknowns) rather than references
+#^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>type Fragment = record{
+#^^^^ source.hydra keyword.other.definition.hydra
+#    ^ source.hydra
+#     ^^^^^^^^ source.hydra entity.name.type.hydra
+#             ^ source.hydra
+#              ^ source.hydra keyword.operator.equals.hydra
+#               ^ source.hydra
+#                ^^^^^^ source.hydra support.type.hydra
+#                      ^^ source.hydra
+>
+>  ## The bindings of the fragment, e.g. ford := record(Person){name = "Ford Prefect", birthPlace = v0}
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  bindings: list<Binding>,
+#^^ source.hydra
+#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#          ^ source.hydra punctuation.separator.type.hydra
+#           ^ source.hydra
+#            ^^^^ source.hydra support.type.hydra
+#                ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                 ^^^^^^^ source.hydra entity.name.type.hydra
+#                        ^ source.hydra punctuation.definition.typeargs.end.hydra
+#                         ^^ source.hydra
+>
+>  ## The free variables of the bindings which are unknowns. Globally unique; scoped to the world of the enclosing envelope.
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  nulls: set<Name>}
+#^^ source.hydra
+#  ^^^^^ source.hydra variable.other.member.hydra
+#       ^ source.hydra punctuation.separator.type.hydra
+#        ^ source.hydra
+#         ^^^ source.hydra support.type.hydra
+#            ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#             ^^^^ source.hydra entity.name.type.hydra
+#                 ^ source.hydra punctuation.definition.typeargs.end.hydra
+#                  ^^ source.hydra
+>
+>## A frame condition on the accessibility relation of a modality (the Sahlqvist menu: T, D, 4, B, 5)
+#^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>type FrameCondition = union{
+#^^^^ source.hydra keyword.other.definition.hydra
+#    ^ source.hydra
+#     ^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
+#                   ^ source.hydra
+#                    ^ source.hydra keyword.operator.equals.hydra
+#                     ^ source.hydra
+#                      ^^^^^ source.hydra support.type.hydra
+#                           ^^ source.hydra
+>
+>  ## Reflexive (T)
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  reflexive: unit,
+#^^ source.hydra
+#  ^^^^^^^^^ source.hydra variable.other.member.hydra
+#           ^ source.hydra punctuation.separator.type.hydra
+#            ^ source.hydra
+#             ^^^^ source.hydra support.type.hydra
+#                 ^^ source.hydra
+>
+>  ## Serial (D)
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  serial: unit,
+#^^ source.hydra
+#  ^^^^^^ source.hydra variable.other.member.hydra
+#        ^ source.hydra punctuation.separator.type.hydra
+#         ^ source.hydra
+#          ^^^^ source.hydra support.type.hydra
+#              ^^ source.hydra
+>
+>  ## Transitive (4)
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  transitive: unit,
+#^^ source.hydra
+#  ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#            ^ source.hydra punctuation.separator.type.hydra
+#             ^ source.hydra
+#              ^^^^ source.hydra support.type.hydra
+#                  ^^ source.hydra
+>
+>  ## Symmetric (B)
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  symmetric: unit,
+#^^ source.hydra
+#  ^^^^^^^^^ source.hydra variable.other.member.hydra
+#           ^ source.hydra punctuation.separator.type.hydra
+#            ^ source.hydra
+#             ^^^^ source.hydra support.type.hydra
+#                 ^^ source.hydra
+>
+>  ## Euclidean (5)
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  euclidean: unit}
+#^^ source.hydra
+#  ^^^^^^^^^ source.hydra variable.other.member.hydra
+#           ^ source.hydra punctuation.separator.type.hydra
+#            ^ source.hydra
+#             ^^^^ source.hydra support.type.hydra
+#                 ^^ source.hydra
+>
+>## A modality, declared by an application as data. No frame conditions means K; S4 is {reflexive, transitive}; KD45 is {serial, transitive, euclidean}.
+#^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>type Modality = record{
+#^^^^ source.hydra keyword.other.definition.hydra
+#    ^ source.hydra
+#     ^^^^^^^^ source.hydra entity.name.type.hydra
+#             ^ source.hydra
+#              ^ source.hydra keyword.operator.equals.hydra
+#               ^ source.hydra
+#                ^^^^^^ source.hydra support.type.hydra
+#                      ^^ source.hydra
+>
+>  ## The name by which envelopes and rules refer to the modality, e.g. knows, obligatory, during, at
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  name: Name,
+#^^ source.hydra
+#  ^^^^ source.hydra variable.other.member.hydra
+#      ^ source.hydra punctuation.separator.type.hydra
+#       ^ source.hydra
+#        ^^^^ source.hydra entity.name.type.hydra
+#            ^^ source.hydra
+>
+>  ## The frame conditions of the modality
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  frameConditions: set<FrameCondition>,
+#^^ source.hydra
+#  ^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                 ^ source.hydra punctuation.separator.type.hydra
+#                  ^ source.hydra
+#                   ^^^ source.hydra support.type.hydra
+#                      ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                       ^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
+#                                     ^ source.hydra punctuation.definition.typeargs.end.hydra
+#                                      ^^ source.hydra
+>
+>  ## The index type, if any: an agent for knows, a time type for during, a place type for at
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  index: optional<Type>,
+#^^ source.hydra
+#  ^^^^^ source.hydra variable.other.member.hydra
+#       ^ source.hydra punctuation.separator.type.hydra
+#        ^ source.hydra
+#         ^^^^^^^^ source.hydra support.type.hydra
+#                 ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                  ^^^^ source.hydra entity.name.type.hydra
+#                      ^ source.hydra punctuation.definition.typeargs.end.hydra
+#                       ^^ source.hydra
+>
+>  ## A schema record type realizing the accessibility relation (e.g. PartOf), if it is explicit rather than implicit
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  accessibility: optional<Name>}
+#^^ source.hydra
+#  ^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#               ^ source.hydra punctuation.separator.type.hydra
+#                ^ source.hydra
+#                 ^^^^^^^^ source.hydra support.type.hydra
+#                         ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                          ^^^^ source.hydra entity.name.type.hydra
+#                              ^ source.hydra punctuation.definition.typeargs.end.hydra
+#                               ^^ source.hydra
+>
+>## The logic of an application: its modalities, and the rules relating them
+#^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>type ModeTheory = record{
+#^^^^ source.hydra keyword.other.definition.hydra
+#    ^ source.hydra
+#     ^^^^^^^^^^ source.hydra entity.name.type.hydra
+#               ^ source.hydra
+#                ^ source.hydra keyword.operator.equals.hydra
+#                 ^ source.hydra
+#                  ^^^^^^ source.hydra support.type.hydra
+#                        ^^ source.hydra
+>
+>  ## The declared modalities
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  modalities: list<Modality>,
+#^^ source.hydra
+#  ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#            ^ source.hydra punctuation.separator.type.hydra
+#             ^ source.hydra
+#              ^^^^ source.hydra support.type.hydra
+#                  ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                   ^^^^^^^^ source.hydra entity.name.type.hydra
+#                           ^ source.hydra punctuation.definition.typeargs.end.hydra
+#                            ^^ source.hydra
+>
+>  ## The rules, including bridge rules between modalities
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  rules: list<Rule>}
+#^^ source.hydra
+#  ^^^^^ source.hydra variable.other.member.hydra
+#       ^ source.hydra punctuation.separator.type.hydra
+#        ^ source.hydra
+#         ^^^^ source.hydra support.type.hydra
+#             ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#              ^^^^ source.hydra entity.name.type.hydra
+#                  ^ source.hydra punctuation.definition.typeargs.end.hydra
+#                   ^^ source.hydra
+>
+>## A tuple-generating dependency; with only equations in the consequent, an equality-generating dependency
+#^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>type Rule = record{
+#^^^^ source.hydra keyword.other.definition.hydra
+#    ^ source.hydra
+#     ^^^^ source.hydra entity.name.type.hydra
+#         ^ source.hydra
+#          ^ source.hydra keyword.operator.equals.hydra
+#           ^ source.hydra
+#            ^^^^^^ source.hydra support.type.hydra
+#                  ^^ source.hydra
+>
+>  ## The name of the rule
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  name: Name,
+#^^ source.hydra
+#  ^^^^ source.hydra variable.other.member.hydra
+#      ^ source.hydra punctuation.separator.type.hydra
+#       ^ source.hydra
+#        ^^^^ source.hydra entity.name.type.hydra
+#            ^^ source.hydra
+>
+>  ## The pattern variables; consequent-only variables are existential and become fresh nulls on firing
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  parameters: list<RuleParameter>,
+#^^ source.hydra
+#  ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#            ^ source.hydra punctuation.separator.type.hydra
+#             ^ source.hydra
+#              ^^^^ source.hydra support.type.hydra
+#                  ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                   ^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
+#                                ^ source.hydra punctuation.definition.typeargs.end.hydra
+#                                 ^^ source.hydra
+>
+>  ## The condition under which the rule fires
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  antecedent: Statement,
+#^^ source.hydra
+#  ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#            ^ source.hydra punctuation.separator.type.hydra
+#             ^ source.hydra
+#              ^^^^^^^^^ source.hydra entity.name.type.hydra
+#                       ^^ source.hydra
+>
+>  ## The statement produced; equations only for an EGD, a different envelope for a bridge rule
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  consequent: Statement,
+#^^ source.hydra
+#  ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#            ^ source.hydra punctuation.separator.type.hydra
+#             ^ source.hydra
+#              ^^^^^^^^^ source.hydra entity.name.type.hydra
+#                       ^^ source.hydra
+>
+>  ## Whether the rule is defeasible, i.e. its consequence is stored as a claim rather than applied unconditionally
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  defeasible: boolean}
+#^^ source.hydra
+#  ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#            ^ source.hydra punctuation.separator.type.hydra
+#             ^ source.hydra
+#              ^^^^^^^ source.hydra support.type.hydra
+#                     ^^ source.hydra
+>
+>## A typed pattern variable of a rule
+#^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>type RuleParameter = record{
+#^^^^ source.hydra keyword.other.definition.hydra
+#    ^ source.hydra
+#     ^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
+#                  ^ source.hydra
+#                   ^ source.hydra keyword.operator.equals.hydra
+#                    ^ source.hydra
+#                     ^^^^^^ source.hydra support.type.hydra
+#                           ^^ source.hydra
+>
+>  ## The name of the variable
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  name: Name,
+#^^ source.hydra
+#  ^^^^ source.hydra variable.other.member.hydra
+#      ^ source.hydra punctuation.separator.type.hydra
+#       ^ source.hydra
+#        ^^^^ source.hydra entity.name.type.hydra
+#            ^^ source.hydra
+>
+>  ## The type of the variable; a parameter of type Statement is schematic
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  type: Type}
+#^^ source.hydra
+#  ^^^^ source.hydra variable.other.member.hydra
+#      ^ source.hydra punctuation.separator.type.hydra
+#       ^ source.hydra
+#        ^^^^ source.hydra entity.name.type.hydra
+#            ^^ source.hydra
+>
+>## A statement in the object-level logic. Terms are restricted to the data fragment of Term.
+#^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>type Statement = union{
+#^^^^ source.hydra keyword.other.definition.hydra
+#    ^ source.hydra
+#     ^^^^^^^^^ source.hydra entity.name.type.hydra
+#              ^ source.hydra
+#               ^ source.hydra keyword.operator.equals.hydra
+#                ^ source.hydra
+#                 ^^^^^ source.hydra support.type.hydra
+#                      ^^ source.hydra
+>
+>  ## A partial or complete set of bindings
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  fragment: Fragment,
+#^^ source.hydra
+#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#          ^ source.hydra punctuation.separator.type.hydra
+#           ^ source.hydra
+#            ^^^^^^^^ source.hydra entity.name.type.hydra
+#                    ^^ source.hydra
+>
+>  ## All of the statements hold
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  conjunction: list<Statement>,
+#^^ source.hydra
+#  ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#             ^ source.hydra punctuation.separator.type.hydra
+#              ^ source.hydra
+#               ^^^^ source.hydra support.type.hydra
+#                   ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                    ^^^^^^^^^ source.hydra entity.name.type.hydra
+#                             ^ source.hydra punctuation.definition.typeargs.end.hydra
+#                              ^^ source.hydra
+>
+>  ## Store policy: opaque unless a rule case-splits on it
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  disjunction: list<Statement>,
+#^^ source.hydra
+#  ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#             ^ source.hydra punctuation.separator.type.hydra
+#              ^ source.hydra
+#               ^^^^ source.hydra support.type.hydra
+#                   ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                    ^^^^^^^^^ source.hydra entity.name.type.hydra
+#                             ^ source.hydra punctuation.definition.typeargs.end.hydra
+#                              ^^ source.hydra
+>
+>  ## Store policy: admitted only under a modality
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  negation: Statement,
+#^^ source.hydra
+#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#          ^ source.hydra punctuation.separator.type.hydra
+#           ^ source.hydra
+#            ^^^^^^^^^ source.hydra entity.name.type.hydra
+#                     ^^ source.hydra
+>
+>  ## An equation, solved by unification
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  equation: Equation,
+#^^ source.hydra
+#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#          ^ source.hydra punctuation.separator.type.hydra
+#           ^ source.hydra
+#            ^^^^^^^^ source.hydra entity.name.type.hydra
+#                    ^^ source.hydra
+>
+>  ## A modally qualified statement
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  modal: Envelope}
+#^^ source.hydra
+#  ^^^^^ source.hydra variable.other.member.hydra
+#       ^ source.hydra punctuation.separator.type.hydra
+#        ^ source.hydra
+#         ^^^^^^^^ source.hydra entity.name.type.hydra
+#                 ^^ source.hydra
+>
+>## A set of assertions over one shared schema, with the application's mode theory
+#^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>type Store = record{
+#^^^^ source.hydra keyword.other.definition.hydra
+#    ^ source.hydra
+#     ^^^^^ source.hydra entity.name.type.hydra
+#          ^ source.hydra
+#           ^ source.hydra keyword.operator.equals.hydra
+#            ^ source.hydra
+#             ^^^^^^ source.hydra support.type.hydra
+#                   ^^ source.hydra
+>
+>  ## The schema, shared by every world
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  schema: map<Name, TypeScheme>,
+#^^ source.hydra
+#  ^^^^^^ source.hydra variable.other.member.hydra
+#        ^ source.hydra punctuation.separator.type.hydra
+#         ^ source.hydra
+#          ^^^ source.hydra support.type.hydra
+#             ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#              ^^^^ source.hydra entity.name.type.hydra
+#                  ^ source.hydra punctuation.separator.type.hydra
+#                   ^ source.hydra
+#                    ^^^^^^^^^^ source.hydra entity.name.type.hydra
+#                              ^ source.hydra punctuation.definition.typeargs.end.hydra
+#                               ^^ source.hydra
+>
+>  ## The modalities and rules of the application
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  modeTheory: ModeTheory,
+#^^ source.hydra
+#  ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#            ^ source.hydra punctuation.separator.type.hydra
+#             ^ source.hydra
+#              ^^^^^^^^^^ source.hydra entity.name.type.hydra
+#                        ^^ source.hydra
+>
+>  ## The assertions
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  assertions: list<Assertion>}
+#^^ source.hydra
+#  ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#            ^ source.hydra punctuation.separator.type.hydra
+#             ^ source.hydra
+#              ^^^^ source.hydra support.type.hydra
+#                  ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                   ^^^^^^^^^ source.hydra entity.name.type.hydra
+#                            ^ source.hydra punctuation.definition.typeargs.end.hydra
+#                             ^^ source.hydra
+>
+>## A world: an assignment of terms to modality names, e.g. {knows = alice, during = 1946}. The ground world is the empty map.
+#^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>type World = wrap(map<Name, Term>)
+#^^^^ source.hydra keyword.other.definition.hydra
+#    ^ source.hydra
+#     ^^^^^ source.hydra entity.name.type.hydra
+#          ^ source.hydra
+#           ^ source.hydra keyword.operator.equals.hydra
+#            ^ source.hydra
+#             ^^^^ source.hydra support.type.hydra
+#                 ^ source.hydra
+#                  ^^^ source.hydra support.type.hydra
+#                     ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                      ^^^^ source.hydra entity.name.type.hydra
+#                          ^ source.hydra punctuation.separator.type.hydra
+#                           ^ source.hydra
+#                            ^^^^ source.hydra entity.name.type.hydra
+#                                ^ source.hydra punctuation.definition.typeargs.end.hydra
+#                                 ^^ source.hydra

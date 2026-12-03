@@ -1457,7 +1457,10 @@ term primitiveSignature =
                               (λpr. TermSignature{
                                   typeParameters = typeParams,
                                   parameters = first pr,
-                                  result = Result{description = none, type = second pr}})
+                                  result = Result{
+                                    description = none,
+                                    type = second pr,
+                                    annotations = none}})
                               (parsers.bind
                                 (termKeyword "(")
                                 (λ_. parsers.bind
@@ -1468,10 +1471,11 @@ term primitiveSignature =
                                             (termKeyword ":")
                                             (λ_. parsers.map
                                                 (λlt. Parameter{
-                                                    name = pname,
+                                                    name = given(pname),
                                                     description = none,
                                                     type = second lt,
-                                                    isLazy = first lt})
+                                                    isLazy = first lt,
+                                                    annotations = none})
                                                 (parsers.bind
                                                   (parsers.optional (typeKeyword "lazy"))
                                                   (λmlazy. parsers.map
@@ -1519,7 +1523,7 @@ term primitiveSignature =
               (λpr. TermSignature{
                   typeParameters = typeParams,
                   parameters = first pr,
-                  result = Result{description = none, type = second pr}})
+                  result = Result{description = none, type = second pr, annotations = none}})
               (parsers.bind
                 (termKeyword "(")
                 (λ_. parsers.bind
@@ -1530,10 +1534,11 @@ term primitiveSignature =
                             (termKeyword ":")
                             (λ_. parsers.map
                                 (λlt. Parameter{
-                                    name = pname,
+                                    name = given(pname),
                                     description = none,
                                     type = second lt,
-                                    isLazy = first lt})
+                                    isLazy = first lt,
+                                    annotations = none})
                                 (parsers.bind
                                   (parsers.optional (typeKeyword "lazy"))
                                   (λmlazy. parsers.map
@@ -1603,7 +1608,10 @@ term primitiveSignature =
                                 (λpr. TermSignature{
                                     typeParameters = typeParams,
                                     parameters = first pr,
-                                    result = Result{description = none, type = second pr}})
+                                    result = Result{
+                                      description = none,
+                                      type = second pr,
+                                      annotations = none}})
                                 (parsers.bind
                                   (parsers.sepBy1
                                     (parsers.alt
@@ -1658,22 +1666,14 @@ term primitiveSignature =
                                             "the result of a primitive signature cannot be named or lazy")
                                           (parsers.pure
                                             (
-                                              lists.reverse
-                                                (first
-                                                  (lists.foldl
-                                                    (λacc, pos.
-                                                      let i := second acc
-                                                      in (
-                                                        lists.cons
-                                                          Parameter{
-                                                            name = withDefault Name{strings.concat2 "arg" (printInt32 i)} (first pos),
-                                                            description = none,
-                                                            type = second (second pos),
-                                                            isLazy = first (second pos)}
-                                                          (first acc),
-                                                        add i 1:int32))
-                                                    ([], 0:int32)
-                                                    (lists.reverse (second uc)))),
+                                              lists.map
+                                                (λpos. Parameter{
+                                                    name = first pos,
+                                                    description = none,
+                                                    type = second (second pos),
+                                                    isLazy = first (second pos),
+                                                    annotations = none})
+                                                (lists.reverse (second uc)),
                                               second (second res)))))))
                               vars
                               mcs)))))
@@ -1694,7 +1694,7 @@ term primitiveSignature =
                 (λpr. TermSignature{
                     typeParameters = typeParams,
                     parameters = first pr,
-                    result = Result{description = none, type = second pr}})
+                    result = Result{description = none, type = second pr, annotations = none}})
                 (parsers.bind
                   (parsers.sepBy1
                     (parsers.alt
@@ -1742,22 +1742,14 @@ term primitiveSignature =
                           (parsers.fail "the result of a primitive signature cannot be named or lazy")
                           (parsers.pure
                             (
-                              lists.reverse
-                                (first
-                                  (lists.foldl
-                                    (λacc, pos.
-                                      let i := second acc
-                                      in (
-                                        lists.cons
-                                          Parameter{
-                                            name = withDefault Name{strings.concat2 "arg" (printInt32 i)} (first pos),
-                                            description = none,
-                                            type = second (second pos),
-                                            isLazy = first (second pos)}
-                                          (first acc),
-                                        add i 1:int32))
-                                    ([], 0:int32)
-                                    (lists.reverse (second uc)))),
+                              lists.map
+                                (λpos. Parameter{
+                                    name = first pos,
+                                    description = none,
+                                    type = second (second pos),
+                                    isLazy = first (second pos),
+                                    annotations = none})
+                                (lists.reverse (second uc)),
                               second (second res)))))))
               []
               none))))
@@ -2009,24 +2001,19 @@ term termSignature =
                           (λchain.
                             let fwdParams := first chain in
                             let resultType := second chain in
-                            let params := lists.reverse
-                                (first
-                                  (lists.foldl
-                                    (λacc, item.
-                                      let pairAcc := first acc in
-                                      let i := second acc in
-                                      (
-                                        lists.cons
-                                          Parameter{
-                                            name = Name{strings.concat ["arg", printInt32 i]},
-                                            description = none,
-                                            type = second item,
-                                            isLazy = first item}
-                                          pairAcc,
-                                        add i 1:int32))
-                                    ([], 0:int32)
-                                    fwdParams)) in
-                            let result := Result{description = none, type = resultType} in
+                            let params := lists.zipWith
+                                (λi, item. Parameter{
+                                    name = given(Name{strings.concat2 "arg" (printInt32 i)}),
+                                    description = none,
+                                    type = second item,
+                                    isLazy = first item,
+                                    annotations = none})
+                                (range 0:int32 (lists.length fwdParams))
+                                fwdParams in
+                            let result := Result{
+                              description = none,
+                              type = resultType,
+                              annotations = none} in
                             TermSignature{
                               typeParameters = typeParams,
                               parameters = params,
@@ -2051,24 +2038,16 @@ term termSignature =
           (λchain.
             let fwdParams := first chain in
             let resultType := second chain in
-            let params := lists.reverse
-                (first
-                  (lists.foldl
-                    (λacc, item.
-                      let pairAcc := first acc in
-                      let i := second acc in
-                      (
-                        lists.cons
-                          Parameter{
-                            name = Name{strings.concat ["arg", printInt32 i]},
-                            description = none,
-                            type = second item,
-                            isLazy = first item}
-                          pairAcc,
-                        add i 1:int32))
-                    ([], 0:int32)
-                    fwdParams)) in
-            let result := Result{description = none, type = resultType} in
+            let params := lists.zipWith
+                (λi, item. Parameter{
+                    name = given(Name{strings.concat2 "arg" (printInt32 i)}),
+                    description = none,
+                    type = second item,
+                    isLazy = first item,
+                    annotations = none})
+                (range 0:int32 (lists.length fwdParams))
+                fwdParams in
+            let result := Result{description = none, type = resultType, annotations = none} in
             TermSignature{typeParameters = typeParams, parameters = params, result = result})
           termSignatureArrowChain)
         []

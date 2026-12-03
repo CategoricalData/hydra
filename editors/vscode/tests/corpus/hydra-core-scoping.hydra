@@ -146,7 +146,7 @@ term typeSchemeToFType =
     let body := TypeScheme[body] ts in
     lists.foldl (λt, v. Type{forall = ForallType{parameter = v, body = t}}) body (lists.reverse vars)
 
-## Convert a TypeScheme to a TermSignature. Type variables and class constraints are preserved exactly. Value-parameter names are synthesized as arg0, arg1, .... Per-parameter descriptions are nothing and isLazy defaults to false.
+## Convert a TypeScheme to a TermSignature. Type variables and class constraints are preserved exactly. Value-parameter names are synthesized as arg0, arg1, ...; they have no descriptions or annotations, and isLazy defaults to false.
 term typeSchemeToTermSignature =
   λts.
     let variables := TypeScheme[variables] ts in
@@ -166,18 +166,14 @@ term typeSchemeToTermSignature =
     let peeled := peel [] body in
     let paramTypes := first peeled in
     let resultType := second peeled in
-    let params := lists.reverse
-        (first
-          (lists.foldl
-            (λacc, ty.
-              let pairAcc := first acc in
-              let i := second acc in
-              (
-                lists.cons
-                  Parameter{name = Name{strings.concat ["arg", printInt32 i]}, description = none, type = ty, isLazy = false}
-                  pairAcc,
-                add i 1:int32))
-            ([], 0:int32)
-            paramTypes)) in
-    let result := Result{description = none, type = resultType} in
+    let params := lists.zipWith
+        (λi, ty. Parameter{
+            name = given(Name{strings.concat2 "arg" (printInt32 i)}),
+            description = none,
+            type = ty,
+            isLazy = false,
+            annotations = none})
+        (range 0:int32 (lists.length paramTypes))
+        paramTypes in
+    let result := Result{description = none, type = resultType, annotations = none} in
     TermSignature{typeParameters = typeParams, parameters = params, result = result}

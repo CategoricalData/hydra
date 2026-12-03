@@ -361,7 +361,8 @@ term adaptTermSignature =
                     name = Parameter[name] p,
                     description = Parameter[description] p,
                     type = ty1,
-                    isLazy = Parameter[isLazy] p})
+                    isLazy = Parameter[isLazy] p,
+                    annotations = Parameter[annotations] p})
                 (adaptType constraints litmap (Parameter[type] p)))
             (TermSignature[parameters] sig0))
           (λparams1. right(TermSignature{
@@ -369,7 +370,8 @@ term adaptTermSignature =
               parameters = params1,
               result = Result{
                 description = Result[description] result0,
-                type = resultType1}})))
+                type = resultType1,
+                annotations = Result[annotations] result0}})))
 
 ## Adapt a type using the given language constraints
 term adaptType =

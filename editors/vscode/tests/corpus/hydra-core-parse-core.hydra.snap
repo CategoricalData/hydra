@@ -13577,7 +13577,7 @@
 #                                                    ^ source.hydra
 #                                                     ^^ source.hydra variable.other.hydra
 #                                                       ^^ source.hydra
->                                  result = Result{description = none, type = second pr}})
+>                                  result = Result{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                  ^^^^^^ source.hydra variable.other.member.hydra
 #                                        ^ source.hydra
@@ -13585,23 +13585,34 @@
 #                                          ^ source.hydra
 #                                           ^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                 ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                                  ^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                             ^ source.hydra
-#                                                              ^ source.hydra keyword.operator.equals.hydra
-#                                                               ^ source.hydra
-#                                                                ^^^^ source.hydra keyword.control.hydra
-#                                                                    ^ source.hydra
-#                                                                     ^ source.hydra
-#                                                                      ^^^^ source.hydra variable.other.member.hydra
-#                                                                          ^ source.hydra
-#                                                                           ^ source.hydra keyword.operator.equals.hydra
-#                                                                            ^ source.hydra
-#                                                                             ^^^^^^ source.hydra variable.other.hydra
-#                                                                                   ^ source.hydra
-#                                                                                    ^^ source.hydra variable.other.hydra
-#                                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                        ^^ source.hydra
+>                                    description = none,
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                                    ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                               ^ source.hydra
+#                                                ^ source.hydra keyword.operator.equals.hydra
+#                                                 ^ source.hydra
+#                                                  ^^^^ source.hydra keyword.control.hydra
+#                                                      ^^ source.hydra
+>                                    type = second pr,
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                                    ^^^^ source.hydra variable.other.member.hydra
+#                                        ^ source.hydra
+#                                         ^ source.hydra keyword.operator.equals.hydra
+#                                          ^ source.hydra
+#                                           ^^^^^^ source.hydra variable.other.hydra
+#                                                 ^ source.hydra
+#                                                  ^^ source.hydra variable.other.hydra
+#                                                    ^^ source.hydra
+>                                    annotations = none}})
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                                    ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                               ^ source.hydra
+#                                                ^ source.hydra keyword.operator.equals.hydra
+#                                                 ^ source.hydra
+#                                                  ^^^^ source.hydra keyword.control.hydra
+#                                                      ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                       ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                        ^^ source.hydra
 >                              (parsers.bind
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                               ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -13659,14 +13670,17 @@
 #                                                     ^ source.hydra
 #                                                      ^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                               ^ source.hydra punctuation.definition.fields.begin.hydra
->                                                    name = pname,
+>                                                    name = given(pname),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                                    ^^^^ source.hydra variable.other.member.hydra
 #                                                        ^ source.hydra
 #                                                         ^ source.hydra keyword.operator.equals.hydra
 #                                                          ^ source.hydra
-#                                                           ^^^^^ source.hydra variable.other.hydra
-#                                                                ^^ source.hydra
+#                                                           ^^^^^ source.hydra keyword.control.hydra
+#                                                                ^ source.hydra
+#                                                                 ^^^^^ source.hydra variable.other.hydra
+#                                                                      ^ source.hydra
+#                                                                       ^^ source.hydra
 >                                                    description = none,
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                                    ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -13685,7 +13699,7 @@
 #                                                                 ^ source.hydra
 #                                                                  ^^ source.hydra variable.other.hydra
 #                                                                    ^^ source.hydra
->                                                    isLazy = first lt})
+>                                                    isLazy = first lt,
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                                    ^^^^^^ source.hydra variable.other.member.hydra
 #                                                          ^ source.hydra
@@ -13694,8 +13708,16 @@
 #                                                             ^^^^^ source.hydra variable.other.hydra
 #                                                                  ^ source.hydra
 #                                                                   ^^ source.hydra variable.other.hydra
-#                                                                     ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                      ^^ source.hydra
+#                                                                     ^^ source.hydra
+>                                                    annotations = none})
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                                                    ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                               ^ source.hydra
+#                                                                ^ source.hydra keyword.operator.equals.hydra
+#                                                                 ^ source.hydra
+#                                                                  ^^^^ source.hydra keyword.control.hydra
+#                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                       ^^ source.hydra
 >                                                (parsers.bind
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                                 ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -14030,7 +14052,7 @@
 #                                    ^ source.hydra
 #                                     ^^ source.hydra variable.other.hydra
 #                                       ^^ source.hydra
->                  result = Result{description = none, type = second pr}})
+>                  result = Result{description = none, type = second pr, annotations = none}})
 #^^^^^^^^^^^^^^^^^^ source.hydra
 #                  ^^^^^^ source.hydra variable.other.member.hydra
 #                        ^ source.hydra
@@ -14052,9 +14074,16 @@
 #                                                             ^^^^^^ source.hydra variable.other.hydra
 #                                                                   ^ source.hydra
 #                                                                    ^^ source.hydra variable.other.hydra
-#                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                        ^^ source.hydra
+#                                                                      ^ source.hydra
+#                                                                       ^ source.hydra
+#                                                                        ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                                                   ^ source.hydra
+#                                                                                    ^ source.hydra keyword.operator.equals.hydra
+#                                                                                     ^ source.hydra
+#                                                                                      ^^^^ source.hydra keyword.control.hydra
+#                                                                                          ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                           ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                            ^^ source.hydra
 >              (parsers.bind
 #^^^^^^^^^^^^^^^ source.hydra
 #               ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -14112,14 +14141,17 @@
 #                                     ^ source.hydra
 #                                      ^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                               ^ source.hydra punctuation.definition.fields.begin.hydra
->                                    name = pname,
+>                                    name = given(pname),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                    ^^^^ source.hydra variable.other.member.hydra
 #                                        ^ source.hydra
 #                                         ^ source.hydra keyword.operator.equals.hydra
 #                                          ^ source.hydra
-#                                           ^^^^^ source.hydra variable.other.hydra
-#                                                ^^ source.hydra
+#                                           ^^^^^ source.hydra keyword.control.hydra
+#                                                ^ source.hydra
+#                                                 ^^^^^ source.hydra variable.other.hydra
+#                                                      ^ source.hydra
+#                                                       ^^ source.hydra
 >                                    description = none,
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                    ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -14138,7 +14170,7 @@
 #                                                 ^ source.hydra
 #                                                  ^^ source.hydra variable.other.hydra
 #                                                    ^^ source.hydra
->                                    isLazy = first lt})
+>                                    isLazy = first lt,
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                    ^^^^^^ source.hydra variable.other.member.hydra
 #                                          ^ source.hydra
@@ -14147,8 +14179,16 @@
 #                                             ^^^^^ source.hydra variable.other.hydra
 #                                                  ^ source.hydra
 #                                                   ^^ source.hydra variable.other.hydra
-#                                                     ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                      ^^ source.hydra
+#                                                     ^^ source.hydra
+>                                    annotations = none})
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                                    ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                               ^ source.hydra
+#                                                ^ source.hydra keyword.operator.equals.hydra
+#                                                 ^ source.hydra
+#                                                  ^^^^ source.hydra keyword.control.hydra
+#                                                      ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                       ^^ source.hydra
 >                                (parsers.bind
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                 ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -14677,7 +14717,7 @@
 #                                                      ^ source.hydra
 #                                                       ^^ source.hydra variable.other.hydra
 #                                                         ^^ source.hydra
->                                    result = Result{description = none, type = second pr}})
+>                                    result = Result{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                    ^^^^^^ source.hydra variable.other.member.hydra
 #                                          ^ source.hydra
@@ -14685,23 +14725,34 @@
 #                                            ^ source.hydra
 #                                             ^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                   ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                                    ^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                               ^ source.hydra
-#                                                                ^ source.hydra keyword.operator.equals.hydra
-#                                                                 ^ source.hydra
-#                                                                  ^^^^ source.hydra keyword.control.hydra
-#                                                                      ^ source.hydra
-#                                                                       ^ source.hydra
-#                                                                        ^^^^ source.hydra variable.other.member.hydra
-#                                                                            ^ source.hydra
-#                                                                             ^ source.hydra keyword.operator.equals.hydra
-#                                                                              ^ source.hydra
-#                                                                               ^^^^^^ source.hydra variable.other.hydra
-#                                                                                     ^ source.hydra
-#                                                                                      ^^ source.hydra variable.other.hydra
-#                                                                                        ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                         ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                          ^^ source.hydra
+>                                      description = none,
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                                      ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                 ^ source.hydra
+#                                                  ^ source.hydra keyword.operator.equals.hydra
+#                                                   ^ source.hydra
+#                                                    ^^^^ source.hydra keyword.control.hydra
+#                                                        ^^ source.hydra
+>                                      type = second pr,
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                                      ^^^^ source.hydra variable.other.member.hydra
+#                                          ^ source.hydra
+#                                           ^ source.hydra keyword.operator.equals.hydra
+#                                            ^ source.hydra
+#                                             ^^^^^^ source.hydra variable.other.hydra
+#                                                   ^ source.hydra
+#                                                    ^^ source.hydra variable.other.hydra
+#                                                      ^^ source.hydra
+>                                      annotations = none}})
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                                      ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                 ^ source.hydra
+#                                                  ^ source.hydra keyword.operator.equals.hydra
+#                                                   ^ source.hydra
+#                                                    ^^^^ source.hydra keyword.control.hydra
+#                                                        ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                         ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                          ^^ source.hydra
 >                                (parsers.bind
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                 ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -15064,140 +15115,80 @@
 #                                           ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 >                                            (
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
->                                              lists.reverse
+>                                              lists.map
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                              ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                                                (first
+#                                              ^^^^^^^^^ source.hydra variable.other.qualified.hydra
+>                                                (λpos. Parameter{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                                 ^^^^^ source.hydra variable.other.hydra
->                                                  (lists.foldl
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                                   ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                                                    (λacc, pos.
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                                     ^ source.hydra storage.type.function.lambda.hydra
-#                                                      ^^^ source.hydra variable.parameter.hydra
-#                                                         ^ source.hydra punctuation.separator.binder.hydra
+#                                                 ^ source.hydra storage.type.function.lambda.hydra
+#                                                  ^^^ source.hydra variable.parameter.hydra
+#                                                     ^ source.hydra punctuation.separator.binder.hydra
+#                                                      ^ source.hydra
+#                                                       ^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                                ^ source.hydra punctuation.definition.fields.begin.hydra
+>                                                    name = first pos,
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                                                    ^^^^ source.hydra variable.other.member.hydra
+#                                                        ^ source.hydra
+#                                                         ^ source.hydra keyword.operator.equals.hydra
 #                                                          ^ source.hydra
-#                                                           ^^^ source.hydra variable.parameter.hydra
-#                                                              ^ source.hydra punctuation.separator.binder.hydra
->                                                      let i := second acc
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                                      ^^^ source.hydra keyword.control.hydra
-#                                                         ^ source.hydra
-#                                                          ^ source.hydra variable.other.hydra
-#                                                           ^ source.hydra
-#                                                            ^^ source.hydra keyword.operator.assignment.hydra
-#                                                              ^ source.hydra
-#                                                               ^^^^^^ source.hydra variable.other.hydra
-#                                                                     ^ source.hydra
-#                                                                      ^^^ source.hydra variable.other.hydra
->                                                      in (
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                                      ^^ source.hydra keyword.control.hydra
-#                                                        ^^^ source.hydra
->                                                        lists.cons
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                                        ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                                                          Parameter{
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                                          ^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                                   ^ source.hydra punctuation.definition.fields.begin.hydra
->                                                            name = withDefault Name{strings.concat2 "arg" (printInt32 i)} (first pos),
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                                            ^^^^ source.hydra variable.other.member.hydra
-#                                                                ^ source.hydra
-#                                                                 ^ source.hydra keyword.operator.equals.hydra
-#                                                                  ^ source.hydra
-#                                                                   ^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                              ^ source.hydra
-#                                                                               ^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                                                   ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                                                                    ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                                                                                   ^ source.hydra
-#                                                                                                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                                                                     ^^^ source.hydra string.quoted.double.hydra
-#                                                                                                        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                                                                         ^ source.hydra
-#                                                                                                          ^ source.hydra
-#                                                                                                           ^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                                                                     ^ source.hydra
-#                                                                                                                      ^ source.hydra variable.other.hydra
-#                                                                                                                       ^ source.hydra
-#                                                                                                                        ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                                         ^ source.hydra
-#                                                                                                                          ^ source.hydra
-#                                                                                                                           ^^^^^ source.hydra variable.other.hydra
-#                                                                                                                                ^ source.hydra
-#                                                                                                                                 ^^^ source.hydra variable.other.hydra
-#                                                                                                                                    ^ source.hydra
-#                                                                                                                                     ^^ source.hydra
->                                                            description = none,
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                                            ^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                                       ^ source.hydra
-#                                                                        ^ source.hydra keyword.operator.equals.hydra
-#                                                                         ^ source.hydra
-#                                                                          ^^^^ source.hydra keyword.control.hydra
-#                                                                              ^^ source.hydra
->                                                            type = second (second pos),
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                                            ^^^^ source.hydra variable.other.member.hydra
-#                                                                ^ source.hydra
-#                                                                 ^ source.hydra keyword.operator.equals.hydra
-#                                                                  ^ source.hydra
-#                                                                   ^^^^^^ source.hydra variable.other.hydra
-#                                                                         ^ source.hydra
-#                                                                          ^ source.hydra
-#                                                                           ^^^^^^ source.hydra variable.other.hydra
-#                                                                                 ^ source.hydra
-#                                                                                  ^^^ source.hydra variable.other.hydra
-#                                                                                     ^ source.hydra
-#                                                                                      ^^ source.hydra
->                                                            isLazy = first (second pos)}
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                                            ^^^^^^ source.hydra variable.other.member.hydra
-#                                                                  ^ source.hydra
-#                                                                   ^ source.hydra keyword.operator.equals.hydra
-#                                                                    ^ source.hydra
-#                                                                     ^^^^^ source.hydra variable.other.hydra
-#                                                                          ^ source.hydra
-#                                                                           ^ source.hydra
-#                                                                            ^^^^^^ source.hydra variable.other.hydra
-#                                                                                  ^ source.hydra
-#                                                                                   ^^^ source.hydra variable.other.hydra
-#                                                                                      ^ source.hydra
-#                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
->                                                          (first acc),
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                                           ^^^^^ source.hydra variable.other.hydra
 #                                                                ^ source.hydra
 #                                                                 ^^^ source.hydra variable.other.hydra
-#                                                                    ^^^ source.hydra
->                                                        add i 1:int32))
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                                        ^^^ source.hydra variable.other.hydra
-#                                                           ^ source.hydra
-#                                                            ^ source.hydra variable.other.hydra
-#                                                             ^ source.hydra
-#                                                              ^ source.hydra constant.numeric.integer.hydra
-#                                                               ^ source.hydra punctuation.separator.type.hydra
-#                                                                ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                                     ^^^ source.hydra
->                                                    ([], 0:int32)
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                                         ^ source.hydra constant.numeric.integer.hydra
-#                                                          ^ source.hydra punctuation.separator.type.hydra
-#                                                           ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                                ^^ source.hydra
->                                                    (lists.reverse (second uc)))),
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                                     ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                                                  ^^ source.hydra
+#                                                                    ^^ source.hydra
+>                                                    description = none,
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                                                    ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                               ^ source.hydra
+#                                                                ^ source.hydra keyword.operator.equals.hydra
+#                                                                 ^ source.hydra
+#                                                                  ^^^^ source.hydra keyword.control.hydra
+#                                                                      ^^ source.hydra
+>                                                    type = second (second pos),
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                                                    ^^^^ source.hydra variable.other.member.hydra
+#                                                        ^ source.hydra
+#                                                         ^ source.hydra keyword.operator.equals.hydra
+#                                                          ^ source.hydra
+#                                                           ^^^^^^ source.hydra variable.other.hydra
+#                                                                 ^ source.hydra
+#                                                                  ^ source.hydra
+#                                                                   ^^^^^^ source.hydra variable.other.hydra
+#                                                                         ^ source.hydra
+#                                                                          ^^^ source.hydra variable.other.hydra
+#                                                                             ^ source.hydra
+#                                                                              ^^ source.hydra
+>                                                    isLazy = first (second pos),
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                                                    ^^^^^^ source.hydra variable.other.member.hydra
+#                                                          ^ source.hydra
+#                                                           ^ source.hydra keyword.operator.equals.hydra
+#                                                            ^ source.hydra
+#                                                             ^^^^^ source.hydra variable.other.hydra
+#                                                                  ^ source.hydra
+#                                                                   ^ source.hydra
 #                                                                    ^^^^^^ source.hydra variable.other.hydra
 #                                                                          ^ source.hydra
-#                                                                           ^^ source.hydra variable.other.hydra
-#                                                                             ^^^^^^ source.hydra
+#                                                                           ^^^ source.hydra variable.other.hydra
+#                                                                              ^ source.hydra
+#                                                                               ^^ source.hydra
+>                                                    annotations = none})
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                                                    ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                               ^ source.hydra
+#                                                                ^ source.hydra keyword.operator.equals.hydra
+#                                                                 ^ source.hydra
+#                                                                  ^^^^ source.hydra keyword.control.hydra
+#                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                       ^^ source.hydra
+>                                                (lists.reverse (second uc)),
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                                                 ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                                              ^^ source.hydra
+#                                                                ^^^^^^ source.hydra variable.other.hydra
+#                                                                      ^ source.hydra
+#                                                                       ^^ source.hydra variable.other.hydra
+#                                                                         ^^^^ source.hydra
 >                                              second (second res)))))))
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                              ^^^^^^ source.hydra variable.other.hydra
@@ -15347,7 +15338,7 @@
 #                                      ^ source.hydra
 #                                       ^^ source.hydra variable.other.hydra
 #                                         ^^ source.hydra
->                    result = Result{description = none, type = second pr}})
+>                    result = Result{description = none, type = second pr, annotations = none}})
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^ source.hydra variable.other.member.hydra
 #                          ^ source.hydra
@@ -15369,9 +15360,16 @@
 #                                                               ^^^^^^ source.hydra variable.other.hydra
 #                                                                     ^ source.hydra
 #                                                                      ^^ source.hydra variable.other.hydra
-#                                                                        ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                         ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                          ^^ source.hydra
+#                                                                        ^ source.hydra
+#                                                                         ^ source.hydra
+#                                                                          ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                                                     ^ source.hydra
+#                                                                                      ^ source.hydra keyword.operator.equals.hydra
+#                                                                                       ^ source.hydra
+#                                                                                        ^^^^ source.hydra keyword.control.hydra
+#                                                                                            ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                             ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                              ^^ source.hydra
 >                (parsers.bind
 #^^^^^^^^^^^^^^^^^ source.hydra
 #                 ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -15724,140 +15722,80 @@
 #                           ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 >                            (
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
->                              lists.reverse
+>                              lists.map
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                              ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                                (first
+#                              ^^^^^^^^^ source.hydra variable.other.qualified.hydra
+>                                (λpos. Parameter{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                 ^^^^^ source.hydra variable.other.hydra
->                                  (lists.foldl
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                   ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                                    (λacc, pos.
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                     ^ source.hydra storage.type.function.lambda.hydra
-#                                      ^^^ source.hydra variable.parameter.hydra
-#                                         ^ source.hydra punctuation.separator.binder.hydra
+#                                 ^ source.hydra storage.type.function.lambda.hydra
+#                                  ^^^ source.hydra variable.parameter.hydra
+#                                     ^ source.hydra punctuation.separator.binder.hydra
+#                                      ^ source.hydra
+#                                       ^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                ^ source.hydra punctuation.definition.fields.begin.hydra
+>                                    name = first pos,
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                                    ^^^^ source.hydra variable.other.member.hydra
+#                                        ^ source.hydra
+#                                         ^ source.hydra keyword.operator.equals.hydra
 #                                          ^ source.hydra
-#                                           ^^^ source.hydra variable.parameter.hydra
-#                                              ^ source.hydra punctuation.separator.binder.hydra
->                                      let i := second acc
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                      ^^^ source.hydra keyword.control.hydra
-#                                         ^ source.hydra
-#                                          ^ source.hydra variable.other.hydra
-#                                           ^ source.hydra
-#                                            ^^ source.hydra keyword.operator.assignment.hydra
-#                                              ^ source.hydra
-#                                               ^^^^^^ source.hydra variable.other.hydra
-#                                                     ^ source.hydra
-#                                                      ^^^ source.hydra variable.other.hydra
->                                      in (
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                      ^^ source.hydra keyword.control.hydra
-#                                        ^^^ source.hydra
->                                        lists.cons
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                        ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                                          Parameter{
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                          ^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                   ^ source.hydra punctuation.definition.fields.begin.hydra
->                                            name = withDefault Name{strings.concat2 "arg" (printInt32 i)} (first pos),
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                            ^^^^ source.hydra variable.other.member.hydra
-#                                                ^ source.hydra
-#                                                 ^ source.hydra keyword.operator.equals.hydra
-#                                                  ^ source.hydra
-#                                                   ^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                              ^ source.hydra
-#                                                               ^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                                   ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                                                    ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                                                                   ^ source.hydra
-#                                                                                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                                                     ^^^ source.hydra string.quoted.double.hydra
-#                                                                                        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                                                         ^ source.hydra
-#                                                                                          ^ source.hydra
-#                                                                                           ^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                                                     ^ source.hydra
-#                                                                                                      ^ source.hydra variable.other.hydra
-#                                                                                                       ^ source.hydra
-#                                                                                                        ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                         ^ source.hydra
-#                                                                                                          ^ source.hydra
-#                                                                                                           ^^^^^ source.hydra variable.other.hydra
-#                                                                                                                ^ source.hydra
-#                                                                                                                 ^^^ source.hydra variable.other.hydra
-#                                                                                                                    ^ source.hydra
-#                                                                                                                     ^^ source.hydra
->                                            description = none,
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                            ^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                       ^ source.hydra
-#                                                        ^ source.hydra keyword.operator.equals.hydra
-#                                                         ^ source.hydra
-#                                                          ^^^^ source.hydra keyword.control.hydra
-#                                                              ^^ source.hydra
->                                            type = second (second pos),
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                            ^^^^ source.hydra variable.other.member.hydra
-#                                                ^ source.hydra
-#                                                 ^ source.hydra keyword.operator.equals.hydra
-#                                                  ^ source.hydra
-#                                                   ^^^^^^ source.hydra variable.other.hydra
-#                                                         ^ source.hydra
-#                                                          ^ source.hydra
-#                                                           ^^^^^^ source.hydra variable.other.hydra
-#                                                                 ^ source.hydra
-#                                                                  ^^^ source.hydra variable.other.hydra
-#                                                                     ^ source.hydra
-#                                                                      ^^ source.hydra
->                                            isLazy = first (second pos)}
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                            ^^^^^^ source.hydra variable.other.member.hydra
-#                                                  ^ source.hydra
-#                                                   ^ source.hydra keyword.operator.equals.hydra
-#                                                    ^ source.hydra
-#                                                     ^^^^^ source.hydra variable.other.hydra
-#                                                          ^ source.hydra
-#                                                           ^ source.hydra
-#                                                            ^^^^^^ source.hydra variable.other.hydra
-#                                                                  ^ source.hydra
-#                                                                   ^^^ source.hydra variable.other.hydra
-#                                                                      ^ source.hydra
-#                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
->                                          (first acc),
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                           ^^^^^ source.hydra variable.other.hydra
 #                                                ^ source.hydra
 #                                                 ^^^ source.hydra variable.other.hydra
-#                                                    ^^^ source.hydra
->                                        add i 1:int32))
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                        ^^^ source.hydra variable.other.hydra
-#                                           ^ source.hydra
-#                                            ^ source.hydra variable.other.hydra
-#                                             ^ source.hydra
-#                                              ^ source.hydra constant.numeric.integer.hydra
-#                                               ^ source.hydra punctuation.separator.type.hydra
-#                                                ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                     ^^^ source.hydra
->                                    ([], 0:int32)
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                         ^ source.hydra constant.numeric.integer.hydra
-#                                          ^ source.hydra punctuation.separator.type.hydra
-#                                           ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                ^^ source.hydra
->                                    (lists.reverse (second uc)))),
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                     ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                                  ^^ source.hydra
+#                                                    ^^ source.hydra
+>                                    description = none,
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                                    ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                               ^ source.hydra
+#                                                ^ source.hydra keyword.operator.equals.hydra
+#                                                 ^ source.hydra
+#                                                  ^^^^ source.hydra keyword.control.hydra
+#                                                      ^^ source.hydra
+>                                    type = second (second pos),
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                                    ^^^^ source.hydra variable.other.member.hydra
+#                                        ^ source.hydra
+#                                         ^ source.hydra keyword.operator.equals.hydra
+#                                          ^ source.hydra
+#                                           ^^^^^^ source.hydra variable.other.hydra
+#                                                 ^ source.hydra
+#                                                  ^ source.hydra
+#                                                   ^^^^^^ source.hydra variable.other.hydra
+#                                                         ^ source.hydra
+#                                                          ^^^ source.hydra variable.other.hydra
+#                                                             ^ source.hydra
+#                                                              ^^ source.hydra
+>                                    isLazy = first (second pos),
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                                    ^^^^^^ source.hydra variable.other.member.hydra
+#                                          ^ source.hydra
+#                                           ^ source.hydra keyword.operator.equals.hydra
+#                                            ^ source.hydra
+#                                             ^^^^^ source.hydra variable.other.hydra
+#                                                  ^ source.hydra
+#                                                   ^ source.hydra
 #                                                    ^^^^^^ source.hydra variable.other.hydra
 #                                                          ^ source.hydra
-#                                                           ^^ source.hydra variable.other.hydra
-#                                                             ^^^^^^ source.hydra
+#                                                           ^^^ source.hydra variable.other.hydra
+#                                                              ^ source.hydra
+#                                                               ^^ source.hydra
+>                                    annotations = none})
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                                    ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                               ^ source.hydra
+#                                                ^ source.hydra keyword.operator.equals.hydra
+#                                                 ^ source.hydra
+#                                                  ^^^^ source.hydra keyword.control.hydra
+#                                                      ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                       ^^ source.hydra
+>                                (lists.reverse (second uc)),
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                                 ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                              ^^ source.hydra
+#                                                ^^^^^^ source.hydra variable.other.hydra
+#                                                      ^ source.hydra
+#                                                       ^^ source.hydra variable.other.hydra
+#                                                         ^^^^ source.hydra
 >                              second (second res)))))))
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^^^^^^ source.hydra variable.other.hydra
@@ -17960,7 +17898,7 @@
 #                                                     ^^^^^ source.hydra variable.other.hydra
 #                                                          ^ source.hydra
 #                                                           ^^ source.hydra keyword.control.hydra
->                            let params := lists.reverse
+>                            let params := lists.zipWith
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^ source.hydra keyword.control.hydra
 #                               ^ source.hydra
@@ -17969,130 +17907,96 @@
 #                                       ^^ source.hydra keyword.operator.assignment.hydra
 #                                         ^ source.hydra
 #                                          ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                                (first
+>                                (λi, item. Parameter{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                 ^^^^^ source.hydra variable.other.hydra
->                                  (lists.foldl
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                   ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                                    (λacc, item.
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                     ^ source.hydra storage.type.function.lambda.hydra
-#                                      ^^^ source.hydra variable.parameter.hydra
+#                                 ^ source.hydra storage.type.function.lambda.hydra
+#                                  ^ source.hydra variable.parameter.hydra
+#                                   ^ source.hydra punctuation.separator.binder.hydra
+#                                    ^ source.hydra
+#                                     ^^^^ source.hydra variable.parameter.hydra
 #                                         ^ source.hydra punctuation.separator.binder.hydra
 #                                          ^ source.hydra
-#                                           ^^^^ source.hydra variable.parameter.hydra
-#                                               ^ source.hydra punctuation.separator.binder.hydra
->                                      let pairAcc := first acc in
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                      ^^^ source.hydra keyword.control.hydra
-#                                         ^ source.hydra
-#                                          ^^^^^^^ source.hydra variable.other.hydra
-#                                                 ^ source.hydra
-#                                                  ^^ source.hydra keyword.operator.assignment.hydra
-#                                                    ^ source.hydra
-#                                                     ^^^^^ source.hydra variable.other.hydra
-#                                                          ^ source.hydra
-#                                                           ^^^ source.hydra variable.other.hydra
-#                                                              ^ source.hydra
-#                                                               ^^ source.hydra keyword.control.hydra
->                                      let i := second acc in
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                      ^^^ source.hydra keyword.control.hydra
-#                                         ^ source.hydra
-#                                          ^ source.hydra variable.other.hydra
-#                                           ^ source.hydra
-#                                            ^^ source.hydra keyword.operator.assignment.hydra
-#                                              ^ source.hydra
-#                                               ^^^^^^ source.hydra variable.other.hydra
-#                                                     ^ source.hydra
-#                                                      ^^^ source.hydra variable.other.hydra
-#                                                         ^ source.hydra
-#                                                          ^^ source.hydra keyword.control.hydra
->                                      (
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
->                                        lists.cons
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                        ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                                          Parameter{
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                          ^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                   ^ source.hydra punctuation.definition.fields.begin.hydra
->                                            name = Name{strings.concat ["arg", printInt32 i]},
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                            ^^^^ source.hydra variable.other.member.hydra
-#                                                ^ source.hydra
-#                                                 ^ source.hydra keyword.operator.equals.hydra
-#                                                  ^ source.hydra
-#                                                   ^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                       ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                                        ^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                                                      ^ source.hydra
-#                                                                       ^ source.hydra
-#                                                                        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                                         ^^^ source.hydra string.quoted.double.hydra
-#                                                                            ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                                             ^^ source.hydra
-#                                                                               ^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                                         ^ source.hydra
-#                                                                                          ^ source.hydra variable.other.hydra
-#                                                                                           ^ source.hydra
-#                                                                                            ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                             ^^ source.hydra
->                                            description = none,
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                            ^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                       ^ source.hydra
-#                                                        ^ source.hydra keyword.operator.equals.hydra
-#                                                         ^ source.hydra
-#                                                          ^^^^ source.hydra keyword.control.hydra
-#                                                              ^^ source.hydra
->                                            type = second item,
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                            ^^^^ source.hydra variable.other.member.hydra
-#                                                ^ source.hydra
-#                                                 ^ source.hydra keyword.operator.equals.hydra
-#                                                  ^ source.hydra
-#                                                   ^^^^^^ source.hydra variable.other.hydra
-#                                                         ^ source.hydra
-#                                                          ^^^^ source.hydra variable.other.hydra
-#                                                              ^^ source.hydra
->                                            isLazy = first item}
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                            ^^^^^^ source.hydra variable.other.member.hydra
-#                                                  ^ source.hydra
-#                                                   ^ source.hydra keyword.operator.equals.hydra
-#                                                    ^ source.hydra
-#                                                     ^^^^^ source.hydra variable.other.hydra
-#                                                          ^ source.hydra
-#                                                           ^^^^ source.hydra variable.other.hydra
-#                                                               ^ source.hydra punctuation.definition.fields.end.hydra
->                                          pairAcc,
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                          ^^^^^^^ source.hydra variable.other.hydra
-#                                                 ^^ source.hydra
->                                        add i 1:int32))
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                        ^^^ source.hydra variable.other.hydra
-#                                           ^ source.hydra
-#                                            ^ source.hydra variable.other.hydra
-#                                             ^ source.hydra
-#                                              ^ source.hydra constant.numeric.integer.hydra
-#                                               ^ source.hydra punctuation.separator.type.hydra
-#                                                ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                     ^^^ source.hydra
->                                    ([], 0:int32)
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                         ^ source.hydra constant.numeric.integer.hydra
-#                                          ^ source.hydra punctuation.separator.type.hydra
-#                                           ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                ^^ source.hydra
->                                    fwdParams)) in
+#                                           ^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                    ^ source.hydra punctuation.definition.fields.begin.hydra
+>                                    name = given(Name{strings.concat2 "arg" (printInt32 i)}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                    ^^^^^^^^^ source.hydra variable.other.hydra
-#                                             ^^^ source.hydra
-#                                                ^^ source.hydra keyword.control.hydra
->                            let result := Result{description = none, type = resultType} in
+#                                    ^^^^ source.hydra variable.other.member.hydra
+#                                        ^ source.hydra
+#                                         ^ source.hydra keyword.operator.equals.hydra
+#                                          ^ source.hydra
+#                                           ^^^^^ source.hydra keyword.control.hydra
+#                                                ^ source.hydra
+#                                                 ^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                     ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                                      ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                                                     ^ source.hydra
+#                                                                      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                                                       ^^^ source.hydra string.quoted.double.hydra
+#                                                                          ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                           ^ source.hydra
+#                                                                            ^ source.hydra
+#                                                                             ^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                                       ^ source.hydra
+#                                                                                        ^ source.hydra variable.other.hydra
+#                                                                                         ^ source.hydra
+#                                                                                          ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                           ^ source.hydra
+#                                                                                            ^^ source.hydra
+>                                    description = none,
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                                    ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                               ^ source.hydra
+#                                                ^ source.hydra keyword.operator.equals.hydra
+#                                                 ^ source.hydra
+#                                                  ^^^^ source.hydra keyword.control.hydra
+#                                                      ^^ source.hydra
+>                                    type = second item,
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                                    ^^^^ source.hydra variable.other.member.hydra
+#                                        ^ source.hydra
+#                                         ^ source.hydra keyword.operator.equals.hydra
+#                                          ^ source.hydra
+#                                           ^^^^^^ source.hydra variable.other.hydra
+#                                                 ^ source.hydra
+#                                                  ^^^^ source.hydra variable.other.hydra
+#                                                      ^^ source.hydra
+>                                    isLazy = first item,
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                                    ^^^^^^ source.hydra variable.other.member.hydra
+#                                          ^ source.hydra
+#                                           ^ source.hydra keyword.operator.equals.hydra
+#                                            ^ source.hydra
+#                                             ^^^^^ source.hydra variable.other.hydra
+#                                                  ^ source.hydra
+#                                                   ^^^^ source.hydra variable.other.hydra
+#                                                       ^^ source.hydra
+>                                    annotations = none})
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                                    ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                               ^ source.hydra
+#                                                ^ source.hydra keyword.operator.equals.hydra
+#                                                 ^ source.hydra
+#                                                  ^^^^ source.hydra keyword.control.hydra
+#                                                      ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                       ^^ source.hydra
+>                                (range 0:int32 (lists.length fwdParams))
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                                 ^^^^^ source.hydra variable.other.hydra
+#                                      ^ source.hydra
+#                                       ^ source.hydra constant.numeric.integer.hydra
+#                                        ^ source.hydra punctuation.separator.type.hydra
+#                                         ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                              ^^ source.hydra
+#                                                ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                                            ^ source.hydra
+#                                                             ^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                      ^^^ source.hydra
+>                                fwdParams in
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                                ^^^^^^^^^ source.hydra variable.other.hydra
+#                                         ^ source.hydra
+#                                          ^^ source.hydra keyword.control.hydra
+>                            let result := Result{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^ source.hydra keyword.control.hydra
 #                               ^ source.hydra
@@ -18102,21 +18006,32 @@
 #                                         ^ source.hydra
 #                                          ^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                                 ^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                            ^ source.hydra
-#                                                             ^ source.hydra keyword.operator.equals.hydra
-#                                                              ^ source.hydra
-#                                                               ^^^^ source.hydra keyword.control.hydra
-#                                                                   ^ source.hydra
-#                                                                    ^ source.hydra
-#                                                                     ^^^^ source.hydra variable.other.member.hydra
-#                                                                         ^ source.hydra
-#                                                                          ^ source.hydra keyword.operator.equals.hydra
-#                                                                           ^ source.hydra
-#                                                                            ^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                       ^ source.hydra
-#                                                                                        ^^ source.hydra keyword.control.hydra
+>                              description = none,
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                              ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                         ^ source.hydra
+#                                          ^ source.hydra keyword.operator.equals.hydra
+#                                           ^ source.hydra
+#                                            ^^^^ source.hydra keyword.control.hydra
+#                                                ^^ source.hydra
+>                              type = resultType,
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                              ^^^^ source.hydra variable.other.member.hydra
+#                                  ^ source.hydra
+#                                   ^ source.hydra keyword.operator.equals.hydra
+#                                    ^ source.hydra
+#                                     ^^^^^^^^^^ source.hydra variable.other.hydra
+#                                               ^^ source.hydra
+>                              annotations = none} in
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                              ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                         ^ source.hydra
+#                                          ^ source.hydra keyword.operator.equals.hydra
+#                                           ^ source.hydra
+#                                            ^^^^ source.hydra keyword.control.hydra
+#                                                ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                 ^ source.hydra
+#                                                  ^^ source.hydra keyword.control.hydra
 >                            TermSignature{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
@@ -18296,7 +18211,7 @@
 #                                     ^^^^^ source.hydra variable.other.hydra
 #                                          ^ source.hydra
 #                                           ^^ source.hydra keyword.control.hydra
->            let params := lists.reverse
+>            let params := lists.zipWith
 #^^^^^^^^^^^^ source.hydra
 #            ^^^ source.hydra keyword.control.hydra
 #               ^ source.hydra
@@ -18305,130 +18220,96 @@
 #                       ^^ source.hydra keyword.operator.assignment.hydra
 #                         ^ source.hydra
 #                          ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                (first
+>                (λi, item. Parameter{
 #^^^^^^^^^^^^^^^^^ source.hydra
-#                 ^^^^^ source.hydra variable.other.hydra
->                  (lists.foldl
-#^^^^^^^^^^^^^^^^^^^ source.hydra
-#                   ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                    (λacc, item.
-#^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                     ^ source.hydra storage.type.function.lambda.hydra
-#                      ^^^ source.hydra variable.parameter.hydra
+#                 ^ source.hydra storage.type.function.lambda.hydra
+#                  ^ source.hydra variable.parameter.hydra
+#                   ^ source.hydra punctuation.separator.binder.hydra
+#                    ^ source.hydra
+#                     ^^^^ source.hydra variable.parameter.hydra
 #                         ^ source.hydra punctuation.separator.binder.hydra
 #                          ^ source.hydra
-#                           ^^^^ source.hydra variable.parameter.hydra
-#                               ^ source.hydra punctuation.separator.binder.hydra
->                      let pairAcc := first acc in
-#^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                      ^^^ source.hydra keyword.control.hydra
-#                         ^ source.hydra
-#                          ^^^^^^^ source.hydra variable.other.hydra
-#                                 ^ source.hydra
-#                                  ^^ source.hydra keyword.operator.assignment.hydra
-#                                    ^ source.hydra
-#                                     ^^^^^ source.hydra variable.other.hydra
-#                                          ^ source.hydra
-#                                           ^^^ source.hydra variable.other.hydra
-#                                              ^ source.hydra
-#                                               ^^ source.hydra keyword.control.hydra
->                      let i := second acc in
-#^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                      ^^^ source.hydra keyword.control.hydra
-#                         ^ source.hydra
-#                          ^ source.hydra variable.other.hydra
-#                           ^ source.hydra
-#                            ^^ source.hydra keyword.operator.assignment.hydra
-#                              ^ source.hydra
-#                               ^^^^^^ source.hydra variable.other.hydra
-#                                     ^ source.hydra
-#                                      ^^^ source.hydra variable.other.hydra
-#                                         ^ source.hydra
-#                                          ^^ source.hydra keyword.control.hydra
->                      (
-#^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
->                        lists.cons
-#^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                        ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                          Parameter{
-#^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                          ^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                   ^ source.hydra punctuation.definition.fields.begin.hydra
->                            name = Name{strings.concat ["arg", printInt32 i]},
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                            ^^^^ source.hydra variable.other.member.hydra
-#                                ^ source.hydra
-#                                 ^ source.hydra keyword.operator.equals.hydra
-#                                  ^ source.hydra
-#                                   ^^^^ source.hydra entity.name.type.nominal.hydra
-#                                       ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                        ^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                                      ^ source.hydra
-#                                                       ^ source.hydra
-#                                                        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                         ^^^ source.hydra string.quoted.double.hydra
-#                                                            ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                             ^^ source.hydra
-#                                                               ^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                         ^ source.hydra
-#                                                                          ^ source.hydra variable.other.hydra
-#                                                                           ^ source.hydra
-#                                                                            ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                             ^^ source.hydra
->                            description = none,
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                            ^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                       ^ source.hydra
-#                                        ^ source.hydra keyword.operator.equals.hydra
-#                                         ^ source.hydra
-#                                          ^^^^ source.hydra keyword.control.hydra
-#                                              ^^ source.hydra
->                            type = second item,
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                            ^^^^ source.hydra variable.other.member.hydra
-#                                ^ source.hydra
-#                                 ^ source.hydra keyword.operator.equals.hydra
-#                                  ^ source.hydra
-#                                   ^^^^^^ source.hydra variable.other.hydra
-#                                         ^ source.hydra
-#                                          ^^^^ source.hydra variable.other.hydra
-#                                              ^^ source.hydra
->                            isLazy = first item}
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                            ^^^^^^ source.hydra variable.other.member.hydra
-#                                  ^ source.hydra
-#                                   ^ source.hydra keyword.operator.equals.hydra
-#                                    ^ source.hydra
-#                                     ^^^^^ source.hydra variable.other.hydra
-#                                          ^ source.hydra
-#                                           ^^^^ source.hydra variable.other.hydra
-#                                               ^ source.hydra punctuation.definition.fields.end.hydra
->                          pairAcc,
-#^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                          ^^^^^^^ source.hydra variable.other.hydra
-#                                 ^^ source.hydra
->                        add i 1:int32))
-#^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                        ^^^ source.hydra variable.other.hydra
-#                           ^ source.hydra
-#                            ^ source.hydra variable.other.hydra
-#                             ^ source.hydra
-#                              ^ source.hydra constant.numeric.integer.hydra
-#                               ^ source.hydra punctuation.separator.type.hydra
-#                                ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                     ^^^ source.hydra
->                    ([], 0:int32)
-#^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                         ^ source.hydra constant.numeric.integer.hydra
-#                          ^ source.hydra punctuation.separator.type.hydra
-#                           ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                ^^ source.hydra
->                    fwdParams)) in
+#                           ^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                    ^ source.hydra punctuation.definition.fields.begin.hydra
+>                    name = given(Name{strings.concat2 "arg" (printInt32 i)}),
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                    ^^^^^^^^^ source.hydra variable.other.hydra
-#                             ^^^ source.hydra
-#                                ^^ source.hydra keyword.control.hydra
->            let result := Result{description = none, type = resultType} in
+#                    ^^^^ source.hydra variable.other.member.hydra
+#                        ^ source.hydra
+#                         ^ source.hydra keyword.operator.equals.hydra
+#                          ^ source.hydra
+#                           ^^^^^ source.hydra keyword.control.hydra
+#                                ^ source.hydra
+#                                 ^^^^ source.hydra entity.name.type.nominal.hydra
+#                                     ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                      ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                                     ^ source.hydra
+#                                                      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                                       ^^^ source.hydra string.quoted.double.hydra
+#                                                          ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                           ^ source.hydra
+#                                                            ^ source.hydra
+#                                                             ^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                       ^ source.hydra
+#                                                                        ^ source.hydra variable.other.hydra
+#                                                                         ^ source.hydra
+#                                                                          ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                           ^ source.hydra
+#                                                                            ^^ source.hydra
+>                    description = none,
+#^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                    ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                               ^ source.hydra
+#                                ^ source.hydra keyword.operator.equals.hydra
+#                                 ^ source.hydra
+#                                  ^^^^ source.hydra keyword.control.hydra
+#                                      ^^ source.hydra
+>                    type = second item,
+#^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                    ^^^^ source.hydra variable.other.member.hydra
+#                        ^ source.hydra
+#                         ^ source.hydra keyword.operator.equals.hydra
+#                          ^ source.hydra
+#                           ^^^^^^ source.hydra variable.other.hydra
+#                                 ^ source.hydra
+#                                  ^^^^ source.hydra variable.other.hydra
+#                                      ^^ source.hydra
+>                    isLazy = first item,
+#^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                    ^^^^^^ source.hydra variable.other.member.hydra
+#                          ^ source.hydra
+#                           ^ source.hydra keyword.operator.equals.hydra
+#                            ^ source.hydra
+#                             ^^^^^ source.hydra variable.other.hydra
+#                                  ^ source.hydra
+#                                   ^^^^ source.hydra variable.other.hydra
+#                                       ^^ source.hydra
+>                    annotations = none})
+#^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                    ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                               ^ source.hydra
+#                                ^ source.hydra keyword.operator.equals.hydra
+#                                 ^ source.hydra
+#                                  ^^^^ source.hydra keyword.control.hydra
+#                                      ^ source.hydra punctuation.definition.fields.end.hydra
+#                                       ^^ source.hydra
+>                (range 0:int32 (lists.length fwdParams))
+#^^^^^^^^^^^^^^^^^ source.hydra
+#                 ^^^^^ source.hydra variable.other.hydra
+#                      ^ source.hydra
+#                       ^ source.hydra constant.numeric.integer.hydra
+#                        ^ source.hydra punctuation.separator.type.hydra
+#                         ^^^^^ source.hydra support.type.literal.integer.hydra
+#                              ^^ source.hydra
+#                                ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                            ^ source.hydra
+#                                             ^^^^^^^^^ source.hydra variable.other.hydra
+#                                                      ^^^ source.hydra
+>                fwdParams in
+#^^^^^^^^^^^^^^^^ source.hydra
+#                ^^^^^^^^^ source.hydra variable.other.hydra
+#                         ^ source.hydra
+#                          ^^ source.hydra keyword.control.hydra
+>            let result := Result{description = none, type = resultType, annotations = none} in
 #^^^^^^^^^^^^ source.hydra
 #            ^^^ source.hydra keyword.control.hydra
 #               ^ source.hydra
@@ -18450,9 +18331,16 @@
 #                                                          ^ source.hydra keyword.operator.equals.hydra
 #                                                           ^ source.hydra
 #                                                            ^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                      ^ source.hydra
 #                                                                       ^ source.hydra
-#                                                                        ^^ source.hydra keyword.control.hydra
+#                                                                        ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                                                   ^ source.hydra
+#                                                                                    ^ source.hydra keyword.operator.equals.hydra
+#                                                                                     ^ source.hydra
+#                                                                                      ^^^^ source.hydra keyword.control.hydra
+#                                                                                          ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                           ^ source.hydra
+#                                                                                            ^^ source.hydra keyword.control.hydra
 >            TermSignature{typeParameters = typeParams, parameters = params, result = result})
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra

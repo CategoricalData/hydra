@@ -13,8 +13,10 @@ import hydra.core.lexical
 import hydra.core.lib.eithers as eithers
 import hydra.core.lib.equality
 import hydra.core.lib.lists as lists
+import hydra.core.lib.literals
 import hydra.core.lib.logic
 import hydra.core.lib.maps as maps
+import hydra.core.lib.math
 import hydra.core.lib.optionals as optionals
 import hydra.core.lib.pairs
 import hydra.core.lib.sets as sets
@@ -680,19 +682,24 @@ term generateRefBindings =
 term generateSignatureRef =
   λrefName, sig.
     let params := TermSignature[parameters] sig in
-    let paramFlags := lists.map
-        (λp. (
-            Name[] (Parameter[name] p),
+    let paramName := λi, p. optionals.withDefault
+          (strings.concat2 "arg" (printInt32 i))
+          (optionals.map (λn. Name[] n) (Parameter[name] p)) in
+    let indices := range 0:int32 (lists.length params) in
+    let paramFlags := lists.zipWith
+        (λi, p. (
+            paramName i p,
             (λt. case Type (deannotateType t) {
                 application a = case Type (deannotateType (ApplicationType[function] a)) {variable v = equal v Name{"hydra.core.typed.TypedName"}, _ = false},
                 _ = false})
               (deannotateType (Parameter[type] p))))
+        indices
         params in
-    let paramPairs := lists.map
-        (λp.
+    let paramPairs := lists.zipWith
+        (λi, p.
           let pt := Parameter[type] p
           in (
-            Name[] (Parameter[name] p),
+            paramName i p,
             ifElse
               ((λt. case Type (deannotateType t) {
                   application a = case Type (deannotateType (ApplicationType[function] a)) {variable v = equal v Name{"hydra.core.typed.TypedName"}, _ = false},
@@ -700,6 +707,7 @@ term generateSignatureRef =
                 (deannotateType pt))
               pt
               Type{application = ApplicationType{function = Type{variable = Name{"hydra.core.typed.TypedTerm"}}, argument = pt}}))
+        indices
         params in
     let appBody := lists.foldl
         (λacc, pf. Term{

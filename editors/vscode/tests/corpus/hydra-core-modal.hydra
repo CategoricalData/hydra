@@ -1,0 +1,164 @@
+## A model for modally qualified assertions over typed graphs
+module hydra.core.modal
+
+import hydra.core.graph
+import hydra.core.model
+
+## A statement together with a stable identifier and annotations
+type Assertion = record{
+
+  ## A stable identifier; other assertions may refer to it (hearsay, warrant, retraction)
+  name: Name,
+
+  ## The asserted statement
+  statement: Statement,
+
+  ## A map term, as in AnnotatedTerm: evidence, mode, basis, capture time, confidence
+  annotation: Term}
+
+## A modal operator applied to a statement. Variables in the body are scoped to the world which the envelope denotes.
+type Envelope = record{
+
+  ## The name of a Modality declared in the mode theory
+  modality: Name,
+
+  ## The index of the modality; required if and only if the modality is indexed
+  index: optional<Term>,
+
+  ## The qualified statement
+  body: Statement}
+
+## An equation between two terms of the data fragment, solved by unification rather than tested
+type Equation = record{
+
+  ## The left-hand side of the equation
+  left: Term,
+
+  ## The right-hand side of the equation
+  right: Term}
+
+## The projection of a store to a single world: the bound terms at that world, and its unresolved nulls
+type Fiber = record{
+
+  ## The world of the fiber
+  world: World,
+
+  ## The bound terms at that world
+  graph: Graph,
+
+  ## The unresolved variables of this fiber; each is an obligation
+  nulls: set<Name>}
+
+## A set of bindings, some of whose free variables are nulls (typed unknowns) rather than references
+type Fragment = record{
+
+  ## The bindings of the fragment, e.g. ford := record(Person){name = "Ford Prefect", birthPlace = v0}
+  bindings: list<Binding>,
+
+  ## The free variables of the bindings which are unknowns. Globally unique; scoped to the world of the enclosing envelope.
+  nulls: set<Name>}
+
+## A frame condition on the accessibility relation of a modality (the Sahlqvist menu: T, D, 4, B, 5)
+type FrameCondition = union{
+
+  ## Reflexive (T)
+  reflexive: unit,
+
+  ## Serial (D)
+  serial: unit,
+
+  ## Transitive (4)
+  transitive: unit,
+
+  ## Symmetric (B)
+  symmetric: unit,
+
+  ## Euclidean (5)
+  euclidean: unit}
+
+## A modality, declared by an application as data. No frame conditions means K; S4 is {reflexive, transitive}; KD45 is {serial, transitive, euclidean}.
+type Modality = record{
+
+  ## The name by which envelopes and rules refer to the modality, e.g. knows, obligatory, during, at
+  name: Name,
+
+  ## The frame conditions of the modality
+  frameConditions: set<FrameCondition>,
+
+  ## The index type, if any: an agent for knows, a time type for during, a place type for at
+  index: optional<Type>,
+
+  ## A schema record type realizing the accessibility relation (e.g. PartOf), if it is explicit rather than implicit
+  accessibility: optional<Name>}
+
+## The logic of an application: its modalities, and the rules relating them
+type ModeTheory = record{
+
+  ## The declared modalities
+  modalities: list<Modality>,
+
+  ## The rules, including bridge rules between modalities
+  rules: list<Rule>}
+
+## A tuple-generating dependency; with only equations in the consequent, an equality-generating dependency
+type Rule = record{
+
+  ## The name of the rule
+  name: Name,
+
+  ## The pattern variables; consequent-only variables are existential and become fresh nulls on firing
+  parameters: list<RuleParameter>,
+
+  ## The condition under which the rule fires
+  antecedent: Statement,
+
+  ## The statement produced; equations only for an EGD, a different envelope for a bridge rule
+  consequent: Statement,
+
+  ## Whether the rule is defeasible, i.e. its consequence is stored as a claim rather than applied unconditionally
+  defeasible: boolean}
+
+## A typed pattern variable of a rule
+type RuleParameter = record{
+
+  ## The name of the variable
+  name: Name,
+
+  ## The type of the variable; a parameter of type Statement is schematic
+  type: Type}
+
+## A statement in the object-level logic. Terms are restricted to the data fragment of Term.
+type Statement = union{
+
+  ## A partial or complete set of bindings
+  fragment: Fragment,
+
+  ## All of the statements hold
+  conjunction: list<Statement>,
+
+  ## Store policy: opaque unless a rule case-splits on it
+  disjunction: list<Statement>,
+
+  ## Store policy: admitted only under a modality
+  negation: Statement,
+
+  ## An equation, solved by unification
+  equation: Equation,
+
+  ## A modally qualified statement
+  modal: Envelope}
+
+## A set of assertions over one shared schema, with the application's mode theory
+type Store = record{
+
+  ## The schema, shared by every world
+  schema: map<Name, TypeScheme>,
+
+  ## The modalities and rules of the application
+  modeTheory: ModeTheory,
+
+  ## The assertions
+  assertions: list<Assertion>}
+
+## A world: an assignment of terms to modality names, e.g. {knows = alice, during = 1946}. The ground world is the empty map.
+type World = wrap(map<Name, Term>)

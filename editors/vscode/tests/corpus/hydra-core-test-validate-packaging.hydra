@@ -12,6 +12,7 @@ import hydra.core.model
 import hydra.core.packaging
 import hydra.core.print.error.packaging
 import hydra.core.testing
+import hydra.core.typing
 import hydra.core.util
 import hydra.core.validate.packaging
 import hydra.core.validation
@@ -34,6 +35,8 @@ term allTests =
       checkModulePartitionTests,
       checkNestedModuleNamesTests,
       checkPackageNameConventionTests,
+      checkParameterNameMismatchTests,
+      checkPrimitiveParameterNamesTests,
       checkUndeclaredDependenciesTests,
       kernelModuleTests,
       kernelPackageTests,
@@ -1876,6 +1879,493 @@ term checkPackageNameConventionTests =
                       packageName = PackageName{"hydra.kernel"}}})
                   "valid"
                   (λe. invalidPackageError e)}},
+        description = none,
+        tags = [],
+        provisions = []}]}
+
+term checkParameterNameMismatchTests =
+  TestGroup{
+    name = "checkParameterNameMismatch",
+    description = none,
+    subgroups = [],
+    cases = [
+      TestCaseWithMetadata{
+        name = "no signature: no error",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. match
+                  (checkParameterNameMismatch
+                    Module{
+                      name = ModuleName{"hydra.foo"},
+                      metadata = given(EntityMetadata{
+                          description = given("Test module hydra.foo"),
+                          comments = [],
+                          seeAlso = [],
+                          lifecycle = none,
+                          provisions = []}),
+                      dependencies = [],
+                      definitions = [
+                        Definition{
+                          term = TermDefinition{
+                            name = Name{"hydra.foo.bar"},
+                            metadata = none,
+                            signature = none,
+                            body = Term{
+                              annotated = AnnotatedTerm{
+                                body = Term{
+                                  literal = Literal{
+                                    string = "value"}},
+                                annotation = wrapAnnotationMap
+                                    (maps.fromList
+                                      [(Name{"description"}, Term{literal = Literal{string = "test description"}})])}}}}]})
+                  "valid"
+                  (λe. invalidModuleError e),
+            expected = λ_. match
+                  none
+                  "valid"
+                  (λe. invalidModuleError e)}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "signature names match the lambdas: no error",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. match
+                  (checkParameterNameMismatch
+                    Module{
+                      name = ModuleName{"hydra.foo"},
+                      metadata = given(EntityMetadata{
+                          description = given("Test module hydra.foo"),
+                          comments = [],
+                          seeAlso = [],
+                          lifecycle = none,
+                          provisions = []}),
+                      dependencies = [],
+                      definitions = [
+                        Definition{
+                          term = TermDefinition{
+                            name = Name{"hydra.foo.bar"},
+                            metadata = none,
+                            signature = given(TermSignature{
+                                typeParameters = [],
+                                parameters = [
+                                  Parameter{
+                                    name = given(Name{"x"}),
+                                    description = none,
+                                    type = Type{variable = Name{"hydra.foo.T"}},
+                                    isLazy = false,
+                                    annotations = none},
+                                  Parameter{
+                                    name = given(Name{"y"}),
+                                    description = none,
+                                    type = Type{variable = Name{"hydra.foo.T"}},
+                                    isLazy = false,
+                                    annotations = none}],
+                                result = Result{
+                                  description = none,
+                                  type = Type{
+                                    variable = Name{"hydra.foo.T"}},
+                                  annotations = none}}),
+                            body = Term{
+                              annotated = AnnotatedTerm{
+                                body = Term{
+                                  lambda = Lambda{
+                                    parameter = Name{"x"},
+                                    domain = none,
+                                    body = Term{
+                                      lambda = Lambda{
+                                        parameter = Name{"y"},
+                                        domain = none,
+                                        body = Term{
+                                          literal = Literal{
+                                            string = "value"}}}}}},
+                                annotation = wrapAnnotationMap
+                                    (maps.fromList
+                                      [(Name{"description"}, Term{literal = Literal{string = "test description"}})])}}}}]})
+                  "valid"
+                  (λe. invalidModuleError e),
+            expected = λ_. match
+                  none
+                  "valid"
+                  (λe. invalidModuleError e)}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "unnamed signature parameters are not checked",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. match
+                  (checkParameterNameMismatch
+                    Module{
+                      name = ModuleName{"hydra.foo"},
+                      metadata = given(EntityMetadata{
+                          description = given("Test module hydra.foo"),
+                          comments = [],
+                          seeAlso = [],
+                          lifecycle = none,
+                          provisions = []}),
+                      dependencies = [],
+                      definitions = [
+                        Definition{
+                          term = TermDefinition{
+                            name = Name{"hydra.foo.bar"},
+                            metadata = none,
+                            signature = given(TermSignature{
+                                typeParameters = [],
+                                parameters = [
+                                  Parameter{
+                                    name = none,
+                                    description = none,
+                                    type = Type{variable = Name{"hydra.foo.T"}},
+                                    isLazy = false,
+                                    annotations = none},
+                                  Parameter{
+                                    name = none,
+                                    description = none,
+                                    type = Type{variable = Name{"hydra.foo.T"}},
+                                    isLazy = false,
+                                    annotations = none}],
+                                result = Result{
+                                  description = none,
+                                  type = Type{
+                                    variable = Name{"hydra.foo.T"}},
+                                  annotations = none}}),
+                            body = Term{
+                              annotated = AnnotatedTerm{
+                                body = Term{
+                                  lambda = Lambda{
+                                    parameter = Name{"x"},
+                                    domain = none,
+                                    body = Term{
+                                      lambda = Lambda{
+                                        parameter = Name{"y"},
+                                        domain = none,
+                                        body = Term{
+                                          literal = Literal{
+                                            string = "value"}}}}}},
+                                annotation = wrapAnnotationMap
+                                    (maps.fromList
+                                      [(Name{"description"}, Term{literal = Literal{string = "test description"}})])}}}}]})
+                  "valid"
+                  (λe. invalidModuleError e),
+            expected = λ_. match
+                  none
+                  "valid"
+                  (λe. invalidModuleError e)}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "synthesized arg<i> names are not checked",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. match
+                  (checkParameterNameMismatch
+                    Module{
+                      name = ModuleName{"hydra.foo"},
+                      metadata = given(EntityMetadata{
+                          description = given("Test module hydra.foo"),
+                          comments = [],
+                          seeAlso = [],
+                          lifecycle = none,
+                          provisions = []}),
+                      dependencies = [],
+                      definitions = [
+                        Definition{
+                          term = TermDefinition{
+                            name = Name{"hydra.foo.bar"},
+                            metadata = none,
+                            signature = given(TermSignature{
+                                typeParameters = [],
+                                parameters = [
+                                  Parameter{
+                                    name = given(Name{"arg0"}),
+                                    description = none,
+                                    type = Type{variable = Name{"hydra.foo.T"}},
+                                    isLazy = false,
+                                    annotations = none},
+                                  Parameter{
+                                    name = given(Name{"arg1"}),
+                                    description = none,
+                                    type = Type{variable = Name{"hydra.foo.T"}},
+                                    isLazy = false,
+                                    annotations = none}],
+                                result = Result{
+                                  description = none,
+                                  type = Type{
+                                    variable = Name{"hydra.foo.T"}},
+                                  annotations = none}}),
+                            body = Term{
+                              annotated = AnnotatedTerm{
+                                body = Term{
+                                  lambda = Lambda{
+                                    parameter = Name{"x"},
+                                    domain = none,
+                                    body = Term{
+                                      lambda = Lambda{
+                                        parameter = Name{"y"},
+                                        domain = none,
+                                        body = Term{
+                                          literal = Literal{
+                                            string = "value"}}}}}},
+                                annotation = wrapAnnotationMap
+                                    (maps.fromList
+                                      [(Name{"description"}, Term{literal = Literal{string = "test description"}})])}}}}]})
+                  "valid"
+                  (λe. invalidModuleError e),
+            expected = λ_. match
+                  none
+                  "valid"
+                  (λe. invalidModuleError e)}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "an arg<i> name at another position is checked",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. match
+                  (checkParameterNameMismatch
+                    Module{
+                      name = ModuleName{"hydra.foo"},
+                      metadata = given(EntityMetadata{
+                          description = given("Test module hydra.foo"),
+                          comments = [],
+                          seeAlso = [],
+                          lifecycle = none,
+                          provisions = []}),
+                      dependencies = [],
+                      definitions = [
+                        Definition{
+                          term = TermDefinition{
+                            name = Name{"hydra.foo.bar"},
+                            metadata = none,
+                            signature = given(TermSignature{
+                                typeParameters = [],
+                                parameters = [
+                                  Parameter{
+                                    name = given(Name{"arg1"}),
+                                    description = none,
+                                    type = Type{variable = Name{"hydra.foo.T"}},
+                                    isLazy = false,
+                                    annotations = none}],
+                                result = Result{
+                                  description = none,
+                                  type = Type{
+                                    variable = Name{"hydra.foo.T"}},
+                                  annotations = none}}),
+                            body = Term{
+                              annotated = AnnotatedTerm{
+                                body = Term{
+                                  lambda = Lambda{
+                                    parameter = Name{"x"},
+                                    domain = none,
+                                    body = Term{
+                                      literal = Literal{
+                                        string = "value"}}}},
+                                annotation = wrapAnnotationMap
+                                    (maps.fromList
+                                      [(Name{"description"}, Term{literal = Literal{string = "test description"}})])}}}}]})
+                  "valid"
+                  (λe. invalidModuleError e),
+            expected = λ_. match
+                  given(InvalidModuleError{
+                    parameterNameMismatch = ParameterNameMismatchError{
+                      moduleName = ModuleName{"hydra.foo"},
+                      name = Name{"hydra.foo.bar"},
+                      position = 0:int32,
+                      signatureName = Name{"arg1"},
+                      binderName = Name{"x"}}})
+                  "valid"
+                  (λe. invalidModuleError e)}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "a signature name which differs from its lambda: error",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. match
+                  (checkParameterNameMismatch
+                    Module{
+                      name = ModuleName{"hydra.foo"},
+                      metadata = given(EntityMetadata{
+                          description = given("Test module hydra.foo"),
+                          comments = [],
+                          seeAlso = [],
+                          lifecycle = none,
+                          provisions = []}),
+                      dependencies = [],
+                      definitions = [
+                        Definition{
+                          term = TermDefinition{
+                            name = Name{"hydra.foo.bar"},
+                            metadata = none,
+                            signature = given(TermSignature{
+                                typeParameters = [],
+                                parameters = [
+                                  Parameter{
+                                    name = given(Name{"x"}),
+                                    description = none,
+                                    type = Type{variable = Name{"hydra.foo.T"}},
+                                    isLazy = false,
+                                    annotations = none},
+                                  Parameter{
+                                    name = given(Name{"y"}),
+                                    description = none,
+                                    type = Type{variable = Name{"hydra.foo.T"}},
+                                    isLazy = false,
+                                    annotations = none}],
+                                result = Result{
+                                  description = none,
+                                  type = Type{
+                                    variable = Name{"hydra.foo.T"}},
+                                  annotations = none}}),
+                            body = Term{
+                              annotated = AnnotatedTerm{
+                                body = Term{
+                                  lambda = Lambda{
+                                    parameter = Name{"x"},
+                                    domain = none,
+                                    body = Term{
+                                      lambda = Lambda{
+                                        parameter = Name{"z"},
+                                        domain = none,
+                                        body = Term{
+                                          literal = Literal{
+                                            string = "value"}}}}}},
+                                annotation = wrapAnnotationMap
+                                    (maps.fromList
+                                      [(Name{"description"}, Term{literal = Literal{string = "test description"}})])}}}}]})
+                  "valid"
+                  (λe. invalidModuleError e),
+            expected = λ_. match
+                  given(InvalidModuleError{
+                    parameterNameMismatch = ParameterNameMismatchError{
+                      moduleName = ModuleName{"hydra.foo"},
+                      name = Name{"hydra.foo.bar"},
+                      position = 1:int32,
+                      signatureName = Name{"y"},
+                      binderName = Name{"z"}}})
+                  "valid"
+                  (λe. invalidModuleError e)}},
+        description = none,
+        tags = [],
+        provisions = []}]}
+
+term checkPrimitiveParameterNamesTests =
+  TestGroup{
+    name = "checkPrimitiveParameterNames",
+    description = none,
+    subgroups = [],
+    cases = [
+      TestCaseWithMetadata{
+        name = "all parameters named: no error",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. match
+                  (checkPrimitiveParameterNames
+                    Module{
+                      name = ModuleName{"hydra.foo"},
+                      metadata = given(EntityMetadata{
+                          description = given("Test module hydra.foo"),
+                          comments = [],
+                          seeAlso = [],
+                          lifecycle = none,
+                          provisions = []}),
+                      dependencies = [],
+                      definitions = [
+                        Definition{
+                          primitive = PrimitiveDefinition{
+                            name = Name{"hydra.foo.prim"},
+                            metadata = none,
+                            signature = TermSignature{
+                              typeParameters = [],
+                              parameters = [
+                                Parameter{
+                                  name = given(Name{"x"}),
+                                  description = none,
+                                  type = Type{variable = Name{"hydra.foo.T"}},
+                                  isLazy = false,
+                                  annotations = none},
+                                Parameter{
+                                  name = given(Name{"y"}),
+                                  description = none,
+                                  type = Type{variable = Name{"hydra.foo.T"}},
+                                  isLazy = false,
+                                  annotations = none}],
+                              result = Result{
+                                description = none,
+                                type = Type{
+                                  variable = Name{"hydra.foo.T"}},
+                                annotations = none}},
+                            isPure = true,
+                            isTotal = true,
+                            defaultImplementation = none}}]})
+                  "valid"
+                  (λe. invalidModuleError e),
+            expected = λ_. match
+                  none
+                  "valid"
+                  (λe. invalidModuleError e)}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "an unnamed parameter: error",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. match
+                  (checkPrimitiveParameterNames
+                    Module{
+                      name = ModuleName{"hydra.foo"},
+                      metadata = given(EntityMetadata{
+                          description = given("Test module hydra.foo"),
+                          comments = [],
+                          seeAlso = [],
+                          lifecycle = none,
+                          provisions = []}),
+                      dependencies = [],
+                      definitions = [
+                        Definition{
+                          primitive = PrimitiveDefinition{
+                            name = Name{"hydra.foo.prim"},
+                            metadata = none,
+                            signature = TermSignature{
+                              typeParameters = [],
+                              parameters = [
+                                Parameter{
+                                  name = given(Name{"x"}),
+                                  description = none,
+                                  type = Type{variable = Name{"hydra.foo.T"}},
+                                  isLazy = false,
+                                  annotations = none},
+                                Parameter{
+                                  name = none,
+                                  description = none,
+                                  type = Type{variable = Name{"hydra.foo.T"}},
+                                  isLazy = false,
+                                  annotations = none}],
+                              result = Result{
+                                description = none,
+                                type = Type{
+                                  variable = Name{"hydra.foo.T"}},
+                                annotations = none}},
+                            isPure = true,
+                            isTotal = true,
+                            defaultImplementation = none}}]})
+                  "valid"
+                  (λe. invalidModuleError e),
+            expected = λ_. match
+                  given(InvalidModuleError{
+                    unnamedPrimitiveParameter = UnnamedPrimitiveParameterError{
+                      moduleName = ModuleName{"hydra.foo"},
+                      name = Name{"hydra.foo.prim"},
+                      position = 1:int32}})
+                  "valid"
+                  (λe. invalidModuleError e)}},
         description = none,
         tags = [],
         provisions = []}]}

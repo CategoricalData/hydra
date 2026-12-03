@@ -23,6 +23,15 @@ import hydra.core.validation
 import hydra.core.variables
 import hydra.core.variants
 
+## Collect the annotation payload terms of every annotated type within a type, outermost first. The keys of a map-term annotation are names, not variable references, so only the values of such a map are payloads
+term annotationsInType =
+  λtyp.
+    let nested := lists.concat (lists.map (λt. annotationsInType t) (subtypes typ))
+    in case Type typ {
+      annotated at = let ann := AnnotatedType[annotation] at
+        in lists.concat2 (case Term ann {map m = maps.elems m, _ = lists.singleton ann}) nested,
+      _ = nested}
+
 ## Append a rule-tagged InvalidTermError finding to a ValidationResult, classifying as error or warning per the profile and respecting maxErrors/maxWarnings bounds.
 term appendFinding =
   λp, acc, finding. optionals.match
@@ -773,6 +782,22 @@ term checkTerm =
               none],
       _ = none}
 
+## Validate the annotation terms of the types at a term node against the environment enclosing that node
+term checkTypeAnnotations =
+  λp, typed, cx, acc, trm.
+    let validateIn := λenv, typ, a. mergeResults a (typeAnnotations p typed env typ)
+    in case Term trm {
+      lambda l = optionals.match (Lambda[domain] l) acc (λdom. validateIn cx dom acc),
+      let lt = lists.foldl
+          (λa, b. optionals.match
+              (Binding[typeScheme] b)
+              a
+              (λts. validateIn cx (TypeScheme[body] ts) a))
+          acc
+          (Let[bindings] lt),
+      typeApplication ta = validateIn cx (TypeApplicationTerm[type] ta) acc,
+      _ = acc}
+
 ## Check a type for type variables not bound in the current scope
 term checkUndefinedTypeVariablesInType =
   λpath, cx, typ, mkError.
@@ -912,6 +937,12 @@ term kernelDefaultCoreProfile =
     maxErrors = 1:int32,
     maxWarnings = 20:int32}
 
+## Concatenate the errors and the warnings of two validation results
+term mergeResults =
+  λa, b. ValidationResult{
+      errors = lists.concat2 (ValidationResult[errors] a) (ValidationResult[errors] b),
+      warnings = lists.concat2 (ValidationResult[warnings] a) (ValidationResult[warnings] b)}
+
 ## Resolve a type name to the annotation-stripped type it names in the current graph scope, or none if it does not resolve.
 term resolveNominalType =
   λcx, tname.
@@ -956,9 +987,14 @@ term term =
               (lists.length (ValidationResult[errors] acc1))
               (ValidationProfile[maxErrors] p))
             acc1
-            (recurse acc1 trm)))
+            (recurse
+              (lists.foldl
+                (λa, child. checkTypeAnnotations p typed cx a child)
+                acc1
+                (subterms trm))
+              trm)))
       g
-      ValidationResult{errors = [], warnings = []}
+      (checkTypeAnnotations p typed g ValidationResult{errors = [], warnings = []} t)
       t
 
 ## Validate a type against the given ValidationProfile, threading a ValidationResult accumulator through subtypes. Nominal types are resolved through the given schema where a check needs them (e.g. comparability of map keys and set elements). Errors hard-stop traversal once maxErrors is reached.
@@ -1007,6 +1043,13 @@ term type =
               fields,
           wrap wt = `type` p schema acc1 boundVars wt,
           _ = acc1}))
+
+## Validate the annotation term of every annotated type within a type against the environment of the given graph
+term typeAnnotations =
+  λp, typed, g, typ. lists.foldl
+      (λr, ann. mergeResults r (`term` p typed g ann))
+      ValidationResult{errors = [], warnings = []}
+      (annotationsInType typ)
 
 ## Check a single type node for validation errors. Rules disabled by the profile are not evaluated.
 term validateTypeNode =

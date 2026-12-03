@@ -1,4 +1,4 @@
-## Test cases for type unification operations
+## Test cases for type and term unification operations
 module hydra.core.test.unification
 
 import hydra.core.lexical
@@ -7,6 +7,7 @@ import hydra.core.lib.lists as lists
 import hydra.core.lib.literals
 import hydra.core.lib.maps as maps
 import hydra.core.lib.pairs
+import hydra.core.lib.sets as sets
 import hydra.core.lib.strings as strings
 import hydra.core.model
 import hydra.core.print.model
@@ -14,7 +15,7 @@ import hydra.core.testing
 import hydra.core.typing
 import hydra.core.unification
 
-## Test cases for type unification operations
+## Test cases for type and term unification operations
 term allTests =
   TestGroup{
     name = "unification",
@@ -1948,6 +1949,546 @@ term allTests =
                             right = Type{
                               literal = LiteralType{
                                 `string`}}}}
+                        "test"),
+                expected = λ_. "failure"}},
+            description = none,
+            tags = [],
+            provisions = []}]},
+      TestGroup{
+        name = "unifyTerms",
+        description = none,
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "unify identical literals",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
+                          [
+                            "{",
+                            strings.join
+                              ", "
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `term` (second p)]) (maps.toList (TermSubst[] ts))),
+                            "}"])
+                      (unifyTerms
+                        (sets.fromList [])
+                        Term{
+                          literal = Literal{
+                            integer = IntegerValue{
+                              int32 = 1:int32}}}
+                        Term{
+                          literal = Literal{
+                            integer = IntegerValue{
+                              int32 = 1:int32}}}
+                        "test"),
+                expected = λ_. strings.concat
+                      [
+                        "{",
+                        strings.join
+                          ", "
+                          (lists.map (λp. strings.concat [Name[] (first p), ": ", `term` (second p)]) (maps.toList (TermSubst[] TermSubst{{=}}))),
+                        "}"]}},
+            description = none,
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "unify identical references",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
+                          [
+                            "{",
+                            strings.join
+                              ", "
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `term` (second p)]) (maps.toList (TermSubst[] ts))),
+                            "}"])
+                      (unifyTerms
+                        (sets.fromList [])
+                        Term{variable = Name{"r"}}
+                        Term{variable = Name{"r"}}
+                        "test"),
+                expected = λ_. strings.concat
+                      [
+                        "{",
+                        strings.join
+                          ", "
+                          (lists.map (λp. strings.concat [Name[] (first p), ": ", `term` (second p)]) (maps.toList (TermSubst[] TermSubst{{=}}))),
+                        "}"]}},
+            description = none,
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "unify null with literal",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
+                          [
+                            "{",
+                            strings.join
+                              ", "
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `term` (second p)]) (maps.toList (TermSubst[] ts))),
+                            "}"])
+                      (unifyTerms
+                        (sets.fromList [Name{"x"}])
+                        Term{variable = Name{"x"}}
+                        Term{
+                          literal = Literal{
+                            string = "a"}}
+                        "test"),
+                expected = λ_. strings.concat
+                      [
+                        "{",
+                        strings.join
+                          ", "
+                          (lists.map
+                            (λp. strings.concat [Name[] (first p), ": ", `term` (second p)])
+                            (maps.toList (TermSubst[] TermSubst{{Name{"x"} = Term{literal = Literal{string = "a"}}}}))),
+                        "}"]}},
+            description = none,
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "unify literal with null",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
+                          [
+                            "{",
+                            strings.join
+                              ", "
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `term` (second p)]) (maps.toList (TermSubst[] ts))),
+                            "}"])
+                      (unifyTerms
+                        (sets.fromList [Name{"x"}])
+                        Term{
+                          literal = Literal{
+                            string = "a"}}
+                        Term{variable = Name{"x"}}
+                        "test"),
+                expected = λ_. strings.concat
+                      [
+                        "{",
+                        strings.join
+                          ", "
+                          (lists.map
+                            (λp. strings.concat [Name[] (first p), ": ", `term` (second p)])
+                            (maps.toList (TermSubst[] TermSubst{{Name{"x"} = Term{literal = Literal{string = "a"}}}}))),
+                        "}"]}},
+            description = none,
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "unify two nulls",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
+                          [
+                            "{",
+                            strings.join
+                              ", "
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `term` (second p)]) (maps.toList (TermSubst[] ts))),
+                            "}"])
+                      (unifyTerms
+                        (sets.fromList [Name{"x"}, Name{"y"}])
+                        Term{variable = Name{"x"}}
+                        Term{variable = Name{"y"}}
+                        "test"),
+                expected = λ_. strings.concat
+                      [
+                        "{",
+                        strings.join
+                          ", "
+                          (lists.map
+                            (λp. strings.concat [Name[] (first p), ": ", `term` (second p)])
+                            (maps.toList (TermSubst[] TermSubst{{Name{"x"} = Term{variable = Name{"y"}}}}))),
+                        "}"]}},
+            description = none,
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "unify lists elementwise",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
+                          [
+                            "{",
+                            strings.join
+                              ", "
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `term` (second p)]) (maps.toList (TermSubst[] ts))),
+                            "}"])
+                      (unifyTerms
+                        (sets.fromList [Name{"x"}, Name{"y"}])
+                        Term{
+                          list = [Term{variable = Name{"x"}}, Term{variable = Name{"y"}}]}
+                        Term{
+                          list = [
+                            Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                            Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]}
+                        "test"),
+                expected = λ_. strings.concat
+                      [
+                        "{",
+                        strings.join
+                          ", "
+                          (lists.map
+                            (λp. strings.concat [Name[] (first p), ": ", `term` (second p)])
+                            (maps.toList
+                              (TermSubst[]
+                                TermSubst{{
+                                  Name{"x"} = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                                  Name{"y"} = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}}))),
+                        "}"]}},
+            description = none,
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "unify pairs",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
+                          [
+                            "{",
+                            strings.join
+                              ", "
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `term` (second p)]) (maps.toList (TermSubst[] ts))),
+                            "}"])
+                      (unifyTerms
+                        (sets.fromList [Name{"x"}])
+                        Term{
+                          pair = (Term{variable = Name{"x"}}, Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}})}
+                        Term{
+                          pair = (
+                              Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                              Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}})}
+                        "test"),
+                expected = λ_. strings.concat
+                      [
+                        "{",
+                        strings.join
+                          ", "
+                          (lists.map
+                            (λp. strings.concat [Name[] (first p), ": ", `term` (second p)])
+                            (maps.toList (TermSubst[] TermSubst{{Name{"x"} = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}))),
+                        "}"]}},
+            description = none,
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "unify records fieldwise",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
+                          [
+                            "{",
+                            strings.join
+                              ", "
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `term` (second p)]) (maps.toList (TermSubst[] ts))),
+                            "}"])
+                      (unifyTerms
+                        (sets.fromList [Name{"x"}])
+                        Term{
+                          record = Record{
+                            typeName = Name{"Person"},
+                            fields = [Field{name = Name{"name"}, term = Term{variable = Name{"x"}}}]}}
+                        Term{
+                          record = Record{
+                            typeName = Name{"Person"},
+                            fields = [Field{name = Name{"name"}, term = Term{literal = Literal{string = "Ford"}}}]}}
+                        "test"),
+                expected = λ_. strings.concat
+                      [
+                        "{",
+                        strings.join
+                          ", "
+                          (lists.map
+                            (λp. strings.concat [Name[] (first p), ": ", `term` (second p)])
+                            (maps.toList (TermSubst[] TermSubst{{Name{"x"} = Term{literal = Literal{string = "Ford"}}}}))),
+                        "}"]}},
+            description = none,
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "unify optionals",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
+                          [
+                            "{",
+                            strings.join
+                              ", "
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `term` (second p)]) (maps.toList (TermSubst[] ts))),
+                            "}"])
+                      (unifyTerms
+                        (sets.fromList [Name{"x"}])
+                        Term{
+                          optional = given(Term{
+                              variable = Name{"x"}})}
+                        Term{
+                          optional = given(Term{
+                              literal = Literal{
+                                integer = IntegerValue{
+                                  int32 = 1:int32}}})}
+                        "test"),
+                expected = λ_. strings.concat
+                      [
+                        "{",
+                        strings.join
+                          ", "
+                          (lists.map
+                            (λp. strings.concat [Name[] (first p), ": ", `term` (second p)])
+                            (maps.toList (TermSubst[] TermSubst{{Name{"x"} = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}))),
+                        "}"]}},
+            description = none,
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "unify shared null consistently",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
+                          [
+                            "{",
+                            strings.join
+                              ", "
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `term` (second p)]) (maps.toList (TermSubst[] ts))),
+                            "}"])
+                      (unifyTerms
+                        (sets.fromList [Name{"x"}])
+                        Term{
+                          pair = (Term{variable = Name{"x"}}, Term{variable = Name{"x"}})}
+                        Term{
+                          pair = (
+                              Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                              Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}})}
+                        "test"),
+                expected = λ_. strings.concat
+                      [
+                        "{",
+                        strings.join
+                          ", "
+                          (lists.map
+                            (λp. strings.concat [Name[] (first p), ": ", `term` (second p)])
+                            (maps.toList (TermSubst[] TermSubst{{Name{"x"} = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}))),
+                        "}"]}},
+            description = none,
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "unify shared null with conflicting literals",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
+                          [
+                            "{",
+                            strings.join
+                              ", "
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `term` (second p)]) (maps.toList (TermSubst[] ts))),
+                            "}"])
+                      (unifyTerms
+                        (sets.fromList [Name{"x"}])
+                        Term{
+                          pair = (Term{variable = Name{"x"}}, Term{variable = Name{"x"}})}
+                        Term{
+                          pair = (
+                              Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                              Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}})}
+                        "test"),
+                expected = λ_. "failure"}},
+            description = none,
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "unify reference with literal",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
+                          [
+                            "{",
+                            strings.join
+                              ", "
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `term` (second p)]) (maps.toList (TermSubst[] ts))),
+                            "}"])
+                      (unifyTerms
+                        (sets.fromList [])
+                        Term{variable = Name{"r"}}
+                        Term{
+                          literal = Literal{
+                            string = "a"}}
+                        "test"),
+                expected = λ_. "failure"}},
+            description = none,
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "unify two different references",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
+                          [
+                            "{",
+                            strings.join
+                              ", "
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `term` (second p)]) (maps.toList (TermSubst[] ts))),
+                            "}"])
+                      (unifyTerms
+                        (sets.fromList [])
+                        Term{variable = Name{"r"}}
+                        Term{variable = Name{"s"}}
+                        "test"),
+                expected = λ_. "failure"}},
+            description = none,
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "unify null with a term containing it",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
+                          [
+                            "{",
+                            strings.join
+                              ", "
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `term` (second p)]) (maps.toList (TermSubst[] ts))),
+                            "}"])
+                      (unifyTerms
+                        (sets.fromList [Name{"x"}])
+                        Term{variable = Name{"x"}}
+                        Term{
+                          list = [Term{variable = Name{"x"}}]}
+                        "test"),
+                expected = λ_. "failure"}},
+            description = none,
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "unify different literals",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
+                          [
+                            "{",
+                            strings.join
+                              ", "
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `term` (second p)]) (maps.toList (TermSubst[] ts))),
+                            "}"])
+                      (unifyTerms
+                        (sets.fromList [])
+                        Term{
+                          literal = Literal{
+                            integer = IntegerValue{
+                              int32 = 1:int32}}}
+                        Term{
+                          literal = Literal{
+                            integer = IntegerValue{
+                              int32 = 2:int32}}}
+                        "test"),
+                expected = λ_. "failure"}},
+            description = none,
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "unify lists of different lengths",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
+                          [
+                            "{",
+                            strings.join
+                              ", "
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `term` (second p)]) (maps.toList (TermSubst[] ts))),
+                            "}"])
+                      (unifyTerms
+                        (sets.fromList [])
+                        Term{
+                          list = [Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}]}
+                        Term{
+                          list = [
+                            Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                            Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]}
+                        "test"),
+                expected = λ_. "failure"}},
+            description = none,
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "unify records of different types",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
+                          [
+                            "{",
+                            strings.join
+                              ", "
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `term` (second p)]) (maps.toList (TermSubst[] ts))),
+                            "}"])
+                      (unifyTerms
+                        (sets.fromList [])
+                        Term{
+                          record = Record{
+                            typeName = Name{"Person"},
+                            fields = [Field{name = Name{"name"}, term = Term{literal = Literal{string = "a"}}}]}}
+                        Term{
+                          record = Record{
+                            typeName = Name{"Place"},
+                            fields = [Field{name = Name{"name"}, term = Term{literal = Literal{string = "a"}}}]}}
+                        "test"),
+                expected = λ_. "failure"}},
+            description = none,
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "unify optional with empty optional",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
+                          [
+                            "{",
+                            strings.join
+                              ", "
+                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `term` (second p)]) (maps.toList (TermSubst[] ts))),
+                            "}"])
+                      (unifyTerms
+                        (sets.fromList [Name{"x"}])
+                        Term{
+                          optional = given(Term{
+                              variable = Name{"x"}})}
+                        Term{optional = none}
                         "test"),
                 expected = λ_. "failure"}},
             description = none,

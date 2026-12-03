@@ -139,6 +139,14 @@ term subtermStep =
       typeLambdaBody _ = "typeLambdaBody",
       wrapBody _ = "wrapBody"}
 
+## Print a term unification error as a string
+term termUnificationError =
+  λe.
+    let lt := TermUnificationError[leftTerm] e in
+    let rt := TermUnificationError[rightTerm] e in
+    let msg := TermUnificationError[message] e in
+    strings.concat ["term unification error: cannot unify ", `term` lt, " with ", `term` rt, ": ", msg]
+
 ## Print a type arity mismatch error as a string
 term typeArityMismatchError =
   λe.
