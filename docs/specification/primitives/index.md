@@ -27,8 +27,8 @@ For the conformance meaning of this catalog, see the specification index.
 
 ### Signature notation
 
-Signatures are written in Hydra's normative textual type syntax (`hydra.show.core`, becoming
-`hydra.print.core`; the syntax may evolve, and this page tracks it):
+Signatures are written in Hydra's normative textual type syntax (as printed by
+`hydra.core.print.model`; the syntax may evolve, and this page tracks it):
 type schemes as `∀t1,t2. (class t1) ⇒ <body>`; function types arrow-joined,
 `t1 → t2 → t3`; container types in angle brackets, `list<T>`, `optional<T>`, `either<L, R>`,
 `map<K, V>`, `set<T>`, `pair<A, B>`, `effect<T>`; literal types lowercase (`string`, `int32`,
@@ -74,7 +74,7 @@ primitives that perform no comparison themselves.
 
 1. Function and configuration arguments come first; the principal data argument comes last
    (`lists.map f xs`, `lists.foldl f acc xs`, `maps.insert k v m`).
-2. Eliminators take the scrutinee first (`optionals.cases m default f`, `eithers.bind m f`).
+2. Eliminators take the scrutinee first (`optionals.match m default f`, `eithers.bind m f`).
 
 Documented exceptions (`math.atan2 y x`, `math.logBase b x`, default-first
 `optionals.withDefault default m`) are noted in their entries.

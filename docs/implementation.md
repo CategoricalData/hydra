@@ -562,7 +562,7 @@ and is **the** canonical registry for its module name:
 | **hydra.core.lib.functions** | 4 | `compose`, `const`, `flip`, `identity` |
 | **hydra.core.lib.hashing** | 2 | `sha256`, `sha256Hex` |
 | **hydra.core.lib.lists** | 43 | `map`, `filter`, `foldl`, `concat`, `sort` |
-| **hydra.core.lib.literals** | 55 | Type conversions, parsing, showing |
+| **hydra.core.lib.literals** | 55 | Type conversions, parsing, printing |
 | **hydra.core.lib.logic** | 4 | `and`, `or`, `not`, `ifElse` |
 | **hydra.core.lib.maps** | 23 | `lookup`, `insert`, `keys`, `toList` |
 | **hydra.core.lib.math** | 42 | `add`, `mul`, `acos`, `abs` |

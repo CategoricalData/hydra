@@ -164,10 +164,10 @@ available.
 **Optional and wrapped-type positions always decode as present/wrapped first.** Decoding at
 an `optional<T>` type never reads `{"@var": ...}` as "the whole optional position is a
 variable" — it reads it the same way it reads any other JSON value in that position: as a
-present value (`Just`) whose payload, decoded against `T`, happens to be a variable. The
-result is `Term.optional(Just(Term.variable "x"))`, not a bare `Term.variable "x"`. The same
+present value (`given`) whose payload, decoded against `T`, happens to be a variable. The
+result is `Term.optional(given(Term.variable "x"))`, not a bare `Term.variable "x"`. The same
 holds for a wrapped type: decoding produces `Term.wrap(_, Term.variable "x")`, not a bare
-variable. This falls out of the ordinary optional/wrap decoding rule — `Just`'s wrapper
+variable. This falls out of the ordinary optional/wrap decoding rule — `given`'s wrapper
 carries no JSON-level marker of its own (see [Optional fields](#optional-fields)), so the
 decoder always reconstructs it structurally from the type, regardless of what the inner
 value's own shape turns out to be, variable or otherwise.

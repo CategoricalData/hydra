@@ -71,7 +71,7 @@ The decision rule:
 - **Make it a primitive** when there is no way to express it in Hydra terms, or no
   acceptable way: effectful operations (most of `hydra.core.lib.effects`, file and console
   I/O), host-native computation (arithmetic, character predicates, regex matching),
-  and fundamental eliminators (`optionals.cases`, `pairs.first`) that bottom out the
+  and fundamental eliminators (`optionals.match`, `pairs.first`) that bottom out the
   term language.
 - **Make it a term definition** when it can be written in Hydra in terms of existing
   primitives and term constructs. For example, `fileName : FilePath -> FileName`
@@ -129,9 +129,9 @@ Use result types that express failure, such as `optional<T>` or `either<E, T>`.
 
 Examples:
 
-- `maybeHead : list<a> -> optional<a>` rather than `head : list<a> -> a`
-- `maybeTail : list<a> -> optional<list<a>>` rather than `tail : list<a> -> list<a>`
-- `maybeDiv : int32 -> int32 -> optional<int32>` rather than `div : int32 -> int32 -> int32`
+- `head : list<a> -> optional<a>` rather than a partial `list<a> -> a`
+- `tail : list<a> -> optional<list<a>>` rather than a partial `list<a> -> list<a>`
+- `div : int32 -> int32 -> optional<int32>` rather than a partial `int32 -> int32 -> int32`
 
 Hydra removed `hydra.lib.maybes.fromJust` as a primitive in v0.15.0 for this reason.
 If a caller needs to collapse an optional value in a context where absence is impossible,
@@ -370,7 +370,7 @@ fromOptional = defineWithDefault "fromOptional" "Return the contained value or a
 ```
 
 Not every primitive has a meaningful default. Fundamental operations
-(`optionals.cases`, `pairs.first`, character predicates, arithmetic) cannot be
+(`optionals.match`, `pairs.first`, character predicates, arithmetic) cannot be
 expressed in terms of other primitives — those use `define` (no default) and rely on the
 host's native implementation.
 
@@ -569,7 +569,7 @@ There is no separate "interpreter-shape" Defaults module any more
 (issue #437). Either a primitive has a portable default that fits its
 public signature — write it inline with `defineWithDefault` — or it doesn't,
 and the registry entry uses `define`. `define` is the right choice for:
-fundamental eliminators (`optionals.cases`, `eithers.either`,
+fundamental eliminators (`optionals.match`, `eithers.either`,
 `pairs.first`, `lists.foldl`, `logic.ifElse`), host-native operations
 (arithmetic, regex, literal parsing), and any primitive whose only
 sensible implementation would have to reference itself.
@@ -900,7 +900,7 @@ constant to update. Two things deserve special care.
 
 **Flip every call site, not just the definition.** Removing a primitive in favour of
 another (e.g. the #401 replacement of the value-first `optionals.maybe` eliminator with
-the scrutinee-first `optionals.cases`) means rewriting every reference, including ones that
+the scrutinee-first `optionals.match`) means rewriting every reference, including ones that
 do not match a simple text search: DSL call sites (`Optionals.maybe`), name-binding
 references (`_optionals_maybe`), hardcoded `Name "hydra.core.lib.optionals.maybe"` literals in
 phantom helpers, and the per-host runtime registries (Java `Libraries.java`, Python

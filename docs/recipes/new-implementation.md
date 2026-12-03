@@ -401,7 +401,7 @@ mark, are:
 | Primitive | Lazy parameter(s) | Why |
 |-----------|-------------------|-----|
 | `hydra.core.lib.logic.ifElse` | both `then` and `else` branches | Only the chosen branch should be evaluated |
-| `hydra.core.lib.optionals.cases` | the `none`-case default value | Only evaluated when the optional is none |
+| `hydra.core.lib.optionals.match` | the `none`-case default value | Only evaluated when the optional is none |
 | `hydra.core.lib.optionals.fromOptional` | the default value | Only evaluated when the optional is none |
 | `hydra.core.lib.eithers.fromLeft` | the default value | Only evaluated when the Either is Right |
 | `hydra.core.lib.eithers.fromRight` | the default value | Only evaluated when the Either is Left |

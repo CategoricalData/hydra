@@ -1248,8 +1248,8 @@ import Hydra.Core.Dsl.Lib.Math as Math
 Math.add (int32 2) (int32 3)        -- Addition
 Math.sub (int32 5) (int32 2)        -- Subtraction
 Math.mul (int32 4) (int32 3)        -- Multiplication
-Math.maybeDiv (int32 10) (int32 2)  -- Safe division (returns Maybe; Nothing on divisor 0)
-Math.maybeMod (int32 10) (int32 3)  -- Safe modulo (returns Maybe; Nothing on divisor 0)
+Math.div (int32 10) (int32 2)  -- Safe division (returns optional; none on divisor 0)
+Math.mod (int32 10) (int32 3)  -- Safe modulo (returns optional; none on divisor 0)
 Math.abs (int32 (-5))               -- Absolute value
 ```
 
@@ -1273,9 +1273,9 @@ import Hydra.Core.Dsl.Lib.Lists as Lists
 Lists.map (lambda "x" (Math.add (var "x") (int32 1))) myList
 Lists.filter (lambda "x" (Math.gt (var "x") (int32 0))) myList
 Lists.foldl (lambda "acc" (lambda "x" (Math.add (var "acc") (var "x")))) (int32 0) myList
-Lists.maybeHead myList              -- Maybe<a>: first element, Nothing if empty
-Lists.maybeTail myList              -- Maybe<[a]>: all but first, Nothing if empty
-Lists.uncons myList                 -- Maybe<(a, [a])>: head-and-tail combined
+Lists.head myList                   -- optional<a>: first element, none if empty
+Lists.tail myList                   -- optional<[a]>: all but first, none if empty
+Lists.uncons myList                 -- optional<(a, [a])>: head-and-tail combined
 Lists.concat list1 list2
 Lists.reverse myList
 Lists.length myList
@@ -1610,7 +1610,7 @@ import Hydra.Core.Dsl.Lib.Eithers as Eithers
 safeDivide :: TypedTerm (Int -> Int -> Either String Int)
 safeDivide = "x" ~> "y" ~>
   Optionals.cases
-    (Math.maybeDiv (var "x") (var "y"))
+    (Math.div (var "x") (var "y"))
     (left (string "Division by zero"))
     ("q" ~> right (var "q"))
 ```

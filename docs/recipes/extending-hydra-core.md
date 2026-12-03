@@ -129,7 +129,7 @@ def "Term" $
   that all record/union fields must be alphabetical)*
 - Use appropriate type combinators:
   - `Types.either_` for Either types
-  - `optional` for Maybe types
+  - `optional` for optional types
   - `list` for list types
   - `Types.map` for map types
 - Add supporting type definitions if needed (e.g., `EitherType`)
@@ -155,7 +155,7 @@ right (TypedTerm term) = TypedTerm $ Terms.right term
 ```
 
 Type-only changes can skip this step. If a term constructor is missing, add it
-following existing patterns like `just` and `nothing` for `Maybe`.
+following existing patterns like `given` and `none` for `optional`.
 
 ---
 
@@ -372,12 +372,12 @@ typeOfEitherDef = define "typeOfEither" $
       Eithers.bind (ref typeOfDef @@ var "tx" @@ list [] @@ var "leftTerm") ("leftType" ~>
       Eithers.bind (ref checkTypeVariablesDef @@ var "tx" @@ var "leftType") ("_" ~>
       right $ Core.typeEither $ Core.eitherType (var "leftType")
-        (Optionals.fromOptional (Core.typeVariable $ Core.name $ string "a") (Lists.maybeAt (int32 1) $ var "typeArgs")))))
+        (Optionals.fromOptional (Core.typeVariable $ Core.name $ string "a") (Lists.at (int32 1) $ var "typeArgs")))))
     ("rightTerm" ~>
       Eithers.bind (ref typeOfDef @@ var "tx" @@ list [] @@ var "rightTerm") ("rightType" ~>
       Eithers.bind (ref checkTypeVariablesDef @@ var "tx" @@ var "rightType") ("_" ~>
       right $ Core.typeEither $ Core.eitherType
-        (Optionals.fromOptional (Core.typeVariable $ Core.name $ string "a") (Lists.maybeAt (int32 0) $ var "typeArgs")) (var "rightType"))))
+        (Optionals.fromOptional (Core.typeVariable $ Core.name $ string "a") (Lists.at (int32 0) $ var "typeArgs")) (var "rightType"))))
     (var "et"))
 ```
 

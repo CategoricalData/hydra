@@ -247,10 +247,10 @@ Modules are encoded using Hydra's type-directed JSON format:
 - Unions use single-key objects (`{"variant": value}`)
 - Wrapped types encode the inner value directly
 - Maps use `[{"@key": k, "@value": v}, ...]` format
-- Simple optionals (`Maybe(T)` where `T` is not `Maybe`): `null` for Nothing,
-  plain value for Just.
-  In records, Nothing fields are omitted entirely.
-- Nested optionals (`Maybe(Maybe(T))`): `null` for Nothing, `[value]` for Just
+- Simple optionals (`optional<T>` where `T` is not itself optional): `null` for none,
+  plain value for given.
+  In records, none fields are omitted entirely.
+- Nested optionals (`optional<optional<T>>`): `null` for none, `[value]` for given
   (array-wrapped for round-trip fidelity)
 
 ## Related Documentation

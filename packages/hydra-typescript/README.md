@@ -91,10 +91,10 @@ wrapped in an `as any` cast at emission time (`tsAsAny` helper, backed
 by the `Expression_asExpression` AST node):
 
 - **Term_pair** — `[a, b] as any` so TS infers tuple, not `(A|B)[]`.
-- **Term_inject / Term_maybe / Term_either** — discriminated-union
+- **Term_inject / Term_optional / Term_either** — discriminated-union
   literals like `{tag:"just", value:x}` need the cast because the
   literal's narrow tag type doesn't unify with the broader nominal
-  target (`Term`, `Type`, `Maybe<T>`, …).
+  target (`Term`, `Type`, `Optional<T>`, …).
 - **Term_cases** — the discriminator binds via `(u as any)` so `.value`
   access compiles on unit-shaped variants (`{tag: "lessThan"}`).
 
@@ -162,9 +162,9 @@ Hydra types map onto TypeScript-native constructs:
 - **Immutability** enforced at the type level (`readonly`, `as const`,
   `ReadonlyMap`, `ReadonlySet`); runtime `Object.freeze` is avoided in hot paths
 
-### Maybe and Either
+### Optional and Either
 
-- `Maybe<T>` — `{ readonly tag: "just", readonly value: T } | { readonly tag: "nothing" }`
+- `Optional<T>` — `{ readonly tag: "given", readonly value: T } | { readonly tag: "none" }`
 - `Either<L, R>` —
   `{ readonly tag: "left", readonly value: L } | { readonly tag: "right", readonly value: R }`
 
