@@ -711,7 +711,7 @@ toJson = define "toJson" $
 -- is safe.
 toJsonUntyped :: TypedTermDefinition (Term -> Either String Value)
 toJsonUntyped = define "toJsonUntyped" $
-  doc "Encode a Hydra term to a JSON value without type information. Falls back to array-wrapped Maybe encoding." $
+  doc "Encode a Hydra term to a JSON value without type information. Falls back to array-wrapped optional encoding." $
   "term" ~>
   "stripped" <~ (Strip.deannotateTerm @@ var "term") $
   match _Term (var "stripped")

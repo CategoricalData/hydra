@@ -7,16 +7,16 @@ import hydra.core.model
 import hydra.core.packaging
 import hydra.core.print.util
 
-## Show a conflicting module namespace error as a string
+## Print a conflicting module name error as a string
 term conflictingModuleNameError =
   λe. concat
       [
-        "module namespaces conflict when mapped to target language path: ",
+        "module names conflict when mapped to target language path: ",
         ModuleName[] (ConflictingModuleNameError[first] e),
         " vs ",
         ModuleName[] (ConflictingModuleNameError[second] e)]
 
-## Show a conflicting variant name error as a string
+## Print a conflicting variant name error as a string
 term conflictingVariantNameError =
   λe. concat
       [
@@ -30,16 +30,16 @@ term conflictingVariantNameError =
         Name[] (ConflictingVariantNameError[conflictingName] e),
         " which conflicts with another type definition"]
 
-## Show a definition-not-in-module-namespace error as a string
+## Print a definition-not-in-module-namespace error as a string
 term definitionNotInModuleNameError =
   λe. concat
       [
         "definition ",
         Name[] (DefinitionNotInModuleNameError[name] e),
-        " is not in module namespace ",
+        " is not in module name ",
         ModuleName[] (DefinitionNotInModuleNameError[moduleName] e)]
 
-## Show a definitions-out-of-order error as a string
+## Print a definitions-out-of-order error as a string
 term definitionsOutOfOrderError =
   λe. concat
       [
@@ -50,7 +50,7 @@ term definitionsOutOfOrderError =
         " precedes ",
         Name[] (DefinitionsOutOfOrderError[followingName] e)]
 
-## Show a duplicate definition name error as a string
+## Print a duplicate definition name error as a string
 term duplicateDefinitionNameError =
   λe. concat
       [
@@ -59,11 +59,11 @@ term duplicateDefinitionNameError =
         ": duplicate definition name ",
         Name[] (DuplicateDefinitionNameError[name] e)]
 
-## Show a duplicate module namespace error as a string
+## Print a duplicate module name error as a string
 term duplicateModuleNameError =
-  λe. concat ["duplicate module namespace ", ModuleName[] (DuplicateModuleNameError[moduleName] e)]
+  λe. concat ["duplicate module name ", ModuleName[] (DuplicateModuleNameError[moduleName] e)]
 
-## Show an invalid definition name error as a string
+## Print an invalid definition name error as a string
 term invalidDefinitionNameError =
   λe. concat
       [
@@ -74,7 +74,7 @@ term invalidDefinitionNameError =
         " does not match expected ",
         caseConvention (InvalidDefinitionNameError[expectedConvention] e)]
 
-## Show an invalid module error as a string
+## Print an invalid module error as a string
 term invalidModuleError =
   λe. concat2
       "invalid module: "
@@ -87,15 +87,15 @@ term invalidModuleError =
         invalidModuleNameConvention = invalidModuleNameConventionError,
         missingDocumentation = missingDocumentationError})
 
-## Show an invalid namespace convention error as a string
+## Print an invalid module name convention error as a string
 term invalidModuleNameConventionError =
   λe. concat
       [
-        "namespace ",
+        "module name ",
         ModuleName[] (InvalidModuleNameConventionError[moduleName] e),
         " does not match the dotted-camelCase naming convention"]
 
-## Show an invalid package error as a string
+## Print an invalid package error as a string
 term invalidPackageError =
   λe. concat2
       "invalid package: "
@@ -108,7 +108,7 @@ term invalidPackageError =
         nestedModuleName = nestedModuleNameError,
         undeclaredDependency = undeclaredDependencyError})
 
-## Show an invalid package name error as a string
+## Print an invalid package name error as a string
 term invalidPackageNameError =
   λe. concat
       [
@@ -116,7 +116,7 @@ term invalidPackageNameError =
         PackageName[] (InvalidPackageNameError[packageName] e),
         " does not match the hyphen-separated lowercase naming convention"]
 
-## Show a missing documentation error as a string
+## Print a missing documentation error as a string
 term missingDocumentationError =
   λe. concat
       [
@@ -126,27 +126,27 @@ term missingDocumentationError =
         Name[] (MissingDocumentationError[name] e),
         " lacks a description annotation"]
 
-## Show a module-in-multiple-packages error as a string
+## Print a module-in-multiple-packages error as a string
 term moduleInMultiplePackagesError =
   λe. concat
       [
-        "module namespace ",
+        "module name ",
         ModuleName[] (ModuleInMultiplePackagesError[moduleName] e),
         " is declared by more than one package: ",
         PackageName[] (ModuleInMultiplePackagesError[firstPackage] e),
         " vs ",
         PackageName[] (ModuleInMultiplePackagesError[secondPackage] e)]
 
-## Show a nested module name error as a string
+## Print a nested module name error as a string
 term nestedModuleNameError =
   λe. concat
       [
-        "module namespace ",
+        "module name ",
         ModuleName[] (NestedModuleNameError[outer] e),
-        " is a strict dotted-prefix of module namespace ",
+        " is a strict dotted-prefix of module name ",
         ModuleName[] (NestedModuleNameError[inner] e)]
 
-## Show an undeclared dependency error as a string
+## Print an undeclared dependency error as a string
 term undeclaredDependencyError =
   λe. concat
       [

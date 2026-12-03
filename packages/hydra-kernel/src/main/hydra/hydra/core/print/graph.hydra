@@ -5,6 +5,6 @@ import hydra.core.lib.lists as lists
 import hydra.core.lib.strings as strings
 import hydra.core.print.model
 
-## Show a list of bindings as a string
+## Print a list of bindings as a string
 term graph =
   λelements. let elementStrs := lists.map binding elements in strings.concat ["{", strings.join ", " elementStrs, "}"]

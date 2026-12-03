@@ -417,7 +417,7 @@ encodeModuleName = define "encodeModuleName" $
 -- Encodes the inner value if present and wraps in Term.maybe
 encodeOptionalType :: TypedTermDefinition (Type -> Term)
 encodeOptionalType = define "encodeOptionalType" $
-  doc "Generate an encoder for a Maybe type" $
+  doc "Generate an encoder for an optional type" $
   -- optionals.map : forall x,y. (x->y)->optional<x>->optional<y>; x=elem, y=Term. (#476)
   "elemType" ~> MetaTerms.lambdaTyped "opt" (Core.typeOptional (encoderFullResultType @@ var "elemType")) $
     DeepCore.injection _Term (DeepCore.field _Term_optional

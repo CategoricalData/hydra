@@ -43,7 +43,7 @@ module_ = Module {
 
 invalidEdgeError :: TypedTermDefinition (InvalidEdgeError -> String)
 invalidEdgeError = define "invalidEdgeError" $
-  doc "Show an invalid edge error as a string" $
+  doc "Print an invalid edge error as a string" $
   "e" ~>
   match _InvalidEdgeError (var "e") Nothing [
     _InvalidEdgeError_id>>:
@@ -63,7 +63,7 @@ invalidEdgeError = define "invalidEdgeError" $
 
 invalidElementPropertyError :: TypedTermDefinition (InvalidElementPropertyError -> String)
 invalidElementPropertyError = define "invalidElementPropertyError" $
-  doc "Show an invalid element property error as a string" $
+  doc "Print an invalid element property error as a string" $
   "e" ~> Strings.concat $ list [
     string "property ",
     unwrap PG._PropertyKey @@ (project _InvalidElementPropertyError _InvalidElementPropertyError_key @@ var "e"),
@@ -72,7 +72,7 @@ invalidElementPropertyError = define "invalidElementPropertyError" $
 
 invalidGraphEdgeError :: TypedTermDefinition ((v -> String) -> InvalidGraphEdgeError v -> String)
 invalidGraphEdgeError = define "invalidGraphEdgeError" $
-  doc "Show an invalid graph edge error as a string, given a value printer" $
+  doc "Print an invalid graph edge error as a string, given a value printer" $
   "printValue" ~> "e" ~> Strings.concat $ list [
     string "edge ",
     var "printValue" @@ (project _InvalidGraphEdgeError _InvalidGraphEdgeError_id @@ var "e"),
@@ -81,7 +81,7 @@ invalidGraphEdgeError = define "invalidGraphEdgeError" $
 
 invalidGraphError :: TypedTermDefinition ((v -> String) -> InvalidGraphError v -> String)
 invalidGraphError = define "invalidGraphError" $
-  doc "Show an invalid graph error as a string, given a value printer" $
+  doc "Print an invalid graph error as a string, given a value printer" $
   "printValue" ~> "e" ~>
   match _InvalidGraphError (var "e") Nothing [
     _InvalidGraphError_edge>>:
@@ -91,7 +91,7 @@ invalidGraphError = define "invalidGraphError" $
 
 invalidGraphVertexError :: TypedTermDefinition ((v -> String) -> InvalidGraphVertexError v -> String)
 invalidGraphVertexError = define "invalidGraphVertexError" $
-  doc "Show an invalid graph vertex error as a string, given a value printer" $
+  doc "Print an invalid graph vertex error as a string, given a value printer" $
   "printValue" ~> "e" ~> Strings.concat $ list [
     string "vertex ",
     var "printValue" @@ (project _InvalidGraphVertexError _InvalidGraphVertexError_id @@ var "e"),
@@ -100,7 +100,7 @@ invalidGraphVertexError = define "invalidGraphVertexError" $
 
 invalidPropertyError :: TypedTermDefinition (InvalidPropertyError -> String)
 invalidPropertyError = define "invalidPropertyError" $
-  doc "Show an invalid property error as a string" $
+  doc "Print an invalid property error as a string" $
   "e" ~>
   match _InvalidPropertyError (var "e") Nothing [
     _InvalidPropertyError_invalidValue>>:
@@ -112,7 +112,7 @@ invalidPropertyError = define "invalidPropertyError" $
 
 invalidValueError :: TypedTermDefinition (InvalidValueError -> String)
 invalidValueError = define "invalidValueError" $
-  doc "Show an invalid value error as a string" $
+  doc "Print an invalid value error as a string" $
   "e" ~> Strings.concat $ list [
     string "expected ",
     project _InvalidValueError _InvalidValueError_expectedType @@ var "e",
@@ -121,7 +121,7 @@ invalidValueError = define "invalidValueError" $
 
 invalidVertexError :: TypedTermDefinition (InvalidVertexError -> String)
 invalidVertexError = define "invalidVertexError" $
-  doc "Show an invalid vertex error as a string" $
+  doc "Print an invalid vertex error as a string" $
   "e" ~>
   match _InvalidVertexError (var "e") Nothing [
     _InvalidVertexError_id>>:
@@ -133,21 +133,21 @@ invalidVertexError = define "invalidVertexError" $
 
 noSuchEdgeLabelError :: TypedTermDefinition (NoSuchEdgeLabelError -> String)
 noSuchEdgeLabelError = define "noSuchEdgeLabelError" $
-  doc "Show a no-such-edge-label error as a string" $
+  doc "Print a no-such-edge-label error as a string" $
   "e" ~> Strings.concat $ list [
     string "no such edge label: ",
     unwrap PG._EdgeLabel @@ (project _NoSuchEdgeLabelError _NoSuchEdgeLabelError_label @@ var "e")]
 
 noSuchVertexLabelError :: TypedTermDefinition (NoSuchVertexLabelError -> String)
 noSuchVertexLabelError = define "noSuchVertexLabelError" $
-  doc "Show a no-such-vertex-label error as a string" $
+  doc "Print a no-such-vertex-label error as a string" $
   "e" ~> Strings.concat $ list [
     string "no such vertex label: ",
     unwrap PG._VertexLabel @@ (project _NoSuchVertexLabelError _NoSuchVertexLabelError_label @@ var "e")]
 
 wrongVertexLabelError :: TypedTermDefinition (WrongVertexLabelError -> String)
 wrongVertexLabelError = define "wrongVertexLabelError" $
-  doc "Show a wrong-vertex-label error as a string" $
+  doc "Print a wrong-vertex-label error as a string" $
   "e" ~> Strings.concat $ list [
     string "expected vertex label ",
     unwrap PG._VertexLabel @@ (project _WrongVertexLabelError _WrongVertexLabelError_expected @@ var "e"),

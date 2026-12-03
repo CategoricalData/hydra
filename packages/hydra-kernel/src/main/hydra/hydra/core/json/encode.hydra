@@ -635,7 +635,7 @@ term toJson =
         _ = left(strings.concat
             ["unsupported type for JSON encoding: ", model.type typ])})
 
-## Encode a Hydra term to a JSON value without type information. Falls back to array-wrapped Maybe encoding.
+## Encode a Hydra term to a JSON value without type information. Falls back to array-wrapped optional encoding.
 term toJsonUntyped =
   λ`term`.
     let stripped := deannotateTerm `term`

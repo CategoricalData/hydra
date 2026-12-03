@@ -248,7 +248,7 @@ markTokenEnd = define "markTokenEnd" $
 -- | Optionally parse something
 optional :: TypedTermDefinition (Parser a -> Parser (Maybe a))
 optional = define "optional" $
-  doc "Optionally parse something, returning Nothing if it fails" $
+  doc "Optionally parse something, returning none if it fails" $
   "p" ~>
     alt
       @@ (map @@ (reify just) @@ var "p")

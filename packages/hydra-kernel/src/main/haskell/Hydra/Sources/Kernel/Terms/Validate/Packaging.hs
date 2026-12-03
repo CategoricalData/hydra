@@ -166,13 +166,13 @@ appendFindingPackage = define "appendFindingPackage" $
             (var "acc"))
           (var "acc")))
 
--- | Check for module namespaces that would conflict when mapped to a target language's
+-- | Check for module names that would conflict when mapped to a target language's
 -- directory structure. Two namespaces conflict if they are identical when lowercased,
 -- e.g. hydra.fooBar and hydra.foobar, or hydra.Foo.Bar and hydra.foo.bar.
 -- Fails on the first conflict found.
 checkConflictingModuleNames :: TypedTermDefinition (Package -> Maybe InvalidPackageError)
 checkConflictingModuleNames = define "checkConflictingModuleNames" $
-  doc "Check for module namespaces that conflict when mapped to target language paths" $
+  doc "Check for module names that conflict when mapped to target language paths" $
   "pkg" ~>
   -- Build a map from lowercased namespace strings to original namespaces.
   -- If a lowercased version is already in the map, that's a conflict.
@@ -435,11 +435,11 @@ checkDuplicateDefinitionNames = define "checkDuplicateDefinitionNames" $
     (Packaging.moduleDefinitions $ var "mod") $
   Pairs.second (var "result")
 
--- | Check for duplicate module namespaces in a package.
+-- | Check for duplicate module names in a package.
 -- Fails on the first duplicate found.
 checkDuplicateModuleNames :: TypedTermDefinition (Package -> Maybe InvalidPackageError)
 checkDuplicateModuleNames = define "checkDuplicateModuleNames" $
-  doc "Check for duplicate module namespaces in a package" $
+  doc "Check for duplicate module names in a package" $
   "pkg" ~>
   "result" <~ Lists.foldl
     ("acc" ~> "mod" ~>
@@ -457,7 +457,7 @@ checkDuplicateModuleNames = define "checkDuplicateModuleNames" $
     (Packaging.packageModules $ var "pkg") $
   Pairs.second (var "result")
 
--- | Check that no module namespace is declared by more than one package.
+-- | Check that no module name is declared by more than one package.
 -- Module-to-package routing (see 'Hydra.Build.Routing.buildRoutingMap')
 -- requires each package's declared module set to partition the module
 -- universe; if two packages declare the same namespace, the routing map
@@ -480,7 +480,7 @@ checkDuplicateModuleNames = define "checkDuplicateModuleNames" $
 -- stopping at the first.
 checkModulePartition :: TypedTermDefinition ([(String, [ModuleName])] -> [InvalidPackageError])
 checkModulePartition = define "checkModulePartition" $
-  doc "Check that no module namespace is declared by more than one package, across the whole universe of packages." $
+  doc "Check that no module name is declared by more than one package, across the whole universe of packages." $
   "pkgs" ~>
   "declaredPairs" <~ (Lists.concat (Lists.map
     ("p" ~> Lists.map ("m" ~> pair (var "m") (Pairs.first $ var "p")) (Pairs.second $ var "p"))
@@ -522,8 +522,8 @@ checkModuleNameConvention = define "checkModuleNameConvention" $
     (just $ ErrorPackaging.invalidModuleErrorInvalidModuleNameConvention $
       ErrorPackaging.invalidModuleNameConventionError (var "ns"))
 
--- | Check for module namespaces that nest: no module namespace may be a strict
--- dotted-prefix of another module namespace in the same package, e.g.
+-- | Check for module names that nest: no module name may be a strict
+-- dotted-prefix of another module name in the same package, e.g.
 -- hydra.core.codegen and hydra.core.codegen.docs must not coexist. A dotted prefix means
 -- the shorter namespace followed by "." is a literal prefix of the longer one
 -- -- hydra.foo is NOT a dotted prefix of hydra.foobar, only of hydra.foo.bar.
@@ -533,7 +533,7 @@ checkModuleNameConvention = define "checkModuleNameConvention" $
 -- package module-list order).
 checkNestedModuleNames :: TypedTermDefinition (Package -> Maybe InvalidPackageError)
 checkNestedModuleNames = define "checkNestedModuleNames" $
-  doc "Check for module namespaces that are a strict dotted-prefix of another module namespace in the same package" $
+  doc "Check for module names that are a strict dotted-prefix of another module name in the same package" $
   "pkg" ~>
   -- isDottedPrefixOf a b: true iff a followed by "." is a literal prefix of b.
   "isDottedPrefixOf" <~ ("a" ~> "b" ~>

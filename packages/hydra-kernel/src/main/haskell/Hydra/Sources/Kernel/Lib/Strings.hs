@@ -51,9 +51,9 @@ charAt = availableSince "0.17.6" $ withComments [
   requirement "noneWhenOutOfRange"
     "charAt returns none when the index is negative, at or beyond the string's code-point length, or\
     \ when the string is empty."]
-  $ define "charAt" "Get the Unicode code point of the character at a specific index, returning Nothing if out of bounds."
+  $ define "charAt" "Get the Unicode code point of the character at a specific index, returning none if out of bounds."
   (fn2 [("i", "the index of the character to retrieve"), ("s", "the string to index into")] Types.int32 Types.string (Types.optional Types.int32))
-  ["charAt(i, s) returns Just(c) where c is the Unicode code point at position i in s, or Nothing if i\
+  ["charAt(i, s) returns given(c) where c is the Unicode code point at position i in s, or none if i\
   \ is negative or i >= length(s).",
    "Total."]
 

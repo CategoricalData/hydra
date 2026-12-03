@@ -330,7 +330,7 @@ parseBigint = availableSince "0.17.6" $ withComments [
     "parseBigint returns none when the string is not a valid bigint literal."]
   $ define "parseBigint" "Parse a string as a bigint."
   (fn ("s", "the string to parse") Types.string (Types.optional Types.bigint))
-  ["parseBigint(s) returns Just(x) where x is the bigint parsed from s, or Nothing if s is not a valid\
+  ["parseBigint(s) returns given(x) where x is the bigint parsed from s, or none if s is not a valid\
   \ bigint literal.",
    "Accepted syntax follows the Haskell Show/Read convention: an optional leading minus sign followed\
   \ by a sequence of decimal digits. Whitespace is not stripped; leading or trailing whitespace causes\
@@ -349,7 +349,7 @@ parseBoolean = availableSince "0.17.6" $ withComments [
     \ \"false\"."]
   $ define "parseBoolean" "Parse a string as a boolean."
   (fn ("s", "the string to parse") Types.string (Types.optional Types.boolean))
-  ["parseBoolean(s) returns Just(true) for \"true\", Just(false) for \"false\", and Nothing for any\
+  ["parseBoolean(s) returns given(true) for \"true\", given(false) for \"false\", and none for any\
   \ other input (including \"True\"/\"False\" with capital initial letter on some hosts; behavior on\
   \ capitalized forms is host-defined and should not be relied upon).",
    "Total."]
@@ -365,7 +365,7 @@ parseDecimal = availableSince "0.17.6" $ withComments [
     "parseDecimal returns none when the string is not a valid decimal literal."]
   $ define "parseDecimal" "Parse a string as a decimal."
   (fn ("s", "the string to parse") Types.string (Types.optional Types.decimal))
-  ["parseDecimal(s) returns Just(x) where x is the decimal parsed from s, or Nothing on parse failure.",
+  ["parseDecimal(s) returns given(x) where x is the decimal parsed from s, or none on parse failure.",
    "Accepted syntax is the standard decimal literal: an optional sign, an integer part, an optional\
   \ fractional part, and an optional exponent (e.g. -1.5, 2e10, 0.0).",
    "Total."]
@@ -381,8 +381,8 @@ parseFloat32 = availableSince "0.17.6" $ withComments [
     "parseFloat32 returns none when the string is not a valid float literal."]
   $ define "parseFloat32" "Parse a string as a float32."
   (fn ("s", "the string to parse") Types.string (Types.optional Types.float32))
-  ["parseFloat32(s) returns Just(x) where x is the IEEE 754 binary32 value closest to the number parsed\
-  \ from s under roundTiesToEven, or Nothing on parse failure.",
+  ["parseFloat32(s) returns given(x) where x is the IEEE 754 binary32 value closest to the number parsed\
+  \ from s under roundTiesToEven, or none on parse failure.",
    "Accepted special-value literals (\"NaN\", \"Infinity\", \"-Infinity\", etc.) and their\
   \ capitalization are host-defined.",
    "Total."]
@@ -398,8 +398,8 @@ parseFloat64 = availableSince "0.17.6" $ withComments [
     "parseFloat64 returns none when the string is not a valid float literal."]
   $ define "parseFloat64" "Parse a string as a float64."
   (fn ("s", "the string to parse") Types.string (Types.optional Types.float64))
-  ["parseFloat64(s) returns Just(x) where x is the IEEE 754 binary64 value closest to the number parsed\
-  \ from s under roundTiesToEven, or Nothing on parse failure.",
+  ["parseFloat64(s) returns given(x) where x is the IEEE 754 binary64 value closest to the number parsed\
+  \ from s under roundTiesToEven, or none on parse failure.",
    "Accepted special-value literals (\"NaN\", \"Infinity\", \"-Infinity\", etc.) and their\
   \ capitalization are host-defined.",
    "Total."]
@@ -415,7 +415,7 @@ parseInt16 = availableSince "0.17.6" $ withComments [
     "parseInt16 returns none when the string is not a valid integer literal."]
   $ define "parseInt16" "Parse a string as an int16."
   (fn ("s", "the string to parse") Types.string (Types.optional Types.int16))
-  ["parseInt16(s) returns Just(x) where x is the int16 parsed from s, or Nothing if s is not a valid\
+  ["parseInt16(s) returns given(x) where x is the int16 parsed from s, or none if s is not a valid\
   \ integer literal or the parsed value is outside [-2^15, 2^15-1].",
    "Total."]
 
@@ -430,7 +430,7 @@ parseInt32 = availableSince "0.17.6" $ withComments [
     "parseInt32 returns none when the string is not a valid integer literal."]
   $ define "parseInt32" "Parse a string as an int32."
   (fn ("s", "the string to parse") Types.string (Types.optional Types.int32))
-  ["parseInt32(s) returns Just(x) where x is the int32 parsed from s, or Nothing if s is not a valid\
+  ["parseInt32(s) returns given(x) where x is the int32 parsed from s, or none if s is not a valid\
   \ integer literal or the parsed value is outside [-2^31, 2^31-1].",
    "Total."]
 
@@ -445,7 +445,7 @@ parseInt64 = availableSince "0.17.6" $ withComments [
     "parseInt64 returns none when the string is not a valid integer literal."]
   $ define "parseInt64" "Parse a string as an int64."
   (fn ("s", "the string to parse") Types.string (Types.optional Types.int64))
-  ["parseInt64(s) returns Just(x) where x is the int64 parsed from s, or Nothing if s is not a valid\
+  ["parseInt64(s) returns given(x) where x is the int64 parsed from s, or none if s is not a valid\
   \ integer literal or the parsed value is outside [-2^63, 2^63-1].",
    "Total."]
 
@@ -461,7 +461,7 @@ parseInt8 = availableSince "0.17.6" $ withComments [
     \ value is outside the int8 range [-128, 127]."]
   $ define "parseInt8" "Parse a string as an int8."
   (fn ("s", "the string to parse") Types.string (Types.optional Types.int8))
-  ["parseInt8(s) returns Just(x) where x is the int8 parsed from s, or Nothing if s is not a valid\
+  ["parseInt8(s) returns given(x) where x is the int8 parsed from s, or none if s is not a valid\
   \ integer literal or the parsed value is outside [-128, 127].",
    "Total."]
 
@@ -475,12 +475,12 @@ parseString = availableSince "0.17.6" $ withComments [
     "parseString returns none when the string is not a well-formed double-quoted string literal\
     \ (for example, an unquoted bare string)."]
   $ define "parseString"
-  "Parse a string-literal token to a plain string (Just) or Nothing on parse failure."
+  "Parse a string-literal token to a plain string (given) or none on parse failure."
   (fn ("s", "the string-literal token to parse") Types.string (Types.optional Types.string))
   ["parseString(s) parses s as a Haskell-syntax string literal token: an opening double-quote, escaped\
   \ characters per the Haskell lexical grammar (backslash escapes for special characters and Unicode\
-  \ code points), and a closing double-quote. Returns Just of the decoded payload on success or\
-  \ Nothing on malformed input.",
+  \ code points), and a closing double-quote. Returns given of the decoded payload on success or\
+  \ none on malformed input.",
    "Total. The inverse of printString."]
 
 parseUint16 :: PrimitiveDefinition
@@ -495,7 +495,7 @@ parseUint16 = availableSince "0.17.6" $ withComments [
     \ a negative value."]
   $ define "parseUint16" "Parse a string as a uint16."
   (fn ("s", "the string to parse") Types.string (Types.optional Types.uint16))
-  ["parseUint16(s) returns Just(x) where x is the uint16 parsed from s, or Nothing if s is not a valid\
+  ["parseUint16(s) returns given(x) where x is the uint16 parsed from s, or none if s is not a valid\
   \ non-negative integer literal or the parsed value is outside [0, 2^16-1].",
    "Total."]
 
@@ -514,7 +514,7 @@ parseUint32 = availableSince "0.17.6" $ withComments [
     \ the boundary."]
   $ define "parseUint32" "Parse a string as a uint32."
   (fn ("s", "the string to parse") Types.string (Types.optional Types.uint32))
-  ["parseUint32(s) returns Just(x) where x is the uint32 parsed from s, or Nothing if s is not a valid\
+  ["parseUint32(s) returns given(x) where x is the uint32 parsed from s, or none if s is not a valid\
   \ non-negative integer literal or the parsed value is outside [0, 2^32-1].",
    "Total."]
 
@@ -533,7 +533,7 @@ parseUint64 = availableSince "0.17.6" $ withComments [
     \ the boundary."]
   $ define "parseUint64" "Parse a string as a uint64."
   (fn ("s", "the string to parse") Types.string (Types.optional Types.uint64))
-  ["parseUint64(s) returns Just(x) where x is the uint64 parsed from s, or Nothing if s is not a valid\
+  ["parseUint64(s) returns given(x) where x is the uint64 parsed from s, or none if s is not a valid\
   \ non-negative integer literal or the parsed value is outside [0, 2^64-1].",
    "Total."]
 
@@ -549,7 +549,7 @@ parseUint8 = availableSince "0.17.6" $ withComments [
     \ a negative value."]
   $ define "parseUint8" "Parse a string as a uint8."
   (fn ("s", "the string to parse") Types.string (Types.optional Types.uint8))
-  ["parseUint8(s) returns Just(x) where x is the uint8 parsed from s, or Nothing if s is not a valid\
+  ["parseUint8(s) returns given(x) where x is the uint8 parsed from s, or none if s is not a valid\
   \ non-negative integer literal or the parsed value is outside [0, 255].",
    "Total."]
 

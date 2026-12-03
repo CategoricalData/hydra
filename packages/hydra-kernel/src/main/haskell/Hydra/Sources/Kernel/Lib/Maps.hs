@@ -74,8 +74,8 @@ alter = availableSince "0.15" $ withProvisions [
      ("k", "the key whose binding to alter"),
      ("m", "the map to update")] $ Types.polyConstrained [("v", []), ("k", [Name "ordering"])]
     ((Types.optional tv Types.~> Types.optional tv) Types.~> tk Types.~> mp tk tv Types.~> mp tk tv))
-  ["alter(f, k, m) applies f to Just(v) when m contains key k with value v, or to Nothing when k is\
-  \ absent. If f returns Just(v'), the binding (k, v') is set in the result; if f returns Nothing, k\
+  ["alter(f, k, m) applies f to given(v) when m contains key k with value v, or to none when k is\
+  \ absent. If f returns given(v'), the binding (k, v') is set in the result; if f returns none, k\
   \ is removed from the result.",
    "A single primitive that subsumes insert, delete, and adjust.",
    "Requires an 'ordering' constraint on the key type.",
@@ -313,10 +313,10 @@ lookup = availableSince "0.15" $ withProvisions [
     "lookup returns the value bound to the given key, wrapped, when the key is present.",
   requirement "noneWhenAbsentOrEmpty"
     "lookup returns none when the key is absent, including when the map is empty."]
-  $ define "lookup" "Look up a value in a map by key, returning Nothing if absent."
+  $ define "lookup" "Look up a value in a map by key, returning none if absent."
   (ordKey [("k", "the key to look up"), ("m", "the map to search")]
     [("v", [])] (tk Types.~> mp tk tv Types.~> Types.optional tv))
-  ["lookup(k, m) returns Just(v) where v is the value bound to k in m, or Nothing if k is not\
+  ["lookup(k, m) returns given(v) where v is the value bound to k in m, or none if k is not\
   \ present.",
    "Requires an 'ordering' constraint on the key type.",
    "Total. Corresponds to Haskell's Data.Map.lookup :: Ord k => k -> Map k v -> Maybe v."]

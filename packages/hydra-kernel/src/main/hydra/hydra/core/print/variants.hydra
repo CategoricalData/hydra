@@ -3,7 +3,7 @@ module hydra.core.print.variants
 
 import hydra.core.variants
 
-## Show a term variant as a string
+## Print a term variant as a string
 term termVariant =
   λv. case TermVariant v {
       annotated _ = "annotated",
@@ -28,7 +28,7 @@ term termVariant =
       variable _ = "variable",
       wrap _ = "wrap"}
 
-## Show a type variant as a string
+## Print a type variant as a string
 term typeVariant =
   λv. case TypeVariant v {
       annotated _ = "annotated",

@@ -229,7 +229,7 @@ jsonEscapeChar = define "jsonEscapeChar" $
 -- | Compute the numeric value (0-15) of a hex digit character code, or Nothing if not a hex digit
 jsonHexDigitValue :: TypedTermDefinition (Int -> Maybe Int)
 jsonHexDigitValue = define "jsonHexDigitValue" $
-  doc "Compute the numeric value of a hex digit character code (0-15), or Nothing if not a hex digit" $
+  doc "Compute the numeric value of a hex digit character code (0-15), or none if not a hex digit" $
   "c" ~>
     Logic.ifElse
       (Logic.and (Ordering.gte (var "c") zeroCode) (Ordering.lte (var "c") nineCode))

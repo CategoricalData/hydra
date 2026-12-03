@@ -411,11 +411,11 @@ div = availableSince "0.17.6" $ withComments [
     "div is none when the divisor is zero, for every integral type; at a fixed-width signed\
     \ integer type's boundary case (minimum value divided by -1), the result wraps to the\
     \ minimum value rather than overflowing."]
-  $ define "div" "Integral division, or Nothing if dividing by zero." (integralTo2Maybe [("x", "the dividend"), ("y", "the divisor")])
+  $ define "div" "Integral division, or none if dividing by zero." (integralTo2Maybe [("x", "the dividend"), ("y", "the divisor")])
   ["Constraint-polymorphic total integer division over any type with an 'integral' instance:\
-  \ div(x, y) returns Just(x divided by y, rounded toward negative infinity) when y is non-zero,\
-  \ and Nothing when y = 0.",
-   "The division rounds toward negative infinity (floor), so for example div(-7, 2) = Just(-4).",
+  \ div(x, y) returns given(x divided by y, rounded toward negative infinity) when y is non-zero,\
+  \ and none when y = 0.",
+   "The division rounds toward negative infinity (floor), so for example div(-7, 2) = given(-4).",
    "For fixed-width signed integers, the boundary case div(minBound, -1) wraps to minBound (the\
   \ two's-complement overflow), since the mathematical result is not representable at that width.",
    "Requires an 'integral' type-class constraint on the argument type.",
@@ -434,12 +434,12 @@ mod = availableSince "0.17.6" $ withComments [
     "mod is none when the divisor is zero, for every integral type; at a fixed-width signed\
     \ integer type's boundary case (minimum value divided by -1), the result is zero (no\
     \ overflow -- the quotient's overflow is absorbed by div, not mod)."]
-  $ define "mod" "Integral modulus, or Nothing if dividing by zero." (integralTo2Maybe [("x", "the dividend"), ("y", "the divisor")])
+  $ define "mod" "Integral modulus, or none if dividing by zero." (integralTo2Maybe [("x", "the dividend"), ("y", "the divisor")])
   ["Constraint-polymorphic total integer modulus over any type with an 'integral' instance:\
-  \ mod(x, y) returns Just(x mod y) when y is non-zero, and Nothing when y = 0.",
+  \ mod(x, y) returns given(x mod y) when y is non-zero, and none when y = 0.",
    "The result satisfies the identity x = (div(x, y) result) * y + (mod(x, y) result), so the\
   \ sign of the result matches the sign of y (Knuth-style floor division). For example mod(-7, 2)\
-  \ = Just(1).",
+  \ = given(1).",
    "Requires an 'integral' type-class constraint on the argument type.",
    "Corresponds to Haskell's mod :: Integral a => a -> a -> a, wrapped in maybe to make the\
   \ zero-divisor case total."]
@@ -456,12 +456,12 @@ rem = availableSince "0.17.6" $ withComments [
     "rem is none when the divisor is zero, for every integral type; at a fixed-width signed\
     \ integer type's boundary case (minimum value divided by -1), the result is zero (no\
     \ overflow -- the quotient's overflow is absorbed by div, not rem)."]
-  $ define "rem" "Integral remainder, or Nothing if dividing by zero." (integralTo2Maybe [("x", "the dividend"), ("y", "the divisor")])
+  $ define "rem" "Integral remainder, or none if dividing by zero." (integralTo2Maybe [("x", "the dividend"), ("y", "the divisor")])
   ["Constraint-polymorphic total integer remainder over any type with an 'integral' instance:\
-  \ rem(x, y) returns Just(x rem y) when y is non-zero, and Nothing when y = 0.",
+  \ rem(x, y) returns given(x rem y) when y is non-zero, and none when y = 0.",
    "The result satisfies x = (truncate(x / y)) * y + (rem(x, y) result), so the sign of the result\
   \ matches the sign of x (truncated division, C-style remainder). For example rem(-7, 2) =\
-  \ Just(-1).",
+  \ given(-1).",
    "For fixed-width signed integers, the boundary case rem(minBound, -1) is 0 (no overflow, since\
   \ the quotient overflow is absorbed by div, not rem).",
    "Requires an 'integral' type-class constraint on the argument type.",

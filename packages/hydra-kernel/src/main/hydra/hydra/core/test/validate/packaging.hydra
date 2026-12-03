@@ -2712,7 +2712,7 @@ term kernelPackageTests =
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
-        name = "conflicting module namespace surfaces",
+        name = "conflicting module name surfaces",
         case = TestCase{
           universal = UniversalTestCase{
             actual = λ_. match
@@ -2760,7 +2760,7 @@ term kernelPackageTests =
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
-        name = "nested module namespace surfaces",
+        name = "nested module name surfaces",
         case = TestCase{
           universal = UniversalTestCase{
             actual = λ_. match

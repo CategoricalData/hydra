@@ -70,7 +70,7 @@ define = definitionInModule module_
 
 graph :: TypedTermDefinition ([Binding] -> String)
 graph = define "graph" $
-  doc "Show a list of bindings as a string" $
+  doc "Print a list of bindings as a string" $
   lambda "elements" $ lets [
     "elementStrs">: Lists.map (asTerm PrintCore.binding) (var "elements")] $
     Strings.concat $ list [

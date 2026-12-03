@@ -1057,7 +1057,7 @@ inferTypeOfMap = define "inferTypeOfMap" $
 
 inferTypeOfOptional :: TypedTermDefinition (InferenceContext -> Graph -> M.Map Name TypeScheme -> Maybe Term -> Prelude.Either Error InferenceResult)
 inferTypeOfOptional = define "inferTypeOfOptional" $
-  doc "Infer the type of a Maybe value. Paper: inference.tex, rules Opt_0 and Opt_1." $
+  doc "Infer the type of an optional value. Paper: inference.tex, rules Opt_0 and Opt_1." $
   "fcx" ~> "cx" ~> "schema" ~> "m" ~>
   "trmCons" <~ ("terms" ~> Core.termOptional (Lists.head $ var "terms")) $
   inferTypeOfCollection
@@ -1427,7 +1427,7 @@ mergeClassConstraints = define "mergeClassConstraints" $
 
 showInferenceResult :: TypedTermDefinition (InferenceResult -> String)
 showInferenceResult = define "showInferenceResult" $
-  doc "Show an inference result for debugging" $
+  doc "Print an inference result for debugging" $
   "result" ~>
   "term" <~ Typing.inferenceResultTerm (var "result") $
   "typ" <~ Typing.inferenceResultType (var "result") $

@@ -419,7 +419,7 @@ term encodeName =
         typeName = Name{"hydra.core.model.Name"},
         body = Term{literal = Literal{string = Name[] n}}}}
 
-## Generate an encoder for a Maybe type
+## Generate an encoder for an optional type
 term encodeOptionalType =
   λelemType. Term{
       lambda = Lambda{

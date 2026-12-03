@@ -96,7 +96,7 @@ define = definitionInModule module_
 
 checkingError :: TypedTermDefinition (CheckingError -> String)
 checkingError = define "checkingError" $
-  doc "Show a checking error as a string" $
+  doc "Print a checking error as a string" $
   "ce" ~> match _CheckingError (var "ce") Nothing [
     _CheckingError_incorrectUnification>>: incorrectUnificationError,
     _CheckingError_notAForallType>>: notAForallTypeError,
@@ -111,12 +111,12 @@ checkingError = define "checkingError" $
 
 decodingError :: TypedTermDefinition (DecodingError -> String)
 decodingError = define "decodingError" $
-  doc "Show a decoding error as a string" $
+  doc "Print a decoding error as a string" $
   "de" ~> Strings.concat2 (string "decoding error: ") (unwrap _DecodingError @@ var "de")
 
 error_ :: TypedTermDefinition (Error -> String)
 error_ = define "error" $
-  doc "Show an error as a string" $
+  doc "Print an error as a string" $
   "e" ~> match _Error (var "e") Nothing [
     _Error_checking>>: checkingError,
     _Error_decoding>>: decodingError,
@@ -135,7 +135,7 @@ error_ = define "error" $
 
 extractionError :: TypedTermDefinition (ExtractionError -> String)
 extractionError = define "extractionError" $
-  doc "Show an extraction error as a string" $
+  doc "Print an extraction error as a string" $
   "e" ~> match _ExtractionError (var "e") Nothing [
     _ExtractionError_emptyList>>: "_" ~>
       string "empty list",
@@ -162,14 +162,14 @@ extractionError = define "extractionError" $
 
 incorrectUnificationError :: TypedTermDefinition (IncorrectUnificationError -> String)
 incorrectUnificationError = define "incorrectUnificationError" $
-  doc "Show an incorrect unification error as a string" $
+  doc "Print an incorrect unification error as a string" $
   "e" ~>
   "subst" <~ project _IncorrectUnificationError _IncorrectUnificationError_substitution @@ var "e" $
   Strings.concat2 (string "incorrect unification: ") (PrintTyping.typeSubst @@ var "subst")
 
 inferenceError :: TypedTermDefinition (InferenceError -> String)
 inferenceError = define "inferenceError" $
-  doc "Show an inference error as a string, including the subterm path where applicable" $
+  doc "Print an inference error as a string, including the subterm path where applicable" $
   "e" ~> match _InferenceError (var "e") Nothing [
     _InferenceError_checking>>: checkingError,
     _InferenceError_other>>: "e" ~>
@@ -191,7 +191,7 @@ inferenceError = define "inferenceError" $
 
 notAForallTypeError :: TypedTermDefinition (NotAForallTypeError -> String)
 notAForallTypeError = define "notAForallTypeError" $
-  doc "Show a not-a-forall-type error as a string" $
+  doc "Print a not-a-forall-type error as a string" $
   "e" ~>
   "typ" <~ project _NotAForallTypeError _NotAForallTypeError_type @@ var "e" $
   "args" <~ project _NotAForallTypeError _NotAForallTypeError_typeArguments @@ var "e" $
@@ -205,19 +205,19 @@ notAForallTypeError = define "notAForallTypeError" $
 
 notAFunctionTypeError :: TypedTermDefinition (NotAFunctionTypeError -> String)
 notAFunctionTypeError = define "notAFunctionTypeError" $
-  doc "Show a not-a-function-type error as a string" $
+  doc "Print a not-a-function-type error as a string" $
   "e" ~>
   "typ" <~ project _NotAFunctionTypeError _NotAFunctionTypeError_type @@ var "e" $
   Strings.concat2 (string "not a function type: ") (PrintCore.type_ @@ var "typ")
 
 otherError :: TypedTermDefinition (OtherError -> String)
 otherError = define "otherError" $
-  doc "Show an other error as a string" $
+  doc "Print an other error as a string" $
   "oe" ~> unwrap _OtherError @@ var "oe"
 
 resolutionError :: TypedTermDefinition (ResolutionError -> String)
 resolutionError = define "resolutionError" $
-  doc "Show a resolution error as a string, including the offending name or shape" $
+  doc "Print a resolution error as a string, including the offending name or shape" $
   "re" ~> match _ResolutionError (var "re") Nothing [
     _ResolutionError_noSuchBinding>>: "e" ~>
       Strings.concat2 (string "no such binding: ")
@@ -271,7 +271,7 @@ subtermStep = define "subtermStep" $
 
 typeArityMismatchError :: TypedTermDefinition (TypeArityMismatchError -> String)
 typeArityMismatchError = define "typeArityMismatchError" $
-  doc "Show a type arity mismatch error as a string" $
+  doc "Print a type arity mismatch error as a string" $
   "e" ~>
   "typ" <~ project _TypeArityMismatchError _TypeArityMismatchError_type @@ var "e" $
   "expected" <~ project _TypeArityMismatchError _TypeArityMismatchError_expectedArity @@ var "e" $
@@ -289,7 +289,7 @@ typeArityMismatchError = define "typeArityMismatchError" $
 
 typeMismatchError :: TypedTermDefinition (TypeMismatchError -> String)
 typeMismatchError = define "typeMismatchError" $
-  doc "Show a type mismatch error as a string" $
+  doc "Print a type mismatch error as a string" $
   "e" ~>
   "expected" <~ project _TypeMismatchError _TypeMismatchError_expectedType @@ var "e" $
   "actual" <~ project _TypeMismatchError _TypeMismatchError_actualType @@ var "e" $
@@ -301,7 +301,7 @@ typeMismatchError = define "typeMismatchError" $
 
 unboundTypeVariablesError :: TypedTermDefinition (UnboundTypeVariablesError -> String)
 unboundTypeVariablesError = define "unboundTypeVariablesError" $
-  doc "Show an unbound type variables error as a string" $
+  doc "Print an unbound type variables error as a string" $
   "e" ~>
   "vars" <~ project _UnboundTypeVariablesError _UnboundTypeVariablesError_variables @@ var "e" $
   "typ" <~ project _UnboundTypeVariablesError _UnboundTypeVariablesError_type @@ var "e" $
@@ -313,7 +313,7 @@ unboundTypeVariablesError = define "unboundTypeVariablesError" $
 
 unequalTypesError :: TypedTermDefinition (UnequalTypesError -> String)
 unequalTypesError = define "unequalTypesError" $
-  doc "Show an unequal types error as a string" $
+  doc "Print an unequal types error as a string" $
   "e" ~>
   "types" <~ project _UnequalTypesError _UnequalTypesError_types @@ var "e" $
   "desc" <~ project _UnequalTypesError _UnequalTypesError_description @@ var "e" $
@@ -325,7 +325,7 @@ unequalTypesError = define "unequalTypesError" $
 
 unificationError :: TypedTermDefinition (UnificationError -> String)
 unificationError = define "unificationError" $
-  doc "Show a unification error as a string" $
+  doc "Print a unification error as a string" $
   "e" ~>
   "lt" <~ project _UnificationError _UnificationError_leftType @@ var "e" $
   "rt" <~ project _UnificationError _UnificationError_rightType @@ var "e" $
@@ -340,7 +340,7 @@ unificationError = define "unificationError" $
 
 unsupportedTermVariantError :: TypedTermDefinition (UnsupportedTermVariantError -> String)
 unsupportedTermVariantError = define "unsupportedTermVariantError" $
-  doc "Show an unsupported term variant error as a string" $
+  doc "Print an unsupported term variant error as a string" $
   "e" ~>
   Strings.concat2
     (string "unsupported term variant: ")
@@ -348,12 +348,12 @@ unsupportedTermVariantError = define "unsupportedTermVariantError" $
 
 untypedLambdaError :: TypedTermDefinition (UntypedLambdaError -> String)
 untypedLambdaError = define "untypedLambdaError" $
-  doc "Show an untyped lambda error as a string" $
+  doc "Print an untyped lambda error as a string" $
   constant $ string "untyped lambda"
 
 untypedLetBindingError :: TypedTermDefinition (UntypedLetBindingError -> String)
 untypedLetBindingError = define "untypedLetBindingError" $
-  doc "Show an untyped let binding error as a string" $
+  doc "Print an untyped let binding error as a string" $
   "e" ~>
   "b" <~ project _UntypedLetBindingError _UntypedLetBindingError_binding @@ var "e" $
   Strings.concat2 (string "untyped let binding: ") (PrintCore.binding @@ var "b")

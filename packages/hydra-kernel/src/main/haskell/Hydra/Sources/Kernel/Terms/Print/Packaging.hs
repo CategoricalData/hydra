@@ -105,7 +105,7 @@ define = definitionInModule module_
 -- | Show a module name as a dotted string, e.g. "hydra.example.geometry".
 moduleNameString :: TypedTermDefinition (ModuleName -> String)
 moduleNameString = define "moduleNameString" $
-  doc "Show a module name as a string" $
+  doc "Print a module name as a string" $
   "n" ~> Packaging.unModuleName (var "n")
 
 -- | Split a (possibly multi-line, '\n'-separated) doc-comment string into its '## '-prefixed
@@ -137,7 +137,7 @@ docCommentLinesOf = define "docCommentLinesOf" $
 -- typeDefinition/termDefinition/primitiveDefinition below.
 entityMetadataDoc :: TypedTermDefinition (EntityMetadata -> String)
 entityMetadataDoc = define "entityMetadataDoc" $
-  doc "Show an EntityMetadata as a block of '##' doc-comment lines" $
+  doc "Print an EntityMetadata as a block of '##' doc-comment lines" $
   "em" ~>
   "descLine" <~ Optionals.match (Packaging.entityMetadataDescription $ var "em")
     (list ([] :: [TypedTerm String]))
@@ -179,7 +179,7 @@ entityMetadataDoc = define "entityMetadataDoc" $
 -- (EntityReference models them as String, not Term/Type), so they're printed as-is.
 entityReferenceDoc :: TypedTermDefinition (EntityReference -> String)
 entityReferenceDoc = define "entityReferenceDoc" $
-  doc "Show an EntityReference using the type/term/primitive/module/package/term-expr/type-expr tags" $
+  doc "Print an EntityReference using the type/term/primitive/module/package/term-expr/type-expr tags" $
   "ref" ~> match _EntityReference (var "ref") Nothing [
     _EntityReference_definition>>: "defRef" ~> match _DefinitionReference (var "defRef") Nothing [
       _DefinitionReference_type>>: "n" ~> Strings.concat2 (string "type ") (Core.unName $ var "n"),
@@ -450,7 +450,7 @@ moduleAliases = define "moduleAliases" $
 -- is present (that field exists on the model, so no analogous gap there).
 importDecl :: TypedTermDefinition (M.Map ModuleName String -> ModuleDependency -> String)
 importDecl = define "importDecl" $
-  doc "Show a module dependency as an import declaration, using the given alias map" $
+  doc "Print a module dependency as an import declaration, using the given alias map" $
   "aliases" ~> "d" ~>
   "depMod" <~ (Packaging.moduleDependencyModule $ var "d") $
   "modNameStr" <~ (moduleNameString @@ var "depMod") $
@@ -496,7 +496,7 @@ withDefinitionDoc = define "withDefinitionDoc" $
 -- '@{description=...}' suffix after the printed type (#711 readability pass).
 typeDefinition :: TypedTermDefinition (M.Map ModuleName String -> TypeDefinition -> String)
 typeDefinition = define "typeDefinition" $
-  doc "Show a type definition as a string, shortening nominal references via the given import-alias map (#803)" $
+  doc "Print a type definition as a string, shortening nominal references via the given import-alias map (#803)" $
   "aliases" ~> "td" ~>
   "localName" <~ (Names.localNameOf @@ (Packaging.typeDefinitionName $ var "td")) $
   "scheme" <~ (Packaging.typeDefinitionBody $ var "td") $
@@ -531,7 +531,7 @@ typeDefinition = define "typeDefinition" $
 -- body printed at a budget reduced by the declaration head's own width.
 termDefinition :: TypedTermDefinition (M.Map ModuleName String -> TermDefinition -> String)
 termDefinition = define "termDefinition" $
-  doc "Show a term definition as a string, shortening nominal references via the given import-alias map (#803)" $
+  doc "Print a term definition as a string, shortening nominal references via the given import-alias map (#803)" $
   "aliases" ~> "td" ~>
   "localName" <~ (Names.localNameOf @@ (Packaging.termDefinitionName $ var "td")) $
   -- sigStr carries its own leading/trailing spacing (or is empty) so no separate literal space
@@ -591,7 +591,7 @@ primitiveSignatureDocLines = define "primitiveSignatureDocLines" $
 
 primitiveDefinitionDoc :: TypedTermDefinition (M.Map ModuleName String -> PrimitiveDefinition -> String)
 primitiveDefinitionDoc = define "primitiveDefinition" $
-  doc "Show a primitive definition as a string, shortening nominal references via the given import-alias map (#803)" $
+  doc "Print a primitive definition as a string, shortening nominal references via the given import-alias map (#803)" $
   "aliases" ~> "pd" ~>
   "localName" <~ (Names.localNameOf @@ (Packaging.primitiveDefinitionName $ var "pd")) $
   "impureStr" <~ Logic.ifElse (Packaging.primitiveDefinitionIsPure $ var "pd")
@@ -630,7 +630,7 @@ primitiveDefinitionDoc = define "primitiveDefinition" $
 -- the import-alias map (#803) into the body/signature printers.
 definition :: TypedTermDefinition (M.Map ModuleName String -> Definition -> String)
 definition = define "definition" $
-  doc "Show a definition as a string, shortening nominal references via the given import-alias map (#803)" $
+  doc "Print a definition as a string, shortening nominal references via the given import-alias map (#803)" $
   "aliases" ~> "def" ~> match _Definition (var "def") Nothing [
     _Definition_primitive>>: "pd" ~> primitiveDefinitionDoc @@ var "aliases" @@ var "pd",
     _Definition_term>>: "td" ~> termDefinition @@ var "aliases" @@ var "td",
@@ -661,7 +661,7 @@ definition = define "definition" $
 -- importDecl* definition*), the doc block precedes the header.
 moduleDefinitionWith :: TypedTermDefinition (M.Map ModuleName (S.Set Name) -> Module -> String)
 moduleDefinitionWith = define "moduleDefinitionWith" $
-  doc "Show a module as a string, given the full declared-name universe of modules in scope (#5/#711)" $
+  doc "Print a module as a string, given the full declared-name universe of modules in scope (#5/#711)" $
   "universe" ~> "mod" ~>
   "headerStr" <~ (withDefinitionDoc @@ (Packaging.moduleMetadata $ var "mod") @@
     (Strings.concat (list [string "module ", moduleNameString @@ (Packaging.moduleName $ var "mod")]))) $
@@ -705,5 +705,5 @@ moduleDefinitionWith = define "moduleDefinitionWith" $
 -- reproducing this function's pre-#5 (2026-11-09) behavior.
 module' :: TypedTermDefinition (Module -> String)
 module' = define "moduleDefinition" $
-  doc "Show a module as a string; context-free, so every real dependency stays aliased with a printed import line" $
+  doc "Print a module as a string; context-free, so every real dependency stays aliased with a printed import line" $
   "mod" ~> moduleDefinitionWith @@ (Maps.empty :: TypedTerm (M.Map ModuleName (S.Set Name))) @@ var "mod"

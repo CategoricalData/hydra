@@ -266,7 +266,7 @@ bareNameSegmentChar = define "bareNameSegmentChar" $
 -- this follows the same RULES as the JSON reader, independently implemented to avoid the cycle.
 escapeHexDigitValue :: TypedTermDefinition (Int -> Maybe Int)
 escapeHexDigitValue = define "escapeHexDigitValue" $
-  doc "Compute the numeric value of a hex digit character code (0-15), or Nothing if not a hex digit" $
+  doc "Compute the numeric value of a hex digit character code (0-15), or none if not a hex digit" $
   "c" ~>
     Logic.ifElse
       (Logic.and (Ordering.gte (var "c") (int32 48)) (Ordering.lte (var "c") (int32 57)))    -- '0'-'9'

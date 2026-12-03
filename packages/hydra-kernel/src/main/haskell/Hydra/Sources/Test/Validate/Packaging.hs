@@ -264,7 +264,7 @@ checkModuleNameConventionTests = define "checkModuleNameConventionTests" $
       (mkModule "hydra.foo_bar" [])
       (invalidModuleNameConventionErr "hydra.foo_bar")]
 
--- | Regression coverage for #733/#739: a module namespace declared by two
+-- | Regression coverage for #733/#739: a module name declared by two
 -- distinct packages must be flagged, since 'buildRoutingMap' would
 -- otherwise silently keep one winner and drop the other declaration
 -- without any diagnostic.
@@ -293,7 +293,7 @@ checkModulePartitionTests = define "checkModulePartitionTests" $
        ("hydra-python", ["hydra.bar"])]
       [moduleInMultiplePackagesErr "hydra.foo" "hydra-kernel" "hydra-java"]]
 
--- | Regression coverage for #721: module namespaces that nest via a dotted
+-- | Regression coverage for #721: module names that nest via a dotted
 -- prefix must be rejected, but a mere string prefix that is not
 -- dot-delimited (hydra.foo vs hydra.foobar) must not be flagged -- that
 -- near-miss shape is common in the kernel (e.g. hydra.build.assembly and
@@ -544,14 +544,14 @@ kernelPackageTests = define "kernelPackageTests" $
       kernelPackageRef
       (mkPackage "BadName" [mkModule "hydra.foo" [mkDocumentedTermDef "hydra.foo.bar"]])
       (invalidPackageNameErr "BadName"),
-    pc "conflicting module namespace surfaces"
+    pc "conflicting module name surfaces"
       kernelPackageRef
       (mkPackage "test-pkg" [mkModule "hydra.foo" [], mkModule "hydra.foo" []])
       (conflictingModuleNameErr "hydra.foo" "hydra.foo"),
     -- Confirms nestedModuleName is wired into kernelDefaultPackagingProfile
     -- (via kernelPackagingRuleNames), not just callable as a standalone
     -- check -- i.e. it fires through the real kernel-strict entry point.
-    pc "nested module namespace surfaces"
+    pc "nested module name surfaces"
       kernelPackageRef
       (mkPackage "test-pkg" [mkModule "hydra.core.codegen" [], mkModule "hydra.core.codegen.docs" []])
       (nestedModuleNameErr "hydra.core.codegen" "hydra.core.codegen.docs")]
@@ -593,7 +593,7 @@ missingDocumentationRule :: Name
 missingDocumentationRule = Name "hydra.core.error.packaging.InvalidModuleError.missingDocumentation"
 
 -- | Package-universe convenience: run checkModulePartition over a list of
--- (package name, declared module namespaces) pairs, comparing the rendered
+-- (package name, declared module names) pairs, comparing the rendered
 -- finding list against 'expected'. Like 'uc', this validator is not a
 -- Package/Module -> Maybe E function but a
 -- [(String, [ModuleName])] -> [InvalidPackageError] function, so it needs

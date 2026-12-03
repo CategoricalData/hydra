@@ -184,5 +184,5 @@ requireString = define "requireString" $
 
 showValue :: TypedTermDefinition (Value -> String)
 showValue = define "showValue" $
-  doc "Show a JSON value as a string" $
+  doc "Print a JSON value as a string" $
   lambda "value" $ JsonWriter.printJson @@ var "value"

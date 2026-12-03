@@ -177,10 +177,10 @@ invalidPackageError = define "InvalidPackageError" $
       doc "A package whose name does not match the package-name naming convention" $
       invalidPackageNameError,
     "moduleInMultiplePackages">:
-      doc "A module namespace declared by more than one package" $
+      doc "A module name declared by more than one package" $
       moduleInMultiplePackagesError,
     "nestedModuleName">:
-      doc "A module namespace that is a strict dotted-prefix of another module namespace in the same package" $
+      doc "A module name that is a strict dotted-prefix of another module name in the same package" $
       nestedModuleNameError,
     "undeclaredDependency">:
       doc "A module references a name owned by another module that is not among its declared dependencies" $
@@ -207,10 +207,10 @@ missingDocumentationError = define "MissingDocumentationError" $
 
 moduleInMultiplePackagesError :: TypeDefinition
 moduleInMultiplePackagesError = define "ModuleInMultiplePackagesError" $
-  doc "A module namespace declared by more than one package. Module-to-package routing requires each package's declared module set to partition the module universe; a namespace declared by two packages would otherwise be routed to one of them arbitrarily, with the other declaration silently ignored." $
+  doc "A module name declared by more than one package. Module-to-package routing requires each package's declared module set to partition the module universe; a namespace declared by two packages would otherwise be routed to one of them arbitrarily, with the other declaration silently ignored." $
   T.record [
     "moduleName">:
-      doc "The module namespace declared by more than one package" $
+      doc "The module name declared by more than one package" $
       Packaging.moduleNameDef,
     "firstPackage">:
       doc "The name of the first package declaring the module" $
@@ -221,7 +221,7 @@ moduleInMultiplePackagesError = define "ModuleInMultiplePackagesError" $
 
 nestedModuleNameError :: TypeDefinition
 nestedModuleNameError = define "NestedModuleNameError" $
-  doc "A module namespace which is a strict dotted-prefix of another module namespace in the same package, e.g. hydra.core.codegen and hydra.core.codegen.docs. When two such namespaces coexist, a definition name that is prefix-valid for both modules cannot be unambiguously assigned to one." $
+  doc "A module name which is a strict dotted-prefix of another module name in the same package, e.g. hydra.core.codegen and hydra.core.codegen.docs. When two such namespaces coexist, a definition name that is prefix-valid for both modules cannot be unambiguously assigned to one." $
   T.record [
     "outer">:
       doc "The shorter namespace, a strict dotted-prefix of the inner namespace" $

@@ -1225,7 +1225,7 @@ mergeResults = define "mergeResults" $
 -- per site and is cheapest to express as a local pattern match.
 resolveNominalType :: TypedTermDefinition (Graph -> Name -> Maybe Type)
 resolveNominalType = define "resolveNominalType" $
-  doc "Resolve a type name to the annotation-stripped type it names in the current graph scope, or Nothing if it does not resolve." $
+  doc "Resolve a type name to the annotation-stripped type it names in the current graph scope, or none if it does not resolve." $
   "cx" ~> "tname" ~>
   "toType" <~ ("ts" ~> just (Strip.deannotateType @@ (Core.typeSchemeBody $ var "ts"))) $
   Optionals.match (Maps.lookup (var "tname") (Graph.graphSchemaTypes $ var "cx"))
@@ -1242,7 +1242,7 @@ resolveNominalType = define "resolveNominalType" $
 -- lookup and is only consulted once Layer 1 has already confirmed a record.
 resolveRecordFields :: TypedTermDefinition (Graph -> Name -> Maybe [FieldType])
 resolveRecordFields = define "resolveRecordFields" $
-  doc "Resolve a type name to the field list of the record type it names, or Nothing if it does not resolve to a record type." $
+  doc "Resolve a type name to the field list of the record type it names, or none if it does not resolve to a record type." $
   "cx" ~> "tname" ~>
   Optionals.match (resolveNominalType @@ var "cx" @@ var "tname")
     nothing
@@ -1257,7 +1257,7 @@ resolveRecordFields = define "resolveRecordFields" $
 -- this one's.
 resolveUnionFields :: TypedTermDefinition (Graph -> Name -> Maybe [FieldType])
 resolveUnionFields = define "resolveUnionFields" $
-  doc "Resolve a type name to the field list of the union type it names, or Nothing if it does not resolve to a union type." $
+  doc "Resolve a type name to the field list of the union type it names, or none if it does not resolve to a union type." $
   "cx" ~> "tname" ~>
   "toFields" <~ ("ts" ~>
     "stripped" <~ Strip.deannotateType @@ (Core.typeSchemeBody $ var "ts") $

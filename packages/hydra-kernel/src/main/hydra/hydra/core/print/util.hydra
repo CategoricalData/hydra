@@ -3,7 +3,7 @@ module hydra.core.print.util
 
 import hydra.core.util
 
-## Show a case convention as a string
+## Print a case convention as a string
 term caseConvention =
   λc. case CaseConvention c {
       lowerSnake _ = "lower_snake_case",
@@ -12,6 +12,6 @@ term caseConvention =
       pascal _ = "PascalCase",
       upperDashed _ = "UPPER-DASHED-CASE"}
 
-## Show a comparison result as a string
+## Print a comparison result as a string
 term comparison =
   λc. case Comparison c {lessThan _ = "lessThan", equalTo _ = "equalTo", greaterThan _ = "greaterThan"}

@@ -9,13 +9,13 @@ import hydra.core.model
 import hydra.core.print.model
 import hydra.core.typing
 
-## Show a type constraint as a string
+## Print a type constraint as a string
 term typeConstraint =
   λtc.
     let ltyp := TypeConstraint[left] tc, rtyp := TypeConstraint[right] tc
     in strings.concat [`type` ltyp, "≡", `type` rtyp]
 
-## Show a type substitution as a string
+## Print a type substitution as a string
 term typeSubst =
   λts.
     let subst := TypeSubst[] ts, pairs := maps.toList subst, showPair := λpair.

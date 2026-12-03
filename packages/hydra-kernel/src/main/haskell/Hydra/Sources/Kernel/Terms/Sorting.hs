@@ -120,7 +120,7 @@ adjacencyListsToGraph :: forall key. Ord key => TypedTermDefinition ([(key, [key
 adjacencyListsToGraph = define "adjacencyListsToGraph" $
   doc ("Given a list of adjacency lists represented as (key, [key]) pairs,"
     <> " construct a graph along with a function mapping each vertex (an Int)"
-    <> " back to its original key (Nothing for unknown vertices).") $
+    <> " back to its original key (none for unknown vertices).") $
   "edges0" ~>
   "sortedEdges" <~ Lists.sortBy (reify Pairs.first) (var "edges0") $
   "indexedEdges" <~ Lists.zip (Math.range (int32 0) (Lists.length (var "sortedEdges"))) (var "sortedEdges") $

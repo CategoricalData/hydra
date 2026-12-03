@@ -72,7 +72,7 @@ define = definitionInModule module_
 
 typeConstraint :: TypedTermDefinition (TypeConstraint -> String)
 typeConstraint = define "typeConstraint" $
-  doc "Show a type constraint as a string" $
+  doc "Print a type constraint as a string" $
   lambda "tc" $ lets [
     "ltyp">: Typing.typeConstraintLeft $ var "tc",
     "rtyp">: Typing.typeConstraintRight $ var "tc"] $
@@ -83,7 +83,7 @@ typeConstraint = define "typeConstraint" $
 
 typeSubst :: TypedTermDefinition (TypeSubst -> String)
 typeSubst = define "typeSubst" $
-  doc "Show a type substitution as a string" $
+  doc "Print a type substitution as a string" $
   lambda "ts" $ lets [
     "subst">: Typing.unTypeSubst $ var "ts",
     "pairs">: Maps.toList (var "subst" :: TypedTerm (M.Map Name Type)),

@@ -297,7 +297,7 @@ decodeMap = define "decodeMap" $
 -- | Decode a Maybe value using the provided element decoder
 decodeMaybe :: TypedTermDefinition ((Graph -> Term -> Either DecodingError a) -> Graph -> Term -> Either DecodingError (Maybe a))
 decodeMaybe = define "decodeMaybe" $
-  doc "Decode a Maybe value using the provided element decoder" $
+  doc "Decode an optional value using the provided element decoder" $
   "elemDecoder" ~> "g" ~> "term" ~>
   Eithers.bind
     (stripWithDecodingError @@ var "g" @@ var "term")

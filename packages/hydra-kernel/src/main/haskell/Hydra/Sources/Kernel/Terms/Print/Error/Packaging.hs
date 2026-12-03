@@ -86,16 +86,16 @@ define = definitionInModule module_
 
 conflictingModuleNameError :: TypedTermDefinition (ConflictingModuleNameError -> String)
 conflictingModuleNameError = define "conflictingModuleNameError" $
-  doc "Show a conflicting module namespace error as a string" $
+  doc "Print a conflicting module name error as a string" $
   "e" ~> Strings.concat $ list [
-    string "module namespaces conflict when mapped to target language path: ",
+    string "module names conflict when mapped to target language path: ",
     Packaging.unModuleName $ project _ConflictingModuleNameError _ConflictingModuleNameError_first @@ var "e",
     string " vs ",
     Packaging.unModuleName $ project _ConflictingModuleNameError _ConflictingModuleNameError_second @@ var "e"]
 
 conflictingVariantNameError :: TypedTermDefinition (ConflictingVariantNameError -> String)
 conflictingVariantNameError = define "conflictingVariantNameError" $
-  doc "Show a conflicting variant name error as a string" $
+  doc "Print a conflicting variant name error as a string" $
   "e" ~> Strings.concat $ list [
     string "in module ",
     Packaging.unModuleName $ project _ConflictingVariantNameError _ConflictingVariantNameError_moduleName @@ var "e",
@@ -109,16 +109,16 @@ conflictingVariantNameError = define "conflictingVariantNameError" $
 
 definitionNotInModuleNameError :: TypedTermDefinition (DefinitionNotInModuleNameError -> String)
 definitionNotInModuleNameError = define "definitionNotInModuleNameError" $
-  doc "Show a definition-not-in-module-namespace error as a string" $
+  doc "Print a definition-not-in-module-namespace error as a string" $
   "e" ~> Strings.concat $ list [
     string "definition ",
     Core.unName $ project _DefinitionNotInModuleNameError _DefinitionNotInModuleNameError_name @@ var "e",
-    string " is not in module namespace ",
+    string " is not in module name ",
     Packaging.unModuleName $ project _DefinitionNotInModuleNameError _DefinitionNotInModuleNameError_moduleName @@ var "e"]
 
 definitionsOutOfOrderError :: TypedTermDefinition (DefinitionsOutOfOrderError -> String)
 definitionsOutOfOrderError = define "definitionsOutOfOrderError" $
-  doc "Show a definitions-out-of-order error as a string" $
+  doc "Print a definitions-out-of-order error as a string" $
   "e" ~> Strings.concat $ list [
     string "in module ",
     Packaging.unModuleName $ project _DefinitionsOutOfOrderError _DefinitionsOutOfOrderError_moduleName @@ var "e",
@@ -129,7 +129,7 @@ definitionsOutOfOrderError = define "definitionsOutOfOrderError" $
 
 duplicateDefinitionNameError :: TypedTermDefinition (DuplicateDefinitionNameError -> String)
 duplicateDefinitionNameError = define "duplicateDefinitionNameError" $
-  doc "Show a duplicate definition name error as a string" $
+  doc "Print a duplicate definition name error as a string" $
   "e" ~> Strings.concat $ list [
     string "in module ",
     Packaging.unModuleName $ project _DuplicateDefinitionNameError _DuplicateDefinitionNameError_moduleName @@ var "e",
@@ -138,14 +138,14 @@ duplicateDefinitionNameError = define "duplicateDefinitionNameError" $
 
 duplicateModuleNameError :: TypedTermDefinition (DuplicateModuleNameError -> String)
 duplicateModuleNameError = define "duplicateModuleNameError" $
-  doc "Show a duplicate module namespace error as a string" $
+  doc "Print a duplicate module name error as a string" $
   "e" ~> Strings.concat $ list [
-    string "duplicate module namespace ",
+    string "duplicate module name ",
     Packaging.unModuleName $ project _DuplicateModuleNameError _DuplicateModuleNameError_moduleName @@ var "e"]
 
 invalidDefinitionNameError :: TypedTermDefinition (InvalidDefinitionNameError -> String)
 invalidDefinitionNameError = define "invalidDefinitionNameError" $
-  doc "Show an invalid definition name error as a string" $
+  doc "Print an invalid definition name error as a string" $
   "e" ~> Strings.concat $ list [
     string "in module ",
     Packaging.unModuleName $ project _InvalidDefinitionNameError _InvalidDefinitionNameError_moduleName @@ var "e",
@@ -156,7 +156,7 @@ invalidDefinitionNameError = define "invalidDefinitionNameError" $
 
 invalidModuleError :: TypedTermDefinition (InvalidModuleError -> String)
 invalidModuleError = define "invalidModuleError" $
-  doc "Show an invalid module error as a string" $
+  doc "Print an invalid module error as a string" $
   "e" ~> Strings.concat2 (string "invalid module: ") $
     match _InvalidModuleError (var "e") Nothing [
       _InvalidModuleError_conflictingVariantName>>: conflictingVariantNameError,
@@ -169,15 +169,15 @@ invalidModuleError = define "invalidModuleError" $
 
 invalidModuleNameConventionError :: TypedTermDefinition (InvalidModuleNameConventionError -> String)
 invalidModuleNameConventionError = define "invalidModuleNameConventionError" $
-  doc "Show an invalid namespace convention error as a string" $
+  doc "Print an invalid module name convention error as a string" $
   "e" ~> Strings.concat $ list [
-    string "namespace ",
+    string "module name ",
     Packaging.unModuleName $ project _InvalidModuleNameConventionError _InvalidModuleNameConventionError_moduleName @@ var "e",
     string " does not match the dotted-camelCase naming convention"]
 
 invalidPackageError :: TypedTermDefinition (InvalidPackageError -> String)
 invalidPackageError = define "invalidPackageError" $
-  doc "Show an invalid package error as a string" $
+  doc "Print an invalid package error as a string" $
   "e" ~> Strings.concat2 (string "invalid package: ") $
     match _InvalidPackageError (var "e") Nothing [
       _InvalidPackageError_conflictingModuleName>>: conflictingModuleNameError,
@@ -190,7 +190,7 @@ invalidPackageError = define "invalidPackageError" $
 
 invalidPackageNameError :: TypedTermDefinition (InvalidPackageNameError -> String)
 invalidPackageNameError = define "invalidPackageNameError" $
-  doc "Show an invalid package name error as a string" $
+  doc "Print an invalid package name error as a string" $
   "e" ~> Strings.concat $ list [
     string "package name ",
     Packaging.unPackageName $ project _InvalidPackageNameError _InvalidPackageNameError_packageName @@ var "e",
@@ -198,7 +198,7 @@ invalidPackageNameError = define "invalidPackageNameError" $
 
 missingDocumentationError :: TypedTermDefinition (MissingDocumentationError -> String)
 missingDocumentationError = define "missingDocumentationError" $
-  doc "Show a missing documentation error as a string" $
+  doc "Print a missing documentation error as a string" $
   "e" ~> Strings.concat $ list [
     string "in module ",
     Packaging.unModuleName $ project _MissingDocumentationError _MissingDocumentationError_moduleName @@ var "e",
@@ -208,9 +208,9 @@ missingDocumentationError = define "missingDocumentationError" $
 
 moduleInMultiplePackagesError :: TypedTermDefinition (ModuleInMultiplePackagesError -> String)
 moduleInMultiplePackagesError = define "moduleInMultiplePackagesError" $
-  doc "Show a module-in-multiple-packages error as a string" $
+  doc "Print a module-in-multiple-packages error as a string" $
   "e" ~> Strings.concat $ list [
-    string "module namespace ",
+    string "module name ",
     Packaging.unModuleName $ project _ModuleInMultiplePackagesError _ModuleInMultiplePackagesError_moduleName @@ var "e",
     string " is declared by more than one package: ",
     Packaging.unPackageName $ project _ModuleInMultiplePackagesError _ModuleInMultiplePackagesError_firstPackage @@ var "e",
@@ -219,16 +219,16 @@ moduleInMultiplePackagesError = define "moduleInMultiplePackagesError" $
 
 nestedModuleNameError :: TypedTermDefinition (NestedModuleNameError -> String)
 nestedModuleNameError = define "nestedModuleNameError" $
-  doc "Show a nested module name error as a string" $
+  doc "Print a nested module name error as a string" $
   "e" ~> Strings.concat $ list [
-    string "module namespace ",
+    string "module name ",
     Packaging.unModuleName $ project _NestedModuleNameError _NestedModuleNameError_outer @@ var "e",
-    string " is a strict dotted-prefix of module namespace ",
+    string " is a strict dotted-prefix of module name ",
     Packaging.unModuleName $ project _NestedModuleNameError _NestedModuleNameError_inner @@ var "e"]
 
 undeclaredDependencyError :: TypedTermDefinition (UndeclaredDependencyError -> String)
 undeclaredDependencyError = define "undeclaredDependencyError" $
-  doc "Show an undeclared dependency error as a string" $
+  doc "Print an undeclared dependency error as a string" $
   "e" ~> Strings.concat $ list [
     string "module ",
     Packaging.unModuleName $ project _UndeclaredDependencyError _UndeclaredDependencyError_moduleName @@ var "e",

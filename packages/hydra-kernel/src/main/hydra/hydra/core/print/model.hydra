@@ -20,10 +20,10 @@ import hydra.core.packaging
 import hydra.core.serialization
 import hydra.core.typing
 
-## Show a binding as a string
+## Print a binding as a string
 term binding = bindingAliased maps.empty
 
-## Show a binding as a string, shortening nominal references via the given import-alias map (#803)
+## Print a binding as a string, shortening nominal references via the given import-alias map (#803)
 term bindingAliased =
   λaliases, el.
     let name := printName (Binding[name] el) in
@@ -34,7 +34,7 @@ term bindingAliased =
         (λts. strings.concat [":(", typeSchemeAliased aliases ts, ")"]) in
     strings.concat [name, typeStr, " := ", termAliased aliases t]
 
-## Show a binding as a line-layout expression, shortening nominal references via the given import-alias map (#803)
+## Print a binding as a line-layout expression, shortening nominal references via the given import-alias map (#803)
 term bindingExprAliased =
   λbudget, aliases, el.
     let name := printName (Binding[name] el) in
@@ -56,7 +56,7 @@ term bindingExprAliased =
       (ifx headOp (cst headStr) valueExpr)
       (indentSubsequentLines doubleSpace (ifx headOp (cst headStr) valueExpr))
 
-## Show a case statement applied to a scrutinee as 'case T x {...}', shortening nominal references via the given import-alias map (#857)
+## Print a case statement applied to a scrutinee as 'case T x {...}', shortening nominal references via the given import-alias map (#857)
 term caseApplicationExprAliased =
   λbudget, aliases, cs, scrutinee.
     let tname := printNameAliased aliases (CaseStatement[typeName] cs) in
@@ -103,7 +103,7 @@ term caseBranch =
             (λ_. (printFieldName fname, handler)),
         _ = (printFieldName fname, handler)})
 
-## Show a case statement as a string, shortening nominal references via the given import-alias map (#803)
+## Print a case statement as a string, shortening nominal references via the given import-alias map (#803)
 term caseStatement =
   λaliases, cs.
     let tname := printNameAliased aliases (CaseStatement[typeName] cs) in
@@ -116,7 +116,7 @@ term caseStatement =
     let allFields := lists.concat [caseFields, defaultField] in
     strings.concat ["cases(", tname, ")", fields aliases allFields]
 
-## Show a case statement as a line-layout expression, shortening nominal references via the given import-alias map (#803)
+## Print a case statement as a line-layout expression, shortening nominal references via the given import-alias map (#803)
 term caseStatementExprAliased =
   λbudget, aliases, cs.
     let tname := printNameAliased aliases (CaseStatement[typeName] cs) in
@@ -145,7 +145,7 @@ term caseStatementExprAliased =
         (curlyBracesList none inlineStyle fieldExprs)
         (curlyBracesList none halfBlockStyle fieldExprs))
 
-## Show an Either value using given functions for left and right
+## Print an Either value using given functions for left and right
 term either =
   λshowA, showB, e. eithers.either
       (λa. strings.concat2 "left(" (strings.concat2 (showA a) ")"))
@@ -206,13 +206,13 @@ term escapeStringChar =
                   "\\t"
                   (ifElse (ordering.lt c 32:int32) (strings.concat ["\\u00", toHex2 c]) (strings.fromList [c]))))))))
 
-## Show a field as a string, shortening nominal references in its term via the given alias map (#803)
+## Print a field as a string, shortening nominal references in its term via the given alias map (#803)
 term field =
   λaliases, field.
     let branch := caseBranch field
     in strings.concat [first branch, " = ", termAliased aliases (second branch)]
 
-## Show a field as a line-layout expression, shortening nominal references in its term via the given alias map (#803)
+## Print a field as a line-layout expression, shortening nominal references in its term via the given alias map (#803)
 term fieldExprAliased =
   λbudget, aliases, field.
     let branch := caseBranch field in
@@ -233,7 +233,7 @@ term fieldExprAliased =
 ## True iff a term is the unit term (for bareword unit-field sugar, #809)
 term fieldTermIsUnit = λt. case Term t {unit _ = true, _ = false}
 
-## Show a field type as a string, shortening nominal references in its type via the given alias map (#803)
+## Print a field type as a string, shortening nominal references in its type via the given alias map (#803)
 term fieldType =
   λaliases, ft.
     let fname := printFieldName (FieldType[name] ft) in
@@ -241,7 +241,7 @@ term fieldType =
     let peeled := peelDescriptionAnnotation ftyp in
     strings.concat [fname, ": ", typeAliased aliases (second peeled)]
 
-## Show a field type as a block-layout expression, with its description (if any) as a preceding '##' comment line
+## Print a field type as a block-layout expression, with its description (if any) as a preceding '##' comment line
 term fieldTypeExpr =
   λaliases, ft.
     let ftyp := FieldType[type] ft in
@@ -251,19 +251,19 @@ term fieldTypeExpr =
     let declLine := strings.concat [fname, ": ", typeAliased aliases (second peeled)] in
     cst (match mdesc declLine (λd. strings.concat ["## ", d, "\n", declLine]))
 
-## Show a list of fields as a string, shortening nominal references via the given alias map (#803)
+## Print a list of fields as a string, shortening nominal references via the given alias map (#803)
 term fields =
   λaliases, flds.
     let fieldStrs := lists.map (field aliases) flds
     in strings.concat ["{", strings.join ", " fieldStrs, "}"]
 
-## Show a float value as a string
+## Print a float value as a string
 term float =
   λfv. case FloatValue fv {
       float32 v = strings.concat2 (printFloat32 v) ":float32",
       float64 v = strings.concat2 (printFloat64 v) ":float64"}
 
-## Show a float type as a string
+## Print a float type as a string
 term floatType = λft. case FloatType ft {float32 _ = "float32", float64 _ = "float64"}
 
 ## Gather a chain of directly-nested Term.lambda binders, returning (binders, innermost body)
@@ -295,14 +295,14 @@ term gatherTypeLambdaBinders =
 term hexDigit =
   λn. withDefault "0" (lists.at n ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "a", "b", "c", "d", "e", "f"])
 
-## Show an injection as a string, shortening the type name via the given import-alias map (#803)
+## Print an injection as a string, shortening the type name via the given import-alias map (#803)
 term injection =
   λaliases, inj.
     let tname := Injection[typeName] inj in
     let f := Injection[field] inj in
     strings.concat [printNameAliased aliases tname, sugarFields aliases [f]]
 
-## Show an injection as a line-layout expression, shortening the type name via the given import-alias map (#803)
+## Print an injection as a line-layout expression, shortening the type name via the given import-alias map (#803)
 term injectionExprAliased =
   λbudget, aliases, inj.
     let tname := Injection[typeName] inj in
@@ -317,7 +317,7 @@ term injectionExprAliased =
       (cst tnameStr)
       (sugarFieldsExprAliased (sub budget (strings.length tnameStr)) aliases [f])
 
-## Show an integer value as a string
+## Print an integer value as a string
 term integer =
   λiv. case IntegerValue iv {
       bigint v = strings.concat2 (printBigint v) ":bigint",
@@ -330,7 +330,7 @@ term integer =
       uint32 v = strings.concat2 (printUint32 v) ":uint32",
       uint64 v = strings.concat2 (printUint64 v) ":uint64"}
 
-## Show an integer type as a string
+## Print an integer type as a string
 term integerType =
   λit. case IntegerType it {
       bigint _ = "bigint",
@@ -435,7 +435,7 @@ term isReservedWord =
 ## True iff a term is a bare variable reference (for wrap-sugar disambiguation, #809)
 term isVariableTerm = λt. case Term t {variable _ = true, _ = false}
 
-## Show a lambda as a string, shortening nominal references in its domain/body via the given alias map (#803)
+## Print a lambda as a string, shortening nominal references in its domain/body via the given alias map (#803)
 term lambda =
   λaliases, l.
     let gathered := gatherLambdaBinders [] Term{lambda = l} in
@@ -447,7 +447,7 @@ term lambda =
         match mt v (λt. strings.concat [v, ":", typeAliased aliases t]) in
     strings.concat ["λ", strings.join ", " (lists.map binderStr binders), ". ", termAliased aliases body]
 
-## Show a lambda as a line-layout expression, shortening nominal references in its domain/body via the given alias map (#803)
+## Print a lambda as a line-layout expression, shortening nominal references in its domain/body via the given alias map (#803)
 term lambdaExprAliased =
   λbudget, aliases, l.
     let gathered := gatherLambdaBinders [] Term{lambda = l} in
@@ -484,10 +484,10 @@ term lambdaExprAliased =
           (cst headStr)
           bodyExpr))
 
-## Show a let expression as a string
+## Print a let expression as a string
 term let = letAliased maps.empty
 
-## Show a let expression as a string, shortening nominal references via the given import-alias map (#803)
+## Print a let expression as a string, shortening nominal references via the given import-alias map (#803)
 term letAliased =
   λaliases, l.
     let bindings := Let[bindings] l in
@@ -495,7 +495,7 @@ term letAliased =
     let bindingStrs := lists.map (bindingAliased aliases) bindings in
     strings.concat ["let ", strings.join ", " bindingStrs, " in ", termAliased aliases env]
 
-## Show a let expression as a line-layout expression, shortening nominal references via the given import-alias map (#803)
+## Print a let expression as a line-layout expression, shortening nominal references via the given import-alias map (#803)
 term letExprAliased =
   λbudget, aliases, l.
     let gathered := gatherLetChain [] Term{let = l} in
@@ -545,10 +545,10 @@ term letExprAliased =
         in newlineSep (lists.concat [letLines, [bodyExpr]])) in
     chooseLayout budget inlineForm blockForm
 
-## Show a list using a given function to show each element
+## Print a list using a given function to print each element
 term list = λf, xs. let elementStrs := lists.map f xs in strings.concat ["[", strings.join ", " elementStrs, "]"]
 
-## Show a literal as a string
+## Print a literal as a string
 term literal =
   λl. case Literal l {
       binary b = strings.concat [printString (binaryToBase64 b), ":binary"],
@@ -558,7 +558,7 @@ term literal =
       integer iv = integer iv,
       string s = printStringLit s}
 
-## Show a literal type as a string
+## Print a literal type as a string
 term literalType =
   λlt. case LiteralType lt {
       binary _ = "binary",
@@ -568,7 +568,7 @@ term literalType =
       integer it = integerType it,
       string _ = "string"}
 
-## Show a map using given functions to show keys and values, in canonical (ascending key) order
+## Print a map using given functions to print keys and values, in canonical (ascending key) order
 term map =
   λshowK, showV, m.
     let pairStrs := lists.map
@@ -576,10 +576,10 @@ term map =
         (lists.sortBy first (maps.toList m))
     in strings.concat ["{", strings.join ", " pairStrs, "}"]
 
-## Show an optional value using a given function to show the element
+## Print an optional value using a given function to print the element
 term optional = λf, mx. match mx "none" (λx. strings.concat2 "given(" (strings.concat2 (f x) ")"))
 
-## Show a pair using given functions to show each element
+## Print a pair using given functions to print each element
 term pair = λshowA, showB, p. strings.concat ["(", showA (first p), ", ", showB (second p), ")"]
 
 ## Peel a single '@{description = ...}' annotation off a type, returning (description, body) if found
@@ -637,7 +637,7 @@ term peelTermDescriptionAnnotation =
           _ = (none, t)},
       _ = (none, t)}
 
-## Show a primitive's signature as a string: a named parameter list and result type, shortening nominal references via the given alias map (#837)
+## Print a primitive's signature as a string: a named parameter list and result type, shortening nominal references via the given alias map (#837)
 term primitiveSignatureAliased =
   λaliases, sig.
     let typeParams := TermSignature[typeParameters] sig in
@@ -672,20 +672,20 @@ term primitiveSignatureAliased =
 term printBacktickedName =
   λs. strings.concat ["`", strings.concat (lists.map escapeBacktickChar (strings.toList s)), "`"]
 
-## Show a binder-head name as a string; a dot forces backtick-escaping here (#2.4 case 3), and '_' is the bare wildcard (#857).
+## Print a binder-head name as a string; a dot forces backtick-escaping here (#2.4 case 3), and '_' is the bare wildcard (#857).
 term printBinderName =
   λn.
     let s := Name[] n
     in ifElse (or (and (isBareSegment s) (not (isReservedWord s))) (equal s "_")) s (printBacktickedName s)
 
-## Show a name in field position, backtick-escaping only if it is not a bare name; reserved words stay bare (#857).
+## Print a name in field position, backtick-escaping only if it is not a bare name; reserved words stay bare (#857).
 term printFieldName = λn. let s := Name[] n in ifElse (isBareName s) s (printBacktickedName s)
 
-## Show a name as a string, backtick-escaping iff it is not bare or is a reserved word (#2.4).
+## Print a name as a string, backtick-escaping iff it is not bare or is a reserved word (#2.4).
 term printName =
   λn. let s := Name[] n in ifElse (and (isBareName s) (not (isReservedWord s))) s (printBacktickedName s)
 
-## Show a nominal name, shortened via the given import-alias map when its module is aliased (#803).
+## Print a nominal name, shortened via the given import-alias map when its module is aliased (#803).
 term printNameAliased =
   λaliases, n.
     let s := Name[] n in
@@ -709,7 +709,7 @@ term printNameAliased =
 ## Render a string as a double-quoted string-literal token, escaping its content per #2.5.
 term printStringLit = λs. strings.concat ["\"", strings.concat (lists.map escapeStringChar (strings.toList s)), "\""]
 
-## Show a projection as a string, shortening the type name via the given import-alias map (#803)
+## Print a projection as a string, shortening the type name via the given import-alias map (#803)
 term projection =
   λaliases, proj.
     let tname := printNameAliased aliases (Projection[typeName] proj) in
@@ -719,13 +719,13 @@ term projection =
         (printNameAliased aliases (Projection[fieldName] proj)) in
     strings.concat [tname, "[", fname, "]"]
 
-## Show a set using a given function to show each element, in canonical (ascending) order
+## Print a set using a given function to print each element, in canonical (ascending) order
 term set =
   λf, xs.
     let elementStrs := lists.map f (lists.sort (sets.toList xs))
     in strings.concat ["{", strings.join ", " elementStrs, "}"]
 
-## Show a single field in sugar form: bareword 'name' for a unit value, else 'name = term' (#809)
+## Print a single field in sugar form: bareword 'name' for a unit value, else 'name = term' (#809)
 term sugarField =
   λaliases, field.
     let fterm := Field[term] field
@@ -734,7 +734,7 @@ term sugarField =
       (printName (Field[name] field))
       (strings.concat [printFieldName (Field[name] field), " = ", termAliased aliases fterm])
 
-## Show a single field as a line-layout sugar expression: bareword 'name' for a unit value, else 'name = term' (#809)
+## Print a single field as a line-layout sugar expression: bareword 'name' for a unit value, else 'name = term' (#809)
 term sugarFieldExprAliased =
   λbudget, aliases, field.
     let fname := printFieldName (Field[name] field) in
@@ -754,13 +754,13 @@ term sugarFieldExprAliased =
         (ifx eqOp (cst fname) valueExpr)
         (indentSubsequentLines doubleSpace (ifx eqOp (cst fname) valueExpr)))
 
-## Show fields as nominal-construction sugar, abbreviating unit-valued fields bareword (#809)
+## Print fields as nominal-construction sugar, abbreviating unit-valued fields bareword (#809)
 term sugarFields =
   λaliases, flds.
     let fieldStrs := lists.map (sugarField aliases) flds
     in strings.concat ["{", strings.join ", " fieldStrs, "}"]
 
-## Show fields as a line-layout nominal-construction-sugar expression, abbreviating unit-valued fields bareword (#809)
+## Print fields as a line-layout nominal-construction-sugar expression, abbreviating unit-valued fields bareword (#809)
 term sugarFieldsExprAliased =
   λbudget, aliases, flds.
     let fieldExprs := lists.map (sugarFieldExprAliased (sub budget 2:int32) aliases) flds
@@ -769,22 +769,22 @@ term sugarFieldsExprAliased =
       (curlyBracesList none inlineStyle fieldExprs)
       (curlyBracesList none halfBlockStyle fieldExprs)
 
-## Show a term as a string
+## Print a term as a string
 term term = termAliased maps.empty
 
-## Show a term as a string, shortening nominal references via the given import-alias map (#803)
+## Print a term as a string, shortening nominal references via the given import-alias map (#803)
 term termAliased = λaliases, t. printExpr (termExprAliased aliases t)
 
-## Show a term as a string at a given minimum context precedence, adding minimal parentheses
+## Print a term as a string at a given minimum context precedence, adding minimal parentheses
 term termAtPrec = λaliases, ctx, t. printExpr (termExprAtPrec aliases ctx t)
 
-## Show a term as a line-layout expression at the top-level context, shortening nominal references via the given import-alias map (#803)
+## Print a term as a line-layout expression at the top-level context, shortening nominal references via the given import-alias map (#803)
 term termExprAliased = λaliases, t. termExprAtPrecBudget maxLineWidth aliases 0:int32 t
 
-## Show a term as a line-layout expression at a given minimum context precedence, with a full line-width budget
+## Print a term as a line-layout expression at a given minimum context precedence, with a full line-width budget
 term termExprAtPrec = λaliases, ctx, t. termExprAtPrecBudget maxLineWidth aliases ctx t
 
-## Show a term as a line-layout expression at a given minimum context precedence and available-width budget, adding minimal parentheses
+## Print a term as a line-layout expression at a given minimum context precedence and available-width budget, adding minimal parentheses
 term termExprAtPrecBudget =
   λbudget, aliases, ctx, t.
     let gatherTerms := λprev, app.
@@ -1042,10 +1042,10 @@ term termExprAtPrecBudget =
                 0:int32
                 term1)))}
 
-## Show a term signature as a string, preserving each parameter's lazy marking
+## Print a term signature as a string, preserving each parameter's lazy marking
 term termSignature = termSignatureAliased maps.empty
 
-## Show a term signature as a string (preserving lazy markings), shortening nominal references via the given alias map (#803)
+## Print a term signature as a string (preserving lazy markings), shortening nominal references via the given alias map (#803)
 term termSignatureAliased =
   λaliases, sig.
     let typeParams := TermSignature[typeParameters] sig in
@@ -1083,13 +1083,13 @@ term toHex2 =
     let lo := withDefault 0:int32 (mod c 16:int32) in
     strings.concat [hexDigit hi, hexDigit lo]
 
-## Show a type as a string
+## Print a type as a string
 term type = typeAliased maps.empty
 
-## Show a type as a string, shortening nominal references via the given import-alias map (#803)
+## Print a type as a string, shortening nominal references via the given import-alias map (#803)
 term typeAliased = λaliases, typ. typeAtPrec aliases 0:int32 typ
 
-## Show a type as a string at a given minimum context precedence, adding minimal parentheses
+## Print a type as a string at a given minimum context precedence, adding minimal parentheses
 term typeAtPrec =
   λaliases, ctx, typ.
     let fieldHasDescription := λft. match
@@ -1170,10 +1170,10 @@ term typeAtPrec =
       void _ = "void",
       wrap wt = strings.concat ["wrap(", typeAliased aliases wt, ")"]}
 
-## Show a type scheme as a string
+## Print a type scheme as a string
 term typeScheme = typeSchemeAliased maps.empty
 
-## Show a type scheme as a string, shortening nominal references in its body via the given alias map (#803)
+## Print a type scheme as a string, shortening nominal references in its body via the given alias map (#803)
 term typeSchemeAliased =
   λaliases, ts.
     let vars := TypeScheme[variables] ts in

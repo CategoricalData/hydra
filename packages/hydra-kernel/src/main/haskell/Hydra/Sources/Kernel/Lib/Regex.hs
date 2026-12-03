@@ -53,8 +53,8 @@ find = availableSince "0.15" $ withProvisions [
     \ same as a well-formed pattern with no match, never a host-specific parse error)."]
   $ define "find" "Find the first regex match within a string, returning the matched substring if any."
   (sigWithParams [("pat", "the regex pattern to search for"), ("s", "the string to search within")] $ TypeScheme [] (str2 (Types.optional Types.string)) mempty)
-  ["find(pat, s) returns Just(t) where t is the leftmost-longest substring of s matching pat, or\
-  \ Nothing if pat does not match anywhere in s.",
+  ["find(pat, s) returns given(t) where t is the leftmost-longest substring of s matching pat, or\
+  \ none if pat does not match anywhere in s.",
    "Pattern syntax and semantics are Hydra-defined and translingual; see docs/specification/regex.md.",
    "Total; a pattern that does not parse under the Hydra regex grammar is treated as not matching\
   \ anywhere, the same as a well-formed pattern with no match."]

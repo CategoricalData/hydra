@@ -224,7 +224,7 @@ compileDecoder = define "compileDecoder" $
         Eithers.map ("t" ~> Core.termOptional $ just $ var "t") (var "applyNode" @@ var "innerDecoder" @@ var "run" @@ var "v")) $
       Logic.ifElse (var "isNestedMaybe")
         (var "plainNode" @@ ("run" ~> "value" ~> match _Value (var "value")
-          (Just $ left $ string "expected null or single-element array for nested Maybe") [
+          (Just $ left $ string "expected null or single-element array for nested optional") [
           _Value_null>>: constant $ right $ Core.termOptional nothing,
           _Value_array>>: "arr" ~>
             "len" <~ (Lists.length $ var "arr") $
@@ -232,9 +232,9 @@ compileDecoder = define "compileDecoder" $
               (right $ Core.termOptional nothing)
               (Logic.ifElse (Equality.equal (var "len") (int32 1))
                 (Optionals.match (Lists.head $ var "arr")
-                  (left $ string "expected single-element array for Just")
+                  (left $ string "expected single-element array for given")
                   ("firstVal" ~> var "decodeGiven" @@ var "run" @@ var "firstVal"))
-                (left $ string "expected single-element array for Just"))]))
+                (left $ string "expected single-element array for given"))]))
         (var "plainNode" @@ ("run" ~> "value" ~> match _Value (var "value")
           (Just $ var "decodeGiven" @@ var "run" @@ var "value") [
           _Value_null>>: constant $ right $ Core.termOptional nothing])),
@@ -671,7 +671,7 @@ fromJson = define "fromJson" $
       Logic.ifElse (var "isNestedMaybe")
         -- Nested Maybe: use array-wrapped encoding (null -> Nothing, [v] -> Just v)
         ("decodeJust" <~ ("arr" ~>
-          Optionals.match (Lists.head $ var "arr") (left $ string "expected single-element array for Just") ("firstVal" ~>
+          Optionals.match (Lists.head $ var "arr") (left $ string "expected single-element array for given") ("firstVal" ~>
               Eithers.map ("v" ~> Core.termOptional $ just $ var "v")
                 (fromJson @@ var "types" @@ var "compactMaps" @@ var "tname" @@ var "innerType" @@ var "firstVal"))) $
         "decodeMaybeArray" <~ ("arr" ~>
@@ -680,9 +680,9 @@ fromJson = define "fromJson" $
             (right $ Core.termOptional nothing)
             (Logic.ifElse (Equality.equal (var "len") (int32 1))
               (var "decodeJust" @@ var "arr")
-              (left $ string "expected single-element array for Just"))) $
+              (left $ string "expected single-element array for given"))) $
         match _Value (var "value")
-          (Just $ left $ string "expected null or single-element array for nested Maybe") [
+          (Just $ left $ string "expected null or single-element array for nested optional") [
           _Value_null>>: constant $ right $ Core.termOptional nothing,
           _Value_array>>: "arr" ~> var "decodeMaybeArray" @@ var "arr"])
         -- Simple Maybe: idiomatic encoding (null -> Nothing, value -> Just)
@@ -925,7 +925,7 @@ jsonCoder = define "jsonCoder" $
 -- the encoder's string-escape path; Scientific-backed number decoding would normalize it to 0.
 parseSpecialFloat :: TypedTermDefinition (String -> Maybe Double)
 parseSpecialFloat = define "parseSpecialFloat" $
-  doc "Parse an IEEE sentinel string (NaN, Infinity, -Infinity, -0.0) to a float64. Returns Nothing for unrecognized strings." $
+  doc "Parse an IEEE sentinel string (NaN, Infinity, -Infinity, -0.0) to a float64. Returns none for unrecognized strings." $
   "s" ~>
     Logic.ifElse
       (Logic.or (Equality.equal (var "s") (string "NaN")) $
@@ -941,7 +941,7 @@ parseSpecialFloat = define "parseSpecialFloat" $
 -- but returns a float32 value.
 parseSpecialFloat32 :: TypedTermDefinition (String -> Maybe Float)
 parseSpecialFloat32 = define "parseSpecialFloat32" $
-  doc "Parse an IEEE sentinel string (NaN, Infinity, -Infinity, -0.0) to a float32. Returns Nothing for unrecognized strings." $
+  doc "Parse an IEEE sentinel string (NaN, Infinity, -Infinity, -0.0) to a float32. Returns none for unrecognized strings." $
   "s" ~>
     Logic.ifElse
       (Logic.or (Equality.equal (var "s") (string "NaN")) $

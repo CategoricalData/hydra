@@ -101,7 +101,7 @@ foldList = availableSince "0.17.6" $ defineWithDefault "foldList" "Left-fold ove
   \ given of the final accumulator.",
    "foldList(f, acc, xs) is lists.foldl(\\m y -> bind(m, \\x -> f(x, y)), given(acc), xs); this defining\
   \ equation is the specification, and the default implementation.",
-   "Total. Corresponds to a short-circuiting foldM specialised to Maybe."]
+   "Total. Corresponds to a short-circuiting foldM specialised to optional."]
   ("f" ~> "acc" ~> "xs" ~>
     Lists.foldl
       ("m" ~> "y" ~> Optionals.bind (var "m") ("x" ~> var "f" @@ var "x" @@ var "y"))

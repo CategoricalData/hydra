@@ -82,10 +82,10 @@ at = availableSince "0.17.6" $ withComments [
   requirement "noneWhenOutOfRange"
     "at returns none when the index is negative, at or beyond the list's length, or when the list\
     \ is empty."]
-  $ define "at" "Return the element at the given index, or Nothing if out of bounds."
+  $ define "at" "Return the element at the given index, or none if out of bounds."
   (sigWithParams [("i", "the index to look up"), ("xs", "the list to index into")] $ TypeScheme [Name "x"]
     (Types.int32 Types.~> l tx Types.~> Types.optional tx) mempty)
-  ["at(i, xs) returns Just(xs[i]) if 0 <= i < length(xs), or Nothing otherwise.",
+  ["at(i, xs) returns given(xs[i]) if 0 <= i < length(xs), or none otherwise.",
    "Total. Wraps the Haskell (!!) operator, which is partial, in maybe to make out-of-bounds total."]
 
 bind :: PrimitiveDefinition
@@ -226,7 +226,7 @@ find = availableSince "0.15" $ withProvisions [
   $ defineWithDefault "find" "Find the first element matching a predicate."
   (sigWithParams [("p", "the predicate to test each element"), ("xs", "the list to search")] $ TypeScheme [Name "x"]
     ((tx Types.~> Types.boolean) Types.~> l tx Types.~> Types.optional tx) mempty)
-  ["find(p, xs) returns Just(x) where x is the first element of xs for which p(x) is true, or Nothing\
+  ["find(p, xs) returns given(x) where x is the first element of xs for which p(x) is true, or none\
   \ if no such element exists.",
    "Total. Corresponds to Haskell's find :: (a -> Bool) -> [a] -> Maybe a."]
   ("p" ~> "xs" ~>
@@ -311,9 +311,9 @@ head = availableSince "0.17.6" $ withComments [
     "head returns the first element of a non-empty list, wrapped, for any element type.",
   requirement "noneWhenEmpty"
     "head of an empty list is none, for any element type."]
-  $ define "head" "Return the first element, or Nothing if the list is empty."
+  $ define "head" "Return the first element, or none if the list is empty."
   (sigWithParams [("xs", "the list to take the head of")] $ TypeScheme [Name "x"] (l tx Types.~> Types.optional tx) mempty)
-  ["head(xs) returns Just(x) where x is the first element of xs, or Nothing if xs is empty.",
+  ["head(xs) returns given(x) where x is the first element of xs, or none if xs is empty.",
    "Total. Wraps Haskell's partial head in maybe."]
 
 init :: PrimitiveDefinition
@@ -325,9 +325,9 @@ init = availableSince "0.17.6" $ withComments [
     \ list when the input has exactly one element.",
   requirement "noneWhenEmpty"
     "init of an empty list is none."]
-  $ define "init" "Return all elements except the last, or Nothing if the list is empty."
+  $ define "init" "Return all elements except the last, or none if the list is empty."
   (sigWithParams [("xs", "the list to take the initial segment of")] $ TypeScheme [Name "x"] (l tx Types.~> Types.optional (l tx)) mempty)
-  ["init(xs) returns Just(ys) where ys is xs with its last element removed, or Nothing if xs is empty.",
+  ["init(xs) returns given(ys) where ys is xs with its last element removed, or none if xs is empty.",
    "Total. Wraps Haskell's partial init in maybe."]
 
 intersperse :: PrimitiveDefinition
@@ -380,9 +380,9 @@ last = availableSince "0.17.6" $ withComments [
     "last returns the final element of a non-empty list, wrapped, for any element type.",
   requirement "noneWhenEmpty"
     "last of an empty list is none."]
-  $ define "last" "Return the last element, or Nothing if the list is empty."
+  $ define "last" "Return the last element, or none if the list is empty."
   (sigWithParams [("xs", "the list to take the last element of")] $ TypeScheme [Name "x"] (l tx Types.~> Types.optional tx) mempty)
-  ["last(xs) returns Just(x) where x is the last element of xs, or Nothing if xs is empty.",
+  ["last(xs) returns given(x) where x is the last element of xs, or none if xs is empty.",
    "Total. Wraps Haskell's partial last in maybe."]
 
 length :: PrimitiveDefinition
@@ -607,9 +607,9 @@ tail = availableSince "0.17.6" $ withComments [
     \ list when the input has exactly one element.",
   requirement "noneWhenEmpty"
     "tail of an empty list is none."]
-  $ define "tail" "Return all elements except the first, or Nothing if the list is empty."
+  $ define "tail" "Return all elements except the first, or none if the list is empty."
   (sigWithParams [("xs", "the list to take the tail of")] $ TypeScheme [Name "x"] (l tx Types.~> Types.optional (l tx)) mempty)
-  ["tail(xs) returns Just(ys) where ys is xs with its first element removed, or Nothing if xs is empty.",
+  ["tail(xs) returns given(ys) where ys is xs with its first element removed, or none if xs is empty.",
    "Total. Wraps Haskell's partial tail in maybe."]
 
 take :: PrimitiveDefinition
@@ -658,11 +658,11 @@ uncons = availableSince "0.15" $ withProvisions [
     \ list, including when the remaining list is empty.",
   requirement "noneWhenEmpty"
     "uncons of an empty list is none."]
-  $ define "uncons" "Decompose a list into its head and tail, or Nothing if empty."
+  $ define "uncons" "Decompose a list into its head and tail, or none if empty."
   (sigWithParams [("xs", "the list to decompose")] $ TypeScheme [Name "x"]
     (l tx Types.~> Types.optional (Types.pair tx (l tx))) mempty)
-  ["uncons(xs) returns Just(head, tail) where head is the first element of xs and tail is the\
-  \ remaining list, or Nothing if xs is empty.",
+  ["uncons(xs) returns given(head, tail) where head is the first element of xs and tail is the\
+  \ remaining list, or none if xs is empty.",
    "Total. Corresponds to Haskell's Data.List.uncons :: [a] -> Maybe (a, [a])."]
 
 zip :: PrimitiveDefinition

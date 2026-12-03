@@ -943,7 +943,7 @@ term mergeResults =
       errors = lists.concat2 (ValidationResult[errors] a) (ValidationResult[errors] b),
       warnings = lists.concat2 (ValidationResult[warnings] a) (ValidationResult[warnings] b)}
 
-## Resolve a type name to the annotation-stripped type it names in the current graph scope, or Nothing if it does not resolve.
+## Resolve a type name to the annotation-stripped type it names in the current graph scope, or none if it does not resolve.
 term resolveNominalType =
   λcx, tname.
     let toType := λts. given(deannotateType (TypeScheme[body] ts))
@@ -952,14 +952,14 @@ term resolveNominalType =
       (optionals.match (maps.lookup tname (Graph[boundTypes] cx)) none toType)
       toType
 
-## Resolve a type name to the field list of the record type it names, or Nothing if it does not resolve to a record type.
+## Resolve a type name to the field list of the record type it names, or none if it does not resolve to a record type.
 term resolveRecordFields =
   λcx, tname. optionals.match
       (resolveNominalType cx tname)
       none
       (λtyp. case Type typ {record fields = given(fields), _ = none})
 
-## Resolve a type name to the field list of the union type it names, or Nothing if it does not resolve to a union type.
+## Resolve a type name to the field list of the union type it names, or none if it does not resolve to a union type.
 term resolveUnionFields =
   λcx, tname.
     let toFields := λts.

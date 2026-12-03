@@ -126,7 +126,7 @@ term decodeMap =
                 (maps.toList m)),
           _ = left(DecodingError{"expected map"})})
 
-## Decode a Maybe value using the provided element decoder
+## Decode an optional value using the provided element decoder
 term decodeMaybe =
   λelemDecoder, g, `term`. eithers.bind
       (stripWithDecodingError g `term`)

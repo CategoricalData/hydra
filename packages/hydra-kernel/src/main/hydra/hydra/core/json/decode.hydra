@@ -134,10 +134,10 @@ term compileDecoder =
                       (equal len 1:int32)
                       (match
                         (lists.head arr)
-                        left("expected single-element array for Just")
+                        left("expected single-element array for given")
                         (λfirstVal. decodeGiven run firstVal))
-                      left("expected single-element array for Just")),
-                _ = left("expected null or single-element array for nested Maybe")}))
+                      left("expected single-element array for given")),
+                _ = left("expected null or single-element array for nested optional")}))
           (plainNode
             (λrun, value. case Value value {
                 null _ = right(Term{optional = none}),
@@ -551,7 +551,7 @@ term fromJson =
             isNestedMaybe
             (let decodeJust := λarr. match
                   (lists.head arr)
-                  left("expected single-element array for Just")
+                  left("expected single-element array for given")
                   (λfirstVal. eithers.map
                       (λv. Term{
                           optional = given(v)})
@@ -570,11 +570,11 @@ term fromJson =
                   (ifElse
                     (equal len 1:int32)
                     (decodeJust arr)
-                    left("expected single-element array for Just")) in
+                    left("expected single-element array for given")) in
             case Value value {
               null _ = right(Term{optional = none}),
               array arr = decodeMaybeArray arr,
-              _ = left("expected null or single-element array for nested Maybe")})
+              _ = left("expected null or single-element array for nested optional")})
             (case Value value {
               null _ = right(Term{optional = none}),
               _ = eithers.map
@@ -883,14 +883,14 @@ term jsonCoder =
       encode = λ`term`. Coder[encode] rootEncoder (runEncoder, `term`),
       decode = λvalue. Coder[decode] rootDecoder (runDecoder, value)}
 
-## Parse an IEEE sentinel string (NaN, Infinity, -Infinity, -0.0) to a float64. Returns Nothing for unrecognized strings.
+## Parse an IEEE sentinel string (NaN, Infinity, -Infinity, -0.0) to a float64. Returns none for unrecognized strings.
 term parseSpecialFloat =
   λs. ifElse
       (or (equal s "NaN") (or (equal s "Infinity") (or (equal s "-Infinity") (equal s "-0.0"))))
       (parseFloat64 s)
       none
 
-## Parse an IEEE sentinel string (NaN, Infinity, -Infinity, -0.0) to a float32. Returns Nothing for unrecognized strings.
+## Parse an IEEE sentinel string (NaN, Infinity, -Infinity, -0.0) to a float32. Returns none for unrecognized strings.
 term parseSpecialFloat32 =
   λs. ifElse
       (or (equal s "NaN") (or (equal s "Infinity") (or (equal s "-Infinity") (equal s "-0.0"))))

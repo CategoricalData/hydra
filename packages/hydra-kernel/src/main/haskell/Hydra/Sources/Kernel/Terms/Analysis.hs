@@ -505,7 +505,7 @@ gatherArgsWithTypeApps = define "gatherArgsWithTypeApps" $
 
 lowerSelfTailRecursion :: TypedTermDefinition (Name -> [Name] -> Term -> Maybe TcoLoopPlan)
 lowerSelfTailRecursion = define "lowerSelfTailRecursion" $
-  doc "Lower a self-tail-recursive function body into an explicit TcoLoopPlan, or Nothing if the body is not self-tail-recursive. Mirrors the traversal of isTailRecursiveInTailPosition, but builds a TcoStep tree instead of a boolean verdict." $
+  doc "Lower a self-tail-recursive function body into an explicit TcoLoopPlan, or none if the body is not self-tail-recursive. Mirrors the traversal of isTailRecursiveInTailPosition, but builds a TcoStep tree instead of a boolean verdict." $
   "funcName" ~> "paramNames" ~> "body" ~>
   Logic.ifElse (isSelfTailRecursive @@ var "funcName" @@ var "body")
     (just $ record _TcoLoopPlan [
