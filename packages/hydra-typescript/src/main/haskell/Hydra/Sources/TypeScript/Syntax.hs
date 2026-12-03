@@ -582,6 +582,9 @@ functionDeclaration = define "FunctionDeclaration" $
     "params">:
       doc "Function parameters" $
       T.list $ ts "Pattern",
+    "returnType">:
+      doc "Return type annotation, if any; printed as `any` when absent" $
+      T.optional $ ts "TypeExpression",
     "body">:
       doc "Function body" $
       ts "BlockStatement",

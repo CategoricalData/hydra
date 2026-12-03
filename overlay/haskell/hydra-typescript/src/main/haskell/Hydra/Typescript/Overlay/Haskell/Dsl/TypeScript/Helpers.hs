@@ -417,6 +417,7 @@ funcDecl :: String -> [String] -> [Statement] -> FunctionDeclaration
 funcDecl name params body = FunctionDeclaration
   (ident name)
   (fmap identPattern params)
+  Nothing
   body
   False
   False
@@ -427,6 +428,7 @@ asyncFuncDecl :: String -> [String] -> [Statement] -> FunctionDeclaration
 asyncFuncDecl name params body = FunctionDeclaration
   (ident name)
   (fmap identPattern params)
+  Nothing
   body
   True
   False

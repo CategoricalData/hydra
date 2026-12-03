@@ -701,11 +701,13 @@ functionDeclarationToExpr = define "functionDeclarationToExpr" $
       (Serialization.cst @@ string "function*")
       (Serialization.cst @@ string "function"),
     "paramsExpr">: Serialization.parenListAdaptive @@ (Lists.map (asTerm patternToExpr) (var "params")),
-    -- Inject `: any` between params and body so mutually-recursive nested
-    -- functions don't trigger TS7024 ("function lacks return type and is
-    -- referenced indirectly in its own return"). The AST has no
-    -- return-type slot yet; this is a low-risk post-emission heuristic.
-    "retAnnot">: Serialization.cst @@ string ": any"] $
+    "returnType">: project TS._FunctionDeclaration TS._FunctionDeclaration_returnType @@ var "fn",
+    -- Always annotate the return type, so mutually-recursive nested functions
+    -- don't trigger TS7024 ("function lacks return type and is referenced
+    -- indirectly in its own return"); `any` when the coder supplies no type.
+    "retAnnot">: Serialization.cst @@ Optionals.match (var "returnType")
+      (string ": any")
+      (lambda "rt" $ Strings.concat2 (string ": ") (tsTypeExpressionToString @@ var "rt"))] $
     Serialization.spaceSep @@ (Lists.concat $ list [
       var "asyncKw",
       list [var "funcKw", identifierToExpr @@ var "id", var "paramsExpr", var "retAnnot", blockStatementToExpr @@ var "body"]])
@@ -1196,7 +1198,7 @@ tryStatementToExpr = define "tryStatementToExpr" $
 tsTypeExpressionToString :: TypedTermDefinition (TS.TypeExpression -> String)
 tsTypeExpressionToString = define "tsTypeExpressionToString" $
   doc "Render a TypeScript type expression as a string in TS syntax" $
-  lambda "t" $ match TS._TypeExpression (var "t") (Just $ string "unknown") [
+  lambda "t" $ match TS._TypeExpression (var "t") (Just $ string "any") [
     -- Render an identifier — but rewrite the synthetic kernel type-variable
     -- names (`T0`, `T1`, …) to `any`. The Hydra type-variable `tN` is
     -- capitalized to `TN` by encodeType, but inline annotations have no

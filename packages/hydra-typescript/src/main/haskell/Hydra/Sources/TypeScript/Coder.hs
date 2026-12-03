@@ -94,6 +94,7 @@ module_ = Module {
       toDefinition encodeLiteral,
       toDefinition encodeLiteralType,
       toDefinition encodeParam,
+      toDefinition encodeSignatureType,
       toDefinition encodeTcoStep,
       toDefinition encodeTerm,
       toDefinition encodeTermDefinition,
@@ -601,22 +602,43 @@ encodeLiteralType = def "encodeLiteralType" $
 -- pass's `_`-typed-variable sentinel; otherwise emits an untyped identifier.
 encodeParam :: TypedTermDefinition (InferenceContext -> Graph -> ModuleName -> Name -> Type -> TS.Pattern)
 encodeParam = def "encodeParam" $
-  doc "Build a TS function parameter as a pattern, typed unless the domain is the analyze pass's untyped-variable sentinel" $
+  doc "Build a TS function parameter as a pattern, typed `any` where the domain mentions an unbound type variable" $
   "cx" ~> "g" ~> "currentNs" ~> "pname" ~> "dom" ~>
-    "nstr" <~ (sanitizeParamName @@ var "pname") $
-    match _Type (Strip.deannotateType @@ var "dom")
-      (Just $ tsTypedIdent @@ var "nstr"
-        @@ (encodeTypeOrAny @@ var "cx" @@ var "g" @@ var "currentNs" @@ var "dom")) [
-      -- Bare type variables (e.g. `t0`) come from polymorphic top-level
-      -- defs. Function declarations have no generic-binder syntax in our
-      -- AST yet, so we cannot bring `T0` into scope. Emit `any` for these
-      -- params. The analyze pass uses `_` as a sentinel for missing-type;
-      -- previously we emitted an untyped identifier for `_`, but that
-      -- trips `noImplicitAny`. Emit `: any` uniformly for all bare type
-      -- variables.
-      _Type_variable>>: constant $
-        tsTypedIdent @@ var "nstr"
-          @@ (inject TS._TypeExpression TS._TypeExpression_any unit)]
+    tsTypedIdent @@ (sanitizeParamName @@ var "pname")
+      @@ (encodeSignatureType @@ var "cx" @@ var "g" @@ var "currentNs" @@ var "dom")
+
+-- | Encode a parameter or return type of a function declaration. A name that
+-- carries a module is a reference to a named type and prints as `Name` or
+-- `$type_<ns>.Name`. An unqualified type variable is either a type-scheme
+-- variable (`t0`; declarations have no generic-binder syntax yet, so it cannot
+-- be brought into scope) or the analyze pass's `_` sentinel for a missing
+-- type; a type mentioning one anywhere falls back to `any`.
+encodeSignatureType :: TypedTermDefinition (InferenceContext -> Graph -> ModuleName -> Type -> TS.TypeExpression)
+encodeSignatureType = def "encodeSignatureType" $
+  doc "Encode a function parameter or return type, using any for types that mention unbound type variables" $
+  "cx" ~> "g" ~> "currentNs" ~> "typ" ~>
+    "hasUnbound" <~ (Logic.not $ Lists.isEmpty $ Optionals.givens $ Lists.map
+      (lambda "n" $ Optionals.match (Names.moduleNameOf @@ var "n")
+        (just $ var "n")
+        (constant nothing))
+      (Sets.toList (Variables.freeVariablesInType @@ var "typ" :: TypedTerm (S.Set Name)))) $
+    "plain" <~ (encodeTypeOrAny @@ var "cx" @@ var "g" @@ var "currentNs" @@ var "typ") $
+    -- A bare reference to a generic named type (e.g. `Edit`, which has two
+    -- type parameters) must supply its type arguments; fill them with `any`.
+    "arity" <~ (match _Type (Strip.deannotateType @@ var "typ") (Just $ int32 0) [
+      _Type_variable>>: lambda "n" $
+        Optionals.match (Maps.lookup (var "n") (Graph.graphSchemaTypes $ var "g"))
+          (int32 0)
+          (lambda "ts" $ Lists.length (Core.typeSchemeVariables (var "ts")))]) $
+    Logic.ifElse (var "hasUnbound")
+      (inject TS._TypeExpression TS._TypeExpression_any unit)
+      (Logic.ifElse (Logic.not $ Equality.equal (var "arity") (int32 0))
+        (inject TS._TypeExpression TS._TypeExpression_parameterized $
+          record TS._ParameterizedTypeExpression [
+            TS._ParameterizedTypeExpression_base>>: var "plain",
+            TS._ParameterizedTypeExpression_arguments>>:
+              Lists.replicate (var "arity") (inject TS._TypeExpression TS._TypeExpression_any unit)])
+        (var "plain"))
 
 -- | Render a Hydra Term as a TypeScript Expression.
 --
@@ -1599,6 +1621,10 @@ functionDeclarationFromTerm = def "functionDeclarationFromTerm" $
     "paramPatterns" <~ (Lists.map
       (lambda "pair" $ encodeParam @@ var "cx" @@ var "fsEnv" @@ var "currentNs" @@ (Pairs.first $ var "pair") @@ (Pairs.second $ var "pair"))
       (Lists.zip (var "fsParams") (var "fsDomsPadded"))) $
+    "fsCodomain" <~ (project _FunctionStructure _FunctionStructure_codomain @@ var "fs") $
+    "returnType" <~ (Optionals.match (var "fsCodomain")
+      (inject TS._TypeExpression TS._TypeExpression_any unit)
+      (lambda "cod" $ encodeSignatureType @@ var "cx" @@ var "fsEnv" @@ var "currentNs" @@ var "cod")) $
     "sortedBindings" <~ (sortBindingsTopologically @@ var "fsBindings") $
     "bindingStmts" <~ (Lists.map
       (lambda "b" $ encodeBindingAsStatement @@ var "cx" @@ var "fsEnv" @@ var "currentNs" @@ var "b")
@@ -1639,6 +1665,7 @@ functionDeclarationFromTerm = def "functionDeclarationFromTerm" $
     record TS._FunctionDeclaration [
       TS._FunctionDeclaration_id>>: tsIdent @@ var "lname",
       TS._FunctionDeclaration_params>>: var "paramPatterns",
+      TS._FunctionDeclaration_returnType>>: just (var "returnType"),
       TS._FunctionDeclaration_body>>: var "block",
       TS._FunctionDeclaration_async>>: boolean False,
       TS._FunctionDeclaration_generator>>: boolean False]
