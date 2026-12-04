@@ -22,6 +22,8 @@
 #   bin/test-digest-miss-report.sh            (guards #841, hermetic — a digest.sh cache miss names its cause)
 #   bin/test-fresh-under-other-generator.sh   (guards #841, hermetic — an output from another generator host
 #                                              counts as fresh in a read-only probe)
+#   bin/test-phase1-gates.sh                  (guards #841, hermetic — the Phase 1 short-circuit gates read the
+#                                              current digest shape; untested records stay apart from tested)
 #   bin/test-build-host-independence.sh       (guards #416 Phase-A, hermetic — no production digest-check
 #                                              invocation creeps back into the downstream build path)
 #   bin/test-generator-config-conformance.sh  (guards #559 Phase-A, hermetic — generator/host set stays
@@ -71,6 +73,7 @@ SCRIPTS=(
     "test-digest-conformance.sh"
     "test-digest-miss-report.sh"
     "test-fresh-under-other-generator.sh"
+    "test-phase1-gates.sh"
     "test-build-host-independence.sh"
     "test-generator-config-conformance.sh"
     "test-generator-stamp-coder-copy.sh"
