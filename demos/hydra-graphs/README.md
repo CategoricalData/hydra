@@ -125,6 +125,34 @@ For all 32 modules, SHACL gives 296 shapes (39 types, such as function types, ha
 bin/run-all.sh --kernel --modules all --out-dir output/kernel-all
 ```
 
+### Bonus: a property graph schema from the types
+
+```bash
+bin/types-to-pg-schema.sh            # or --kernel; output/<name>/pg-schema.txt
+```
+
+This derives a property graph schema (`hydra.pg.model.GraphSchema`) from the ontology:
+- each record type becomes a vertex type;
+- fields with literal or enum values become its properties (`T?` marks an optional property);
+- fields whose type is another record or union become edge types.
+
+For the library:
+
+```
+(:Author {name: string, born: int32?})
+(:Book {title: string, genre: Genre, year: int32, keywords: list<string>})
+(:Library {name: string, city: string})
+(:Book)-[:author]->(:Author)
+(:Library)-[:books]->(:Book)
+```
+
+`pg-schema.hydra-term.txt` holds the same schema as a Hydra term, printed by the published encoders.
+The derivation itself is demo code: the 0.18.1 packages have no mapping from types to a schema (that work is
+#298).
+It describes the domain as an application might model it.
+That is a different view from the subterm graph written by `data-to-graphson.sh`, which has a vertex for every
+nested value.
+
 ### Using another domain
 
 Point the scripts at any directory of `.hydra` files:

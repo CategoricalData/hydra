@@ -549,6 +549,78 @@ def cmd_graphson(args):
     say(f"{len(vertices)} GraphSON vertex lines -> {args.out}")
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# PG schema (bonus): a property graph schema derived from the ontology's types
+
+def derive_pg_schema(inputs):
+    """Derive a hydra.pg.model.GraphSchema from the ontology: a vertex type per record type (and per union type with
+    non-unit variants), a property per literal- or enum-valued field, and an edge type per field whose type is another
+    record or union (possibly in a list or optional). Value types are Hydra types. This is a demo-side derivation; the
+    published 0.18.1 hydra-pg has no types-to-schema mapping (see #298)."""
+    defs = {td.name: deannotate_type_recursive(td.body.body) for m in inputs.ontology for td in type_defs(m)}
+
+    def is_enum(t):
+        return isinstance(t, core.TypeUnion) and all(isinstance(deannotate_type_recursive(f.type), core.TypeUnit)
+                                                     for f in t.value)
+
+    def target(t):
+        """The named record/union a field type points to, through lists/sets/optionals; else None."""
+        while isinstance(t, (core.TypeList, core.TypeSet, core.TypeOptional)):
+            t = t.value
+        if isinstance(t, core.TypeVariable) and t.value in defs and not is_enum(defs[t.value]) \
+                and isinstance(defs[t.value], (core.TypeRecord, core.TypeUnion)):
+            return t.value
+        return None
+
+    def local(name):
+        return name.value.split(".")[-1]
+    string_type = core.TypeLiteral(core.LiteralTypeString())
+    vertices, edges = {}, {}
+    for name, typ in sorted(defs.items(), key=lambda kv: kv[0].value):
+        if not isinstance(typ, (core.TypeRecord, core.TypeUnion)) or is_enum(typ):
+            continue
+        props = []
+        for f in typ.value:
+            ftype = deannotate_type_recursive(f.type)
+            tgt = target(ftype)
+            if tgt is None:
+                required = isinstance(typ, core.TypeRecord) and not isinstance(ftype, core.TypeOptional)
+                props.append(pg.PropertyType(pg.PropertyKey(f.name.value), ftype, required))
+            else:
+                label = f"{local(name)}.{f.name.value}"
+                edges[pg.EdgeLabel(label)] = pg.EdgeType(pg.EdgeLabel(label), string_type,
+                                                         pg.VertexLabel(local(name)), pg.VertexLabel(local(tgt)), ())
+        vertices[pg.VertexLabel(local(name))] = pg.VertexType(pg.VertexLabel(local(name)), string_type, tuple(props))
+    return pg.GraphSchema(FrozenDict(vertices), FrozenDict(edges))
+
+
+def short_type(t):
+    """A property's type for the summary: 'T?' for optional<T>, with qualified names abbreviated."""
+    if isinstance(t, core.TypeOptional):
+        return short_type(t.value) + "?"
+    return QUALIFIED_NAME.sub(r"\1", print_core.type(t))
+
+
+def cmd_pg_schema(args):
+    import hydra.core.encode.model as encode_core
+    import hydra.pg.encode.model as encode_pg
+    inputs = load_inputs(args)
+    schema = derive_pg_schema(inputs)
+    lines = []
+    for vt in sorted(schema.vertices.values(), key=lambda v: v.label.value):
+        props = ", ".join(f"{p.key.value}: {short_type(p.value)}" for p in vt.properties)
+        lines.append(f"(:{vt.label.value} {{{props}}})")
+    for et in sorted(schema.edges.values(), key=lambda e: e.label.value):
+        lines.append(f"(:{et.out.value})-[:{et.label.value.split('.', 1)[1]}]->(:{et.in_.value})")
+    summary = "\n".join(lines) + "\n"
+    term = encode_pg.graph_schema(encode_core.type, schema)
+    write_text(args.out, summary)
+    write_text(os.path.splitext(args.out)[0] + ".hydra-term.txt", print_core.term(term) + "\n")
+    print(summary, end="")
+    say(f"{len(schema.vertices)} vertex types, {len(schema.edges)} edge types -> {args.out} "
+        f"(and the GraphSchema as a Hydra term in {os.path.splitext(args.out)[0]}.hydra-term.txt)")
+
+
 def cmd_info(args):
     inputs = load_inputs(args)
     for m in inputs.ontology:
@@ -571,7 +643,7 @@ def write_text(path, text):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["shacl", "rdf", "graphson", "info"])
+    parser.add_argument("command", choices=["shacl", "rdf", "graphson", "pg-schema", "info"])
     src = parser.add_mutually_exclusive_group(required=True)
     src.add_argument("--domain", help="directory of .hydra files (ontology + data)")
     src.add_argument("--kernel", action="store_true", help="use the Hydra kernel's own modules")
@@ -589,7 +661,8 @@ def main():
     args = parser.parse_args()
     if args.command != "info" and not args.out:
         parser.error("--out is required")
-    {"shacl": cmd_shacl, "rdf": cmd_rdf, "graphson": cmd_graphson, "info": cmd_info}[args.command](args)
+    {"shacl": cmd_shacl, "rdf": cmd_rdf, "graphson": cmd_graphson, "pg-schema": cmd_pg_schema,
+     "info": cmd_info}[args.command](args)
 
 
 if __name__ == "__main__":
