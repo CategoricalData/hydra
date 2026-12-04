@@ -1,0 +1,22 @@
+# SYNTAX TEST "source.hydra" "0.18.1-era forms the grammar must keep highlighting"
+
+module hydra.test.legacy
+
+# Backticked reserved words in a projection; the backticks are punctuation.
+term a = λcs.CaseStatement[`cases`] cs
+#                          ^ punctuation.definition.name.begin.hydra
+#                           ^^^^^ variable.other.member.hydra
+#                                ^ punctuation.definition.name.end.hydra
+
+# A list wrapped onto its own line inside Name{…} holds values, not fields.
+term b = let n := Name{strings.concat
+  ["_hoist_", namePrefix, "_"]} in n
+#             ^^^^^^^^^^ variable.other.hydra
+
+# 'let' as a field label does not open a let … in region.
+term c = λb.Term{let = b}
+#                ^^^ variable.other.member.hydra
+#                       ^ punctuation.definition.fields.end.hydra
+term d = 1
+#^^^ keyword.other.definition.hydra
+#    ^ entity.name.function.hydra

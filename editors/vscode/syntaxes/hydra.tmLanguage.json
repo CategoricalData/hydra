@@ -456,6 +456,15 @@
           "endCaptures": { "0": { "name": "punctuation.definition.projection.end.hydra" } },
           "patterns": [
             {
+              "comment": "A backticked projected field name inside 'Name[`cases`]' (0.18.1 escapes reserved words).",
+              "match": "(`)((?:[^`\\\\]|\\\\.)*)(`)",
+              "captures": {
+                "1": { "name": "punctuation.definition.name.begin.hydra" },
+                "2": { "name": "variable.other.member.hydra" },
+                "3": { "name": "punctuation.definition.name.end.hydra" }
+              }
+            },
+            {
               "comment": "The projected field name inside 'Name[field]'.",
               "match": "[A-Za-z_][A-Za-z0-9_]*",
               "name": "variable.other.member.hydra"
@@ -475,6 +484,10 @@
           "patterns": [
             { "include": "#comments" },
             { "include": "#sugar-field-value" },
+            {
+              "comment": "Bracket groups and 'let … in' as nested regions, so a name inside a list or parenthesised argument that wraps onto its own line ('Name{strings.concat\\n [a, local, b]}') is not claimed as a bare sugarField.",
+              "include": "#balanced-groups"
+            },
             {
               "comment": "Bare sugarField: a single-segment name that starts a field (after '{', ',' or at the start of a line) and is followed by ',' or '}'. A name continuing a multi-line wrap term ('TermSubst{f … x in') is not claimed.",
               "match": "(?:^|(?<=[{,]))\\s*\\b(?!(?:in|none|unit)\\b)([a-z_][A-Za-z0-9_]*)\\b(?=\\s*[,}])",
@@ -501,7 +514,7 @@
         { "include": "#strings" },
         { "include": "#backtick-name" },
         {
-          "begin": "(?<![.\\w])let(?![.\\w])",
+          "begin": "(?<![.\\w])let(?![.\\w])(?!\\s*(?::(?!=)|=(?![=>]))|\\s+[A-Za-z_][A-Za-z0-9_]*\\s*=(?![=>]))",
           "end": "(?<![.\\w])in(?![.\\w])",
           "beginCaptures": { "0": { "name": "keyword.control.hydra" } },
           "endCaptures": { "0": { "name": "keyword.control.hydra" } },
