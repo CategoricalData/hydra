@@ -88,6 +88,10 @@ jobs:
         # that somehow left the files byte-identical still surfaces.
         run: npm run test:corpus
 
+      - name: 0.18.1-syntax fixtures
+        # Frozen pre-flag-day kernel modules (tests/legacy-0181/): older-notation files must keep highlighting.
+        run: npm run test:legacy
+
       - name: Derive the package version from hydra.json
         id: version
         run: |
