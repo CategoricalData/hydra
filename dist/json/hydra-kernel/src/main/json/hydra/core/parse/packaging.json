@@ -117,28 +117,43 @@
                                                     "function": {
                                                       "application": {
                                                         "function": {
-                                                          "typeApplication": {
-                                                            "body": {
-                                                              "typeApplication": {"body": {"variable": "hydra.core.lib.optionals.bind"}, "type": {"variable": "hydra.core.model.Name"}}},
-                                                            "type": {"literal": "string"}}},
-                                                        "argument": {
-                                                          "application": {
-                                                            "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "name"}},
-                                                            "argument": {"variable": "p"}}}}},
-                                                    "argument": {
-                                                      "lambda": {
-                                                        "parameter": "n",
-                                                        "domain": {"variable": "hydra.core.model.Name"},
-                                                        "body": {
                                                           "application": {
                                                             "function": {
+                                                              "typeApplication": {
+                                                                "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.optionals.match"}, "type": {"literal": "string"}}},
+                                                                "type": {"optional": {"literal": "string"}}}},
+                                                            "argument": {
                                                               "application": {
                                                                 "function": {
-                                                                  "typeApplication": {
-                                                                    "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.maps.lookup"}, "type": {"variable": "hydra.core.model.Name"}}},
-                                                                    "type": {"literal": "string"}}},
-                                                                "argument": {"variable": "n"}}},
-                                                            "argument": {"variable": "paramDescs"}}}}}}}},
+                                                                  "application": {
+                                                                    "function": {
+                                                                      "typeApplication": {
+                                                                        "body": {
+                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.optionals.bind"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                        "type": {"literal": "string"}}},
+                                                                    "argument": {
+                                                                      "application": {
+                                                                        "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "name"}},
+                                                                        "argument": {"variable": "p"}}}}},
+                                                                "argument": {
+                                                                  "lambda": {
+                                                                    "parameter": "n",
+                                                                    "domain": {"variable": "hydra.core.model.Name"},
+                                                                    "body": {
+                                                                      "application": {
+                                                                        "function": {
+                                                                          "application": {
+                                                                            "function": {
+                                                                              "typeApplication": {
+                                                                                "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.maps.lookup"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                                "type": {"literal": "string"}}},
+                                                                            "argument": {"variable": "n"}}},
+                                                                        "argument": {"variable": "paramDescs"}}}}}}}}},
+                                                        "argument": {
+                                                          "application": {
+                                                            "function": {"project": {"typeName": "hydra.core.typing.Parameter", "fieldName": "description"}},
+                                                            "argument": {"variable": "p"}}}}},
+                                                    "argument": {"lambda": {"parameter": "d", "domain": {"literal": "string"}, "body": {"optional": {"variable": "d"}}}}}}},
                                               {
                                                 "name": "type",
                                                 "term": {
@@ -201,7 +216,24 @@
                                                   "record": {
                                                     "typeName": "hydra.core.typing.Result",
                                                     "fields": [
-                                                      {"name": "description", "term": {"variable": "returnDesc"}},
+                                                      {
+                                                        "name": "description",
+                                                        "term": {
+                                                          "application": {
+                                                            "function": {
+                                                              "application": {
+                                                                "function": {
+                                                                  "application": {
+                                                                    "function": {
+                                                                      "typeApplication": {
+                                                                        "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.optionals.match"}, "type": {"literal": "string"}}},
+                                                                        "type": {"optional": {"literal": "string"}}}},
+                                                                    "argument": {"variable": "returnDesc"}}},
+                                                                "argument": {
+                                                                  "application": {
+                                                                    "function": {"project": {"typeName": "hydra.core.typing.Result", "fieldName": "description"}},
+                                                                    "argument": {"variable": "oldResult"}}}}},
+                                                            "argument": {"lambda": {"parameter": "d", "domain": {"literal": "string"}, "body": {"optional": {"variable": "d"}}}}}}},
                                                       {
                                                         "name": "type",
                                                         "term": {
@@ -12599,20 +12631,16 @@
                                                                       "let": {
                                                                         "bindings": [
                                                                           {
-                                                                            "name": "ts",
+                                                                            "name": "wrapForalls",
                                                                             "term": {
-                                                                              "record": {
-                                                                                "typeName": "hydra.core.model.TypeScheme",
-                                                                                "fields": [
-                                                                                  {
-                                                                                    "name": "variables",
-                                                                                    "term": {
-                                                                                      "application": {
-                                                                                        "function": {"project": {"typeName": "hydra.core.model.TypeScheme", "fieldName": "variables"}},
-                                                                                        "argument": {"variable": "ts0"}}}},
-                                                                                  {
-                                                                                    "name": "body",
-                                                                                    "term": {
+                                                                              "lambda": {
+                                                                                "parameter": "vs",
+                                                                                "domain": {"list": {"variable": "hydra.core.model.Name"}},
+                                                                                "body": {
+                                                                                  "lambda": {
+                                                                                    "parameter": "body",
+                                                                                    "domain": {"variable": "hydra.core.model.Type"},
+                                                                                    "body": {
                                                                                       "application": {
                                                                                         "function": {
                                                                                           "application": {
@@ -12639,105 +12667,139 @@
                                                                                                                 "record": {
                                                                                                                   "typeName": "hydra.core.model.ForallType",
                                                                                                                   "fields": [{"name": "parameter", "term": {"variable": "v"}}, {"name": "body", "term": {"variable": "t"}}]}}}}}}}}}}},
-                                                                                            "argument": {
-                                                                                              "application": {
-                                                                                                "function": {"project": {"typeName": "hydra.core.model.TypeScheme", "fieldName": "body"}},
-                                                                                                "argument": {"variable": "ts0"}}}}},
+                                                                                            "argument": {"variable": "body"}}},
                                                                                         "argument": {
                                                                                           "application": {
                                                                                             "function": {
                                                                                               "typeApplication": {"body": {"variable": "hydra.core.lib.lists.reverse"}, "type": {"variable": "hydra.core.model.Name"}}},
-                                                                                            "argument": {"variable": "params"}}}}}},
-                                                                                  {
-                                                                                    "name": "constraints",
-                                                                                    "term": {
-                                                                                      "application": {
-                                                                                        "function": {"project": {"typeName": "hydra.core.model.TypeScheme", "fieldName": "constraints"}},
-                                                                                        "argument": {"variable": "ts0"}}}}]}},
-                                                                            "typeScheme": {"variables": [], "body": {"variable": "hydra.core.model.TypeScheme"}, "constraints": []}}],
+                                                                                            "argument": {"variable": "vs"}}}}}}}}},
+                                                                            "typeScheme": {
+                                                                              "variables": [],
+                                                                              "body": {
+                                                                                "function": {
+                                                                                  "domain": {"list": {"variable": "hydra.core.model.Name"}},
+                                                                                  "codomain": {"function": {"domain": {"variable": "hydra.core.model.Type"}, "codomain": {"variable": "hydra.core.model.Type"}}}}},
+                                                                              "constraints": []}}],
                                                                         "body": {
                                                                           "let": {
                                                                             "bindings": [
                                                                               {
-                                                                                "name": "reattached",
+                                                                                "name": "ts",
                                                                                 "term": {
-                                                                                  "application": {
-                                                                                    "function": {
+                                                                                  "record": {
+                                                                                    "typeName": "hydra.core.model.TypeScheme",
+                                                                                    "fields": [
+                                                                                      {
+                                                                                        "name": "variables",
+                                                                                        "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}},
+                                                                                      {
+                                                                                        "name": "body",
+                                                                                        "term": {
+                                                                                          "application": {
+                                                                                            "function": {"application": {"function": {"variable": "wrapForalls"}, "argument": {"variable": "params"}}},
+                                                                                            "argument": {
+                                                                                              "application": {
+                                                                                                "function": {
+                                                                                                  "application": {
+                                                                                                    "function": {"variable": "wrapForalls"},
+                                                                                                    "argument": {
+                                                                                                      "application": {
+                                                                                                        "function": {"project": {"typeName": "hydra.core.model.TypeScheme", "fieldName": "variables"}},
+                                                                                                        "argument": {"variable": "ts0"}}}}},
+                                                                                                "argument": {
+                                                                                                  "application": {
+                                                                                                    "function": {"project": {"typeName": "hydra.core.model.TypeScheme", "fieldName": "body"}},
+                                                                                                    "argument": {"variable": "ts0"}}}}}}}},
+                                                                                      {
+                                                                                        "name": "constraints",
+                                                                                        "term": {
+                                                                                          "application": {
+                                                                                            "function": {"project": {"typeName": "hydra.core.model.TypeScheme", "fieldName": "constraints"}},
+                                                                                            "argument": {"variable": "ts0"}}}}]}},
+                                                                                "typeScheme": {"variables": [], "body": {"variable": "hydra.core.model.TypeScheme"}, "constraints": []}}],
+                                                                            "body": {
+                                                                              "let": {
+                                                                                "bindings": [
+                                                                                  {
+                                                                                    "name": "reattached",
+                                                                                    "term": {
                                                                                       "application": {
-                                                                                        "function": {"variable": "hydra.core.parse.packaging.reattachTypeDescriptionToBody"},
-                                                                                        "argument": {"variable": "mmeta"}}},
-                                                                                    "argument": {
-                                                                                      "application": {
-                                                                                        "function": {"variable": "hydra.core.parse.packaging.stripSpansInType"},
+                                                                                        "function": {
+                                                                                          "application": {
+                                                                                            "function": {"variable": "hydra.core.parse.packaging.reattachTypeDescriptionToBody"},
+                                                                                            "argument": {"variable": "mmeta"}}},
                                                                                         "argument": {
                                                                                           "application": {
-                                                                                            "function": {"project": {"typeName": "hydra.core.model.TypeScheme", "fieldName": "body"}},
-                                                                                            "argument": {"variable": "ts"}}}}}}},
-                                                                                "typeScheme": {
-                                                                                  "variables": [],
-                                                                                  "body": {
-                                                                                    "pair": {
-                                                                                      "first": {"optional": {"variable": "hydra.core.packaging.EntityMetadata"}},
-                                                                                      "second": {"variable": "hydra.core.model.Type"}}},
-                                                                                  "constraints": []}}],
-                                                                            "body": {
-                                                                              "inject": {
-                                                                                "typeName": "hydra.core.packaging.Definition",
-                                                                                "field": {
-                                                                                  "name": "type",
-                                                                                  "term": {
-                                                                                    "record": {
-                                                                                      "typeName": "hydra.core.packaging.TypeDefinition",
-                                                                                      "fields": [
-                                                                                        {
-                                                                                          "name": "name",
-                                                                                          "term": {
-                                                                                            "application": {
-                                                                                              "function": {
-                                                                                                "application": {"function": {"variable": "hydra.core.parse.packaging.qualifyLocalName"}, "argument": {"variable": "modName"}}},
-                                                                                              "argument": {"variable": "local"}}}},
-                                                                                        {
-                                                                                          "name": "metadata",
-                                                                                          "term": {
-                                                                                            "application": {
-                                                                                              "function": {
-                                                                                                "typeApplication": {
-                                                                                                  "body": {
+                                                                                            "function": {"variable": "hydra.core.parse.packaging.stripSpansInType"},
+                                                                                            "argument": {
+                                                                                              "application": {
+                                                                                                "function": {"project": {"typeName": "hydra.core.model.TypeScheme", "fieldName": "body"}},
+                                                                                                "argument": {"variable": "ts"}}}}}}},
+                                                                                    "typeScheme": {
+                                                                                      "variables": [],
+                                                                                      "body": {
+                                                                                        "pair": {
+                                                                                          "first": {"optional": {"variable": "hydra.core.packaging.EntityMetadata"}},
+                                                                                          "second": {"variable": "hydra.core.model.Type"}}},
+                                                                                      "constraints": []}}],
+                                                                                "body": {
+                                                                                  "inject": {
+                                                                                    "typeName": "hydra.core.packaging.Definition",
+                                                                                    "field": {
+                                                                                      "name": "type",
+                                                                                      "term": {
+                                                                                        "record": {
+                                                                                          "typeName": "hydra.core.packaging.TypeDefinition",
+                                                                                          "fields": [
+                                                                                            {
+                                                                                              "name": "name",
+                                                                                              "term": {
+                                                                                                "application": {
+                                                                                                  "function": {
+                                                                                                    "application": {"function": {"variable": "hydra.core.parse.packaging.qualifyLocalName"}, "argument": {"variable": "modName"}}},
+                                                                                                  "argument": {"variable": "local"}}}},
+                                                                                            {
+                                                                                              "name": "metadata",
+                                                                                              "term": {
+                                                                                                "application": {
+                                                                                                  "function": {
                                                                                                     "typeApplication": {
-                                                                                                      "body": {"variable": "hydra.core.lib.pairs.first"},
-                                                                                                      "type": {"optional": {"variable": "hydra.core.packaging.EntityMetadata"}}}},
-                                                                                                  "type": {"variable": "hydra.core.model.Type"}}},
-                                                                                              "argument": {"variable": "reattached"}}}},
-                                                                                        {
-                                                                                          "name": "body",
-                                                                                          "term": {
-                                                                                            "record": {
-                                                                                              "typeName": "hydra.core.model.TypeScheme",
-                                                                                              "fields": [
-                                                                                                {
-                                                                                                  "name": "variables",
-                                                                                                  "term": {
-                                                                                                    "application": {
-                                                                                                      "function": {"project": {"typeName": "hydra.core.model.TypeScheme", "fieldName": "variables"}},
-                                                                                                      "argument": {"variable": "ts"}}}},
-                                                                                                {
-                                                                                                  "name": "body",
-                                                                                                  "term": {
-                                                                                                    "application": {
-                                                                                                      "function": {
+                                                                                                      "body": {
                                                                                                         "typeApplication": {
-                                                                                                          "body": {
+                                                                                                          "body": {"variable": "hydra.core.lib.pairs.first"},
+                                                                                                          "type": {"optional": {"variable": "hydra.core.packaging.EntityMetadata"}}}},
+                                                                                                      "type": {"variable": "hydra.core.model.Type"}}},
+                                                                                                  "argument": {"variable": "reattached"}}}},
+                                                                                            {
+                                                                                              "name": "body",
+                                                                                              "term": {
+                                                                                                "record": {
+                                                                                                  "typeName": "hydra.core.model.TypeScheme",
+                                                                                                  "fields": [
+                                                                                                    {
+                                                                                                      "name": "variables",
+                                                                                                      "term": {
+                                                                                                        "application": {
+                                                                                                          "function": {"project": {"typeName": "hydra.core.model.TypeScheme", "fieldName": "variables"}},
+                                                                                                          "argument": {"variable": "ts"}}}},
+                                                                                                    {
+                                                                                                      "name": "body",
+                                                                                                      "term": {
+                                                                                                        "application": {
+                                                                                                          "function": {
                                                                                                             "typeApplication": {
-                                                                                                              "body": {"variable": "hydra.core.lib.pairs.second"},
-                                                                                                              "type": {"optional": {"variable": "hydra.core.packaging.EntityMetadata"}}}},
-                                                                                                          "type": {"variable": "hydra.core.model.Type"}}},
-                                                                                                      "argument": {"variable": "reattached"}}}},
-                                                                                                {
-                                                                                                  "name": "constraints",
-                                                                                                  "term": {
-                                                                                                    "application": {
-                                                                                                      "function": {"project": {"typeName": "hydra.core.model.TypeScheme", "fieldName": "constraints"}},
-                                                                                                      "argument": {"variable": "ts"}}}}]}}}]}}}}}}}}}}}}},
+                                                                                                              "body": {
+                                                                                                                "typeApplication": {
+                                                                                                                  "body": {"variable": "hydra.core.lib.pairs.second"},
+                                                                                                                  "type": {"optional": {"variable": "hydra.core.packaging.EntityMetadata"}}}},
+                                                                                                              "type": {"variable": "hydra.core.model.Type"}}},
+                                                                                                          "argument": {"variable": "reattached"}}}},
+                                                                                                    {
+                                                                                                      "name": "constraints",
+                                                                                                      "term": {
+                                                                                                        "application": {
+                                                                                                          "function": {"project": {"typeName": "hydra.core.model.TypeScheme", "fieldName": "constraints"}},
+                                                                                                          "argument": {"variable": "ts"}}}}]}}}]}}}}}}}}}}}}}}},
                                                             "argument": {
                                                               "application": {
                                                                 "function": {
@@ -12749,7 +12811,7 @@
                   "key": {"variable": "description"},
                   "value": {
                     "literal": {
-                      "string": "Parse a type definition: ['##' doc comment] 'type name [param ...] = typeScheme'; 'type Pair a b = T' means 'type Pair = forall a, b. T' (#857)"}}}]}}}}},
+                      "string": "Parse a type definition: ['##' doc comment] 'type name [param ...] = typeScheme'; 'type Pair a b = T' and 'type Pair = ∀a, b. T' both mean 'type Pair = forall a, b. T' (#857)"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.parse.packaging.typeEnvFromDefinitions",
