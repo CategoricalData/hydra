@@ -4,7 +4,8 @@
 #   --domain DIR       a directory of .hydra files: type modules (the ontology) and term modules (the data)
 #                      (default: domain/library, the placeholder domain)
 #   --kernel           the Hydra kernel's own type modules, read from the published hydra-kernel package
-#   --modules NS,...   only these modules (e.g. --kernel --modules hydra.core.paths)
+#   --modules NS,...   only these modules (with --kernel, the default is hydra.core.model; "all" = every kernel
+#                      type module)
 #   --out-dir DIR      where to write output (default: output/<domain name>, or output/kernel)
 
 DEMO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -28,7 +29,7 @@ while [ $# -gt 0 ]; do
     --kernel) NAME="kernel"; DOMAIN=""; shift ;;
     --modules) SOURCE_ARGS+=(--modules "$2"); shift 2 ;;
     --out-dir) OUT_DIR="$2"; shift 2 ;;
-    --help|-h) sed -n '2,/^$/p' "$0" | sed 's/^# \{0,1\}//'; sed -n '3,8p' "$DEMO_DIR/bin/common.sh" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    --help|-h) sed -n '2,/^$/p' "$0" | sed 's/^# \{0,1\}//'; sed -n '3,9p' "$DEMO_DIR/bin/common.sh" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) EXTRA_ARGS+=("$1"); shift ;;
   esac
 done

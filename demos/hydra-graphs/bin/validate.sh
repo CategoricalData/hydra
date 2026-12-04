@@ -9,7 +9,7 @@ if [ "${EXTRA_ARGS[0]:-}" = "--invalid" ]; then
   DATA="$OUT_DIR/invalid.nt"
 fi
 set +e
-"$VENV/bin/pyshacl" --shacl "$OUT_DIR/shapes.nt" --shacl-file-format nt --data-file-format nt "$DATA" \
+"$VENV/bin/pyshacl" --max-depth "${SHACL_MAX_DEPTH:-60}" --shacl "$OUT_DIR/shapes.nt" --shacl-file-format nt --data-file-format nt "$DATA" \
   > "$OUT_DIR/validation.txt"
 STATUS=$?
 set -e

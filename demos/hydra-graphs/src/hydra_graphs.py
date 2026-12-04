@@ -231,7 +231,12 @@ def load_inputs(args):
     loader = KernelLoader()
     t0 = time.time()
     if args.kernel:
-        names = args.modules.split(",") if args.modules else loader.type_modules()
+        # Default: hydra.core.model (Term, Type and friends), which renders in a viewer in seconds;
+        # "all" selects every kernel module which defines types
+        if args.modules == "all":
+            names = loader.type_modules()
+        else:
+            names = args.modules.split(",") if args.modules else ["hydra.core.model"]
         selected = [loader.load(ns) for ns in names]
         # hydra.core.packaging defines Module, the type of the modules-as-data
         universe = loader.load_closure(names + ["hydra.core.packaging"])
@@ -285,21 +290,56 @@ def cmd_shacl(args):
     inputs = load_inputs(args)
     shapes, skipped = encode_shapes(inputs)
     triples = shacl_rdf.shapes_graph_to_triples(shapes)
-    write_text(args.out, to_ntriples(triples))
+    text = to_ntriples(triples)
+    if not args.no_xone_guard:
+        text = add_xone_guards(text)
+    write_text(args.out, text)
     say(f"{len(shapes.value)} shapes ({len(skipped)} types not expressible in SHACL), {len(triples)} triples -> {args.out}")
+
+
+def add_xone_guards(ntriples):
+    """Make union shapes usable with pyshacl when the union is recursive (e.g. hydra.core.model.Type, whose variants
+    contain Types). A union becomes sh:xone over one-property node shapes; pyshacl skips a recursive property check and
+    counts it as conforming, so every branch of a recursive union conforms vacuously and "exactly one" fails. Adding a
+    non-recursive [sh:path P; sh:minCount 1] to each branch (already implied by the branch's own property shape) lets
+    only the branch whose property is present conform."""
+    from rdflib import BNode, Graph, Literal, RDF, Namespace
+    from rdflib.collection import Collection
+    SH = Namespace("http://www.w3.org/ns/shacl#")
+    g = Graph()
+    g.parse(data=ntriples, format="nt")
+    for _, lst in list(g.subject_objects(SH.xone)):
+        for branch in Collection(g, lst):
+            for prop in list(g.objects(branch, SH.property)):
+                for path in list(g.objects(prop, SH.path)):
+                    guard = BNode()
+                    g.add((guard, RDF.type, SH.PropertyShape))
+                    g.add((guard, SH.path, path))
+                    g.add((guard, SH.minCount, Literal(1)))
+                    g.add((branch, SH.property, guard))
+    return g.serialize(format="nt")
 
 
 # ---------------------------------------------------------------------------------------------------------------------
 # Data graphs
 
 def simplify_module(mod):
-    """Replace each term definition's body with its name, keeping the module's structure.
-    Kernel term bodies are functions, which are neither RDF data nor useful graph content."""
+    """Prepare a module for encoding as data: replace each term definition's body with its name (kernel term bodies
+    are functions, which are neither RDF data nor useful graph content), and drop annotations from type bodies
+    (their annotation maps are keyed by Name terms, which RDF's map encoding cannot express; the descriptions are
+    kept in each definition's metadata)."""
     def simplify(d):
         if isinstance(d, packaging.DefinitionTerm):
             td = d.value
             return packaging.DefinitionTerm(packaging.TermDefinition(
-                td.name, core.TermLiteral(core.LiteralString(td.name.value)), td.signature, td.metadata))
+                name=td.name, metadata=td.metadata, signature=td.signature,
+                body=core.TermLiteral(core.LiteralString(td.name.value))))
+        if isinstance(d, packaging.DefinitionType):
+            td = d.value
+            ts = td.body
+            return packaging.DefinitionType(packaging.TypeDefinition(
+                name=td.name, metadata=td.metadata,
+                body=core.TypeScheme(ts.variables, deannotate_type_recursive(ts.body), ts.constraints)))
         return d
     return packaging.Module(mod.name, mod.metadata, mod.dependencies, tuple(simplify(d) for d in mod.definitions))
 
@@ -397,8 +437,15 @@ def relabel_vertices(pgraph, schema_types):
         names[print_core.type(ts.body)] = local
         names[print_core.type(deannotate_type_recursive(ts.body))] = local
 
+    printed = sorted(names, key=len, reverse=True)
+
     def label(lbl):
-        s = names.get(lbl, lbl)
+        s = names.get(lbl)
+        if s is None:
+            s = lbl
+            for p in printed:
+                if p in s:
+                    s = s.replace(p, names[p])
         return QUALIFIED_NAME.sub(r"\1", s)
     vertices = {vid: pg.Vertex(pg.VertexLabel(label(v.label.value)), v.id, v.properties)
                 for vid, v in pgraph.vertices.items()}
@@ -427,8 +474,7 @@ def add_containment_edges(pgraph):
             if candidate in ids:
                 parent = candidate
                 break
-        step = steps[-1]
-        label = step.split(":", 1)[1] if ":" in step else step
+        label = steps[-1]
         eid = core.TermLiteral(core.LiteralString(sid + "#contains"))
         edges[eid] = pg.Edge(pg.EdgeLabel(label), eid, core.TermLiteral(core.LiteralString(parent)), vid, FrozenDict({}))
     return pg.Graph(pgraph.vertices, FrozenDict(edges))
@@ -457,6 +503,32 @@ def shorten_labels(pgraph):
     return pg.Graph(FrozenDict(vertices), FrozenDict(edges))
 
 
+def resolve_type_references(pgraph):
+    """For modules as data: add a 'refersTo' edge from each hydra.core.model.Name value which names a type defined in
+    the graph (e.g. the field type 'hydra.core.model.Type' inside the definition of Term) to that type's
+    TypeDefinition vertex, making the module's type dependency graph visible."""
+    def value_of(v, key):
+        for k, t in v.properties.items():
+            if short_key(k.value) == key and isinstance(t, core.TermLiteral) and isinstance(t.value, core.LiteralString):
+                return t.value.value
+        return None
+    names = {vid: value_of(v, "wrapBody") for vid, v in pgraph.vertices.items()
+             if value_of(v, "wrapTypeName") == "hydra.core.model.Name"}
+    definitions = {}
+    for e in pgraph.edges.values():
+        if short_key(e.label.value) == "name" and e.in_ in names \
+                and pgraph.vertices[e.out].label.value == "TypeDefinition":
+            definitions[names[e.in_]] = e.out
+    own_names = {e.in_ for e in pgraph.edges.values() if e.out in definitions.values()}
+    edges = dict(pgraph.edges)
+    for vid, name in names.items():
+        target = definitions.get(name)
+        if target is not None and vid not in own_names:
+            eid = core.TermLiteral(core.LiteralString(string_id(vid) + "#refersTo"))
+            edges[eid] = pg.Edge(pg.EdgeLabel("refersTo"), eid, vid, target, FrozenDict({}))
+    return pg.Graph(pgraph.vertices, FrozenDict(edges))
+
+
 def cmd_graphson(args):
     inputs = load_inputs(args)
     g, _ = data_graph(inputs)
@@ -466,6 +538,8 @@ def cmd_graphson(args):
         pgraph = add_containment_edges(pgraph)
     if not args.raw_labels:
         pgraph = shorten_labels(pgraph)
+    if not args.no_resolve:
+        pgraph = resolve_type_references(pgraph)
     say(f"Property graph: {len(pgraph.vertices)} vertices, {len(pgraph.edges)} edges")
     elements = pg_utils.property_graph_elements(pgraph)
     vertices = unwrap(graphson_utils.pg_elements_to_graphson(encode_value, elements), "encoding GraphSON")
@@ -501,10 +575,15 @@ def main():
     src = parser.add_mutually_exclusive_group(required=True)
     src.add_argument("--domain", help="directory of .hydra files (ontology + data)")
     src.add_argument("--kernel", action="store_true", help="use the Hydra kernel's own modules")
-    parser.add_argument("--modules", help="comma-separated module names to include (default: all)")
+    parser.add_argument("--modules", help="comma-separated module names to include (default: all for --domain, "
+                                          "hydra.core.model for --kernel; --kernel --modules all for every type module)")
     parser.add_argument("--out", help="output file")
+    parser.add_argument("--no-xone-guard", action="store_true",
+                        help="shacl: do not add the pyshacl recursion guards to union shapes (see add_xone_guards)")
     parser.add_argument("--raw-labels", action="store_true",
                         help="graphson: keep the encoder's full subterm paths as edge labels and property keys")
+    parser.add_argument("--no-resolve", action="store_true",
+                        help="graphson: do not add refersTo edges from type names to their definitions")
     parser.add_argument("--no-containment", action="store_true",
                         help="graphson: emit only the encoder's reference edges (no parent-child edges)")
     args = parser.parse_args()
