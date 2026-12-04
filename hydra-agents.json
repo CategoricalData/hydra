@@ -11,6 +11,7 @@
   "sessionPrefix": "hydra-",
 
   "visibility": "public",
+  "stagingPeers": ["hydra-staging-alpha", "hydra-staging-marvin7"],
 
   "_unpopulatedSubmodules_comment": "Only the local-only 'external' worktree populates these; spawn opts every new worktree out (submodule.<name>.update=none). bin/sweep-worktree-optout.sh does the same for existing worktrees.",
   "unpopulatedSubmodules": ["agents", "wiki", "coordination"],
