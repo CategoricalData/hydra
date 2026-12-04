@@ -195,7 +195,9 @@
 #                        ^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                 ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                  ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                               ^^^ source.hydra
+#                                               ^ source.hydra
+#                                                ^ source.hydra
+#                                                 ^ source.hydra
 #                                                  ^ source.hydra punctuation.definition.fields.end.hydra
 >                        Type{literal = LiteralType{`string`}}),
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
@@ -329,7 +331,9 @@
 #                                 ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                  ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 >                          [(Name{"a"}, Type{literal = LiteralType{integer = IntegerType{`int32`}}})]}
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                          ^ source.hydra
+#                           ^ source.hydra
 #                            ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
@@ -357,7 +361,8 @@
 #                                                                                               ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                  ^^ source.hydra
+#                                                                                                  ^ source.hydra
+#                                                                                                   ^ source.hydra
 #                                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 >                        Type{variable = Name{"a"}}),
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
@@ -500,7 +505,9 @@
 #                                 ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                  ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 >                          [(Name{"a"}, Type{literal = LiteralType{integer = IntegerType{`int32`}}})]}
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                          ^ source.hydra
+#                           ^ source.hydra
 #                            ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
@@ -528,7 +535,8 @@
 #                                                                                               ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                  ^^ source.hydra
+#                                                                                                  ^ source.hydra
+#                                                                                                   ^ source.hydra
 #                                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 >                        Type{variable = Name{"b"}}),
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
@@ -657,7 +665,9 @@
 #                                 ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                  ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 >                          [(Name{"a"}, Type{literal = LiteralType{integer = IntegerType{`int32`}}})]}
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                          ^ source.hydra
+#                           ^ source.hydra
 #                            ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
@@ -685,7 +695,8 @@
 #                                                                                               ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                  ^^ source.hydra
+#                                                                                                  ^ source.hydra
+#                                                                                                   ^ source.hydra
 #                                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 >                        Type{
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
@@ -914,7 +925,9 @@
 #                                 ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                  ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 >                          [(Name{"a"}, Type{literal = LiteralType{`string`}})]}
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                          ^ source.hydra
+#                           ^ source.hydra
 #                            ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
@@ -935,7 +948,8 @@
 #                                                                         ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
 #                                                                          ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                           ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                            ^^ source.hydra
+#                                                                            ^ source.hydra
+#                                                                             ^ source.hydra
 #                                                                              ^ source.hydra punctuation.definition.fields.end.hydra
 >                        Type{
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
@@ -1173,7 +1187,9 @@
 #                                 ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                  ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 >                          [(Name{"a"}, Type{literal = LiteralType{integer = IntegerType{`int32`}}})]}
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                          ^ source.hydra
+#                           ^ source.hydra
 #                            ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
@@ -1201,7 +1217,8 @@
 #                                                                                               ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                  ^^ source.hydra
+#                                                                                                  ^ source.hydra
+#                                                                                                   ^ source.hydra
 #                                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 >                        Type{
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
@@ -1364,7 +1381,9 @@
 #                                 ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                  ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 >                          [(Name{"a"}, Type{literal = LiteralType{`string`}})]}
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                          ^ source.hydra
+#                           ^ source.hydra
 #                            ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
@@ -1385,7 +1404,8 @@
 #                                                                         ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
 #                                                                          ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                           ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                            ^^ source.hydra
+#                                                                            ^ source.hydra
+#                                                                             ^ source.hydra
 #                                                                              ^ source.hydra punctuation.definition.fields.end.hydra
 >                        Type{
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
@@ -1539,7 +1559,9 @@
 #                                 ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                  ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 >                          [(Name{"a"}, Type{literal = LiteralType{integer = IntegerType{`int32`}}})]}
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                          ^ source.hydra
+#                           ^ source.hydra
 #                            ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
@@ -1567,7 +1589,8 @@
 #                                                                                               ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                  ^^ source.hydra
+#                                                                                                  ^ source.hydra
+#                                                                                                   ^ source.hydra
 #                                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 >                        Type{
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
@@ -1803,7 +1826,9 @@
 #                                 ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                  ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 >                          [(Name{"a"}, Type{literal = LiteralType{`string`}})]}
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                          ^ source.hydra
+#                           ^ source.hydra
 #                            ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
@@ -1824,7 +1849,8 @@
 #                                                                         ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
 #                                                                          ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                           ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                            ^^ source.hydra
+#                                                                            ^ source.hydra
+#                                                                             ^ source.hydra
 #                                                                              ^ source.hydra punctuation.definition.fields.end.hydra
 >                        Type{
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
@@ -2062,7 +2088,9 @@
 #                                 ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                  ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 >                          [(Name{"k"}, Type{literal = LiteralType{`string`}})]}
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                          ^ source.hydra
+#                           ^ source.hydra
 #                            ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
@@ -2083,7 +2111,8 @@
 #                                                                         ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
 #                                                                          ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                           ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                            ^^ source.hydra
+#                                                                            ^ source.hydra
+#                                                                             ^ source.hydra
 #                                                                              ^ source.hydra punctuation.definition.fields.end.hydra
 >                        Type{
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
@@ -2321,7 +2350,9 @@
 #                                 ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                  ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 >                          [(Name{"a"}, Type{literal = LiteralType{integer = IntegerType{`int32`}}})]}
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                          ^ source.hydra
+#                           ^ source.hydra
 #                            ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
@@ -2349,7 +2380,8 @@
 #                                                                                               ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                  ^^ source.hydra
+#                                                                                                  ^ source.hydra
+#                                                                                                   ^ source.hydra
 #                                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 >                        Type{
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
@@ -2512,7 +2544,9 @@
 #                                 ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                  ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 >                          [(Name{"a"}, Type{literal = LiteralType{integer = IntegerType{`int32`}}})]}
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                          ^ source.hydra
+#                           ^ source.hydra
 #                            ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
@@ -2540,7 +2574,8 @@
 #                                                                                               ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                  ^^ source.hydra
+#                                                                                                  ^ source.hydra
+#                                                                                                   ^ source.hydra
 #                                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 >                        Type{
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
@@ -2787,9 +2822,11 @@
 #                                 ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                  ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 >                          [
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                          ^ source.hydra
 >                            (Name{"a"}, Type{literal = LiteralType{integer = IntegerType{`int32`}}}),
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                            ^ source.hydra
 #                             ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                 ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                  ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
@@ -2817,9 +2854,11 @@
 #                                                                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                   ^^^ source.hydra
+#                                                                                                   ^ source.hydra
+#                                                                                                    ^^ source.hydra
 >                            (Name{"b"}, Type{literal = LiteralType{`string`}})]}
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                            ^ source.hydra
 #                             ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                 ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                  ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
@@ -2840,7 +2879,8 @@
 #                                                                          ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
 #                                                                           ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                            ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                             ^^ source.hydra
+#                                                                             ^ source.hydra
+#                                                                              ^ source.hydra
 #                                                                               ^ source.hydra punctuation.definition.fields.end.hydra
 >                        Type{
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
@@ -3067,7 +3107,9 @@
 #                                 ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                  ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 >                          [(Name{"a"}, Type{literal = LiteralType{integer = IntegerType{`int32`}}})]}
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                          ^ source.hydra
+#                           ^ source.hydra
 #                            ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
@@ -3095,7 +3137,8 @@
 #                                                                                               ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                  ^^ source.hydra
+#                                                                                                  ^ source.hydra
+#                                                                                                   ^ source.hydra
 #                                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 >                        Type{
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
@@ -3371,7 +3414,9 @@
 #                                 ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                  ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 >                          [(Name{"b"}, Type{literal = LiteralType{`string`}})]}
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                          ^ source.hydra
+#                           ^ source.hydra
 #                            ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
@@ -3392,7 +3437,8 @@
 #                                                                         ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
 #                                                                          ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                           ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                            ^^ source.hydra
+#                                                                            ^ source.hydra
+#                                                                             ^ source.hydra
 #                                                                              ^ source.hydra punctuation.definition.fields.end.hydra
 >                        Type{
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
@@ -3717,7 +3763,9 @@
 #                                   ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                    ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 >                            [(Name{"a"}, Type{literal = LiteralType{integer = IntegerType{`int32`}}})]}
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                            ^ source.hydra
+#                             ^ source.hydra
 #                              ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                  ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
@@ -3745,7 +3793,8 @@
 #                                                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                    ^^ source.hydra
+#                                                                                                    ^ source.hydra
+#                                                                                                     ^ source.hydra
 #                                                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
 >                          TypeScheme{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
@@ -3999,7 +4048,9 @@
 #                                   ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                    ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 >                            [(Name{"b"}, Type{literal = LiteralType{`string`}})]}
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                            ^ source.hydra
+#                             ^ source.hydra
 #                              ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                  ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
@@ -4020,7 +4071,8 @@
 #                                                                           ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
 #                                                                            ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                             ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                              ^^ source.hydra
+#                                                                              ^ source.hydra
+#                                                                               ^ source.hydra
 #                                                                                ^ source.hydra punctuation.definition.fields.end.hydra
 >                          TypeScheme{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
@@ -4276,9 +4328,11 @@
 #                                   ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                    ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 >                            [
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                            ^ source.hydra
 >                              (Name{"a"}, Type{literal = LiteralType{integer = IntegerType{`int32`}}}),
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                              ^ source.hydra
 #                               ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                   ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
@@ -4306,9 +4360,11 @@
 #                                                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                     ^^^ source.hydra
+#                                                                                                     ^ source.hydra
+#                                                                                                      ^^ source.hydra
 >                              (Name{"b"}, Type{literal = LiteralType{`string`}})]}
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                              ^ source.hydra
 #                               ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                   ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
@@ -4329,7 +4385,8 @@
 #                                                                            ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
 #                                                                             ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                              ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                               ^^ source.hydra
+#                                                                               ^ source.hydra
+#                                                                                ^ source.hydra
 #                                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
 >                          TypeScheme{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
@@ -4585,9 +4642,11 @@
 #                                   ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                    ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 >                            [
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                            ^ source.hydra
 >                              (Name{"a"}, Type{literal = LiteralType{integer = IntegerType{`int32`}}}),
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                              ^ source.hydra
 #                               ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                   ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
@@ -4615,9 +4674,11 @@
 #                                                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                     ^^^ source.hydra
+#                                                                                                     ^ source.hydra
+#                                                                                                      ^^ source.hydra
 >                              (Name{"b"}, Type{literal = LiteralType{`string`}})]}
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                              ^ source.hydra
 #                               ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                   ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
@@ -4638,7 +4699,8 @@
 #                                                                            ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
 #                                                                             ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                              ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                               ^^ source.hydra
+#                                                                               ^ source.hydra
+#                                                                                ^ source.hydra
 #                                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
 >                          TypeScheme{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
@@ -4899,7 +4961,9 @@
 #                                   ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                    ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 >                            [(Name{"a"}, Type{literal = LiteralType{integer = IntegerType{`int32`}}})]}
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                            ^ source.hydra
+#                             ^ source.hydra
 #                              ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                  ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
@@ -4927,7 +4991,8 @@
 #                                                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                    ^^ source.hydra
+#                                                                                                    ^ source.hydra
+#                                                                                                     ^ source.hydra
 #                                                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
 >                          TypeScheme{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
@@ -25925,9 +25990,11 @@
 #                                     ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                      ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 >                              [
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                              ^ source.hydra
 >                                (
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                                ^ source.hydra
 >                                  Name{"t0"},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                  ^^^^ source.hydra entity.name.type.nominal.hydra
@@ -25997,7 +26064,8 @@
 #                                                                                                         ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                          ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                           ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                            ^^ source.hydra
+#                                                                                                            ^ source.hydra
+#                                                                                                             ^ source.hydra
 #                                                                                                              ^ source.hydra punctuation.definition.fields.end.hydra
 >                            (maps.singleton
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
@@ -26958,7 +27026,9 @@
 #                                     ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                      ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 >                              [(Name{"t0"}, Type{variable = Name{"test.Point"}})]}
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                              ^ source.hydra
+#                               ^ source.hydra
 #                                ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                    ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
@@ -26979,7 +27049,8 @@
 #                                                                            ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                                             ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                              ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                               ^^ source.hydra
+#                                                                               ^ source.hydra
+#                                                                                ^ source.hydra
 #                                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
 >                            (maps.singleton
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
@@ -27939,9 +28010,11 @@
 #                                     ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                      ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 >                              [
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                              ^ source.hydra
 >                                (
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                                ^ source.hydra
 >                                  Name{"t0"},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                  ^^^^ source.hydra entity.name.type.nominal.hydra
@@ -28018,7 +28091,8 @@
 #                                                                                                           ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                            ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                             ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                              ^^ source.hydra
+#                                                                                                              ^ source.hydra
+#                                                                                                               ^ source.hydra
 #                                                                                                                ^ source.hydra punctuation.definition.fields.end.hydra
 >                            (maps.singleton
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
@@ -28979,7 +29053,9 @@
 #                                     ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                      ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 >                              [(Name{"t0"}, Type{variable = Name{"test.WithFunction"}})]}
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                              ^ source.hydra
+#                               ^ source.hydra
 #                                ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                    ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
@@ -29000,7 +29076,8 @@
 #                                                                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                     ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                      ^^ source.hydra
+#                                                                                      ^ source.hydra
+#                                                                                       ^ source.hydra
 #                                                                                        ^ source.hydra punctuation.definition.fields.end.hydra
 >                            (maps.singleton
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
@@ -29961,9 +30038,11 @@
 #                                     ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                      ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 >                              [
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                              ^ source.hydra
 >                                (
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                                ^ source.hydra
 >                                  Name{"t0"},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                  ^^^^ source.hydra entity.name.type.nominal.hydra
@@ -30090,7 +30169,8 @@
 #                                                           ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                            ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                             ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                              ^^ source.hydra
+#                                                              ^ source.hydra
+#                                                               ^ source.hydra
 #                                                                ^ source.hydra punctuation.definition.fields.end.hydra
 >                            (maps.singleton
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
@@ -31051,7 +31131,9 @@
 #                                     ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                      ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 >                              [(Name{"t0"}, Type{variable = Name{"t1"}})]}
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                              ^ source.hydra
+#                               ^ source.hydra
 #                                ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                    ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
@@ -31072,7 +31154,8 @@
 #                                                                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                                     ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                       ^^ source.hydra
+#                                                                       ^ source.hydra
+#                                                                        ^ source.hydra
 #                                                                         ^ source.hydra punctuation.definition.fields.end.hydra
 >                            (maps.singleton
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra

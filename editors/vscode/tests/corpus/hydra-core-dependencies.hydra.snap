@@ -553,7 +553,8 @@
 #                                    ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                                                   ^ source.hydra
 #                                                    ^^^^^^ source.hydra variable.other.hydra
-#                                                          ^^ source.hydra
+#                                                          ^ source.hydra
+#                                                           ^ source.hydra
 #                                                            ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                                ^ source.hydra punctuation.definition.projection.begin.hydra
 #                                                                 ^ source.hydra punctuation.definition.projection.end.hydra
@@ -1156,7 +1157,8 @@
 #                       ^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
 #                                               ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 >                      (Name[] v)}})
-#^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                      ^ source.hydra
 #                       ^^^^ source.hydra entity.name.type.nominal.hydra
 #                           ^ source.hydra punctuation.definition.projection.begin.hydra
 #                            ^ source.hydra punctuation.definition.projection.end.hydra
@@ -2978,7 +2980,8 @@
 #                                       ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                           ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                            ^^^^^^ source.hydra variable.other.hydra
-#                                                  ^^ source.hydra
+#                                                  ^ source.hydra
+#                                                   ^ source.hydra
 #                                                    ^^ source.hydra variable.other.hydra
 #                                                      ^ source.hydra
 #                                                       ^ source.hydra variable.other.hydra
@@ -2986,15 +2989,20 @@
 #                                                         ^ source.hydra constant.numeric.integer.hydra
 #                                                          ^ source.hydra punctuation.separator.type.hydra
 #                                                           ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                                ^^^ source.hydra
+#                                                                ^ source.hydra
+#                                                                 ^ source.hydra
+#                                                                  ^ source.hydra
 #                                                                   ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                                                                                  ^ source.hydra
 #                                                                                   ^^^^^ source.hydra variable.other.hydra
-#                                                                                        ^^ source.hydra
+#                                                                                        ^ source.hydra
+#                                                                                         ^ source.hydra
 #                                                                                          ^^^^^^^^^^ source.hydra variable.other.hydra
 #                                                                                                    ^ source.hydra
 #                                                                                                     ^ source.hydra variable.other.hydra
-#                                                                                                      ^^^ source.hydra
+#                                                                                                      ^ source.hydra
+#                                                                                                       ^ source.hydra
+#                                                                                                        ^ source.hydra
 #                                                                                                         ^^^^^ source.hydra variable.other.hydra
 #                                                                                                              ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                               ^^ source.hydra

@@ -219,19 +219,24 @@
 #                 ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                           ^ source.hydra
 #                            ^^^^^^^^^ source.hydra variable.other.hydra
-#                                     ^^ source.hydra
+#                                     ^ source.hydra
+#                                      ^ source.hydra
 #                                       ^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                               ^^ source.hydra
+#                                               ^ source.hydra
+#                                                ^ source.hydra
 #                                                 ^^^^^^^^^^^ source.hydra variable.other.hydra
 #                                                            ^ source.hydra
 #                                                             ^^ source.hydra variable.other.hydra
-#                                                               ^^^ source.hydra
+#                                                               ^ source.hydra
+#                                                                ^ source.hydra
+#                                                                 ^ source.hydra
 #                                                                  ^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                                           ^ source.hydra punctuation.definition.projection.begin.hydra
 #                                                                            ^ source.hydra punctuation.definition.projection.end.hydra
 #                                                                             ^ source.hydra
 #                                                                              ^^ source.hydra variable.other.hydra
-#                                                                                ^^ source.hydra
+#                                                                                ^ source.hydra
+#                                                                                 ^ source.hydra
 #                                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
 >
 >## The identity type substitution
@@ -1314,7 +1319,8 @@
 #                                                       ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                                                                  ^ source.hydra
 #                                                                   ^ source.hydra variable.other.hydra
-#                                                                    ^^ source.hydra
+#                                                                    ^ source.hydra
+#                                                                     ^ source.hydra
 #                                                                      ^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                                               ^ source.hydra punctuation.definition.projection.begin.hydra
 #                                                                                ^ source.hydra punctuation.definition.projection.end.hydra
@@ -1361,7 +1367,8 @@
 #                                ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                 ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 >      (λm, v. maps.delete v m)
-#^^^^^^^ source.hydra
+#^^^^^^ source.hydra
+#      ^ source.hydra
 #       ^ source.hydra storage.type.function.lambda.hydra
 #        ^ source.hydra variable.parameter.hydra
 #         ^ source.hydra punctuation.separator.binder.hydra
@@ -1374,17 +1381,19 @@
 #                          ^ source.hydra variable.other.hydra
 #                           ^ source.hydra
 #                            ^ source.hydra variable.other.hydra
-#                             ^^ source.hydra
+#                             ^ source.hydra
 >      (TypeSubst[] subst)
-#^^^^^^^ source.hydra
+#^^^^^^ source.hydra
+#      ^ source.hydra
 #       ^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                ^ source.hydra punctuation.definition.projection.begin.hydra
 #                 ^ source.hydra punctuation.definition.projection.end.hydra
 #                  ^ source.hydra
 #                   ^^^^^ source.hydra variable.other.hydra
-#                        ^^ source.hydra
+#                        ^ source.hydra
 >      (TypeScheme[variables] ts)}
-#^^^^^^^ source.hydra
+#^^^^^^ source.hydra
+#      ^ source.hydra
 #       ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                 ^ source.hydra punctuation.definition.projection.begin.hydra
 #                  ^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -1804,7 +1813,8 @@
 #                                                                       ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                                                                                  ^ source.hydra
 #                                                                                   ^^^^^ source.hydra variable.other.hydra
-#                                                                                        ^^ source.hydra
+#                                                                                        ^ source.hydra
+#                                                                                         ^ source.hydra
 #                                                                                          ^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                                                                   ^ source.hydra punctuation.definition.projection.begin.hydra
 #                                                                                                    ^ source.hydra punctuation.definition.projection.end.hydra
@@ -2280,7 +2290,8 @@
 #                                                                       ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                                                        ^^^^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 >              (λk, v. not (sets.member k names))
-#^^^^^^^^^^^^^^^ source.hydra
+#^^^^^^^^^^^^^^ source.hydra
+#              ^ source.hydra
 #               ^ source.hydra storage.type.function.lambda.hydra
 #                ^ source.hydra variable.parameter.hydra
 #                 ^ source.hydra punctuation.separator.binder.hydra
@@ -2289,13 +2300,15 @@
 #                    ^ source.hydra punctuation.separator.binder.hydra
 #                     ^ source.hydra
 #                      ^^^ source.hydra variable.other.hydra
-#                         ^^ source.hydra
+#                         ^ source.hydra
+#                          ^ source.hydra
 #                           ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                                      ^ source.hydra
 #                                       ^ source.hydra variable.other.hydra
 #                                        ^ source.hydra
 #                                         ^^^^^ source.hydra variable.other.hydra
-#                                              ^^^ source.hydra
+#                                              ^ source.hydra
+#                                               ^ source.hydra
 >              s}, rewriteBinding := λb. Binding{
 #^^^^^^^^^^^^^^ source.hydra
 #              ^ source.hydra variable.other.member.hydra

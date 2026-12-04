@@ -7175,7 +7175,8 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                        ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                   ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                    ^^ source.hydra
+#                                    ^ source.hydra
+#                                     ^ source.hydra
 #                                      ^ source.hydra punctuation.definition.fields.end.hydra
 >                        Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
@@ -7486,7 +7487,8 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                        ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                   ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                    ^^ source.hydra
+#                                    ^ source.hydra
+#                                     ^ source.hydra
 #                                      ^ source.hydra punctuation.definition.fields.end.hydra
 >                        Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
@@ -7780,7 +7782,8 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                        ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                   ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                    ^^ source.hydra
+#                                    ^ source.hydra
+#                                     ^ source.hydra
 #                                      ^ source.hydra punctuation.definition.fields.end.hydra
 >                        Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
@@ -8091,7 +8094,8 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                        ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                   ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                    ^^ source.hydra
+#                                    ^ source.hydra
+#                                     ^ source.hydra
 #                                      ^ source.hydra punctuation.definition.fields.end.hydra
 >                        Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
@@ -8477,7 +8481,8 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                        ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                   ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                    ^^ source.hydra
+#                                    ^ source.hydra
+#                                     ^ source.hydra
 #                                      ^ source.hydra punctuation.definition.fields.end.hydra
 >                        Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
@@ -8895,7 +8900,8 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                        ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                   ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                    ^^ source.hydra
+#                                    ^ source.hydra
+#                                     ^ source.hydra
 #                                      ^ source.hydra punctuation.definition.fields.end.hydra
 >                        Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
@@ -9313,7 +9319,8 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                        ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                   ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                    ^^ source.hydra
+#                                    ^ source.hydra
+#                                     ^ source.hydra
 #                                      ^ source.hydra punctuation.definition.fields.end.hydra
 >                        Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
@@ -9727,7 +9734,8 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                        ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                   ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                    ^^ source.hydra
+#                                    ^ source.hydra
+#                                     ^ source.hydra
 #                                      ^ source.hydra punctuation.definition.fields.end.hydra
 >                        Term{optional = none}),
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
@@ -10005,7 +10013,8 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                        ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                   ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                    ^^ source.hydra
+#                                    ^ source.hydra
+#                                     ^ source.hydra
 #                                      ^ source.hydra punctuation.definition.fields.end.hydra
 >                        Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra

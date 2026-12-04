@@ -1873,7 +1873,8 @@
 #                                   ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                       ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                        ^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                                      ^^ source.hydra
+#                                                      ^ source.hydra
+#                                                       ^ source.hydra
 #                                                        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
 #                                                         ^^^ source.hydra string.quoted.double.hydra
 #                                                            ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra

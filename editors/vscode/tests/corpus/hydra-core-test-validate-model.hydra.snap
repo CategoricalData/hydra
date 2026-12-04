@@ -1436,7 +1436,8 @@
 #                                ^ source.hydra
 #                                 ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                            ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                             ^^ source.hydra
+#                                             ^ source.hydra
+#                                              ^ source.hydra
 #                                               ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                ^^ source.hydra
 >                      name = Name{"x"}}})
@@ -3815,7 +3816,8 @@
 #                                ^ source.hydra
 #                                 ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                            ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                             ^^ source.hydra
+#                                             ^ source.hydra
+#                                              ^ source.hydra
 #                                               ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                ^^ source.hydra
 >                      name = Name{"x"}}})
@@ -5103,7 +5105,8 @@
 #                                ^ source.hydra
 #                                 ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                            ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                             ^^ source.hydra
+#                                             ^ source.hydra
+#                                              ^ source.hydra
 #                                               ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                 ^ source.hydra punctuation.definition.fields.end.hydra
@@ -5704,7 +5707,8 @@
 #                                ^ source.hydra
 #                                 ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                            ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                             ^^ source.hydra
+#                                             ^ source.hydra
+#                                              ^ source.hydra
 #                                               ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                 ^ source.hydra punctuation.definition.fields.end.hydra
@@ -6337,7 +6341,8 @@
 #                                                                                                    ^ source.hydra
 #                                                                                                     ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                                                                                ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                                                                                                 ^^ source.hydra
+#                                                                                                                 ^ source.hydra
+#                                                                                                                  ^ source.hydra
 #                                                                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                                     ^ source.hydra punctuation.definition.fields.end.hydra
@@ -6459,7 +6464,8 @@
 #                                                                                                    ^ source.hydra
 #                                                                                                     ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                                                                                ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                                                                                                 ^^ source.hydra
+#                                                                                                                 ^ source.hydra
+#                                                                                                                  ^ source.hydra
 #                                                                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                                     ^ source.hydra punctuation.definition.fields.end.hydra
@@ -7085,7 +7091,8 @@
 #                                                                                                    ^ source.hydra
 #                                                                                                     ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                                                                                ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                                                                                                 ^^ source.hydra
+#                                                                                                                 ^ source.hydra
+#                                                                                                                  ^ source.hydra
 #                                                                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                                     ^ source.hydra punctuation.definition.fields.end.hydra
@@ -7207,7 +7214,8 @@
 #                                                                                                    ^ source.hydra
 #                                                                                                     ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                                                                                ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                                                                                                 ^^ source.hydra
+#                                                                                                                 ^ source.hydra
+#                                                                                                                  ^ source.hydra
 #                                                                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                                     ^ source.hydra punctuation.definition.fields.end.hydra
@@ -8392,7 +8400,8 @@
 #                                                                                                            ^ source.hydra
 #                                                                                                             ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                                                                                        ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                                                                                                         ^^ source.hydra
+#                                                                                                                         ^ source.hydra
+#                                                                                                                          ^ source.hydra
 #                                                                                                                           ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                                            ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                                             ^ source.hydra punctuation.definition.fields.end.hydra
@@ -8486,7 +8495,8 @@
 #                                                                                                            ^ source.hydra
 #                                                                                                             ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                                                                                        ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                                                                                                         ^^ source.hydra
+#                                                                                                                         ^ source.hydra
+#                                                                                                                          ^ source.hydra
 #                                                                                                                           ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                                            ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                                             ^ source.hydra punctuation.definition.fields.end.hydra
@@ -9262,7 +9272,8 @@
 #                                ^ source.hydra
 #                                 ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                            ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                             ^^ source.hydra
+#                                             ^ source.hydra
+#                                              ^ source.hydra
 #                                               ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                ^^ source.hydra
 >                      name = Name{"unbound"}}})
@@ -9611,7 +9622,8 @@
 #                                ^ source.hydra
 #                                 ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                            ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                             ^^ source.hydra
+#                                             ^ source.hydra
+#                                              ^ source.hydra
 #                                               ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                ^^ source.hydra
 >                      name = Name{"x"}}})
@@ -10032,7 +10044,8 @@
 #                                ^ source.hydra
 #                                 ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                            ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                             ^^ source.hydra
+#                                             ^ source.hydra
+#                                              ^ source.hydra
 #                                               ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                ^^ source.hydra
 >                      name = Name{"a"}}})
@@ -11363,7 +11376,8 @@
 #                                ^ source.hydra
 #                                 ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                            ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                             ^^ source.hydra
+#                                             ^ source.hydra
+#                                              ^ source.hydra
 #                                               ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                ^^ source.hydra
 >                      name = Name{"hydra.lib.nonexistent.foo"}}})
@@ -11649,7 +11663,8 @@
 #                                ^ source.hydra
 #                                 ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                            ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                             ^^ source.hydra
+#                                             ^ source.hydra
+#                                              ^ source.hydra
 #                                               ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                ^^ source.hydra
 >                      name = Name{"x"}}})
