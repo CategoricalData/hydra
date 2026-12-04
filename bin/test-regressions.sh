@@ -20,6 +20,8 @@
 #   bin/test-digest-conformance.sh            (guards #416, hermetic — bin/digest.sh ≡ digest-check oracle;
 #                                              oracle opt-in via HYDRA_DIGEST_ORACLE=1 + stack slot)
 #   bin/test-digest-miss-report.sh            (guards #841, hermetic — a digest.sh cache miss names its cause)
+#   bin/test-fresh-under-other-generator.sh   (guards #841, hermetic — an output from another generator host
+#                                              counts as fresh in a read-only probe)
 #   bin/test-build-host-independence.sh       (guards #416 Phase-A, hermetic — no production digest-check
 #                                              invocation creeps back into the downstream build path)
 #   bin/test-generator-config-conformance.sh  (guards #559 Phase-A, hermetic — generator/host set stays
@@ -68,6 +70,7 @@ SCRIPTS=(
     "test-assembly-plan-conformance.sh"
     "test-digest-conformance.sh"
     "test-digest-miss-report.sh"
+    "test-fresh-under-other-generator.sh"
     "test-build-host-independence.sh"
     "test-generator-config-conformance.sh"
     "test-generator-stamp-coder-copy.sh"

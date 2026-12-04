@@ -9,7 +9,8 @@
 #     which covers the Haskell kernel that dist/haskell/hydra-kernel holds (it has no output digest);
 #   - for each language L in scope, dist/L/hydra-kernel exists, and every recorded output digest of hydra-kernel,
 #     hydra-build, hydra-jvm and the coder package of each language in scope probes fresh
-#     (assemble_check_fresh_readonly, whose bin/digest.sh report names the cause of a miss).
+#     (assemble_check_fresh_readonly, whose bin/digest.sh report names the cause of a miss). A generator stamp
+#     mismatch is retried under each other configured generator host before it counts as stale.
 # TypeScript trees are assembled without output digests, so only their presence is checked.
 #
 # Every failure is reported, not just the first. Exit 0 if fresh, 1 otherwise.
@@ -70,8 +71,13 @@ for L in $LANGS; do
             [ -f "$out_digest" ] || continue
             in_digest="$HYDRA_ROOT_DIR/dist/json/$pkg/build/$set/digest.json"
             probed=$((probed + 1))
-            if ! report="$(assemble_check_fresh_readonly "$in_digest" "$HYDRA_ROOT_DIR/dist/$L/$pkg/src/$set/$L" \
-                    "$out_digest" 2>&1)"; then
+            out_dir="$HYDRA_ROOT_DIR/dist/$L/$pkg/src/$set/$L"
+            if ! report="$(assemble_check_fresh_readonly "$in_digest" "$out_dir" "$out_digest" 2>&1)"; then
+                if [[ "$report" == *"generator stamp mismatch"* ]] \
+                   && gen="$(assemble_fresh_under_other_generator "$L" "$in_digest" "$out_dir" "$out_digest")"; then
+                    echo "  fresh: dist/$L/$pkg ($set), generated with GENERATOR_HOST=$gen"
+                    continue
+                fi
                 problem "dist/$L/$pkg ($set)"
                 [ -f "$in_digest" ] || echo "    no input digest at $in_digest"
                 printf '%s\n' "$report" | grep -v '^$' | sed 's/^/  /'

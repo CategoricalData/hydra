@@ -473,6 +473,26 @@ assemble_check_fresh_readonly() {
         --check-only
 }
 
+# The generator stamp covers the generating host's coder copy and driver, and the output digest does not record
+# which host that was. A read-only probe that missed on a stamp mismatch can ask whether the output is fresh under
+# another configured generator host (e.g. GENERATOR_HOST=haskell, which CI's haskell job and
+# bootstrapSeedHostByTarget use): such an output is just as valid (#841). Prints the matching host; exit 1 if none.
+# Each try runs in a subshell, so the caller's generation environment is untouched.
+assemble_fresh_under_other_generator() {
+    local lang="$1" input_digest="$2" output_dir="$3" output_digest="$4" current gen
+    current="${GENERATOR_HOST:-$(generator_config '.default')}"
+    for gen in $(jq -r '.generators.hosts | keys[]' "$HYDRA_ROOT_DIR/hydra.json"); do
+        [ "$gen" = "$current" ] && continue
+        if ( export GENERATOR_HOST="$gen"
+             export_generation_env "$lang" >/dev/null 2>&1 \
+               && assemble_check_fresh_readonly "$input_digest" "$output_dir" "$output_digest" >/dev/null 2>&1 ); then
+            printf '%s' "$gen"
+            return 0
+        fi
+    done
+    return 1
+}
+
 # Write the per-source-set output digest after a (re)generation. Called in
 # statement position immediately after the modules were generated, so the
 # input digest MUST exist here — generation just consumed it. A missing
