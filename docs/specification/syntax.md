@@ -69,25 +69,46 @@ exactly like non-canonical whitespace.
 
 ### 2.3 Operators and tokens
 
-The **structural** operators — the type/binder/annotation syntax — are Unicode-only: there are no
-ASCII synonyms for `λ`, `Λ`, `∀`, `→`, `⇒`, `⟨`, `⟩`. The **term-level infix/prefix operator sugar**
+Every non-ASCII token has an ASCII spelling, and the parser accepts both spellings everywhere the token
+may appear (#857 R9); the ASCII spellings are permanent, not deprecated.
+The canonical printer emits the Unicode spelling of each structural token, with one exception: a
+quantifier inside a type (`Type.forall`) prints as `forall`.
+The grammar in §3 and §6 writes each token in its printed spelling; read it as accepting either column below,
+except for the bare `typeScheme` header described under the quantifier.
+
+| Unicode | ASCII | Role | Printer emits |
+|---|---|---|---|
+| `λ` | `\` | term-level lambda binder | `λ` |
+| `Λ` | `/\` | term-level type-lambda (System F) binder | `Λ` |
+| `∀` | `forall` | universal quantifier (see below) | `∀` in a scheme header, `forall` in a type |
+| `→` | `->` | function types and signature arrows; also kind arrows (reserved) | `→` |
+| `⇒` | `=>` | constraint arrow of a scheme header | `⇒` |
+| `⟨T⟩` | `.<T>` | term-level type application; the ASCII `.<` must abut the term | `⟨T⟩` |
+| `¬` | `!` | boolean negation (operator sugar, below) | the prefix form `logic.not x` |
+
+**The quantifier.** `∀` and `forall` are two spellings of one token, and position decides what it builds:
+
+- At the head of a term signature (`term f : ∀a. …`) or a primitive signature, it opens the scheme header,
+  whose variables become the signature's type parameters.
+- In a `type` definition, a leading `∀a, b.` or `forall a, b.` and declared parameters (`type Pair a b = …`)
+  all build the same nested `Type.forall` chain, so the three spellings define the same type (#857).
+  The definition's scheme carries no variables of its own.
+- Anywhere else inside a type (`list (∀a. a → a)`), it is `Type.forall`.
+- In a bare `typeScheme` (a let binding's `: (…)` ascription), only `∀` opens the header; `forall` there
+  starts a `Type.forall` body.
+  This keeps the round trip exact, because the printer writes a scheme with no variables and a `Type.forall`
+  body as `forall a. …`.
+
+The **term-level infix/prefix operator sugar**
 (§3; arithmetic, comparison, boolean, pipeline — a parse-only abbreviation over
 `hydra.core.lib.*` primitive applications) uses conventional ASCII tokens, since those operators
 have no established Unicode spelling and an ASCII-free arithmetic/logic notation would be hostile to
-authors. (`!` additionally admits the Unicode synonym `¬`.) This is the single exception to the
-Unicode-only rule, and it is confined to the operator sugar; the structural grammar remains
-Unicode-only.
+authors. (`!` additionally admits the Unicode synonym `¬`.) The printer never emits operator sugar.
 
 | Token | Role |
 |---|---|
-| `λ` | term-level lambda binder |
-| `Λ` | term-level type-lambda (System F) binder |
-| `forall` | universal quantification in types (`Type.forall`) |
-| `∀` | type-scheme binder (distinct from `forall`; see §3) |
-| `→` | function types; also kind arrows (reserved) |
-| `⇒` | type-scheme constraint arrow |
-| `⟨` `⟩` | term-level type application |
 | `@` | annotation marker |
+| `/` | abutting projection path (`Person/name`) and postfix unwrap (`Meters/`); see §3 |
 | `:=` | let bindings |
 | `=` | fields and map entries |
 | `:` | type ascription (lambda domains, literal suffixes, type fields) |
@@ -99,7 +120,7 @@ Unicode-only.
 | `\|>` | pipeline operator sugar (§3; `x \|> f` = `f x`) |
 
 **Typing the Unicode operators.**
-Because the grammar is Unicode-only, every program needs `λ`, `Λ`, `∀`, `→`, `⇒`, `⟨`, and `⟩`,
+The ASCII spellings above are always accepted, but the printer writes `λ`, `Λ`, `∀`, `→`, `⇒`, `⟨`, and `⟩`,
 none of which are on a standard keyboard.
 The Hydra VS Code extension ([#806](https://github.com/CategoricalData/hydra/issues/806)) supplies
 them through a Lean/Agda-style abbreviation: type a backslash followed by a name and accept the
@@ -306,7 +327,8 @@ mapEntry      ::= term '=' term
 optionalTerm  ::= 'given' '(' term ')' | 'none'
 pairTerm      ::= '(' term ',' term ')'
 projectTerm   ::= 'project' '(' name ')' '{' name '}'
-                | name '[' name ']'            -- SUGAR (#809): Person[firstName]
+                | name '[' name ']'            -- SUGAR (#809): Person[firstName]; canonical
+                | name '/' name                -- SUGAR (#857 R13): Person/firstName
 recordTerm    ::= 'record' '(' name ')' termFields
                 | name sugarFields             -- SUGAR (#809): Person{a = 1, b}
 setTerm       ::= '{' [term (',' term)*] '}'   -- '{}' is the empty set; nonempty
@@ -317,7 +339,8 @@ typeLambdaTerm ::= 'Λ' binderName (',' binderName)* '.' term
                                                -- multi-binder treatment as λ above.
 unitTerm      ::= 'unit'
 unwrapTerm    ::= 'unwrap' '(' name ')'
-                | name '[' ']'                 -- SUGAR (#809): Meters[]
+                | name '[' ']'                 -- SUGAR (#809): Meters[]; canonical
+                | name '/'                     -- SUGAR (#857 R13): Meters/
 variableTerm  ::= name                         -- also primitive references
 wrapTerm      ::= 'wrap' '(' name ')' '{' term '}'
                 | name '{' term '}'            -- SUGAR (#809): Meters{100:int32};
@@ -405,7 +428,8 @@ applicationType ::= type type                  -- adjacency; left-associative:
                                                -- hydra.core.coders.Adapter t1 t2 v1 v2 e
 effectType    ::= 'effect' '<' type '>'
 eitherType    ::= 'either' '<' type ',' type '>'
-forallType    ::= 'forall' binder (',' binder)* '.' type
+forallType    ::= ('forall' | '∀') binder (',' binder)* '.' type
+                                               -- either spelling; printed as 'forall' (§2.3)
                                                -- 'forall a, b. T' desugars to 'forall a. forall
                                                -- b. T' (same nested Type.forall chain); mirrors
                                                -- typeScheme's '∀x,y.' multi-binder form below.
@@ -436,6 +460,10 @@ typeField     ::= name ':' type
 -- Type schemes (distinct notation from forallType)
 typeScheme    ::= '∀' [binderName (',' binderName)*] '.'
                   [schemeConstraints '⇒'] type
+                                               -- only '∀' opens a bare typeScheme's header;
+                                               -- 'forall' there starts a forallType body (§2.3).
+                                               -- In a type definition, the header's variables
+                                               -- become a forallType chain instead (§6.1)
                                                -- '∀.t' is a monomorphic scheme
 schemeConstraints ::= '(' constraint (',' constraint)* ')'
 constraint    ::= className typeVariable       -- e.g. ordering a
@@ -446,8 +474,9 @@ constraint    ::= className typeVariable       -- e.g. ordering a
 -- general 'type' production above and has no meaning outside this position
 -- (#800) -- a bare type (a let-binding's ascription, a type alias, etc.) never
 -- carries 'lazy'.
-termSignature ::= '∀' [binderName (',' binderName)*] '.'
+termSignature ::= ('∀' | 'forall') [binderName (',' binderName)*] '.'
                   [schemeConstraints '⇒'] signatureArrow
+                                               -- the header is printed with '∀' 
 signatureArrow ::= [lazy] type [positionAnnotation] '→' signatureArrow
                  | type [positionAnnotation]
                                                -- right-associative; 'lazy' may
@@ -461,10 +490,11 @@ positionAnnotation ::= '@' '{' [name '=' term (',' name '=' term)*] '}'
 
 Notes:
 
-- `forall` belongs to `Type.forall` (the type has "for all" in its name);
-  `∀` belongs to `TypeScheme`.
-  The two notations are deliberately distinct, but `forall`/`∀`/`λ`/`Λ` all admit a
-  comma-separated multi-binder list (`forall a, b. T`, `∀a, b. T`, `λa, b. t`, `Λa, b. t`)
+- `∀` and `forall` are two spellings of one quantifier; position decides whether it opens a scheme header or
+  builds `Type.forall` (§2.3).
+  The printer writes `∀` for a scheme header and `forall` for `Type.forall`.
+  Every binder (`∀`/`forall`, `λ`, `Λ`) admits a comma-separated multi-binder list
+  (`forall a, b. T`, `∀a, b. T`, `λa, b. t`, `Λa, b. t`)
   desugaring to the same nested single-binder structure one binder at a time.
 - Sets and maps share brace syntax.
   Nonempty braces are a map exactly when entries contain a top-level `=`;
@@ -504,6 +534,11 @@ Notes:
   - `Name '[' name ']'` is **projection** (`Person[firstName]`); `Name '[' ']'` is **unwrap**
     (`Meters[]`). Both are unambiguous from syntax alone (no schema needed): `[` cannot occur inside
     a name, so there is no collision with qualified variable names.
+  - The path forms `Person/firstName` (projection) and `Meters/` (unwrap) are accepted too (#857 R13).
+    Every token of a path abuts, and the name before `/` must be a capitalized type name, so `a/b` stays
+    division. A space after `Meters/` is needed before an argument (`Meters/ x`), since `Meters/x` projects
+    field `x`. Chained paths (`Name/f1/f2`) are rejected for now.
+    The printer emits the bracket forms, `Person[firstName]` and `Meters[]`.
   - The whitespace rule is load-bearing: `Name{…}` / `Name[…]` (abutting) are sugar; `Name {…}` /
     `Name […]` (with a space) are ordinary application of `Name` to a set/map/list.
   - **Applied `case` (#809, Wave 2).** `case TypeName scrutinee { variant [binder] = body, …, _ = default }`
@@ -634,7 +669,10 @@ importPackage ::= 'from' name                     -- disambiguates when the same
                                                   -- package
 
 definition    ::= typeDef | termDef | primitiveDef
-typeDef       ::= defDoc? 'type' localName '=' typeScheme
+typeDef       ::= defDoc? 'type' localName binderName* '=' typeScheme
+                                                  -- 'type Pair a b = T' means 'type Pair = forall
+                                                  -- a, b. T'; a '∀' header's variables also become
+                                                  -- that Type.forall chain (§2.3, #857)
 termDef       ::= defDoc? 'term' localName [':' termSignature] '=' term
 primitiveDef  ::= defDoc? ['impure'] ['partial'] 'primitive' localName primitiveSig
                   ['=' term]                      -- optional default implementation
@@ -646,7 +684,7 @@ localName     ::= segment | '`' nameChars '`'     -- unqualified; qualified unde
 -- parameters are NAMED directly in the signature rather than left as a bare arrow chain, and
 -- parameter/result descriptions move into defDoc as '@param'/'@return' lines (§6.2) instead of
 -- living in the signature itself.
-primitiveSig  ::= ['∀' binderName (',' binderName)* '.' [schemeConstraints '⇒']]
+primitiveSig  ::= [('∀' | 'forall') binderName (',' binderName)* '.' [schemeConstraints '⇒']]
                   '(' [primitiveParam (',' primitiveParam)*] ')' ':' type [positionAnnotation]
 primitiveParam ::= name ':' [lazy] type [positionAnnotation]
                                                   -- positionAnnotation: §3 (#857); a '@param' or
@@ -702,6 +740,12 @@ a module is printed (§6.4). An alias may itself be multi-segment (e.g. `as erro
 shorter candidate alias collides. The `from <package>` clause disambiguates a module name that
 more than one package publishes; it is independent of aliasing and may appear on either a bare
 or an aliased import.
+
+A body reference to an imported name is written bare (`cos`), fully qualified (`hydra.core.lib.math.cos`),
+or qualified by the import's alias (`m.cos` after `import hydra.core.lib.math as m`).
+A shortened prefix is not an alias: after a bare `import hydra.core.lib.math`, `math.cos` is read as the
+absolute name `math.cos`, which names nothing and fails later as an undefined reference.
+To write `math.cos`, import the module `as math`.
 
 Every module a file actually depends on gets its own `import` line — bare or aliased — regardless
 of whether any BODY reference to it ends up printed unqualified (§6.4); an import line is never
@@ -773,8 +817,12 @@ the multi-file entry point (see [downstream-codegen.md](../recipes/downstream-co
   and relies on inference otherwise; none of the kernel's own `.hydra` term definitions do, so
   every printed `term name = ...` in the corpus omits the ascription.
 - A `type` definition's parameters are printed as a leading `forall a, b.` in the body
-  (`type Pair = forall a, b. (a, b)`); the `∀` scheme header is accepted on input but is printed
-  only when the definition's scheme carries variables, which kernel-authored types do not.
+  (`type Pair = forall a, b. (a, b)`).
+  On input, `type Pair a b = …`, `type Pair = ∀a, b. …` and `type Pair = forall a, b. …` all parse to that same
+  `Type.forall` chain, with declared parameters outermost, and the definition's scheme carries no variables
+  (#857).
+  The printer writes a `∀` header on a type definition only for a hand-built scheme that carries variables;
+  the parser never produces one.
 - **Bare-import and bare-body-reference round-trip (#805, #711 — settled).** An earlier
   design (2026-10-31, #711) aliased every cross-module
   import unconditionally, specifically because a single-file parser had no access to a bare
