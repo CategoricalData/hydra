@@ -24,6 +24,8 @@
 #                                              counts as fresh in a read-only probe)
 #   bin/test-phase1-gates.sh                  (guards #841, hermetic — the Phase 1 short-circuit gates read the
 #                                              current digest shape; untested records stay apart from tested)
+#   bin/test-digest-skips-pycache.sh          (guards #841, hermetic — Python bytecode caches in an output tree
+#                                              are neither recorded nor make it stale)
 #   bin/test-build-host-independence.sh       (guards #416 Phase-A, hermetic — no production digest-check
 #                                              invocation creeps back into the downstream build path)
 #   bin/test-generator-config-conformance.sh  (guards #559 Phase-A, hermetic — generator/host set stays
@@ -74,6 +76,7 @@ SCRIPTS=(
     "test-digest-miss-report.sh"
     "test-fresh-under-other-generator.sh"
     "test-phase1-gates.sh"
+    "test-digest-skips-pycache.sh"
     "test-build-host-independence.sh"
     "test-generator-config-conformance.sh"
     "test-generator-stamp-coder-copy.sh"

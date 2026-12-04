@@ -80,15 +80,17 @@ hash_file() {
   sha256sum "$1" | cut -d' ' -f1
 }
 
-# Recursively list every regular file under a dir, skipping dot-entries — the
-# same walk as Hydra.Digest.listFilesRecursive (dotfiles and dot-dirs pruned).
+# Recursively list every regular file under a dir, skipping dot-entries and
+# __pycache__ dirs — the same walk as Hydra.Digest.listFilesRecursive. Python
+# writes bytecode caches into dist/python whenever it imports from there (tests,
+# the Python host), so they are not generated output (#841).
 # Emits absolute-or-as-given paths, one per line, sorted for determinism.
 list_files_recursive() {
   local root="$1"
   [ -d "$root" ] || return 0
   # -not -path '*/.*' prunes any component beginning with '.', matching the
   # Haskell walk which returns [] for any entry with a leading '.'.
-  find "$root" -type f -not -path '*/.*' | LC_ALL=C sort
+  find "$root" -type f -not -path '*/.*' -not -path '*/__pycache__/*' | LC_ALL=C sort
 }
 
 # Normalise a path the way System.FilePath.normalise does for our purposes:

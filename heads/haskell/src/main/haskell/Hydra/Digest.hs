@@ -695,7 +695,8 @@ verifyOutputsExist d = do
 ----------------------------------------------------------------------
 
 -- | Recursively list every regular file under a directory.
--- Skips dotfiles and dot-directories.
+-- Skips dotfiles, dot-directories and Python bytecode caches (__pycache__),
+-- which Python writes into dist/python whenever it imports from there (#841).
 listFilesRecursive :: FilePath -> IO [FilePath]
 listFilesRecursive root = do
     exists <- SD.doesDirectoryExist root
@@ -704,7 +705,7 @@ listFilesRecursive root = do
     go dir = do
       entries <- SD.listDirectory dir
       fmap concat $ CM.forM entries $ \e ->
-        if "." `L.isPrefixOf` e
+        if "." `L.isPrefixOf` e || e == "__pycache__"
           then return []
           else do
             let p = dir FP.</> e

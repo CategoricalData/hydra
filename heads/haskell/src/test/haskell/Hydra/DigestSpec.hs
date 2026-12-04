@@ -36,6 +36,7 @@ import Hydra.Core.Packaging (Module(..), ModuleName(..), ModuleDependency(..), D
 import Hydra.PackageRouting (buildRoutingMap)
 import Hydra.Core.Model (Term(..), Application(..), Name(..))
 
+import qualified Control.Monad as CM
 import qualified Data.List as L
 import qualified Data.Map as M
 import qualified Data.Set as S
@@ -322,6 +323,18 @@ spec = do
   -- same pass. These tests exercise 'ensurePerPackageDigests' directly (the
   -- actual buggy function), not just 'finalizePerPackageDigests' in
   -- isolation, so the trigger condition is encoded precisely.
+  H.describe "listFilesRecursive skips dot-entries and Python bytecode caches (#841)" $ do
+    H.it "lists generated files but not .dot entries or __pycache__ contents" $ do
+      tmpRoot <- (</> "hydra-841-spec-walk") <$> SD.getTemporaryDirectory
+      SD.removePathForcibly tmpRoot
+      let files = ["hydra/lib/lists.py", "hydra/lib/__pycache__/lists.cpython-312.pyc", ".hidden/x.py", "hydra/.x"]
+      CM.forM_ files $ \f -> do
+        SD.createDirectoryIfMissing True (takeDirectory (tmpRoot </> f))
+        writeFile (tmpRoot </> f) f
+      listed <- Digest.listFilesRecursive tmpRoot
+      SD.removePathForcibly tmpRoot
+      listed `H.shouldBe` [tmpRoot </> "hydra/lib/lists.py"]
+
   H.describe "ensurePerPackageDigests + finalizePerPackageDigests (#606)" $ do
     H.it "ensurePerPackageDigests alone drops selfHash/depHash on a native-package content change (pre-#606-fix behavior)" $ do
       tmpRoot <- (</> "hydra-606-spec-bare") <$> SD.getTemporaryDirectory
