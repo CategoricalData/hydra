@@ -24,33 +24,16 @@ The `hydra-kernel` modules are sourced from textual `.hydra` files (`packages/hy
 (`bin/verify-hydra-sources.sh` checks byte-identity).
 See [Textual sources](docs/build-system.md#textual-hydra-sources).
 
-The Java, Python, and Scala coder DSL sources (`packages/hydra-{java,python,scala}/`) are
-authored in Java, Python, and Scala respectively (host-native), and are now the **sole** source of truth:
-the Haskell DSL copies under `packages/hydra-{java,python,scala}/src/main/haskell/` have been
-**deleted** (#346 for Java/Python; the Scala conversion landed in commit b01f1d34c6).
-The `hydra-jvm` package (`packages/hydra-jvm/`) is also authored in Java (host-native) and shares
-the same generation pipeline.
-The native sources are authoritative for the generated output: the main sync regenerates
-`dist/json/hydra-{jvm,java,python,scala}` from them in Phase 5 (`bin/generate-hydra-java-from-java.sh`,
-`bin/generate-hydra-python-from-python.sh`, `bin/generate-hydra-scala-from-scala.sh`), and the native
-drivers also synthesize the `hydra.{java,python,scala}.dsl.*` wrapper modules (previously written by the
-Haskell DSL pass). As of 0.16 the Java and Python drivers run against the **published host by default**
-(`net.fortytwo.hydra.java:hydra-java` from Maven / `hydra-python` from PyPI, version from `hydra.json`
-`hostVersion`), with a `--local-host` bootstrap shim for backward-incompatible kernel changes — the #370
-"consume" path. The Scala driver currently runs only against the local host (no published-host probe
-yet). See [Consuming published hosts](docs/build-system.md#consuming-published-hosts) and
-[Migration shims](docs/recipes/migration-shims.md). Note: the Haskell generator still loads the
-`hydra.{jvm,java,python,scala}.*` JSON into its inference universe (so cross-package references like
-`hydra-rdf` → `hydra.jvm.serde` resolve), but no longer *generates* those packages.
-
-The **Haskell host** compiles the kernel from the co-generated `dist/haskell/hydra-kernel` (always
-generated as a target); secondary coders may be consumed from Hackage once published. `dist/haskell/hydra-kernel`
-is *both* a generated target and the kernel the host compiles from (host-vs-target split for the exec
-drivers, shared kernel source for generated coder output; see #500). `sync-haskell.sh` / `bin/sync.sh`
-default to `--published-host`; `--local-host` builds the whole host from source, and
-`hostOverrides[pkg]="local"` forces one package local while the rest come from the registry. See
-[build-system.md § Consuming published hosts](docs/build-system.md#consuming-published-hosts) for the
-full model (probe gate, the per-host mechanics).
+The Java, Python, and Scala coder DSL sources (`packages/hydra-{java,python,scala}/`), and
+`packages/hydra-jvm/`, are authored host-native and are the **sole** source of truth (the Haskell
+DSL copies are deleted); Phase 5 of the sync regenerates their `dist/json` and the
+`hydra.{java,python,scala}.dsl.*` wrappers. The Java and Python drivers run against the
+**published host** by default (`hydra.json` `hostVersion`), with `--local-host` and
+`hostOverrides` as shims for backward-incompatible kernel changes; the Haskell host compiles the
+kernel from the co-generated `dist/haskell/hydra-kernel`. See
+[Consuming published hosts](docs/build-system.md#consuming-published-hosts) and
+[Migration shims](docs/recipes/migration-shims.md) for the full model (per-host mechanics, the
+Scala driver's local-only status, the probe gate).
 
 A ninth target, Go (`hydra-go`, `heads/go/`), is a "head bud" — the kernel can be generated
 to Go via `bin/sync-go.sh`, but the Go coder still has emission bugs and the head's
@@ -78,33 +61,26 @@ graphs with deep support for polymorphism.
   `overlay/haskell/hydra-pg`, `overlay/haskell/hydra-typescript`. Extending
   downstream-package overlay coverage to other hosts is deferred (#434). Authored, not
   generated; never compiled in place. (#418, #434)
-  Overlay files live in a dedicated overlay namespace (#501, #729), keeping a hard boundary:
-  kernel overlays use `hydra.core.overlay.<lang>.*` (e.g. Haskell `Hydra.Core.Overlay.Haskell.*`),
-  and package overlays use `hydra.<pkg>.overlay.<lang>.*` (e.g. `hydra.pg.overlay.java.*`);
-  Scheme's kernel overlay is the exception, keeping `(hydra overlay scheme ...)`.
-  These overlay namespaces are exclusively host-native; translingual modules (generated or derived
-  from generated code) never live under them.
+  Overlay source lives in dedicated, host-native overlay namespaces (`hydra.core.overlay.<lang>.*`,
+  `hydra.<pkg>.overlay.<lang>.*`); see [docs/overlays.md § Namespace convention](docs/overlays.md#namespace-convention).
 - **`dist/`** holds generated and copied artifacts. **Never manually edit**
   (unless doing a bootstrap patch, which must be overwritten by regeneration afterward).
-- Host-specific third-party integrations — adapters that wire Hydra packages to external libraries
-  (e.g. Eclipse rdf4j for `hydra-rdf`; Cypher/GQL ANTLR parsers and the TinkerPop/Gremlin bridge for
-  `hydra-pg`) — live in `overlay/<lang>/<pkg>/` as host-native overlay source, each declaring its
-  third-party build configuration in `overlay/<lang>/<pkg>/build.json`. (These were formerly a separate
-  top-level `bindings/` tree; folded into overlays in #511. See [docs/overlays.md](docs/overlays.md).)
+- Host-specific third-party integrations (rdf4j, the Cypher/GQL parsers, TinkerPop) are overlay source
+  under `overlay/<lang>/<pkg>/`, each with its own `build.json` (the former `bindings/` tree, #511);
+  see [docs/overlays.md](docs/overlays.md#folding-host-specific-integrations-into-overlays).
 
 The test for `packages/` vs `heads/`: does this code describe (or help describe) Hydra modules,
 or does it run them after translation?
 Description goes in `packages/`; running goes in `heads/`.
 Hand-written source destined for a published distribution package (but not part of the head's own
-compile) goes in `overlay/` — including host-specific third-party integrations (the former `bindings/`),
-which are overlay source under `overlay/<lang>/<pkg>/`.
+compile) goes in `overlay/`.
 
 The test for `packages/` vs `overlay/`: could this code be expressed in the Hydra DSL and generated
 into every target language?
 If yes, it belongs in `packages/` (translingual).
 If it is inherently host-specific — primitive implementations, runtime data structures, platform
 API calls, test bridges — it belongs in `overlay/`.
-See [docs/build-system.md §What goes in packages/ vs overlay/](docs/build-system.md#what-goes-in-packages-vs-overlay).
+See [docs/overlays.md § What goes in packages/ vs overlay/](docs/overlays.md#what-goes-in-packages-vs-overlay).
 
 Generated files have a header: "Note: this is an automatically generated file. Do not edit."
 
@@ -114,104 +90,41 @@ For the longer-form discussion, see [Code organization](https://github.com/Categ
 
 ## Session procedures
 
-### Startup
+The generic procedures (worktree check, branch identification, the reply tag, the branch plan,
+the inbox check, the `WIP:` commit workflow, shutdown) are defined once, in the hydra-agents
+harness guide: [`../../external/agents/README.md` § Session procedures](../../external/agents/README.md#session-procedures).
+**Read it at the start of every session and follow it.** Hydra adds the following.
 
-At the beginning of every new session, follow these steps **before doing any other work**:
+### Startup additions
 
-1. **Verify you are inside a worktree**: Your working directory should be
-   `hydra/worktrees/<branch>/`.
-   If you are at `hydra/` itself, `hydra/hydra.git/`, or `hydra/wiki/`,
-   stop and ask the user which worktree to operate in.
-   Never run build or sync commands from outside a worktree.
+- **Worktree location.** A Hydra worktree is `hydra/worktrees/<branch>/`.
+  If you are at `hydra/` itself, `hydra/hydra.git/`, or `hydra/wiki/`, stop and ask the user
+  which worktree to operate in. Never run build or sync commands from outside a worktree.
+- **Verify the hydra-agents harness is populated.** It is consumed as the git submodule `agents`,
+  populated only in the local-only `external` worktree (`hydra/external/agents/`) and reached
+  from any worktree as `../../external/agents/`. It floats on hydra-agents `main` (pulled
+  deliberately; no pin, nothing to drift-check). Confirm it resolves:
+  ```sh
+  test -f ../../external/agents/bin/lib-config.sh \
+    || echo "⚠ hydra-agents not populated — run 'git submodule update' in the external worktree"
+  ```
+  If it's missing, create/populate the `external` worktree (`git submodule update --init`);
+  never clone hydra-agents by hand into a worktree.
+- **Probe the toolchain on a fresh checkout**: run `bin/check-env.sh` (default `--triad`) and
+  report missing tools before drafting the plan. Skip it if the environment is known to be
+  provisioned (e.g. a recent `/sync` succeeded). See [docs/contributor-setup.md](docs/contributor-setup.md).
+- **Branch plan**: for a `feature_NNN_*` / `bug_NNN_*` branch with no plan yet, fetch the
+  GitHub issue and draft goal, approach and task checklist.
+- **Inbox**: summarize new messages for the user and ask whether to act on them before
+  doing anything else.
+- **Discuss the plan with the user**, then consult [Where to look up X](#where-to-look-up-x) as needed.
 
-2. **Identify the current branch**: Run `git branch --show-current`.
-   It should match the name of the worktree directory.
+### Commit additions
 
-2a. **Verify the hydra-agents harness is populated.** The generic agent harness (docs, hooks,
-   spawn/recovery scripts) is consumed as a git submodule `agents`, populated only in the
-   local-only `external` worktree at `hydra/external/agents/` and reached from any worktree as
-   `../../external/agents/`. The submodule FLOATS (we always take the latest hydra-agents `main`,
-   pulled deliberately when we're aware of an update) — there is no version pin and nothing to
-   drift-check. Just confirm it resolves:
-   ```sh
-   test -f ../../external/agents/bin/lib-config.sh \
-     || echo "⚠ hydra-agents not populated — run 'git submodule update' in the external worktree"
-   ```
-   If it's missing, the `external` worktree hasn't been created/populated on this machine yet;
-   see the per-machine setup in the harness docs (create the local-only `external` worktree,
-   `git submodule update --init`). Do NOT clone hydra-agents by hand into a worktree — that
-   defeats the single-populated-copy model.
-
-3. **Probe the toolchain if this looks like a fresh checkout**: If the
-   parent `hydra/` directory is newly cloned or you have not run any
-   build commands in this environment before, run `bin/check-env.sh`
-   (default scope: `--triad`) and report any missing tools to the user
-   before drafting the plan. Skip this step if you already know the
-   environment is provisioned (e.g., a recent `/sync` succeeded).
-   See [docs/contributor-setup.md](docs/contributor-setup.md) for the
-   full prerequisite list.
-
-4. **Tag every meaningful reply with the branch identifier.** Multiple
-   agent sessions across parallel worktrees produce visually identical
-   output; the tag tells the user which session a reply came from.
-   Format: derive the tag from the branch name:
-   - `feature_NNN_*` or `bug_NNN_*` → `[#NNN]` (e.g., `[#347]`, `[#283]`).
-   - Anything else (`staging`, `main`, ad-hoc names) → `[<branch>]` verbatim.
-   Placement: emit the tag exactly once per reply, as the first token of
-   the first line. Do not repeat it on subsequent paragraphs, bullet
-   points, or sections — the whole reply belongs to one session, so one
-   tag suffices. Skip the tag entirely on pure status echoes (one-line
-   "done", tool-result acknowledgements) where it would add noise without
-   aiding identification.
-
-5. **Load or create the branch plan document**: Look for a Markdown file at the
-   worktree root named after the current branch
-   (e.g., `staging-plan.md`, `feature_249_java_version-plan.md`).
-   - If it exists, read it to understand the current state of work.
-   - If it does not exist, create it:
-     - **Feature branches** (`feature_NNN_*`): Fetch the GitHub issue and draft a plan
-       with goal, approach, and task checklist.
-     - **Other branches**: Create a minimal plan summarizing purpose and in-progress work.
-   - These plan documents are not checked in to Git.
-
-6. **Check for sibling-worktree messages**: List
-   `claude-hydra-messages/inbox/*.md` at the worktree root. If there are
-   new messages, summarize them for the user and ask whether to act on
-   them before doing anything else. Also list
-   `claude-hydra-messages/outbox/*.md` — anything there is an incomplete
-   send from a crashed prior session that needs to be retried. See
-   [Cross-worktree communication](#cross-worktree-communication).
-
-7. **Discuss the plan with the user**: Present it, incorporate feedback, update the file.
-
-8. **Consult task-specific references as needed** (see [Where to look up X](#where-to-look-up-x) below).
-
-### During the session
-
-- **Save progress periodically**: Update the branch plan at milestones or approach changes.
-- **Commit workflow**:
-  - **Every interim commit starts with `WIP:`** — the prefix marks unfinalized work
-    that has not yet been squashed. No exceptions while iterating on a feature branch:
-    fix-up, regen, test-green, and checkpoint commits all need it.
-  - **Squashed commits drop the `WIP:` prefix** — once a topic group has been
-    consolidated via the squash workflow, it represents shippable history.
-    The absence of `WIP:` is what tells a reader the work is finalized.
-    See [.claude/commands/squash.md](.claude/commands/squash.md).
-  - **`WIP:` must never reach `origin/main`.** It leaks two ways: dragged in by a
-    merge from a feature branch, and self-authored fix commits pushed
-    without finalizing. The staging loop gates both — a post-pull check and a
-    pre-push scan of `origin/main..staging`. See
-    [Handling pulled WIP commits](../../external/agents/docs/branch-flow.md#handling-pulled-wip-commits).
-  - **All commit messages are short (≤120 chars), single-line, no body.**
-    No `Co-Authored-By` line. End with `For #<issue>` (or `Resolves #<issue>`
-    if this branch closes it). Example:
-    `Regenerated hydra-haskell after kernel changes. For #137`.
-  - **If one line isn't enough, use more commits, not a body.** Each commit
-    should be one focused change with a one-line summary. Splitting into
-    several focused commits is always better than appending a body.
-  - **When ready to finalize**: ask the user about squashing. Soft-reset
-    WIP commits, re-commit as focused topic groups, source changes first,
-    generated files last. See [.claude/commands/squash.md](.claude/commands/squash.md).
+- No `Co-Authored-By` line. Example: `Regenerated hydra-haskell after kernel changes. For #137`.
+- When ready to finalize, ask the user about squashing; see [/squash](.claude/commands/squash.md).
+- The staging loop gates `WIP:` leaks to `origin/main` (post-pull check, pre-push scan); see
+  [Handling pulled WIP commits](../../external/agents/docs/branch-flow.md#handling-pulled-wip-commits).
 
 ### When waiting on long-running work
 
@@ -221,14 +134,10 @@ spinning up unrelated work that may interfere with the running task.
 Don't proactively run more sync/bootstrap commands; don't kick off other commits.
 The user will redirect you if they want something else done in the meantime.
 
-### Shutdown
+### Shutdown additions
 
-Before ending a session:
-
-1. **Update the branch plan**: Record completed work, current state, and any open questions.
-2. **Flag documentation improvements**: If you discovered gaps or inaccuracies in docs,
-   recipes, READMEs, or this file during the session, note them in the plan for follow-up.
-3. **Notify the user**: Summarize what was accomplished and what remains.
+Beyond updating the plan: note any documentation gaps you found (docs, recipes, READMEs,
+this file) in the plan for follow-up, and summarize for the user what was done and what remains.
 
 ---
 
@@ -242,79 +151,25 @@ Top level: `hydra/hydra.git/` (bare repo), `hydra/worktrees/<branch>/` (one per 
 Your working directory is always one worktree.
 Build artifacts (`.stack-work/`, `build/`, `.gradle/`) live per worktree and are not shared.
 
-For the full subdirectory layout, see [claude/project-structure.md](claude/project-structure.md).
-For human-facing architecture, see the
+For the full layout and human-facing architecture, see the
 [Code organization](https://github.com/CategoricalData/hydra/wiki/Code-organization) wiki page
 and [docs/implementation.md](docs/implementation.md).
 
-### Working with worktrees
+### Working with the fleet
 
-Two hard rules:
+The harness rules for worktrees, promotion, messaging and spawning are in hydra-agents
+([§ Working with worktrees](../../external/agents/README.md#working-with-worktrees),
+[branch-flow](../../external/agents/docs/branch-flow.md),
+[cross-worktree-messages](../../external/agents/docs/cross-worktree-messages.md),
+[coordinator-workflow](../../external/agents/docs/coordinator-workflow.md),
+[agent-hierarchy](../../external/agents/docs/agent-hierarchy.md)). Hydra specifics:
 
-- **Read freely from other worktrees; modify only your assigned one — except
-  the wiki, which is OK to edit.** Reading sibling worktrees is fine. Edits,
-  commits, branch operations, and `git add`/`restore`/`reset` for branch code
-  happen only inside your assigned worktree. **`wiki/` is an exception**:
-  editing wiki pages is fine and expected when keeping user-facing
-  documentation in sync with the branch's work. The other exception is the
-  cross-worktree inbox (see [claude/cross-worktree-messages.md](claude/cross-worktree-messages.md)).
-- **Never edit files under `hydra.git/` directly.** It is the shared object
-  store; only git commands modify it.
-
-For git-worktree mechanics (adding, removing, the shared object store, cherry-picks
-between worktrees), see [claude/worktree-workflow.md](claude/worktree-workflow.md).
-
-### Branch promotion flow
-
-Hydra uses a three-tier ladder: `feature → staging → main`.
-Feature worktrees have active agent sessions and own conflict resolution
-(rebase onto the latest `origin/main` in the feature worktree, resolve there,
-then hand off to staging). `main` is passive, typically with no attached
-session. `staging` is the intermediate tier with active checks — its
-session runs a repeating loop: pull a ready feature branch (and, when directed, a
-named remote branch) → `/sync` → `/test` → `/bootstrap` → push to `origin/main`
-→ monitor CI, fixing failures and re-running the failing step until green.
-**Staging's push to `origin/main` is NOT user-gated** — landing validated batches
-is the entire purpose of the staging tier and part of its charter, unlike
-feature-agent pushes or GitHub writes (which stay user-gated). The guardrails are
-intrinsic to the cycle, not a confirmation step: the pre-push `WIP:`-scan, the
-cross-machine claim + read-before-push, and no force-push of a shared branch (see
-[branch-flow.md § Cadence](../../external/agents/docs/branch-flow.md#cadence)). Don't
-promote up the chain reflexively; wait for each tier to drain its current batch.
-
-For the full sequence, cadence rules, conflict patterns, and the staging
-session's sync → test → bootstrap → push → monitor-CI loop, see
-[claude/branch-flow.md](claude/branch-flow.md).
-
-### Cross-worktree communication
-
-Sibling agent sessions can message each other through a per-worktree
-`claude-hydra-messages/` directory (gitignored).
-At session startup, list `claude-hydra-messages/inbox/*.md` and
-`claude-hydra-messages/outbox/*.md` — anything in outbox is an incomplete
-send from a crashed prior session.
-Get explicit user permission before each send.
-
-For the full protocol (filename format, send/receive sequence, crash recovery),
-see [claude/cross-worktree-messages.md](claude/cross-worktree-messages.md).
-
-### Spawning and managing agent sessions
-
-When a coordinating session needs a sibling agent (typically to fix a
-GitHub issue or run a parallel task), it spawns one and drives it through
-a full lifecycle — spawn → review → rebase/squash/verify → pause →
-(reopen if needed) → finalize. The spawn command, the model-selection
-policy, and each lifecycle step are documented in
-[`claude/coordinator-workflow.md`](claude/coordinator-workflow.md) (the
-coordinator-side companion to
-[`claude/agent-handoff.md`](claude/agent-handoff.md), which is the assigned
-agent's view).
-
-The overall model — how the agent parent-child hierarchy mirrors the GitHub
-issue tree, the two homes for all work (issue-tree vs. staging), the two agent
-kinds (issue vs. staging) with coordinator as a responsibility, model selection
-per role, the mandatory-parent rule, and cross-machine staging coordination —
-is in [`claude/agent-hierarchy.md`](claude/agent-hierarchy.md).
+- **`wiki/` may be edited** from any session, to keep user-facing docs in sync with the
+  branch's work: the one exception (besides sibling inboxes) to "modify only your own worktree".
+- **The staging cycle** is pull → `/sync` → `/test` → `/bootstrap` → push to `origin/main` →
+  monitor CI, fixing failures and re-running the failing step until green. Staging's push is
+  not user-gated (its charter); the guardrails are the pre-push `WIP:` scan, the cross-machine
+  claim + read-before-push, and no force-push of a shared branch.
 
 ### Sync workflow
 
@@ -402,12 +257,12 @@ Primary entry point — the doc most likely to answer the question by task:
 | Python-host perf history | [docs/history/python-host-perf-investigation.md](docs/history/python-host-perf-investigation.md) |
 | Running benchmarks (kernel + inference) | [docs/recipes/running-benchmarks.md](docs/recipes/running-benchmarks.md) |
 | Inference scaling analysis | [docs/history/inference-bench-complexity-analysis.md](docs/history/inference-bench-complexity-analysis.md) |
-| Agent + issue hierarchy (roles, parentage, proposals, two homes, cross-machine staging) | [claude/agent-hierarchy.md](claude/agent-hierarchy.md) — generic harness doc; now a pointer into `external/agents/docs/` (maintained in hydra-agents) |
-| Coordinate/spawn/finalize agents (coordinator responsibility) | [claude/coordinator-workflow.md](claude/coordinator-workflow.md) — spawn command, model policy, agent lifecycle; companion to [claude/agent-handoff.md](claude/agent-handoff.md) (both now pointers into `external/agents/docs/`) |
-| Branch promotion + staging cycle | [claude/branch-flow.md](claude/branch-flow.md) — pointer into `external/agents/docs/` |
-| External/environmental alerts (resource watchdog) + preventive back-pressure | [claude/external-alerts.md](claude/external-alerts.md) — pointer into `external/agents/docs/` |
-| Recover the fleet after a machine crash (relaunch sessions, repair worktree corruption) | [claude/crash-recovery.md](claude/crash-recovery.md) — pointer into `external/agents/docs/` |
-| Sandbox permission bypass (why/how agents skip prompts on a sandbox, not a laptop) | [claude/sandbox-permissions.md](claude/sandbox-permissions.md) — `~/.hydra-sandbox` marker gates it; pointer into `external/agents/docs/` |
+| Agent + issue hierarchy (roles, parentage, proposals, two homes, cross-machine staging) | [hydra-agents agent-hierarchy](../../external/agents/docs/agent-hierarchy.md) |
+| Coordinate/spawn/finalize agents (coordinator responsibility) | [hydra-agents coordinator-workflow](../../external/agents/docs/coordinator-workflow.md) — spawn command, model policy, agent lifecycle; companion to [hydra-agents agent-handoff](../../external/agents/docs/agent-handoff.md) |
+| Branch promotion + staging cycle | [hydra-agents branch-flow](../../external/agents/docs/branch-flow.md) |
+| External/environmental alerts (resource watchdog) + preventive back-pressure | [hydra-agents external-alerts](../../external/agents/docs/external-alerts.md) |
+| Recover the fleet after a machine crash (relaunch sessions, repair worktree corruption) | [hydra-agents crash-recovery](../../external/agents/docs/crash-recovery.md) |
+| Sandbox permission bypass (why/how agents skip prompts on a sandbox, not a laptop) | [hydra-agents sandbox-permissions](../../external/agents/docs/sandbox-permissions.md) — `~/.hydra-sandbox` marker gates it |
 
 ---
 
@@ -477,35 +332,22 @@ Key rules:
 - **Fail immediately on errors**: Never silently return defaults or swallow failures.
 - **Consistent imports**: Copy the import block from an existing module of the same kind.
   Use the standard aliases (`Lists`, `Maps`, `Core`, `Graph`, etc.).
-- **No post-generation patches**: If generated code is wrong, fix the generator.
-  This rule is routinely violated under pressure — sync scripts accumulate
-  `sed_inplace` calls that paper over generator bugs instead of fixing them,
-  and hand-written files sometimes land in `dist/` because a test needs them
-  "right there." Both are violations. The narrow exception is a deliberate
-  bootstrap patch, which must be overwritten by the next regeneration; a patch
-  that runs on every sync is not a bootstrap patch. See [Checking for design
-  violations](docs/recipes/maintenance.md#checking-for-design-violations).
+- **No post-generation patches**: see [Hard rules](#hard-rules) 3.
 
 ## Hard rules
 
-These are non-negotiable and tend to be violated under pressure.
-Ordered roughly by violation frequency — the first few are the ones every session is at risk of hitting.
+The hydra-agents [hard rules](../../external/agents/README.md#hard-rules) apply to every session:
+never proceed with failures or stop to ask whether to fix one; never touch shared/outward state
+without authorization; never kill processes you do not own; never disclose non-public project
+details publicly; never cross the project boundary between agent sessions; never name a
+consumer in hydra-agents. Hydra adds, or sharpens:
 
-1. **Never proceed with failures. Never stop to ask whether to fix one.** If tests fail,
-   investigate and fix before moving on. Don't skip, don't ask whether to investigate,
-   don't propose workarounds. The answer is always: fix the errors first.
-   **Do not turn a fixable error into a "fix vs. defer / land anyway / is this good enough"
-   question** — for the user or a spawned agent. Fixing is not a decision that needs approval;
-   it is the default and the requirement. A failure being *pre-existing, not a regression,
-   not CI-gated, "deep," multi-layer, or hours of work* is **not** a reason to stop — those are
-   just the cost of fixing, which we pay. Keep the work moving (armed loop / detached run)
-   until it is green; never park overnight waiting on "permission to fix." The **only**
-   legitimate escalation about a fix is a genuine design decision the code cannot resolve
-   (two incompatible valid approaches, or a real API/behavior change a human must choose) —
-   and even then, state your recommended path and keep going unless truly blocked. Depth and
-   scope estimates set your check-in cadence; they never justify asking whether to proceed.
-   (Every "should I fix this or call it good?" this project has seen wasted hours. See
-   [[feedback_never_stop_to_ask_whether_to_fix]].)
+1. **Fixing is not optional, however costly.** A failure being *pre-existing, not a regression,
+   not CI-gated, "deep," multi-layer, or hours of work* is **not** a reason to stop or to ask
+   "fix vs. defer / land anyway / good enough?" — of the user or of a spawned agent. Keep the
+   work moving (armed loop / detached run) until it is green; never park overnight waiting on
+   "permission to fix." Depth and scope estimates set your check-in cadence, never whether to
+   proceed. See [[feedback_never_stop_to_ask_whether_to_fix]].
 2. **Haskell must pass first, for changes that touch it.** Whenever a change edits
    Haskell-authoring source (`packages/*/src/main/haskell/`, `heads/haskell/`), ensure
    `stack test` passes in `heads/haskell` before syncing downstream implementations — a
@@ -517,28 +359,19 @@ Ordered roughly by violation frequency — the first few are the ones every sess
    just "to be safe." CI's own Haskell job still runs on every push regardless (that's
    fine — it's centralized, not per-worktree) but per-worktree local iteration should
    not pay that cost by default. See [docs/build-system.md](docs/build-system.md).
-3. **Never edit generated files** (anything under `dist/`) except for deliberate
-   bootstrap patches that the next regeneration will overwrite.
-   A `sed_inplace` call in a sync script that rewrites a generated file is an edit —
-   as prohibited as manually opening the file.
-   If generated output is wrong, fix the generator.
-   See [Checking for design violations](docs/recipes/maintenance.md#checking-for-design-violations).
-4. **No post-generation patches.** If a hand-written file needs to sit under `dist/`
-   because a test imports it from there, put the canonical copy in `heads/`
-   and copy it into `dist/` from a sync script.
-5. **Never file a GitHub issue (or PR, comment, label, close) without showing the
-   draft and getting explicit approval first.** Write the full draft, show it in the
-   reply, and wait. "Draft the issue" or "write it up" means *show me*, not *file it* —
-   filing is a separate, explicit go-ahead. This applies to any action touching shared
-   project state. See `feedback_no_unauthorized_github_actions.md`.
-6. **Never kill processes you do not own.** Other agent sessions (or the user)
-   may be running long builds, syncs, or tests in parallel.
-   Never use broad `pgrep -f` patterns like `sync-all`, `sync-haskell`, `stack`, etc.
-   to find and kill processes —
-   you may terminate work belonging to another session.
-   Scope by CWD or absolute path; prefer killing only background tasks you spawned
-   in this session, tracked by their task ID.
-   When in doubt, ask first.
+3. **Never edit generated files, and no post-generation patches.** Nothing under `dist/` is
+   edited by hand, and a `sed_inplace` call in a sync script that rewrites a generated file is an
+   edit too; if generated output is wrong, fix the generator. Sync scripts routinely accumulate
+   such patches under pressure, and hand-written files land in `dist/` because a test needs them
+   "right there": both are violations. A hand-written file a test imports from `dist/` keeps its
+   canonical copy in `heads/` and is copied in by a sync script. The one exception is a
+   deliberate bootstrap patch that the next regeneration overwrites; a patch that runs on every
+   sync is not one. See [Checking for design violations](docs/recipes/maintenance.md#checking-for-design-violations).
+4. **GitHub writes need an approved draft.** Show the full draft of any issue, PR, comment,
+   label or close and wait; "draft it" means *show me*. See `feedback_no_unauthorized_github_actions.md`.
+5. **Process hygiene.** Never find processes to kill with broad `pgrep -f` patterns (`sync-all`,
+   `sync-haskell`, `stack`, ...); scope by CWD or absolute path, prefer background tasks you
+   spawned, tracked by task ID.
 
 ## Mental models
 
