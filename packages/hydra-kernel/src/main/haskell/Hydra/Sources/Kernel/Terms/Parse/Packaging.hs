@@ -322,8 +322,8 @@ primitiveDocLines = define "primitiveDocLines" $
 -- | Attach '@param'/'@return' descriptions (per 'primitiveDocLines') onto an already-parsed
 -- 'TermSignature''s parameters/result, by NAME for parameters (matching 'Parameter.name') and
 -- unconditionally for the single result (#837 card 87). A parameter or the result with no
--- matching doc line keeps its existing (none) description -- this function is purely additive,
--- never clearing an existing description.
+-- matching doc line keeps its existing description (none, or one given inline as '@{description = ...}', #857) --
+-- this function is purely additive, never clearing an existing description.
 attachPrimitiveSignatureDocs :: TypedTermDefinition ((M.Map Name String, Maybe String) -> TermSignature -> TermSignature)
 attachPrimitiveSignatureDocs = define "attachPrimitiveSignatureDocs" $
   doc "Attach '@param'/'@return' descriptions onto an already-parsed TermSignature's parameters/result (#837)" $
@@ -332,14 +332,20 @@ attachPrimitiveSignatureDocs = define "attachPrimitiveSignatureDocs" $
   "returnDesc" <~ Pairs.second (var "docs") $
   "attachParam" <~ ("p" ~> Typing.parameter
       (Typing.parameterName $ var "p")
-      (Optionals.bind (Typing.parameterName $ var "p")
-        ("n" ~> Maps.lookup (var "n") (var "paramDescs" :: TypedTerm (M.Map Name String))))
+      (Optionals.match
+        (Optionals.bind (Typing.parameterName $ var "p")
+          ("n" ~> Maps.lookup (var "n") (var "paramDescs" :: TypedTerm (M.Map Name String))))
+        (Typing.parameterDescription $ var "p")
+        ("d" ~> Phantoms.just (var "d")))
       (Typing.parameterType $ var "p")
       (Typing.parameterIsLazy $ var "p")
       (Typing.parameterAnnotations $ var "p")) $
   "newParams" <~ Lists.map (var "attachParam") (Typing.termSignatureParameters $ var "sig") $
   "oldResult" <~ Typing.termSignatureResult (var "sig") $
-  "newResult" <~ Typing.result (var "returnDesc") (Typing.resultType $ var "oldResult") (Typing.resultAnnotations $ var "oldResult") $
+  "newResult" <~ Typing.result
+    (Optionals.match (var "returnDesc") (Typing.resultDescription $ var "oldResult") ("d" ~> Phantoms.just (var "d")))
+    (Typing.resultType $ var "oldResult")
+    (Typing.resultAnnotations $ var "oldResult") $
   Typing.termSignature (Typing.termSignatureTypeParameters $ var "sig") (var "newParams") (var "newResult")
 
 -- | Build an 'EntityMetadata' from a doc-comment block's already-captured lines (per

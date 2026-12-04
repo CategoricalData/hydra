@@ -34,16 +34,22 @@ term attachPrimitiveSignatureDocs =
     let returnDesc := second docs in
     let attachParam := λp. Parameter{
           name = Parameter[name] p,
-          description = optionals.bind
-              (Parameter[name] p)
-              (λn. maps.lookup n paramDescs),
+          description = optionals.match
+              (optionals.bind
+                (Parameter[name] p)
+                (λn. maps.lookup n paramDescs))
+              (Parameter[description] p)
+              (λd. given(d)),
           type = Parameter[type] p,
           isLazy = Parameter[isLazy] p,
           annotations = Parameter[annotations] p} in
     let newParams := lists.map attachParam (TermSignature[parameters] sig) in
     let oldResult := TermSignature[result] sig in
     let newResult := Result{
-      description = returnDesc,
+      description = optionals.match
+          returnDesc
+          (Result[description] oldResult)
+          (λd. given(d)),
       type = Result[type] oldResult,
       annotations = Result[annotations] oldResult} in
     TermSignature{

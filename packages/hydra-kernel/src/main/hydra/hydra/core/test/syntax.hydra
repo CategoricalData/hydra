@@ -5,7 +5,7 @@ import hydra.core.lib.eithers as eithers
 import hydra.core.lib.lists as lists
 import hydra.core.lib.literals
 import hydra.core.lib.maps as maps
-import hydra.core.lib.optionals
+import hydra.core.lib.optionals as optionals
 import hydra.core.lib.sets as sets
 import hydra.core.lib.strings as strings
 import hydra.core.model
@@ -40,6 +40,7 @@ term allTests =
       multiLineDocCommentGroup,
       nominalSugarGroup,
       operatorSugarGroup,
+      parameterAnnotationGroup,
       parseModulesGroup,
       primitiveProvisionGroup,
       primitiveSignatureSyntaxGroup,
@@ -3662,6 +3663,342 @@ term operatorSugarGroup =
         tags = [],
         provisions = []}]}
 
+## Inline '@{...}' annotations on signature parameters and results (#857)
+term parameterAnnotationGroup =
+  TestGroup{
+    name = "parameter and result annotations",
+    description = none,
+    subgroups = [],
+    cases = [
+      TestCaseWithMetadata{
+        name = "a parameter's and the result's annotations print after their types",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. model.termSignature
+                  TermSignature{
+                    typeParameters = [],
+                    parameters = [
+                      Parameter{
+                        name = given(Name{"x"}),
+                        description = given("the input"),
+                        type = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                        isLazy = false,
+                        annotations = given(maps.fromList [(Name{"tag"}, Term{literal = Literal{string = "x"}})])}],
+                    result = Result{
+                      description = given("the output"),
+                      type = Type{
+                        literal = LiteralType{
+                          `string`}},
+                      annotations = none}},
+            expected = λ_. "int32 @{description = \"the input\", tag = \"x\"} → string @{description = \"the output\"}"}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "a parameter's and the result's annotations round-trip",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λsig2. model.termSignature sig2)
+                  (parseTermSignature
+                    (model.termSignature
+                      TermSignature{
+                        typeParameters = [],
+                        parameters = [
+                          Parameter{
+                            name = given(Name{"x"}),
+                            description = given("the input"),
+                            type = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                            isLazy = false,
+                            annotations = given(maps.fromList [(Name{"tag"}, Term{literal = Literal{string = "x"}})])}],
+                        result = Result{
+                          description = given("the output"),
+                          type = Type{
+                            literal = LiteralType{
+                              `string`}},
+                          annotations = none}})),
+            expected = λ_. model.termSignature
+                  TermSignature{
+                    typeParameters = [],
+                    parameters = [
+                      Parameter{
+                        name = given(Name{"x"}),
+                        description = given("the input"),
+                        type = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                        isLazy = false,
+                        annotations = given(maps.fromList [(Name{"tag"}, Term{literal = Literal{string = "x"}})])}],
+                    result = Result{
+                      description = given("the output"),
+                      type = Type{
+                        literal = LiteralType{
+                          `string`}},
+                      annotations = none}}}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "an annotated parameter type prints in parentheses",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. model.termSignature
+                  TermSignature{
+                    typeParameters = [],
+                    parameters = [
+                      Parameter{
+                        name = given(Name{"x"}),
+                        description = none,
+                        type = Type{
+                          annotated = AnnotatedType{
+                            body = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                            annotation = Term{
+                              map = maps.fromList
+                                  [(Term{variable = Name{"tag"}}, Term{literal = Literal{string = "x"}})]}}},
+                        isLazy = false,
+                        annotations = none}],
+                    result = Result{
+                      description = none,
+                      type = Type{
+                        literal = LiteralType{
+                          `string`}},
+                      annotations = none}},
+            expected = λ_. "(int32@{tag = \"x\"}) → string"}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "an annotated parameter type round-trips as the type's annotation",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λsig2. model.termSignature sig2)
+                  (parseTermSignature
+                    (model.termSignature
+                      TermSignature{
+                        typeParameters = [],
+                        parameters = [
+                          Parameter{
+                            name = given(Name{"x"}),
+                            description = none,
+                            type = Type{
+                              annotated = AnnotatedType{
+                                body = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                annotation = Term{
+                                  map = maps.fromList
+                                      [(Term{variable = Name{"tag"}}, Term{literal = Literal{string = "x"}})]}}},
+                            isLazy = false,
+                            annotations = none}],
+                        result = Result{
+                          description = none,
+                          type = Type{
+                            literal = LiteralType{
+                              `string`}},
+                          annotations = none}})),
+            expected = λ_. model.termSignature
+                  TermSignature{
+                    typeParameters = [],
+                    parameters = [
+                      Parameter{
+                        name = given(Name{"x"}),
+                        description = none,
+                        type = Type{
+                          annotated = AnnotatedType{
+                            body = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                            annotation = Term{
+                              map = maps.fromList
+                                  [(Term{variable = Name{"tag"}}, Term{literal = Literal{string = "x"}})]}}},
+                        isLazy = false,
+                        annotations = none}],
+                    result = Result{
+                      description = none,
+                      type = Type{
+                        literal = LiteralType{
+                          `string`}},
+                      annotations = none}}}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "a trailing annotation after a type argument annotates the parameter",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λsig. model.termSignature sig)
+                  (parseTermSignature
+                    "list int32 @{tag = \"x\"} -> string"),
+            expected = λ_. model.termSignature
+                  TermSignature{
+                    typeParameters = [],
+                    parameters = [
+                      Parameter{
+                        name = given(Name{"x"}),
+                        description = none,
+                        type = Type{list = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                        isLazy = false,
+                        annotations = given(maps.fromList [(Name{"tag"}, Term{literal = Literal{string = "x"}})])}],
+                    result = Result{
+                      description = none,
+                      type = Type{
+                        literal = LiteralType{
+                          `string`}},
+                      annotations = none}}}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "a parenthesized trailing annotation annotates the type",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λsig. model.termSignature sig)
+                  (parseTermSignature
+                    "(list int32 @{tag = \"x\"}) -> string"),
+            expected = λ_. model.termSignature
+                  TermSignature{
+                    typeParameters = [],
+                    parameters = [
+                      Parameter{
+                        name = given(Name{"x"}),
+                        description = none,
+                        type = Type{
+                          list = Type{
+                            annotated = AnnotatedType{
+                              body = Type{
+                                literal = LiteralType{
+                                  integer = IntegerType{
+                                    `int32`}}},
+                              annotation = Term{
+                                map = maps.fromList
+                                    [(Term{variable = Name{"tag"}}, Term{literal = Literal{string = "x"}})]}}}},
+                        isLazy = false,
+                        annotations = none}],
+                    result = Result{
+                      description = none,
+                      type = Type{
+                        literal = LiteralType{
+                          `string`}},
+                      annotations = none}}}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "an annotation followed by another type argument annotates that argument",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λsig. model.termSignature sig)
+                  (parseTermSignature
+                    "map int32 @{tag = \"x\"} string -> string"),
+            expected = λ_. model.termSignature
+                  TermSignature{
+                    typeParameters = [],
+                    parameters = [
+                      Parameter{
+                        name = given(Name{"x"}),
+                        description = none,
+                        type = Type{
+                          map = MapType{
+                            keys = Type{
+                              annotated = AnnotatedType{
+                                body = Type{
+                                  literal = LiteralType{
+                                    integer = IntegerType{
+                                      `int32`}}},
+                                annotation = Term{
+                                  map = maps.fromList
+                                      [(Term{variable = Name{"tag"}}, Term{literal = Literal{string = "x"}})]}}},
+                            values = Type{literal = LiteralType{`string`}}}},
+                        isLazy = false,
+                        annotations = none}],
+                    result = Result{
+                      description = none,
+                      type = Type{
+                        literal = LiteralType{
+                          `string`}},
+                      annotations = none}}}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "a trailing annotation on the result annotates the result",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λsig. model.termSignature sig)
+                  (parseTermSignature
+                    "int32 -> string @{tag = \"y\"}"),
+            expected = λ_. model.termSignature
+                  TermSignature{
+                    typeParameters = [],
+                    parameters = [
+                      Parameter{
+                        name = given(Name{"x"}),
+                        description = none,
+                        type = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                        isLazy = false,
+                        annotations = none}],
+                    result = Result{
+                      description = none,
+                      type = Type{
+                        literal = LiteralType{
+                          `string`}},
+                      annotations = given(maps.fromList
+                          [(Name{"tag"}, Term{literal = Literal{string = "y"}})])}}}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "the description key is lifted into the parameter's description field",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λsig.
+                    let mp := lists.head
+                        (TermSignature[parameters] sig)
+                    in strings.concat
+                      [
+                        optionals.withDefault "none" (optionals.bind mp (λp. Parameter[description] p)),
+                        ", ",
+                        optionals.match (optionals.bind mp (λp. Parameter[annotations] p)) "no other annotations" (λm. "other annotations")])
+                  (parseTermSignature
+                    "int32 @{description = \"d\"} -> string"),
+            expected = λ_. "d, no other annotations"}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "a parameter annotation which is not a map is rejected",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. "rejected")
+                  (λsig. "accepted")
+                  (parseTermSignature
+                    "int32 @foo -> string"),
+            expected = λ_. "rejected"}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "a primitive's parameter and result annotations round-trip",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λm. moduleDefinition m)
+                  (parseModule
+                    "module test.pann\n\nprimitive f (x: int32 @{tag = \"x\"}) : string @{tag = \"y\"}"),
+            expected = λ_. "module test.pann\n\nimport hydra.core.model as model\nimport hydra.core.packaging as packaging\nimport hydra.core.typing as typing\n\nprimitive f (x: int32 @{tag = \"x\"}) : string @{tag = \"y\"}"}},
+        description = none,
+        tags = [],
+        provisions = []}]}
+
 ## 'parseModules': the downstream '.hydra'-sources two-pass entry point (#842)
 term parseModulesGroup =
   TestGroup{
@@ -3933,17 +4270,17 @@ term primitiveProvisionGroup =
                   (λe. e)
                   (λm.
                     let defs := Module[definitions] m in
-                    let metas := givens
+                    let metas := optionals.givens
                         (lists.map
                           (λd. case Definition d {
                               primitive pd = PrimitiveDefinition[metadata] pd})
                           defs) in
-                    match
+                    optionals.match
                       (lists.head metas)
                       ""
                       (λem.
                         let provs := EntityMetadata[provisions] em
-                        in match
+                        in optionals.match
                           (lists.head provs)
                           ""
                           (λp. Name[] (Provision[name] p))))
@@ -4217,7 +4554,7 @@ term sourceSpanGroup =
           universal = UniversalTestCase{
             actual = λ_. eithers.either
                   (λe. e)
-                  (λt. match
+                  (λt. optionals.match
                       (spanAtPath SubtermPath{[]} t)
                       "none"
                       (λsp. strings.concat
@@ -4233,7 +4570,7 @@ term sourceSpanGroup =
           universal = UniversalTestCase{
             actual = λ_. eithers.either
                   (λe. e)
-                  (λt. match
+                  (λt. optionals.match
                       (spanAtPath SubtermPath{[]} t)
                       "none"
                       (λsp. strings.concat
@@ -4249,7 +4586,7 @@ term sourceSpanGroup =
           universal = UniversalTestCase{
             actual = λ_. eithers.either
                   (λe. e)
-                  (λt. match
+                  (λt. optionals.match
                       (spanAtPath SubtermPath{[]} t)
                       "none"
                       (λsp. strings.concat
@@ -4265,7 +4602,7 @@ term sourceSpanGroup =
           universal = UniversalTestCase{
             actual = λ_. eithers.either
                   (λe. e)
-                  (λt. match
+                  (λt. optionals.match
                       (spanAtPath SubtermPath{[]} t)
                       "none"
                       (λsp. strings.concat
@@ -4281,7 +4618,7 @@ term sourceSpanGroup =
           universal = UniversalTestCase{
             actual = λ_. eithers.either
                   (λe. e)
-                  (λt. match
+                  (λt. optionals.match
                       (spanAtPath SubtermPath{[]} t)
                       "none"
                       (λsp. strings.concat
@@ -4297,7 +4634,7 @@ term sourceSpanGroup =
           universal = UniversalTestCase{
             actual = λ_. eithers.either
                   (λe. e)
-                  (λt. match
+                  (λt. optionals.match
                       (spanAtPath SubtermPath{[]} t)
                       "none"
                       (λsp. strings.concat
@@ -4313,7 +4650,7 @@ term sourceSpanGroup =
           universal = UniversalTestCase{
             actual = λ_. eithers.either
                   (λe. e)
-                  (λt. match
+                  (λt. optionals.match
                       (spanAtPath
                         SubtermPath{[SubtermStep{applicationFunction}]}
                         t)
@@ -4331,7 +4668,7 @@ term sourceSpanGroup =
           universal = UniversalTestCase{
             actual = λ_. eithers.either
                   (λe. e)
-                  (λt. match
+                  (λt. optionals.match
                       (spanAtPath
                         SubtermPath{[SubtermStep{applicationArgument}]}
                         t)
@@ -4349,7 +4686,7 @@ term sourceSpanGroup =
           universal = UniversalTestCase{
             actual = λ_. eithers.either
                   (λe. e)
-                  (λt. match
+                  (λt. optionals.match
                       (spanAtPath
                         SubtermPath{[SubtermStep{applicationFunction}, SubtermStep{applicationArgument}]}
                         t)
@@ -4367,7 +4704,7 @@ term sourceSpanGroup =
           universal = UniversalTestCase{
             actual = λ_. eithers.either
                   (λe. e)
-                  (λt. match
+                  (λt. optionals.match
                       (spanAtPath
                         SubtermPath{[SubtermStep{listElement = 1:int32}]}
                         t)
@@ -4385,7 +4722,7 @@ term sourceSpanGroup =
           universal = UniversalTestCase{
             actual = λ_. eithers.either
                   (λe. e)
-                  (λt. match
+                  (λt. optionals.match
                       (spanAtPath
                         SubtermPath{[SubtermStep{lambdaBody}]}
                         t)
@@ -4403,7 +4740,7 @@ term sourceSpanGroup =
           universal = UniversalTestCase{
             actual = λ_. eithers.either
                   (λe. e)
-                  (λt. match
+                  (λt. optionals.match
                       (spanAtPath
                         SubtermPath{[SubtermStep{lambdaBody}]}
                         t)
@@ -4421,7 +4758,7 @@ term sourceSpanGroup =
           universal = UniversalTestCase{
             actual = λ_. eithers.either
                   (λe. e)
-                  (λt. match
+                  (λt. optionals.match
                       (spanAtPath SubtermPath{[]} t)
                       "none"
                       (λsp. strings.concat
@@ -4437,7 +4774,7 @@ term sourceSpanGroup =
           universal = UniversalTestCase{
             actual = λ_. eithers.either
                   (λe. e)
-                  (λt. match
+                  (λt. optionals.match
                       (spanAtPath SubtermPath{[]} t)
                       "none"
                       (λsp. strings.concat
@@ -4454,7 +4791,7 @@ term sourceSpanGroup =
           universal = UniversalTestCase{
             actual = λ_. eithers.either
                   (λe. e)
-                  (λt. match
+                  (λt. optionals.match
                       (spanAtPath
                         SubtermPath{[SubtermStep{applicationFunction}, SubtermStep{applicationArgument}]}
                         t)
@@ -4473,7 +4810,7 @@ term sourceSpanGroup =
           universal = UniversalTestCase{
             actual = λ_. eithers.either
                   (λe. e)
-                  (λt. match
+                  (λt. optionals.match
                       (spanAtPath
                         SubtermPath{[SubtermStep{applicationArgument}, SubtermStep{lambdaBody}]}
                         t)
@@ -4492,7 +4829,7 @@ term sourceSpanGroup =
           universal = UniversalTestCase{
             actual = λ_. eithers.either
                   (λe. e)
-                  (λt. match
+                  (λt. optionals.match
                       (spanAtPath
                         SubtermPath{[SubtermStep{applicationFunction}, SubtermStep{applicationFunction}]}
                         t)
@@ -4572,7 +4909,7 @@ term sourceSpanGroup =
           universal = UniversalTestCase{
             actual = λ_. eithers.either
                   (λe. e)
-                  (λt. match
+                  (λt. optionals.match
                       (termSpan t)
                       "none"
                       (λsp. strings.concat
@@ -5996,7 +6333,7 @@ term typeSourceSpanGroup =
           universal = UniversalTestCase{
             actual = λ_. eithers.either
                   (λe. e)
-                  (λt. match
+                  (λt. optionals.match
                       (spanAtTypePath SubtypePath{[]} t)
                       "none"
                       (λsp. strings.concat
@@ -6012,7 +6349,7 @@ term typeSourceSpanGroup =
           universal = UniversalTestCase{
             actual = λ_. eithers.either
                   (λe. e)
-                  (λt. match
+                  (λt. optionals.match
                       (spanAtTypePath SubtypePath{[]} t)
                       "none"
                       (λsp. strings.concat
@@ -6028,7 +6365,7 @@ term typeSourceSpanGroup =
           universal = UniversalTestCase{
             actual = λ_. eithers.either
                   (λe. e)
-                  (λt. match
+                  (λt. optionals.match
                       (spanAtTypePath SubtypePath{[]} t)
                       "none"
                       (λsp. strings.concat
@@ -6044,7 +6381,7 @@ term typeSourceSpanGroup =
           universal = UniversalTestCase{
             actual = λ_. eithers.either
                   (λe. e)
-                  (λt. match
+                  (λt. optionals.match
                       (spanAtTypePath SubtypePath{[]} t)
                       "none"
                       (λsp. strings.concat
@@ -6060,7 +6397,7 @@ term typeSourceSpanGroup =
           universal = UniversalTestCase{
             actual = λ_. eithers.either
                   (λe. e)
-                  (λt. match
+                  (λt. optionals.match
                       (spanAtTypePath SubtypePath{[]} t)
                       "none"
                       (λsp. strings.concat
@@ -6076,7 +6413,7 @@ term typeSourceSpanGroup =
           universal = UniversalTestCase{
             actual = λ_. eithers.either
                   (λe. e)
-                  (λt. match
+                  (λt. optionals.match
                       (spanAtTypePath
                         SubtypePath{[SubtypeStep{functionDomain}]}
                         t)
@@ -6094,7 +6431,7 @@ term typeSourceSpanGroup =
           universal = UniversalTestCase{
             actual = λ_. eithers.either
                   (λe. e)
-                  (λt. match
+                  (λt. optionals.match
                       (spanAtTypePath
                         SubtypePath{[SubtypeStep{functionCodomain}]}
                         t)
@@ -6112,7 +6449,7 @@ term typeSourceSpanGroup =
           universal = UniversalTestCase{
             actual = λ_. eithers.either
                   (λe. e)
-                  (λt. match
+                  (λt. optionals.match
                       (spanAtTypePath
                         SubtypePath{[SubtypeStep{functionCodomain}, SubtypeStep{listElement}]}
                         t)
@@ -6130,7 +6467,7 @@ term typeSourceSpanGroup =
           universal = UniversalTestCase{
             actual = λ_. eithers.either
                   (λe. e)
-                  (λt. match
+                  (λt. optionals.match
                       (spanAtTypePath
                         SubtypePath{[SubtypeStep{functionDomain}, SubtypeStep{listElement}]}
                         t)
@@ -6148,7 +6485,7 @@ term typeSourceSpanGroup =
           universal = UniversalTestCase{
             actual = λ_. eithers.either
                   (λe. e)
-                  (λt. match
+                  (λt. optionals.match
                       (spanAtTypePath SubtypePath{[]} t)
                       "none"
                       (λsp. strings.concat
@@ -6164,7 +6501,7 @@ term typeSourceSpanGroup =
           universal = UniversalTestCase{
             actual = λ_. eithers.either
                   (λe. e)
-                  (λt. match
+                  (λt. optionals.match
                       (spanAtTypePath
                         SubtypePath{[SubtypeStep{applicationArgument}]}
                         t)
@@ -6462,7 +6799,7 @@ term unqualifiedNamesGroup =
           universal = UniversalTestCase{
             actual = λ_. eithers.either
                   (λe. e)
-                  (λmod2. match
+                  (λmod2. optionals.match
                       (lists.head (Module[definitions] mod2))
                       "no-definitions"
                       (λd. case Definition d {

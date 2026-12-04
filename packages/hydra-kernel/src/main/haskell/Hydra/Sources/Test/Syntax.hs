@@ -61,6 +61,7 @@ module_ = Module {
       Phantoms.toDefinition multiLineDocCommentGroup,
       Phantoms.toDefinition nominalSugarGroup,
       Phantoms.toDefinition operatorSugarGroup,
+      Phantoms.toDefinition parameterAnnotationGroup,
       Phantoms.toDefinition parseModulesGroup,
       Phantoms.toDefinition primitiveProvisionGroup,
       Phantoms.toDefinition primitiveSignatureSyntaxGroup,
@@ -82,7 +83,7 @@ allTests = define "allTests" $
     subgroups = [annotationRoundtripGroup, corpusRoundtripGroup, destructuringSugarGroup, doSugarGroup,
                  forallMultiBinderGroup, lambdaMultiBinderGroup, lazyParameterRoundtripGroup, mapSetLiteralGroup,
                  moduleAliasGroup, multiLineDocCommentGroup, nominalSugarGroup, operatorSugarGroup,
-                 parseModulesGroup, primitiveProvisionGroup, primitiveSignatureSyntaxGroup, sourceSpanGroup,
+                 parameterAnnotationGroup, parseModulesGroup, primitiveProvisionGroup, primitiveSignatureSyntaxGroup, sourceSpanGroup,
                  sourcePositionGroup, syntaxRevisionGroup, termDocCommentGroup, typeSourceSpanGroup,
                  unqualifiedNamesGroup]
 
@@ -1644,6 +1645,116 @@ parseModulesDocumentedUnionTest = universalCase "parseModules corrects an inject
         (Phantoms.string "module test.v\n\nimport test.u\n\nterm pick = Choice{yes}\n")])))
   (moduleFingerprint (termsOnlyModule "test.v"
     [("pick", Core.termInject (Core.injection (nm "test.u.Choice") (unitFld "yes")))]))
+
+-- | A single-entry annotation map {key = "value"}, as a parameter's or result's annotations.
+annMap :: String -> String -> TypedTerm (M.Map Name Term)
+annMap k v = Maps.fromList $ Phantoms.list [Phantoms.pair (nm k) (strT v)]
+
+-- | The same single-entry annotation, as a type annotation: '<type>@{key = "value"}'.
+annotatedT :: String -> String -> TypedTerm Type -> TypedTerm Type
+annotatedT k v t = Core.typeAnnotated $ Core.annotatedType t
+  (Core.termMap $ Maps.fromList $ Phantoms.list [Phantoms.pair (Core.termVariable $ nm k) (strT v)])
+
+-- | A monomorphic term signature with a single parameter.
+unarySig :: TypedTerm Parameter -> TypedTerm Result -> TypedTerm TermSignature
+unarySig p r = Typing.termSignature (Phantoms.list ([] :: [TypedTerm TypeParameter])) (Phantoms.list [p]) r
+
+-- | Parse a term signature and print it back, or show the parse error.
+reprintedSignature :: String -> TypedTerm String
+reprintedSignature src = Eithers.either
+  (Phantoms.lambda "e" $ Phantoms.var "e")
+  (Phantoms.lambda "sig" $ PrintCore.termSignature @@ Phantoms.var "sig")
+  (ParseCore.parseTermSignature @@ Phantoms.string src)
+
+-- | 'int32 @{description = "the input", tag = "x"} → string @{description = "the output"}': a parameter with a
+-- description and another annotation, and a result with a description.
+annotatedParameterSignature :: TypedTerm TermSignature
+annotatedParameterSignature = unarySig
+  (Typing.parameter (just $ nm "x") (just $ Phantoms.string "the input") T.int32 false (just $ annMap "tag" "x"))
+  (Typing.result (just $ Phantoms.string "the output") T.string nothing)
+
+-- | '(int32@{tag = "x"}) → string': the parameter's TYPE is annotated, not the parameter.
+annotatedParameterTypeSignature :: TypedTerm TermSignature
+annotatedParameterTypeSignature = unarySig
+  (strictParam "x" (annotatedT "tag" "x" T.int32))
+  (Typing.result nothing T.string nothing)
+
+-- | Inline annotations on parameters and results (#857): a trailing '@{...}' after a parameter's or the result's type
+-- annotates the parameter or result, with its 'description' key lifted into the description field. An annotation the
+-- type continues past, or one inside parentheses, still annotates the type.
+parameterAnnotationGroup :: TypedTermDefinition TestGroup
+parameterAnnotationGroup = define "parameterAnnotationGroup" $
+  doc "Inline '@{...}' annotations on signature parameters and results (#857)" $
+  Testing.testGroup (string "parameter and result annotations") nothing (list ([] :: [TypedTerm TestGroup])) (list [
+    signaturePrintTest "a parameter's and the result's annotations print after their types"
+      annotatedParameterSignature
+      "int32 @{description = \"the input\", tag = \"x\"} \8594 string @{description = \"the output\"}",
+
+    signatureRoundtripTest "a parameter's and the result's annotations round-trip" annotatedParameterSignature,
+
+    signaturePrintTest "an annotated parameter type prints in parentheses"
+      annotatedParameterTypeSignature
+      "(int32@{tag = \"x\"}) \8594 string",
+
+    signatureRoundtripTest "an annotated parameter type round-trips as the type's annotation"
+      annotatedParameterTypeSignature,
+
+    universalCase "a trailing annotation after a type argument annotates the parameter"
+      (reprintedSignature "list int32 @{tag = \"x\"} -> string")
+      (PrintCore.termSignature @@ unarySig
+        (Typing.parameter (just $ nm "x") nothing (T.list T.int32) false (just $ annMap "tag" "x"))
+        (Typing.result nothing T.string nothing)),
+
+    universalCase "a parenthesized trailing annotation annotates the type"
+      (reprintedSignature "(list int32 @{tag = \"x\"}) -> string")
+      (PrintCore.termSignature @@ unarySig
+        (strictParam "x" (T.list $ annotatedT "tag" "x" T.int32))
+        (Typing.result nothing T.string nothing)),
+
+    universalCase "an annotation followed by another type argument annotates that argument"
+      (reprintedSignature "map int32 @{tag = \"x\"} string -> string")
+      (PrintCore.termSignature @@ unarySig
+        (strictParam "x" (T.map (annotatedT "tag" "x" T.int32) T.string))
+        (Typing.result nothing T.string nothing)),
+
+    universalCase "a trailing annotation on the result annotates the result"
+      (reprintedSignature "int32 -> string @{tag = \"y\"}")
+      (PrintCore.termSignature @@ unarySig
+        (strictParam "x" T.int32)
+        (Typing.result nothing T.string (just $ annMap "tag" "y"))),
+
+    universalCase "the description key is lifted into the parameter's description field"
+      (Eithers.either
+        (Phantoms.lambda "e" $ Phantoms.var "e")
+        (Phantoms.lambda "sig" $
+          "mp" <~ Lists.head (Typing.termSignatureParameters $ Phantoms.var "sig") $
+          Strings.concat $ Phantoms.list [
+            Optionals.withDefault (Phantoms.string "none") (Optionals.bind (Phantoms.var "mp")
+              (Phantoms.lambda "p" $ Typing.parameterDescription $ Phantoms.var "p")),
+            Phantoms.string ", ",
+            Optionals.match (Optionals.bind (Phantoms.var "mp") (Phantoms.lambda "p" $ Typing.parameterAnnotations $ Phantoms.var "p"))
+              (Phantoms.string "no other annotations")
+              (Phantoms.lambda "m" $ Phantoms.string "other annotations")])
+        (ParseCore.parseTermSignature @@ Phantoms.string "int32 @{description = \"d\"} -> string"))
+      (Phantoms.string "d, no other annotations"),
+
+    universalCase "a parameter annotation which is not a map is rejected"
+      (Eithers.either
+        (Phantoms.lambda "e" $ Phantoms.string "rejected")
+        (Phantoms.lambda "sig" $ Phantoms.string "accepted")
+        (ParseCore.parseTermSignature @@ Phantoms.string "int32 @foo -> string"))
+      (Phantoms.string "rejected"),
+
+    universalCase "a primitive's parameter and result annotations round-trip"
+      (textRoundtripText "module test.pann\n\nprimitive f (x: int32 @{tag = \"x\"}) : string @{tag = \"y\"}")
+      (Phantoms.string (L.intercalate "\n" [
+        "module test.pann",
+        "",
+        "import hydra.core.model as model",
+        "import hydra.core.packaging as packaging",
+        "import hydra.core.typing as typing",
+        "",
+        "primitive f (x: int32 @{tag = \"x\"}) : string @{tag = \"y\"}"]))])
 
 parseModulesGroup :: TypedTermDefinition TestGroup
 parseModulesGroup = define "parseModulesGroup" $

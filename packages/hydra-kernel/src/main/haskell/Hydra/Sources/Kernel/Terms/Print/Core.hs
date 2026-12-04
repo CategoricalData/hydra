@@ -123,6 +123,7 @@ module_ = Module {
      toDefinition printStringLit,
      toDefinition projection,
      toDefinition (set_ :: TypedTermDefinition ((Int -> String) -> S.Set Int -> String)),
+     toDefinition signatureAnnotations,
      toDefinition sugarField,
      toDefinition sugarFieldExprAliased,
      toDefinition sugarFields,
@@ -1580,6 +1581,33 @@ typeSchemeAliased = define "typeSchemeAliased" $
           string ") ⇒ "]),
       var "bodyStr"])
 
+-- | Parenthesize a printed parameter or result type that contains an annotation, so that a trailing '@{...}' reads
+-- back as the type's annotation rather than the parameter's (#857; see hydra.core.parse.core.boundedPostfixType).
+-- Parenthesizing every type with an '@' in its printed form is conservative: an '@' can only come from an annotation
+-- or a backtick-escaped name, and extra parentheses read back as the same type.
+parenthesizeIfAnnotated :: TypedTerm String -> TypedTerm String
+parenthesizeIfAnnotated s = Logic.ifElse (Lists.member (int32 64) (Strings.toList s))    -- '@'
+  (Strings.concat $ list [string "(", s, string ")"])
+  s
+
+-- | Show a parameter's or result's description and annotations as a trailing ' @{key = value, ...}' (#857), or as
+-- nothing when there are none. The description, if given, is shown under the 'description' key.
+signatureAnnotations :: TypedTermDefinition (M.Map ModuleName String -> Maybe String -> Maybe (M.Map Name Term) -> String)
+signatureAnnotations = define "signatureAnnotations" $
+  doc "Show a parameter's or result's description and annotations as a trailing ' @{key = value, ...}', or nothing when there are none" $
+  "aliases" ~> "mdesc" ~> "manns" ~>
+  "entries" <~ Lists.concat2
+    (Optionals.toList (Optionals.map
+      ("d" ~> pair (Core.name (string "description")) (Core.termLiteral (Core.literalString (var "d"))))
+      (var "mdesc")))
+    (Maps.toList (Optionals.withDefault (Maps.empty :: TypedTerm (M.Map Name Term)) (var "manns"))) $
+  Logic.ifElse (Lists.isEmpty (var "entries"))
+    (string "")
+    (Strings.concat2 (string " @") (termAtPrec @@ var "aliases" @@ int32 precPostfix @@
+      Core.termMap (Maps.fromList (Lists.map
+        ("e" ~> pair (Core.termVariable (Pairs.first (var "e" :: TypedTerm (Name, Term)))) (Pairs.second (var "e")))
+        (var "entries")))))
+
 -- | Show a primitive's signature as a string: a NAMED, parenthesized parameter list followed by
 -- ': resultType' -- '(name1: type1, name2: type2, ...) : resultType' -- rather than termSignature's
 -- bare arrow chain (#837 card 87); or, when some parameter is unnamed, the curried form (#857 D3). Parameter/result DESCRIPTIONS are not printed here; the caller
@@ -1603,18 +1631,25 @@ primitiveSignatureAliased = define "primitiveSignatureAliased" $
       var "constraintClassName" @@ var "c", string " ", Core.unName (var "v")]) $
     Lists.sortBy (var "constraintClassName") (Typing.typeParameterConstraints $ var "tp")) $
   "tc" <~ Lists.concat (Lists.map (var "toConstraintPairsForParam") (var "typeParams")) $
-  -- A named parameter prints as 'name: [lazy] type' and an unnamed one as '[lazy] type'.
+  -- A named parameter prints as 'name: [lazy] type' and an unnamed one as '[lazy] type', followed by any annotations
+  -- (#857). A named parameter's description is printed as an '@param' doc line, not inline; an unnamed one's, which
+  -- has no doc line to go to, is printed inline.
   "paramStr" <~ ("p" ~>
-    "tyStr" <~ typeAtPrec @@ var "aliases" @@ int32 precApp @@ (Typing.parameterType $ var "p") $
+    "tyStr" <~ parenthesizeIfAnnotated (typeAtPrec @@ var "aliases" @@ int32 precApp @@ (Typing.parameterType $ var "p")) $
     "lazyStr" <~ Logic.ifElse (Typing.parameterIsLazy $ var "p")
       (string "lazy ")
       (string "") $
     Optionals.match (Typing.parameterName $ var "p")
-      (Strings.concat2 (var "lazyStr") (var "tyStr"))
-      ("n" ~> Strings.concat $ list [Core.unName (var "n"), string ": ", var "lazyStr", var "tyStr"])) $
+      (Strings.concat $ list [var "lazyStr", var "tyStr",
+        signatureAnnotations @@ var "aliases" @@ (Typing.parameterDescription $ var "p") @@ (Typing.parameterAnnotations $ var "p")])
+      ("n" ~> Strings.concat $ list [Core.unName (var "n"), string ": ", var "lazyStr", var "tyStr",
+        signatureAnnotations @@ var "aliases" @@ Phantoms.nothing @@ (Typing.parameterAnnotations $ var "p")])) $
   "paramStrs" <~ Lists.map (var "paramStr") (var "params") $
   "allNamed" <~ Lists.isEmpty (Lists.filter ("p" ~> Optionals.isNone (Typing.parameterName $ var "p")) (var "params")) $
-  "resultStr" <~ typeAtPrec @@ var "aliases" @@ int32 precApp @@ (Typing.resultType $ var "result") $
+  -- The result's description is printed as an '@return' doc line; only its other annotations are printed inline.
+  "resultStr" <~ Strings.concat2
+    (parenthesizeIfAnnotated (typeAtPrec @@ var "aliases" @@ int32 precApp @@ (Typing.resultType $ var "result")))
+    (signatureAnnotations @@ var "aliases" @@ Phantoms.nothing @@ (Typing.resultAnnotations $ var "result")) $
   "headerStr" <~ Logic.ifElse (Lists.isEmpty $ var "varNames")
     (string "")
     (Strings.concat $ list [
@@ -1675,13 +1710,17 @@ termSignatureAliased = define "termSignatureAliased" $
       var "constraintClassName" @@ var "c", string " ", Core.unName (var "v")]) $
     Lists.sortBy (var "constraintClassName") (Typing.typeParameterConstraints $ var "tp")) $
   "tc" <~ Lists.concat (Lists.map (var "toConstraintPairsForParam") (var "typeParams")) $
+  -- A parameter or the result prints its description and annotations inline, after its type (#857).
   "paramStr" <~ ("p" ~>
-    "tyStr" <~ typeAtPrec @@ var "aliases" @@ int32 precApp @@ (Typing.parameterType $ var "p") $
-    Logic.ifElse (Typing.parameterIsLazy $ var "p")
-      (Strings.concat2 (string "lazy ") (var "tyStr"))
-      (var "tyStr")) $
+    "tyStr" <~ parenthesizeIfAnnotated (typeAtPrec @@ var "aliases" @@ int32 precApp @@ (Typing.parameterType $ var "p")) $
+    Strings.concat $ list [
+      Logic.ifElse (Typing.parameterIsLazy $ var "p") (string "lazy ") (string ""),
+      var "tyStr",
+      signatureAnnotations @@ var "aliases" @@ (Typing.parameterDescription $ var "p") @@ (Typing.parameterAnnotations $ var "p")]) $
   "paramStrs" <~ Lists.map (var "paramStr") (var "params") $
-  "resultStr" <~ typeAtPrec @@ var "aliases" @@ int32 precApp @@ (Typing.resultType $ var "result") $
+  "resultStr" <~ Strings.concat2
+    (parenthesizeIfAnnotated (typeAtPrec @@ var "aliases" @@ int32 precApp @@ (Typing.resultType $ var "result")))
+    (signatureAnnotations @@ var "aliases" @@ (Typing.resultDescription $ var "result") @@ (Typing.resultAnnotations $ var "result")) $
   "bodyStr" <~ Strings.join (string " → ") (Lists.concat2 (var "paramStrs") (list [var "resultStr"])) $
   -- Omit the '∀.' header entirely when there are no type variables (and therefore no
   -- constraints, which are always attached to a quantified variable) -- a monomorphic

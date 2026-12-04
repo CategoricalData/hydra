@@ -95,6 +95,8 @@ module_ = Module {
      toDefinition bareNameSegmentChar,
      toDefinition binderName,
      toDefinition binding,
+     toDefinition boundedPostfixType,
+     toDefinition boundedTypeFunction,
      toDefinition braceConstruct,
      toDefinition braceContent,
      toDefinition bracketEliminate,
@@ -113,6 +115,7 @@ module_ = Module {
      toDefinition escapeHexDigitValue,
      toDefinition escapedChar,
      toDefinition floatSuffix,
+     toDefinition followedBy,
      toDefinition injectTerm,
      toDefinition integerSuffix,
      toDefinition lambdaTerm,
@@ -127,6 +130,7 @@ module_ = Module {
      toDefinition optionalTerm,
      toDefinition orLevel,
      toDefinition pairPattern,
+     toDefinition parameterPosition,
      toDefinition parseTerm,
      toDefinition parseTermSignature,
      toDefinition parseTermWithSpans,
@@ -154,9 +158,11 @@ module_ = Module {
      toDefinition termSignatureArrowChain,
      toDefinition topTerm,
      toDefinition topType,
+     toDefinition trailingAnnotations,
      toDefinition type_,
      toDefinition typeApplicationSuffix,
      toDefinition typeAtom,
+     toDefinition typeAtomWith,
      toDefinition typeFunctionLevel,
      toDefinition typeKeyword,
      toDefinition typeScheme,
@@ -1644,6 +1650,16 @@ angleType =
 typeAtom :: TypedTermDefinition (Parser Type)
 typeAtom = define "typeAtom" $
   doc "Parse a tightest-level type: any construct other than application, annotation, or function" $
+  typeAtomWith @@ (P.lazy @@ (constant $ asTerm postfixType))
+
+-- | Parse a tightest-level type, reading the juxtaposed arguments of a type constructor keyword ('list T',
+-- 'map K V', 'wrap T') with the given parser. 'typeAtom' passes 'postfixType'; a parameter position passes
+-- 'boundedPostfixType', so that an annotation at the very end of a parameter's type is left for the parameter
+-- (#857).
+typeAtomWith :: TypedTermDefinition (Parser Type -> Parser Type)
+typeAtomWith = define "typeAtomWith" $
+  doc "Parse a tightest-level type, reading the juxtaposed arguments of a type constructor keyword with the given parser" $
+  "arg" ~>
   P.map @@ ("spanned" ~> Positions.annotateTypeSpan @@ (Pairs.second $ var "spanned") @@ (Pairs.first $ var "spanned")) @@
    (P.spanned @@ (P.choice @@ list [
     P.map @@ ("lt" ~> Core.typeLiteral (var "lt")) @@ (asTerm literalTypeLit),
@@ -1656,7 +1672,7 @@ typeAtom = define "typeAtom" $
   where
     -- #857: each type constructor keyword takes its arguments either in angle brackets (the old form,
     -- 'list<T>', 'map<K, V>') or by juxtaposition at postfix level ('list T', 'map K V').
-    typeArg = P.lazy @@ (constant $ asTerm postfixType)
+    typeArg = var "arg"
     unaryT kw build = P.bind @@ (typeKeyword @@ string kw) @@ (constant $
       P.map @@ ("t" ~> build (var "t")) @@ (P.alt @@ angleType @@ typeArg))
     effectT = unaryT "effect" Core.typeEffect
@@ -1719,27 +1735,76 @@ postfixType :: TypedTermDefinition (Parser Type)
 postfixType = define "postfixType" $
   doc "Parse an atomic type followed by zero or more trailing '@annotation' suffixes" $
   P.bind @@ (asTerm typeAtom) @@ ("t0" ~>
-    P.map @@ ("anns" ~> Lists.foldl (asTerm applyAnn) (var "t0") (var "anns")) @@
+    P.map @@ ("anns" ~> Lists.foldl applyTypeAnnotation (var "t0") (var "anns")) @@
       (P.many @@ (P.spanned @@ (asTerm annotSuffix))))
-  where
-    -- An annotated type spans from the start of the annotated type to the end of the annotation.
-    applyAnn = "t" ~> "ps" ~>
-      "annotated" <~ Core.typeAnnotated (Core.annotatedType (var "t") (Pairs.first $ var "ps")) $
-      Optionals.match (Positions.typeSpan @@ var "t") (var "annotated") ("ts" ~>
-        Positions.annotateTypeSpan
-          @@ (Parsing.sourceSpan (Parsing.sourceSpanStart $ var "ts") (Parsing.sourceSpanEnd $ Pairs.second $ var "ps"))
-          @@ var "annotated")
+
+-- | Annotate a parsed type with a spanned '@' suffix. An annotated type spans from the start of the annotated
+-- type to the end of the annotation.
+applyTypeAnnotation :: TypedTerm (Type -> (Term, SourceSpan) -> Type)
+applyTypeAnnotation = "t" ~> "ps" ~>
+  "annotated" <~ Core.typeAnnotated (Core.annotatedType (var "t") (Pairs.first $ var "ps")) $
+  Optionals.match (Positions.typeSpan @@ var "t") (var "annotated") ("ts" ~>
+    Positions.annotateTypeSpan
+      @@ (Parsing.sourceSpan (Parsing.sourceSpanStart $ var "ts") (Parsing.sourceSpanEnd $ Pairs.second $ var "ps"))
+      @@ var "annotated")
+
+-- | Like 'postfixType', for a parameter or result position in a signature (#857): an '@' suffix belongs to the
+-- type only when the type continues after it, as decided by the given lookahead. Otherwise the suffix is left
+-- unconsumed, so that a trailing '@{...}' annotates the parameter (or result) rather than its type. Juxtaposed
+-- arguments of a type constructor keyword are read the same way, so that 'list int32 @{...}' at the end of a
+-- parameter annotates the parameter, as it would if the annotation followed 'list<int32>'.
+boundedPostfixType :: TypedTermDefinition (Parser () -> Parser Type)
+boundedPostfixType = define "boundedPostfixType" $
+  doc "Parse an atomic type followed by '@annotation' suffixes, each taken only when the given lookahead succeeds after it" $
+  "cont" ~>
+  P.bind @@ (typeAtomWith @@ (P.lazy @@ (constant $ boundedPostfixType @@ var "cont"))) @@ ("t0" ~>
+    P.map @@ ("anns" ~> Lists.foldl applyTypeAnnotation (var "t0") (var "anns")) @@
+      (P.many @@ (P.spanned @@ (P.try @@ (P.bind @@ (asTerm annotSuffix) @@ ("ann" ~>
+        P.map @@ (constant $ var "ann") @@ var "cont"))))))
+
+-- | Succeed, consuming nothing, iff the given parser succeeds at the current input (a positive lookahead).
+followedBy :: TypedTermDefinition (Parser a -> Parser ())
+followedBy = define "followedBy" $
+  doc "Succeed, consuming nothing, iff the given parser succeeds at the current input" $
+  "p" ~>
+  Parsing.parser ("input" ~> match _ParseResult (unwrap _Parser @@ var "p" @@ var "input") Nothing [
+    _ParseResult_success>>: constant $ Parsing.parseResultSuccess (Parsing.parseSuccess unit (var "input")),
+    _ParseResult_failure>>: "e" ~>
+      Parsing.parseResultFailure (Parsing.parseError (Parsing.parseErrorMessage $ var "e") (var "input"))])
+
+-- | The lookahead after an '@' suffix in an application-level parameter position: the type continues when
+-- another annotation or a further type argument follows.
+applicationContinuation :: TypedTerm (Parser ())
+applicationContinuation = P.alt
+  @@ (followedBy @@ (P.char @@ int32 64))    -- '@'
+  @@ (followedBy @@ asTerm typeAtom)
+
+-- | The lookahead after an '@' suffix in a function-level parameter or result position: as for an
+-- application-level position, or a function arrow follows.
+functionContinuation :: TypedTerm (Parser ())
+functionContinuation = P.alt
+  @@ applicationContinuation
+  @@ (followedBy @@ (symbolOrAscii 8594 "->"))    -- '→' or '->'
 
 -- | Parse the application level for types (syntax.md #3 precedence 2): one postfix-level type,
 -- then greedily more, left-folding into nested ApplicationType.
 typeApplicationLevel :: TypedTerm (Parser Type)
 typeApplicationLevel =
   P.bind @@ (asTerm postfixType) @@ ("t0" ~>
-    P.map @@ ("rest" ~> Lists.foldl (asTerm applyLeft) (var "t0") (var "rest")) @@
+    P.map @@ ("rest" ~> Lists.foldl applyTypeApplication (var "t0") (var "rest")) @@
       (P.many @@ (asTerm postfixType)))
-  where
-    applyLeft = "f" ~> "a" ~>
-      Positions.annotateTypeApplicationSpan @@ var "f" @@ var "a" @@ Core.typeApplication (Core.applicationType (var "f") (var "a"))
+
+-- | 'typeApplicationLevel' for a parameter or result position, with 'boundedPostfixType' and the given lookahead.
+boundedTypeApplicationLevel :: TypedTerm (Parser ()) -> TypedTerm (Parser Type)
+boundedTypeApplicationLevel cont =
+  P.bind @@ (boundedPostfixType @@ cont) @@ ("t0" ~>
+    P.map @@ ("rest" ~> Lists.foldl applyTypeApplication (var "t0") (var "rest")) @@
+      (P.many @@ (boundedPostfixType @@ cont)))
+
+-- | Apply one parsed type to another, spanning both.
+applyTypeApplication :: TypedTerm (Type -> Type -> Type)
+applyTypeApplication = "f" ~> "a" ~>
+  Positions.annotateTypeApplicationSpan @@ var "f" @@ var "a" @@ Core.typeApplication (Core.applicationType (var "f") (var "a"))
 
 -- | Parse the function-arrow level for types (syntax.md #3 precedence 3): one application-level
 -- type, then if '→' follows, recurse for the right side and build FunctionType -- right-
@@ -1755,9 +1820,24 @@ typeFunctionLevel = define "typeFunction" $
             P.map @@ ("cod" ~> mkFunctionType @@ var "dom" @@ var "cod") @@
               (P.lazy @@ (constant $ asTerm typeFunctionLevel))))
       @@ (P.pure @@ var "dom"))
-  where
-    mkFunctionType = "d" ~> "c" ~>
-      Positions.annotateTypeApplicationSpan @@ var "d" @@ var "c" @@ Core.typeFunction (Core.functionType (var "d") (var "c"))
+
+-- | 'typeFunctionLevel' for a parameter or result position: the application levels on both sides of each arrow use
+-- 'boundedPostfixType' with the given lookahead (#857).
+boundedTypeFunction :: TypedTermDefinition (Parser () -> Parser Type)
+boundedTypeFunction = define "boundedTypeFunction" $
+  doc "Parse a function type in a parameter or result position, leaving a final '@' suffix for the parameter or result" $
+  "cont" ~>
+  P.bind @@ boundedTypeApplicationLevel (var "cont") @@ ("dom" ~>
+    P.alt
+      @@ (P.bind @@ (symbolOrAscii 8594 "->") @@ (constant $    -- '→' or '->'
+            P.map @@ ("cod" ~> mkFunctionType @@ var "dom" @@ var "cod") @@
+              (P.lazy @@ (constant $ boundedTypeFunction @@ var "cont"))))
+      @@ (P.pure @@ var "dom"))
+
+-- | Build a function type from a parsed domain and codomain, spanning both.
+mkFunctionType :: TypedTerm (Type -> Type -> Type)
+mkFunctionType = "d" ~> "c" ~>
+  Positions.annotateTypeApplicationSpan @@ var "d" @@ var "c" @@ Core.typeFunction (Core.functionType (var "d") (var "c"))
 
 -- | Parse a type application suffix on a term: '⟨' type '⟩', or ASCII 'f.<T>'. Exposed separately from
 -- 'postfixTerm' since the application-term postfix loop needs to try this alongside '@'
@@ -1926,18 +2006,59 @@ typeScheme = define "typeScheme" $
     toConstraintsEntry = "p" ~> pair (Pairs.second (var "p"))
       (Core.typeVariableConstraints (Sets.fromList (list [Core.typeClassConstraintSimple (Pairs.first (var "p"))])))
 
--- | Parse one element of a term-signature arrow chain: an optional 'lazy' keyword (#800) followed
--- by an application-level type, yielding (isLazy, type).
-lazyTypeApplicationLevel :: TypedTerm (Parser (Bool, Type))
-lazyTypeApplicationLevel =
+-- | Parse one unnamed position of a signature: an optional 'lazy' keyword (#800), an application-level type, and an
+-- optional trailing '@{...}' annotation, which annotates the parameter rather than its type (#857; see
+-- 'boundedPostfixType'). The result is an unnamed Parameter; the caller names it, or turns it into a Result.
+parameterPosition :: TypedTermDefinition (Parser Parameter)
+parameterPosition = define "parameterPosition" $
+  doc "Parse one unnamed position of a signature: ['lazy'] application-level type, then an optional trailing '@{...}' giving the parameter's description and annotations" $
   P.bind @@ (P.optional @@ (typeKeyword @@ string "lazy")) @@ ("mlazy" ~>
-    P.map @@ ("t" ~> pair (Optionals.isGiven $ var "mlazy") (var "t")) @@
-      (P.map @@ ("typ" ~> Positions.stripTypeSpans @@ var "typ") @@ (asTerm typeApplicationLevel)))
+    P.bind @@ (P.map @@ ("typ" ~> Positions.stripTypeSpans @@ var "typ") @@ boundedTypeApplicationLevel applicationContinuation) @@ ("t" ~>
+      P.map @@ ("da" ~> Typing.parameter Phantoms.nothing
+          (Pairs.first (var "da" :: TypedTerm (Maybe String, Maybe (M.Map Name Term))))
+          (var "t")
+          (Optionals.isGiven $ var "mlazy")
+          (Pairs.second (var "da"))) @@
+        (asTerm trailingAnnotations)))
+
+-- | Parse an optional trailing '@{key = value, ...}' annotation on a parameter or result (#857), as (description,
+-- other annotations). The 'description' key, whose value must be a string literal, goes to the description field;
+-- the remaining entries, if any, are the annotations. No annotation gives (none, none).
+trailingAnnotations :: TypedTermDefinition (Parser (Maybe String, Maybe (M.Map Name Term)))
+trailingAnnotations = define "trailingAnnotations" $
+  doc "Parse an optional trailing '@{key = value, ...}' annotation on a parameter or result, splitting out its description" $
+  P.bind @@ (P.optional @@ (asTerm annotSuffix)) @@ ("mann" ~>
+    Optionals.match (var "mann")
+      (P.pure @@ pair (Phantoms.nothing :: TypedTerm (Maybe String)) (Phantoms.nothing :: TypedTerm (Maybe (M.Map Name Term))))
+      ("ann" ~> match _Term (Positions.stripSpans @@ var "ann")
+        (Just $ P.fail @@ string "a parameter or result annotation must be a map: @{key = value, ...}") [
+        _Term_map>>: "m" ~>
+          "entries" <~ Optionals.givens (Lists.map
+            ("kv" ~> match _Term (Pairs.first (var "kv" :: TypedTerm (Term, Term)))
+              (Just Phantoms.nothing) [
+              _Term_variable>>: "k" ~> Phantoms.just (pair (var "k") (Pairs.second (var "kv")))])
+            (Maps.toList (var "m" :: TypedTerm (M.Map Term Term)))) $
+          Logic.ifElse (Logic.not (Equality.equal (Lists.length (var "entries")) (Maps.size (var "m"))))
+            (P.fail @@ string "the keys of a parameter or result annotation must be names")
+            ("anns" <~ (Maps.fromList (var "entries") :: TypedTerm (M.Map Name Term)) $
+              "rest" <~ Maps.delete descriptionKey (var "anns") $
+              "others" <~ Logic.ifElse (Maps.isEmpty (var "rest")) Phantoms.nothing (Phantoms.just (var "rest")) $
+              Optionals.match (Maps.lookup descriptionKey (var "anns"))
+                (P.pure @@ pair (Phantoms.nothing :: TypedTerm (Maybe String)) (var "others"))
+                ("d" ~> match _Term (var "d")
+                  (Just $ P.fail @@ string "the description of a parameter or result must be a string literal") [
+                  _Term_literal>>: "lit" ~> match _Literal (var "lit")
+                    (Just $ P.fail @@ string "the description of a parameter or result must be a string literal") [
+                    _Literal_string>>: "s" ~> P.pure @@ pair (Phantoms.just (var "s")) (var "others")]]))]))
+  where
+    -- The annotation key lifted into a parameter's or result's description field (hydra.core.constants.keyDescription,
+    -- spelled out here rather than adding a module dependency).
+    descriptionKey = Core.name (string "description")
 
 -- | Parse the arrow chain of a term signature (syntax.md #3 precedence 3, signature variant):
--- one '[lazy] application-level type', then if '→' follows, recurse for the right side --
--- right-associative, mirroring typeFunctionLevel, but gathering (isLazy, type) parameter pairs
--- in REVERSE order alongside the final result type, instead of building a Type, since only a
+-- one 'parameterPosition', then if '→' follows, recurse for the right side --
+-- right-associative, mirroring typeFunctionLevel, but gathering the parameter positions
+-- alongside the final (result) position, instead of building a Type, since only a
 -- term signature's Parameters (not Type.function) can carry a laziness flag (#800). Mirrors the
 -- "peel" accumulator in Scoping.typeSchemeToTermSignature, but built directly during parsing
 -- (right-associative recursion naturally yields the result type first, then each domain
@@ -1948,17 +2069,17 @@ lazyTypeApplicationLevel =
 -- would embed this term's entire (self-referencing) body inline at the recursive call site --
 -- an infinite Haskell-level term graph that overflows the stack the instant anything traverses it
 -- (discovered via #800's own stack-space-overflow failure in checkUndeclaredDependencies).
-termSignatureArrowChain :: TypedTermDefinition (Parser ([(Bool, Type)], Type))
+termSignatureArrowChain :: TypedTermDefinition (Parser ([Parameter], Parameter))
 termSignatureArrowChain = define "termSignatureArrowChain" $
-  doc "Parse the arrow chain of a term signature, gathering (isLazy, type) parameter pairs alongside the final result type" $
-  P.bind @@ (asTerm lazyTypeApplicationLevel) @@ ("dom" ~>
+  doc "Parse the arrow chain of a term signature, gathering the unnamed parameter positions alongside the final (result) position" $
+  P.bind @@ (asTerm parameterPosition) @@ ("dom" ~>
     P.alt
       @@ (P.bind @@ (symbolOrAscii 8594 "->") @@ (constant $    -- '→' or '->'
             P.map @@ ("rest" ~> pair
-                (Lists.cons (var "dom") (Pairs.first (var "rest" :: TypedTerm ([(Bool, Type)], Type))))
+                (Lists.cons (var "dom") (Pairs.first (var "rest" :: TypedTerm ([Parameter], Parameter))))
                 (Pairs.second (var "rest"))) @@
               (P.lazy @@ (constant $ asTerm termSignatureArrowChain))))
-      @@ (P.pure @@ pair (list ([] :: [TypedTerm (Bool, Type)])) (Pairs.second (var "dom"))))
+      @@ (P.pure @@ pair (list ([] :: [TypedTerm Parameter])) (var "dom")))
 
 -- | Parse a term signature: '∀' [binderName (',' binderName)*] '.' [schemeConstraints '⇒']
 -- arrow chain, where each parameter position (all but the last) may carry a 'lazy' keyword
@@ -1999,21 +2120,18 @@ termSignature = define "termSignature" $
           -- each level of the right-associative recursion prepends its OWN (outer, earlier)
           -- domain onto the inner recursive result as it returns, so the leftmost-parsed
           -- domain ends up at the head of the list.
-          "fwdParams" <~ Pairs.first (var "chain" :: TypedTerm ([(Bool, Type)], Type)) $
-          "resultType" <~ Pairs.second (var "chain") $
+          "fwdParams" <~ Pairs.first (var "chain" :: TypedTerm ([Parameter], Parameter)) $
+          "res" <~ Pairs.second (var "chain") $
           -- The synthesized names stay until every published host reads unnamed parameters (#857).
-          -- TODO(#857): once 0.18.2 is published, build unnamed parameters here (Phantoms.nothing), together
+          -- TODO(#857): once 0.18.2 is published, leave the parameters unnamed here, together
           -- with Scoping.typeSchemeToTermSignature and the arg<i> exemption in checkParameterNameMismatch.
           "params" <~ Lists.zipWith
-            ("i" ~> "item" ~> Typing.parameter
-              (Phantoms.just $ Core.name $ Strings.concat2 (string "arg") (Literals.printInt32 (var "i")))
-              Phantoms.nothing
-              (Pairs.second (var "item" :: TypedTerm (Bool, Type)))
-              (Pairs.first (var "item"))
-              Phantoms.nothing)
+            ("i" ~> "p" ~> Typing.parameterWithName (var "p")
+              (Phantoms.just $ Core.name $ Strings.concat2 (string "arg") (Literals.printInt32 (var "i"))))
             (Math.range (int32 0) (Lists.length $ var "fwdParams"))
             (var "fwdParams") $
-          "result" <~ Typing.result Phantoms.nothing (var "resultType") Phantoms.nothing $
+          "result" <~ Typing.result (Typing.parameterDescription $ var "res") (Typing.parameterType $ var "res")
+            (Typing.parameterAnnotations $ var "res") $
           Typing.termSignature (var "typeParams") (var "params") (var "result")) @@
         (asTerm termSignatureArrowChain)
     constraintsBlock =
@@ -2035,9 +2153,10 @@ termSignature = define "termSignature" $
 -- (#837 card 87, option A) -- a NAMED, parenthesized parameter list and an explicit result type,
 -- rather than termSignature's bare arrow chain (which can only synthesize positional arg0/arg1
 -- names). The header (type variables/constraints) parsing is identical to termSignature's; only
--- the value-parameter/result grammar differs. Parameter and result descriptions are NOT parsed
--- here -- they come from the definition's '##' doc-comment '@param'/'@return' lines instead
--- (attachPrimitiveSignatureDocs in Parse/Packaging.hs fills them in afterward, by name/position).
+-- the value-parameter/result grammar differs. Parameter and result descriptions normally come from the
+-- definition's '##' doc-comment '@param'/'@return' lines (attachPrimitiveSignatureDocs in Parse/Packaging.hs
+-- fills them in afterward, by name/position). A trailing '@{...}' after a parameter's or the result's type
+-- annotates that parameter or result (#857), and may also give a description, which a doc line overrides.
 primitiveSignature :: TypedTermDefinition (Parser TermSignature)
 primitiveSignature = define "primitiveSignature" $
   doc "Parse a primitive signature: ['∀' vars '.' [constraints '⇒']] '(' [name ':' ['lazy'] type (',' ...)] ')' ':' resultType (#837), or ':' ['∀' vars '.' [constraints '⇒']] followed by an arrow chain of named '(name: type)' or unnamed parameter types ending in the result type (#857), with an optional trailing 'where' clause" $
@@ -2050,7 +2169,7 @@ primitiveSignature = define "primitiveSignature" $
     checkConstraintVars @@ (Lists.map ("tp" ~> Typing.typeParameterName (var "tp")) (Typing.termSignatureTypeParameters (var "sig0"))) @@ var "wcs" @@ (withSignatureConstraints @@ var "wcs" @@ var "sig0")))
   where
     -- The optional '∀vars. [constraints ⇒]' header, followed by the given value-parameter grammar.
-    withHeader :: TypedTerm (Parser ([Parameter], Type)) -> TypedTerm (Parser TermSignature)
+    withHeader :: TypedTerm (Parser ([Parameter], Result)) -> TypedTerm (Parser TermSignature)
     withHeader valueParams = P.alt
       @@ (P.bind @@ schemeHeaderKeyword @@ (constant $    -- '∀', or ASCII 'forall' in scheme position (#857)
             P.bind @@ (sepEndBy @@ (asTerm binderName) @@ (lexeme @@ (P.char @@ int32 44))) @@ ("vars" ~>    -- ','
@@ -2058,7 +2177,7 @@ primitiveSignature = define "primitiveSignature" $
                 P.bind @@ (P.optional @@ (P.try @@ constraintsBlock)) @@ ("mcs" ~>
                   sigFromVarsAndConstraints valueParams @@ var "vars" @@ var "mcs")))))
       @@ (sigFromVarsAndConstraints valueParams @@ (list ([] :: [TypedTerm Name])) @@ Phantoms.nothing)
-    sigFromVarsAndConstraints :: TypedTerm (Parser ([Parameter], Type))
+    sigFromVarsAndConstraints :: TypedTerm (Parser ([Parameter], Result))
       -> TypedTerm ([Name] -> Maybe [(Name, Name)] -> Parser TermSignature)
     sigFromVarsAndConstraints valueParams = "vars" ~> "mcs" ~>
       "typeParams" <~ Lists.map
@@ -2068,59 +2187,61 @@ primitiveSignature = define "primitiveSignature" $
               (Maps.fromList (Lists.map (asTerm toTypeParamConstraintsEntry) (Optionals.withDefault (list ([] :: [TypedTerm (Name, Name)])) (var "mcs")))))))
         (var "vars") $
       P.map @@ ("pr" ~>
-          Typing.termSignature (var "typeParams") (Pairs.first (var "pr" :: TypedTerm ([Parameter], Type)))
-            (Typing.result Phantoms.nothing (Pairs.second (var "pr")) Phantoms.nothing)) @@
+          Typing.termSignature (var "typeParams") (Pairs.first (var "pr" :: TypedTerm ([Parameter], Result)))
+            (Pairs.second (var "pr"))) @@
         valueParams
     -- The #837 form: '(' [name ':' [lazy] type (',' ...)] ')' ':' resultType. Still accepted (#857).
-    parenthesizedParams :: TypedTerm (Parser ([Parameter], Type))
+    parenthesizedParams :: TypedTerm (Parser ([Parameter], Result))
     parenthesizedParams =
       P.bind @@ (termKeyword @@ string "(") @@ (constant $
-        P.bind @@ (sepEndBy @@ (asTerm namedParameter) @@ (termKeyword @@ string ",")) @@ ("params" ~>
+        P.bind @@ (sepEndBy @@ namedParameter @@ (termKeyword @@ string ",")) @@ ("params" ~>
           P.bind @@ (termKeyword @@ string ")") @@ (constant $
             P.bind @@ (termKeyword @@ string ":") @@ (constant $
-              P.map @@ ("resultType" ~> pair (var "params") (var "resultType")) @@
-                (P.map @@ ("typ" ~> Positions.stripTypeSpans @@ var "typ") @@ (asTerm topType))))))
+              P.bind @@ (P.map @@ ("typ" ~> Positions.stripTypeSpans @@ var "typ") @@ (boundedTypeFunction @@ functionContinuation)) @@ ("rt" ~>
+                P.map @@ ("da" ~> pair (var "params")
+                    (Typing.result (Pairs.first (var "da" :: TypedTerm (Maybe String, Maybe (M.Map Name Term))))
+                      (var "rt") (Pairs.second (var "da")))) @@
+                  (asTerm trailingAnnotations))))))
     -- The curried form (#857 D3): positions separated by arrows, each either a named '(name: [lazy] type)'
     -- or an unnamed '[lazy] type'. The last position is the result, which must be unnamed and strict.
     -- Unnamed positions give unnamed parameters, which primitive validation rejects (checkPrimitiveParameterNames).
-    curriedParams :: TypedTerm (Parser ([Parameter], Type))
+    curriedParams :: TypedTerm (Parser ([Parameter], Result))
     curriedParams =
       P.bind @@ (P.sepBy1 @@ curriedPosition @@ (symbolOrAscii 8594 "->")) @@ ("positions" ~>    -- '→' or '->'
         Optionals.match (Lists.uncons (Lists.reverse (var "positions")))
           (P.fail @@ string "empty primitive signature")
           ("uc" ~>
             "res" <~ Pairs.first (var "uc") $
-            Logic.ifElse (Logic.or (Optionals.isGiven (Pairs.first (var "res"))) (Pairs.first (Pairs.second (var "res"))))
+            Logic.ifElse (Logic.or (Optionals.isGiven (Typing.parameterName $ var "res")) (Typing.parameterIsLazy $ var "res"))
               (P.fail @@ string "the result of a primitive signature cannot be named or lazy")
               (P.pure @@ pair
-                (Lists.map
-                  ("pos" ~> Typing.parameter
-                    (Pairs.first (var "pos" :: TypedTerm (Maybe Name, (Bool, Type))))
-                    Phantoms.nothing
-                    (Pairs.second (Pairs.second (var "pos")))
-                    (Pairs.first (Pairs.second (var "pos")))
-                    Phantoms.nothing)
-                  (Lists.reverse (Pairs.second (var "uc"))))
-                (Pairs.second (Pairs.second (var "res"))))))
-    -- One position of the curried form: (optional name, (isLazy, type)).
-    curriedPosition :: TypedTerm (Parser (Maybe Name, (Bool, Type)))
+                (Lists.reverse (Pairs.second (var "uc" :: TypedTerm (Parameter, [Parameter]))))
+                (Typing.result (Typing.parameterDescription $ var "res") (Typing.parameterType $ var "res")
+                  (Typing.parameterAnnotations $ var "res")))))
+    -- One position of the curried form: a named '(name: [lazy] type [@{...}])', whose type is read at function level,
+    -- or an unnamed 'parameterPosition'.
+    curriedPosition :: TypedTerm (Parser Parameter)
     curriedPosition = P.alt
       @@ (P.try @@ (P.bind @@ (termKeyword @@ string "(") @@ (constant $
             P.bind @@ (asTerm binderName) @@ ("pname" ~>
               P.bind @@ (termKeyword @@ string ":") @@ (constant $
                 P.bind @@ (P.optional @@ (typeKeyword @@ string "lazy")) @@ ("mlazy" ~>
-                  P.bind @@ (P.map @@ ("typ" ~> Positions.stripTypeSpans @@ var "typ") @@ (asTerm topType)) @@ ("t" ~>
-                    P.bind @@ (termKeyword @@ string ")") @@ (constant $
-                      P.pure @@ pair (Phantoms.just (var "pname"))
-                        (pair (Optionals.isGiven (var "mlazy")) (var "t"))))))))))
-      @@ (P.map @@ ("lt" ~> pair (Phantoms.nothing :: TypedTerm (Maybe Name)) (var "lt")) @@ lazyTypeApplicationLevel)
-    -- A single 'name: [lazy] type' entry inside the parenthesized parameter list.
+                  P.bind @@ (P.map @@ ("typ" ~> Positions.stripTypeSpans @@ var "typ") @@ (boundedTypeFunction @@ functionContinuation)) @@ ("t" ~>
+                    P.bind @@ (asTerm trailingAnnotations) @@ ("da" ~>
+                      P.bind @@ (termKeyword @@ string ")") @@ (constant $
+                        P.pure @@ Typing.parameter (Phantoms.just (var "pname"))
+                          (Pairs.first (var "da" :: TypedTerm (Maybe String, Maybe (M.Map Name Term))))
+                          (var "t")
+                          (Optionals.isGiven (var "mlazy"))
+                          (Pairs.second (var "da")))))))))))
+      @@ (asTerm parameterPosition)
+    -- A single 'name: [lazy] type [@{...}]' entry inside the parenthesized parameter list.
+    namedParameter :: TypedTerm (Parser Parameter)
     namedParameter =
       P.bind @@ (asTerm binderName) @@ ("pname" ~>
         P.bind @@ (termKeyword @@ string ":") @@ (constant $
-          P.map @@ ("lt" ~> Typing.parameter (Phantoms.just (var "pname")) Phantoms.nothing
-              (Pairs.second (var "lt" :: TypedTerm (Bool, Type))) (Pairs.first (var "lt")) Phantoms.nothing) @@
-            (asTerm lazyTypeApplicationLevel)))
+          P.map @@ ("p" ~> Typing.parameterWithName (var "p") (Phantoms.just (var "pname"))) @@
+            (asTerm parameterPosition)))
     constraintsBlock =
       P.bind @@ (termKeyword @@ string "(") @@ (constant $
         P.bind @@ (sepEndBy1 @@ (asTerm constraint) @@ (termKeyword @@ string ",")) @@ ("cs" ~>

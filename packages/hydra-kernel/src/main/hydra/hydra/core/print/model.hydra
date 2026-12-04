@@ -10,7 +10,7 @@ import hydra.core.lib.literals
 import hydra.core.lib.logic
 import hydra.core.lib.maps as maps
 import hydra.core.lib.math
-import hydra.core.lib.optionals
+import hydra.core.lib.optionals as optionals
 import hydra.core.lib.ordering as ordering
 import hydra.core.lib.pairs
 import hydra.core.lib.sets as sets
@@ -28,7 +28,7 @@ term bindingAliased =
   λaliases, el.
     let name := printName (Binding[name] el) in
     let t := Binding[term] el in
-    let typeStr := match
+    let typeStr := optionals.match
         (Binding[typeScheme] el)
         ""
         (λts. strings.concat [":(", typeSchemeAliased aliases ts, ")"]) in
@@ -39,7 +39,7 @@ term bindingExprAliased =
   λbudget, aliases, el.
     let name := printName (Binding[name] el) in
     let t := Binding[term] el in
-    let typeStr := match
+    let typeStr := optionals.match
         (Binding[typeScheme] el)
         ""
         (λts. strings.concat [":(", typeSchemeAliased aliases ts, ")"]) in
@@ -66,7 +66,10 @@ term caseApplicationExprAliased =
             name = CaseAlternative[name] alt,
             term = CaseAlternative[handler] alt})
         (CaseStatement[cases] cs) in
-    let defaultField := match mdef [] (λd. [Field{name = Name{"_"}, term = d}]) in
+    let defaultField := optionals.match
+        mdef
+        []
+        (λd. [Field{name = Name{"_"}, term = d}]) in
     let allFields := lists.concat [caseFields, defaultField] in
     let headStr := strings.concat ["case ", tname] in
     let scrutineeExpr := termExprAtPrecBudget
@@ -97,7 +100,7 @@ term caseBranch =
       (equal (Name[] fname) "_")
       ("_", handler)
       (case Term handler {
-        lambda l = match
+        lambda l = optionals.match
             (Lambda[domain] l)
             (strings.concat [printFieldName fname, " ", printBinderName (Lambda[parameter] l)], Lambda[body] l)
             (λ_. (printFieldName fname, handler)),
@@ -112,7 +115,7 @@ term caseStatement =
     let caseFields := lists.map
         (λalt. Field{name = CaseAlternative[name] alt, term = CaseAlternative[handler] alt})
         csCases in
-    let defaultField := match mdef [] (λd. [Field{name = Name{"_"}, term = d}]) in
+    let defaultField := optionals.match mdef [] (λd. [Field{name = Name{"_"}, term = d}]) in
     let allFields := lists.concat [caseFields, defaultField] in
     strings.concat ["cases(", tname, ")", fields aliases allFields]
 
@@ -127,7 +130,7 @@ term caseStatementExprAliased =
             name = CaseAlternative[name] alt,
             term = CaseAlternative[handler] alt})
         csCases in
-    let defaultField := match mdef [] (λd. [Field{name = Name{"_"}, term = d}]) in
+    let defaultField := optionals.match mdef [] (λd. [Field{name = Name{"_"}, term = d}]) in
     let allFields := lists.concat [caseFields, defaultField] in
     let headStr := strings.concat ["cases(", tname, ")"] in
     let fieldBudget := sub (sub budget (strings.length headStr)) 2:int32 in
@@ -249,7 +252,7 @@ term fieldTypeExpr =
     let mdesc := first peeled in
     let fname := printFieldName (FieldType[name] ft) in
     let declLine := strings.concat [fname, ": ", typeAliased aliases (second peeled)] in
-    cst (match mdesc declLine (λd. strings.concat ["## ", d, "\n", declLine]))
+    cst (optionals.match mdesc declLine (λd. strings.concat ["## ", d, "\n", declLine]))
 
 ## Print a list of fields as a string, shortening nominal references via the given alias map (#803)
 term fields =
@@ -293,7 +296,9 @@ term gatherTypeLambdaBinders =
 
 ## Look up a hex digit (0-15) as a lowercase hex character.
 term hexDigit =
-  λn. withDefault "0" (lists.at n ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "a", "b", "c", "d", "e", "f"])
+  λn. optionals.withDefault
+      "0"
+      (lists.at n ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "a", "b", "c", "d", "e", "f"])
 
 ## Print an injection as a string, shortening the type name via the given import-alias map (#803)
 term injection =
@@ -444,7 +449,7 @@ term lambda =
     let binderStr := λb.
         let v := printBinderName (first b) in
         let mt := second b in
-        match mt v (λt. strings.concat [v, ":", typeAliased aliases t]) in
+        optionals.match mt v (λt. strings.concat [v, ":", typeAliased aliases t]) in
     strings.concat ["λ", strings.join ", " (lists.map binderStr binders), ". ", termAliased aliases body]
 
 ## Print a lambda as a line-layout expression, shortening nominal references in its domain/body via the given alias map (#803)
@@ -456,7 +461,7 @@ term lambdaExprAliased =
     let binderStr := λb.
         let v := printBinderName (first b) in
         let mt := second b in
-        match mt v (λt. strings.concat [v, ":", typeAliased aliases t]) in
+        optionals.match mt v (λt. strings.concat [v, ":", typeAliased aliases t]) in
     let headStr := strings.concat ["λ", strings.join ", " (lists.map binderStr binders), "."] in
     let bodyBudget := sub budget (add (strings.length headStr) 1:int32) in
     let bodyExpr := termExprAtPrecBudget bodyBudget aliases 0:int32 body in
@@ -527,7 +532,7 @@ term letExprAliased =
       associativity = Associativity{`none`}} in
     let blockForm := ifElse
         (equal (lists.length groupInlineStrs) 1:int32)
-        (let ge := withDefault (cst "") (lists.head groupInlineStrs)
+        (let ge := optionals.withDefault (cst "") (lists.head groupInlineStrs)
         in newlineSep
           [
             ifx letLineOp (cst "") ge,
@@ -577,7 +582,7 @@ term map =
     in strings.concat ["{", strings.join ", " pairStrs, "}"]
 
 ## Print an optional value using a given function to print the element
-term optional = λf, mx. match mx "none" (λx. strings.concat2 "given(" (strings.concat2 (f x) ")"))
+term optional = λf, mx. optionals.match mx "none" (λx. strings.concat2 "given(" (strings.concat2 (f x) ")"))
 
 ## Print a pair using given functions to print each element
 term pair = λshowA, showB, p. strings.concat ["(", showA (first p), ", ", showB (second p), ")"]
@@ -591,7 +596,9 @@ term peelDescriptionAnnotation =
           map m = let entries := maps.toList m
             in ifElse
               (equal (lists.length entries) 1:int32)
-              (let entry := withDefault (Term{`unit`}, Term{`unit`}) (lists.head entries) in
+              (let entry := optionals.withDefault
+                  (Term{`unit`}, Term{`unit`})
+                  (lists.head entries) in
               let k := first entry in
               let v := second entry in
               case Term k {
@@ -614,13 +621,13 @@ term peelTermDescriptionAnnotation =
         case Term ann {
           map m = let descKey := Term{variable = Name{"description"}} in
             let mdescVal := maps.lookup descKey m in
-            let descStr := match
+            let descStr := optionals.match
                 mdescVal
                 none
                 (λv. case Term v {
                     literal l = case Literal l {string s = given(s), _ = none},
                     _ = none}) in
-            match
+            optionals.match
               descStr
               (none, t)
               (λs.
@@ -652,15 +659,30 @@ term primitiveSignatureAliased =
           (lists.sortBy constraintClassName (TypeParameter[constraints] tp)) in
     let tc := lists.concat (lists.map toConstraintPairsForParam typeParams) in
     let paramStr := λp.
-        let tyStr := typeAtPrec aliases 2:int32 (Parameter[type] p) in
+        let tyStr := ifElse
+            (lists.member
+              64:int32
+              (strings.toList (typeAtPrec aliases 2:int32 (Parameter[type] p))))
+            (strings.concat
+              ["(", typeAtPrec aliases 2:int32 (Parameter[type] p), ")"])
+            (typeAtPrec aliases 2:int32 (Parameter[type] p)) in
         let lazyStr := ifElse (Parameter[isLazy] p) "lazy " "" in
-        match
+        optionals.match
           (Parameter[name] p)
-          (strings.concat2 lazyStr tyStr)
-          (λn. strings.concat [Name[] n, ": ", lazyStr, tyStr]) in
+          (strings.concat
+            [lazyStr, tyStr, signatureAnnotations aliases (Parameter[description] p) (Parameter[annotations] p)])
+          (λn. strings.concat
+              [Name[] n, ": ", lazyStr, tyStr, signatureAnnotations aliases none (Parameter[annotations] p)]) in
     let paramStrs := lists.map paramStr params in
-    let allNamed := lists.isEmpty (lists.filter (λp. isNone (Parameter[name] p)) params) in
-    let resultStr := typeAtPrec aliases 2:int32 (Result[type] result) in
+    let allNamed := lists.isEmpty (lists.filter (λp. optionals.isNone (Parameter[name] p)) params) in
+    let resultStr := strings.concat2
+        (ifElse
+          (lists.member
+            64:int32
+            (strings.toList (typeAtPrec aliases 2:int32 (Result[type] result))))
+          (strings.concat ["(", typeAtPrec aliases 2:int32 (Result[type] result), ")"])
+          (typeAtPrec aliases 2:int32 (Result[type] result)))
+        (signatureAnnotations aliases none (Result[annotations] result)) in
     let headerStr := ifElse
         (lists.isEmpty varNames)
         ""
@@ -680,7 +702,7 @@ term primitiveSignatureAliased =
           strings.join
             " → "
             (lists.concat2
-              (lists.map (λp. match (Parameter[name] p) (paramStr p) (λ_. strings.concat ["(", paramStr p, ")"])) params)
+              (lists.map (λp. optionals.match (Parameter[name] p) (paramStr p) (λ_. strings.concat ["(", paramStr p, ")"])) params)
               [resultStr])])
 
 ## Render a name in backticked form, escaping its content per #2.4.
@@ -713,7 +735,7 @@ term printNameAliased =
       let localName := strings.join "." (lists.drop dropCount segs) in
       let modStr := strings.join "." (lists.take dropCount segs) in
       let modName := wrap(ModuleName){modStr} in
-      match
+      optionals.match
         (maps.lookup modName aliases)
         (printName n)
         (λalias. ifElse
@@ -739,6 +761,25 @@ term set =
   λf, xs.
     let elementStrs := lists.map f (lists.sort (sets.toList xs))
     in strings.concat ["{", strings.join ", " elementStrs, "}"]
+
+## Show a parameter's or result's description and annotations as a trailing ' @{key = value, ...}', or nothing when there are none
+term signatureAnnotations =
+  λaliases, mdesc, manns.
+    let entries := lists.concat2
+        (optionals.toList
+          (optionals.map
+            (λd. (Name{"description"}, Term{literal = Literal{string = d}}))
+            mdesc))
+        (maps.toList (optionals.withDefault maps.empty manns))
+    in ifElse
+      (lists.isEmpty entries)
+      ""
+      (strings.concat2
+        " @"
+        (termAtPrec
+          aliases
+          3:int32
+          Term{map = maps.fromList (lists.map (λe. (Term{variable = first e}, second e)) entries)}))
 
 ## Print a single field in sugar form: bareword 'name' for a unit value, else 'name = term' (#809)
 term sugarField =
@@ -840,11 +881,11 @@ term termExprAtPrecBudget =
             annExpr),
       application app = let terms := gatherTerms [] app in
         let printArg := λe. termExprAtPrecBudget budget aliases 3:int32 e in
-        let caseHead := match
+        let caseHead := optionals.match
             (lists.head terms)
             none
             (λh. case Term h {
-                cases cs = match
+                cases cs = optionals.match
                     (lists.head (lists.drop 1:int32 terms))
                     none
                     (λx. given(caseApplicationExprAliased
@@ -853,7 +894,7 @@ term termExprAtPrecBudget =
                         cs
                         x)),
                 _ = none}) in
-        let termExprs := match
+        let termExprs := optionals.match
             caseHead
             (lists.map printArg terms)
             (λce. lists.cons
@@ -862,7 +903,7 @@ term termExprAtPrecBudget =
         ifElse
           (ordering.lt 2:int32 ctx)
           (parens
-            (let headExpr := withDefault (cst "") (lists.head termExprs) in
+            (let headExpr := optionals.withDefault (cst "") (lists.head termExprs) in
             let argExprs := lists.drop 1:int32 termExprs in
             let effectiveBudget := ordering.max budget 40:int32 in
             ifElse
@@ -881,7 +922,7 @@ term termExprAtPrecBudget =
                     associativity = Associativity{`none`}}
                   headExpr
                   (newlineSep argExprs)))))
-          (let headExpr := withDefault (cst "") (lists.head termExprs) in
+          (let headExpr := optionals.withDefault (cst "") (lists.head termExprs) in
           let argExprs := lists.drop 1:int32 termExprs in
           let effectiveBudget := ordering.max budget 40:int32 in
           ifElse
@@ -939,7 +980,7 @@ term termExprAtPrecBudget =
             budget
             (curlyBracesList none inlineStyle entryExprs)
             (curlyBracesList none halfBlockStyle entryExprs)),
-      optional mt = match
+      optional mt = optionals.match
           mt
           (cst "none")
           (λt. suffix
@@ -1075,10 +1116,27 @@ term termSignatureAliased =
           (lists.sortBy constraintClassName (TypeParameter[constraints] tp)) in
     let tc := lists.concat (lists.map toConstraintPairsForParam typeParams) in
     let paramStr := λp.
-        let tyStr := typeAtPrec aliases 2:int32 (Parameter[type] p)
-        in ifElse (Parameter[isLazy] p) (strings.concat2 "lazy " tyStr) tyStr in
+        let tyStr := ifElse
+            (lists.member
+              64:int32
+              (strings.toList (typeAtPrec aliases 2:int32 (Parameter[type] p))))
+            (strings.concat
+              ["(", typeAtPrec aliases 2:int32 (Parameter[type] p), ")"])
+            (typeAtPrec aliases 2:int32 (Parameter[type] p))
+        in strings.concat
+          [
+            ifElse (Parameter[isLazy] p) "lazy " "",
+            tyStr,
+            signatureAnnotations aliases (Parameter[description] p) (Parameter[annotations] p)] in
     let paramStrs := lists.map paramStr params in
-    let resultStr := typeAtPrec aliases 2:int32 (Result[type] result) in
+    let resultStr := strings.concat2
+        (ifElse
+          (lists.member
+            64:int32
+            (strings.toList (typeAtPrec aliases 2:int32 (Result[type] result))))
+          (strings.concat ["(", typeAtPrec aliases 2:int32 (Result[type] result), ")"])
+          (typeAtPrec aliases 2:int32 (Result[type] result)))
+        (signatureAnnotations aliases (Result[description] result) (Result[annotations] result)) in
     let bodyStr := strings.join " → " (lists.concat2 paramStrs [resultStr]) in
     ifElse
       (lists.isEmpty varNames)
@@ -1094,8 +1152,8 @@ term termSignatureAliased =
 ## Render a small code point as a two-digit lowercase hex string.
 term toHex2 =
   λc.
-    let hi := withDefault 0:int32 (div c 16:int32) in
-    let lo := withDefault 0:int32 (mod c 16:int32) in
+    let hi := optionals.withDefault 0:int32 (div c 16:int32) in
+    let lo := optionals.withDefault 0:int32 (mod c 16:int32) in
     strings.concat [hexDigit hi, hexDigit lo]
 
 ## Print a type as a string
@@ -1107,7 +1165,7 @@ term typeAliased = λaliases, typ. typeAtPrec aliases 0:int32 typ
 ## Print a type as a string at a given minimum context precedence, adding minimal parentheses
 term typeAtPrec =
   λaliases, ctx, typ.
-    let fieldHasDescription := λft. match
+    let fieldHasDescription := λft. optionals.match
           (first (peelDescriptionAnnotation (FieldType[type] ft)))
           false
           (λ_. true) in

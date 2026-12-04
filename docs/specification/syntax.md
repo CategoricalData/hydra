@@ -448,11 +448,15 @@ constraint    ::= className typeVariable       -- e.g. ordering a
 -- carries 'lazy'.
 termSignature ::= '∀' [binderName (',' binderName)*] '.'
                   [schemeConstraints '⇒'] signatureArrow
-signatureArrow ::= [lazy] type '→' signatureArrow | type
+signatureArrow ::= [lazy] type [positionAnnotation] '→' signatureArrow
+                 | type [positionAnnotation]
                                                -- right-associative; 'lazy' may
                                                -- prefix any parameter position
                                                -- (all but the last, which is
                                                -- the signature's result type)
+positionAnnotation ::= '@' '{' [name '=' term (',' name '=' term)*] '}'
+                                               -- annotates the parameter or result,
+                                               -- not its type (#857)
 ```
 
 Notes:
@@ -473,6 +477,14 @@ Notes:
   carry a laziness flag. Example: `term ifElse : ∀t. boolean → lazy t → lazy t → t = ...`.
   A `primitive` definition uses its own named-parameter notation instead (`primitiveSig`, §6.1),
   not this bare arrow-chain form (#837 card 87).
+- **Parameter and result annotations (#857).** A `positionAnnotation` at the very end of a parameter's or the
+  result's type annotates that parameter or result (`Parameter.annotations`, `Result.annotations`), not the type.
+  Its `description` key, which must be a string literal, sets the description field instead.
+  An `@` suffix that the type continues past is still the type's own annotation: in `map int32 @{k = v} string`
+  the annotation is on `int32`.
+  To annotate a parameter's whole type, parenthesize it: `(list int32 @{k = v}) → string`.
+  The printer does exactly that for any parameter or result type that contains an annotation.
+  Example: `term f : int32 @{description = "the input"} → string @{description = "the output"} = ...`.
 - **Nominal sugar (#809).** A type name written immediately before `{...}` or `[...]` (no
   intervening whitespace) is abbreviated nominal construction/elimination, dropping the
   `record(…)`/`inject(…)`/`wrap(…)`/`project(…)`/`unwrap(…)` keyword wrapper. The keyword forms
@@ -635,8 +647,10 @@ localName     ::= segment | '`' nameChars '`'     -- unqualified; qualified unde
 -- parameter/result descriptions move into defDoc as '@param'/'@return' lines (§6.2) instead of
 -- living in the signature itself.
 primitiveSig  ::= ['∀' binderName (',' binderName)* '.' [schemeConstraints '⇒']]
-                  '(' [primitiveParam (',' primitiveParam)*] ')' ':' type
-primitiveParam ::= name ':' [lazy] type
+                  '(' [primitiveParam (',' primitiveParam)*] ')' ':' type [positionAnnotation]
+primitiveParam ::= name ':' [lazy] type [positionAnnotation]
+                                                  -- positionAnnotation: §3 (#857); a '@param' or
+                                                  -- '@return' line overrides its description
 ```
 
 ### 6.2 Doc comments
