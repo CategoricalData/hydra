@@ -5,7 +5,8 @@
 #
 # Checks, all read-only:
 #   - dist/json is current with the module sources (bin/lib/check-sources-fresh.py);
-#   - with haskell in scope, Phase 1's inputs are unchanged since its last run (bin/lib/check-phase1-fresh.py),
+#   - with haskell in scope, Phase 1's inputs are unchanged since its last successful run, tested or not
+#     (bin/lib/check-phase1-fresh.py --generated),
 #     which covers the Haskell kernel that dist/haskell/hydra-kernel holds (it has no output digest);
 #   - for each language L in scope, dist/L/hydra-kernel exists, and every recorded output digest of hydra-kernel,
 #     hydra-build, hydra-jvm and the coder package of each language in scope probes fresh
@@ -45,7 +46,7 @@ if ! python3 "$HYDRA_ROOT_DIR/bin/lib/check-sources-fresh.py" "$HYDRA_ROOT_DIR" 
     problem "dist/json is not current with the module sources (bin/lib/check-sources-fresh.py)"
 fi
 if printf '%s\n' $LANGS | grep -qx haskell \
-   && ! python3 "$HYDRA_ROOT_DIR/bin/lib/check-phase1-fresh.py" "$HYDRA_ROOT_DIR" >/dev/null 2>&1; then
+   && ! python3 "$HYDRA_ROOT_DIR/bin/lib/check-phase1-fresh.py" "$HYDRA_ROOT_DIR" --generated >/dev/null 2>&1; then
     problem "Phase 1 inputs changed since its last run (bin/lib/check-phase1-fresh.py)"
 fi
 

@@ -568,9 +568,12 @@ fi
 # test infra, exec/, stack config). The recorded hash is stamped only
 # after a fully-green sync-haskell.sh run, so a hit is safe regardless
 # of --no-tests; a miss (including the no-cache fresh-checkout case)
-# falls through to a real Phase 1 run.
+# falls through to a real Phase 1 run. With --no-tests, the record of a
+# successful untested Phase 1 also counts (#841): nothing would run tests.
+PHASE1_FRESH_SCOPE=""
+[ "$NO_TESTS" = true ] && PHASE1_FRESH_SCOPE="--generated"
 if [ -x "$PHASE1_FRESH_CHECK" ] \
-   && "$PHASE1_FRESH_CHECK" "$HYDRA_ROOT" >/dev/null 2>&1; then
+   && "$PHASE1_FRESH_CHECK" "$HYDRA_ROOT" $PHASE1_FRESH_SCOPE >/dev/null 2>&1; then
     banner1 "Phase 1: DSL → JSON + Haskell kernel (skipped — every input clean)"
     echo ""
 else

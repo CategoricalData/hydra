@@ -458,14 +458,19 @@ fi
 
 echo ""
 # Stamp the phase1 input cache so bin/sync.sh can short-circuit Phase 1
-# entirely on the next run when no inputs have changed. Only stamp when
-# we actually ran (and passed) tests — stamping after --no-tests would
-# poison the cache by recording a state that hasn't been validated.
-if [ "$NO_TESTS" = false ]; then
-    PHASE1_FRESH_CHECK="$HYDRA_ROOT_DIR/bin/lib/check-phase1-fresh.py"
-    if [ -x "$PHASE1_FRESH_CHECK" ]; then
+# entirely on the next run when no inputs have changed. The tested record is
+# stamped only when we actually ran (and passed) tests — stamping it after
+# --no-tests would record a state that hasn't been validated. A --no-tests run
+# stamps only the generated record, which bin/sync.sh --no-tests and
+# check-dist-fresh.sh accept (#841).
+PHASE1_FRESH_CHECK="$HYDRA_ROOT_DIR/bin/lib/check-phase1-fresh.py"
+if [ -x "$PHASE1_FRESH_CHECK" ]; then
+    if [ "$NO_TESTS" = false ]; then
         "$PHASE1_FRESH_CHECK" "$HYDRA_ROOT_DIR" --record \
             && echo "  Phase 1 input cache stamped." || true
+    else
+        "$PHASE1_FRESH_CHECK" "$HYDRA_ROOT_DIR" --record-generated \
+            && echo "  Phase 1 input cache stamped (generated, untested)." || true
     fi
 fi
 
