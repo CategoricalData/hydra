@@ -481,7 +481,7 @@ Key options:
 | `--include-ext` | Also load long-tail ext packages |
 | `--include-tests` | Also generate test modules |
 | `--kernel-only` | Only generate kernel modules |
-| `--types-only` | Only generate type-defining modules |
+| `--types-only` | Only generate modules that define at least one type. A module that also defines terms is generated whole, terms included. |
 | `--ext-only` | Only generate ext demo modules from hydra-pg / hydra-rdf |
 | `--synthesize-sources` | Also synthesize decoder/encoder DSL source modules (`Hydra.Sources.Decode.*`, `Hydra.Sources.Encode.*`) from the loaded kernel type modules |
 | `--dist-json-root <dir>` | JSON root (default: `../../dist/json`) |

@@ -20,7 +20,8 @@
 --   --include-coders       Also load and generate ext coder modules
 --   --include-tests        Also load and generate kernel test modules
 --   --kernel-only          Only generate kernel modules (exclude ext coder modules)
---   --types-only           Only generate type-defining modules
+--   --types-only           Only generate modules that define at least one type; a module
+--                          that also defines terms is generated whole, terms included
 --   --ext-only             Only generate hydraExtDemoModules from ext manifest
 --   --dist-json-root <dir> Override JSON root directory
 
@@ -203,7 +204,7 @@ usage = L.unlines
   , "  --include-dsls           Also load DSL wrapper modules"
   , "  --include-tests          Also generate kernel test modules"
   , "  --kernel-only            Only generate kernel modules (exclude coder packages)"
-  , "  --types-only             Only generate type-defining modules"
+  , "  --types-only             Only generate modules that define at least one type (whole, terms included)"
   , "  --ext-only               Only generate ext demo modules from hydra-pg / hydra-rdf"
   , "  --synthesize-sources     Also synthesize decoder/encoder DSL source modules"
   , "                           (Hydra.Sources.Decode.*, Hydra.Sources.Encode.*) from"

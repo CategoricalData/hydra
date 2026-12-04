@@ -591,9 +591,15 @@ generateSourceFiles = define "generateSourceFiles" $
   "doHoistCaseStatements" <~ Logic.not (Sets.member Coders.languageFeatureNestedCaseStatements (var "features")) $
   "doHoistPolymorphicLetBindings" <~ Logic.not (Sets.member Coders.languageFeatureNestedPolymorphicLetBindings (var "features")) $
 
-  -- Filter modules into type and term categories (a module can appear in both)
+  -- Filter modules into type and term categories (a module can appear in both).
+  -- A mixed module (type and term definitions both) is adapted by both passes, but is printed
+  -- exactly once, by the term pass, with its adapted type definitions followed by its term
+  -- definitions. Pure type and pure term modules are printed exactly as before. (#380)
   "typeModulesToGenerate" <~ Lists.filter ("mod" ~> hasTypeDefinitions (var "mod")) (var "modsToGenerate") $
   "termModulesToGenerate" <~ Lists.filter ("mod" ~> hasTermDefinitions (var "mod")) (var "modsToGenerate") $
+  "mixedModuleNames" <~ (Sets.fromList (Lists.map ("m" ~> Packaging.moduleName (var "m"))
+      (Lists.filter ("m" ~> Logic.and (hasTypeDefinitions (var "m")) (hasTermDefinitions (var "m"))) (var "modsToGenerate")))
+    :: TypedTerm (S.Set ModuleName)) $
 
   -- Compute transitive deps and build graphs.
   -- Seed the closure from BOTH universeModules and modsToGenerate, not modsToGenerate alone.
@@ -613,21 +619,29 @@ generateSourceFiles = define "generateSourceFiles" $
     (Environment.schemaGraphToTypingEnvironment @@ var "schemaGraph") $
   "dataGraph" <~ Lexical.elementsToGraph @@ var "bsGraph" @@ var "schemaTypes2" @@ var "dataElements" $
 
-  -- Generate type modules
-  "schemaFiles" <<~ Logic.ifElse (Lists.isEmpty $ var "typeModulesToGenerate")
-    (right (TypedTerm (Terms.list []) :: TypedTerm [(String, String)]))
+  -- Adapt type definitions, for pure type modules and mixed modules alike
+  "schemaDefLists" <<~ Logic.ifElse (Lists.isEmpty $ var "typeModulesToGenerate")
+    (right (TypedTerm (Terms.list []) :: TypedTerm [[TypeDefinition]]))
     ("nameLists" <~ Lists.map ("m" ~> moduleTypeNames (var "m"))
         (var "typeModulesToGenerate") $
       "schemaResult" <<~ Adapt.schemaGraphToDefinitions @@ var "constraints" @@ var "schemaGraph" @@ var "nameLists" @@ var "cx" $
-      "defLists" <~ Pairs.second (var "schemaResult") $
-      "schemaGraphWithTypes" <~ Graph.graphWithSchemaTypes (var "schemaGraph") (var "schemaTypes2") $
-      Eithers.map ("xs" ~> Lists.concat (var "xs")) $
-        Eithers.mapList ("p" ~>
-          "mod" <~ Pairs.first (var "p") $
-          "defs" <~ Pairs.second (var "p") $
-          Eithers.map ("m" ~> Maps.toList (var "m" :: TypedTerm (M.Map String String))) $
-            var "printDefinitions" @@ var "mod" @@ Lists.map ("d" ~> Packaging.definitionType (var "d")) (var "defs") @@ var "cx" @@ var "schemaGraphWithTypes")
-        (Lists.zip (var "typeModulesToGenerate") (var "defLists"))) $
+      right (Pairs.second (var "schemaResult"))) $
+  "typeModulesWithDefs" <~ Lists.zip (var "typeModulesToGenerate") (var "schemaDefLists") $
+  -- Keyed by module name, not position: the term pass visits a different list of modules
+  "typeDefsByModule" <~ (Maps.fromList (Lists.map
+      ("p" ~> pair (Packaging.moduleName $ Pairs.first (var "p")) (Pairs.second (var "p")))
+      (var "typeModulesWithDefs")) :: TypedTerm (M.Map ModuleName [TypeDefinition])) $
+  "schemaGraphWithTypes" <~ Graph.graphWithSchemaTypes (var "schemaGraph") (var "schemaTypes2") $
+
+  -- Generate pure type modules (mixed modules are printed by the term pass)
+  "schemaFiles" <<~ Eithers.map ("xs" ~> Lists.concat (var "xs")) (
+    Eithers.mapList ("p" ~>
+      "mod" <~ Pairs.first (var "p") $
+      "defs" <~ Pairs.second (var "p") $
+      Eithers.map ("m" ~> Maps.toList (var "m" :: TypedTerm (M.Map String String))) $
+        var "printDefinitions" @@ var "mod" @@ Lists.map ("d" ~> Packaging.definitionType (var "d")) (var "defs") @@ var "cx" @@ var "schemaGraphWithTypes")
+    (Lists.filter ("p" ~> Logic.not (Sets.member (Packaging.moduleName $ Pairs.first (var "p")) (var "mixedModuleNames")))
+      (var "typeModulesWithDefs"))) $
 
   -- Generate term modules
   "termFiles" <<~ Logic.ifElse (Lists.isEmpty $ var "termModulesToGenerate")
@@ -639,6 +653,15 @@ generateSourceFiles = define "generateSourceFiles" $
           @@ var "dataElements" @@ var "dataGraph" @@ var "namespaces" @@ var "cx" $
       "g1" <~ Pairs.first (var "dataResult") $
       "defLists" <~ Pairs.second (var "dataResult") $
+      -- g1 binds only term elements, and some coders (e.g. Haskell) resolve a module's own type
+      -- definitions against the graph. A mixed module is therefore printed against g1 extended with
+      -- the schema type bindings, as in inferAndGenerateLexicon. Pure term modules keep g1. (#380)
+      "g1WithTypes" <~ Logic.ifElse (Sets.isEmpty $ var "mixedModuleNames")
+        (var "g1")
+        ("typeBoundTerms" <~ (Maps.fromList (Lists.map ("b" ~> pair (Core.bindingName (var "b")) (Core.bindingTerm (var "b"))) (var "schemaElements")) :: TypedTerm (M.Map Name Term)) $
+          "typeBoundTypes" <~ (Maps.fromList (Optionals.givens (Lists.map ("b" ~> Optionals.map ("ts" ~> pair (Core.bindingName (var "b")) (var "ts")) (Core.bindingTypeScheme (var "b"))) (var "schemaElements"))) :: TypedTerm (M.Map Name TypeScheme)) $
+          "g1a" <~ Graph.graphWithBoundTerms (var "g1") (Maps.union (Graph.graphBoundTerms (var "g1")) (var "typeBoundTerms")) $
+          Graph.graphWithBoundTypes (var "g1a") (Maps.union (Graph.graphBoundTypes (var "g1a")) (var "typeBoundTypes"))) $
       -- Refresh modules with elements from the inferred graph
       "defName" <~ ("d" ~> match _Definition (var "d") Nothing [
         _Definition_term>>: "td" ~> Packaging.termDefinitionName (var "td"),
@@ -717,26 +740,32 @@ generateSourceFiles = define "generateSourceFiles" $
       Eithers.map ("xs" ~> Lists.concat (var "xs")) $
         Eithers.mapList ("p" ~>
           "mod" <~ Pairs.first (var "p") $
-          "defs" <~ Pairs.second (var "p") $
+          "termDefs" <~ Pairs.second (var "p") $
+          -- Empty except for a mixed module, whose adapted types precede its terms (#380)
+          "typeDefs" <~ Maps.findWithDefault (TypedTerm (Terms.list []) :: TypedTerm [TypeDefinition])
+            (Packaging.moduleName $ var "mod") (var "typeDefsByModule") $
           Eithers.map ("m" ~> Maps.toList (var "m" :: TypedTerm (M.Map String String))) $
-            var "printDefinitions" @@ var "mod" @@ Lists.map ("d" ~> Packaging.definitionTerm (var "d")) (var "defs") @@ var "cx" @@ var "g1")
+            var "printDefinitions" @@ var "mod"
+              @@ Lists.concat2
+                (Lists.map ("d" ~> Packaging.definitionType (var "d")) (var "typeDefs"))
+                (Lists.map ("d" ~> Packaging.definitionTerm (var "d")) (var "termDefs"))
+              @@ var "cx" @@ Logic.ifElse (Lists.isEmpty $ var "typeDefs") (var "g1") (var "g1WithTypes"))
         (Lists.zip (var "refreshedModsChecked") (var "dedupedDefLists"))) $
 
-  -- Combine results, merging by path. A module which has both type and term definitions
-  -- yields one entry in schemaFiles and one in termFiles for the *same* path; a naive
-  -- concatenation leaves both in the result list, and a driver that writes each entry to
-  -- its path in order silently loses the schema (types) entry to the term entry that
-  -- follows it. Merge same-path entries by concatenating their content instead. (#649)
-  "mergeFileEntry" <~ ("acc" ~> "p" ~>
-      Maps.alter
-        ("mv" ~> just (Optionals.match (var "mv")
-          (Pairs.second (var "p"))
-          ("existing" ~> Strings.concat2 (var "existing") (Strings.concat2 (string "\n") (Pairs.second (var "p"))))))
-        (Pairs.first (var "p") :: TypedTerm String)
-        (var "acc")) $
-  right $ Maps.toList (Lists.foldl (var "mergeFileEntry")
-    (Maps.empty :: TypedTerm (M.Map String String))
-    (Lists.concat2 (var "schemaFiles") (var "termFiles")))
+  -- Combine results. Each module is printed exactly once, so two entries for the same path
+  -- with different contents mean two modules claimed one output file; fail rather than let
+  -- one silently replace the other (#649 lost a module's types that way, #380). Identical
+  -- duplicates collapse.
+  "allFiles" <~ Lists.concat2 (var "schemaFiles") (var "termFiles") $
+  "fileMap" <~ (Maps.fromList (var "allFiles") :: TypedTerm (M.Map String String)) $
+  "conflicting" <~ Lists.filter
+    ("p" ~> Logic.not (Equality.equal (Maps.lookup (Pairs.first (var "p")) (var "fileMap")) (just (Pairs.second (var "p")))))
+    (var "allFiles") $
+  Logic.ifElse (Lists.isEmpty $ var "conflicting")
+    (right $ Maps.toList (var "fileMap"))
+    (left $ Error.errorOther $ Error.otherError $ Strings.concat2
+      (string "generateSourceFiles: more than one module produced different contents for the output path(s) ")
+      (Strings.join (string ", ") (Sets.toList (Sets.fromList (Lists.map ("p" ~> Pairs.first (var "p")) (var "conflicting")) :: TypedTerm (S.Set String)))))
 
 -- | Check whether a module has any term definitions.
 hasTermDefinitions :: TypedTerm Module -> TypedTerm Bool

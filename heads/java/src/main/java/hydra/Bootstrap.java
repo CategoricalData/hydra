@@ -29,7 +29,8 @@ import java.util.Set;
  *   --include-coders       Also load coder packages (hydra-java, hydra-python, hydra-scala, hydra-lisp)
  *   --include-tests        Also load and generate kernel test modules
  *   --kernel-only          Only generate kernel modules (exclude coder packages)
- *   --types-only           Only generate type-defining modules
+ *   --types-only           Only generate modules that define at least one type; a module
+ *                          that also defines terms is generated whole, terms included
  *   --ext-json-dir <dir>   Legacy flag; ignored under the per-package layout.
  * }</pre>
  */
@@ -93,7 +94,7 @@ public class Bootstrap {
             System.out.println("  --include-coders       Also load coder packages");
             System.out.println("  --include-tests        Also load and generate kernel test modules");
             System.out.println("  --kernel-only          Only generate kernel modules (exclude coder packages)");
-            System.out.println("  --types-only           Only generate type-defining modules");
+            System.out.println("  --types-only           Only generate modules that define at least one type (whole, terms included)");
             System.out.println("  --ext-json-dir <dir>   Legacy flag; ignored under the per-package layout");
             System.exit(1);
         }
