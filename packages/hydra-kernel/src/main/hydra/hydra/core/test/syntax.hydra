@@ -979,7 +979,7 @@ term doSugarGroup =
         tags = [],
         provisions = []}]}
 
-## Print/parse/round-trip cases for the multi-binder 'forall a, b.' syntax (#711)
+## Print/parse/round-trip cases for the multi-binder 'forall a, b.' syntax (#711) and the '∀' spelling (#857)
 term forallMultiBinderGroup =
   TestGroup{
     name = "forall multi-binder syntax",
@@ -1136,6 +1136,137 @@ term forallMultiBinderGroup =
                           annotation = Term{
                             map = maps.fromList
                                 [(Term{variable = Name{"tag"}}, Term{literal = Literal{string = "x"}})]}}}}}}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "'forall' with one binder parses to Type.forall",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.type t2)
+                  (parseType "forall a. a"),
+            expected = λ_. model.type
+                  Type{
+                    forall = ForallType{
+                      parameter = Name{"a"},
+                      body = Type{
+                        variable = Name{"a"}}}}}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "'∀' with one binder parses to the same Type.forall",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.type t2)
+                  (parseType "∀a. a"),
+            expected = λ_. model.type
+                  Type{
+                    forall = ForallType{
+                      parameter = Name{"a"},
+                      body = Type{
+                        variable = Name{"a"}}}}}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "'forall' with several binders parses to a nested Type.forall chain",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.type t2)
+                  (parseType "forall a, b, c. a"),
+            expected = λ_. model.type
+                  Type{
+                    forall = ForallType{
+                      parameter = Name{"a"},
+                      body = Type{
+                        forall = ForallType{
+                          parameter = Name{"b"},
+                          body = Type{
+                            forall = ForallType{
+                              parameter = Name{"c"},
+                              body = Type{
+                                variable = Name{"a"}}}}}}}}}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "'∀' with several binders parses to the same chain",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.type t2)
+                  (parseType "∀a, b, c. a"),
+            expected = λ_. model.type
+                  Type{
+                    forall = ForallType{
+                      parameter = Name{"a"},
+                      body = Type{
+                        forall = ForallType{
+                          parameter = Name{"b"},
+                          body = Type{
+                            forall = ForallType{
+                              parameter = Name{"c"},
+                              body = Type{
+                                variable = Name{"a"}}}}}}}}}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "a type definition's '∀a.' header parses to the same Type.forall as 'forall a.'",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λm. moduleDefinition m)
+                  (parseModule
+                    "module test.forall\n\ntype Track = ∀a. record{id: a, items: list a}"),
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λm. moduleDefinition m)
+                  (parseModule
+                    "module test.forall\n\ntype Track = forall a. record{id: a, items: list a}")}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "a type definition's '∀a.' header parses to the same Type.forall as a declared parameter",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λm. moduleDefinition m)
+                  (parseModule
+                    "module test.forall\n\ntype Track = ∀a. record{id: a, items: list a}"),
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λm. moduleDefinition m)
+                  (parseModule
+                    "module test.forall\n\ntype Track a = record{id: a, items: list a}")}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "declared parameters stay outermost before a '∀' header's variables",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λm. moduleDefinition m)
+                  (parseModule
+                    "module test.forall\n\ntype Pair a = ∀b. record{first: a, second: b}"),
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λm. moduleDefinition m)
+                  (parseModule
+                    "module test.forall\n\ntype Pair = forall a, b. record{first: a, second: b}")}},
         description = none,
         tags = [],
         provisions = []}]}
@@ -5790,7 +5921,7 @@ term syntaxRevisionGroup =
                     [
                       (
                         "unicode.hydra",
-                        "module test.ascii\n\ntype Pair = forall a, b. record{first: a, second: b}\ntype Fn = int32 → list<string>\nterm apply : ∀a, b. (a → b) → a → b = λf, x.f x\nterm poly = Λt.λx:t. x\nterm inst = apply⟨int32⟩⟨int32⟩\nterm pick = λe.cases(test.ascii.E){left = λl.l, right = λ`_`.0:int32} e\n")])}},
+                        "module test.ascii\n\ntype Pair = ∀a, b. record{first: a, second: b}\ntype Fn = int32 → list<string>\nterm apply : ∀a, b. (a → b) → a → b = λf, x.f x\nterm poly = Λt.λx:t. x\nterm inst = apply⟨int32⟩⟨int32⟩\nterm pick = λe.cases(test.ascii.E){left = λl.l, right = λ`_`.0:int32} e\n")])}},
         description = none,
         tags = [],
         provisions = []},

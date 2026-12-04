@@ -365,7 +365,7 @@ forallNestedUnderAnnotationType =
 -- comma-separated binder list, consistent with typeScheme's existing '∀x,y,z.' notation.
 forallMultiBinderGroup :: TypedTermDefinition TestGroup
 forallMultiBinderGroup = define "forallMultiBinderGroup" $
-  doc "Print/parse/round-trip cases for the multi-binder 'forall a, b.' syntax (#711)" $
+  doc "Print/parse/round-trip cases for the multi-binder 'forall a, b.' syntax (#711) and the '∀' spelling (#857)" $
   Testing.testGroup (string "forall multi-binder syntax") nothing (list ([] :: [TypedTerm TestGroup])) (list [
     typePrintTest "single binder: prints as 'forall a.' (unaffected by collapsing)"
       forallSingleBinderType
@@ -383,7 +383,32 @@ forallMultiBinderGroup = define "forallMultiBinderGroup" $
       forallNestedUnderAnnotationType
       "forall a. (forall b. b)@{tag = \"x\"}",
 
-    typeRoundtripTest "forall nested under an annotation round-trips" forallNestedUnderAnnotationType])
+    typeRoundtripTest "forall nested under an annotation round-trips" forallNestedUnderAnnotationType,
+
+    -- #857: a type accepts the quantifier in either spelling, '∀' or ASCII 'forall', as a scheme header does.
+    typeParseTest "'forall' with one binder parses to Type.forall" "forall a. a" forallSingleBinderType,
+
+    typeParseTest "'∀' with one binder parses to the same Type.forall" "∀a. a" forallSingleBinderType,
+
+    typeParseTest "'forall' with several binders parses to a nested Type.forall chain" "forall a, b, c. a"
+      forallTripleNestedType,
+
+    typeParseTest "'∀' with several binders parses to the same chain" "∀a, b, c. a" forallTripleNestedType,
+
+    -- #857: in a type definition, a '∀a.' header is NOT a type scheme with bound variables but the same
+    -- Type.forall chain as 'forall a.' and as a declared parameter. The printer emits a '∀' header only for a
+    -- scheme that carries variables, so equal printed text means the parsed definitions are identical.
+    universalCase "a type definition's '∀a.' header parses to the same Type.forall as 'forall a.'"
+      (textRoundtripText "module test.forall\n\ntype Track = ∀a. record{id: a, items: list a}")
+      (textRoundtripText "module test.forall\n\ntype Track = forall a. record{id: a, items: list a}"),
+
+    universalCase "a type definition's '∀a.' header parses to the same Type.forall as a declared parameter"
+      (textRoundtripText "module test.forall\n\ntype Track = ∀a. record{id: a, items: list a}")
+      (textRoundtripText "module test.forall\n\ntype Track a = record{id: a, items: list a}"),
+
+    universalCase "declared parameters stay outermost before a '∀' header's variables"
+      (textRoundtripText "module test.forall\n\ntype Pair a = ∀b. record{first: a, second: b}")
+      (textRoundtripText "module test.forall\n\ntype Pair = forall a, b. record{first: a, second: b}")])
 
 -- | Build a bare (no signature, no pre-existing metadata) TermDefinition for the given body
 -- term, for exercising 'PrintPackaging.termDefinition's description-hoisting directly (#711
@@ -2067,7 +2092,7 @@ unicodeModuleText :: String
 unicodeModuleText = L.intercalate "\n" [
   "module test.ascii",
   "",
-  "type Pair = forall a, b. record{first: a, second: b}",
+  "type Pair = ∀a, b. record{first: a, second: b}",
   "type Fn = int32 → list<string>",
   "term apply : ∀a, b. (a → b) → a → b = λf, x.f x",
   "term poly = Λt.λx:t. x",    -- 't.x' would read as a qualified type name, so the body needs its space

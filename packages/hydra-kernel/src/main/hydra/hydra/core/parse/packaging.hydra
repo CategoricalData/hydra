@@ -1569,7 +1569,7 @@ term termDefinitionParser =
 ## Parse a token followed by optional trailing whitespace
 term token = λp. parsers.bind p (λx. parsers.bind whitespace (λ_. parsers.pure x))
 
-## Parse a type definition: ['##' doc comment] 'type name [param ...] = typeScheme'; 'type Pair a b = T' means 'type Pair = forall a, b. T' (#857)
+## Parse a type definition: ['##' doc comment] 'type name [param ...] = typeScheme'; 'type Pair a b = T' and 'type Pair = ∀a, b. T' both mean 'type Pair = forall a, b. T' (#857)
 term typeDefinitionParser =
   λmodName. parsers.bind
       (docCommentBlock modName)
@@ -1583,15 +1583,20 @@ term typeDefinitionParser =
                       (keyword "=")
                       (λ_. parsers.map
                           (λts0.
-                            let ts := TypeScheme{
-                              variables = TypeScheme[variables] ts0,
-                              body = lists.foldl
+                            let wrapForalls := λvs, body. lists.foldl
                                   (λt, v. Type{
                                       forall = ForallType{
                                         parameter = v,
                                         body = t}})
-                                  (TypeScheme[body] ts0)
-                                  (lists.reverse params),
+                                  body
+                                  (lists.reverse vs) in
+                            let ts := TypeScheme{
+                              variables = [],
+                              body = wrapForalls
+                                  params
+                                  (wrapForalls
+                                    (TypeScheme[variables] ts0)
+                                    (TypeScheme[body] ts0)),
                               constraints = TypeScheme[constraints] ts0} in
                             let reattached := reattachTypeDescriptionToBody
                                 mmeta

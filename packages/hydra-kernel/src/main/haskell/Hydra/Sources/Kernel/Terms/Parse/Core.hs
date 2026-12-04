@@ -644,10 +644,11 @@ abutting = Parsing.parser ("input" ~>
     (Parsing.parseResultSuccess (Parsing.parseSuccess unit (var "input")))
     (Parsing.parseResultFailure (Parsing.parseError (string "expected no space before '.<'") (var "input"))))
 
--- | Parse the '∀' that opens a term or primitive signature's scheme header, or its ASCII spelling 'forall'
--- (#857 R9). Position decides: inside a type, including a type definition's body, 'forall' stays Type.forall.
-schemeHeaderKeyword :: TypedTerm (Parser String)
-schemeHeaderKeyword = P.alt
+-- | Parse the universal quantifier: '∀', or its ASCII spelling 'forall' (#857 R9). Both spellings are accepted
+-- wherever a quantifier may appear. Position decides the meaning: at the head of a term or primitive signature it
+-- opens the scheme header; inside a type, including a type definition's body, it is Type.forall.
+forallKeyword :: TypedTerm (Parser String)
+forallKeyword = P.alt
   @@ (lexeme @@ (P.map @@ (constant $ string "∀") @@ (P.char @@ int32 8704)))
   @@ (termKeyword @@ string "forall")
 
@@ -1691,12 +1692,12 @@ typeAtomWith = define "typeAtomWith" $
               P.map @@ ("b" ~> build (var "a") (var "b")) @@ typeArg)))
     eitherT = binaryT "either" (\l r -> Core.typeEither (Core.eitherType l r))
     mapT = binaryT "map" (\k v -> Core.typeMap (Core.mapType k v))
-    -- 'forall a, b, c. T' desugars to the same nested Type.forall chain as 'forall a. forall b.
+    -- 'forall a, b, c. T' (or '∀a, b, c. T') desugars to the same nested Type.forall chain as 'forall a. forall b.
     -- forall c. T' (#711, consistent with typeScheme's '∀x,y,z.' multi-binder form); the AST is
     -- unchanged, only the surface syntax gains a comma-separated binder list. The left-fold over
     -- REVERSED binders mirrors 'typeSchemeToFType's identical nested-forall construction
     -- (Scoping.hs), so the leftmost binder ends up outermost.
-    forallT = P.bind @@ (typeKeyword @@ string "forall") @@ (constant $
+    forallT = P.bind @@ forallKeyword @@ (constant $    -- '∀' or 'forall' (#857)
       P.bind @@ (sepEndBy1 @@ (asTerm binderName) @@ (typeKeyword @@ string ",")) @@ ("vs" ~>
         P.bind @@ (typeKeyword @@ string ".") @@ (constant $
           P.map @@ ("body" ~>
@@ -2093,7 +2094,7 @@ termSignature = define "termSignature" $
   doc "Parse a term signature: either '∀' [binderName (',' binderName)*] '.' [constraints '⇒'] arrow chain, or (when there are no type variables) a bare arrow chain with no '∀.' header at all" $
   P.bind @@ (
     P.alt
-      @@ (P.bind @@ schemeHeaderKeyword @@ (constant $    -- '∀', or ASCII 'forall' in scheme position (#857)
+      @@ (P.bind @@ forallKeyword @@ (constant $    -- '∀', or ASCII 'forall' in scheme position (#857)
             P.bind @@ (sepEndBy @@ (asTerm binderName) @@ (lexeme @@ (P.char @@ int32 44))) @@ ("vars" ~>    -- ','
               P.bind @@ (lexeme @@ (P.char @@ int32 46)) @@ (constant $    -- '.'
                 -- 'try' needed here for the same reason as typeScheme's header (#711): a
@@ -2171,7 +2172,7 @@ primitiveSignature = define "primitiveSignature" $
     -- The optional '∀vars. [constraints ⇒]' header, followed by the given value-parameter grammar.
     withHeader :: TypedTerm (Parser ([Parameter], Result)) -> TypedTerm (Parser TermSignature)
     withHeader valueParams = P.alt
-      @@ (P.bind @@ schemeHeaderKeyword @@ (constant $    -- '∀', or ASCII 'forall' in scheme position (#857)
+      @@ (P.bind @@ forallKeyword @@ (constant $    -- '∀', or ASCII 'forall' in scheme position (#857)
             P.bind @@ (sepEndBy @@ (asTerm binderName) @@ (lexeme @@ (P.char @@ int32 44))) @@ ("vars" ~>    -- ','
               P.bind @@ (lexeme @@ (P.char @@ int32 46)) @@ (constant $    -- '.'
                 P.bind @@ (P.optional @@ (P.try @@ constraintsBlock)) @@ ("mcs" ~>

@@ -2234,7 +2234,7 @@ term typeAtomWith =
                                     (λ_. parsers.pure Type{either = EitherType{left = a, right = b}}))))))
                   (parsers.bind arg (λa. parsers.map (λb. Type{either = EitherType{left = a, right = b}}) arg))),
             parsers.bind
-              (typeKeyword "forall")
+              (parsers.alt (lexeme (parsers.map (λ_. "∀") (parsers.char 8704:int32))) (termKeyword "forall"))
               (λ_. parsers.bind
                   (sepEndBy1 binderName (typeKeyword ","))
                   (λvs. parsers.bind

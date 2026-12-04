@@ -1338,7 +1338,7 @@ stripSpansInType = define "stripSpansInType" $
 -- entry that a hand-built (unparsed) type never has, breaking structural comparison (#711).
 typeDefinitionParser :: TypedTermDefinition (ModuleName -> Parser Definition)
 typeDefinitionParser = define "typeDefinitionParser" $
-  doc "Parse a type definition: ['##' doc comment] 'type name [param ...] = typeScheme'; 'type Pair a b = T' means 'type Pair = forall a, b. T' (#857)" $
+  doc "Parse a type definition: ['##' doc comment] 'type name [param ...] = typeScheme'; 'type Pair a b = T' and 'type Pair = ∀a, b. T' both mean 'type Pair = forall a, b. T' (#857)" $
   "modName" ~>
   P.bind @@ (docCommentBlock @@ var "modName") @@ ("mmeta" ~>
     P.bind @@ (keyword @@ string "type") @@ (constant $
@@ -1346,11 +1346,16 @@ typeDefinitionParser = define "typeDefinitionParser" $
         P.bind @@ (P.many @@ (asTerm ParseCore.binderName)) @@ ("params" ~>
         P.bind @@ (keyword @@ string "=") @@ (constant $
           P.map @@ ("ts0" ~>
-              -- Declared parameters become the same nested Type.forall chain that 'forall a, b.' produces.
-              "ts" <~ Core.typeScheme (Core.typeSchemeVariables $ var "ts0")
-                (Lists.foldl ("t" ~> "v" ~> Core.typeForall (Core.forallType (var "v") (var "t")))
-                  (Core.typeSchemeBody $ var "ts0")
-                  (Lists.reverse $ var "params"))
+              -- Declared parameters, and the variables of a '∀a, b.' header, become the same nested Type.forall
+              -- chain that 'forall a, b.' produces, so that 'type T a = X', 'type T = ∀a. X' and
+              -- 'type T = forall a. X' all define the same type (#857). The parameters are outermost.
+              "wrapForalls" <~ ("vs" ~> "body" ~>
+                Lists.foldl ("t" ~> "v" ~> Core.typeForall (Core.forallType (var "v") (var "t")))
+                  (var "body")
+                  (Lists.reverse $ var "vs")) $
+              "ts" <~ Core.typeScheme (list ([] :: [TypedTerm Name]))
+                (var "wrapForalls" @@ var "params" @@
+                  (var "wrapForalls" @@ (Core.typeSchemeVariables $ var "ts0") @@ (Core.typeSchemeBody $ var "ts0")))
                 (Core.typeSchemeConstraints $ var "ts0") $
               "reattached" <~ (reattachTypeDescriptionToBody @@ var "mmeta" @@ (stripSpansInType @@ (Core.typeSchemeBody $ var "ts"))) $
               Packaging.definitionType
