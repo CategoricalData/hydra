@@ -26,9 +26,14 @@ echo '{"v":1}' > "$SRC/mod.json"
 echo 'generated' > "$OUT/Mod.hs"
 
 "$HYDRA_ROOT_DIR/bin/digest.sh" refresh-input --package "$PKG" --dist-json-root "$JSON_ROOT" >/dev/null
-# Make the digest look Phase-1 shaped: extra entries bash refresh-input can't reproduce.
-jq '.moduleHashes += [{key:"test839.mod",value:"merkle"},{key:"test839.dsl",value:"x"}]' "$IN_DIGEST" \
-    > "$IN_DIGEST.new" && mv "$IN_DIGEST.new" "$IN_DIGEST"
+# Make the digest look Phase-1 shaped: extra entries bash refresh-input can't reproduce, with the
+# selfHash over all entries recomputed as the Haskell writer does.
+self_hash_of() { jq -r '.moduleHashes[] | "\(.key)\t\(.value)"' "$1" | LC_ALL=C sort | sha256sum | cut -d' ' -f1; }
+phase1_shape() {
+    jq '.moduleHashes += [{key:"test839.mod",value:"merkle"},{key:"test839.dsl",value:"x"}]' "$1" > "$1.new"
+    jq --arg s "$(self_hash_of "$1.new")" '.selfHash = $s' "$1.new" > "$1" && rm -f "$1.new"
+}
+phase1_shape "$IN_DIGEST"
 PHASE1_SUM="$(sha256sum "$IN_DIGEST")"
 "$HYDRA_ROOT_DIR/bin/digest.sh" refresh --inputs "$IN_DIGEST" --output-dir "$OUT" \
     --output-digest "$OUT_DIGEST" >/dev/null
@@ -59,6 +64,22 @@ grep -q '"jsonContent:mod.json"' "$IN_DIGEST" || fail "stale digest was not refr
 "$HYDRA_ROOT_DIR/bin/digest.sh" refresh --inputs "$IN_DIGEST" --output-dir "$OUT" \
     --output-digest "$OUT_DIGEST" >/dev/null
 assemble_check_fresh "$IN_DIGEST" "$OUT" "$OUT_DIGEST" >/dev/null || fail "not fresh after re-stamping"
+
+# #841: the refresh keeps the Phase-1 writer's own entries and updates only the JSON hashes, so a later
+# Phase 1 that rewrites the same content leaves outputs stamped in between fresh (no ping-pong).
+[ "$(jq -r '.moduleHashes[] | select(.key=="test839.mod") | .value' "$IN_DIGEST")" = merkle ] \
+    || fail "refresh dropped or changed a Phase-1 namespace entry"
+jq -e '.moduleHashes[] | select(.key=="test839.dsl")' "$IN_DIGEST" >/dev/null \
+    || fail "refresh dropped a Phase-1 DSL entry"
+[ "$(jq -r '.moduleHashes[] | select(.key=="jsonContent:mod.json") | .value' "$IN_DIGEST")" \
+    = "$(sha256sum "$SRC/mod.json" | cut -d' ' -f1)" ] || fail "jsonContent entry not updated"
+[ "$(jq -r '.selfHash' "$IN_DIGEST")" = "$(self_hash_of "$IN_DIGEST")" ] \
+    || fail "selfHash not recomputed over the refreshed entries"
+# Phase 1 rewrites the digest from scratch: JSON hashes of the current files plus its own entries.
+"$HYDRA_ROOT_DIR/bin/digest.sh" refresh-input --package "$PKG" --dist-json-root "$JSON_ROOT" >/dev/null
+phase1_shape "$IN_DIGEST"
+assemble_check_fresh_readonly "$IN_DIGEST" "$OUT" "$OUT_DIGEST" >/dev/null \
+    || fail "a Phase-1 rewrite of unchanged content invalidated an output stamped after the refresh"
 
 # Test source set: Phase-1 test digests carry no jsonContent keys, so staleness is by mtime.
 TSRC="$JSON_ROOT/$PKG/src/test/json"; TDIG="$JSON_ROOT/$PKG/build/test/digest.json"

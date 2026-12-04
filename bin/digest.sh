@@ -7,7 +7,7 @@
 #   digest.sh fresh         --inputs <file> --output-dir <dir> --output-digest <file>
 #                           [--keep-paths-from <manifest>] [--check-only]
 #   digest.sh refresh       --inputs <file> --output-dir <dir> --output-digest <file>
-#   digest.sh refresh-input --package <pkg> --dist-json-root <dir> [--source-set main|test]
+#   digest.sh refresh-input --package <pkg> --dist-json-root <dir> [--source-set main|test] [--json-only]
 #   digest.sh input-current --package <pkg> --dist-json-root <dir> [--source-set main|test]
 #
 # `refresh-input` rewrites a package's INPUT digest from current on-disk state:
@@ -66,6 +66,8 @@ Usage:
            digest (declared-namespace scan + JSON content, #469); --source-set
            test writes the test input digest (full module-universe source hash,
            mirroring Generation.refreshDigestAt; package-independent, #773).
+           --json-only updates only the jsonContent:* entries of an existing
+           digest and keeps the rest as its writer recorded them (#841).
 EOF
 }
 
@@ -747,6 +749,50 @@ do_refresh_input_test() {
   echo "  digest.sh refresh-input: wrote $dpath ($n test-json entries, test source set)"
 }
 
+# refresh-input --json-only (#841): bring an existing input digest's jsonContent:* entries up to date
+# with the current dist/json files, keeping every other entry exactly as its writer recorded it.
+# Phase 1's Haskell writer records Merkle-folded namespace hashes plus DSL-module keys, which the
+# full refresh-input cannot reproduce; replacing them makes the next Phase 1 rewrite flip every
+# downstream output digest to a miss although nothing changed. The JSON entries alone still change
+# whenever the transform inputs change. selfHash is recomputed only if the digest has one. Without
+# an existing digest there is nothing to keep, so this falls back to the full refresh.
+do_refresh_input_json_only() {
+  local pkg="$1" dist_json_root="$2" set="$3"
+  local dpath="$dist_json_root/$pkg/build/$set/digest.json"
+  local json_root="$dist_json_root/$pkg/src/$set/json"
+  if [ ! -f "$dpath" ]; then
+    if [ "$set" = "test" ]; then do_refresh_input_test "$pkg" "$dist_json_root"
+    else do_refresh_input "$pkg" "$dist_json_root"; fi
+    return
+  fi
+
+  local tmpd; tmpd="$(mktemp -d)"
+  # shellcheck disable=SC2064
+  trap "rm -rf '$tmpd'" RETURN
+
+  jq -r '(.moduleHashes // [])[] | select(.key | startswith("jsonContent:") | not) | "\(.key)\t\(.value)"' \
+    "$dpath" > "$tmpd/kept.tsv"
+  local f
+  if [ -d "$json_root" ]; then
+    find "$json_root" -type f -name '*.json' -not -path '*/.*' | LC_ALL=C sort | while IFS= read -r f; do
+      printf 'jsonContent:%s\t%s\n' "$(make_relative_to "$json_root" "$f")" "$(hash_file "$f")"
+    done > "$tmpd/json.tsv"
+  else
+    : > "$tmpd/json.tsv"
+  fi
+  local self_hash; self_hash="$(cat "$tmpd/kept.tsv" "$tmpd/json.tsv" | compute_self_hash)"
+  cat "$tmpd/kept.tsv" "$tmpd/json.tsv" | jq -R -s '
+    split("\n") | map(select(length>0) | split("\t") | {key:.[0], value:.[1]})
+  ' > "$tmpd/modules.json"
+
+  jq --arg self "$self_hash" --slurpfile modules "$tmpd/modules.json" '
+    .moduleHashes = $modules[0] | if has("selfHash") then .selfHash = $self else . end
+  ' "$dpath" > "$dpath.tmp.$$" && mv -f "$dpath.tmp.$$" "$dpath"
+
+  echo "  digest.sh refresh-input: updated $dpath ($(grep -c . "$tmpd/json.tsv" || true) json entries;" \
+    "kept $(grep -c . "$tmpd/kept.tsv" || true) other entries, --json-only)"
+}
+
 # input-current: exit 0 iff the on-disk input digest is consistent with the current
 # dist/json content, WITHOUT rewriting it (#839). Git operations change tracked
 # dist/json sources but never the gitignored build/ digests, so a stale digest can
@@ -789,7 +835,7 @@ main() {
   [ $# -ge 1 ] || { usage; exit 1; }
   local cmd="$1"; shift
   local inputs="" output_dir="" output_digest="" keep_from="" check_only=""
-  local package="" dist_json_root="" source_set="main"
+  local package="" dist_json_root="" source_set="main" json_only=""
   while [ $# -gt 0 ]; do
     case "$1" in
       --inputs)          inputs="$2"; shift 2 ;;
@@ -800,6 +846,7 @@ main() {
       --package)         package="$2"; shift 2 ;;
       --dist-json-root)  dist_json_root="$2"; shift 2 ;;
       --source-set)      source_set="$2"; shift 2 ;;
+      --json-only)       json_only=1; shift ;;
       *) err "unknown argument: $1"; usage; exit 1 ;;
     esac
   done
@@ -826,7 +873,9 @@ main() {
     fresh)         do_fresh         "$inputs" "$output_dir" "$output_digest" "$keep_from" "$check_only" ;;
     refresh)       do_refresh       "$inputs" "$output_dir" "$output_digest" ;;
     refresh-input)
-      if [ "$source_set" = "test" ]; then
+      if [ -n "$json_only" ]; then
+        do_refresh_input_json_only "$package" "$dist_json_root" "$source_set"
+      elif [ "$source_set" = "test" ]; then
         do_refresh_input_test "$package" "$dist_json_root"
       else
         do_refresh_input "$package" "$dist_json_root"

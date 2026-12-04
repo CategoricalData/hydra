@@ -397,7 +397,7 @@ assemble_refresh_input_digest() {
     if ! "$HYDRA_ROOT_DIR/bin/digest.sh" input-current \
             --package "$pkg" --dist-json-root "$root" --source-set "$set_name"; then
         echo "  assemble: input digest for $pkg/$set_name is stale vs dist/json; refreshing (#839)" >&2
-        "$HYDRA_ROOT_DIR/bin/digest.sh" refresh-input \
+        "$HYDRA_ROOT_DIR/bin/digest.sh" refresh-input --json-only \
             --package "$pkg" --dist-json-root "$root" --source-set "$set_name" >&2
     fi
 }
