@@ -75,7 +75,7 @@ Description goes in `packages/`; running goes in `heads/`.
 Hand-written source destined for a published distribution package (but not part of the head's own
 compile) goes in `overlay/`.
 
-The test for `packages/` vs `overlay/`: could this code be expressed in the Hydra DSL and generated
+The test for `packages/` vs `overlay/`: could this code be expressed in Hydra and generated
 into every target language?
 If yes, it belongs in `packages/` (translingual).
 If it is inherently host-specific — primitive implementations, runtime data structures, platform

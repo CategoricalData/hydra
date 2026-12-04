@@ -40,7 +40,7 @@ The boundary follows the translingual line:
   runtime data structures (`cons_list.py`, `PersistentMap.java`), test bridges (`test_env.py`), and
   third-party library integrations (see below).
 
-Heuristic: *if the code could be expressed in the Hydra DSL and generated into every target, it belongs
+Heuristic: *if the code could be expressed in Hydra and generated into every target, it belongs
 in `packages/`; if it is inherently host-specific, it belongs in `overlay/`.*
 
 ## Namespace convention
