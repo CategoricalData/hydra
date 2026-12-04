@@ -1,0 +1,7 @@
+# Published Hydra 0.18.1 packages (PyPI) plus the SHACL validator. Requires Python >= 3.12.
+hydra-kernel==0.18.1
+hydra-python==0.18.1
+hydra-pg==0.18.1
+hydra-rdf==0.18.1
+pyshacl==0.40.2
+rdflib==7.6.0

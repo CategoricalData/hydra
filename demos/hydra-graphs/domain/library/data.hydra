@@ -1,0 +1,51 @@
+## Example data for the library catalog
+module demo.library.data
+
+import demo.library.model
+
+## Ursula K. Le Guin
+term leGuin : Author = Author{name = "Ursula K. Le Guin", born = given(1929:int32)}
+
+## Isaac Asimov
+term asimov : Author = Author{name = "Isaac Asimov", born = given(1920:int32)}
+
+## Agatha Christie
+term christie : Author = Author{name = "Agatha Christie", born = none}
+
+## A Wizard of Earthsea
+term earthsea : Book = Book{
+  title = "A Wizard of Earthsea",
+  author = leGuin,
+  genre = inject(Genre){fantasy = unit},
+  year = 1968:int32,
+  keywords = ["magic", "islands", "coming of age"]}
+
+## The Dispossessed
+term dispossessed : Book = Book{
+  title = "The Dispossessed",
+  author = leGuin,
+  genre = inject(Genre){scienceFiction = unit},
+  year = 1974:int32,
+  keywords = ["anarchism", "physics"]}
+
+## Foundation
+term foundation : Book = Book{
+  title = "Foundation",
+  author = asimov,
+  genre = inject(Genre){scienceFiction = unit},
+  year = 1951:int32,
+  keywords = ["empire", "psychohistory"]}
+
+## Murder on the Orient Express
+term orientExpress : Book = Book{
+  title = "Murder on the Orient Express",
+  author = christie,
+  genre = inject(Genre){mystery = unit},
+  year = 1934:int32,
+  keywords = ["train", "detective"]}
+
+## A small public library
+term townLibrary : Library = Library{
+  name = "Town Library",
+  city = "Springfield",
+  books = [earthsea, dispossessed, foundation, orientExpress]}

@@ -1,0 +1,55 @@
+## A small library catalog: the placeholder ontology for the hydra-graphs demo
+module demo.library.model
+
+import hydra.core.model
+
+## A person who writes books
+type Author = record{
+
+  ## The author's full name
+  name: string,
+
+  ## The year the author was born, if known
+  born: optional<int32>}
+
+## A literary genre
+type Genre = union{
+
+  ## Invented worlds and magic
+  fantasy: unit,
+
+  ## Science and the future
+  scienceFiction: unit,
+
+  ## Crime and detection
+  mystery: unit}
+
+## A published book
+type Book = record{
+
+  ## The book's title
+  title: string,
+
+  ## The book's author
+  author: Author,
+
+  ## The book's genre
+  genre: Genre,
+
+  ## The year of first publication
+  year: int32,
+
+  ## Subject keywords
+  keywords: list<string>}
+
+## A library holding a collection of books
+type Library = record{
+
+  ## The library's name
+  name: string,
+
+  ## The library's city
+  city: string,
+
+  ## The books in the collection
+  books: list<Book>}
