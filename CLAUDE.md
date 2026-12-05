@@ -19,9 +19,10 @@ JVM/native Lisp dialects also self-host (Emacs Lisp is still maturing as a host 
 implementation status).
 
 The `hydra-kernel` modules are sourced from textual `.hydra` files (`packages/hydra-kernel/src/main/hydra/`) in Phase 1
-(the whole kernel, including `hydra.core.lib.*`). Until the Haskell DSL copies of the
-`.hydra`-sourced modules are deleted, edit **both** and keep them equal
-(`bin/verify-hydra-sources.sh` checks byte-identity).
+(the whole kernel, including `hydra.core.lib.*`). Write **new** kernel code in `.hydra` only
+(list such modules in `hydraAuthored` in `packages/hydra-kernel/package.json`).
+Until the remaining Haskell DSL copies of `.hydra`-sourced modules are deleted, an edit to a module
+that still has one must change **both** and keep them equal (`bin/verify-hydra-sources.sh` checks byte-identity).
 See [Textual sources](docs/build-system.md#textual-hydra-sources).
 
 The Java, Python, and Scala coder DSL sources (`packages/hydra-{java,python,scala}/`), and
