@@ -519,17 +519,20 @@ reportAndExitOnFailure label findings = do
   if validationFindingsNull findings
     then putStrLn $ "  Validation (" ++ label ++ "): all packages valid."
     else do
-      let ValidationFindings pkgFailures typeFailures termFailures = findings
+      let ValidationFindings pkgFailures typeFailures termFailures annotationFailures = findings
       putStrLn $ "  Validation (" ++ label ++ "): "
         ++ show (length pkgFailures) ++ " packaging failure(s), "
         ++ show (length typeFailures) ++ " core-type failure(s), "
-        ++ show (length termFailures) ++ " core-term failure(s):"
+        ++ show (length termFailures) ++ " core-term failure(s), "
+        ++ show (length annotationFailures) ++ " type-annotation failure(s):"
       mapM_ (\(pkg, e) -> putStrLn $ "  [packaging] " ++ Packaging.unPackageName (Packaging.packageName pkg)
                ++ ": " ++ PrintErrorPackaging.invalidPackageError e) pkgFailures
       mapM_ (\(m, td, e) -> putStrLn $ "  [core/type] " ++ Packaging.unModuleName (Kernel.moduleName m)
                ++ "." ++ Core.unName (Packaging.typeDefinitionName td) ++ ": " ++ PrintErrorCore.invalidTypeError e) typeFailures
       mapM_ (\(m, td, e) -> putStrLn $ "  [core/term] " ++ Packaging.unModuleName (Kernel.moduleName m)
                ++ "." ++ Core.unName (Packaging.termDefinitionName td) ++ ": " ++ PrintErrorCore.invalidTermError e) termFailures
+      mapM_ (\(m, td, e) -> putStrLn $ "  [core/type-annotation] " ++ Packaging.unModuleName (Kernel.moduleName m)
+               ++ "." ++ Core.unName (Packaging.typeDefinitionName td) ++ ": " ++ PrintErrorCore.invalidTermError e) annotationFailures
       putStrLn ""
       putStrLn $ "=== FAILED: " ++ label ++ " validation ==="
       exitFailure

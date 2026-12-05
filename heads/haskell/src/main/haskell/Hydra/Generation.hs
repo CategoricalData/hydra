@@ -394,6 +394,11 @@ type TypeFailure = (Module, TypeDefinition, InvalidTypeError)
 -- | Semantic (core) findings for one term definition.
 type TermFailure = (Module, TermDefinition, InvalidTermError)
 
+-- | Findings for the annotation terms of one type definition (#872). An annotation term on a type is a term, so its
+-- findings are 'InvalidTermError's; they are kept apart from 'TypeFailure's because the two carry different error
+-- types.
+type AnnotationFailure = (Module, TypeDefinition, InvalidTermError)
+
 -- | The full set of findings from one validation pass. Structural and
 -- semantic findings are reported separately because they run as two
 -- cleanly-separated passes at two different sync phases (#575): structural
@@ -406,11 +411,12 @@ data ValidationFindings = ValidationFindings
   { validationPackageFailures :: [PackageFailure]
   , validationTypeFailures    :: [TypeFailure]
   , validationTermFailures    :: [TermFailure]
+  , validationAnnotationFailures :: [AnnotationFailure]
   } deriving (Eq, Show)
 
 validationFindingsNull :: ValidationFindings -> Bool
-validationFindingsNull (ValidationFindings pkgs types terms) =
-  null pkgs && null types && null terms
+validationFindingsNull (ValidationFindings pkgs types terms annotations) =
+  null pkgs && null types && null terms && null annotations
 
 -- #559 Step E: the packaging-validation policy consumers
 -- ('strictPackagingPackages', 'nativeOwnedPackagingPackages',
@@ -456,7 +462,7 @@ validatePackagesSemantic ::
   -> [Package]
   -> ValidationFindings
 validatePackagesSemantic profile typed exemptTypeNames exemptTermNames pkgs =
-  ValidationFindings [] typeFailures termFailures
+  ValidationFindings [] typeFailures termFailures annotationFailures
   where
     allMods = L.concatMap packageModules pkgs
     graph = modulesToGraph allMods allMods
@@ -472,6 +478,12 @@ validatePackagesSemantic profile typed exemptTypeNames exemptTermNames pkgs =
       let TypeScheme vs body _ = typeDefinitionBody td
           inScope = S.union allTypeNames (S.fromList vs)
           vr = ValidateCore.type_ profile (graphSchemaTypes graph) emptyCoreResult inScope body
+      in case validationResultErrors vr of
+           []    -> Nothing
+           err:_ -> Just err
+    -- The annotation terms of a schema-level type see only the graph's global environment (#872, #715).
+    validateTypeAnnotations td =
+      let vr = ValidateCore.typeAnnotations profile typed graph (typeSchemeBody (typeDefinitionBody td))
       in case validationResultErrors vr of
            []    -> Nothing
            err:_ -> Just err
@@ -491,6 +503,8 @@ validatePackagesSemantic profile typed exemptTypeNames exemptTermNames pkgs =
       [ (m, td, e) | m <- allMods, td <- typeDefsOf m, Just e <- [validateTypeDef td] ]
     termFailures =
       [ (m, td, e) | m <- allMods, td <- termDefsOf m, Just e <- [validateTermDef td] ]
+    annotationFailures =
+      [ (m, td, e) | m <- allMods, td <- typeDefsOf m, Just e <- [validateTypeAnnotations td] ]
 
 -- | Convert a Definition to the Binding shape that elementsToGraph (and other
 -- Binding-based kernel APIs) expects. A DefinitionTerm carries directly across;

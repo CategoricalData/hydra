@@ -83,7 +83,7 @@ packagingProfileFor = GenPackagingProfile.packagingProfileFor
 -- 'strictPackagingPackages' for the current fatal-vs-warning policy.
 validatePackagesStructural :: [Package] -> ValidationFindings
 validatePackagesStructural pkgs =
-  ValidationFindings pkgFailures [] []
+  ValidationFindings pkgFailures [] [] []
   where
     emptyPkgResult :: ValidationResult InvalidPackageError
     emptyPkgResult = ValidationResult [] []
