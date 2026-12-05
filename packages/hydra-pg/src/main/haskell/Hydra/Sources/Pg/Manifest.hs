@@ -41,7 +41,9 @@ import qualified Hydra.Sources.Pg.Query as PgQuery
 import qualified Hydra.Sources.Pg.Rdf.Environment as PgRdfEnvironment
 import qualified Hydra.Sources.Pg.Rdf.Mappings as PgRdfMappings
 import qualified Hydra.Sources.Pg.SubtermGraph as PgSubtermGraph
+import qualified Hydra.Sources.Pg.SubtypeGraph as PgSubtypeGraph
 import qualified Hydra.Sources.Pg.Test.SubtermGraph as PgSubtermGraphTest
+import qualified Hydra.Sources.Pg.Test.SubtypeGraph as PgSubtypeGraphTest
 import qualified Hydra.Sources.Pg.Test.Suite as PgTestSuite
 import qualified Hydra.Sources.Pg.TermsToElements as TermsToElements
 import qualified Hydra.Sources.Pg.Utils as PgUtils
@@ -80,6 +82,7 @@ mainModules = [
   PgRdfEnvironment.module_,
   PgRdfMappings.module_,
   PgSubtermGraph.module_,
+  PgSubtypeGraph.module_,
   TermsToElements.module_,
   PgUtils.module_,
   PrintErrorPg.module_,
@@ -118,4 +121,5 @@ mainEncodingModules = [
 testModules :: [Module]
 testModules = [
   PgSubtermGraphTest.module_,
+  PgSubtypeGraphTest.module_,
   PgTestSuite.module_]
