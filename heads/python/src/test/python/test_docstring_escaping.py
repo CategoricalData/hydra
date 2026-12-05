@@ -8,14 +8,14 @@ falls back to a non-raw, escaped string in those cases, and keeps the raw form o
 import ast
 
 import pytest
-from hydra.core.overlay.python.dsl.python import None_
+from hydra.core.overlay.python.dsl.python import Given
 from hydra.core.serialization import print_expr
 from hydra.python.serde import string_to_expr
-from hydra.python.syntax import PyString, QuoteStyle, StringPrefix
+from hydra.python.syntax import QuoteStyle, String, StringPrefix
 
 
 def _emit(doc):
-    s = PyString(value=doc, prefix=StringPrefix.RAW, quote_style=QuoteStyle.TRIPLE_DOUBLE)
+    s = String(value=doc, prefix=Given(StringPrefix.RAW), quote_style=QuoteStyle.TRIPLE_DOUBLE)
     return print_expr(string_to_expr(s))
 
 
