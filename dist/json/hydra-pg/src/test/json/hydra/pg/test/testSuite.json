@@ -7,6 +7,7 @@
     "provisions": []},
   "dependencies": [
     {"module": "hydra.pg.test.subtermGraph"},
+    {"module": "hydra.pg.test.subtypeGraph"},
     {"module": "hydra.core.paths"},
     {"module": "hydra.core.ast"},
     {"module": "hydra.core.coders"},
@@ -53,7 +54,9 @@
                 "fields": [
                   {"name": "name", "term": {"literal": {"string": "pg"}}},
                   {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
-                  {"name": "subgroups", "term": {"list": [{"variable": "hydra.pg.test.subtermGraph.allTests"}]}},
+                  {
+                    "name": "subgroups",
+                    "term": {"list": [{"variable": "hydra.pg.test.subtermGraph.allTests"}, {"variable": "hydra.pg.test.subtypeGraph.allTests"}]}},
                   {
                     "name": "cases",
                     "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.TestCaseWithMetadata"}}}}]}},

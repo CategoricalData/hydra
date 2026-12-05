@@ -34,6 +34,7 @@
     "hydra.pg.rdf.environment",
     "hydra.pg.rdf.mappings",
     "hydra.pg.subtermGraph",
+    "hydra.pg.subtypeGraph",
     "hydra.pg.termsToElements",
     "hydra.pg.tinkerpop.examples.modern",
     "hydra.pg.tinkerpop.features",
@@ -45,4 +46,4 @@
   "manifestFormatVersion": 1,
   "moduleFormatVersion": 1,
   "package": "hydra-pg",
-  "testModules": ["hydra.pg.test.subtermGraph", "hydra.pg.test.testSuite"]}
+  "testModules": ["hydra.pg.test.subtermGraph", "hydra.pg.test.subtypeGraph", "hydra.pg.test.testSuite"]}
