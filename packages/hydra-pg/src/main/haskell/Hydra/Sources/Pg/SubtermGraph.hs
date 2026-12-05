@@ -81,7 +81,11 @@ module_ = Module {
    definitions = [
      toDefinition encodeTermGraph,
      toDefinition encodeTermNode,
+     toDefinition erasedStepText,
+     toDefinition isDataLikeTerm,
      toDefinition isLeafNode,
+     toDefinition nodeLabel,
+     toDefinition subtermStepIndex,
      toDefinition termAttributeLinkTag,
      toDefinition termAttributeLinkValue,
      toDefinition termNodeIdTerm,
@@ -105,18 +109,82 @@ termNodeIdTerm = define "termNodeIdTerm" $
       (Core.unName $ var "root")
       (Strings.concat (list [Core.unName $ var "root", string "#", PrintPaths.subtermPath @@ var "path"])))
 
--- | A term-graph node is a leaf, for property-folding purposes, if it has no `subterm` or `reference`
---   links - only (at most) `attribute` links. Such a node's own term is a scalar leaf (a literal or
---   unit; a literal carries its value as a single attribute link, per termAttributesOf, while unit has
---   none at all; variables and primitives are never nodes - they surface as reference links on the
---   parent). A leaf node is folded into a vertex property on its parent rather than given its own vertex.
+-- | The path-erased text of a subterm step, used to qualify edge labels and to key properties. Indexes
+--   are erased (they are carried as the `index` edge property instead), and field and case names stand
+--   for themselves, so the set of texts is bounded by the schema. Mirrors hydra.core.validate.paths.
+erasedStepText :: TypedTermDefinition (SubtermStep -> String)
+erasedStepText = define "erasedStepText" $
+  doc "The path-erased text of a subterm step: indexes dropped, field and case names kept" $
+  "step" ~>
+  match _SubtermStep (var "step") (Just $ PrintPaths.subtermStep @@ var "step") [
+    _SubtermStep_injectField>>: "n" ~> Core.unName $ var "n",
+    _SubtermStep_listElement>>: constant $ string "listElement",
+    _SubtermStep_mapEntry>>: constant $ string "mapEntry",
+    _SubtermStep_optionalGiven>>: constant $ string "optionalElement",
+    _SubtermStep_recordField>>: "n" ~> Core.unName $ var "n",
+    _SubtermStep_setElement>>: constant $ string "setElement"]
+
+-- | A term is data-like if it is built only from literals, unit, and the collection constructors
+--   (list, set, map, pair, optional, either) over data-like
+--   terms. A data-like subterm below a step without an index is folded into a property of the owning
+--   vertex, as a whole term, rather than being given vertices of its own.
+isDataLikeTerm :: TypedTermDefinition (Term -> Bool)
+isDataLikeTerm = define "isDataLikeTerm" $
+  doc "Whether a term consists only of literals, unit and collections thereof" $
+  "t" ~>
+  "all" <~ ("ts" ~> Lists.foldl ("acc" ~> "x" ~> Logic.and (var "acc") (isDataLikeTerm @@ var "x")) true (var "ts")) $
+  match _Term (var "t") (Just false) [
+    _Term_annotated>>: "at" ~> isDataLikeTerm @@ (Core.annotatedTermBody $ var "at"),
+    _Term_either>>: "e" ~> Eithers.either ("l" ~> isDataLikeTerm @@ var "l") ("r" ~> isDataLikeTerm @@ var "r") (var "e"),
+    _Term_list>>: "els" ~> var "all" @@ var "els",
+    _Term_literal>>: constant true,
+    _Term_map>>: "m" ~> var "all" @@ Lists.concat (Lists.map
+      ("kv" ~> list [Pairs.first $ var "kv", Pairs.second $ var "kv"])
+      (Maps.toList (var "m" :: TypedTerm (M.Map Term Term)))),
+    _Term_optional>>: "m" ~> Optionals.match (var "m") true ("x" ~> isDataLikeTerm @@ var "x"),
+    _Term_pair>>: "p" ~> var "all" @@ list [Pairs.first $ var "p", Pairs.second $ var "p"],
+    _Term_set>>: "s" ~> var "all" @@ Sets.toList (var "s" :: TypedTerm (S.Set Term)),
+    _Term_unit>>: constant true]
+
+-- | A term-graph node is a leaf, for property-folding purposes, if its term is data-like (see
+--   isDataLikeTerm). Variables and primitives are never nodes - they surface as reference links on the
+--   parent - so a term containing one is not data-like. A leaf node reached by a step without an index
+--   is folded into a vertex property on its parent rather than given its own vertex.
 isLeafNode :: TypedTermDefinition (TermNode -> Bool)
 isLeafNode = define "isLeafNode" $
-  doc "Whether a term-graph node has only attribute links (no subterm or reference links), and so folds into a parent property rather than its own vertex" $
+  doc "Whether a term-graph node's term is data-like, and so folds into a parent property rather than its own vertex" $
   "node" ~>
-  Lists.isEmpty (Lists.filter
-    ("link" ~> match _TermLink (var "link") (Just true) [_TermLink_attribute>>: constant false])
-    (project _TermNode _TermNode_links @@ var "node"))
+  isDataLikeTerm @@ (project _TermNode _TermNode_term @@ var "node")
+
+-- | The label of the vertex for a term-graph node: the name of the nominal type if the node's term is a
+--   record, wrap or injection (carried by its type-name attribute), and otherwise the printed type of the
+--   node. A record node's own type is the synthesized structural record type, which would otherwise make
+--   the label depend on the shape of the type and not on its name, so that it would not match the label
+--   of the schema's vertex type for the same named type.
+nodeLabel :: TypedTermDefinition (TermNode -> String)
+nodeLabel = define "nodeLabel" $
+  doc "The vertex label of a term-graph node: its nominal type name if it has one, else its printed type" $
+  "node" ~>
+  "names" <~ Optionals.mapOptional
+    ("link" ~> match _TermLink (var "link") (Just nothing) [
+      _TermLink_attribute>>: "a" ~> match _TermAttributeLink (var "a") (Just nothing) [
+        _TermAttributeLink_injectTypeName>>: "n" ~> just (Core.unName $ var "n"),
+        _TermAttributeLink_recordTypeName>>: "n" ~> just (Core.unName $ var "n"),
+        _TermAttributeLink_wrapTypeName>>: "n" ~> just (Core.unName $ var "n")]])
+    (project _TermNode _TermNode_links @@ var "node") $
+  Optionals.match (Lists.uncons (var "names"))
+    (PrintCore.type_ @@ (project _TermNode _TermNode_type @@ var "node"))
+    ("uc" ~> Pairs.first (var "uc"))
+
+-- | The index carried by a collection step (list element, set element, map entry), if any.
+subtermStepIndex :: TypedTermDefinition (SubtermStep -> Maybe I.Int32)
+subtermStepIndex = define "subtermStepIndex" $
+  doc "The index of a list-element, set-element or map-entry step; Nothing for every other step" $
+  "step" ~>
+  match _SubtermStep (var "step") (Just nothing) [
+    _SubtermStep_listElement>>: "i" ~> just $ var "i",
+    _SubtermStep_mapEntry>>: "i" ~> just $ var "i",
+    _SubtermStep_setElement>>: "i" ~> just $ var "i"]
 
 -- | Resolve the binder node id of a lambda- or let-bound variable reference; Nothing for a primitive
 --   reference, which is not a graph binding and so has no node to point to.
@@ -197,10 +265,23 @@ encodeTermNode = define "encodeTermNode" $
   "steps" <~ unwrap _SubtermPath @@ var "path" $
   "links" <~ project _TermNode _TermNode_links @@ var "node" $
   "childPathFor" <~ ("step" ~> Paths.subtermPath (Lists.concat2 (var "steps") (list [var "step"]))) $
-  "keyFor" <~ ("p" ~> wrap PG._PropertyKey (PrintPaths.subtermPath @@ var "p")) $
+  "ownerLabel" <~ (nodeLabel @@ var "node") $
+  -- Property keys are scoped to the owning vertex type, so they are the bare erased step text; a step
+  -- carrying an index keeps it, so that several leaf values below one collection stay distinct.
+  "keyFor" <~ ("step" ~> wrap PG._PropertyKey
+    (Optionals.match (subtermStepIndex @@ var "step")
+      (erasedStepText @@ var "step")
+      ("i" ~> Strings.concat (list [erasedStepText @@ var "step", string ":", Literals.printInt32 $ var "i"])))) $
+  -- Edge labels are qualified by the out-label, since bare erased steps collide across owner types.
+  "edgeLabelFor" <~ ("step" ~> wrap PG._EdgeLabel
+    (Strings.concat (list [var "ownerLabel", string ".", erasedStepText @@ var "step"]))) $
+  "edgePropsFor" <~ ("step" ~> Optionals.match (subtermStepIndex @@ var "step")
+    (Maps.empty :: TypedTerm (M.Map PG.PropertyKey Term))
+    ("i" ~> Maps.fromList (list [pair (wrap PG._PropertyKey (string "index"))
+      (Core.termLiteral $ Core.literalInteger $ Core.integerValueInt32 $ var "i")]))) $
   -- Attribute keys are suffixed by the attribute's own variant tag: several attribute links can occur
   -- at this same node (hence the same path), so the bare path alone would not be a unique key.
-  "attrKeyFor" <~ ("a" ~> wrap PG._PropertyKey (Strings.concat (list [PrintPaths.subtermPath @@ var "path", string "@", termAttributeLinkTag @@ var "a"]))) $
+  "attrKeyFor" <~ ("a" ~> wrap PG._PropertyKey (Strings.concat (list [string "@", termAttributeLinkTag @@ var "a"]))) $
   -- One (own-property?, descendant vertices, descendant edges) triple per link, as a pair of pairs
   -- (Hydra DSL tuples go no wider than pairs): (ownProperty, (vertices, edges)).
   "perLink" <~ Lists.map
@@ -214,19 +295,25 @@ encodeTermNode = define "encodeTermNode" $
         "step">: project _SubtermLink _SubtermLink_step @@ var "sl",
         "child">: project _SubtermLink _SubtermLink_child @@ var "sl",
         "childPath">: var "childPathFor" @@ var "step"]
-        $ Logic.ifElse (isLeafNode @@ var "child")
-          (pair (just (pair (var "keyFor" @@ var "childPath") (project _TermNode _TermNode_term @@ var "child")))
+        $ Logic.ifElse (Logic.and (isLeafNode @@ var "child") (Optionals.isNone (subtermStepIndex @@ var "step")))
+          (pair (just (pair (var "keyFor" @@ var "step") (project _TermNode _TermNode_term @@ var "child")))
             (pair (list ([] :: [TypedTerm (PG.Vertex Term)])) (list ([] :: [TypedTerm (PG.Edge Term)]))))
           (lets [
             "sub">: encodeTermNode @@ var "root" @@ var "childPath" @@ var "child",
+            "childEdge">: record PG._Edge [
+              PG._Edge_label>>: var "edgeLabelFor" @@ var "step",
+              PG._Edge_id>>: Core.termLiteral $ Core.literalString (Strings.concat (list [Core.unName $ var "root", string "#", PrintPaths.subtermPath @@ var "childPath"])),
+              PG._Edge_out>>: termNodeIdTerm @@ var "nid",
+              PG._Edge_in>>: termNodeIdTerm @@ (Paths.termNodeId (var "root") (var "childPath")),
+              PG._Edge_properties>>: var "edgePropsFor" @@ var "step"],
             "childVertex">: record PG._Vertex [
-              PG._Vertex_label>>: wrap PG._VertexLabel (PrintCore.type_ @@ (project _TermNode _TermNode_type @@ var "child")),
+              PG._Vertex_label>>: wrap PG._VertexLabel (nodeLabel @@ var "child"),
               PG._Vertex_id>>: termNodeIdTerm @@ (Paths.termNodeId (var "root") (var "childPath")),
               PG._Vertex_properties>>: (Pairs.first (var "sub") :: TypedTerm (M.Map PG.PropertyKey Term))]]
             $ pair (nothing :: TypedTerm (Maybe (PG.PropertyKey, Term)))
                 (pair
                   (Lists.concat2 (list [var "childVertex"]) (Pairs.first (Pairs.second (var "sub"))))
-                  (Pairs.second (Pairs.second (var "sub"))))),
+                  (Lists.concat2 (list [var "childEdge"]) (Pairs.second (Pairs.second (var "sub")))))),
       _TermLink_reference>>: "rl" ~> lets [
         "step">: project _TermReferenceLink _TermReferenceLink_step @@ var "rl",
         "target">: project _TermReferenceLink _TermReferenceLink_target @@ var "rl",
@@ -240,15 +327,15 @@ encodeTermNode = define "encodeTermNode" $
           (Optionals.match (termReferencePrimitiveName @@ var "target")
             (pair (var "noProp") (pair (var "noVertices") (var "noEdges")))
             ("pname" ~> pair
-              (just (pair (var "keyFor" @@ var "edgePath") (Core.termLiteral $ Core.literalString $ Core.unName (var "pname"))))
+              (just (pair (var "keyFor" @@ var "step") (Core.termLiteral $ Core.literalString $ Core.unName (var "pname"))))
               (pair (var "noVertices") (var "noEdges"))))
           ("targetId" ~> lets [
             "edge">: record PG._Edge [
-              PG._Edge_label>>: wrap PG._EdgeLabel (var "edgeKey"),
+              PG._Edge_label>>: var "edgeLabelFor" @@ var "step",
               PG._Edge_id>>: Core.termLiteral $ Core.literalString (Strings.concat (list [Core.unName $ var "root", string "#", var "edgeKey"])),
               PG._Edge_out>>: termNodeIdTerm @@ var "nid",
               PG._Edge_in>>: termNodeIdTerm @@ var "targetId",
-              PG._Edge_properties>>: (Maps.empty :: TypedTerm (M.Map PG.PropertyKey Term))]]
+              PG._Edge_properties>>: var "edgePropsFor" @@ var "step"]]
             $ pair (var "noProp") (pair (var "noVertices") (list [var "edge"])))])
     (var "links") $
   "ownProps" <~ Maps.fromList (Optionals.mapOptional (reify Pairs.first) (var "perLink")) $
@@ -275,7 +362,7 @@ encodeTermGraph = define "encodeTermGraph" $
       "emptyPath">: Paths.subtermPath (list ([] :: [TypedTerm SubtermStep])),
       "sub">: encodeTermNode @@ var "name" @@ var "emptyPath" @@ var "node",
       "rootVertex">: record PG._Vertex [
-        PG._Vertex_label>>: wrap PG._VertexLabel (PrintCore.type_ @@ (project _TermNode _TermNode_type @@ var "node")),
+        PG._Vertex_label>>: wrap PG._VertexLabel (nodeLabel @@ var "node"),
         PG._Vertex_id>>: termNodeIdTerm @@ (Paths.termNodeId (var "name") (var "emptyPath")),
         PG._Vertex_properties>>: (Pairs.first (var "sub") :: TypedTerm (M.Map PG.PropertyKey Term))]]
       $ pair (Lists.concat2 (list [var "rootVertex"]) (Pairs.first (Pairs.second (var "sub"))))
