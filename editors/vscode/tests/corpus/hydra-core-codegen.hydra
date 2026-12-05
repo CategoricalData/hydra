@@ -720,6 +720,52 @@ term generateSourceFiles =
                       _ = none})
                   (Module[definitions] mod)))))
         modsToGenerate in
+    let mixedModuleNames := sets.fromList
+        (lists.map
+          (λm. Module[name] m)
+          (lists.filter
+            (λm. and
+                (not
+                  (lists.isEmpty
+                    (optionals.givens
+                      (lists.map
+                        (λd. case Definition d {
+                            type td = given((λname, typ.
+                                let schemaTerm := Term{
+                                  variable = Name{"hydra.core.model.Type"}} in
+                                let dataTerm := normalizeTermAnnotations
+                                    Term{
+                                      annotated = AnnotatedTerm{
+                                        body = encode.model.type typ,
+                                        annotation = wrapAnnotationMap
+                                            (maps.fromList [(keyType, schemaTerm)])}} in
+                                Binding{
+                                  name = name,
+                                  term = dataTerm,
+                                  typeScheme = given(TypeScheme{
+                                      variables = [],
+                                      body = Type{
+                                        variable = Name{"hydra.core.model.Type"}},
+                                      constraints = maps.empty})})
+                                (TypeDefinition[name] td)
+                                (TypeScheme[body]
+                                  (TypeDefinition[body] td))),
+                            _ = none})
+                        (Module[definitions] m)))))
+                (not
+                  (lists.isEmpty
+                    (optionals.givens
+                      (lists.map
+                        (λd. case Definition d {
+                            term td = given(Binding{
+                                name = TermDefinition[name] td,
+                                term = TermDefinition[body] td,
+                                typeScheme = optionals.map
+                                    termSignatureToTypeScheme
+                                    (TermDefinition[signature] td)}),
+                            _ = none})
+                        (Module[definitions] m))))))
+            modsToGenerate)) in
     let closureMods := moduleDepsTransitive
         namespaceMap
         (lists.concat2
@@ -798,167 +844,233 @@ term generateSourceFiles =
             schemaGraph
             nameLists
             cx)
-          (λschemaResult.
-            let defLists := second schemaResult in
-            let schemaGraphWithTypes := Graph{
-              boundTerms = Graph[boundTerms] schemaGraph,
-              boundTypes = Graph[boundTypes] schemaGraph,
-              classConstraints = Graph[classConstraints] schemaGraph,
-              lambdaVariables = Graph[lambdaVariables] schemaGraph,
-              metadata = Graph[metadata] schemaGraph,
-              primitives = Graph[primitives] schemaGraph,
-              schemaTypes = schemaTypes2,
-              typeVariables = Graph[typeVariables] schemaGraph} in
-            eithers.map
-              (λxs. lists.concat xs)
-              (eithers.mapList
-                (λp.
-                  let mod := first p in
-                  let defs := second p in
-                  eithers.map
-                    (λm. maps.toList m)
-                    (printDefinitions
-                      mod
-                      (lists.map
-                        (λd. Definition{
-                            type = d})
-                        defs)
-                      cx
-                      schemaGraphWithTypes))
-                (lists.zip typeModulesToGenerate defLists)))))
-      (λschemaFiles. eithers.bind
-          (ifElse
-            (lists.isEmpty termModulesToGenerate)
-            right([])
-            (let namespaces := lists.map
-                (λm. Module[name] m)
-                termModulesToGenerate
-            in eithers.bind
-              (dataGraphToDefinitions
-                constraints
-                doInfer
-                doExpand
-                doHoistCaseStatements
-                doHoistPolymorphicLetBindings
-                dataElements
-                dataGraph
-                namespaces
-                cx)
-              (λdataResult.
-                let g1 := first dataResult in
-                let defLists := second dataResult in
-                let defName := λd. case Definition d {
-                      term td = TermDefinition[name] td,
-                      type td = TypeDefinition[name] td,
-                      primitive pd = PrimitiveDefinition[name] pd} in
-                let refreshModule := λels, m. Module{
-                      name = Module[name] m,
-                      metadata = Module[metadata] m,
-                      dependencies = Module[dependencies] m,
-                      definitions = optionals.givens
+          (λschemaResult. right(second schemaResult))))
+      (λschemaDefLists.
+        let typeModulesWithDefs := lists.zip
+            typeModulesToGenerate
+            schemaDefLists in
+        let typeDefsByModule := maps.fromList
+            (lists.map
+              (λp. (Module[name] (first p), second p))
+              typeModulesWithDefs) in
+        let schemaGraphWithTypes := Graph{
+          boundTerms = Graph[boundTerms] schemaGraph,
+          boundTypes = Graph[boundTypes] schemaGraph,
+          classConstraints = Graph[classConstraints] schemaGraph,
+          lambdaVariables = Graph[lambdaVariables] schemaGraph,
+          metadata = Graph[metadata] schemaGraph,
+          primitives = Graph[primitives] schemaGraph,
+          schemaTypes = schemaTypes2,
+          typeVariables = Graph[typeVariables] schemaGraph} in
+        eithers.bind
+          (eithers.map
+            (λxs. lists.concat xs)
+            (eithers.mapList
+              (λp.
+                let mod := first p in
+                let defs := second p in
+                eithers.map
+                  (λm. maps.toList m)
+                  (printDefinitions
+                    mod
+                    (lists.map
+                      (λd. Definition{
+                          type = d})
+                      defs)
+                    cx
+                    schemaGraphWithTypes))
+              (lists.filter
+                (λp. not
+                    (sets.member
+                      (Module[name] (first p))
+                      mixedModuleNames))
+                typeModulesWithDefs)))
+          (λschemaFiles. eithers.bind
+              (ifElse
+                (lists.isEmpty termModulesToGenerate)
+                right([])
+                (let namespaces := lists.map
+                    (λm. Module[name] m)
+                    termModulesToGenerate
+                in eithers.bind
+                  (dataGraphToDefinitions
+                    constraints
+                    doInfer
+                    doExpand
+                    doHoistCaseStatements
+                    doHoistPolymorphicLetBindings
+                    dataElements
+                    dataGraph
+                    namespaces
+                    cx)
+                  (λdataResult.
+                    let g1 := first dataResult in
+                    let defLists := second dataResult in
+                    let g1WithTypes := ifElse
+                        (sets.isEmpty mixedModuleNames)
+                        g1
+                        (let typeBoundTerms := maps.fromList
+                            (lists.map
+                              (λb. (Binding[name] b, Binding[term] b))
+                              schemaElements) in
+                        let typeBoundTypes := maps.fromList
+                            (optionals.givens
+                              (lists.map
+                                (λb. optionals.map
+                                    (λts. (Binding[name] b, ts))
+                                    (Binding[typeScheme] b))
+                                schemaElements)) in
+                        let g1a := Graph{
+                          boundTerms = maps.union
+                              (Graph[boundTerms] g1)
+                              typeBoundTerms,
+                          boundTypes = Graph[boundTypes] g1,
+                          classConstraints = Graph[classConstraints] g1,
+                          lambdaVariables = Graph[lambdaVariables] g1,
+                          metadata = Graph[metadata] g1,
+                          primitives = Graph[primitives] g1,
+                          schemaTypes = Graph[schemaTypes] g1,
+                          typeVariables = Graph[typeVariables] g1} in
+                        Graph{
+                          boundTerms = Graph[boundTerms] g1a,
+                          boundTypes = maps.union
+                              (Graph[boundTypes] g1a)
+                              typeBoundTypes,
+                          classConstraints = Graph[classConstraints] g1a,
+                          lambdaVariables = Graph[lambdaVariables] g1a,
+                          metadata = Graph[metadata] g1a,
+                          primitives = Graph[primitives] g1a,
+                          schemaTypes = Graph[schemaTypes] g1a,
+                          typeVariables = Graph[typeVariables] g1a}) in
+                    let defName := λd. case Definition d {
+                          term td = TermDefinition[name] td,
+                          type td = TypeDefinition[name] td,
+                          primitive pd = PrimitiveDefinition[name] pd} in
+                    let refreshModule := λels, m. Module{
+                          name = Module[name] m,
+                          metadata = Module[metadata] m,
+                          dependencies = Module[dependencies] m,
+                          definitions = optionals.givens
+                              (lists.map
+                                (λd. case Definition d {
+                                    type td = given(Definition{
+                                        type = td}),
+                                    term td = optionals.map
+                                        (λb. Definition{
+                                            term = TermDefinition{
+                                              name = Binding[name] b,
+                                              metadata = none,
+                                              signature = optionals.map
+                                                  typeSchemeToTermSignature
+                                                  (Binding[typeScheme] b),
+                                              body = Binding[term] b}})
+                                        (lists.find
+                                          (λb. equal
+                                              (Binding[name] b)
+                                              (TermDefinition[name] td))
+                                          els),
+                                    primitive pd = given(Definition{
+                                        primitive = pd})})
+                                (Module[definitions] m))} in
+                    let allBindings := graphToBindings g1 in
+                    let refreshedMods := lists.map
+                        (λm. refreshModule allBindings m)
+                        termModulesToGenerate in
+                    let termDefNames := λm. optionals.givens
                           (lists.map
                             (λd. case Definition d {
-                                type td = given(Definition{
-                                    type = td}),
-                                term td = optionals.map
-                                    (λb. Definition{
-                                        term = TermDefinition{
-                                          name = Binding[name] b,
-                                          metadata = none,
-                                          signature = optionals.map
-                                              typeSchemeToTermSignature
-                                              (Binding[typeScheme] b),
-                                          body = Binding[term] b}})
-                                    (lists.find
-                                      (λb. equal
-                                          (Binding[name] b)
-                                          (TermDefinition[name] td))
-                                      els),
-                                primitive pd = given(Definition{
-                                    primitive = pd})})
-                            (Module[definitions] m))} in
-                let allBindings := graphToBindings g1 in
-                let refreshedMods := lists.map
-                    (λm. refreshModule allBindings m)
-                    termModulesToGenerate in
-                let termDefNames := λm. optionals.givens
-                      (lists.map
-                        (λd. case Definition d {
-                            term td = given(TermDefinition[name] td),
-                            _ = none})
-                        (Module[definitions] m)) in
-                let g1Primitives := Graph[primitives] g1 in
-                eithers.bind
-                  (eithers.mapList
-                    (λp.
-                      let original := first p in
-                      let refreshed := second p in
-                      let origNames := termDefNames original in
-                      let refreshedNames := sets.fromList (termDefNames refreshed) in
-                      let missing := lists.filter
-                          (λn. and
-                              (not (sets.member n refreshedNames))
-                              (not (maps.member n g1Primitives)))
-                          origNames in
-                      ifElse
-                        (lists.isEmpty missing)
-                        right(refreshed)
-                        left(Error{
-                          other = OtherError{strings.concat
-                            [
-                              "refreshModule could not resolve ",
-                              printInt32 (lists.length missing),
-                              " term binding(s) in ",
-                              ModuleName[] (Module[name] original),
-                              " against the post-adaptation graph; the loaded universe is missing a dependency these ",
-                              "bindings need. Offending name(s): ",
-                              strings.join ", " (lists.map Name[] missing)]}}))
-                    (lists.zip
-                      termModulesToGenerate
-                      refreshedMods))
-                  (λrefreshedModsChecked.
-                    let dedupDefs := λdefs. lists.sortBy
-                          (λd. TermDefinition[name] d)
-                          (maps.elems
-                            (maps.fromList
-                              (lists.map
-                                (λd. (TermDefinition[name] d, d))
-                                defs))) in
-                    let dedupedDefLists := lists.map dedupDefs defLists in
-                    eithers.map
-                      (λxs. lists.concat xs)
+                                term td = given(TermDefinition[name] td),
+                                _ = none})
+                            (Module[definitions] m)) in
+                    let g1Primitives := Graph[primitives] g1 in
+                    eithers.bind
                       (eithers.mapList
                         (λp.
-                          let mod := first p in
-                          let defs := second p in
-                          eithers.map
-                            (λm. maps.toList m)
-                            (printDefinitions
-                              mod
-                              (lists.map
-                                (λd. Definition{
-                                    term = d})
-                                defs)
-                              cx
-                              g1))
+                          let original := first p in
+                          let refreshed := second p in
+                          let origNames := termDefNames original in
+                          let refreshedNames := sets.fromList (termDefNames refreshed) in
+                          let missing := lists.filter
+                              (λn. and
+                                  (not (sets.member n refreshedNames))
+                                  (not (maps.member n g1Primitives)))
+                              origNames in
+                          ifElse
+                            (lists.isEmpty missing)
+                            right(refreshed)
+                            left(Error{
+                              other = OtherError{strings.concat
+                                [
+                                  "refreshModule could not resolve ",
+                                  printInt32 (lists.length missing),
+                                  " term binding(s) in ",
+                                  ModuleName[] (Module[name] original),
+                                  " against the post-adaptation graph; the loaded universe is missing a dependency these ",
+                                  "bindings need. Offending name(s): ",
+                                  strings.join ", " (lists.map Name[] missing)]}}))
                         (lists.zip
-                          refreshedModsChecked
-                          dedupedDefLists))))))
-          (λtermFiles.
-            let mergeFileEntry := λacc, p. maps.alter
-                  (λmv. given(optionals.match
-                      mv
-                      (second p)
-                      (λexisting. strings.concat2
-                          existing
-                          (strings.concat2 "\n" (second p)))))
-                  (first p)
-                  acc
-            in right(maps.toList
-              (lists.foldl
-                mergeFileEntry
-                maps.empty
-                (lists.concat2 schemaFiles termFiles)))))
+                          termModulesToGenerate
+                          refreshedMods))
+                      (λrefreshedModsChecked.
+                        let dedupDefs := λdefs. lists.sortBy
+                              (λd. TermDefinition[name] d)
+                              (maps.elems
+                                (maps.fromList
+                                  (lists.map
+                                    (λd. (TermDefinition[name] d, d))
+                                    defs))) in
+                        let dedupedDefLists := lists.map dedupDefs defLists in
+                        eithers.map
+                          (λxs. lists.concat xs)
+                          (eithers.mapList
+                            (λp.
+                              let mod := first p in
+                              let termDefs := second p in
+                              let typeDefs := maps.findWithDefault
+                                  []
+                                  (Module[name] mod)
+                                  typeDefsByModule in
+                              eithers.map
+                                (λm. maps.toList m)
+                                (printDefinitions
+                                  mod
+                                  (lists.concat2
+                                    (lists.map
+                                      (λd. Definition{
+                                          type = d})
+                                      typeDefs)
+                                    (lists.map
+                                      (λd. Definition{
+                                          term = d})
+                                      termDefs))
+                                  cx
+                                  (ifElse
+                                    (lists.isEmpty typeDefs)
+                                    g1
+                                    g1WithTypes)))
+                            (lists.zip
+                              refreshedModsChecked
+                              dedupedDefLists))))))
+              (λtermFiles.
+                let allFiles := lists.concat2 schemaFiles termFiles in
+                let fileMap := maps.fromList allFiles in
+                let conflicting := lists.filter
+                    (λp. not
+                        (equal
+                          (maps.lookup (first p) fileMap)
+                          given(second p)))
+                    allFiles in
+                ifElse
+                  (lists.isEmpty conflicting)
+                  right(maps.toList fileMap)
+                  left(Error{
+                    other = OtherError{strings.concat2
+                      "generateSourceFiles: more than one module produced different contents for the output path(s) "
+                      (strings.join
+                        ", "
+                        (sets.toList
+                          (sets.fromList
+                            (lists.map (λp. first p) conflicting))))}}))))
 
 ## Perform type inference and generate the lexicon for a set of modules
 term inferAndGenerateLexicon =

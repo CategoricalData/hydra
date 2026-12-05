@@ -254,6 +254,51 @@ term binding =
             (termKeyword ":=")
             (λ_. parsers.map (λt. Binding{name = n, term = t, typeScheme = mts}) (parsers.lazy (λ_. `term`)))))
 
+## Parse an atomic type followed by '@annotation' suffixes, each taken only when the given lookahead succeeds after it
+term boundedPostfixType =
+  λcont. parsers.bind
+      (typeAtomWith (parsers.lazy (λ_. boundedPostfixType cont)))
+      (λt0. parsers.map
+          (λanns. lists.foldl
+              (λt, ps.
+                let annotated := Type{annotated = AnnotatedType{body = t, annotation = first ps}}
+                in match
+                  (typeSpan t)
+                  annotated
+                  (λts. annotateTypeSpan
+                      SourceSpan{start = SourceSpan[start] ts, end = SourceSpan[end] (second ps)}
+                      annotated))
+              t0
+              anns)
+          (parsers.many (parsers.spanned (parsers.try (parsers.bind annot (λann. parsers.map (λ_. ann) cont))))))
+
+## Parse a function type in a parameter or result position, leaving a final '@' suffix for the parameter or result
+term boundedTypeFunction =
+  λcont. parsers.bind
+      (parsers.bind
+        (boundedPostfixType cont)
+        (λt0. parsers.map
+            (λrest. lists.foldl
+                (λf, a. annotateTypeApplicationSpan
+                    f
+                    a
+                    Type{application = ApplicationType{function = f, argument = a}})
+                t0
+                rest)
+            (parsers.many (boundedPostfixType cont))))
+      (λdom. parsers.alt
+          (parsers.bind
+            (lexeme (parsers.alt (parsers.map (λ_. "->") (parsers.char 8594:int32)) (parsers.string "->")))
+            (λ_. parsers.map
+                (λcod. (λd, c. annotateTypeApplicationSpan
+                      d
+                      c
+                      Type{function = FunctionType{domain = d, codomain = c}})
+                    dom
+                    cod)
+                (parsers.lazy (λ_. boundedTypeFunction cont))))
+          (parsers.pure dom))
+
 ## Parse nominal construction sugar: 'Name{...}' (record/injection fields, or a single wrapped term) (#809)
 term braceConstruct =
   parsers.bind
@@ -765,6 +810,15 @@ term floatSuffix =
                   (parsers.fail (strings.concat ["invalid ", "float64", " literal: ", digits]))
                   (λv. parsers.pure FloatValue{float64 = v}))])
 
+## Succeed, consuming nothing, iff the given parser succeeds at the current input
+term followedBy =
+  λp. Parser{λinput. case ParseResult (Parser[] p input) {
+        success _ = ParseResult{success = ParseSuccess{value, remainder = input}},
+        failure e = ParseResult{
+          failure = ParseError{
+            message = ParseError[message] e,
+            remainder = input}}}}
+
 ## Parse an inject term: 'inject' ('(' name ')' | name) '{' name '=' term '}'
 term injectTerm =
   parsers.bind
@@ -1272,6 +1326,33 @@ term pairPattern =
                 (termKeyword ",")
                 (λ_. parsers.bind name (λyn. parsers.bind (termKeyword ")") (λ_. parsers.pure (xn, yn)))))))
 
+## Parse one unnamed position of a signature: ['lazy'] application-level type, then an optional trailing '@{...}' giving the parameter's description and annotations
+term parameterPosition =
+  parsers.bind
+    (parsers.optional (typeKeyword "lazy"))
+    (λmlazy. parsers.bind
+        (parsers.map
+          (λtyp. stripTypeSpans typ)
+          (parsers.bind
+            (boundedPostfixType (parsers.alt (followedBy (parsers.char 64:int32)) (followedBy typeAtom)))
+            (λt0. parsers.map
+                (λrest. lists.foldl
+                    (λf, a. annotateTypeApplicationSpan
+                        f
+                        a
+                        Type{application = ApplicationType{function = f, argument = a}})
+                    t0
+                    rest)
+                (parsers.many (boundedPostfixType (parsers.alt (followedBy (parsers.char 64:int32)) (followedBy typeAtom)))))))
+        (λt. parsers.map
+            (λda. Parameter{
+                name = none,
+                description = first da,
+                type = t,
+                isLazy = isGiven mlazy,
+                annotations = second da})
+            trailingAnnotations))
+
 ## Parse a complete term from a string, requiring the parse to consume all input
 term parseTerm =
   λinput. case ParseResult (parsers.runParser (parsers.bind whitespace (λ_. `term`)) input) {
@@ -1457,10 +1538,7 @@ term primitiveSignature =
                               (λpr. TermSignature{
                                   typeParameters = typeParams,
                                   parameters = first pr,
-                                  result = Result{
-                                    description = none,
-                                    type = second pr,
-                                    annotations = none}})
+                                  result = second pr})
                               (parsers.bind
                                 (termKeyword "(")
                                 (λ_. parsers.bind
@@ -1470,40 +1548,34 @@ term primitiveSignature =
                                         (λpname. parsers.bind
                                             (termKeyword ":")
                                             (λ_. parsers.map
-                                                (λlt. Parameter{
+                                                (λp. Parameter{
                                                     name = given(pname),
-                                                    description = none,
-                                                    type = second lt,
-                                                    isLazy = first lt,
-                                                    annotations = none})
-                                                (parsers.bind
-                                                  (parsers.optional (typeKeyword "lazy"))
-                                                  (λmlazy. parsers.map
-                                                      (λt. (isGiven mlazy, t))
-                                                      (parsers.map
-                                                        (λtyp. stripTypeSpans typ)
-                                                        (parsers.bind
-                                                          postfixType
-                                                          (λt0. parsers.map
-                                                              (λrest. lists.foldl
-                                                                  (λf, a. annotateTypeApplicationSpan
-                                                                      f
-                                                                      a
-                                                                      Type{
-                                                                        application = ApplicationType{
-                                                                          function = f,
-                                                                          argument = a}})
-                                                                  t0
-                                                                  rest)
-                                                              (parsers.many postfixType)))))))))
+                                                    description = Parameter[description] p,
+                                                    type = Parameter[type] p,
+                                                    isLazy = Parameter[isLazy] p,
+                                                    annotations = Parameter[annotations] p})
+                                                parameterPosition)))
                                       (termKeyword ","))
                                     (λparams. parsers.bind
                                         (termKeyword ")")
                                         (λ_. parsers.bind
                                             (termKeyword ":")
-                                            (λ_. parsers.map
-                                                (λresultType. (params, resultType))
-                                                (parsers.map (λtyp. stripTypeSpans typ) topType)))))))
+                                            (λ_. parsers.bind
+                                                (parsers.map
+                                                  (λtyp. stripTypeSpans typ)
+                                                  (boundedTypeFunction
+                                                    (parsers.alt
+                                                      (parsers.alt
+                                                        (followedBy (parsers.char 64:int32))
+                                                        (followedBy typeAtom))
+                                                      (followedBy
+                                                        (lexeme
+                                                          (parsers.alt
+                                                            (parsers.map (λ_. "->") (parsers.char 8594:int32))
+                                                            (parsers.string "->")))))))
+                                                (λrt. parsers.map
+                                                    (λda. (params, Result{description = first da, type = rt, annotations = second da}))
+                                                    trailingAnnotations)))))))
                             vars
                             mcs)))))
           ((λvars, mcs.
@@ -1520,10 +1592,7 @@ term primitiveSignature =
                               (withDefault [] mcs))))})
                 vars
             in parsers.map
-              (λpr. TermSignature{
-                  typeParameters = typeParams,
-                  parameters = first pr,
-                  result = Result{description = none, type = second pr, annotations = none}})
+              (λpr. TermSignature{typeParameters = typeParams, parameters = first pr, result = second pr})
               (parsers.bind
                 (termKeyword "(")
                 (λ_. parsers.bind
@@ -1533,40 +1602,30 @@ term primitiveSignature =
                         (λpname. parsers.bind
                             (termKeyword ":")
                             (λ_. parsers.map
-                                (λlt. Parameter{
+                                (λp. Parameter{
                                     name = given(pname),
-                                    description = none,
-                                    type = second lt,
-                                    isLazy = first lt,
-                                    annotations = none})
-                                (parsers.bind
-                                  (parsers.optional (typeKeyword "lazy"))
-                                  (λmlazy. parsers.map
-                                      (λt. (isGiven mlazy, t))
-                                      (parsers.map
-                                        (λtyp. stripTypeSpans typ)
-                                        (parsers.bind
-                                          postfixType
-                                          (λt0. parsers.map
-                                              (λrest. lists.foldl
-                                                  (λf, a. annotateTypeApplicationSpan
-                                                      f
-                                                      a
-                                                      Type{
-                                                        application = ApplicationType{
-                                                          function = f,
-                                                          argument = a}})
-                                                  t0
-                                                  rest)
-                                              (parsers.many postfixType)))))))))
+                                    description = Parameter[description] p,
+                                    type = Parameter[type] p,
+                                    isLazy = Parameter[isLazy] p,
+                                    annotations = Parameter[annotations] p})
+                                parameterPosition)))
                       (termKeyword ","))
                     (λparams. parsers.bind
                         (termKeyword ")")
                         (λ_. parsers.bind
                             (termKeyword ":")
-                            (λ_. parsers.map
-                                (λresultType. (params, resultType))
-                                (parsers.map (λtyp. stripTypeSpans typ) topType)))))))
+                            (λ_. parsers.bind
+                                (parsers.map
+                                  (λtyp. stripTypeSpans typ)
+                                  (boundedTypeFunction
+                                    (parsers.alt
+                                      (parsers.alt (followedBy (parsers.char 64:int32)) (followedBy typeAtom))
+                                      (followedBy
+                                        (lexeme
+                                          (parsers.alt (parsers.map (λ_. "->") (parsers.char 8594:int32)) (parsers.string "->")))))))
+                                (λrt. parsers.map
+                                    (λda. (params, Result{description = first da, type = rt, annotations = second da}))
+                                    trailingAnnotations)))))))
             []
             none)))
       (parsers.bind
@@ -1608,10 +1667,7 @@ term primitiveSignature =
                                 (λpr. TermSignature{
                                     typeParameters = typeParams,
                                     parameters = first pr,
-                                    result = Result{
-                                      description = none,
-                                      type = second pr,
-                                      annotations = none}})
+                                    result = second pr})
                                 (parsers.bind
                                   (parsers.sepBy1
                                     (parsers.alt
@@ -1625,32 +1681,30 @@ term primitiveSignature =
                                                   (λ_. parsers.bind
                                                       (parsers.optional (typeKeyword "lazy"))
                                                       (λmlazy. parsers.bind
-                                                          (parsers.map (λtyp. stripTypeSpans typ) topType)
+                                                          (parsers.map
+                                                            (λtyp. stripTypeSpans typ)
+                                                            (boundedTypeFunction
+                                                              (parsers.alt
+                                                                (parsers.alt
+                                                                  (followedBy (parsers.char 64:int32))
+                                                                  (followedBy typeAtom))
+                                                                (followedBy
+                                                                  (lexeme
+                                                                    (parsers.alt
+                                                                      (parsers.map (λ_. "->") (parsers.char 8594:int32))
+                                                                      (parsers.string "->")))))))
                                                           (λt. parsers.bind
-                                                              (termKeyword ")")
-                                                              (λ_. parsers.pure (given(pname), (isGiven mlazy, t))))))))))
-                                      (parsers.map
-                                        (λlt. (none, lt))
-                                        (parsers.bind
-                                          (parsers.optional (typeKeyword "lazy"))
-                                          (λmlazy. parsers.map
-                                              (λt. (isGiven mlazy, t))
-                                              (parsers.map
-                                                (λtyp. stripTypeSpans typ)
-                                                (parsers.bind
-                                                  postfixType
-                                                  (λt0. parsers.map
-                                                      (λrest. lists.foldl
-                                                          (λf, a. annotateTypeApplicationSpan
-                                                              f
-                                                              a
-                                                              Type{
-                                                                application = ApplicationType{
-                                                                  function = f,
-                                                                  argument = a}})
-                                                          t0
-                                                          rest)
-                                                      (parsers.many postfixType))))))))
+                                                              trailingAnnotations
+                                                              (λda. parsers.bind
+                                                                  (termKeyword ")")
+                                                                  (λ_. parsers.pure
+                                                                      Parameter{
+                                                                        name = given(pname),
+                                                                        description = first da,
+                                                                        type = t,
+                                                                        isLazy = isGiven mlazy,
+                                                                        annotations = second da})))))))))
+                                      parameterPosition)
                                     (lexeme
                                       (parsers.alt
                                         (parsers.map (λ_. "->") (parsers.char 8594:int32))
@@ -1661,20 +1715,16 @@ term primitiveSignature =
                                       (λuc.
                                         let res := first uc
                                         in ifElse
-                                          (or (isGiven (first res)) (first (second res)))
+                                          (or (isGiven (Parameter[name] res)) (Parameter[isLazy] res))
                                           (parsers.fail
                                             "the result of a primitive signature cannot be named or lazy")
                                           (parsers.pure
                                             (
-                                              lists.map
-                                                (λpos. Parameter{
-                                                    name = first pos,
-                                                    description = none,
-                                                    type = second (second pos),
-                                                    isLazy = first (second pos),
-                                                    annotations = none})
-                                                (lists.reverse (second uc)),
-                                              second (second res)))))))
+                                              lists.reverse (second uc),
+                                              Result{
+                                                description = Parameter[description] res,
+                                                type = Parameter[type] res,
+                                                annotations = Parameter[annotations] res}))))))
                               vars
                               mcs)))))
             ((λvars, mcs.
@@ -1691,10 +1741,7 @@ term primitiveSignature =
                                 (withDefault [] mcs))))})
                   vars
               in parsers.map
-                (λpr. TermSignature{
-                    typeParameters = typeParams,
-                    parameters = first pr,
-                    result = Result{description = none, type = second pr, annotations = none}})
+                (λpr. TermSignature{typeParameters = typeParams, parameters = first pr, result = second pr})
                 (parsers.bind
                   (parsers.sepBy1
                     (parsers.alt
@@ -1708,29 +1755,28 @@ term primitiveSignature =
                                   (λ_. parsers.bind
                                       (parsers.optional (typeKeyword "lazy"))
                                       (λmlazy. parsers.bind
-                                          (parsers.map (λtyp. stripTypeSpans typ) topType)
+                                          (parsers.map
+                                            (λtyp. stripTypeSpans typ)
+                                            (boundedTypeFunction
+                                              (parsers.alt
+                                                (parsers.alt (followedBy (parsers.char 64:int32)) (followedBy typeAtom))
+                                                (followedBy
+                                                  (lexeme
+                                                    (parsers.alt
+                                                      (parsers.map (λ_. "->") (parsers.char 8594:int32))
+                                                      (parsers.string "->")))))))
                                           (λt. parsers.bind
-                                              (termKeyword ")")
-                                              (λ_. parsers.pure (given(pname), (isGiven mlazy, t))))))))))
-                      (parsers.map
-                        (λlt. (none, lt))
-                        (parsers.bind
-                          (parsers.optional (typeKeyword "lazy"))
-                          (λmlazy. parsers.map
-                              (λt. (isGiven mlazy, t))
-                              (parsers.map
-                                (λtyp. stripTypeSpans typ)
-                                (parsers.bind
-                                  postfixType
-                                  (λt0. parsers.map
-                                      (λrest. lists.foldl
-                                          (λf, a. annotateTypeApplicationSpan
-                                              f
-                                              a
-                                              Type{application = ApplicationType{function = f, argument = a}})
-                                          t0
-                                          rest)
-                                      (parsers.many postfixType))))))))
+                                              trailingAnnotations
+                                              (λda. parsers.bind
+                                                  (termKeyword ")")
+                                                  (λ_. parsers.pure
+                                                      Parameter{
+                                                        name = given(pname),
+                                                        description = first da,
+                                                        type = t,
+                                                        isLazy = isGiven mlazy,
+                                                        annotations = second da})))))))))
+                      parameterPosition)
                     (lexeme (parsers.alt (parsers.map (λ_. "->") (parsers.char 8594:int32)) (parsers.string "->"))))
                   (λpositions. match
                       (lists.uncons (lists.reverse positions))
@@ -1738,19 +1784,15 @@ term primitiveSignature =
                       (λuc.
                         let res := first uc
                         in ifElse
-                          (or (isGiven (first res)) (first (second res)))
+                          (or (isGiven (Parameter[name] res)) (Parameter[isLazy] res))
                           (parsers.fail "the result of a primitive signature cannot be named or lazy")
                           (parsers.pure
                             (
-                              lists.map
-                                (λpos. Parameter{
-                                    name = first pos,
-                                    description = none,
-                                    type = second (second pos),
-                                    isLazy = first (second pos),
-                                    annotations = none})
-                                (lists.reverse (second uc)),
-                              second (second res)))))))
+                              lists.reverse (second uc),
+                              Result{
+                                description = Parameter[description] res,
+                                type = Parameter[type] res,
+                                annotations = Parameter[annotations] res}))))))
               []
               none))))
     (λsig0. parsers.bind
@@ -2000,20 +2042,20 @@ term termSignature =
                         in parsers.map
                           (λchain.
                             let fwdParams := first chain in
-                            let resultType := second chain in
+                            let res := second chain in
                             let params := lists.zipWith
-                                (λi, item. Parameter{
+                                (λi, p. Parameter{
                                     name = given(Name{strings.concat2 "arg" (printInt32 i)}),
-                                    description = none,
-                                    type = second item,
-                                    isLazy = first item,
-                                    annotations = none})
+                                    description = Parameter[description] p,
+                                    type = Parameter[type] p,
+                                    isLazy = Parameter[isLazy] p,
+                                    annotations = Parameter[annotations] p})
                                 (range 0:int32 (lists.length fwdParams))
                                 fwdParams in
                             let result := Result{
-                              description = none,
-                              type = resultType,
-                              annotations = none} in
+                              description = Parameter[description] res,
+                              type = Parameter[type] res,
+                              annotations = Parameter[annotations] res} in
                             TermSignature{
                               typeParameters = typeParams,
                               parameters = params,
@@ -2037,17 +2079,20 @@ term termSignature =
         in parsers.map
           (λchain.
             let fwdParams := first chain in
-            let resultType := second chain in
+            let res := second chain in
             let params := lists.zipWith
-                (λi, item. Parameter{
+                (λi, p. Parameter{
                     name = given(Name{strings.concat2 "arg" (printInt32 i)}),
-                    description = none,
-                    type = second item,
-                    isLazy = first item,
-                    annotations = none})
+                    description = Parameter[description] p,
+                    type = Parameter[type] p,
+                    isLazy = Parameter[isLazy] p,
+                    annotations = Parameter[annotations] p})
                 (range 0:int32 (lists.length fwdParams))
                 fwdParams in
-            let result := Result{description = none, type = resultType, annotations = none} in
+            let result := Result{
+              description = Parameter[description] res,
+              type = Parameter[type] res,
+              annotations = Parameter[annotations] res} in
             TermSignature{typeParameters = typeParams, parameters = params, result = result})
           termSignatureArrowChain)
         []
@@ -2083,39 +2128,52 @@ term termSignature =
               wcs
               sig0)))
 
-## Parse the arrow chain of a term signature, gathering (isLazy, type) parameter pairs alongside the final result type
+## Parse the arrow chain of a term signature, gathering the unnamed parameter positions alongside the final (result) position
 term termSignatureArrowChain =
   parsers.bind
-    (parsers.bind
-      (parsers.optional (typeKeyword "lazy"))
-      (λmlazy. parsers.map
-          (λt. (isGiven mlazy, t))
-          (parsers.map
-            (λtyp. stripTypeSpans typ)
-            (parsers.bind
-              postfixType
-              (λt0. parsers.map
-                  (λrest. lists.foldl
-                      (λf, a. annotateTypeApplicationSpan
-                          f
-                          a
-                          Type{application = ApplicationType{function = f, argument = a}})
-                      t0
-                      rest)
-                  (parsers.many postfixType))))))
+    parameterPosition
     (λdom. parsers.alt
         (parsers.bind
           (lexeme (parsers.alt (parsers.map (λ_. "->") (parsers.char 8594:int32)) (parsers.string "->")))
           (λ_. parsers.map
               (λrest. (lists.cons dom (first rest), second rest))
               (parsers.lazy (λ_. termSignatureArrowChain))))
-        (parsers.pure ([], second dom)))
+        (parsers.pure ([], dom)))
 
 ## Parse a term at postfix precedence (an atomic term plus its postfix suffixes)
 term topTerm = postfixTerm
 
 ## Parse a type at function-arrow precedence (the full type grammar)
 term topType = typeFunction
+
+## Parse an optional trailing '@{key = value, ...}' annotation on a parameter or result, splitting out its description
+term trailingAnnotations =
+  parsers.bind
+    (parsers.optional annot)
+    (λmann. match
+        mann
+        (parsers.pure (none, none))
+        (λann. case Term (stripSpans ann) {
+            map m = let entries := givens
+                  (lists.map
+                    (λkv. case Term (first kv) {variable k = given((k, second kv)), _ = none})
+                    (maps.toList m))
+              in ifElse
+                (not (equal (lists.length entries) (maps.size m)))
+                (parsers.fail "the keys of a parameter or result annotation must be names")
+                (let anns := maps.fromList entries in
+                let rest := maps.delete Name{"description"} anns in
+                let others := ifElse (maps.isEmpty rest) none given(rest) in
+                match
+                  (maps.lookup Name{"description"} anns)
+                  (parsers.pure (none, others))
+                  (λd. case Term d {
+                      literal lit = case Literal lit {
+                          string s = parsers.pure (given(s), others),
+                          _ = parsers.fail
+                              "the description of a parameter or result must be a string literal"},
+                      _ = parsers.fail "the description of a parameter or result must be a string literal"})),
+            _ = parsers.fail "a parameter or result annotation must be a map: @{key = value, ...}"}))
 
 ## Parse a full type
 term type = typeFunction
@@ -2141,267 +2199,266 @@ term typeApplicationSuffix =
                 (λt. parsers.bind (lexeme (parsers.char 62:int32)) (λ_. parsers.pure t))))))
 
 ## Parse a tightest-level type: any construct other than application, annotation, or function
-term typeAtom =
-  parsers.map
-    (λspanned. annotateTypeSpan (second spanned) (first spanned))
-    (parsers.spanned
-      (parsers.choice
-        [
-          parsers.map (λlt. Type{literal = lt}) literalTypeLit,
-          parsers.bind
-            (typeKeyword "effect")
-            (λ_. parsers.map
-                (λt. Type{effect = t})
-                (parsers.alt
+term typeAtom = typeAtomWith (parsers.lazy (λ_. postfixType))
+
+## Parse a tightest-level type, reading the juxtaposed arguments of a type constructor keyword with the given parser
+term typeAtomWith =
+  λarg. parsers.map
+      (λspanned. annotateTypeSpan (second spanned) (first spanned))
+      (parsers.spanned
+        (parsers.choice
+          [
+            parsers.map (λlt. Type{literal = lt}) literalTypeLit,
+            parsers.bind
+              (typeKeyword "effect")
+              (λ_. parsers.map
+                  (λt. Type{effect = t})
+                  (parsers.alt
+                    (parsers.bind
+                      (typeKeyword "<")
+                      (λ_. parsers.bind (parsers.lazy (λ_. `type`)) (λt. parsers.bind (typeKeyword ">") (λ_. parsers.pure t))))
+                    arg)),
+            parsers.bind
+              (typeKeyword "either")
+              (λ_. parsers.alt
                   (parsers.bind
                     (typeKeyword "<")
-                    (λ_. parsers.bind (parsers.lazy (λ_. `type`)) (λt. parsers.bind (typeKeyword ">") (λ_. parsers.pure t))))
-                  (parsers.lazy (λ_. postfixType)))),
-          parsers.bind
-            (typeKeyword "either")
-            (λ_. parsers.alt
-                (parsers.bind
-                  (typeKeyword "<")
-                  (λ_. parsers.bind
-                      (parsers.lazy (λ_. `type`))
-                      (λa. parsers.bind
-                          (typeKeyword ",")
-                          (λ_. parsers.bind
-                              (parsers.lazy (λ_. `type`))
-                              (λb. parsers.bind
-                                  (typeKeyword ">")
-                                  (λ_. parsers.pure Type{either = EitherType{left = a, right = b}}))))))
-                (parsers.bind
-                  (parsers.lazy (λ_. postfixType))
-                  (λa. parsers.map (λb. Type{either = EitherType{left = a, right = b}}) (parsers.lazy (λ_. postfixType))))),
-          parsers.bind
-            (typeKeyword "forall")
-            (λ_. parsers.bind
-                (sepEndBy1 binderName (typeKeyword ","))
-                (λvs. parsers.bind
-                    (typeKeyword ".")
-                    (λ_. parsers.map
-                        (λbody. lists.foldl
-                            (λt, v. Type{forall = ForallType{parameter = v, body = t}})
-                            body
-                            (lists.reverse vs))
-                        (parsers.lazy (λ_. `type`))))),
-          parsers.bind
-            (typeKeyword "list")
-            (λ_. parsers.map
-                (λt. Type{list = t})
-                (parsers.alt
-                  (parsers.bind
-                    (typeKeyword "<")
-                    (λ_. parsers.bind (parsers.lazy (λ_. `type`)) (λt. parsers.bind (typeKeyword ">") (λ_. parsers.pure t))))
-                  (parsers.lazy (λ_. postfixType)))),
-          parsers.bind
-            (typeKeyword "map")
-            (λ_. parsers.alt
-                (parsers.bind
-                  (typeKeyword "<")
-                  (λ_. parsers.bind
-                      (parsers.lazy (λ_. `type`))
-                      (λa. parsers.bind
-                          (typeKeyword ",")
-                          (λ_. parsers.bind
-                              (parsers.lazy (λ_. `type`))
-                              (λb. parsers.bind (typeKeyword ">") (λ_. parsers.pure Type{map = MapType{keys = a, values = b}}))))))
-                (parsers.bind
-                  (parsers.lazy (λ_. postfixType))
-                  (λa. parsers.map (λb. Type{map = MapType{keys = a, values = b}}) (parsers.lazy (λ_. postfixType))))),
-          parsers.bind
-            (typeKeyword "optional")
-            (λ_. parsers.map
-                (λt. Type{optional = t})
-                (parsers.alt
-                  (parsers.bind
-                    (typeKeyword "<")
-                    (λ_. parsers.bind (parsers.lazy (λ_. `type`)) (λt. parsers.bind (typeKeyword ">") (λ_. parsers.pure t))))
-                  (parsers.lazy (λ_. postfixType)))),
-          parsers.bind
-            (typeKeyword "record")
-            (λ_. parsers.map
-                (λflds. Type{record = flds})
-                (parsers.bind
-                  ((λkw. parsers.bind
-                      (parsers.string kw)
-                      (λ_. parsers.bind
-                          (parsers.map (λ_. unit) (parsers.many (parsers.satisfy (λc. isSpace c))))
-                          (λ_. parsers.pure kw)))
-                    "{")
-                  (λ_. parsers.bind
-                      (sepEndBy
-                        (parsers.bind
-                          (parsers.optional
-                            (parsers.bind
-                              (parsers.char 35:int32)
-                              (λ_. parsers.bind
-                                  (parsers.char 35:int32)
-                                  (λ_. parsers.bind
-                                      (parsers.optional (parsers.char 32:int32))
-                                      (λ_. parsers.bind
-                                          (parsers.map
-                                            (λcs. strings.fromList cs)
-                                            (parsers.many (parsers.satisfy (λc. not (equal c 10:int32)))))
-                                          (λs. parsers.bind
-                                              (parsers.map (λ_. unit) (parsers.many (parsers.satisfy (λc. isSpace c))))
-                                              (λ_. parsers.pure s)))))))
-                          (λmdesc. parsers.bind
-                              (parsers.map
-                                (λs. wrap(Name){s})
-                                (parsers.alt
-                                  (lexeme
-                                    (parsers.map
-                                      (λsegs. strings.join "." segs)
-                                      (parsers.sepBy1
-                                        (parsers.map (λcs. strings.fromList cs) (parsers.some (parsers.satisfy bareNameSegmentChar)))
-                                        (parsers.char 46:int32))))
-                                  backtickedName))
-                              (λfname. parsers.bind
-                                  ((λkw. parsers.bind
-                                      (parsers.string kw)
-                                      (λ_. parsers.bind
-                                          (parsers.map (λ_. unit) (parsers.many (parsers.satisfy (λc. isSpace c))))
-                                          (λ_. parsers.pure kw)))
-                                    ":")
-                                  (λ_. parsers.map
-                                      (λt. FieldType{
-                                          name = fname,
-                                          type = (λmdesc, t. match
-                                                mdesc
-                                                t
-                                                (λd. Type{
-                                                    annotated = AnnotatedType{
-                                                      body = t,
-                                                      annotation = Term{
-                                                        map = maps.fromList
-                                                            [(Term{variable = Name{"description"}}, Term{literal = Literal{string = d}})]}}}))
-                                              mdesc
-                                              t})
-                                      (parsers.lazy (λ_. `type`))))))
-                        ((λkw. parsers.bind
-                            (parsers.string kw)
+                    (λ_. parsers.bind
+                        (parsers.lazy (λ_. `type`))
+                        (λa. parsers.bind
+                            (typeKeyword ",")
                             (λ_. parsers.bind
-                                (parsers.map (λ_. unit) (parsers.many (parsers.satisfy (λc. isSpace c))))
-                                (λ_. parsers.pure kw)))
-                          ","))
-                      (λflds. parsers.bind
+                                (parsers.lazy (λ_. `type`))
+                                (λb. parsers.bind
+                                    (typeKeyword ">")
+                                    (λ_. parsers.pure Type{either = EitherType{left = a, right = b}}))))))
+                  (parsers.bind arg (λa. parsers.map (λb. Type{either = EitherType{left = a, right = b}}) arg))),
+            parsers.bind
+              (parsers.alt (lexeme (parsers.map (λ_. "∀") (parsers.char 8704:int32))) (termKeyword "forall"))
+              (λ_. parsers.bind
+                  (sepEndBy1 binderName (typeKeyword ","))
+                  (λvs. parsers.bind
+                      (typeKeyword ".")
+                      (λ_. parsers.map
+                          (λbody. lists.foldl
+                              (λt, v. Type{forall = ForallType{parameter = v, body = t}})
+                              body
+                              (lists.reverse vs))
+                          (parsers.lazy (λ_. `type`))))),
+            parsers.bind
+              (typeKeyword "list")
+              (λ_. parsers.map
+                  (λt. Type{list = t})
+                  (parsers.alt
+                    (parsers.bind
+                      (typeKeyword "<")
+                      (λ_. parsers.bind (parsers.lazy (λ_. `type`)) (λt. parsers.bind (typeKeyword ">") (λ_. parsers.pure t))))
+                    arg)),
+            parsers.bind
+              (typeKeyword "map")
+              (λ_. parsers.alt
+                  (parsers.bind
+                    (typeKeyword "<")
+                    (λ_. parsers.bind
+                        (parsers.lazy (λ_. `type`))
+                        (λa. parsers.bind
+                            (typeKeyword ",")
+                            (λ_. parsers.bind
+                                (parsers.lazy (λ_. `type`))
+                                (λb. parsers.bind (typeKeyword ">") (λ_. parsers.pure Type{map = MapType{keys = a, values = b}}))))))
+                  (parsers.bind arg (λa. parsers.map (λb. Type{map = MapType{keys = a, values = b}}) arg))),
+            parsers.bind
+              (typeKeyword "optional")
+              (λ_. parsers.map
+                  (λt. Type{optional = t})
+                  (parsers.alt
+                    (parsers.bind
+                      (typeKeyword "<")
+                      (λ_. parsers.bind (parsers.lazy (λ_. `type`)) (λt. parsers.bind (typeKeyword ">") (λ_. parsers.pure t))))
+                    arg)),
+            parsers.bind
+              (typeKeyword "record")
+              (λ_. parsers.map
+                  (λflds. Type{record = flds})
+                  (parsers.bind
+                    ((λkw. parsers.bind
+                        (parsers.string kw)
+                        (λ_. parsers.bind
+                            (parsers.map (λ_. unit) (parsers.many (parsers.satisfy (λc. isSpace c))))
+                            (λ_. parsers.pure kw)))
+                      "{")
+                    (λ_. parsers.bind
+                        (sepEndBy
+                          (parsers.bind
+                            (parsers.optional
+                              (parsers.bind
+                                (parsers.char 35:int32)
+                                (λ_. parsers.bind
+                                    (parsers.char 35:int32)
+                                    (λ_. parsers.bind
+                                        (parsers.optional (parsers.char 32:int32))
+                                        (λ_. parsers.bind
+                                            (parsers.map
+                                              (λcs. strings.fromList cs)
+                                              (parsers.many (parsers.satisfy (λc. not (equal c 10:int32)))))
+                                            (λs. parsers.bind
+                                                (parsers.map (λ_. unit) (parsers.many (parsers.satisfy (λc. isSpace c))))
+                                                (λ_. parsers.pure s)))))))
+                            (λmdesc. parsers.bind
+                                (parsers.map
+                                  (λs. wrap(Name){s})
+                                  (parsers.alt
+                                    (lexeme
+                                      (parsers.map
+                                        (λsegs. strings.join "." segs)
+                                        (parsers.sepBy1
+                                          (parsers.map (λcs. strings.fromList cs) (parsers.some (parsers.satisfy bareNameSegmentChar)))
+                                          (parsers.char 46:int32))))
+                                    backtickedName))
+                                (λfname. parsers.bind
+                                    ((λkw. parsers.bind
+                                        (parsers.string kw)
+                                        (λ_. parsers.bind
+                                            (parsers.map (λ_. unit) (parsers.many (parsers.satisfy (λc. isSpace c))))
+                                            (λ_. parsers.pure kw)))
+                                      ":")
+                                    (λ_. parsers.map
+                                        (λt. FieldType{
+                                            name = fname,
+                                            type = (λmdesc, t. match
+                                                  mdesc
+                                                  t
+                                                  (λd. Type{
+                                                      annotated = AnnotatedType{
+                                                        body = t,
+                                                        annotation = Term{
+                                                          map = maps.fromList
+                                                              [(Term{variable = Name{"description"}}, Term{literal = Literal{string = d}})]}}}))
+                                                mdesc
+                                                t})
+                                        (parsers.lazy (λ_. `type`))))))
                           ((λkw. parsers.bind
                               (parsers.string kw)
                               (λ_. parsers.bind
                                   (parsers.map (λ_. unit) (parsers.many (parsers.satisfy (λc. isSpace c))))
                                   (λ_. parsers.pure kw)))
-                            "}")
-                          (λ_. parsers.pure flds))))),
-          parsers.bind
-            (typeKeyword "set")
-            (λ_. parsers.map
-                (λt. Type{set = t})
-                (parsers.alt
+                            ","))
+                        (λflds. parsers.bind
+                            ((λkw. parsers.bind
+                                (parsers.string kw)
+                                (λ_. parsers.bind
+                                    (parsers.map (λ_. unit) (parsers.many (parsers.satisfy (λc. isSpace c))))
+                                    (λ_. parsers.pure kw)))
+                              "}")
+                            (λ_. parsers.pure flds))))),
+            parsers.bind
+              (typeKeyword "set")
+              (λ_. parsers.map
+                  (λt. Type{set = t})
+                  (parsers.alt
+                    (parsers.bind
+                      (typeKeyword "<")
+                      (λ_. parsers.bind (parsers.lazy (λ_. `type`)) (λt. parsers.bind (typeKeyword ">") (λ_. parsers.pure t))))
+                    arg)),
+            parsers.bind
+              (typeKeyword "union")
+              (λ_. parsers.map
+                  (λflds. Type{union = flds})
                   (parsers.bind
-                    (typeKeyword "<")
-                    (λ_. parsers.bind (parsers.lazy (λ_. `type`)) (λt. parsers.bind (typeKeyword ">") (λ_. parsers.pure t))))
-                  (parsers.lazy (λ_. postfixType)))),
-          parsers.bind
-            (typeKeyword "union")
-            (λ_. parsers.map
-                (λflds. Type{union = flds})
-                (parsers.bind
-                  ((λkw. parsers.bind
-                      (parsers.string kw)
-                      (λ_. parsers.bind
-                          (parsers.map (λ_. unit) (parsers.many (parsers.satisfy (λc. isSpace c))))
-                          (λ_. parsers.pure kw)))
-                    "{")
-                  (λ_. parsers.bind
-                      (sepEndBy
-                        (parsers.bind
-                          (parsers.optional
-                            (parsers.bind
-                              (parsers.char 35:int32)
-                              (λ_. parsers.bind
-                                  (parsers.char 35:int32)
-                                  (λ_. parsers.bind
-                                      (parsers.optional (parsers.char 32:int32))
-                                      (λ_. parsers.bind
-                                          (parsers.map
-                                            (λcs. strings.fromList cs)
-                                            (parsers.many (parsers.satisfy (λc. not (equal c 10:int32)))))
-                                          (λs. parsers.bind
-                                              (parsers.map (λ_. unit) (parsers.many (parsers.satisfy (λc. isSpace c))))
-                                              (λ_. parsers.pure s)))))))
-                          (λmdesc. parsers.bind
-                              (parsers.map
-                                (λs. wrap(Name){s})
-                                (parsers.alt
-                                  (lexeme
-                                    (parsers.map
-                                      (λsegs. strings.join "." segs)
-                                      (parsers.sepBy1
-                                        (parsers.map (λcs. strings.fromList cs) (parsers.some (parsers.satisfy bareNameSegmentChar)))
-                                        (parsers.char 46:int32))))
-                                  backtickedName))
-                              (λfname. parsers.bind
-                                  ((λkw. parsers.bind
-                                      (parsers.string kw)
-                                      (λ_. parsers.bind
-                                          (parsers.map (λ_. unit) (parsers.many (parsers.satisfy (λc. isSpace c))))
-                                          (λ_. parsers.pure kw)))
-                                    ":")
-                                  (λ_. parsers.map
-                                      (λt. FieldType{
-                                          name = fname,
-                                          type = (λmdesc, t. match
+                    ((λkw. parsers.bind
+                        (parsers.string kw)
+                        (λ_. parsers.bind
+                            (parsers.map (λ_. unit) (parsers.many (parsers.satisfy (λc. isSpace c))))
+                            (λ_. parsers.pure kw)))
+                      "{")
+                    (λ_. parsers.bind
+                        (sepEndBy
+                          (parsers.bind
+                            (parsers.optional
+                              (parsers.bind
+                                (parsers.char 35:int32)
+                                (λ_. parsers.bind
+                                    (parsers.char 35:int32)
+                                    (λ_. parsers.bind
+                                        (parsers.optional (parsers.char 32:int32))
+                                        (λ_. parsers.bind
+                                            (parsers.map
+                                              (λcs. strings.fromList cs)
+                                              (parsers.many (parsers.satisfy (λc. not (equal c 10:int32)))))
+                                            (λs. parsers.bind
+                                                (parsers.map (λ_. unit) (parsers.many (parsers.satisfy (λc. isSpace c))))
+                                                (λ_. parsers.pure s)))))))
+                            (λmdesc. parsers.bind
+                                (parsers.map
+                                  (λs. wrap(Name){s})
+                                  (parsers.alt
+                                    (lexeme
+                                      (parsers.map
+                                        (λsegs. strings.join "." segs)
+                                        (parsers.sepBy1
+                                          (parsers.map (λcs. strings.fromList cs) (parsers.some (parsers.satisfy bareNameSegmentChar)))
+                                          (parsers.char 46:int32))))
+                                    backtickedName))
+                                (λfname. parsers.bind
+                                    ((λkw. parsers.bind
+                                        (parsers.string kw)
+                                        (λ_. parsers.bind
+                                            (parsers.map (λ_. unit) (parsers.many (parsers.satisfy (λc. isSpace c))))
+                                            (λ_. parsers.pure kw)))
+                                      ":")
+                                    (λ_. parsers.map
+                                        (λt. FieldType{
+                                            name = fname,
+                                            type = (λmdesc, t. match
+                                                  mdesc
+                                                  t
+                                                  (λd. Type{
+                                                      annotated = AnnotatedType{
+                                                        body = t,
+                                                        annotation = Term{
+                                                          map = maps.fromList
+                                                              [(Term{variable = Name{"description"}}, Term{literal = Literal{string = d}})]}}}))
                                                 mdesc
-                                                t
-                                                (λd. Type{
-                                                    annotated = AnnotatedType{
-                                                      body = t,
-                                                      annotation = Term{
-                                                        map = maps.fromList
-                                                            [(Term{variable = Name{"description"}}, Term{literal = Literal{string = d}})]}}}))
-                                              mdesc
-                                              t})
-                                      (parsers.lazy (λ_. `type`))))))
-                        ((λkw. parsers.bind
-                            (parsers.string kw)
-                            (λ_. parsers.bind
-                                (parsers.map (λ_. unit) (parsers.many (parsers.satisfy (λc. isSpace c))))
-                                (λ_. parsers.pure kw)))
-                          ","))
-                      (λflds. parsers.bind
+                                                t})
+                                        (parsers.lazy (λ_. `type`))))))
                           ((λkw. parsers.bind
                               (parsers.string kw)
                               (λ_. parsers.bind
                                   (parsers.map (λ_. unit) (parsers.many (parsers.satisfy (λc. isSpace c))))
                                   (λ_. parsers.pure kw)))
-                            "}")
-                          (λ_. parsers.pure flds))))),
-          parsers.bind (typeKeyword "unit") (λ_. parsers.pure Type{`unit`}),
-          parsers.bind (typeKeyword "void") (λ_. parsers.pure Type{`void`}),
-          parsers.bind
-            (typeKeyword "wrap")
-            (λ_. parsers.map
-                (λt. Type{wrap = t})
-                (parsers.alt
-                  (parsers.try
-                    (parsers.bind
-                      (typeKeyword "(")
-                      (λ_. parsers.bind (parsers.lazy (λ_. `type`)) (λt. parsers.bind (typeKeyword ")") (λ_. parsers.pure t)))))
-                  (parsers.lazy (λ_. postfixType)))),
-          parsers.bind
-            (typeKeyword "(")
-            (λ_. parsers.bind
-                (parsers.lazy (λ_. `type`))
-                (λt1. parsers.alt
-                    (parsers.bind
-                      (typeKeyword ",")
-                      (λ_. parsers.bind
-                          (parsers.lazy (λ_. `type`))
-                          (λt2. parsers.bind (typeKeyword ")") (λ_. parsers.pure Type{pair = PairType{first = t1, second = t2}}))))
-                    (parsers.bind (typeKeyword ")") (λ_. parsers.pure t1)))),
-          parsers.map (λn. Type{variable = n}) name]))
+                            ","))
+                        (λflds. parsers.bind
+                            ((λkw. parsers.bind
+                                (parsers.string kw)
+                                (λ_. parsers.bind
+                                    (parsers.map (λ_. unit) (parsers.many (parsers.satisfy (λc. isSpace c))))
+                                    (λ_. parsers.pure kw)))
+                              "}")
+                            (λ_. parsers.pure flds))))),
+            parsers.bind (typeKeyword "unit") (λ_. parsers.pure Type{`unit`}),
+            parsers.bind (typeKeyword "void") (λ_. parsers.pure Type{`void`}),
+            parsers.bind
+              (typeKeyword "wrap")
+              (λ_. parsers.map
+                  (λt. Type{wrap = t})
+                  (parsers.alt
+                    (parsers.try
+                      (parsers.bind
+                        (typeKeyword "(")
+                        (λ_. parsers.bind (parsers.lazy (λ_. `type`)) (λt. parsers.bind (typeKeyword ")") (λ_. parsers.pure t)))))
+                    arg)),
+            parsers.bind
+              (typeKeyword "(")
+              (λ_. parsers.bind
+                  (parsers.lazy (λ_. `type`))
+                  (λt1. parsers.alt
+                      (parsers.bind
+                        (typeKeyword ",")
+                        (λ_. parsers.bind
+                            (parsers.lazy (λ_. `type`))
+                            (λt2. parsers.bind (typeKeyword ")") (λ_. parsers.pure Type{pair = PairType{first = t1, second = t2}}))))
+                      (parsers.bind (typeKeyword ")") (λ_. parsers.pure t1)))),
+            parsers.map (λn. Type{variable = n}) name]))
 
 ## Parse a function type: application-level type, optionally followed by '→' and a recursive right side
 term typeFunction =

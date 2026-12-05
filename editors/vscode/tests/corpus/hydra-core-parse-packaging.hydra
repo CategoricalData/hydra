@@ -34,16 +34,22 @@ term attachPrimitiveSignatureDocs =
     let returnDesc := second docs in
     let attachParam := λp. Parameter{
           name = Parameter[name] p,
-          description = optionals.bind
-              (Parameter[name] p)
-              (λn. maps.lookup n paramDescs),
+          description = optionals.match
+              (optionals.bind
+                (Parameter[name] p)
+                (λn. maps.lookup n paramDescs))
+              (Parameter[description] p)
+              (λd. given(d)),
           type = Parameter[type] p,
           isLazy = Parameter[isLazy] p,
           annotations = Parameter[annotations] p} in
     let newParams := lists.map attachParam (TermSignature[parameters] sig) in
     let oldResult := TermSignature[result] sig in
     let newResult := Result{
-      description = returnDesc,
+      description = optionals.match
+          returnDesc
+          (Result[description] oldResult)
+          (λd. given(d)),
       type = Result[type] oldResult,
       annotations = Result[annotations] oldResult} in
     TermSignature{
@@ -1563,7 +1569,7 @@ term termDefinitionParser =
 ## Parse a token followed by optional trailing whitespace
 term token = λp. parsers.bind p (λx. parsers.bind whitespace (λ_. parsers.pure x))
 
-## Parse a type definition: ['##' doc comment] 'type name [param ...] = typeScheme'; 'type Pair a b = T' means 'type Pair = forall a, b. T' (#857)
+## Parse a type definition: ['##' doc comment] 'type name [param ...] = typeScheme'; 'type Pair a b = T' and 'type Pair = ∀a, b. T' both mean 'type Pair = forall a, b. T' (#857)
 term typeDefinitionParser =
   λmodName. parsers.bind
       (docCommentBlock modName)
@@ -1577,15 +1583,20 @@ term typeDefinitionParser =
                       (keyword "=")
                       (λ_. parsers.map
                           (λts0.
-                            let ts := TypeScheme{
-                              variables = TypeScheme[variables] ts0,
-                              body = lists.foldl
+                            let wrapForalls := λvs, body. lists.foldl
                                   (λt, v. Type{
                                       forall = ForallType{
                                         parameter = v,
                                         body = t}})
-                                  (TypeScheme[body] ts0)
-                                  (lists.reverse params),
+                                  body
+                                  (lists.reverse vs) in
+                            let ts := TypeScheme{
+                              variables = [],
+                              body = wrapForalls
+                                  params
+                                  (wrapForalls
+                                    (TypeScheme[variables] ts0)
+                                    (TypeScheme[body] ts0)),
                               constraints = TypeScheme[constraints] ts0} in
                             let reattached := reattachTypeDescriptionToBody
                                 mmeta
