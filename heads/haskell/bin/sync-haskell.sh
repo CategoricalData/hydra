@@ -424,8 +424,10 @@ if [ "$NO_TESTS" = false ]; then
     HASKELL_TEST_CACHE="$HYDRA_HASKELL_DIR/.stack-work/haskell-test-cache.txt"
     HASKELL_TEST_HASH=$(
         {
-            find "$HYDRA_ROOT_DIR/dist/haskell/hydra-kernel/src/main/haskell" \
-                 "$HYDRA_ROOT_DIR/dist/haskell/hydra-kernel/src/test/haskell" \
+            # Every generated package under dist/haskell feeds the test suite (e.g. the hydra-pg tests), so
+            # all of them count: hashing only hydra-kernel let a hydra-pg change skip `stack test`.
+            find "$HYDRA_ROOT_DIR"/dist/haskell/*/src/main/haskell \
+                 "$HYDRA_ROOT_DIR"/dist/haskell/*/src/test/haskell \
                  "$HYDRA_HASKELL_DIR/src/main/haskell" \
                  "$HYDRA_HASKELL_DIR/src/test/haskell" \
                  -type f -name '*.hs' 2>/dev/null
