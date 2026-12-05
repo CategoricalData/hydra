@@ -10,6 +10,8 @@ import Hydra.Core.Model
 import Hydra.Core.Error.Model
 import Hydra.Core.Validation
 import Hydra.Core.Lexical (emptyGraph)
+import Hydra.Core.Packaging
+import Hydra.Generation (ValidationFindings(..), validatePackagesSemantic)
 import qualified Hydra.Core.Validate.Model as ValidateCore
 
 import qualified Data.Map as M
@@ -67,8 +69,29 @@ spec = do
     H.it "rejects an unbound variable in an annotation nested in a field type" $
       annotationErrors (TypeRecord [FieldType (Name "f") (annotated (TermVariable (Name "unbound")))])
         `H.shouldSatisfy` (not . null)
+  H.describe "annotation findings in package validation (#872)" $ do
+    H.it "reports no finding for a closed annotation term on a type definition" $
+      validate (annotatedMap (TermLiteral (LiteralString "doc"))) `H.shouldSatisfy` validationFindingsNullOf
+    H.it "reports an unbound variable in the annotation term of a type definition" $ do
+      let findings = validate (annotatedMap (TermVariable (Name "unbound")))
+      length (validationAnnotationFailures findings) `H.shouldBe` 1
+      validationTypeFailures findings `H.shouldBe` []
+      validationTermFailures findings `H.shouldBe` []
+    H.it "attributes the finding to the module and type definition" $ do
+      let findings = validate (annotatedMap (TermVariable (Name "unbound")))
+      [ (moduleName m, typeDefinitionName td) | (m, td, _) <- validationAnnotationFailures findings ]
+        `H.shouldBe` [(ModuleName "test", Name "test.Annotated")]
   where
+    validate typ = validatePackagesSemantic ValidateCore.kernelDefaultCoreProfile False S.empty S.empty
+      [Package (PackageName "test") Nothing []
+        [Module (ModuleName "test") Nothing []
+          [DefinitionType (TypeDefinition (Name "test.Annotated") Nothing (TypeScheme [] typ M.empty))]]]
+    validationFindingsNullOf f = null (validationPackageFailures f) && null (validationTypeFailures f)
+      && null (validationTermFailures f) && null (validationAnnotationFailures f)
     annotated ann = TypeAnnotated (AnnotatedType string ann)
+    -- A real annotation is a map term from names (encoded as variable terms) to values; the type-definition checks in
+    -- 'validatePackagesSemantic' also run the type validator, which rejects a non-map annotation as empty.
+    annotatedMap v = annotated (TermMap (M.fromList [(TermVariable (Name "k"), v)]))
     annotationErrors typ = validationResultErrors $
       ValidateCore.typeAnnotations ValidateCore.kernelDefaultCoreProfile False emptyGraph typ
     string = TypeLiteral LiteralTypeString
