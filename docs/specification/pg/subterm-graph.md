@@ -13,7 +13,7 @@ their names are rooted at `hydra.pg.subtermGraph`.
 
 ## Status
 
-This document describes the encoding as first implemented in #738.
+This document describes the encoding as first implemented in #738, revised in #864 to erase paths from labels and keys so that a finite schema can describe its output (#298).
 It is tested by `hydra.pg.test.subtermGraph`, part of the `hydra.pg.test.testSuite` suite of the hydra-pg package.
 A conforming implementation MUST produce, for every input term graph, a property graph equal to that
 produced by the rules below.
@@ -44,35 +44,59 @@ Distinct nodes therefore have distinct ids.
 
 ## Vertices
 
-A *leaf* is as defined in [term-graph.md](../term-graph.md#leaves).
+A term is *data-like* if it is built only from literals, unit,
+and the collection constructors (list, set, map, pair, optional, either) over data-like terms.
+A *leaf* is a node whose term is data-like.
+Variables and primitives are never nodes (see [term-graph.md](../term-graph.md#leaves)), so a term containing one is not data-like.
 
 **HYDRA-PG-SUBTERM-GRAPH-VERTEX-PER-NODE** (requirement).
 The encoding MUST contain one vertex for each root node, and one for each non-leaf node reachable by `subterm` links.
-It MUST NOT contain a vertex for a leaf node that is not a root.
+It MUST also contain a vertex for a leaf node reached by a step that carries an index
+(a list element, set element or map entry), so that every element of a collection stays addressable.
+It MUST NOT contain a vertex for any other leaf node that is not a root.
 
 **HYDRA-PG-SUBTERM-GRAPH-VERTEX-FIELDS** (requirement).
 A vertex's id MUST be the node id.
-Its label MUST be the node's type printed by `hydra.core.print.core.type`.
+Its label MUST be the name of the node's nominal type if its term is a record, a wrap or an injection
+(the name given by its `recordTypeName`, `wrapTypeName` or `injectTypeName` attribute), and otherwise the node's type
+printed by `hydra.core.print.core.type`.
+The nominal name is used because the type that is synthesized for a record node is the structural record type,
+which would otherwise make the label depend on the shape of the type and not on its name,
+and so not match the label of the vertex type in the [derived schema](subtype-graph.md).
 Its properties MUST be exactly those given in [Properties](#properties).
+
+## Path erasure
+
+Edge labels and property keys use *erased* steps, so that the set of labels and keys depends on the
+types of the graph and not on the sizes of its collections.
+The erased text of a step is: `listElement`, `setElement` or `mapEntry` for a collection step (the index dropped),
+`optionalElement` for `optionalGiven`, the field or case name for `recordField` and `injectField`,
+and the printed step (`hydra.core.print.paths.subtermStep`) for every other step.
+
+**HYDRA-PG-SUBTERM-GRAPH-ERASED-STEP** (requirement).
+`erasedStepText` MUST be as above.
+The index of a collection step MUST be carried as the `index` edge property (an int32 literal) of the edge for that step.
 
 ## Properties
 
-Let `<path>` be the path text of a node, and `<childPath>` the path text of one of its children.
+Let `<step>` be the erased text of the step reaching a child.
 
 **HYDRA-PG-SUBTERM-GRAPH-PROPERTY-SOURCES** (requirement).
 A vertex's properties MUST be exactly the following, and no others:
 
-| Source                                    | Key               | Value |
-|-------------------------------------------|-------------------|-------|
-| each `attribute` link of the node         | `<path>@<tag>`    | the [attribute value](#attributes) |
-| each leaf child, via a `subterm` link     | `<childPath>`     | the child's term |
-| each primitive `reference` link           | `<childPath>`     | the primitive's name, as a string literal |
+| Source                                                       | Key              | Value |
+|--------------------------------------------------------------|------------------|-------|
+| each `attribute` link of the node                            | `@<tag>`         | the [attribute value](#attributes) |
+| each leaf child reached by a step without an index           | `<step>`         | the child's term, whole |
+| each primitive `reference` link                              | `<step>`         | the primitive's name, as a string literal |
 
-Here `<childPath>` for a reference is the node's path extended by the link's step.
+A primitive reference reached by a step with an index uses the key `<step>:<index>`, so that several
+primitives below one collection stay distinct.
+Property keys are scoped to the vertex's type, so they are not qualified.
 
 **HYDRA-PG-SUBTERM-GRAPH-PROPERTY-KEY-UNIQUE** (requirement).
-Attribute keys MUST carry the `@<tag>` suffix, because several attributes can attach at one node and so
-share a path.
+Attribute keys MUST carry the `@<tag>` prefix, because several attributes can attach at one node,
+and they must not collide with the keys of children.
 
 ## Attributes
 
@@ -98,19 +122,26 @@ The tag and value of each attribute variant MUST be as follows.
 
 ## Edges
 
-**HYDRA-PG-SUBTERM-GRAPH-EDGE-PER-REFERENCE** (requirement).
-The encoding MUST contain one edge for each `reference` link that resolves to a lambda binder or a let binding,
-and no edge for any other link.
+An edge exists for each non-folded `subterm` link (a *containment edge*) and for each `reference` link
+that resolves to a lambda binder or a let binding.
+Containment edges are required because the schema derived from the type graph
+(see #298) has an edge type for every entity-valued position, and the instance must have the edges that those types describe.
+
+**HYDRA-PG-SUBTERM-GRAPH-EDGE-PER-LINK** (requirement).
+The encoding MUST contain one edge for each `subterm` link whose child has a vertex,
+and one for each `reference` link that resolves to a lambda binder or a let binding, and no edge for any other link.
 
 **HYDRA-PG-SUBTERM-GRAPH-EDGE-FIELDS** (requirement).
-An edge's `out` MUST be the id of the referencing node, and its `in` the id of the binder node.
-Its label MUST be the path text of the reference, that is, the referencing node's path extended by the link's step.
-Its id MUST be the string `<root>#<path text of the reference>`, where `<root>` is the root of the referencing node.
-Its properties MUST be empty.
+An edge's `out` MUST be the id of the referencing node.
+Its `in` MUST be the id of the child node (containment edge) or of the binder node (reference edge).
+Its label MUST be `<owner>.<step>`, where `<owner>` is the label of the out-node's vertex and `<step>` the erased step text.
+Its id MUST be the string `<root>#<path text of the link>`, where `<root>` is the root of the referencing node
+and the path text keeps the indexes, so that ids stay unique.
+Its properties MUST be `index` if the step carries an index, and empty otherwise.
 
 **HYDRA-PG-SUBTERM-GRAPH-EDGE-ID-UNIQUE** (requirement).
 Edge ids MUST be unique within the output.
-Because the id includes the root and a full path from it, two references never share an id.
+Because the id includes the root and a full path from it, two links never share an id.
 
 ## Example
 
@@ -119,7 +150,8 @@ Consider a graph with root bindings `x = 42`, `y = [x]` and `z = [x]`.
 - `x` is a root whose only link is a literal attribute.
   It yields a vertex with id `x` and the literal `42` as its `@literal` property.
 - `y` has one subterm child, the variable `x`, which is a reference rather than a node.
-  It yields a vertex with id `y` and one edge from `y` to `x`, with id `y#<path>`.
+  It yields a vertex with id `y` and one edge from `y` to `x`, with id `y#<path>`,
+  label `list<int32>.listElement` and the property `index = 0`.
 - `z` is encoded the same way, with edge id `z#<path>`.
   The two edges have the same label but distinct ids.
 
@@ -136,5 +168,5 @@ The variable is wrapped in a list on purpose; see the bare-variable-root limitat
 
 `hydra.pg.test.subtermGraph` (`packages/hydra-pg/src/main/haskell/Hydra/Sources/Pg/Test/SubtermGraph.hs`)
 tests the node-id and tag helpers, and the vertex and edge counts of end-to-end encodings.
-It currently covers the provisions on node ids, vertices, edges and edge-id uniqueness.
+It currently covers the provisions on node ids, erased steps, vertices, edges (including qualified labels) and edge-id uniqueness.
 The property-key and attribute-value tables are not yet covered by tests.
