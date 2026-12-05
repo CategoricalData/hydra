@@ -16,6 +16,7 @@ import qualified Hydra.Core.Dsl.Lib.Eithers                       as Eithers
 import qualified Hydra.Core.Dsl.Lib.Lists                         as Lists
 import qualified Hydra.Core.Dsl.Lib.Literals                      as Literals
 import qualified Hydra.Core.Dsl.Lib.Maps                          as Maps
+import qualified Hydra.Core.Dsl.Lib.Strings                       as Strings
 import qualified Hydra.Core.Dsl.Lib.Sets                          as Sets
 import qualified Hydra.Core.Dsl.Paths                             as Paths
 import qualified Data.List                    as L
@@ -120,6 +121,20 @@ twoReferrerGraph = Graph.graph
   where
     listScheme = Core.typeScheme (list ([] :: [TypedTerm Name])) (Core.typeList $ Core.typeLiteral $ Core.literalTypeInteger Core.integerTypeInt32) Maps.empty
 
+-- | A typed graph with one binding, `n = [[1]]`: a list whose only element is a data-like list. Steps with
+--   an index are never folded into properties, so both inner levels get vertices and edges.
+nestedListGraph :: TypedTerm Graph
+nestedListGraph = Graph.graph
+    (Maps.fromList (list [pair (nm "n") (Core.termList $ list [Core.termList $ list [int32Term 1]])]))
+    (Maps.fromList (list [pair (nm "n") (Core.typeScheme (list ([] :: [TypedTerm Name]))
+      (Core.typeList $ Core.typeList $ Core.typeLiteral $ Core.literalTypeInteger Core.integerTypeInt32) Maps.empty)]))
+    Maps.empty
+    Sets.empty
+    Maps.empty
+    Maps.empty
+    Maps.empty
+    Sets.empty
+
 -- | Build the term graph for a fixture, assuming the build succeeds (a precondition failure here is
 --   a fixture bug, not something under test).
 termGraphOf :: TypedTerm Graph -> TypedTerm TermGraph
@@ -138,7 +153,13 @@ helperGroup = subgroup "helpers" [
       (PrintCore.term @@ (Core.termLiteral $ Core.literalString (string "x"))),
     universalCase "termAttributeLinkTag (literal)"
       (SubtermGraphEncoder.termAttributeLinkTag @@ (Paths.termAttributeLinkLiteral (Core.literalInteger $ Core.integerValueInt32 $ int32 1)))
-      (string "literal")]
+      (string "literal"),
+    universalCase "erasedStepText (listElement drops its index)"
+      (SubtermGraphEncoder.erasedStepText @@ (Paths.subtermStepListElement $ int32 7))
+      (string "listElement"),
+    universalCase "erasedStepText (recordField keeps the field name)"
+      (SubtermGraphEncoder.erasedStepText @@ (Paths.subtermStepRecordField $ nm "age"))
+      (string "age")]
 
 -- | End-to-end: build a term graph via the real `graphToTermGraph`, then encode it, and check the
 --   resulting property graph's shape (vertex/edge counts), rather than a fully hand-predicted
@@ -163,8 +184,20 @@ endToEndGroup = subgroup "end-to-end (graphToTermGraph -> encodeTermGraph)" [
       (Literals.printInt32 $ int32 1),
     universalCase "two roots referencing x at the same path: two distinct edges"
       (Literals.printInt32 $ edgeCount twoReferrerGraph)
+      (Literals.printInt32 $ int32 2),
+    universalCase "reference edge label is qualified by the out-label and carries no index"
+      (Strings.join (string ",") $ edgeLabels referenceGraph)
+      (string "list<int32>.listElement"),
+    universalCase "nested list: three vertices (indexed steps are not folded)"
+      (Literals.printInt32 $ vertexCount nestedListGraph)
+      (Literals.printInt32 $ int32 3),
+    universalCase "nested list: two containment edges"
+      (Literals.printInt32 $ edgeCount nestedListGraph)
       (Literals.printInt32 $ int32 2)]
   where
+    edgeLabels g = Lists.map
+      ("e" ~> unwrap PG._EdgeLabel @@ (project PG._Edge PG._Edge_label @@ var "e"))
+      (Maps.elems ((project PG._Graph PG._Graph_edges @@ pgOf g) :: TypedTerm (M.Map Term (PG.Edge Term))))
     pgOf g = SubtermGraphEncoder.encodeTermGraph @@ (termGraphOf g)
     vertexCount g = Lists.length (Maps.elems ((project PG._Graph PG._Graph_vertices @@ pgOf g) :: TypedTerm (M.Map Term (PG.Vertex Term))))
     edgeCount g = Lists.length (Maps.elems ((project PG._Graph PG._Graph_edges @@ pgOf g) :: TypedTerm (M.Map Term (PG.Edge Term))))

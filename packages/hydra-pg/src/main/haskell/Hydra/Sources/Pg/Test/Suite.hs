@@ -13,6 +13,7 @@ import Hydra.Core.Overlay.Haskell.Dsl.Phantoms                as Phantoms hiding
 import Hydra.Sources.Kernel.Types.All
 
 import qualified Hydra.Sources.Pg.Test.SubtermGraph as PgSubtermGraphTest
+import qualified Hydra.Sources.Pg.Test.SubtypeGraph as PgSubtypeGraphTest
 
 
 ns :: ModuleName
@@ -37,4 +38,5 @@ allTests = definitionInModule module_ "allTests" $
 
 testPairs :: [(ModuleName, TypedTermDefinition TestGroup)]
 testPairs = [
-  (PgSubtermGraphTest.ns, PgSubtermGraphTest.allTests)]
+  (PgSubtermGraphTest.ns, PgSubtermGraphTest.allTests),
+  (PgSubtypeGraphTest.ns, PgSubtypeGraphTest.allTests)]
