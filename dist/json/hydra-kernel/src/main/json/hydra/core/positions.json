@@ -112,6 +112,48 @@
                       "string": "Annotate an application term with the span running from the start of its function to the end of its argument, when both have spans; otherwise leave it unannotated"}}}]}}}}},
     {
       "term": {
+        "name": "hydra.core.positions.annotateComment",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [
+            {"name": "arg0", "type": {"literal": "string"}, "isLazy": false},
+            {"name": "arg1", "type": {"variable": "hydra.core.model.Term"}, "isLazy": false}],
+          "result": {"type": {"variable": "hydra.core.model.Term"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "text",
+                "domain": {"literal": "string"},
+                "body": {
+                  "lambda": {
+                    "parameter": "term",
+                    "domain": {"variable": "hydra.core.model.Term"},
+                    "body": {
+                      "application": {
+                        "function": {
+                          "application": {
+                            "function": {
+                              "application": {
+                                "function": {"variable": "hydra.core.annotations.setTermAnnotation"},
+                                "argument": {"variable": "hydra.core.positions.keyComment"}}},
+                            "argument": {
+                              "optional": {
+                                "inject": {
+                                  "typeName": "hydra.core.model.Term",
+                                  "field": {
+                                    "name": "literal",
+                                    "term": {"inject": {"typeName": "hydra.core.model.Literal", "field": {"name": "string", "term": {"variable": "text"}}}}}}}}}},
+                        "argument": {"variable": "term"}}}}}}},
+            "annotation": {
+              "map": [
+                {
+                  "key": {"variable": "description"},
+                  "value": {
+                    "literal": {
+                      "string": "Attach a '#' comment's text to a term via the reserved 'comment' key, merged into its existing annotation map"}}}]}}}}},
+    {
+      "term": {
         "name": "hydra.core.positions.annotateSpan",
         "signature": {
           "typeParameters": [],
@@ -384,6 +426,18 @@
                   "value": {
                     "literal": {
                       "string": "Format a parse failure as 'line:col: message' (1-based line/column), given the full input text, the codepoint offset of the failure, and the raw error message"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.core.positions.keyComment",
+        "signature": {"typeParameters": [], "parameters": [], "result": {"type": {"variable": "hydra.core.model.Name"}}},
+        "body": {
+          "annotated": {
+            "body": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "comment"}}}},
+            "annotation": {
+              "map": [
+                {
+                  "key": {"variable": "description"},
+                  "value": {"literal": {"string": "Reserved annotation key for a preceding '#' comment's text, recorded by a comment-aware parse"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.positions.keySourceSpan",
@@ -1442,6 +1496,132 @@
                 {
                   "key": {"variable": "description"},
                   "value": {"literal": {"string": "Encode a span as an annotation value: a pair of int32 literals (start, end)"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.core.positions.stripComments",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [{"name": "arg0", "type": {"variable": "hydra.core.model.Term"}, "isLazy": false}],
+          "result": {"type": {"variable": "hydra.core.model.Term"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "term",
+                "domain": {"variable": "hydra.core.model.Term"},
+                "body": {
+                  "application": {
+                    "function": {
+                      "application": {
+                        "function": {"variable": "hydra.core.rewriting.rewriteTerm"},
+                        "argument": {
+                          "lambda": {
+                            "parameter": "recurse",
+                            "domain": {"function": {"domain": {"variable": "hydra.core.model.Term"}, "codomain": {"variable": "hydra.core.model.Term"}}},
+                            "body": {
+                              "lambda": {
+                                "parameter": "t",
+                                "domain": {"variable": "hydra.core.model.Term"},
+                                "body": {
+                                  "application": {
+                                    "function": {
+                                      "cases": {
+                                        "typeName": "hydra.core.model.Term",
+                                        "default": {"application": {"function": {"variable": "recurse"}, "argument": {"variable": "t"}}},
+                                        "cases": [
+                                          {
+                                            "name": "annotated",
+                                            "handler": {
+                                              "lambda": {
+                                                "parameter": "at",
+                                                "domain": {"variable": "hydra.core.model.AnnotatedTerm"},
+                                                "body": {
+                                                  "let": {
+                                                    "bindings": [
+                                                      {
+                                                        "name": "anns",
+                                                        "term": {
+                                                          "application": {
+                                                            "function": {"variable": "hydra.core.annotations.getAnnotationMap"},
+                                                            "argument": {
+                                                              "application": {
+                                                                "function": {"project": {"typeName": "hydra.core.model.AnnotatedTerm", "fieldName": "annotation"}},
+                                                                "argument": {"variable": "at"}}}}},
+                                                        "typeScheme": {
+                                                          "variables": [],
+                                                          "body": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}},
+                                                          "constraints": []}}],
+                                                    "body": {
+                                                      "let": {
+                                                        "bindings": [
+                                                          {
+                                                            "name": "stripped",
+                                                            "term": {
+                                                              "application": {
+                                                                "function": {
+                                                                  "application": {
+                                                                    "function": {
+                                                                      "typeApplication": {
+                                                                        "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.maps.delete"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                        "type": {"variable": "hydra.core.model.Term"}}},
+                                                                    "argument": {"variable": "hydra.core.positions.keyComment"}}},
+                                                                "argument": {"variable": "anns"}}},
+                                                            "typeScheme": {
+                                                              "variables": [],
+                                                              "body": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}},
+                                                              "constraints": []}}],
+                                                        "body": {
+                                                          "application": {
+                                                            "function": {
+                                                              "application": {
+                                                                "function": {
+                                                                  "application": {
+                                                                    "function": {
+                                                                      "typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"variable": "hydra.core.model.Term"}}},
+                                                                    "argument": {
+                                                                      "application": {
+                                                                        "function": {
+                                                                          "typeApplication": {
+                                                                            "body": {
+                                                                              "typeApplication": {"body": {"variable": "hydra.core.lib.maps.isEmpty"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                            "type": {"variable": "hydra.core.model.Term"}}},
+                                                                        "argument": {"variable": "stripped"}}}}},
+                                                                "argument": {
+                                                                  "application": {
+                                                                    "function": {"variable": "recurse"},
+                                                                    "argument": {
+                                                                      "application": {
+                                                                        "function": {"project": {"typeName": "hydra.core.model.AnnotatedTerm", "fieldName": "body"}},
+                                                                        "argument": {"variable": "at"}}}}}}},
+                                                            "argument": {
+                                                              "inject": {
+                                                                "typeName": "hydra.core.model.Term",
+                                                                "field": {
+                                                                  "name": "annotated",
+                                                                  "term": {
+                                                                    "record": {
+                                                                      "typeName": "hydra.core.model.AnnotatedTerm",
+                                                                      "fields": [
+                                                                        {
+                                                                          "name": "body",
+                                                                          "term": {
+                                                                            "application": {
+                                                                              "function": {"variable": "recurse"},
+                                                                              "argument": {
+                                                                                "application": {
+                                                                                  "function": {"project": {"typeName": "hydra.core.model.AnnotatedTerm", "fieldName": "body"}},
+                                                                                  "argument": {"variable": "at"}}}}}},
+                                                                        {
+                                                                          "name": "annotation",
+                                                                          "term": {
+                                                                            "application": {"function": {"variable": "hydra.core.annotations.wrapAnnotationMap"}, "argument": {"variable": "stripped"}}}}]}}}}}}}}}}}}}}]}},
+                                    "argument": {"variable": "t"}}}}}}}}},
+                    "argument": {"variable": "term"}}}}},
+            "annotation": {
+              "map": [
+                {
+                  "key": {"variable": "description"},
+                  "value": {"literal": {"string": "Remove the 'comment' annotation key from a term and its subterms, wherever present (#842)"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.positions.stripSpans",
