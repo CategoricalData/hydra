@@ -91,6 +91,7 @@ module_ = Module {
      toDefinition andLevel,
      toDefinition annotSuffix,
      toDefinition atomicTerm,
+     toDefinition attachLeadingTermComment,
      toDefinition backtickedName,
      toDefinition bareNameSegmentChar,
      toDefinition binderName,
@@ -154,6 +155,7 @@ module_ = Module {
      toDefinition termField,
      toDefinition termFields,
      toDefinition termKeyword,
+     toDefinition termKeywordCapturingComments,
      toDefinition termSignature,
      toDefinition termSignatureArrowChain,
      toDefinition topTerm,
@@ -210,6 +212,23 @@ whitespace = define "whitespace" $
           P.map @@ (constant unit) @@
             (P.many @@ (P.satisfy @@ ("c" ~> Logic.not (Equality.equal (var "c") (int32 10))))))))  -- not '\n'
 
+-- | Skip zero or more whitespace characters and ordinary '#' line comments, CAPTURING each
+-- comment's text instead of discarding it (#842). Mirrors 'whitespace' above exactly (including
+-- the '##'-lookahead guard), and 'Parse/Packaging.hs's own 'commentCapturingWhitespace' --
+-- duplicated for the same reason 'whitespace' itself is duplicated in this module (see that
+-- function's own comment): this module's lexemes route through its own 'whitespace', not
+-- 'Parse/Packaging.hs's.
+commentCapturingWhitespace :: TypedTerm (Parser [String])
+commentCapturingWhitespace = P.map @@ ("entries" ~> Optionals.givens (var "entries")) @@ (P.many @@ (P.alt @@ wsCharEntry @@ lineCommentEntry))
+  where
+    wsCharEntry = P.map @@ (constant (nothing :: TypedTerm (Maybe String))) @@ (P.satisfy @@ ("c" ~> Chars.isSpace (var "c")))
+    lineCommentEntry = P.try @@ (
+      P.bind @@ (P.char @@ int32 35) @@ (constant $    -- '#'
+        P.bind @@ (P.alt @@ P.eof @@ (P.map @@ (constant unit) @@ (P.satisfy @@ ("c" ~> Logic.not (Equality.equal (var "c") (int32 35)))))) @@ (constant $
+          P.bind @@ (P.optional @@ (P.char @@ int32 32)) @@ (constant $    -- optional ' '
+            P.map @@ ("cs" ~> just $ Strings.fromList (var "cs")) @@
+              (P.many @@ (P.satisfy @@ ("c" ~> Logic.not (Equality.equal (var "c") (int32 10)))))))))  -- not '\n'
+
 -- | Parse a token followed by trailing whitespace/comments (the 'lexeme' convention: whitespace
 -- is consumed AFTER a token, never before one, so that 'alt'/'optional' can still backtrack when
 -- the failed alternative consumed no real input -- see Parse/Packaging.hs's 'token' for the
@@ -250,6 +269,27 @@ termKeyword = define "termKeyword" $
           Optionals.match (var "mc")
             (P.pure @@ var "s")
             (constant $ P.fail @@ (Strings.concat2 (string "keyword not at a word boundary: ") (var "kw")))))))
+
+-- | The comment-capturing counterpart of 'termKeyword' (#842): same word-boundary check, but
+-- the trailing whitespace/comment skip is 'commentCapturingWhitespace' instead of 'lexeme's
+-- plain discard, so a '#' comment immediately after this keyword is returned instead of being
+-- silently swallowed. This is the ONE place the keyword-vs-comment-capture hazard lives for
+-- term-grammar productions (mirrors 'Parse/Packaging.hs's 'keywordCapturingComments', which
+-- covers the simpler non-word-boundary-checked case there) -- every body-introducing token where
+-- a '#' comment should attach to the following body (a let-binding's 'in', a lambda's '.', a
+-- case alternative's '->') must call this instead of plain 'termKeyword' at that exact token.
+termKeywordCapturingComments :: TypedTermDefinition (String -> Parser [String])
+termKeywordCapturingComments = define "termKeywordCapturingComments" $
+  doc "Parse a specific keyword (same word-boundary rule as termKeyword), then capture any '#' comment(s) immediately following it (#842)" $
+  "kw" ~>
+  P.bind @@ (P.string_ @@ var "kw") @@ (constant $
+    "kwIsWordShaped" <~ Optionals.match (Lists.last (Strings.toList $ var "kw")) false (asTerm bareNameSegmentChar) $
+    Logic.ifElse (Logic.not $ var "kwIsWordShaped")
+      (asTerm commentCapturingWhitespace)
+      (P.bind @@ (P.optional @@ (asTerm (P.satisfy @@ (asTerm bareNameSegmentChar)))) @@ ("mc" ~>
+        Optionals.match (var "mc")
+          (asTerm commentCapturingWhitespace)
+          (constant $ P.fail @@ (Strings.concat2 (string "keyword not at a word boundary: ") (var "kw"))))))
 
 -- | Alias of 'termKeyword' for use in type-grammar productions; same parser, named for
 -- readability at type-parser call sites.
@@ -748,8 +788,11 @@ caseTerm = define "caseTerm" $
           P.pure @@ var "flds")))))
 
 -- | Parse one field of a raw 'cases' block (#822): the wildcard default '_ = term', or an ordinary
--- termField. '_' is a reserved word and not a bare-name segment char, so it is matched as a literal
--- token (as in caseSugarField) rather than via 'name'; this keeps '_' out of record/other termFields.
+-- 'name [binder] = term' branch, same grammar as the applied 'case' sugar's own fields (#857
+-- unified the two -- a raw 'cases(T){...}' field and an applied 'case T x {...}' branch are now
+-- the identical production, so this delegates to 'caseSugarField' rather than re-implementing its
+-- own comment-capturing/binder-desugaring logic). A '#' comment immediately after the field's '='
+-- attaches to the handler body as a 'comment' annotation (#842), handled by 'caseSugarField'.
 caseTermField :: TypedTermDefinition (Parser Field)
 caseTermField = define "caseTermField" $
   doc "Parse a raw cases field: '_' '=' term (default handler), or 'name [binder] = term' as in applied case (#822, #857)" $
@@ -760,6 +803,10 @@ caseTermField = define "caseTermField" $
 -- variant's payload); a branch without a binder keeps 'body' as-is (a handler is any term in the
 -- underlying 'cases' form, so a nullary/unit variant maps to a plain value with no spurious lambda).
 -- Yields the field 'name = handler'; the caller splits off a '_' field as the default.
+-- A '#' comment immediately after either branch's '=' attaches to the handler body as a
+-- 'comment' annotation (#842) -- for the variant branch, attached BEFORE the optional
+-- binder-desugaring lambda wrap, so the comment ends up on the innermost (payload) body, not
+-- on the synthesized 'λbinder. body' wrapper.
 caseSugarField :: TypedTermDefinition (Parser Field)
 caseSugarField = define "caseSugarField" $
   doc "Parse an applied-case branch: 'name [binder] = body' (binder ⇒ λ-handler), or '_ = body' (#809)" $
@@ -769,14 +816,15 @@ caseSugarField = define "caseSugarField" $
     -- '_' so caseSugarTerm's isDefault filter routes it to the caseStatement default handler. A
     -- default takes no payload binder.
     P.bind @@ (termKeyword @@ string "_") @@ (constant $
-      P.bind @@ (termKeyword @@ string "=") @@ (constant $
-        P.map @@ ("body" ~> Core.field (Core.name $ string "_") (var "body")) @@
+      P.bind @@ (termKeywordCapturingComments @@ string "=") @@ ("cmts" ~>
+        P.map @@ ("body0" ~> Core.field (Core.name $ string "_") (attachLeadingTermComment @@ var "cmts" @@ var "body0")) @@
           (P.lazy @@ (constant $ asTerm term)))),
     -- variant branch: 'name [binder] = body'; the variant name may be a reserved word (#857)
     P.bind @@ fieldName @@ ("vname" ~>
       P.bind @@ (P.optional @@ (asTerm binderName)) @@ ("mbinder" ~>
-        P.bind @@ (termKeyword @@ string "=") @@ (constant $
-          P.map @@ ("body" ~>
+        P.bind @@ (termKeywordCapturingComments @@ string "=") @@ ("cmts" ~>
+          P.map @@ ("body0" ~>
+            "body" <~ attachLeadingTermComment @@ var "cmts" @@ var "body0" $
             "handler" <~ Optionals.match (var "mbinder")
               (var "body")
               ("b" ~> Core.termLambda (Core.lambda (var "b") nothing (var "body"))) $
@@ -970,10 +1018,15 @@ recordPattern = define "recordPattern" $
 -- followed by '{'); both rewind cleanly to the multi-binder form, which a '(' or 'name{' that isn't
 -- a destructuring pattern must reach. 'λp1,p2.body' desugars to the same nested-lambda chain as
 -- 'λp1.λp2.body' (consistent with forall/∀); 'λ(x,y).body' / 'λName{a,b}.body' bind a fresh param
--- and destructure it in the body (parse-only).
+-- and destructure it in the body (parse-only). A '#' comment immediately after the MULTI-BINDER
+-- form's final '.' is captured and attached to the innermost lambda's body as a 'comment'
+-- annotation (#842) -- the only position a comment can unambiguously belong to, since a
+-- comma-desugared binder list has no separate source position per binder. The destructuring
+-- forms (#811) are not wired for comment capture: #842's v1 scope is term/type/let/lambda/case
+-- bodies in their plain forms, not every lambda-sugar variant.
 lambdaTerm :: TypedTermDefinition (Parser Term)
 lambdaTerm = define "lambdaTerm" $
-  doc "Parse a lambda: 'λ' (or ASCII '\\') (pair|record)Pattern '.' term (#811), or 'λ' lamBinder (',' lamBinder)* '.' term (#711, #857)" $
+  doc "Parse a lambda: 'λ' (or ASCII '\\') (pair|record)Pattern '.' term (#811), or 'λ' lamBinder (',' lamBinder)* '.' term (#711, #842, #857)" $
   P.bind @@ (symbolOrAscii 955 "\\") @@ (constant $    -- 'λ', or ASCII backslash (#857)
     P.choice @@ list [
       P.try @@ pairLambda,       -- 'λ(x,y). b'  — starts with '(', distinct from a name
@@ -983,8 +1036,9 @@ lambdaTerm = define "lambdaTerm" $
     -- 'λp1, p2. body' = 'λp1. λp2. body': comma-separated binders fold to a nested-lambda chain (#711).
     multiBinderLambda =
       P.bind @@ (sepEndBy1 @@ (asTerm lamBinder) @@ (lexeme @@ (P.char @@ int32 44))) @@ ("binders" ~>    -- ','
-        P.bind @@ (lexeme @@ (P.char @@ int32 46)) @@ (constant $    -- '.'
-          P.map @@ ("body" ~>
+        P.bind @@ (dotCapturingComments) @@ ("cmts" ~>    -- '.'
+          P.map @@ ("body0" ~>
+              "body" <~ attachLeadingTermComment @@ var "cmts" @@ var "body0" $
               Lists.foldl
                 ("t" ~> "b" ~> Core.termLambda $ Core.lambda (Pairs.first (var "b")) (Pairs.second (var "b")) (var "t"))
                 (var "body")
@@ -1010,6 +1064,10 @@ lambdaTerm = define "lambdaTerm" $
               (desugarRecordLet @@ (Pairs.first (var "pat")) @@ (Pairs.second (var "pat"))
                 @@ (Core.termVariable (var "pv")) @@ var "body"))) @@
             (P.lazy @@ (constant $ asTerm term))))
+    -- A punctuation token ('.' is not a bare-name-segment char, so no word-boundary check is
+    -- needed, unlike 'termKeywordCapturingComments'), capturing trailing comments instead of
+    -- discarding them via plain 'lexeme'.
+    dotCapturingComments = P.bind @@ (P.char @@ int32 46) @@ (constant $ asTerm commentCapturingWhitespace)
 
 -- | Parse a binding: name [':' '(' typeScheme ')'] ':=' term.
 binding :: TypedTermDefinition (Parser Binding)
@@ -1034,9 +1092,13 @@ binding = define "binding" $
 -- project(TypeName){f}. The destructuring forms are tried first under 'P.try' (a pair pattern starts
 -- with '(', a record pattern is a name immediately followed by '{'); both rewind cleanly to the
 -- ordinary binding-list let, which a '(' or 'name{' that isn't a destructuring pattern must reach.
+-- A '#' comment immediately after the ordinary binding-list form's 'in' is captured (via
+-- 'termKeywordCapturingComments') and attached to the let body as a 'comment' annotation (#842),
+-- the let-body counterpart of 'Parse/Packaging.hs's 'termDefinitionParser' handling. The
+-- destructuring forms (#811) are not wired for comment capture, matching 'lambdaTerm's scoping.
 letTerm :: TypedTermDefinition (Parser Term)
 letTerm = define "letTerm" $
-  doc "Parse a let: 'let' binding (',' binding)* 'in' term, or a pair/typed-record destructuring let (#811 Wave 3)" $
+  doc "Parse a let: 'let' binding (',' binding)* 'in' term, or a pair/typed-record destructuring let (#811 Wave 3, #842)" $
   P.bind @@ (termKeyword @@ string "let") @@ (constant $
     P.choice @@ list [
       P.try @@ pairLet,
@@ -1046,8 +1108,10 @@ letTerm = define "letTerm" $
     inBody = P.bind @@ (termKeyword @@ string "in") @@ (constant $ P.lazy @@ (constant $ asTerm term))
     plainLet =
       P.bind @@ (sepEndBy1 @@ (asTerm binding) @@ (termKeyword @@ string ",")) @@ ("bs" ~>
-        P.bind @@ (termKeyword @@ string "in") @@ (constant $
-          P.map @@ ("body" ~> Core.termLet (Core.let_ (var "bs") (var "body"))) @@
+        P.bind @@ (termKeywordCapturingComments @@ string "in") @@ ("cmts" ~>
+          P.map @@ ("body0" ~>
+              "body" <~ attachLeadingTermComment @@ var "cmts" @@ var "body0" $
+              Core.termLet (Core.let_ (var "bs") (var "body"))) @@
             (P.lazy @@ (constant $ asTerm term))))
     pairLet =
       P.bind @@ (asTerm pairPattern) @@ ("pat" ~>
@@ -1065,6 +1129,30 @@ letTerm = define "letTerm" $
               desugarRecordLet @@ (Pairs.first (var "pat")) @@ (Pairs.second (var "pat"))
                 @@ var "scrut" @@ var "body") @@
               inBody)))
+
+-- | Attach a captured comment block (one or more lines, per 'commentCapturingWhitespace') to a
+-- term via 'Positions.annotateComment', joining multi-line comments with '\n' (mirroring
+-- 'Parse/Packaging.hs's own 'attachLeadingComment', which this module cannot import -- see
+-- 'commentCapturingWhitespace's own duplication note). A no-comment ([]) call is a no-op.
+--
+-- Strips spans from the body FIRST (#842): unlike 'termDefinitionParser's own top-level '='
+-- case (which already parses its body via a 'Positions.stripSpans'-wrapped sub-parser before
+-- ever calling 'attachLeadingComment'), a let/lambda/case body reaches this function with
+-- spans STILL attached (stripping only happens once, at the outermost term parse). If a span
+-- layer and the new 'comment' layer both landed on the SAME node, 'Positions.annotateComment'
+-- (via 'setTermAnnotation') would merge them into ONE shared map -- but 'Positions.stripSpans'
+-- only strips a map that is EXCLUSIVELY a span (see its own 'spanLayer' check), by design, since
+-- a solo span layer is the only shape 'annotateSpan' itself ever produces. A merged
+-- {sourceSpan, comment} map would then never be stripped, leaking the span's raw '@{...}' form
+-- into comment-aware output. Stripping here, before the merge happens, avoids ever creating
+-- that unstrippable shape.
+attachLeadingTermComment :: TypedTermDefinition ([String] -> Term -> Term)
+attachLeadingTermComment = define "attachLeadingTermComment" $
+  doc "Attach a captured '#' comment block to a term as a 'comment' annotation, if non-empty (#842)" $
+  "cmts" ~> "t" ~>
+  Logic.ifElse (Lists.isEmpty (var "cmts" :: TypedTerm [String]))
+    (var "t")
+    (Positions.annotateComment @@ (Strings.join (string "\n") (var "cmts")) @@ (Positions.stripSpans @@ var "t"))
 
 -- | Parse a listTerm: '[' [term (',' term)*] ']'.
 listTerm :: TypedTermDefinition (Parser Term)
@@ -1576,6 +1664,11 @@ parseTermWithSpans = define "parseTermWithSpans" $
 
 -- | Run the term parser on a full input string, requiring all input to be consumed (after
 -- trailing whitespace/comments). Returns the parse error message on failure or trailing input.
+-- Strips both spans (per 'Positions.stripSpans') AND '#'-comment annotations (per
+-- 'Positions.stripComments', #842) -- the comment-capture wiring in 'letTerm'/'lambdaTerm'/
+-- 'caseTermField'/'caseSugarField' is shared with 'moduleParser's definition-body parsing, so a
+-- bare term parsed through this entry point can pick up a 'comment' annotation too, and this is
+-- the plain (non-'reformatModule') path, which must never let one survive.
 parseTerm :: TypedTermDefinition (String -> Either String Term)
 parseTerm = define "parseTerm" $
   doc "Parse a complete term from a string, requiring the parse to consume all input" $
@@ -1584,7 +1677,7 @@ parseTerm = define "parseTerm" $
     _ParseResult_success>>: "s" ~>
       "remainder" <~ Parsing.parseSuccessRemainder (var "s") $
       Logic.ifElse (Lists.isEmpty (Parsing.parseInputCodepoints $ var "remainder"))
-        (right (Positions.stripSpans @@ (Parsing.parseSuccessValue $ var "s")))
+        (right (Positions.stripComments @@ (Positions.stripSpans @@ (Parsing.parseSuccessValue $ var "s"))))
         (left (Positions.formatParseFailure @@ var "input" @@ (Parsing.parseInputOffset $ var "remainder") @@ string "trailing input after term")),
     _ParseResult_failure>>: "e" ~> left (Positions.formatParseFailure @@ var "input" @@ (Parsing.parseInputOffset $ Parsing.parseErrorRemainder $ var "e") @@ (Parsing.parseErrorMessage $ var "e"))]
 

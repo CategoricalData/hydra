@@ -97,6 +97,8 @@ module_ = Module {
             moduleMetadata = Bootstrap.descriptionMetadata (Just "Parsers for hydra.core.packaging types")}
   where
    definitions = [
+     toDefinition attachLeadingComment,
+     toDefinition attachLeadingTypeComment,
      toDefinition attachPrimitiveSignatureDocs,
      toDefinition correctCrossModuleInjectionsInDefinition,
      toDefinition correctCrossModuleInjectionsInTerm,
@@ -117,11 +119,13 @@ module_ = Module {
      toDefinition importDecl,
      toDefinition isUnionType,
      toDefinition keyword,
+     toDefinition keywordCapturingComments,
      toDefinition moduleHeader,
      toDefinition moduleNameParser,
      toDefinition modulePackage,
      toDefinition moduleParser,
      toDefinition parseModule,
+     toDefinition parseModuleRaw,
      toDefinition parseModuleWith,
      toDefinition parseModules,
      toDefinition parseParamLine,
@@ -138,6 +142,8 @@ module_ = Module {
      toDefinition resolveNameRefsInTermSignatureWith,
      toDefinition resolveNameRefsInTermWith,
      toDefinition resolveNameRefsInTypeWith,
+     toDefinition stripCommentsInDefinition,
+     toDefinition stripCommentsInType,
      toDefinition stripSpansInType,
      toDefinition termDefinitionParser,
      toDefinition token,
@@ -189,6 +195,30 @@ whitespace = define "whitespace" $
         P.bind @@ (P.alt @@ P.eof @@ (P.map @@ (constant unit) @@ (P.satisfy @@ ("c" ~> Logic.not (Equality.equal (var "c") (int32 35)))))) @@ (constant $
           P.map @@ (constant unit) @@
             (P.many @@ (P.satisfy @@ ("c" ~> Logic.not (Equality.equal (var "c") (int32 10))))))))  -- not '\n'
+
+-- | Skip zero or more whitespace characters and ordinary '#' line comments, CAPTURING each
+-- comment's text instead of discarding it (#842: the comment-preservation mechanism's capture
+-- side). Same exact recognition rules as 'whitespace' (including the '##'-lookahead guard, so a
+-- doc-comment block downstream is never swallowed here) -- only the single-'#' branch differs,
+-- returning the line's text (prefix and one optional leading space stripped, mirroring
+-- 'docCommentLines''s own stripping convention) instead of 'unit'. Returns one entry per '#'
+-- line encountered, in order; consecutive comment lines (no blank line between them) are kept
+-- as SEPARATE entries here -- the caller ('definitionCommentBlock' or similar) decides whether
+-- to join them into one multi-line comment, mirroring how 'docCommentLines' defers that
+-- decision to 'docCommentLinesToMetadata'.
+commentCapturingWhitespace :: TypedTerm (Parser [String])
+commentCapturingWhitespace = P.map @@ ("entries" ~> Optionals.givens (var "entries")) @@ (P.many @@ (P.alt @@ wsCharEntry @@ lineCommentEntry))
+  where
+    wsCharEntry = P.map @@ (constant (nothing :: TypedTerm (Maybe String))) @@ (P.satisfy @@ ("c" ~> Chars.isSpace (var "c")))
+    -- Mirrors 'whitespace's own 'lineComment' exactly (same '##'-lookahead 'try', same
+    -- not-a-second-'#' guard), but captures the line's text (post '#', optional single leading
+    -- space stripped) as 'Just text' instead of discarding it as 'unit'.
+    lineCommentEntry = P.try @@ (
+      P.bind @@ (P.char @@ int32 35) @@ (constant $    -- '#'
+        P.bind @@ (P.alt @@ P.eof @@ (P.map @@ (constant unit) @@ (P.satisfy @@ ("c" ~> Logic.not (Equality.equal (var "c") (int32 35)))))) @@ (constant $
+          P.bind @@ (P.optional @@ (P.char @@ int32 32)) @@ (constant $    -- optional ' '
+            P.map @@ ("cs" ~> just $ Strings.fromList (var "cs")) @@
+              (P.many @@ (P.satisfy @@ ("c" ~> Logic.not (Equality.equal (var "c") (int32 10)))))))))  -- not '\n'
 
 -- | Capture zero or more consecutive '##'-prefixed lines (a doc-comment block), returning each
 -- line's content with the '## ' (or bare '##') prefix stripped. Consumes only plain whitespace
@@ -448,6 +478,20 @@ keyword :: TypedTermDefinition (String -> Parser String)
 keyword = define "keyword" $
   doc "Parse a specific keyword, followed by optional trailing whitespace" $
   "kw" ~> token @@ (P.string_ @@ var "kw")
+
+-- | Parse a specific keyword bare (via 'P.string_', NOT 'keyword'/'token'), then capture any
+-- '#' comment(s) immediately following it (#842). This is the ONE place the keyword-vs-
+-- comment-capture hazard lives: 'keyword' is 'token @@ P.string_', and 'token' already
+-- consumes+discards trailing whitespace/comments internally -- so capturing AFTER a plain
+-- 'keyword' call finds nothing left to capture. Every body-introducing token where a '#'
+-- comment should attach to the following body (a term/type/primitive definition's '=', a
+-- let-binding's '=', a case alternative's or lambda's '->') must call this instead of plain
+-- 'keyword' at that exact token -- never substitute 'keyword' back in once this combinator is
+-- in place, or the capture silently stops working with no parse error to flag it.
+keywordCapturingComments :: TypedTermDefinition (String -> Parser [String])
+keywordCapturingComments = define "keywordCapturingComments" $
+  doc "Parse a keyword bare, then capture any '#' comment(s) immediately following it (#842)" $
+  "kw" ~> P.bind @@ (P.string_ @@ var "kw") @@ (constant $ asTerm commentCapturingWhitespace)
 
 -- | Parse a single dotted identifier segment: alphanumeric characters only (syntax.md 2.4's bare
 -- name alphabet). Backtick-escaped names (also per 2.4) are NOT handled here -- real
@@ -1372,7 +1416,10 @@ stripSpansInType = define "stripSpansInType" $
 -- body is run through 'stripSpansInType' to remove the source spans the parser attaches to every
 -- parsed term (#815), including the description term nested in an '@{description=...}'
 -- annotation -- without this, a freshly-parsed type's description carries a stray 'sourceSpan'
--- entry that a hand-built (unparsed) type never has, breaking structural comparison (#711).
+-- entry that a hand-built (unparsed) type never has, breaking structural comparison (#711). A
+-- '#' comment immediately before '=' is captured (via 'keywordCapturingComments') and attached
+-- to the type's body as a 'comment' annotation, the type-level counterpart of
+-- 'termDefinitionParser''s own handling (#842).
 typeDefinitionParser :: TypedTermDefinition (ModuleName -> Parser Definition)
 typeDefinitionParser = define "typeDefinitionParser" $
   doc "Parse a type definition: ['##' doc comment] 'type name [param ...] = typeScheme'; 'type Pair a b = T' and 'type Pair = ∀a, b. T' both mean 'type Pair = forall a, b. T' (#857)" $
@@ -1381,7 +1428,7 @@ typeDefinitionParser = define "typeDefinitionParser" $
     P.bind @@ (keyword @@ string "type") @@ (constant $
       P.bind @@ identifier @@ ("local" ~>
         P.bind @@ (P.many @@ (asTerm ParseCore.binderName)) @@ ("params" ~>
-        P.bind @@ (keyword @@ string "=") @@ (constant $
+        P.bind @@ (keywordCapturingComments @@ string "=") @@ ("cmts" ~>
           P.map @@ ("ts0" ~>
               -- Declared parameters, and the variables of a '∀a, b.' header, become the same nested Type.forall
               -- chain that 'forall a, b.' produces, so that 'type T a = X', 'type T = ∀a. X' and
@@ -1394,7 +1441,12 @@ typeDefinitionParser = define "typeDefinitionParser" $
                 (var "wrapForalls" @@ var "params" @@
                   (var "wrapForalls" @@ (Core.typeSchemeVariables $ var "ts0") @@ (Core.typeSchemeBody $ var "ts0")))
                 (Core.typeSchemeConstraints $ var "ts0") $
-              "reattached" <~ (reattachTypeDescriptionToBody @@ var "mmeta" @@ (stripSpansInType @@ (Core.typeSchemeBody $ var "ts"))) $
+              -- A '#' comment immediately before '=' is captured (via 'keywordCapturingComments')
+              -- and attached to the type's body as a 'comment' annotation, the type-level
+              -- counterpart of 'termDefinitionParser''s own handling (#842).
+              "body0" <~ (stripSpansInType @@ (Core.typeSchemeBody $ var "ts")) $
+              "body" <~ attachLeadingTypeComment @@ var "cmts" @@ var "body0" $
+              "reattached" <~ (reattachTypeDescriptionToBody @@ var "mmeta" @@ var "body") $
               Packaging.definitionType
               (Packaging.typeDefinition (qualifyLocalName @@ var "modName" @@ var "local")
                 (Pairs.first $ var "reattached")
@@ -1402,6 +1454,17 @@ typeDefinitionParser = define "typeDefinitionParser" $
                   (Pairs.second $ var "reattached")
                   (Core.typeSchemeConstraints $ var "ts")))) @@
             (token @@ (asTerm ParseCore.typeScheme)))))))
+
+-- | The type-level counterpart of 'attachLeadingComment' (#842): attach a captured comment
+-- block to a TYPE via 'Positions.annotateComment''s Type-side sibling. A no-comment ([]) call is
+-- a no-op.
+attachLeadingTypeComment :: TypedTermDefinition ([String] -> Type -> Type)
+attachLeadingTypeComment = define "attachLeadingTypeComment" $
+  doc "Attach a captured '#' comment block to a type as a 'comment' annotation, if non-empty (#842)" $
+  "cmts" ~> "t" ~>
+  Logic.ifElse (Lists.isEmpty (var "cmts" :: TypedTerm [String]))
+    (var "t")
+    (KernelAnnotations.setTypeAnnotation @@ Positions.keyComment @@ (just $ Core.termLiteral $ Core.literalString $ Strings.join (string "\n") (var "cmts")) @@ var "t")
 
 -- | Move a term definition's doc-comment description from its EntityMetadata to a
 -- body-level '@{description=...}' annotation on the term itself (via
@@ -1483,7 +1546,13 @@ reattachTypeDescriptionToBody = define "reattachTypeDescriptionToBody" $
 -- ascription becomes the TermDefinition's signature, parsed directly as a TermSignature (not via
 -- a TypeScheme bridge) so that a parameter's 'lazy' keyword (#800) round-trips. A leading '##' doc
 -- comment's description is reattached to the body as an annotation, not kept on EntityMetadata
--- (see 'reattachTermDescriptionToBody' -- #837's flip byte-identity decision).
+-- (see 'reattachTermDescriptionToBody' -- #837's flip byte-identity decision). A '#' comment
+-- immediately before '=' (between the signature, or the name if there is none, and the body) is
+-- captured via 'keywordCapturingComments' and attached to the body as a 'comment' annotation
+-- (#842) -- NOT a leading comment before 'term' itself, which plain 'keyword's own whitespace-
+-- skip already consumes and discards as plain surface trivia before 'docCommentBlock' even
+-- runs; only the position right before the body is where a definition-level '#' comment can
+-- unambiguously belong to THIS definition's body rather than to whatever came before it.
 termDefinitionParser :: TypedTermDefinition (ModuleName -> Parser Definition)
 termDefinitionParser = define "termDefinitionParser" $
   doc "Parse a term definition: ['##' doc comment] 'term name [: termSignature] = term'" $
@@ -1492,8 +1561,9 @@ termDefinitionParser = define "termDefinitionParser" $
     P.bind @@ (keyword @@ string "term") @@ (constant $
       P.bind @@ identifier @@ ("local" ~>
         P.bind @@ (P.optional @@ ascribedSignature) @@ ("msig" ~>
-          P.bind @@ (keyword @@ string "=") @@ (constant $
-            P.map @@ ("t" ~>
+          P.bind @@ (keywordCapturingComments @@ string "=") @@ ("cmts" ~>
+            P.map @@ ("t0" ~>
+                "t" <~ attachLeadingComment @@ var "cmts" @@ var "t0" $
                 "reattached" <~ (reattachTermDescriptionToBody @@ var "mmeta" @@ var "t") $
                 Packaging.definitionTerm
                 (Packaging.termDefinition (qualifyLocalName @@ var "modName" @@ var "local") (Pairs.first $ var "reattached") (var "msig") (Pairs.second $ var "reattached"))) @@
@@ -1501,6 +1571,18 @@ termDefinitionParser = define "termDefinitionParser" $
   where
     ascribedSignature =
       P.bind @@ (keyword @@ string ":") @@ (constant $ asTerm ParseCore.termSignature)
+
+-- | Attach a captured comment block (one or more lines, per 'commentCapturingWhitespace') to a
+-- term via 'Positions.annotateComment', joining multi-line comments with '\n' (mirroring
+-- 'docCommentLinesToMetadata''s own multi-line join). A no-comment ([]) call is a no-op,
+-- returning the term unchanged (#842).
+attachLeadingComment :: TypedTermDefinition ([String] -> Term -> Term)
+attachLeadingComment = define "attachLeadingComment" $
+  doc "Attach a captured '#' comment block to a term as a 'comment' annotation, if non-empty (#842)" $
+  "cmts" ~> "t" ~>
+  Logic.ifElse (Lists.isEmpty (var "cmts" :: TypedTerm [String]))
+    (var "t")
+    (Positions.annotateComment @@ (Strings.join (string "\n") (var "cmts")) @@ var "t")
 
 -- | Requalify a primitive's doc-comment '@requirement'/'@recommendation' provision names from
 -- 'parseProvisionLine's generic '<module>.<name>' (all it can produce without knowing which
@@ -1560,7 +1642,10 @@ primitiveDefinitionParser = define "primitiveDefinitionParser" $
                   (var "sig") (var "isPure") (var "isTotal") (var "mimpl"))) @@
               (P.optional @@ defaultImpl))))))
   where
-    defaultImpl = P.bind @@ (keyword @@ string "=") @@ (constant $ token @@ (P.map @@ Positions.stripSpans @@ (asTerm ParseCore.term)))
+    -- A '#' comment immediately before '=' attaches to the default implementation's body, the
+    -- primitive-level counterpart of 'termDefinitionParser''s own handling (#842).
+    defaultImpl = P.bind @@ (keywordCapturingComments @@ string "=") @@ ("cmts" ~>
+      token @@ (P.map @@ ("t0" ~> attachLeadingComment @@ var "cmts" @@ (Positions.stripSpans @@ var "t0")) @@ (asTerm ParseCore.term)))
 
 -- | Parse a definition: a type, term, or primitive definition, dispatching on the leading
 -- keyword (the primitive-modifier keywords 'impure'/'partial' also mark a primitive definition,
@@ -1638,11 +1723,68 @@ moduleParser = define "moduleParser" $
               (Lists.map (correctInjectionsInDefinition @@ (var "env" :: TypedTerm (M.Map Name Type))) (var "expanded"))) @@
           (P.many @@ (definitionParser @@ var "modName")))))
 
+-- | Remove every 'comment' annotation (per 'Positions.stripComments') from a single
+-- definition's term/type bodies (#842). The plain-path counterpart of
+-- 'correctInjectionsInDefinition''s per-'Definition'-kind dispatch shape: a type definition's
+-- body is a Type (stripped via 'stripCommentsInType'), a term definition's and a primitive
+-- definition's default implementation are Terms (stripped via 'Positions.stripComments'
+-- directly). Applied by 'parseModule' to its whole result, never by 'reformatModule' (the one
+-- path that keeps comments).
+stripCommentsInDefinition :: TypedTermDefinition (Definition -> Definition)
+stripCommentsInDefinition = define "stripCommentsInDefinition" $
+  doc "Remove every 'comment' annotation from a definition's term/type bodies (#842)" $
+  "def" ~>
+  match _Definition (var "def") Nothing [
+    _Definition_type>>: "tyd" ~> Packaging.definitionType (Packaging.typeDefinition
+      (Packaging.typeDefinitionName $ var "tyd") (Packaging.typeDefinitionMetadata $ var "tyd")
+      ("sch" <~ Packaging.typeDefinitionBody (var "tyd") $
+       Core.typeScheme (Core.typeSchemeVariables $ var "sch")
+         (stripCommentsInType @@ (Core.typeSchemeBody $ var "sch"))
+         (Core.typeSchemeConstraints $ var "sch"))),
+    _Definition_term>>: "td" ~> Packaging.definitionTerm (Packaging.termDefinition
+      (Packaging.termDefinitionName $ var "td") (Packaging.termDefinitionMetadata $ var "td")
+      (Packaging.termDefinitionSignature $ var "td")
+      (Positions.stripComments @@ (Packaging.termDefinitionBody $ var "td"))),
+    _Definition_primitive>>: "pd" ~> Packaging.definitionPrimitive (Packaging.primitiveDefinition
+      (Packaging.primitiveDefinitionName $ var "pd") (Packaging.primitiveDefinitionMetadata $ var "pd")
+      (Packaging.primitiveDefinitionSignature $ var "pd")
+      (Packaging.primitiveDefinitionIsPure $ var "pd") (Packaging.primitiveDefinitionIsTotal $ var "pd")
+      (Optionals.map (asTerm Positions.stripComments) (Packaging.primitiveDefinitionDefaultImplementation $ var "pd")))]
+
+-- | The type-level counterpart of 'Positions.stripComments' (#842): remove the 'comment'
+-- annotation key from a type's own annotation payloads, wherever present. Mirrors
+-- 'stripSpansInType's exact shape (a 'Rewriting.rewriteType'-based walk, since a type's only
+-- TERM-valued position is an annotation's payload map) but removes just the one 'comment' map
+-- entry at each 'Type_annotated' node rather than peeling a whole layer, since -- unlike the
+-- always-solo span layer -- 'comment' can coexist with other annotation keys (e.g. 'description')
+-- on the same node.
+stripCommentsInType :: TypedTermDefinition (Type -> Type)
+stripCommentsInType = define "stripCommentsInType" $
+  doc "Remove the 'comment' annotation key from a type's own annotation payloads, wherever present (#842)" $
+  "typ" ~>
+  "remove" <~ ("recurse" ~> "typ" ~>
+    "rewritten" <~ var "recurse" @@ var "typ" $
+    match _Type (var "rewritten")
+      (Just $ var "rewritten") [
+      _Type_annotated>>: "at" ~>
+        "anns" <~ (KernelAnnotations.getAnnotationMap @@ (Core.annotatedTypeAnnotation $ var "at")) $
+        "stripped" <~ Maps.delete (asTerm Positions.keyComment) (var "anns" :: TypedTerm (M.Map Name Term)) $
+        Logic.ifElse (Maps.isEmpty (var "stripped" :: TypedTerm (M.Map Name Term)))
+          (Core.annotatedTypeBody $ var "at")
+          (Core.typeAnnotated $ Core.annotatedType
+            (Core.annotatedTypeBody $ var "at")
+            (KernelAnnotations.wrapAnnotationMap @@ var "stripped"))]) $
+  Rewriting.rewriteType @@ var "remove" @@ var "typ"
+
 -- | Parse a complete module from a string, requiring the parse to consume all input (after
--- trailing whitespace).
-parseModule :: TypedTermDefinition (String -> Either String Module)
-parseModule = define "parseModule" $
-  doc "Parse a complete module from a string, requiring the parse to consume all input" $
+-- trailing whitespace), WITHOUT stripping any 'comment' annotation the shared definition-body
+-- parsers may have attached (#842). 'parseModule' (below) is the plain entry point, built on top
+-- of this by stripping comments; 'reformatModule' uses this directly, since it is the one path
+-- that must keep them. Not itself comment-'aware' in any special sense beyond that -- it is
+-- exactly 'parseModule's old body, before the strip step existed.
+parseModuleRaw :: TypedTermDefinition (String -> Either String Module)
+parseModuleRaw = define "parseModuleRaw" $
+  doc "Parse a complete module from a string, keeping any 'comment' annotations the definition parsers attached (#842)" $
   "input" ~>
   match _ParseResult (P.runParser @@ (P.bind @@ whitespace @@ (constant $ asTerm moduleParser)) @@ var "input") Nothing [
     _ParseResult_success>>: "s" ~>
@@ -1651,3 +1793,17 @@ parseModule = define "parseModule" $
         (right (Parsing.parseSuccessValue (var "s")))
         (left (Positions.formatParseFailure @@ var "input" @@ (Parsing.parseInputOffset $ var "remainder") @@ string "trailing input after module")),
     _ParseResult_failure>>: "e" ~> left (Positions.formatParseFailure @@ var "input" @@ (Parsing.parseInputOffset $ Parsing.parseErrorRemainder $ var "e") @@ (Parsing.parseErrorMessage $ var "e"))]
+
+-- | Parse a complete module from a string, requiring the parse to consume all input (after
+-- trailing whitespace). Strips every 'comment' annotation the shared definition-body parsers may
+-- have attached (per 'stripCommentsInDefinition', #842) -- this is the plain, non-comment-aware
+-- entry point; 'reformatModule' is the only one that keeps them (via 'parseModuleRaw').
+parseModule :: TypedTermDefinition (String -> Either String Module)
+parseModule = define "parseModule" $
+  doc "Parse a complete module from a string, requiring the parse to consume all input" $
+  "input" ~>
+  Eithers.map
+    ("m" ~> Packaging.module_ (Packaging.moduleName $ var "m") (Packaging.moduleMetadata $ var "m")
+      (Packaging.moduleDependencies $ var "m")
+      (Lists.map (asTerm stripCommentsInDefinition) (Packaging.moduleDefinitions $ var "m")))
+    (parseModuleRaw @@ var "input")

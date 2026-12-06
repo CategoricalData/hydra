@@ -93,29 +93,60 @@ packageTextualModuleNames pkgDir inUniverse = do
 hydraFilePath :: FilePath -> ModuleName -> FilePath
 hydraFilePath pkgDir ns = pkgDir </> "src/main/hydra" </> CodeGeneration.moduleNameToPath ns ++ ".hydra"
 
--- | Print one module, round-trip check it, and write it only if the check passes.
+-- | Safe-write guard (#842): true iff an existing '.hydra' file at 'outPath' has any 'comment'
+-- annotation anywhere in its definitions, once parsed comment-aware (via 'parseModuleRaw', which
+-- keeps them) -- compared against the SAME module stripped (via 'stripCommentsInDefinition').
+-- A file that does not exist, or fails to parse, or genuinely has no comments, is reported as
+-- having none (this guard's job is to catch a REAL comment that plain DSL-print would silently
+-- drop, not to validate the file otherwise -- a parse failure here is a pre-existing problem the
+-- normal round-trip check below will catch on its own). Lives at this CLI boundary, not inside
+-- the DSL, per the #842 design spec.
+existingFileHasComments :: FilePath -> IO Bool
+existingFileHasComments path = do
+  exists <- doesFileExist path
+  if not exists
+    then return False
+    else do
+      text <- readFile path
+      case ParsePackaging.parseModuleRaw text of
+        Left _ -> return False
+        Right m ->
+          let stripped = [ParsePackaging.stripCommentsInDefinition d | d <- moduleDefinitions m]
+          in return (stripped /= moduleDefinitions m)
+
+-- | Print one module, round-trip check it, and write it only if the check passes AND (#842) the
+-- existing file on disk (if any) carries no '#' comment that this plain DSL-print would silently
+-- drop -- see 'existingFileHasComments'. A file with real comments is left untouched and
+-- reported; re-printing it requires 'reformatModule' (not yet wired into any CLI tool here),
+-- never this one.
 printModule :: M.Map ModuleName (S.Set Name) -> S.Set Name -> FilePath -> Module -> IO Bool
 printModule universe unionNames outPath m = do
-  let printed = PrintPackaging.moduleDefinitionWith universe m
-  case ParsePackaging.parseModuleWith universe unionNames printed of
-    Left err -> do
-      flushPut $ "  ✗ " ++ unModuleName (moduleName m) ++ " (parse-back failed: " ++ take 300 err ++ ")"
+  hasComments <- existingFileHasComments outPath
+  if hasComments
+    then do
+      flushPut $ "  ✗ " ++ unModuleName (moduleName m) ++ " (existing file has '#' comments; refusing to overwrite via plain print -- use reformatModule, #842)"
       return False
-    Right parsed ->
-      let reprinted = PrintPackaging.moduleDefinitionWith universe parsed
-      in if printed == reprinted
-        then do
-          createDirectoryIfMissing True (takeDirectory outPath)
-          writeFile outPath printed
-          flushPut $ "  ✓ " ++ unModuleName (moduleName m) ++ " -> " ++ outPath
-          return True
-        else do
-          flushPut $ "  ✗ " ++ unModuleName (moduleName m) ++ " (round-trip mismatch, NOT written)"
-          let diffs = [(i, a, b) | (i, (a, b)) <- zip [0 :: Int ..] (zip printed reprinted), a /= b]
-          case diffs of
-            ((i, a, b):_) -> flushPut $ "    first differing char at offset " ++ show i ++ ": " ++ show a ++ " vs " ++ show b
-            [] -> flushPut "    (same prefix, differ only in trailing length)"
+    else do
+      let printed = PrintPackaging.moduleDefinitionWith universe m
+      case ParsePackaging.parseModuleWith universe unionNames printed of
+        Left err -> do
+          flushPut $ "  ✗ " ++ unModuleName (moduleName m) ++ " (parse-back failed: " ++ take 300 err ++ ")"
           return False
+        Right parsed ->
+          let reprinted = PrintPackaging.moduleDefinitionWith universe parsed
+          in if printed == reprinted
+            then do
+              createDirectoryIfMissing True (takeDirectory outPath)
+              writeFile outPath printed
+              flushPut $ "  ✓ " ++ unModuleName (moduleName m) ++ " -> " ++ outPath
+              return True
+            else do
+              flushPut $ "  ✗ " ++ unModuleName (moduleName m) ++ " (round-trip mismatch, NOT written)"
+              let diffs = [(i, a, b) | (i, (a, b)) <- zip [0 :: Int ..] (zip printed reprinted), a /= b]
+              case diffs of
+                ((i, a, b):_) -> flushPut $ "    first differing char at offset " ++ show i ++ ": " ++ show a ++ " vs " ++ show b
+                [] -> flushPut "    (same prefix, differ only in trailing length)"
+              return False
 
 main :: IO ()
 main = do

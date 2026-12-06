@@ -50,6 +50,7 @@ module_ = Module {
     definitions = [
       Phantoms.toDefinition allTests,
       Phantoms.toDefinition annotationRoundtripGroup,
+      Phantoms.toDefinition commentPreservationGroup,
       Phantoms.toDefinition corpusRoundtripGroup,
       Phantoms.toDefinition destructuringSugarGroup,
       Phantoms.toDefinition doSugarGroup,
@@ -80,12 +81,12 @@ allTests = define "allTests" $
     doc "Test cases for the textual syntax (#497/#710)" $
     Testing.testGroup (string "textual syntax") nothing (list subgroups) (list ([] :: [TypedTerm TestCaseWithMetadata]))
   where
-    subgroups = [annotationRoundtripGroup, corpusRoundtripGroup, destructuringSugarGroup, doSugarGroup,
-                 forallMultiBinderGroup, lambdaMultiBinderGroup, lazyParameterRoundtripGroup, mapSetLiteralGroup,
-                 moduleAliasGroup, multiLineDocCommentGroup, nominalSugarGroup, operatorSugarGroup,
-                 parameterAnnotationGroup, parseModulesGroup, primitiveProvisionGroup, primitiveSignatureSyntaxGroup, sourceSpanGroup,
-                 sourcePositionGroup, syntaxRevisionGroup, termDocCommentGroup, typeSourceSpanGroup,
-                 unqualifiedNamesGroup]
+    subgroups = [annotationRoundtripGroup, commentPreservationGroup, corpusRoundtripGroup, destructuringSugarGroup,
+                 doSugarGroup, forallMultiBinderGroup, lambdaMultiBinderGroup, lazyParameterRoundtripGroup,
+                 mapSetLiteralGroup, moduleAliasGroup, multiLineDocCommentGroup, nominalSugarGroup,
+                 operatorSugarGroup, parameterAnnotationGroup, parseModulesGroup, primitiveProvisionGroup,
+                 primitiveSignatureSyntaxGroup, sourceSpanGroup, sourcePositionGroup, syntaxRevisionGroup,
+                 termDocCommentGroup, typeSourceSpanGroup, unqualifiedNamesGroup]
 
 -- | Print a term signature, then parse the printed text back, and show the round-tripped
 -- signature. Compares against the original signature's own printed form, so the test both
@@ -473,6 +474,58 @@ termDocCommentGroup = define "termDocCommentGroup" $
 
     moduleRoundtripTest "term description plus another annotation key round-trips (whole module)"
       (moduleWithTermDescriptionAndOtherAnn "test.descplusann.term" "Get a character by index" "0.17.6")])
+
+-- | Run 'PrintPackaging.reformatModule' on raw '.hydra' text and show the result: the error
+-- string on 'Left', or the re-printed text on 'Right' (#842). The ONE supported way to test
+-- comment preservation -- unlike 'moduleRoundtripTest', which goes through the plain
+-- 'parseModule'/'module'' pair that deliberately strips every 'comment' annotation (so testing
+-- against THAT pair would prove the opposite of what this feature claims).
+reformatModuleText :: String -> TypedTerm String
+reformatModuleText input = Eithers.either
+  (Phantoms.lambda "e" $ Phantoms.var "e")
+  (Phantoms.lambda "s" $ Phantoms.var "s")
+  (PrintPackaging.reformatModule @@ Phantoms.string input)
+
+-- | A fixpoint case: feed already-canonically-formatted '.hydra' text (comments included)
+-- through 'reformatModule' once, and expect byte-identical output back. This is the shape every
+-- real '.hydra' file with hand-added comments must satisfy once this feature lands -- re-running
+-- the comment-aware reformatter on an already-reformatted file must be a no-op.
+reformatModuleFixpointTest :: String -> String -> TypedTerm TestCaseWithMetadata
+reformatModuleFixpointTest testName input = universalCase testName
+  (reformatModuleText input) (Phantoms.string input)
+
+-- | Comment preservation (#842, card 83): a '#' comment immediately before a term/type/
+-- primitive-default-implementation's body, or before a let/lambda/case body, survives a
+-- 'reformatModule' round trip as the SAME leading '# ...' line -- unlike the plain
+-- 'parseModule'/'module'' path (every other test group in this file), which deliberately strips
+-- it via 'Positions.stripComments' so the #711/#837 dist/json byte-identity guarantee holds by
+-- construction. v1 scope (Josh/staging-approved, see the plan doc): term/type/primitive
+-- definitions' body position, plus let/case/lambda bodies. NOT in scope for v1: trailing/
+-- inline same-line comments, comments inside a signature, every subterm position.
+commentPreservationGroup :: TypedTermDefinition TestGroup
+commentPreservationGroup = define "commentPreservationGroup" $
+  doc "'reformatModule': '#' comments survive a comment-aware print/parse round trip (#842)" $
+  Testing.testGroup (string "comment preservation") nothing (list ([] :: [TypedTerm TestGroup])) (list [
+    reformatModuleFixpointTest "a '#' comment before a term definition's body round-trips"
+      "module test.comment.term\n\nterm greeting =\n  # Say hello to the given name\n  \"Hello\"",
+
+    reformatModuleFixpointTest "a '#' comment before a type definition's body round-trips"
+      "module test.comment.type\n\ntype Age =\n  # A person's age in whole years, never negative\n  int32",
+
+    reformatModuleFixpointTest "a '#' comment before a let body round-trips"
+      "module test.comment.let\n\nterm compute =\n  let x := 1 in\n    # Return the bound value unchanged\n    x",
+
+    reformatModuleFixpointTest "a '#' comment before a lambda body round-trips"
+      "module test.comment.lambda\n\nterm double = λx.\n  # Return the parameter unchanged\n  x",
+
+    reformatModuleFixpointTest "a '#' comment before a case alternative's body round-trips"
+      "module test.comment.case\n\nterm describe = cases(Bool){\n  true =\n    # The boolean true case\n    \"yes\",\n  false = \"no\"}",
+
+    reformatModuleFixpointTest "a '##' doc comment and a leading '#' body comment coexist"
+      "module test.comment.withdoc\n\n## Says hello\nterm greeting =\n  # Returns a greeting string\n  \"Hello\"",
+
+    reformatModuleFixpointTest "a definition with no '#' comment round-trips unchanged"
+      "module test.comment.none\n\nterm identity = λx. x"])
 
 -- | Build a bare (no pre-existing metadata) TypeDefinition for the given type scheme body, for
 -- exercising 'PrintPackaging.typeDefinition's description-hoisting directly (#711).

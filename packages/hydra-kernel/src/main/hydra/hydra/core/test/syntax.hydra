@@ -29,6 +29,7 @@ term allTests =
     description = none,
     subgroups = [
       annotationRoundtripGroup,
+      commentPreservationGroup,
       corpusRoundtripGroup,
       destructuringSugarGroup,
       doSugarGroup,
@@ -411,6 +412,105 @@ term annotationRoundtripGroup =
                                 variable = n})
                             (maps.fromList
                               [(Name{"outer"}, Term{literal = Literal{string = "o"}})])}}}}},
+        description = none,
+        tags = [],
+        provisions = []}]}
+
+## 'reformatModule': '#' comments survive a comment-aware print/parse round trip (#842)
+term commentPreservationGroup =
+  TestGroup{
+    name = "comment preservation",
+    description = none,
+    subgroups = [],
+    cases = [
+      TestCaseWithMetadata{
+        name = "a '#' comment before a term definition's body round-trips",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λs. s)
+                  (reformatModule
+                    "module test.comment.term\n\nterm greeting =\n  # Say hello to the given name\n  \"Hello\""),
+            expected = λ_. "module test.comment.term\n\nterm greeting =\n  # Say hello to the given name\n  \"Hello\""}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "a '#' comment before a type definition's body round-trips",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λs. s)
+                  (reformatModule
+                    "module test.comment.type\n\ntype Age =\n  # A person's age in whole years, never negative\n  int32"),
+            expected = λ_. "module test.comment.type\n\ntype Age =\n  # A person's age in whole years, never negative\n  int32"}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "a '#' comment before a let body round-trips",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λs. s)
+                  (reformatModule
+                    "module test.comment.let\n\nterm compute =\n  let x := 1 in\n    # Return the bound value unchanged\n    x"),
+            expected = λ_. "module test.comment.let\n\nterm compute =\n  let x := 1 in\n    # Return the bound value unchanged\n    x"}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "a '#' comment before a lambda body round-trips",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λs. s)
+                  (reformatModule
+                    "module test.comment.lambda\n\nterm double = λx.\n  # Return the parameter unchanged\n  x"),
+            expected = λ_. "module test.comment.lambda\n\nterm double = λx.\n  # Return the parameter unchanged\n  x"}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "a '#' comment before a case alternative's body round-trips",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λs. s)
+                  (reformatModule
+                    "module test.comment.case\n\nterm describe = cases(Bool){\n  true =\n    # The boolean true case\n    \"yes\",\n  false = \"no\"}"),
+            expected = λ_. "module test.comment.case\n\nterm describe = cases(Bool){\n  true =\n    # The boolean true case\n    \"yes\",\n  false = \"no\"}"}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "a '##' doc comment and a leading '#' body comment coexist",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λs. s)
+                  (reformatModule
+                    "module test.comment.withdoc\n\n## Says hello\nterm greeting =\n  # Returns a greeting string\n  \"Hello\""),
+            expected = λ_. "module test.comment.withdoc\n\n## Says hello\nterm greeting =\n  # Returns a greeting string\n  \"Hello\""}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "a definition with no '#' comment round-trips unchanged",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λs. s)
+                  (reformatModule
+                    "module test.comment.none\n\nterm identity = λx. x"),
+            expected = λ_. "module test.comment.none\n\nterm identity = λx. x"}},
         description = none,
         tags = [],
         provisions = []}]}

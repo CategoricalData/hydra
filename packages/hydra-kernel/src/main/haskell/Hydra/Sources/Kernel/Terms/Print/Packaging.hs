@@ -55,8 +55,10 @@ import qualified Data.Set                    as S
 import qualified Data.Maybe                  as Y
 
 import qualified Hydra.Sources.Kernel.Terms.Analysis as Analysis
+import qualified Hydra.Sources.Kernel.Terms.Parse.Packaging as ParsePackaging
 import qualified Hydra.Sources.Kernel.Terms.Print.Core as PrintCore
 import qualified Hydra.Sources.Kernel.Terms.Names as Names
+import qualified Hydra.Sources.Kernel.Terms.Positions as Positions
 import qualified Hydra.Sources.Kernel.Terms.Serialization as Serialization
 
 
@@ -77,7 +79,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = Bootstrap.unqualifiedDep <$> ([Analysis.ns, PrintCore.ns, Names.ns, Serialization.ns] L.++ kernelTypesModuleNames),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> ([Analysis.ns, ParsePackaging.ns, Positions.ns, PrintCore.ns, Names.ns, Serialization.ns] L.++ kernelTypesModuleNames),
             moduleMetadata = Bootstrap.descriptionMetadata (Just "String representations of hydra.core.packaging types")}
   where
    definitions = [
@@ -95,6 +97,7 @@ module_ = Module {
      toDefinition moduleNameString,
      toDefinition primitiveDefinitionDoc,
      toDefinition primitiveSignatureDocLines,
+     toDefinition reformatModule,
      toDefinition termDefinition,
      toDefinition typeDefinition,
      toDefinition withDefinitionDoc]
@@ -533,10 +536,24 @@ typeDefinition = define "typeDefinition" $
   "body" <~ Core.typeSchemeBody (var "scheme") $
   "peeled" <~ PrintCore.peelDescriptionAnnotation @@ var "body" $
   "mdesc" <~ Pairs.first (var "peeled") $
+  "descFreeBody" <~ Pairs.second (var "peeled") $
+  -- Peel a '#' body comment (#842), if present, off the description-free body. Unlike
+  -- 'peelDescriptionAnnotation', a type-level comment forces BLOCK form -- 'type Age =\n  #
+  -- ...\n  int32' -- since a comment can never share a line with the code it precedes, the same
+  -- rule 'termExprAtPrecBudget's comment handling applies to term bodies.
+  "cmtPeeled" <~ PrintCore.peelTypeCommentForDefinition @@ var "descFreeBody" $
+  "mcmt" <~ Pairs.first (var "cmtPeeled") $
+  "cmtFreeBody" <~ Pairs.second (var "cmtPeeled") $
   "unwrappedScheme" <~ Core.typeScheme (Core.typeSchemeVariables $ var "scheme")
-    (Pairs.second $ var "peeled") (Core.typeSchemeConstraints $ var "scheme") $
+    (var "cmtFreeBody") (Core.typeSchemeConstraints $ var "scheme") $
   "typeStr" <~ (PrintCore.typeSchemeAliased @@ var "aliases" @@ var "unwrappedScheme") $
-  "declStr" <~ (Strings.concat $ list [string "type ", var "localName", string " = ", var "typeStr"]) $
+  "headStr" <~ (Strings.concat $ list [string "type ", var "localName", string " ="]) $
+  "declStr" <~ Optionals.match (var "mcmt")
+    (Strings.concat $ list [var "headStr", string " ", var "typeStr"])
+    ("c" ~> Strings.concat $ list [
+      var "headStr", string "\n",
+      Serialization.customIndent @@ Serialization.doubleSpace @@
+        (Strings.concat $ list [Strings.join (string "\n") (PrintCore.commentLinesOf @@ var "c"), string "\n", var "typeStr"])]) $
   "withDescDoc" <~ Optionals.match (var "mdesc")
     (var "declStr")
     ("d" ~> Strings.concat $ list [Strings.join (string "\n") (docCommentLinesOf @@ var "d"), string "\n", var "declStr"]) $
@@ -575,7 +592,39 @@ termDefinition = define "termDefinition" $
   "headStr" <~ (Strings.concat $ list [string "term ", var "localName", var "sigStr", string "="]) $
   "inlineBudget" <~ Math.sub (asTerm Serialization.maxLineWidth) (Math.add (Strings.length $ var "headStr") (int32 1)) $
   "inlineBodyExpr" <~ PrintCore.termExprAtPrecBudget @@ var "inlineBudget" @@ var "aliases" @@ int32 0 @@ var "body" $
-  "declStr" <~ Logic.ifElse (Ordering.lte (Serialization.expressionLength @@ var "inlineBodyExpr") (var "inlineBudget"))
+  -- A binder-chain (let/lambda) body ALWAYS uses the inline head form ('headStr body'), never
+  -- the block form (#842) -- a let/lambda's own prefix ('let x := v in '/'λx.') always glues
+  -- onto whatever precedes it (here, 'headStr'), the same way it glues onto an enclosing lambda's
+  -- '.' or a case field's '='; its own internal layout (inline vs. multi-line chain, and now a
+  -- comment's own forced break on the innermost body) is independent of the OUTER
+  -- 'inlineBodyExpr' length measurement, which only matters for determining whether 'headStr'
+  -- itself gets its own line -- a let/lambda prefix never does. Without this override, a
+  -- comment's forced-break length penalty (10000, 'Serialization.expressionLength') would make
+  -- 'inlineBodyExpr' always measure as "too long", routing to block form and breaking 'headStr'
+  -- onto its own line too (e.g. 'term double =\n  λx.\n    # ...' instead of the correct
+  -- 'term double = λx.\n  # ...'). A BARE (non-binder-chain) comment-carrying body (e.g. a plain
+  -- string literal) is NOT covered by this override: it still routes through the ordinary length
+  -- check, which already (correctly) picks block form for that shape
+  -- ('term greeting =\n  # ...\n  "Hello"').
+  --
+  -- EXCEPTION (#842): a 'let' whose chain's FINAL body carries a leading comment withholds this
+  -- override -- unlike a lambda's '.', a let's own 'let ... in ' prefix must NOT stay glued to
+  -- 'headStr' in this one case; the fixture-specified layout breaks right after '=' so 'let'
+  -- lines up under it ('term compute =\n  let x := 1 in\n    # ...\n    x', not 'term compute =
+  -- let x := 1 in\n  # ...\n  x'). Falling through to the ordinary length check here is safe and
+  -- correct: the comment's forced-break length penalty already routes this shape to block form.
+  --
+  -- A 'cases(...)' body is ALSO always glued to 'headStr' when one of its alternatives carries a
+  -- leading comment (#842) -- but for the OPPOSITE reason from let/lambda: 'cases(...){...}' is
+  -- already a self-indenting bracketed construct (per 'PrintCore.isBracketedTerm'), so unlike a
+  -- let/lambda prefix, gluing it to 'headStr' is correct regardless of the comment; the comment's
+  -- forced-break length penalty would otherwise make the ordinary length check wrongly measure
+  -- it as "too long" and break 'headStr' onto its own line too.
+  "declStr" <~ Logic.ifElse (Logic.or
+      (Logic.or
+        (Logic.and (PrintCore.isBinderChainTerm @@ var "body") (Logic.not (PrintCore.letHasCommentedFinalBody @@ var "body")))
+        (Logic.and (PrintCore.isBracketedTerm @@ var "body") (PrintCore.casesHasCommentedField @@ var "body")))
+      (Ordering.lte (Serialization.expressionLength @@ var "inlineBodyExpr") (var "inlineBudget")))
     (Strings.concat $ list [var "headStr", string " ", Serialization.printExpr @@ var "inlineBodyExpr"])
     ("blockBodyExpr" <~ PrintCore.termExprAtPrecBudget @@ Serialization.maxLineWidth @@ var "aliases" @@ int32 0 @@ var "body" $
      Strings.concat $ list [
@@ -738,3 +787,19 @@ module' :: TypedTermDefinition (Module -> String)
 module' = define "moduleDefinition" $
   doc "Print a module as a string; context-free, so every real dependency stays aliased with a printed import line" $
   "mod" ~> moduleDefinitionWith @@ (Maps.empty :: TypedTerm (M.Map ModuleName (S.Set Name))) @@ var "mod"
+
+-- | Parse comment-aware, print as usual: the ONE supported way to re-print a '.hydra' file that
+-- may already contain '#' comments without losing them (#842). Unlike every other parse/print
+-- pair in this module, this does NOT call 'Positions.stripComments' anywhere in its path --
+-- 'Parse/Packaging.hs's 'parseModuleRaw' keeps every captured comment, and plain 'module''
+-- re-emits each one as a nested, leading '# ...' line (via 'PrintCore.termExprAtPrecBudget's/
+-- 'typeDefinition''s own 'comment'-annotation handling, #842) exactly as it does every other
+-- annotation -- there is no separate comment-aware printer to call. The round-trip bar for this
+-- feature (#842) is specifically through THIS function, never through plain
+-- 'ParsePackaging.parseModule'/'module'' on its own (which strips comments during PARSING, before
+-- 'module'' ever sees one).
+reformatModule :: TypedTermDefinition (String -> Either String String)
+reformatModule = define "reformatModule" $
+  doc "Parse a '.hydra' file comment-aware and re-print it, preserving any '#' comments (#842)" $
+  "input" ~>
+  Eithers.map (asTerm module') (ParsePackaging.parseModuleRaw @@ var "input")

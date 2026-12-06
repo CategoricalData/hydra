@@ -69,10 +69,12 @@ module_ = Module {
   where
    definitions = [
      toDefinition annotateApplicationSpan,
+     toDefinition annotateComment,
      toDefinition annotateSpan,
      toDefinition annotateTypeApplicationSpan,
      toDefinition annotateTypeSpan,
      toDefinition formatParseFailure,
+     toDefinition keyComment,
      toDefinition keySourceSpan,
      toDefinition offsetToPosition,
      toDefinition peelSpans,
@@ -84,6 +86,7 @@ module_ = Module {
      toDefinition spanFromTerm,
      toDefinition spanLayer,
      toDefinition spanToTerm,
+     toDefinition stripComments,
      toDefinition stripSpans,
      toDefinition stripTermTypeSpans,
      toDefinition stripTypeSpans,
@@ -115,6 +118,19 @@ annotateSpan = define "annotateSpan" $
   Core.termAnnotated (Core.annotatedTerm (var "term")
     (AnnotationsTerms.wrapAnnotationMap @@ (Maps.singleton (asTerm keySourceSpan) (spanToTerm @@ var "span"))))
 
+-- | Attach a single-'#'-comment line's text to a term via the reserved 'comment' key, merged
+-- into the term's existing annotation map (via 'AnnotationsTerms.setTermAnnotation') -- NOT a
+-- solo layer like 'annotateSpan''s span key, since a 'comment' key can legitimately coexist with
+-- another annotation key already on the same node (e.g. a term with both a '##' description and
+-- a preceding '#' comment -- #711's established single-flat-map convention). Comments are
+-- surface trivia exempt from the round-trip contract, same as spans: removed by default via
+-- 'stripComments'; only 'reformatModule''s comment-aware print path keeps them (#842 follow-on).
+annotateComment :: TypedTermDefinition (String -> Term -> Term)
+annotateComment = define "annotateComment" $
+  doc "Attach a '#' comment's text to a term via the reserved 'comment' key, merged into its existing annotation map" $
+  "text" ~> "term" ~>
+  AnnotationsTerms.setTermAnnotation @@ keyComment @@ (just $ Core.termLiteral $ Core.literalString $ var "text") @@ var "term"
+
 -- | Annotate a composite type with the span from the start of its first part to the end of its last part
 annotateTypeApplicationSpan :: TypedTermDefinition (Type -> Type -> Type -> Type)
 annotateTypeApplicationSpan = define "annotateTypeApplicationSpan" $
@@ -133,6 +149,14 @@ annotateTypeSpan = define "annotateTypeSpan" $
   "span" ~> "type" ~>
   Core.typeAnnotated (Core.annotatedType (var "type")
     (AnnotationsTerms.wrapAnnotationMap @@ (Maps.singleton (asTerm keySourceSpan) (spanToTerm @@ var "span"))))
+
+-- | The reserved annotation key under which a preceding '#' comment's text is recorded (plain
+-- surface trivia, distinct from '##''s 'description' key, which becomes EntityMetadata on a
+-- definition rather than staying a body annotation after a round trip).
+keyComment :: TypedTermDefinition Name
+keyComment = define "keyComment" $
+  doc "Reserved annotation key for a preceding '#' comment's text, recorded by a comment-aware parse" $
+  wrap _Name $ string "comment"
 
 -- | The reserved annotation key under which a parsed node's source span is recorded
 keySourceSpan :: TypedTermDefinition Name
@@ -273,6 +297,30 @@ spanToTerm = define "spanToTerm" $
   Core.termPair $ pair
     (var "int32Term" @@ (Parsing.sourceSpanStart $ var "span"))
     (var "int32Term" @@ (Parsing.sourceSpanEnd $ var "span"))
+
+-- | Remove the 'comment' key from a term's annotation map, if present, recursively -- the
+-- default-strip counterpart of 'annotateComment', mirroring 'stripSpans''s shape but removing a
+-- single MAP ENTRY rather than peeling a solo layer (since 'comment' can coexist with other
+-- annotation keys on the same node, unlike the span key, which is always alone -- see
+-- 'annotateComment'). Applied wherever 'stripSpans' already runs (the plain, non-comment-aware
+-- parse/print path), so a 'comment' annotation never reaches 'dist/json' -- #711/#842's flip
+-- byte-identity requirement: only 'reformatModule''s comment-aware path is exempt.
+stripComments :: TypedTermDefinition (Term -> Term)
+stripComments = define "stripComments" $
+  doc "Remove the 'comment' annotation key from a term and its subterms, wherever present (#842)" $
+  "term" ~>
+  RewritingTerms.rewriteTerm
+    @@ ("recurse" ~> "t" ~>
+      match _Term (var "t") (Just (var "recurse" @@ var "t")) [
+        _Term_annotated>>: "at" ~>
+          "anns" <~ (AnnotationsTerms.getAnnotationMap @@ (Core.annotatedTermAnnotation $ var "at")) $
+          "stripped" <~ Maps.delete (asTerm keyComment) (var "anns" :: TypedTerm (M.Map Name Term)) $
+          Logic.ifElse (Maps.isEmpty (var "stripped" :: TypedTerm (M.Map Name Term)))
+            (var "recurse" @@ (Core.annotatedTermBody $ var "at"))
+            (Core.termAnnotated $ Core.annotatedTerm
+              (var "recurse" @@ (Core.annotatedTermBody $ var "at"))
+              (AnnotationsTerms.wrapAnnotationMap @@ var "stripped"))])
+    @@ var "term"
 
 -- | Remove every span annotation from a term
 stripSpans :: TypedTermDefinition (Term -> Term)

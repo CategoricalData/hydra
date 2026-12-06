@@ -72,10 +72,13 @@ module_ = Module {
      toDefinition binding,
      toDefinition bindingAliased,
      toDefinition bindingExprAliased,
+     toDefinition bodyHasLeadingComment,
      toDefinition caseApplicationExprAliased,
      toDefinition caseBranch,
      toDefinition caseStatement,
      toDefinition caseStatementExprAliased,
+     toDefinition casesHasCommentedField,
+     toDefinition commentLinesOf,
      toDefinition either_,
      toDefinition escapeBacktickChar,
      toDefinition escapeStringChar,
@@ -106,14 +109,17 @@ module_ = Module {
      toDefinition let_,
      toDefinition letAliased,
      toDefinition letExprAliased,
+     toDefinition letHasCommentedFinalBody,
      toDefinition list_,
      toDefinition literal,
      toDefinition literalType,
      toDefinition (map_ :: TypedTermDefinition ((Int -> String) -> (v -> String) -> M.Map Int v -> String)),
      toDefinition optional_,
      toDefinition pair_,
+     toDefinition peelCommentForExpr,
      toDefinition peelDescriptionAnnotation,
      toDefinition peelTermDescriptionAnnotation,
+     toDefinition peelTypeCommentForDefinition,
      toDefinition primitiveSignatureAliased,
      toDefinition printBacktickedName,
      toDefinition printBinderName,
@@ -362,14 +368,15 @@ field = define "field" $
 -- self-indenting bracket (an application spine, a let/lambda) need the wrapper's extra indent.
 isBracketedTerm :: TypedTermDefinition (Term -> Bool)
 isBracketedTerm = define "isBracketedTerm" $
-  doc "True iff a term prints as a self-indenting bracketed construct (record/list/set/map), for #711 double-indent avoidance" $
+  doc "True iff a term prints as a self-indenting bracketed construct (record/list/set/map/cases), for #711 double-indent avoidance" $
   "t" ~> match _Term (var "t") (Just false) [
     _Term_record>>: constant true,
     _Term_list>>: constant true,
     _Term_set>>: constant true,
     _Term_map>>: constant true,
     _Term_inject>>: constant true,
-    _Term_wrap>>: constant true]
+    _Term_wrap>>: constant true,
+    _Term_cases>>: constant true]
 
 fieldExprAliased :: TypedTermDefinition (Int -> M.Map ModuleName String -> Field -> Expr)
 fieldExprAliased = define "fieldExprAliased" $
@@ -380,12 +387,28 @@ fieldExprAliased = define "fieldExprAliased" $
   "fterm" <~ Pairs.second (var "branch") $
   "valueBudget" <~ Math.sub (var "budget") (Math.add (Strings.length $ var "fname") (int32 3)) $
   "valueExpr" <~ termExprAtPrecBudget @@ var "valueBudget" @@ var "aliases" @@ int32 precMin @@ var "fterm" $
+  -- When the field's value carries a leading '#' comment (#842, a case alternative's handler
+  -- body -- the only field shape this can occur on, per the v1 scope note on
+  -- 'commentPreservationGroup') force a break right after '=' rather than gluing the comment
+  -- directly onto it ('`true` = # ...') -- mirrors 'letExprAliased's 'inletOp' treatment of
+  -- ' in '. A no-op for every other 'fieldExprAliased' caller (ordinary record fields never
+  -- carry this annotation), so this is safe to apply unconditionally here.
+  "hasComment" <~ (bodyHasLeadingComment @@ var "fterm") $
   "eqOp" <~ Ast.op
     (Serialization.sym @@ string "=")
-    (Ast.padding Ast.wsSpace Ast.wsSpace)
+    (Logic.ifElse (var "hasComment")
+      (Ast.padding Ast.wsSpace (Ast.wsBreakAndIndent $ asTerm Serialization.doubleSpace))
+      (Ast.padding Ast.wsSpace Ast.wsSpace))
     (Ast.precedence $ int32 0)
     Ast.associativityNone $
-  Logic.ifElse (isBracketedTerm @@ var "fterm")
+  -- A comment-carrying value is NEVER wrapped in 'indentSubsequentLines': the comment's own
+  -- forced break (see 'termExprAtPrecBudget's '_Term_annotated' comment-handling branch) already
+  -- supplies the one indent level the comment+body unit needs, the same way a bracketed term's
+  -- own self-indenting delimiters make the wrapper redundant -- applying it on top double-
+  -- indents the comment+body lines (6 spaces instead of 4). 'isBracketedTerm @@ fterm' itself
+  -- would answer false here regardless (the raw field term is '_Term_annotated', not e.g.
+  -- '_Term_cases', since the comment wraps the INNER value), so this check must come first.
+  Logic.ifElse (Logic.or (var "hasComment") (isBracketedTerm @@ var "fterm"))
     (Serialization.ifx @@ var "eqOp" @@ (Serialization.cst @@ var "fname") @@ var "valueExpr")
     (Serialization.indentSubsequentLines @@ Serialization.doubleSpace @@
       (Serialization.ifx @@ var "eqOp" @@ (Serialization.cst @@ var "fname") @@ var "valueExpr"))
@@ -423,6 +446,39 @@ peelDescriptionAnnotation = define "peelDescriptionAnnotation" $
                    (pair nothing (var "typ"))])
             (pair nothing (var "typ"))]]
 
+-- | Peel a single 'comment' entry off a type's OUTERMOST '@{...}' annotation map, if present
+-- (#842), returning (comment, remaining type). Called by 'Print.Packaging.typeDefinition' on the
+-- description-free body (after 'peelDescriptionAnnotation' has already run), so a type
+-- definition's body comment prints as a nested, indented leading '# ...' line inside a forced
+-- block form -- the type-printer counterpart of 'peelCommentForExpr's term-side handling (types
+-- have no 'Expr'-based layout engine to hook into, so this is a definition-level peel rather than
+-- a recursive one; v1 scope has no let/lambda/case equivalent on the type side to recurse into).
+-- Any OTHER annotation key is kept on the returned type's own still-outermost '@{...}' layer.
+peelTypeCommentForDefinition :: TypedTermDefinition (Type -> (Maybe String, Type))
+peelTypeCommentForDefinition = define "peelTypeCommentForDefinition" $
+  doc "Peel a 'comment' entry off a type's outermost '@{...}' annotation map, if present (#842)" $
+  "typ" ~> match _Type (var "typ") (Just $ pair nothing (var "typ")) [
+    _Type_annotated>>: "at" ~>
+      "body" <~ Core.annotatedTypeBody (var "at") $
+      "ann" <~ Core.annotatedTypeAnnotation (var "at") $
+      match _Term (var "ann") (Just $ pair nothing (var "typ")) [
+        _Term_map>>: "m" ~>
+          "cmtKey" <~ Core.termVariable (Core.name $ string "comment") $
+          "mcmtVal" <~ Maps.lookup (var "cmtKey") (var "m" :: TypedTerm (M.Map Term Term)) $
+          "cmtStr" <~ Optionals.match (var "mcmtVal")
+            nothing
+            ("v" ~> match _Term (var "v") (Just nothing) [
+              _Term_literal>>: "l" ~> match _Literal (var "l") (Just nothing) [
+                _Literal_string>>: "s" ~> just (var "s")]]) $
+          Optionals.match (var "cmtStr")
+            (pair nothing (var "typ"))
+            ("s" ~>
+              "rest" <~ Maps.delete (var "cmtKey") (var "m" :: TypedTerm (M.Map Term Term)) $
+              "remainingType" <~ Logic.ifElse (Maps.isEmpty (var "rest" :: TypedTerm (M.Map Term Term)))
+                (var "body")
+                (Core.typeAnnotated $ Core.annotatedType (var "body") (Core.termMap $ var "rest")) $
+              pair (just $ var "s") (var "remainingType"))]]
+
 -- | Peel a single 'description' entry off a term's OUTERMOST '@{...}' annotation map, if
 -- present, returning (description, remaining term). Unlike 'peelDescriptionAnnotation' (types),
 -- a term-level annotation map may carry OTHER keys alongside 'description' (#711 term
@@ -455,6 +511,42 @@ peelTermDescriptionAnnotation = define "peelTermDescriptionAnnotation" $
                 (var "body")
                 (Core.termAnnotated $ Core.annotatedTerm (var "body") (Core.termMap $ var "rest")) $
               pair (just $ var "s") (var "remainingTerm"))]]
+
+-- | Split a (possibly multi-line) string into '# '-prefixed comment lines, one per embedded
+-- newline (#842). Used by 'peelCommentForExpr's caller ('termExprAtPrecBudget') and by
+-- 'Print.Packaging.typeDefinition' (qualified, since 'Print.Packaging' imports this module, not
+-- the reverse).
+commentLinesOf :: TypedTermDefinition (String -> [String])
+commentLinesOf = define "commentLinesOf" $
+  doc "Split a (possibly multi-line) string into '# '-prefixed comment lines, one per embedded newline (#842)" $
+  "s" ~> Lists.map ("ln" ~> Strings.concat2 (string "# ") (var "ln")) (Strings.splitOn (string "\n") (var "s"))
+
+-- | If the given annotation-map term (an annotated term's 'annotation' field) carries a
+-- 'comment' entry, return its text plus the ORIGINAL body re-wrapped with any OTHER entry kept
+-- as its own still-outermost '@{...}' annotation layer (#842); 'Nothing' if there is no 'comment'
+-- key (the ordinary '@{...}'-suffix printing path applies). Used at PRINT time, not as a
+-- pre-pass -- so a comment nested arbitrarily deep inside a let/lambda/case body (wherever the
+-- v1-scoped parser attached one) is caught by this same case re-entering 'termExprAtPrecBudget'
+-- on every recursive call, rather than needing a bespoke, structure-specific peel at each of
+-- those call sites.
+peelCommentForExpr :: TypedTermDefinition (Term -> Term -> Maybe (String, Term))
+peelCommentForExpr = define "peelCommentForExpr" $
+  doc "If an annotation-map term carries a 'comment' entry, return (text, body-with-other-anns-kept) (#842)" $
+  "ann" ~> "body" ~>
+  match _Term (var "ann") (Just nothing) [
+    _Term_map>>: "m" ~>
+      "cmtKey" <~ Core.termVariable (Core.name $ string "comment") $
+      "mcmtVal" <~ Maps.lookup (var "cmtKey") (var "m" :: TypedTerm (M.Map Term Term)) $
+      Optionals.match (var "mcmtVal")
+        nothing
+        ("v" ~> match _Term (var "v") (Just nothing) [
+          _Term_literal>>: "l" ~> match _Literal (var "l") (Just nothing) [
+            _Literal_string>>: "s" ~>
+              "rest" <~ Maps.delete (var "cmtKey") (var "m" :: TypedTerm (M.Map Term Term)) $
+              "remainingBody" <~ Logic.ifElse (Maps.isEmpty (var "rest" :: TypedTerm (M.Map Term Term)))
+                (var "body")
+                (Core.termAnnotated $ Core.annotatedTerm (var "body") (Core.termMap $ var "rest")) $
+              just (pair (var "s") (var "remainingBody"))]])]
 
 fieldType :: TypedTermDefinition (M.Map ModuleName String -> FieldType -> String)
 fieldType = define "fieldType" $
@@ -933,6 +1025,61 @@ isBinderChainTerm = define "isBinderChainTerm" $
     _Term_let>>: constant true,
     _Term_lambda>>: constant true]
 
+-- | True iff a term's outermost annotation layer carries a 'comment' key (#842). Used to force a
+-- break right after a binder-introducing construct's own prefix ('let ... in ', 'λx.') rather
+-- than gluing the comment-prefixed body onto the SAME line as that prefix -- the comment's own
+-- forced internal break (see 'termExprAtPrecBudget's '_Term_annotated' comment-handling branch)
+-- only separates the comment line from the body line; without this check, the prefix would still
+-- end up glued directly onto the START of the comment line (e.g. 'in # comment') instead of the
+-- comment+body unit starting on its own fresh line, one level deeper, as the v1 fixtures specify.
+bodyHasLeadingComment :: TypedTermDefinition (Term -> Bool)
+bodyHasLeadingComment = define "bodyHasLeadingComment" $
+  doc "True iff a term's outermost annotation layer carries a 'comment' key (#842)" $
+  "t" ~> match _Term (var "t") (Just false) [
+    _Term_annotated>>: "at" ~>
+      "ann" <~ Core.annotatedTermAnnotation (var "at") $
+      match _Term (var "ann") (Just false) [
+        _Term_map>>: "m" ~>
+          Maps.member (Core.termVariable (Core.name $ string "comment")) (var "m" :: TypedTerm (M.Map Term Term))]]
+
+-- | True iff 't' is a 'Term.let_' whose let-chain's innermost (final) body carries a leading '#'
+-- comment (#842). Unlike a lambda, a let's own prefix ('let ... in ') must NOT stay glued to
+-- whatever precedes it (e.g. 'termDefinition's 'headStr') in this case: the fixture-specified
+-- layout breaks right after '=' so the comment+body unit lines up with 'let', not with 'in'
+-- (e.g. 'term compute =\n  let x := 1 in\n    # ...' rather than 'term compute = let x := 1
+-- in\n  # ...'). 'termDefinition' uses this to withhold its usual let/lambda inline-head
+-- override for exactly this shape, falling through to the ordinary length check, which (thanks
+-- to the comment's own forced-break length penalty) already picks block form correctly.
+letHasCommentedFinalBody :: TypedTermDefinition (Term -> Bool)
+letHasCommentedFinalBody = define "letHasCommentedFinalBody" $
+  doc "True iff 't' is a let whose chain's final body carries a leading '#' comment (#842)" $
+  "t" ~> match _Term (var "t") (Just false) [
+    _Term_let>>: "l" ~>
+      "gathered" <~ gatherLetChain @@ (list ([] :: [TypedTerm [Binding]])) @@ (Core.termLet $ var "l") $
+      "finalBody" <~ Pairs.second (var "gathered") $
+      bodyHasLeadingComment @@ var "finalBody"]
+
+-- | True iff 't' is a 'Term.cases' with at least one alternative (or default handler) whose
+-- handler body carries a leading '#' comment (#842). 'termDefinition' uses this alongside
+-- 'isBracketedTerm' to confirm a 'cases(...)' body should stay glued to 'headStr' even though
+-- the comment's forced-break length penalty would otherwise make the ordinary length check
+-- measure it as "too long" -- unlike a let/lambda body, 'cases(...){...}' is already a
+-- self-indenting bracketed construct (per 'isBracketedTerm'), so gluing it to 'headStr' is
+-- always correct regardless of a comment, not just a let/lambda-shaped exception.
+casesHasCommentedField :: TypedTermDefinition (Term -> Bool)
+casesHasCommentedField = define "casesHasCommentedField" $
+  doc "True iff 't' is a cases term with an alternative or default handler carrying a leading '#' comment (#842)" $
+  "t" ~> match _Term (var "t") (Just false) [
+    _Term_cases>>: "cs" ~>
+      "mdef" <~ Core.caseStatementDefault (var "cs") $
+      "csCases" <~ Core.caseStatementCases (var "cs") $
+      "altHandlers" <~ Lists.map ("alt" ~> Core.caseAlternativeHandler $ var "alt") (var "csCases") $
+      "defHandlers" <~ Optionals.match (var "mdef") (list ([] :: [TypedTerm Term])) ("d" ~> list [var "d"]) $
+      Lists.foldl
+        ("acc" ~> "h" ~> Logic.or (var "acc") (bodyHasLeadingComment @@ var "h"))
+        false
+        (Lists.concat $ list [var "altHandlers", var "defHandlers"])]
+
 lambdaExprAliased :: TypedTermDefinition (Int -> M.Map ModuleName String -> Lambda -> Expr)
 lambdaExprAliased = define "lambdaExprAliased" $
   doc "Print a lambda as a line-layout expression, shortening nominal references in its domain/body via the given alias map (#803)" $
@@ -954,10 +1101,15 @@ lambdaExprAliased = define "lambdaExprAliased" $
   -- When the body is itself another binder chain (let/lambda) AND the chain as a whole does not
   -- fit on one line, force a break right after this lambda's own '.' rather than gluing the next
   -- binder's head onto the same line -- otherwise 'λpred.let parse := λinput.<body>' accumulates
-  -- three binder heads on one line before any of them actually breaks.
-  "forceBreak" <~ Logic.and
-    (isBinderChainTerm @@ var "body")
-    (Ordering.gt (Serialization.expressionLength @@ (Serialization.spaceSep @@ list [Serialization.cst @@ var "headStr", var "bodyExpr"])) (var "budget")) $
+  -- three binder heads on one line before any of them actually breaks. Also force a break
+  -- unconditionally when the body carries a leading '#' comment (#842) -- the comment's own
+  -- internal break only separates the comment line from the body line, so without this, the '.'
+  -- would still end up glued directly onto the start of the comment line ('λx.# comment').
+  "forceBreak" <~ Logic.or
+    (bodyHasLeadingComment @@ var "body")
+    (Logic.and
+      (isBinderChainTerm @@ var "body")
+      (Ordering.gt (Serialization.expressionLength @@ (Serialization.spaceSep @@ list [Serialization.cst @@ var "headStr", var "bodyExpr"])) (var "budget"))) $
   Logic.ifElse (var "forceBreak")
     (Serialization.ifx @@ (Ast.op
       (Serialization.sym @@ string "")
@@ -1029,9 +1181,21 @@ letExprAliased = define "letExprAliased" $
   "groupExprs" <~ Lists.map ("bs" ~> Lists.map (bindingExprAliased @@ (Math.sub (var "budget") (int32 4)) @@ var "aliases") (var "bs")) (var "bindingGroups") $
   "groupInlineStrs" <~ Lists.map ("bes" ~> Serialization.commaSep @@ Serialization.inlineStyle @@ var "bes") (var "groupExprs") $
   "bodyExpr" <~ termExprAtPrecBudget @@ var "budget" @@ var "aliases" @@ int32 precMin @@ var "finalBody" $
+  -- When the final body carries a leading '#' comment (#842), force a break right after ' in'
+  -- rather than gluing the comment directly onto it ('in # ...') -- the comment's OWN forced
+  -- break (see 'termExprAtPrecBudget's comment-handling branch) only separates the comment line
+  -- from the body line; it does nothing to force a break BEFORE itself relative to whatever
+  -- operator precedes it, so the preceding operator must force that break itself, the same way
+  -- 'lambdaExprAliased's '.' operator already does via its own forceBreak check. The symbol
+  -- itself drops its trailing space in this case too (' in', not ' in '): the forced break
+  -- supplies the line boundary, so a literal trailing space before it would otherwise survive
+  -- into the printed text as trailing whitespace on the 'in' line.
+  "hasLeadingComment" <~ (bodyHasLeadingComment @@ var "finalBody") $
   "inletOp" <~ Ast.op
-    (Serialization.sym @@ string " in ")
-    (Ast.padding Ast.wsNone Ast.wsNone)
+    (Serialization.sym @@ (Logic.ifElse (var "hasLeadingComment") (string " in") (string " in ")))
+    (Logic.ifElse (var "hasLeadingComment")
+      (Ast.padding Ast.wsNone (Ast.wsBreakAndIndent $ asTerm Serialization.doubleSpace))
+      (Ast.padding Ast.wsNone Ast.wsNone))
     (Ast.precedence $ int32 0)
     Ast.associativityNone $
   "letPrefixOp" <~ Ast.op
@@ -1064,7 +1228,16 @@ letExprAliased = define "letExprAliased" $
     ("letLines" <~ Lists.map ("ge" ~> Serialization.ifx @@ var "letLineOp" @@ (Serialization.cst @@ string "") @@
         (Serialization.suffix @@ string " in" @@ var "ge")) (var "groupInlineStrs") $
      Serialization.newlineSep @@ (Lists.concat (list [var "letLines", list [var "bodyExpr"]]))) $
-  Serialization.chooseLayout @@ var "budget" @@ var "inlineForm" @@ var "blockForm"
+  -- A final body with a leading '#' comment (#842) always uses 'inlineForm' -- never
+  -- 'blockForm' -- for the same reason 'lambdaExprAliased's forceBreak exists: the comment's own
+  -- forced internal break inflates 'bodyExpr's measured length (10000, by design -- a real break,
+  -- not a budget overflow), which would otherwise make 'chooseLayout' always pick 'blockForm' and
+  -- glue the comment directly onto 'in '/'let ...  in' (e.g. 'let x := 1\nin # ...' instead of
+  -- the correct 'let x := 1 in\n  # ...'), even though 'inlineForm' -- with the comment's break
+  -- happening INSIDE 'bodyExpr', after ' in ' -- is exactly the fixture-specified layout.
+  Logic.ifElse (bodyHasLeadingComment @@ var "finalBody")
+    (var "inlineForm")
+    (Serialization.chooseLayout @@ var "budget" @@ var "inlineForm" @@ var "blockForm")
 
 list_ :: TypedTermDefinition ((a -> String) -> [a] -> String)
 list_ = define "list" $
@@ -1242,14 +1415,43 @@ termExprAtPrecBudget = define "termExprAtPrecBudget" $
       _Term_application>>: "app2" ~> var "gatherTerms" @@ (Lists.cons (var "rhs") (var "prev")) @@ var "app2"]) $
   match _Term (var "t") Nothing [
     _Term_annotated>>: "at" ~>
-      "bodyExpr" <~ termExprAtPrecBudget @@ var "budget" @@ var "aliases" @@ int32 precPostfix @@ (Core.annotatedTermBody $ var "at") $
-      "annExpr" <~ termExprAtPrecBudget @@ var "budget" @@ var "aliases" @@ int32 precPostfix @@ (Core.annotatedTermAnnotation $ var "at") $
-      parenthesizeIfNeededExpr precPostfix (var "ctx") $
-        Serialization.ifx @@ (Ast.op
-          (Serialization.sym @@ string "@")
-          (Ast.padding Ast.wsNone Ast.wsNone)
-          (Ast.precedence $ int32 0)
-          Ast.associativityNone) @@ var "bodyExpr" @@ var "annExpr",
+      "body" <~ Core.annotatedTermBody (var "at") $
+      "peeled" <~ peelCommentForExpr @@ (Core.annotatedTermAnnotation $ var "at") @@ var "body" $
+      Optionals.match (var "peeled")
+        -- No 'comment' key on this annotation layer: the ordinary '@{...}' suffix form (#711).
+        ("bodyExpr" <~ termExprAtPrecBudget @@ var "budget" @@ var "aliases" @@ int32 precPostfix @@ var "body" $
+         "annExpr" <~ termExprAtPrecBudget @@ var "budget" @@ var "aliases" @@ int32 precPostfix @@ (Core.annotatedTermAnnotation $ var "at") $
+         parenthesizeIfNeededExpr precPostfix (var "ctx") $
+           Serialization.ifx @@ (Ast.op
+             (Serialization.sym @@ string "@")
+             (Ast.padding Ast.wsNone Ast.wsNone)
+             (Ast.precedence $ int32 0)
+             Ast.associativityNone) @@ var "bodyExpr" @@ var "annExpr")
+        -- A 'comment' key is present (#842): print it as a leading '# ...' line, forced onto its
+        -- own line immediately before the body at the SAME indent the body would otherwise start
+        -- at -- never inline, since a comment can never share a line with the code it precedes.
+        -- Any OTHER annotation key in the same map (e.g. 'description') stays on 'remainingBody'
+        -- as its own, still-outermost '@{...}' annotation layer, re-entering this same case on the
+        -- recursive call below so it prints exactly as it would have without the comment present.
+        ("cp" ~>
+          "cmtStr" <~ Pairs.first (var "cp" :: TypedTerm (String, Term)) $
+          "remainingBody" <~ Pairs.second (var "cp" :: TypedTerm (String, Term)) $
+          "commentLinesStr" <~ Strings.join (string "\n") (commentLinesOf @@ var "cmtStr") $
+          -- 'remainingBody' prints at the SAME context precedence the annotated term itself was
+          -- called at: from the caller's viewpoint, "annotated term with a comment peeled off"
+          -- prints exactly as the body would have on its own (plus the leading comment line), so
+          -- it must still be parenthesized wherever the body alone would have needed it.
+          "bodyExpr" <~ termExprAtPrecBudget @@ var "budget" @@ var "aliases" @@ var "ctx" @@ var "remainingBody" $
+          -- A plain break (no extra indent): the comment line and the body line end up at
+          -- WHATEVER indent level the surrounding context (e.g. termDefinition's own block-form
+          -- wrapper) already applies to this whole construct -- adding another indent level HERE
+          -- would double it, since the body would then be indented both by this wrapper and by
+          -- the surrounding block-form wrapper that places this entire comment+body unit.
+          Serialization.ifx @@ (Ast.op
+            (Serialization.sym @@ string "")
+            (Ast.padding Ast.wsNone Ast.wsBreak)
+            (Ast.precedence $ int32 0)
+            Ast.associativityNone) @@ (Serialization.cst @@ var "commentLinesStr") @@ var "bodyExpr"),
     -- Application spine (heuristic #5): the function and its arguments space-separate inline
     -- when they fit; otherwise the function stays ALONE on the first line, and EVERY argument
     -- (including what would have been the first inline argument) breaks onto its own line,
