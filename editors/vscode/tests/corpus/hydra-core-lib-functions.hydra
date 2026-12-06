@@ -1,6 +1,6 @@
 ## Primitives in the hydra.core.lib.functions module.
 ##
-## Function combinators: the identity/compose/const/flip basis. These primitives manipulate functions themselves, independently of any particular data type.
+## @comment Function combinators: the identity/compose/const/flip basis. These primitives manipulate functions themselves, independently of any particular data type.
 module hydra.core.lib.functions
 
 import hydra.core.model
@@ -9,11 +9,10 @@ import hydra.core.typing
 
 ## Eliminate a value of the uninhabited void type, producing any type.
 ##
-## absurd(v) is the unique function from void to any type t1; since void has no inhabitants, this function can never actually be applied in a well-typed program.
-## Its purpose is to discharge an impossible branch in otherwise-total code, such as the left case of an either<void, a> that can never occur.
-## The eliminator dual to the (nonexistent) introducer for void.
-## Total, vacuously: there is no well-typed argument on which absurd could be called. Corresponds to Haskell's Data.Void.absurd :: Void -> a.
-##
+## @comment absurd(v) is the unique function from void to any type t1; since void has no inhabitants, this function can never actually be applied in a well-typed program.
+## @comment Its purpose is to discharge an impossible branch in otherwise-total code, such as the left case of an either<void, a> that can never occur.
+## @comment The eliminator dual to the (nonexistent) introducer for void.
+## @comment Total, vacuously: there is no well-typed argument on which absurd could be called. Corresponds to Haskell's Data.Void.absurd :: Void -> a.
 ## @availableSince 0.17.6
 ##
 ## @param v: a value of the void type; unreachable in any well-typed program
@@ -21,11 +20,10 @@ primitive absurd ∀t1. (v: void) : t1
 
 ## Compose two functions.
 ##
-## compose(g, f, x) = g(f(x)); this defining equation is the specification.
-## The outer function comes first: f is applied to x, and g is applied to the result.
-## This is ordinary function composition, distinct from the Kleisli compose primitives of the monad modules.
-## Total. Corresponds to Haskell's (.) :: (b -> c) -> (a -> b) -> a -> c.
-##
+## @comment compose(g, f, x) = g(f(x)); this defining equation is the specification.
+## @comment The outer function comes first: f is applied to x, and g is applied to the result.
+## @comment This is ordinary function composition, distinct from the Kleisli compose primitives of the monad modules.
+## @comment Total. Corresponds to Haskell's (.) :: (b -> c) -> (a -> b) -> a -> c.
 ## @availableSince 0.17.6
 ##
 ## @param g: the outer function, applied to the result of f
@@ -35,10 +33,9 @@ primitive compose ∀t1, t2, t3. (g: (t2 → t3), f: (t1 → t2), x: t1) : t3 = 
 
 ## Return the first argument, ignoring the second.
 ##
-## const(x, y) = x; this defining equation is the specification.
-## Partially applied, const(x) is the constant function which returns x on every input.
-## Total. Corresponds to Haskell's const :: a -> b -> a.
-##
+## @comment const(x, y) = x; this defining equation is the specification.
+## @comment Partially applied, const(x) is the constant function which returns x on every input.
+## @comment Total. Corresponds to Haskell's const :: a -> b -> a.
 ## @availableSince 0.17.6
 ## @requirement returnsFirstArgumentIgnoringSecond: const returns its first argument unchanged and ignores its second argument entirely, regardless of the second argument's type or value.
 ##
@@ -48,9 +45,8 @@ primitive const ∀t1, t2. (x: t1, y: t2) : t1 = λx, y. x
 
 ## Swap the argument order of a binary function.
 ##
-## flip(f, x, y) = f(y, x); this defining equation is the specification.
-## Total. Corresponds to Haskell's flip :: (a -> b -> c) -> b -> a -> c.
-##
+## @comment flip(f, x, y) = f(y, x); this defining equation is the specification.
+## @comment Total. Corresponds to Haskell's flip :: (a -> b -> c) -> b -> a -> c.
 ## @availableSince 0.17.6
 ## @requirement swapsArgumentOrder: flip(f, x, y) applies f with its two arguments in reversed order, i.e. flip(f, x, y) = f(y, x).
 ##
@@ -61,11 +57,10 @@ primitive flip ∀t1, t2, t3. (f: (t1 → t2 → t3), x: t2, y: t1) : t3 = λf, 
 
 ## Return the argument unchanged.
 ##
-## identity(x) = x; this defining equation is the specification. The polymorphic identity function.
-## identity is the unit of compose: compose(identity, f) and compose(f, identity) are both f.
-## Total. Corresponds to Haskell's id :: a -> a.
-## Moved from hydra.lib.equality.identity.
-##
+## @comment identity(x) = x; this defining equation is the specification. The polymorphic identity function.
+## @comment identity is the unit of compose: compose(identity, f) and compose(f, identity) are both f.
+## @comment Total. Corresponds to Haskell's id :: a -> a.
+## @comment Moved from hydra.lib.equality.identity.
 ## @availableSince 0.17.6
 ## @requirement returnsArgumentUnchanged: identity returns its argument completely unchanged, for any value.
 ##

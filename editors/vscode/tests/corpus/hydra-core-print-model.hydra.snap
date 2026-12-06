@@ -2393,9 +2393,9 @@
 #                                                             ^^^^^^ source.hydra variable.other.hydra
 #                                                                   ^^^ source.hydra
 >
->## Print a field type as a block-layout expression, with its description (if any) as a preceding '##' comment line
+>## Print a field type as a block-layout expression, with its description (if any) as preceding '##' comment lines, one per line of the description
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term fieldTypeExpr =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -2495,34 +2495,79 @@
 #                                                                             ^^^^^^ source.hydra variable.other.hydra
 #                                                                                   ^^^ source.hydra
 #                                                                                      ^^ source.hydra keyword.control.hydra
->    cst (optionals.match mdesc declLine (λd. strings.concat ["## ", d, "\n", declLine]))
+>    cst
 #^^^^ source.hydra
 #    ^^^ source.hydra variable.other.hydra
-#       ^^ source.hydra
-#         ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                        ^ source.hydra
-#                         ^^^^^ source.hydra variable.other.hydra
-#                              ^ source.hydra
-#                               ^^^^^^^^ source.hydra variable.other.hydra
+>      (optionals.match
+#^^^^^^^ source.hydra
+#       ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+>        mdesc
+#^^^^^^^^ source.hydra
+#        ^^^^^ source.hydra variable.other.hydra
+>        declLine
+#^^^^^^^^ source.hydra
+#        ^^^^^^^^ source.hydra variable.other.hydra
+>        (λd. strings.concat
+#^^^^^^^^^ source.hydra
+#         ^ source.hydra storage.type.function.lambda.hydra
+#          ^ source.hydra variable.parameter.hydra
+#           ^ source.hydra punctuation.separator.binder.hydra
+#            ^ source.hydra
+#             ^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+>            [
+#^^^^^^^^^^^^^^ source.hydra
+>              strings.join
+#^^^^^^^^^^^^^^ source.hydra
+#              ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+>                "\n"
+#^^^^^^^^^^^^^^^^ source.hydra
+#                ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                 ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
+#                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+>                (lists.map (λln. ifElse (strings.isEmpty ln) "##" (strings.concat2 "## " ln)) (strings.splitOn "\n" d)),
+#^^^^^^^^^^^^^^^^^ source.hydra
+#                 ^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                          ^^ source.hydra
+#                            ^ source.hydra storage.type.function.lambda.hydra
+#                             ^^ source.hydra variable.parameter.hydra
+#                               ^ source.hydra punctuation.separator.binder.hydra
+#                                ^ source.hydra
+#                                 ^^^^^^ source.hydra variable.other.hydra
 #                                       ^^ source.hydra
-#                                         ^ source.hydra storage.type.function.lambda.hydra
-#                                          ^ source.hydra variable.parameter.hydra
-#                                           ^ source.hydra punctuation.separator.binder.hydra
-#                                            ^ source.hydra
-#                                             ^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                         ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                                        ^ source.hydra
+#                                                         ^^ source.hydra variable.other.hydra
 #                                                           ^^ source.hydra
 #                                                             ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                              ^^^ source.hydra string.quoted.double.hydra
-#                                                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                                  ^^ source.hydra
-#                                                                    ^ source.hydra variable.other.hydra
-#                                                                     ^^ source.hydra
-#                                                                       ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                                        ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
-#                                                                          ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                                           ^^ source.hydra
-#                                                                             ^^^^^^^^ source.hydra variable.other.hydra
-#                                                                                     ^^^^ source.hydra
+#                                                              ^^ source.hydra string.quoted.double.hydra
+#                                                                ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                 ^^ source.hydra
+#                                                                   ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                                                                  ^ source.hydra
+#                                                                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                                                                    ^^^ source.hydra string.quoted.double.hydra
+#                                                                                       ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                                        ^ source.hydra
+#                                                                                         ^^ source.hydra variable.other.hydra
+#                                                                                           ^^^^ source.hydra
+#                                                                                               ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                                                                                              ^ source.hydra
+#                                                                                                               ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                                                                                                ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
+#                                                                                                                  ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                                                                   ^ source.hydra
+#                                                                                                                    ^ source.hydra variable.other.hydra
+#                                                                                                                     ^^^^ source.hydra
+>              "\n",
+#^^^^^^^^^^^^^^ source.hydra
+#              ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#               ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
+#                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                  ^^ source.hydra
+>              declLine]))
+#^^^^^^^^^^^^^^ source.hydra
+#              ^^^^^^^^ source.hydra variable.other.hydra
+#                      ^^^^ source.hydra
 >
 >## Print a list of fields as a string, shortening nominal references via the given alias map (#803)
 #^^ source.hydra comment.block.documentation.hydra

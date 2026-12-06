@@ -30,14 +30,24 @@ term definition =
       term td = termDefinition aliases td,
       type tyd = typeDefinition aliases tyd}
 
-## Split a (possibly multi-line) string into '## '-prefixed doc-comment lines, one per embedded newline
-term docCommentLinesOf = λs. lists.map (λln. strings.concat2 "## " ln) (strings.splitOn "\n" s)
+## Split a (possibly multi-line) string into '## '-prefixed doc-comment lines, one per embedded newline; an empty line prints as a bare '##'
+term docCommentLinesOf =
+  λs. lists.map (λln. ifElse (strings.isEmpty ln) "##" (strings.concat2 "## " ln)) (strings.splitOn "\n" s)
 
 ## Print an EntityMetadata as a block of '##' doc-comment lines
 term entityMetadataDoc =
   λem.
     let descLine := optionals.match (EntityMetadata[description] em) [] (λd. docCommentLinesOf d) in
-    let commentBlocks := lists.concat (lists.map docCommentLinesOf (EntityMetadata[comments] em)) in
+    let commentLines := lists.concat
+        (lists.map
+          (λc.
+            let cls := strings.splitOn "\n" c
+            in lists.cons
+              (strings.concat2 "## @comment " (optionals.withDefault "" (lists.head cls)))
+              (lists.map
+                (λln. ifElse (strings.isEmpty ln) "##" (strings.concat2 "## " ln))
+                (lists.drop 1:int32 cls)))
+          (EntityMetadata[comments] em)) in
     let seeAlsoLines := lists.map
         (λref. strings.concat ["## @seeAlso ", entityReferenceDoc ref])
         (EntityMetadata[seeAlso] em) in
@@ -59,8 +69,8 @@ term entityMetadataDoc =
           let localName := localNameOf (Provision[name] p), tag := case ProvisionKind (Provision[kind] p) {requirement _ = "@requirement", recommendation _ = "@recommendation"}
           in strings.concat ["## ", tag, " ", localName, ": ", Provision[statement] p])
         (EntityMetadata[provisions] em) in
-    let keyLines := lists.concat [seeAlsoLines, lifecycleLines, provisionLines] in
-    let sections := lists.filter (λs. not (lists.isEmpty s)) [descLine, commentBlocks, keyLines] in
+    let keyLines := lists.concat [commentLines, seeAlsoLines, lifecycleLines, provisionLines] in
+    let sections := lists.filter (λs. not (lists.isEmpty s)) [descLine, keyLines] in
     strings.join "\n##\n" (lists.map (λs. strings.join "\n" s) sections)
 
 ## Print an EntityReference using the type/term/primitive/module/package/term-expr/type-expr tags
@@ -319,7 +329,31 @@ term termDefinition =
         mdesc
         declStr
         (λd. strings.concat [strings.join "\n" (docCommentLinesOf d), "\n", declStr]) in
-    withDefinitionDoc (TermDefinition[metadata] td) withDescDoc
+    (λwddDesc, wddMeta, wddDecl.
+      let wddMerged := optionals.match
+          wddDesc
+          wddMeta
+          (λwddD. given(optionals.match
+              wddMeta
+              EntityMetadata{
+                description = given(wddD),
+                comments = [],
+                seeAlso = [],
+                lifecycle = none,
+                provisions = []}
+              (λwddEm. EntityMetadata{
+                  description = given(optionals.match
+                      (EntityMetadata[description] wddEm)
+                      wddD
+                      (λwddDesc2. strings.concat [wddD, "\n\n", wddDesc2])),
+                  comments = EntityMetadata[comments] wddEm,
+                  seeAlso = EntityMetadata[seeAlso] wddEm,
+                  lifecycle = EntityMetadata[lifecycle] wddEm,
+                  provisions = EntityMetadata[provisions] wddEm})))
+      in withDefinitionDoc wddMerged wddDecl)
+      mdesc
+      (TermDefinition[metadata] td)
+      declStr
 
 ## Print a type definition as a string, shortening nominal references via the given import-alias map (#803)
 term typeDefinition =
@@ -339,7 +373,31 @@ term typeDefinition =
         mdesc
         declStr
         (λd. strings.concat [strings.join "\n" (docCommentLinesOf d), "\n", declStr]) in
-    withDefinitionDoc (TypeDefinition[metadata] td) withDescDoc
+    (λwddDesc, wddMeta, wddDecl.
+      let wddMerged := optionals.match
+          wddDesc
+          wddMeta
+          (λwddD. given(optionals.match
+              wddMeta
+              EntityMetadata{
+                description = given(wddD),
+                comments = [],
+                seeAlso = [],
+                lifecycle = none,
+                provisions = []}
+              (λwddEm. EntityMetadata{
+                  description = given(optionals.match
+                      (EntityMetadata[description] wddEm)
+                      wddD
+                      (λwddDesc2. strings.concat [wddD, "\n\n", wddDesc2])),
+                  comments = EntityMetadata[comments] wddEm,
+                  seeAlso = EntityMetadata[seeAlso] wddEm,
+                  lifecycle = EntityMetadata[lifecycle] wddEm,
+                  provisions = EntityMetadata[provisions] wddEm})))
+      in withDefinitionDoc wddMerged wddDecl)
+      mdesc
+      (TypeDefinition[metadata] td)
+      declStr
 
 ## Prepend a definition's '##' doc-comment block to its printed declaration, if present
 term withDefinitionDoc =

@@ -244,7 +244,7 @@ term fieldType =
     let peeled := peelDescriptionAnnotation ftyp in
     strings.concat [fname, ": ", typeAliased aliases (second peeled)]
 
-## Print a field type as a block-layout expression, with its description (if any) as a preceding '##' comment line
+## Print a field type as a block-layout expression, with its description (if any) as preceding '##' comment lines, one per line of the description
 term fieldTypeExpr =
   λaliases, ft.
     let ftyp := FieldType[type] ft in
@@ -252,7 +252,17 @@ term fieldTypeExpr =
     let mdesc := first peeled in
     let fname := printFieldName (FieldType[name] ft) in
     let declLine := strings.concat [fname, ": ", typeAliased aliases (second peeled)] in
-    cst (optionals.match mdesc declLine (λd. strings.concat ["## ", d, "\n", declLine]))
+    cst
+      (optionals.match
+        mdesc
+        declLine
+        (λd. strings.concat
+            [
+              strings.join
+                "\n"
+                (lists.map (λln. ifElse (strings.isEmpty ln) "##" (strings.concat2 "## " ln)) (strings.splitOn "\n" d)),
+              "\n",
+              declLine]))
 
 ## Print a list of fields as a string, shortening nominal references via the given alias map (#803)
 term fields =

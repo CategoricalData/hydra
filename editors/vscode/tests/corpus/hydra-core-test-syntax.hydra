@@ -2475,7 +2475,7 @@ term moduleAliasGroup =
         tags = [],
         provisions = []}]}
 
-## Print/parse/round-trip cases for multi-line '##' doc-comment descriptions (#711)
+## Print/parse/round-trip cases for multi-line and multi-paragraph '##' doc comments (#711/#878)
 term multiLineDocCommentGroup =
   TestGroup{
     name = "multi-line doc comments",
@@ -2695,6 +2695,262 @@ term multiLineDocCommentGroup =
                           metadata = none,
                           signature = none,
                           body = Term{variable = Name{"y"}}}}]}}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "multi-paragraph type description prints a bare '##' between paragraphs (#878)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. typeDefinition
+                  maps.empty
+                  TypeDefinition{
+                    name = Name{"Config"},
+                    metadata = none,
+                    body = TypeScheme{
+                      variables = [],
+                      body = Type{
+                        annotated = AnnotatedType{
+                          body = Type{
+                            literal = LiteralType{
+                              `string`}},
+                          annotation = Term{
+                            map = maps.fromList
+                                [(Term{variable = Name{"description"}}, Term{literal = Literal{string = "First paragraph.\n\nSecond paragraph."}})]}}},
+                      constraints = maps.empty}},
+            expected = λ_. "## First paragraph.\n##\n## Second paragraph.\ntype Config = string"}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "multi-paragraph type description round-trips (#878)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λm2. moduleDefinition m2)
+                  (parseModule
+                    (moduleDefinition
+                      Module{
+                        name = ModuleName{"test.paragraphs.type"},
+                        metadata = none,
+                        dependencies = [],
+                        definitions = [
+                          Definition{
+                            type = TypeDefinition{
+                              name = Name{"Config"},
+                              metadata = none,
+                              body = TypeScheme{
+                                variables = [],
+                                body = Type{
+                                  annotated = AnnotatedType{
+                                    body = Type{
+                                      literal = LiteralType{
+                                        `string`}},
+                                    annotation = Term{
+                                      map = maps.fromList
+                                          [
+                                            (
+                                              Term{variable = Name{"description"}},
+                                              Term{literal = Literal{string = "First paragraph.\n\nSecond paragraph.\nStill second."}})]}}},
+                                constraints = maps.empty}}}]})),
+            expected = λ_. moduleDefinition
+                  Module{
+                    name = ModuleName{"test.paragraphs.type"},
+                    metadata = none,
+                    dependencies = [],
+                    definitions = [
+                      Definition{
+                        type = TypeDefinition{
+                          name = Name{"Config"},
+                          metadata = none,
+                          body = TypeScheme{
+                            variables = [],
+                            body = Type{
+                              annotated = AnnotatedType{
+                                body = Type{
+                                  literal = LiteralType{
+                                    `string`}},
+                                annotation = Term{
+                                  map = maps.fromList
+                                      [
+                                        (
+                                          Term{variable = Name{"description"}},
+                                          Term{literal = Literal{string = "First paragraph.\n\nSecond paragraph.\nStill second."}})]}}},
+                            constraints = maps.empty}}}]}}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "multi-paragraph term description round-trips (#878)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λm2. moduleDefinition m2)
+                  (parseModule
+                    (moduleDefinition
+                      Module{
+                        name = ModuleName{"test.paragraphs.term"},
+                        metadata = none,
+                        dependencies = [],
+                        definitions = [
+                          Definition{
+                            term = TermDefinition{
+                              name = Name{"impl"},
+                              metadata = none,
+                              signature = none,
+                              body = Term{
+                                annotated = AnnotatedTerm{
+                                  body = Term{variable = Name{"y"}},
+                                  annotation = Term{
+                                    map = maps.fromList
+                                        [(Term{variable = Name{"description"}}, Term{literal = Literal{string = "First paragraph.\n\nSecond paragraph."}})]}}}}}]})),
+            expected = λ_. moduleDefinition
+                  Module{
+                    name = ModuleName{"test.paragraphs.term"},
+                    metadata = none,
+                    dependencies = [],
+                    definitions = [
+                      Definition{
+                        term = TermDefinition{
+                          name = Name{"impl"},
+                          metadata = none,
+                          signature = none,
+                          body = Term{
+                            annotated = AnnotatedTerm{
+                              body = Term{variable = Name{"y"}},
+                              annotation = Term{
+                                map = maps.fromList
+                                    [(Term{variable = Name{"description"}}, Term{literal = Literal{string = "First paragraph.\n\nSecond paragraph."}})]}}}}}]}}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "module description and multi-line comments round-trip (#878)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λm2. moduleDefinition m2)
+                  (parseModule
+                    (moduleDefinition
+                      Module{
+                        name = ModuleName{"test.paragraphs.module"},
+                        metadata = given(EntityMetadata{
+                            description = given("First paragraph.\n\nSecond paragraph."),
+                            comments = ["A one-line comment.", "A comment,\nover two lines."],
+                            seeAlso = [],
+                            lifecycle = none,
+                            provisions = []}),
+                        dependencies = [],
+                        definitions = [
+                          Definition{
+                            term = TermDefinition{
+                              name = Name{"x"},
+                              metadata = none,
+                              signature = none,
+                              body = Term{variable = Name{"y"}}}}]})),
+            expected = λ_. moduleDefinition
+                  Module{
+                    name = ModuleName{"test.paragraphs.module"},
+                    metadata = given(EntityMetadata{
+                        description = given("First paragraph.\n\nSecond paragraph."),
+                        comments = ["A one-line comment.", "A comment,\nover two lines."],
+                        seeAlso = [],
+                        lifecycle = none,
+                        provisions = []}),
+                    dependencies = [],
+                    definitions = [
+                      Definition{
+                        term = TermDefinition{
+                          name = Name{"x"},
+                          metadata = none,
+                          signature = none,
+                          body = Term{variable = Name{"y"}}}}]}}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "multi-paragraph field description round-trips (#878)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λm2. moduleDefinition m2)
+                  (parseModule
+                    (moduleDefinition
+                      Module{
+                        name = ModuleName{"test.paragraphs.field"},
+                        metadata = none,
+                        dependencies = [],
+                        definitions = [
+                          Definition{
+                            type = TypeDefinition{
+                              name = Name{"Pet"},
+                              metadata = none,
+                              body = TypeScheme{
+                                variables = [],
+                                body = Type{
+                                  record = [
+                                    FieldType{
+                                      name = Name{"name"},
+                                      type = Type{
+                                        annotated = AnnotatedType{
+                                          body = Type{literal = LiteralType{`string`}},
+                                          annotation = Term{
+                                            map = maps.fromList
+                                                [(Term{variable = Name{"description"}}, Term{literal = Literal{string = "Name, line one\n\nName, line two"}})]}}}}]},
+                                constraints = maps.empty}}}]})),
+            expected = λ_. moduleDefinition
+                  Module{
+                    name = ModuleName{"test.paragraphs.field"},
+                    metadata = none,
+                    dependencies = [],
+                    definitions = [
+                      Definition{
+                        type = TypeDefinition{
+                          name = Name{"Pet"},
+                          metadata = none,
+                          body = TypeScheme{
+                            variables = [],
+                            body = Type{
+                              record = [
+                                FieldType{
+                                  name = Name{"name"},
+                                  type = Type{
+                                    annotated = AnnotatedType{
+                                      body = Type{literal = LiteralType{`string`}},
+                                      annotation = Term{
+                                        map = maps.fromList
+                                            [(Term{variable = Name{"description"}}, Term{literal = Literal{string = "Name, line one\n\nName, line two"}})]}}}}]},
+                            constraints = maps.empty}}}]}}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "a hand-written multi-line field doc parses (#878)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λm. moduleDefinition m)
+                  (parseModule
+                    "module test.fielddoc\n\ntype Pet = record{\n\n  ## Name, line one\n  ## Name, line two\n  name: string}"),
+            expected = λ_. "module test.fielddoc\n\ntype Pet = record{\n\n  ## Name, line one\n  ## Name, line two\n  name: string}"}},
+        description = none,
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "a hand-written multi-paragraph type doc keeps its paragraph order (#878)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λm. moduleDefinition m)
+                  (parseModule
+                    "module test.typedoc\n\n## A pet, first paragraph.\n##\n## A pet, second paragraph.\ntype Pet = record{\n\n  ## Name\n  name: string}"),
+            expected = λ_. "module test.typedoc\n\n## A pet, first paragraph.\n##\n## A pet, second paragraph.\ntype Pet = record{\n\n  ## Name\n  name: string}"}},
         description = none,
         tags = [],
         provisions = []}]}

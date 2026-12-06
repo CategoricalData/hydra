@@ -180,6 +180,20 @@ term docCommentBlock =
           (parsers.pure none)
           (parsers.pure
             given((λmodName, lns.
+              let isKeyStart := λp. and
+                    (strings.isEmpty (first p))
+                    ((λs. optionals.match
+                        (strings.charAt 0:int32 s)
+                        false
+                        (λc. equal c 64:int32))
+                      (second p)) in
+              let split := lists.span
+                  (λp. not (isKeyStart p))
+                  (lists.zip (lists.cons "" lns) lns) in
+              let descLines := lists.reverse
+                  (lists.dropWhile
+                    strings.isEmpty
+                    (lists.reverse (lists.map second (first split)))) in
               let sections := (λlns.
                   let step := λacc, ln. ifElse
                         (strings.isEmpty ln)
@@ -194,7 +208,7 @@ term docCommentBlock =
                   in lists.filter
                     (λsec. not (lists.isEmpty sec))
                     (lists.foldl step [[]] lns))
-                  lns in
+                  (lists.map second (second split)) in
               let isKeySection := λsec. optionals.match
                     (lists.head sec)
                     false
@@ -203,13 +217,45 @@ term docCommentBlock =
                         false
                         (λc. equal c 64:int32)) in
               let keyLines := lists.concat (lists.filter isKeySection sections) in
-              let nonKeySections := lists.filter (λsec. not (isKeySection sec)) sections in
-              let mdesc := optionals.map
+              let extraProse := lists.map
                   (λsec. strings.join "\n" sec)
-                  (lists.head nonKeySections) in
-              let comments := optionals.withDefault
-                  []
-                  (lists.head (lists.drop 1:int32 nonKeySections)) in
+                  (lists.filter (λsec. not (isKeySection sec)) sections) in
+              let paragraphs := lists.concat2
+                  (ifElse (lists.isEmpty descLines) [] [strings.join "\n" descLines])
+                  extraProse in
+              let mdesc := ifElse
+                  (lists.isEmpty paragraphs)
+                  none
+                  given(strings.join "\n\n" paragraphs) in
+              let comments := (λlns.
+                  let step := λacc, ln.
+                      let cmts := first acc in
+                      let inComment := second acc in
+                      let parts := strings.splitOn " " ln in
+                      ifElse
+                        (equal
+                          (optionals.withDefault
+                            ""
+                            (lists.head parts))
+                          "@comment")
+                        (lists.concat2 cmts [strings.join " " (lists.drop 1:int32 parts)], true)
+                        (ifElse
+                          ((λs. optionals.match
+                              (strings.charAt 0:int32 s)
+                              false
+                              (λc. equal c 64:int32))
+                            ln)
+                          (cmts, false)
+                          (ifElse
+                            inComment
+                            (
+                              lists.concat2
+                                (optionals.withDefault [] (lists.init cmts))
+                                [strings.concat [optionals.withDefault "" (lists.last cmts), "\n", ln]],
+                              true)
+                            acc))
+                  in first (lists.foldl step ([], false) lns))
+                  keyLines in
               let seeAlso := optionals.givens
                   (lists.map
                     (λln.
@@ -568,6 +614,21 @@ term moduleParser =
                   (lists.isEmpty lns)
                   none
                   given((λmodName, lns.
+                    let isKeyStart := λp. and
+                          (strings.isEmpty (first p))
+                          ((λs. optionals.match
+                              (strings.charAt 0:int32 s)
+                              false
+                              (λc. equal c 64:int32))
+                            (second p)) in
+                    let split := lists.span
+                        (λp. not (isKeyStart p))
+                        (lists.zip (lists.cons "" lns) lns) in
+                    let descLines := lists.reverse
+                        (lists.dropWhile
+                          strings.isEmpty
+                          (lists.reverse
+                            (lists.map second (first split)))) in
                     let sections := (λlns.
                         let step := λacc, ln. ifElse
                               (strings.isEmpty ln)
@@ -582,7 +643,7 @@ term moduleParser =
                         in lists.filter
                           (λsec. not (lists.isEmpty sec))
                           (lists.foldl step [[]] lns))
-                        lns in
+                        (lists.map second (second split)) in
                     let isKeySection := λsec. optionals.match
                           (lists.head sec)
                           false
@@ -592,16 +653,50 @@ term moduleParser =
                               (λc. equal c 64:int32)) in
                     let keyLines := lists.concat
                         (lists.filter isKeySection sections) in
-                    let nonKeySections := lists.filter
-                        (λsec. not (isKeySection sec))
-                        sections in
-                    let mdesc := optionals.map
+                    let extraProse := lists.map
                         (λsec. strings.join "\n" sec)
-                        (lists.head nonKeySections) in
-                    let comments := optionals.withDefault
-                        []
-                        (lists.head
-                          (lists.drop 1:int32 nonKeySections)) in
+                        (lists.filter
+                          (λsec. not (isKeySection sec))
+                          sections) in
+                    let paragraphs := lists.concat2
+                        (ifElse
+                          (lists.isEmpty descLines)
+                          []
+                          [strings.join "\n" descLines])
+                        extraProse in
+                    let mdesc := ifElse
+                        (lists.isEmpty paragraphs)
+                        none
+                        given(strings.join "\n\n" paragraphs) in
+                    let comments := (λlns.
+                        let step := λacc, ln.
+                            let cmts := first acc in
+                            let inComment := second acc in
+                            let parts := strings.splitOn " " ln in
+                            ifElse
+                              (equal
+                                (optionals.withDefault
+                                  ""
+                                  (lists.head parts))
+                                "@comment")
+                              (lists.concat2 cmts [strings.join " " (lists.drop 1:int32 parts)], true)
+                              (ifElse
+                                ((λs. optionals.match
+                                    (strings.charAt 0:int32 s)
+                                    false
+                                    (λc. equal c 64:int32))
+                                  ln)
+                                (cmts, false)
+                                (ifElse
+                                  inComment
+                                  (
+                                    lists.concat2
+                                      (optionals.withDefault [] (lists.init cmts))
+                                      [strings.concat [optionals.withDefault "" (lists.last cmts), "\n", ln]],
+                                    true)
+                                  acc))
+                        in first (lists.foldl step ([], false) lns))
+                        keyLines in
                     let seeAlso := optionals.givens
                         (lists.map
                           (λln.
@@ -861,6 +956,20 @@ term primitiveDefinitionParser =
             (lists.isEmpty lns)
             none
             given((λmodName, lns.
+              let isKeyStart := λp. and
+                    (strings.isEmpty (first p))
+                    ((λs. optionals.match
+                        (strings.charAt 0:int32 s)
+                        false
+                        (λc. equal c 64:int32))
+                      (second p)) in
+              let split := lists.span
+                  (λp. not (isKeyStart p))
+                  (lists.zip (lists.cons "" lns) lns) in
+              let descLines := lists.reverse
+                  (lists.dropWhile
+                    strings.isEmpty
+                    (lists.reverse (lists.map second (first split)))) in
               let sections := (λlns.
                   let step := λacc, ln. ifElse
                         (strings.isEmpty ln)
@@ -875,7 +984,7 @@ term primitiveDefinitionParser =
                   in lists.filter
                     (λsec. not (lists.isEmpty sec))
                     (lists.foldl step [[]] lns))
-                  lns in
+                  (lists.map second (second split)) in
               let isKeySection := λsec. optionals.match
                     (lists.head sec)
                     false
@@ -884,15 +993,50 @@ term primitiveDefinitionParser =
                         false
                         (λc. equal c 64:int32)) in
               let keyLines := lists.concat (lists.filter isKeySection sections) in
-              let nonKeySections := lists.filter
-                  (λsec. not (isKeySection sec))
-                  sections in
-              let mdesc := optionals.map
+              let extraProse := lists.map
                   (λsec. strings.join "\n" sec)
-                  (lists.head nonKeySections) in
-              let comments := optionals.withDefault
-                  []
-                  (lists.head (lists.drop 1:int32 nonKeySections)) in
+                  (lists.filter
+                    (λsec. not (isKeySection sec))
+                    sections) in
+              let paragraphs := lists.concat2
+                  (ifElse
+                    (lists.isEmpty descLines)
+                    []
+                    [strings.join "\n" descLines])
+                  extraProse in
+              let mdesc := ifElse
+                  (lists.isEmpty paragraphs)
+                  none
+                  given(strings.join "\n\n" paragraphs) in
+              let comments := (λlns.
+                  let step := λacc, ln.
+                      let cmts := first acc in
+                      let inComment := second acc in
+                      let parts := strings.splitOn " " ln in
+                      ifElse
+                        (equal
+                          (optionals.withDefault
+                            ""
+                            (lists.head parts))
+                          "@comment")
+                        (lists.concat2 cmts [strings.join " " (lists.drop 1:int32 parts)], true)
+                        (ifElse
+                          ((λs. optionals.match
+                              (strings.charAt 0:int32 s)
+                              false
+                              (λc. equal c 64:int32))
+                            ln)
+                          (cmts, false)
+                          (ifElse
+                            inComment
+                            (
+                              lists.concat2
+                                (optionals.withDefault [] (lists.init cmts))
+                                [strings.concat [optionals.withDefault "" (lists.last cmts), "\n", ln]],
+                              true)
+                            acc))
+                  in first (lists.foldl step ([], false) lns))
+                  keyLines in
               let seeAlso := optionals.givens
                   (lists.map
                     (λln.

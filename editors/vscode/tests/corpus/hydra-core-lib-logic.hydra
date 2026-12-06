@@ -7,10 +7,9 @@ import hydra.core.typing
 
 ## Compute the logical AND of two boolean values.
 ##
-## and(p, q) returns true iff both p and q are true.
-## The second operand is not necessarily evaluated: and is short-circuiting, and returns false as soon as the first operand is false without evaluating the second.
-## Total. Corresponds to Haskell's (&&) :: Bool -> Bool -> Bool.
-##
+## @comment and(p, q) returns true iff both p and q are true.
+## @comment The second operand is not necessarily evaluated: and is short-circuiting, and returns false as soon as the first operand is false without evaluating the second.
+## @comment Total. Corresponds to Haskell's (&&) :: Bool -> Bool -> Bool.
 ## @availableSince 0.15
 ## @requirement trueOnlyWhenBothTrue: and(p, q) returns true exactly when both p and q are true; any false operand makes the result false.
 ##
@@ -20,10 +19,9 @@ primitive and (p: boolean, q: lazy boolean) : boolean = λa, b. ifElse a b false
 
 ## Compute a conditional expression.
 ##
-## ifElse(p, t, f) returns t if p is true, or f if p is false.
-## The unselected branch is not necessarily evaluated; ifElse is the standard way to express short-circuiting boolean logic and branching in Hydra.
-## Total. Corresponds to Haskell's if/then/else.
-##
+## @comment ifElse(p, t, f) returns t if p is true, or f if p is false.
+## @comment The unselected branch is not necessarily evaluated; ifElse is the standard way to express short-circuiting boolean logic and branching in Hydra.
+## @comment Total. Corresponds to Haskell's if/then/else.
 ## @availableSince 0.15
 ## @requirement selectsBranchByCondition: ifElse(p, t, f) returns t when p is true and f when p is false, for any value type of t/f including booleans, integers, and strings -- the then/else branches may be of any (matching) type.
 ##
@@ -34,9 +32,8 @@ primitive ifElse ∀x. (p: boolean, t: lazy x, f: lazy x) : x
 
 ## Compute the logical NOT of a boolean value.
 ##
-## not(p) returns false if p is true, or true if p is false.
-## Total. Corresponds to Haskell's not :: Bool -> Bool.
-##
+## @comment not(p) returns false if p is true, or true if p is false.
+## @comment Total. Corresponds to Haskell's not :: Bool -> Bool.
 ## @availableSince 0.15
 ## @requirement negatesBoolean: not(p) returns false when p is true and true when p is false.
 ##
@@ -45,10 +42,9 @@ primitive not (p: boolean) : boolean = λa. ifElse a false true
 
 ## Compute the logical OR of two boolean values.
 ##
-## or(p, q) returns true iff at least one of p and q is true.
-## The second operand is not necessarily evaluated: or is short-circuiting, and returns true as soon as the first operand is true without evaluating the second.
-## Total. Corresponds to Haskell's (||) :: Bool -> Bool -> Bool.
-##
+## @comment or(p, q) returns true iff at least one of p and q is true.
+## @comment The second operand is not necessarily evaluated: or is short-circuiting, and returns true as soon as the first operand is true without evaluating the second.
+## @comment Total. Corresponds to Haskell's (||) :: Bool -> Bool -> Bool.
 ## @availableSince 0.15
 ## @requirement trueWhenEitherTrue: or(p, q) returns true when at least one of p and q is true; it returns false only when both are false.
 ##

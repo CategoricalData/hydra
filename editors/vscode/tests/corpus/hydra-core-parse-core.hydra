@@ -2290,20 +2290,22 @@ term typeAtomWith =
                     (λ_. parsers.bind
                         (sepEndBy
                           (parsers.bind
-                            (parsers.optional
-                              (parsers.bind
-                                (parsers.char 35:int32)
-                                (λ_. parsers.bind
-                                    (parsers.char 35:int32)
-                                    (λ_. parsers.bind
-                                        (parsers.optional (parsers.char 32:int32))
-                                        (λ_. parsers.bind
-                                            (parsers.map
-                                              (λcs. strings.fromList cs)
-                                              (parsers.many (parsers.satisfy (λc. not (equal c 10:int32)))))
-                                            (λs. parsers.bind
-                                                (parsers.map (λ_. unit) (parsers.many (parsers.satisfy (λc. isSpace c))))
-                                                (λ_. parsers.pure s)))))))
+                            (parsers.map
+                              (λlns. ifElse (lists.isEmpty lns) none given(strings.join "\n" lns))
+                              (parsers.many
+                                (parsers.bind
+                                  (parsers.char 35:int32)
+                                  (λ_. parsers.bind
+                                      (parsers.char 35:int32)
+                                      (λ_. parsers.bind
+                                          (parsers.optional (parsers.char 32:int32))
+                                          (λ_. parsers.bind
+                                              (parsers.map
+                                                (λcs. strings.fromList cs)
+                                                (parsers.many (parsers.satisfy (λc. not (equal c 10:int32)))))
+                                              (λs. parsers.bind
+                                                  (parsers.map (λ_. unit) (parsers.many (parsers.satisfy (λc. isSpace c))))
+                                                  (λ_. parsers.pure s))))))))
                             (λmdesc. parsers.bind
                                 (parsers.map
                                   (λs. wrap(Name){s})
@@ -2374,20 +2376,22 @@ term typeAtomWith =
                     (λ_. parsers.bind
                         (sepEndBy
                           (parsers.bind
-                            (parsers.optional
-                              (parsers.bind
-                                (parsers.char 35:int32)
-                                (λ_. parsers.bind
-                                    (parsers.char 35:int32)
-                                    (λ_. parsers.bind
-                                        (parsers.optional (parsers.char 32:int32))
-                                        (λ_. parsers.bind
-                                            (parsers.map
-                                              (λcs. strings.fromList cs)
-                                              (parsers.many (parsers.satisfy (λc. not (equal c 10:int32)))))
-                                            (λs. parsers.bind
-                                                (parsers.map (λ_. unit) (parsers.many (parsers.satisfy (λc. isSpace c))))
-                                                (λ_. parsers.pure s)))))))
+                            (parsers.map
+                              (λlns. ifElse (lists.isEmpty lns) none given(strings.join "\n" lns))
+                              (parsers.many
+                                (parsers.bind
+                                  (parsers.char 35:int32)
+                                  (λ_. parsers.bind
+                                      (parsers.char 35:int32)
+                                      (λ_. parsers.bind
+                                          (parsers.optional (parsers.char 32:int32))
+                                          (λ_. parsers.bind
+                                              (parsers.map
+                                                (λcs. strings.fromList cs)
+                                                (parsers.many (parsers.satisfy (λc. not (equal c 10:int32)))))
+                                              (λs. parsers.bind
+                                                  (parsers.map (λ_. unit) (parsers.many (parsers.satisfy (λc. isSpace c))))
+                                                  (λ_. parsers.pure s))))))))
                             (λmdesc. parsers.bind
                                 (parsers.map
                                   (λs. wrap(Name){s})

@@ -1,8 +1,8 @@
 ## Primitives in the hydra.core.lib.maps module.
 ##
-## Ordered maps: finite collections of key-value bindings, with at most one value per key.
-## Hydra maps are ordered collections: iteration -- elems, keys, toList -- is in ascending key order, under the total order defined in the ordering-and-equality specification.
-## Because key ordering is part of the map type's contract, every map-typed variable in this module's signatures carries the ordering constraint on its key type, including in primitives that perform no comparison themselves.
+## @comment Ordered maps: finite collections of key-value bindings, with at most one value per key.
+## @comment Hydra maps are ordered collections: iteration -- elems, keys, toList -- is in ascending key order, under the total order defined in the ordering-and-equality specification.
+## @comment Because key ordering is part of the map type's contract, every map-typed variable in this module's signatures carries the ordering constraint on its key type, including in primitives that perform no comparison themselves.
 module hydra.core.lib.maps
 
 import hydra.core.lib.lists as lists
@@ -14,11 +14,10 @@ import hydra.core.typing
 
 ## Alter a value at a key using a function which sees the optional current value.
 ##
-## alter(f, k, m) applies f to given(v) when m contains key k with value v, or to none when k is absent. If f returns given(v'), the binding (k, v') is set in the result; if f returns none, k is removed from the result.
-## A single primitive that subsumes insert, delete, and adjust.
-## Requires an 'ordering' constraint on the key type.
-## Total. Corresponds to Haskell's Data.Map.alter :: Ord k => (Maybe v -> Maybe v) -> k -> Map k v -> Map k v.
-##
+## @comment alter(f, k, m) applies f to given(v) when m contains key k with value v, or to none when k is absent. If f returns given(v'), the binding (k, v') is set in the result; if f returns none, k is removed from the result.
+## @comment A single primitive that subsumes insert, delete, and adjust.
+## @comment Requires an 'ordering' constraint on the key type.
+## @comment Total. Corresponds to Haskell's Data.Map.alter :: Ord k => (Maybe v -> Maybe v) -> k -> Map k v -> Map k v.
 ## @availableSince 0.15
 ## @requirement insertsUpdatesOrDeletes: alter applies the given function to the optional current value at the key: if the function returns given(v'), that binding is set (inserting if absent, overwriting if present); if it returns none, the key is removed.
 ##
@@ -29,11 +28,10 @@ primitive alter ∀v, k. (ordering k) ⇒ (f: (optional<v> → optional<v>), k: 
 
 ## Map functions over both the keys and values of a map.
 ##
-## bimap(fk, fv, m) returns a new map with key fk(k) and value fv(v) for each binding (k, v) in m.
-## Key collisions after applying fk are resolved by keeping the last binding encountered (host may differ on collision policy if fk is not injective).
-## Requires 'ordering' constraints on both the input and output key types.
-## Total. Corresponds to a key-and-value lift of Haskell's Data.Map.fromList . map (\(k,v) -> (fk k, fv v)) . toList.
-##
+## @comment bimap(fk, fv, m) returns a new map with key fk(k) and value fv(v) for each binding (k, v) in m.
+## @comment Key collisions after applying fk are resolved by keeping the last binding encountered (host may differ on collision policy if fk is not injective).
+## @comment Requires 'ordering' constraints on both the input and output key types.
+## @comment Total. Corresponds to a key-and-value lift of Haskell's Data.Map.fromList . map (\(k,v) -> (fk k, fv v)) . toList.
 ## @availableSince 0.15
 ## @requirement transformsKeysAndValues: bimap returns a new map where each binding (k, v) becomes (fk(k), fv(v)), applying the key function and value function independently to every binding.
 ## @requirement emptyInput: bimap of the empty map is the empty map, regardless of the key and value functions.
@@ -45,10 +43,9 @@ primitive bimap ∀k1, k2, v1, v2. (ordering k1, ordering k2) ⇒ (fk: (k1 → k
 
 ## Remove a key from a map.
 ##
-## delete(k, m) returns m with the binding for k removed; if k is not present, m is returned unchanged.
-## Requires an 'ordering' constraint on the key type.
-## Total. Corresponds to Haskell's Data.Map.delete :: Ord k => k -> Map k v -> Map k v.
-##
+## @comment delete(k, m) returns m with the binding for k removed; if k is not present, m is returned unchanged.
+## @comment Requires an 'ordering' constraint on the key type.
+## @comment Total. Corresponds to Haskell's Data.Map.delete :: Ord k => k -> Map k v -> Map k v.
 ## @availableSince 0.15
 ## @requirement removesKeyIfPresent: delete removes the binding for the given key if present, leaving the rest of the map unchanged.
 ## @requirement noOpWhenAbsentOrEmpty: delete leaves the map unchanged when the key is absent, including when the map is empty.
@@ -59,11 +56,10 @@ primitive delete ∀k, v. (ordering k) ⇒ (k: k, m: map<k, v>) : map<k, v>
 
 ## Compute the difference of two maps by key.
 ##
-## difference(m1, m2) returns the map containing exactly the bindings of m1 whose keys do not appear in m2. Only the key set of m2 matters; its values are ignored.
-## The key-set analogue is hydra.core.lib.sets.difference.
-## Requires an 'ordering' constraint on the key type.
-## Total. Corresponds to Haskell's Data.Map.difference :: Ord k => Map k v -> Map k v -> Map k v.
-##
+## @comment difference(m1, m2) returns the map containing exactly the bindings of m1 whose keys do not appear in m2. Only the key set of m2 matters; its values are ignored.
+## @comment The key-set analogue is hydra.core.lib.sets.difference.
+## @comment Requires an 'ordering' constraint on the key type.
+## @comment Total. Corresponds to Haskell's Data.Map.difference :: Ord k => Map k v -> Map k v -> Map k v.
 ## @availableSince 0.17.6
 ## @requirement removesBindingsWithKeysInSecondMap: difference returns the bindings of the first map whose keys do not occur in the second map.
 ## @requirement identityWhenSecondEmpty: difference with an empty second map returns the first map unchanged.
@@ -74,10 +70,9 @@ primitive difference ∀k, v. (ordering k) ⇒ (m1: map<k, v>, m2: map<k, v>) : 
 
 ## Return the values of a map (in key order).
 ##
-## elems(m) returns the values of m as a list, ordered by their keys' ascending order.
-## Requires an 'ordering' constraint on the key type.
-## Total. Corresponds to Haskell's Data.Map.elems :: Map k v -> [v].
-##
+## @comment elems(m) returns the values of m as a list, ordered by their keys' ascending order.
+## @comment Requires an 'ordering' constraint on the key type.
+## @comment Total. Corresponds to Haskell's Data.Map.elems :: Map k v -> [v].
 ## @availableSince 0.15
 ## @requirement returnsValuesInKeyOrder: elems returns the map's values as a list ordered by ascending key, including when keys were inserted out of order.
 ## @requirement emptyInput: elems of the empty map is the empty list.
@@ -87,20 +82,18 @@ primitive elems ∀k, v. (ordering k) ⇒ (m: map<k, v>) : list<v>
 
 ## The empty map.
 ##
-## empty is the map with no bindings.
-## Requires an 'ordering' constraint on the key type.
-## Total. Corresponds to Haskell's Data.Map.empty :: Map k v.
-##
+## @comment empty is the map with no bindings.
+## @comment Requires an 'ordering' constraint on the key type.
+## @comment Total. Corresponds to Haskell's Data.Map.empty :: Map k v.
 ## @availableSince 0.15
 ## @requirement hasNoBindings: empty is the map containing no bindings.
 primitive empty ∀k, v. (ordering k) ⇒ () : map<k, v>
 
 ## Filter a map by value.
 ##
-## filter(p, m) returns the submap of m containing exactly the bindings (k, v) for which p(v) is true.
-## Requires an 'ordering' constraint on the key type.
-## Total. Corresponds to Haskell's Data.Map.filter :: (v -> Bool) -> Map k v -> Map k v.
-##
+## @comment filter(p, m) returns the submap of m containing exactly the bindings (k, v) for which p(v) is true.
+## @comment Requires an 'ordering' constraint on the key type.
+## @comment Total. Corresponds to Haskell's Data.Map.filter :: (v -> Bool) -> Map k v -> Map k v.
 ## @availableSince 0.15
 ## @requirement keepsMatchingValues: filter returns the submap containing exactly the bindings whose value satisfies the predicate, preserving all matching keys.
 ## @requirement boundaryCases: filter degrades correctly at the boundaries: a predicate matching no value yields the empty map; filtering the empty map yields the empty map.
@@ -111,10 +104,9 @@ primitive filter ∀v, k. (ordering k) ⇒ (p: (v → boolean), m: map<k, v>) : 
 
 ## Filter a map by key and value.
 ##
-## filterWithKey(p, m) returns the submap of m containing exactly the bindings (k, v) for which p(k, v) is true.
-## Requires an 'ordering' constraint on the key type.
-## Total. Corresponds to Haskell's Data.Map.filterWithKey :: (k -> v -> Bool) -> Map k v -> Map k v.
-##
+## @comment filterWithKey(p, m) returns the submap of m containing exactly the bindings (k, v) for which p(k, v) is true.
+## @comment Requires an 'ordering' constraint on the key type.
+## @comment Total. Corresponds to Haskell's Data.Map.filterWithKey :: (k -> v -> Bool) -> Map k v -> Map k v.
 ## @availableSince 0.15
 ## @requirement keepsMatchingBindings: filterWithKey returns the submap containing exactly the bindings for which the predicate, given both key and value, is true.
 ## @requirement boundaryCases: filterWithKey degrades correctly at the boundaries: a predicate matching no binding yields the empty map; filtering the empty map yields the empty map.
@@ -125,10 +117,9 @@ primitive filterWithKey ∀k, v. (ordering k) ⇒ (p: (k → v → boolean), m: 
 
 ## Look up a value with a default if the key is absent.
 ##
-## findWithDefault(def, k, m) returns the value bound to k in m if k is present, or def otherwise. Equivalent to maybe(def, identity, lookup(k, m)).
-## Requires an 'ordering' constraint on the key type.
-## Total. Corresponds to Haskell's Data.Map.findWithDefault :: Ord k => v -> k -> Map k v -> v.
-##
+## @comment findWithDefault(def, k, m) returns the value bound to k in m if k is present, or def otherwise. Equivalent to maybe(def, identity, lookup(k, m)).
+## @comment Requires an 'ordering' constraint on the key type.
+## @comment Total. Corresponds to Haskell's Data.Map.findWithDefault :: Ord k => v -> k -> Map k v -> v.
 ## @availableSince 0.15
 ## @requirement returnsBoundValueOrDefault: findWithDefault returns the value bound to the key when present, or the supplied default value when the key is absent.
 ##
@@ -139,10 +130,9 @@ primitive findWithDefault ∀v, k. (ordering k) ⇒ (def: lazy v, k: k, m: map<k
 
 ## Build a map from a list of key-value pairs.
 ##
-## fromList(xs) returns the map containing exactly the bindings in xs. If xs contains multiple entries for the same key, the last one wins (matching Haskell's fromList behavior).
-## Requires an 'ordering' constraint on the key type.
-## Total. Corresponds to Haskell's Data.Map.fromList :: Ord k => [(k, v)] -> Map k v.
-##
+## @comment fromList(xs) returns the map containing exactly the bindings in xs. If xs contains multiple entries for the same key, the last one wins (matching Haskell's fromList behavior).
+## @comment Requires an 'ordering' constraint on the key type.
+## @comment Total. Corresponds to Haskell's Data.Map.fromList :: Ord k => [(k, v)] -> Map k v.
 ## @availableSince 0.15
 ## @requirement buildsMapFromPairs: fromList returns the map containing exactly the bindings in the input list of key-value pairs.
 ## @requirement lastDuplicateWins: fromList resolves multiple entries for the same key by keeping the value from the last occurrence in the input list.
@@ -153,10 +143,9 @@ primitive fromList ∀k, v. (ordering k) ⇒ (xs: list<(k, v)>) : map<k, v>
 
 ## Insert a key-value pair into a map.
 ##
-## insert(k, v, m) returns m with the binding (k, v) added or updated. If k is already present, its value is overwritten.
-## Requires an 'ordering' constraint on the key type.
-## Total. Corresponds to Haskell's Data.Map.insert :: Ord k => k -> v -> Map k v -> Map k v.
-##
+## @comment insert(k, v, m) returns m with the binding (k, v) added or updated. If k is already present, its value is overwritten.
+## @comment Requires an 'ordering' constraint on the key type.
+## @comment Total. Corresponds to Haskell's Data.Map.insert :: Ord k => k -> v -> Map k v -> Map k v.
 ## @availableSince 0.15
 ## @requirement addsOrOverwritesBinding: insert adds the given key-value binding to the map, overwriting any existing value at that key, including when the map was empty.
 ##
@@ -167,11 +156,10 @@ primitive insert ∀k, v. (ordering k) ⇒ (k: k, v: v, m: map<k, v>) : map<k, v
 
 ## Compute the intersection of two maps by key.
 ##
-## intersection(m1, m2) returns the map containing exactly the bindings of m1 whose keys also appear in m2. On each common key the value is taken from m1; only the key set of m2 matters, and its values are ignored.
-## The key-set analogue is hydra.core.lib.sets.intersection.
-## Requires an 'ordering' constraint on the key type.
-## Total. Corresponds to Haskell's Data.Map.intersection :: Ord k => Map k v -> Map k v -> Map k v.
-##
+## @comment intersection(m1, m2) returns the map containing exactly the bindings of m1 whose keys also appear in m2. On each common key the value is taken from m1; only the key set of m2 matters, and its values are ignored.
+## @comment The key-set analogue is hydra.core.lib.sets.intersection.
+## @comment Requires an 'ordering' constraint on the key type.
+## @comment Total. Corresponds to Haskell's Data.Map.intersection :: Ord k => Map k v -> Map k v -> Map k v.
 ## @availableSince 0.17.6
 ## @requirement keepsBindingsWithKeysInBoth: intersection returns the bindings of the first map whose keys also occur in the second map, taking the value from the first map on each common key.
 ## @requirement emptyWhenNoOverlapOrEitherEmpty: intersection is the empty map when the two maps share no keys, or when either map is empty.
@@ -182,10 +170,9 @@ primitive intersection ∀k, v. (ordering k) ⇒ (m1: map<k, v>, m2: map<k, v>) 
 
 ## Test whether a map is empty.
 ##
-## isEmpty(m) returns true iff m has no bindings.
-## Requires an 'ordering' constraint on the key type.
-## Total. Corresponds to Haskell's Data.Map.null :: Map k v -> Bool.
-##
+## @comment isEmpty(m) returns true iff m has no bindings.
+## @comment Requires an 'ordering' constraint on the key type.
+## @comment Total. Corresponds to Haskell's Data.Map.null :: Map k v -> Bool.
 ## @availableSince 0.15
 ## @requirement testsZeroBindings: isEmpty returns true exactly when the map has no bindings.
 ##
@@ -194,10 +181,9 @@ primitive isEmpty ∀k, v. (ordering k) ⇒ (m: map<k, v>) : boolean
 
 ## Return the keys of a map (in key order).
 ##
-## keys(m) returns the keys of m as a list, in ascending order.
-## Requires an 'ordering' constraint on the key type.
-## Total. Corresponds to Haskell's Data.Map.keys :: Map k v -> [k].
-##
+## @comment keys(m) returns the keys of m as a list, in ascending order.
+## @comment Requires an 'ordering' constraint on the key type.
+## @comment Total. Corresponds to Haskell's Data.Map.keys :: Map k v -> [k].
 ## @availableSince 0.15
 ## @requirement returnsKeysInOrder: keys returns the map's keys as a list in ascending order, including when keys were inserted out of order.
 ## @requirement emptyInput: keys of the empty map is the empty list.
@@ -207,10 +193,9 @@ primitive keys ∀k, v. (ordering k) ⇒ (m: map<k, v>) : list<k>
 
 ## Look up a value in a map by key, returning none if absent.
 ##
-## lookup(k, m) returns given(v) where v is the value bound to k in m, or none if k is not present.
-## Requires an 'ordering' constraint on the key type.
-## Total. Corresponds to Haskell's Data.Map.lookup :: Ord k => k -> Map k v -> Maybe v.
-##
+## @comment lookup(k, m) returns given(v) where v is the value bound to k in m, or none if k is not present.
+## @comment Requires an 'ordering' constraint on the key type.
+## @comment Total. Corresponds to Haskell's Data.Map.lookup :: Ord k => k -> Map k v -> Maybe v.
 ## @availableSince 0.15
 ## @requirement returnsBoundValue: lookup returns the value bound to the given key, wrapped, when the key is present.
 ## @requirement noneWhenAbsentOrEmpty: lookup returns none when the key is absent, including when the map is empty.
@@ -221,10 +206,9 @@ primitive lookup ∀k, v. (ordering k) ⇒ (k: k, m: map<k, v>) : optional<v>
 
 ## Map a function over the values of a map.
 ##
-## map(f, m) returns a map with the same keys as m and value f(v) for each binding (k, v).
-## Requires an 'ordering' constraint on the key type.
-## Total. Corresponds to Haskell's Data.Map.map :: (v -> w) -> Map k v -> Map k w / fmap on Map.
-##
+## @comment map(f, m) returns a map with the same keys as m and value f(v) for each binding (k, v).
+## @comment Requires an 'ordering' constraint on the key type.
+## @comment Total. Corresponds to Haskell's Data.Map.map :: (v -> w) -> Map k v -> Map k w / fmap on Map.
 ## @availableSince 0.15
 ## @requirement appliesFunctionToValues: map applies the given function to every value in the map, leaving keys unchanged.
 ## @requirement emptyInput: map over the empty map is the empty map, regardless of the function.
@@ -235,10 +219,9 @@ primitive map ∀v1, v2, k. (ordering k) ⇒ (f: (v1 → v2), m: map<k, v1>) : m
 
 ## Map a function over the keys of a map.
 ##
-## mapKeys(f, m) returns a map where each binding (k, v) becomes (f(k), v). If f maps multiple keys to the same image, key collisions are resolved by keeping the binding with the greater original key (matching Haskell's mapKeys behavior).
-## Requires 'ordering' constraints on both the input and output key types.
-## Total. Corresponds to Haskell's Data.Map.mapKeys :: (Ord k1, Ord k2) => (k1 -> k2) -> Map k1 v -> Map k2 v.
-##
+## @comment mapKeys(f, m) returns a map where each binding (k, v) becomes (f(k), v). If f maps multiple keys to the same image, key collisions are resolved by keeping the binding with the greater original key (matching Haskell's mapKeys behavior).
+## @comment Requires 'ordering' constraints on both the input and output key types.
+## @comment Total. Corresponds to Haskell's Data.Map.mapKeys :: (Ord k1, Ord k2) => (k1 -> k2) -> Map k1 v -> Map k2 v.
 ## @availableSince 0.15
 ## @requirement appliesFunctionToKeys: mapKeys applies the given function to every key in the map, leaving the bound values unchanged.
 ## @requirement emptyInput: mapKeys over the empty map is the empty map, regardless of the function.
@@ -249,10 +232,9 @@ primitive mapKeys ∀k1, k2, v. (ordering k1, ordering k2) ⇒ (f: (k1 → k2), 
 
 ## Test whether a key is present in a map.
 ##
-## member(k, m) returns true iff k is a key in m.
-## Requires an 'ordering' constraint on the key type.
-## Total. Corresponds to Haskell's Data.Map.member :: Ord k => k -> Map k v -> Bool.
-##
+## @comment member(k, m) returns true iff k is a key in m.
+## @comment Requires an 'ordering' constraint on the key type.
+## @comment Total. Corresponds to Haskell's Data.Map.member :: Ord k => k -> Map k v -> Bool.
 ## @availableSince 0.15
 ## @requirement testsKeyPresence: member returns true exactly when the given key is present in the map.
 ## @requirement falseWhenAbsentOrEmpty: member returns false when the key is absent, including when the map is empty.
@@ -263,10 +245,9 @@ primitive member ∀k, v. (ordering k) ⇒ (k: k, m: map<k, v>) : boolean
 
 ## Construct a map with a single key-value pair.
 ##
-## singleton(k, v) returns the map containing exactly the binding (k, v).
-## Requires an 'ordering' constraint on the key type.
-## Total. Corresponds to Haskell's Data.Map.singleton :: k -> v -> Map k v.
-##
+## @comment singleton(k, v) returns the map containing exactly the binding (k, v).
+## @comment Requires an 'ordering' constraint on the key type.
+## @comment Total. Corresponds to Haskell's Data.Map.singleton :: k -> v -> Map k v.
 ## @availableSince 0.15
 ## @requirement wrapsOneBinding: singleton returns the map containing exactly the one given key-value binding.
 ##
@@ -276,10 +257,9 @@ primitive singleton ∀k, v. (ordering k) ⇒ (k: k, v: v) : map<k, v>
 
 ## Return the number of key-value pairs in a map.
 ##
-## size(m) returns the number of bindings in m as an int32.
-## Requires an 'ordering' constraint on the key type.
-## Total. Corresponds to Haskell's Data.Map.size :: Map k v -> Int (with narrowing to int32).
-##
+## @comment size(m) returns the number of bindings in m as an int32.
+## @comment Requires an 'ordering' constraint on the key type.
+## @comment Total. Corresponds to Haskell's Data.Map.size :: Map k v -> Int (with narrowing to int32).
 ## @availableSince 0.15
 ## @requirement countsBindings: size returns the number of bindings in the map, including zero for the empty map.
 ##
@@ -288,10 +268,9 @@ primitive size ∀k, v. (ordering k) ⇒ (m: map<k, v>) : int32
 
 ## Convert a map to a list of key-value pairs (in key order).
 ##
-## toList(m) returns the bindings of m as a list of (key, value) pairs, in ascending key order.
-## Requires an 'ordering' constraint on the key type.
-## Total. Corresponds to Haskell's Data.Map.toList :: Map k v -> [(k, v)].
-##
+## @comment toList(m) returns the bindings of m as a list of (key, value) pairs, in ascending key order.
+## @comment Requires an 'ordering' constraint on the key type.
+## @comment Total. Corresponds to Haskell's Data.Map.toList :: Map k v -> [(k, v)].
 ## @availableSince 0.15
 ## @requirement returnsPairsInKeyOrder: toList returns the map's bindings as a list of key-value pairs ordered by ascending key, including when keys were inserted out of order.
 ## @requirement emptyInput: toList of the empty map is the empty list.
@@ -301,10 +280,9 @@ primitive toList ∀k, v. (ordering k) ⇒ (m: map<k, v>) : list<(k, v)>
 
 ## Compute the union of two maps; the first map's bindings take precedence on key collision.
 ##
-## union(m1, m2) returns the map containing all bindings from m1 plus the bindings of m2 whose keys are not in m1. On key collision, the binding from m1 is preferred.
-## Requires an 'ordering' constraint on the key type.
-## Total. Corresponds to Haskell's Data.Map.union :: Ord k => Map k v -> Map k v -> Map k v.
-##
+## @comment union(m1, m2) returns the map containing all bindings from m1 plus the bindings of m2 whose keys are not in m1. On key collision, the binding from m1 is preferred.
+## @comment Requires an 'ordering' constraint on the key type.
+## @comment Total. Corresponds to Haskell's Data.Map.union :: Ord k => Map k v -> Map k v -> Map k v.
 ## @availableSince 0.15
 ## @requirement firstMapTakesPrecedence: union returns the map containing all bindings from the first map plus the bindings of the second map whose keys are not in the first; on key collision the first map's binding is kept.
 ## @requirement identityWithEmpty: union with either map empty returns the other map unchanged.
@@ -315,11 +293,10 @@ primitive union ∀k, v. (ordering k) ⇒ (m1: map<k, v>, m2: map<k, v>) : map<k
 
 ## Compute the left-biased union of a list of maps.
 ##
-## unions(ms) returns the map containing every binding of every map in ms; when a key occurs in more than one map, the binding from the earliest such map in the list wins.
-## unions(ms) is equivalent to folding union over ms from the left, starting from empty; unions([]) is empty, and the bias matches union and hydra.core.lib.sets.unions.
-## Requires an 'ordering' constraint on the key type.
-## Total. Corresponds to Haskell's Data.Map.unions :: Ord k => [Map k v] -> Map k v.
-##
+## @comment unions(ms) returns the map containing every binding of every map in ms; when a key occurs in more than one map, the binding from the earliest such map in the list wins.
+## @comment unions(ms) is equivalent to folding union over ms from the left, starting from empty; unions([]) is empty, and the bias matches union and hydra.core.lib.sets.unions.
+## @comment Requires an 'ordering' constraint on the key type.
+## @comment Total. Corresponds to Haskell's Data.Map.unions :: Ord k => [Map k v] -> Map k v.
 ## @availableSince 0.17.6
 ## @requirement earliestMapTakesPrecedence: unions returns the bindings of every map in the list; when a key occurs in more than one map, the binding from the earliest such map in the list is kept.
 ## @requirement emptyListOfMapsYieldsEmptyMap: unions of an empty list of maps is the empty map.
