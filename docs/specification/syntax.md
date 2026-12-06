@@ -703,10 +703,27 @@ docLine       ::= '## ' docText | '##'            -- '##' alone is a blank separ
 A `##` line (distinct from the whitespace-class `#` line comment of §2.2) immediately above a
 module header or a `type`/`term`/`primitive` definition is a doc comment: unlike an ordinary
 comment, it is structured `EntityMetadata`, not discarded commentary (see the Notes below for
-the current printer/parser asymmetry). Printed sections, separated by a blank `##` line, appear
-in a fixed order: the description, then each free-form comment, then a single block of `@key`
-lines (`@seeAlso`, `@availableSince`, `@deprecatedSince`, `@requirement`, `@recommendation`), in
-that order. A `@seeAlso` line's payload is one of `type <Name>`, `term <name>`,
+the current printer/parser asymmetry).
+A doc comment maps onto `EntityMetadata` as follows (#878):
+
+- The **description** is every line before the first `@key` section, joined with newlines.
+  A `@key` section starts with a `## @...` line that opens the block or follows a blank `##` line.
+  A blank `##` line inside the description is a paragraph break (an empty line in the description
+  string), so a multi-paragraph description prints and parses back unchanged.
+  Trailing blank lines are not part of the description.
+- Each **comment** (`EntityMetadata.comments`) is a `## @comment <text>` line, followed by any plain
+  (non-`@`) lines in the same section as continuation lines.
+  A comment cannot contain a blank line, since a blank `##` line ends its section.
+- The remaining `@key` lines are `@seeAlso`, `@availableSince`, `@deprecatedSince`, `@requirement`, and
+  `@recommendation`.
+
+The printer emits the description, then a blank `##` line, then one block of `@key` lines in a fixed
+order: `@comment` lines, then `@seeAlso`, `@availableSince`, `@deprecatedSince`, `@requirement`, and
+`@recommendation`.
+A blank line prints as a bare `##`, with no trailing space.
+A definition's description is carried on its body (a `description` annotation) rather than in its
+metadata, but it prints and parses as the description of the same block.
+A `@seeAlso` line's payload is one of `type <Name>`, `term <name>`,
 `primitive <name>`, `module <moduleName>`, `package <packageName>`, `term-expr <text>`, or
 `type-expr <text>`, naming the kind of thing referenced. Order among the `@key` lines themselves
 is not semantically significant, but the printer's fixed order keeps output deterministic.
@@ -728,8 +745,10 @@ primitive isAlpha (char: int32) : boolean
 A polymorphic primitive prints its `∀` header directly before the parameter list, e.g.
 `primitive ifElse ∀x.(p: boolean, t: lazy x, f: lazy x) : x`.
 
-Record and union fields (§3) carry only a plain description line (one `## ...` line, directly
-above the field) — the richer `@key` forms above (including `@param`/`@return`) are module- and
+Record and union fields (§3) carry only a description: one or more `##` lines directly above the
+field, joined with newlines, so a bare `##` line is a paragraph break, as in a definition's
+description.
+The richer `@key` forms above (including `@comment`, `@param`, and `@return`) are module- and
 definition-level only.
 
 ### 6.3 Import aliasing

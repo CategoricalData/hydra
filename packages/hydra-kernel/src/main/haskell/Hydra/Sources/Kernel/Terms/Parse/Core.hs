@@ -1617,18 +1617,21 @@ typeFieldsBlock =
         P.bind @@ plainWhitespace @@ (constant $ P.pure @@ var "kw"))
     plainWhitespace =
       P.map @@ ("_" ~> unit) @@ (P.many @@ (P.satisfy @@ ("c" ~> Chars.isSpace (var "c"))))
-    -- An optional '## text' line (plus its own trailing plain whitespace, so multiple consecutive
-    -- '##' lines -- not expected from this printer, but not disallowed either -- don't each need
-    -- their own separate skip): '#' '#' ' '? (not newline)* , consumed only up to end of line.
+    -- An optional block of '##' lines, each '#' '#' ' '? (not newline)* plus its own trailing plain
+    -- whitespace. The description is the lines joined with '\n', so a bare '##' line is a
+    -- paragraph break (#878): the exact inverse of 'fieldTypeExpr's one '##' line per description line.
     fieldDocComment =
-      P.optional @@ (
-        P.bind @@ (P.char @@ int32 35) @@ (constant $    -- '#'
+      P.map @@ ("lns" ~> Logic.ifElse (Lists.isEmpty (var "lns" :: TypedTerm [String]))
+          nothing
+          (just $ Strings.join (string "\n") (var "lns"))) @@
+        (P.many @@ (
           P.bind @@ (P.char @@ int32 35) @@ (constant $    -- '#'
-            P.bind @@ (P.optional @@ (P.char @@ int32 32)) @@ (constant $    -- optional ' '
-              P.bind @@ (P.map @@ ("cs" ~> Strings.fromList (var "cs")) @@
-                  (P.many @@ (P.satisfy @@ ("c" ~> Logic.not (Equality.equal (var "c") (int32 10)))))) @@ ("s" ~>
-                P.bind @@ plainWhitespace @@ (constant $
-                  P.pure @@ var "s"))))))
+            P.bind @@ (P.char @@ int32 35) @@ (constant $    -- '#'
+              P.bind @@ (P.optional @@ (P.char @@ int32 32)) @@ (constant $    -- optional ' '
+                P.bind @@ (P.map @@ ("cs" ~> Strings.fromList (var "cs")) @@
+                    (P.many @@ (P.satisfy @@ ("c" ~> Logic.not (Equality.equal (var "c") (int32 10)))))) @@ ("s" ~>
+                  P.bind @@ plainWhitespace @@ (constant $
+                    P.pure @@ var "s")))))))
     withDescription = "mdesc" ~> "t" ~> Optionals.match (var "mdesc") (var "t")
       ("d" ~> Core.typeAnnotated (Core.annotatedType (var "t")
         (Core.termMap (Maps.fromList (list [pair (Core.termVariable (Core.name $ string "description")) (Core.termLiteral $ Core.literalString (var "d"))])))))

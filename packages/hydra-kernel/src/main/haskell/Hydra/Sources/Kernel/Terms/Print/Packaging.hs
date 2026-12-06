@@ -117,17 +117,18 @@ moduleNameString = define "moduleNameString" $
 -- 'docCommentLines' cannot recognize as part of the comment block, breaking the round-trip.
 docCommentLinesOf :: TypedTermDefinition (String -> [String])
 docCommentLinesOf = define "docCommentLinesOf" $
-  doc "Split a (possibly multi-line) string into '## '-prefixed doc-comment lines, one per embedded newline" $
-  "s" ~> Lists.map ("ln" ~> Strings.concat2 (string "## ") (var "ln")) (Strings.splitOn (string "\n") (var "s"))
+  doc "Split a (possibly multi-line) string into '## '-prefixed doc-comment lines, one per embedded newline; an empty line prints as a bare '##'" $
+  "s" ~> Lists.map
+    ("ln" ~> Logic.ifElse (Strings.isEmpty $ var "ln") (string "##") (Strings.concat2 (string "## ") (var "ln")))
+    (Strings.splitOn (string "\n") (var "s"))
 
 -- | Show an EntityMetadata as a block of '##' doc-comment lines, per the §6.6 algorithm settled
 -- 2026-10-11 (draft-syntax-md-section6-modules.md). Printing is the easy direction of that
 -- algorithm -- no fixpoint/section-splitting is needed, since printing starts from the
 -- already-split description/comments/seeAlso/lifecycle/provisions fields and just needs to emit
--- them in a fixed, parseable order: description, then each comments entry (each its own
--- "section", i.e. separated by a blank '##' line from its neighbors so the parser's
--- double-newline-separator rule recovers them as distinct comments entries), then a blank-line-
--- separated block of '@key' lines (seeAlso*, lifecycle, provisions*, in that order -- order among
+-- them in a fixed, parseable order: the description (blank '##' lines as its paragraph breaks),
+-- then a blank-line-separated block of '@key' lines: each comment as a '@comment' line plus plain
+-- continuation lines (#878), then seeAlso*, lifecycle, provisions*, in that order -- order among
 -- @key lines themselves is not semantically significant per the parsing algorithm, but a FIXED
 -- print order keeps output deterministic/diffable).
 --
@@ -142,8 +143,16 @@ entityMetadataDoc = define "entityMetadataDoc" $
   "descLine" <~ Optionals.match (Packaging.entityMetadataDescription $ var "em")
     (list ([] :: [TypedTerm String]))
     ("d" ~> docCommentLinesOf @@ var "d") $
-  "commentBlocks" <~ Lists.concat (Lists.map
-    (asTerm docCommentLinesOf)
+  -- Each comment prints as a '@comment <first line>' key line, followed by its remaining lines as
+  -- plain continuation lines (#878), the inverse of the parser's 'commentsOfKeyLines'.
+  "commentLines" <~ Lists.concat (Lists.map
+    ("c" ~>
+      "cls" <~ Strings.splitOn (string "\n") (var "c") $
+      Lists.cons
+        (Strings.concat2 (string "## @comment ") (Optionals.withDefault (string "") (Lists.head (var "cls" :: TypedTerm [String]))))
+        (Lists.map
+          ("ln" ~> Logic.ifElse (Strings.isEmpty $ var "ln") (string "##") (Strings.concat2 (string "## ") (var "ln")))
+          (Lists.drop (int32 1) (var "cls" :: TypedTerm [String]))))
     (Packaging.entityMetadataComments $ var "em")) $
   "seeAlsoLines" <~ Lists.map
     ("ref" ~> Strings.concat $ list [string "## @seeAlso ", entityReferenceDoc @@ var "ref"])
@@ -166,10 +175,9 @@ entityMetadataDoc = define "entityMetadataDoc" $
         _ProvisionKind_recommendation>>: constant $ string "@recommendation"]] $
       Strings.concat $ list [string "## ", var "tag", string " ", var "localName", string ": ", Packaging.provisionStatement $ var "p"])
     (Packaging.entityMetadataProvisions $ var "em") $
-  "keyLines" <~ Lists.concat (list [var "seeAlsoLines", var "lifecycleLines", var "provisionLines"]) $
+  "keyLines" <~ Lists.concat (list [var "commentLines", var "seeAlsoLines", var "lifecycleLines", var "provisionLines"]) $
   "sections" <~ Lists.filter ("s" ~> Logic.not (Lists.isEmpty (var "s"))) (list [
     var "descLine",
-    var "commentBlocks",
     var "keyLines"]) $
   Strings.join (string "\n##\n") (Lists.map ("s" ~> Strings.join (string "\n") (var "s")) (var "sections"))
 
@@ -482,6 +490,28 @@ withDefinitionDoc = define "withDefinitionDoc" $
         (var "declStr")
         (Strings.concat $ list [var "docBlock", string "\n", var "declStr"]))
 
+-- | Prepend a definition's doc-comment block to its printed declaration, with the description
+-- peeled off its body (if any) as the block's description (#878): one block, printed in
+-- 'entityMetadataDoc's order, so the description comes before the comments and '@key' lines
+-- rather than after them. A body description and a metadata description, which a parsed module
+-- never has together, are joined as two paragraphs. Inlined at its use sites rather than defined,
+-- since new kernel definitions are authored in .hydra only.
+withDescribedDefinitionDoc :: TypedTerm (Maybe String -> Maybe EntityMetadata -> String -> String)
+withDescribedDefinitionDoc = "wddDesc" ~> "wddMeta" ~> "wddDecl" ~>
+  "wddMerged" <~ Optionals.match (var "wddDesc")
+    (var "wddMeta")
+    ("wddD" ~> just $ Optionals.match (var "wddMeta")
+      (Packaging.entityMetadata (just $ var "wddD") (list ([] :: [TypedTerm String])) (list ([] :: [TypedTerm EntityReference])) nothing (list ([] :: [TypedTerm Provision])))
+      ("wddEm" ~> Packaging.entityMetadata
+        (just $ Optionals.match (Packaging.entityMetadataDescription $ var "wddEm")
+          (var "wddD")
+          ("wddDesc2" ~> Strings.concat $ list [var "wddD", string "\n\n", var "wddDesc2"]))
+        (Packaging.entityMetadataComments $ var "wddEm")
+        (Packaging.entityMetadataSeeAlso $ var "wddEm")
+        (Packaging.entityMetadataLifecycle $ var "wddEm")
+        (Packaging.entityMetadataProvisions $ var "wddEm"))) $
+  withDefinitionDoc @@ var "wddMerged" @@ var "wddDecl"
+
 -- | Show a type definition: 'type Name = <type>', with its doc-comment block (if any) prepended.
 -- The import-alias map (#803) is threaded into the body printer so nominal references in the
 -- type are shortened via the module's own 'import ... as <alias>' lines.
@@ -510,7 +540,7 @@ typeDefinition = define "typeDefinition" $
   "withDescDoc" <~ Optionals.match (var "mdesc")
     (var "declStr")
     ("d" ~> Strings.concat $ list [Strings.join (string "\n") (docCommentLinesOf @@ var "d"), string "\n", var "declStr"]) $
-  withDefinitionDoc @@ (Packaging.typeDefinitionMetadata $ var "td") @@ var "withDescDoc"
+  withDescribedDefinitionDoc @@ var "mdesc" @@ (Packaging.typeDefinitionMetadata $ var "td") @@ var "declStr"
 
 -- | Show a term definition: 'term name [: <typeScheme>] = <term>', with its doc-comment block
 -- (if any) prepended. Signature is printed only when present -- conventionally omitted per #710
@@ -555,7 +585,7 @@ termDefinition = define "termDefinition" $
   "withDescDoc" <~ Optionals.match (var "mdesc")
     (var "declStr")
     ("d" ~> Strings.concat $ list [Strings.join (string "\n") (docCommentLinesOf @@ var "d"), string "\n", var "declStr"]) $
-  withDefinitionDoc @@ (Packaging.termDefinitionMetadata $ var "td") @@ var "withDescDoc"
+  withDescribedDefinitionDoc @@ var "mdesc" @@ (Packaging.termDefinitionMetadata $ var "td") @@ var "declStr"
 
 -- | Show a primitive definition: '[impure] [partial] primitive name : <typeScheme> [= <term>]',
 -- with its doc-comment block (if any) prepended. isPure/isTotal surface as prefix keywords

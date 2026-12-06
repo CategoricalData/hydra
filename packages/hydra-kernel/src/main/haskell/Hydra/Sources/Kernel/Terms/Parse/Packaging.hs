@@ -230,6 +230,29 @@ isDocKeyLine :: TypedTerm (String -> Bool)
 isDocKeyLine = "s" ~>
   Optionals.match (Strings.charAt (int32 0) (var "s")) (boolean False) ("c" ~> Equality.equal (var "c") (int32 64))    -- '@'
 
+-- | Collect the comments from a doc-comment block's key lines, the inverse of
+-- 'entityMetadataDoc's '@comment' lines (#878): each '@comment <text>' line opens a comment, and
+-- each following non-key line extends it with a '\n'-joined continuation line, until the next
+-- key line.
+commentsOfKeyLines :: TypedTerm ([String] -> [String])
+commentsOfKeyLines = "lns" ~>
+  "step" <~ ("acc" ~> "ln" ~>
+    "cmts" <~ Pairs.first (var "acc" :: TypedTerm ([String], Bool)) $
+    "inComment" <~ Pairs.second (var "acc" :: TypedTerm ([String], Bool)) $
+    "parts" <~ Strings.splitOn (string " ") (var "ln") $
+    Logic.ifElse (Equality.equal (Optionals.withDefault (string "") (Lists.head (var "parts" :: TypedTerm [String]))) (string "@comment"))
+      (pair (Lists.concat2 (var "cmts") (list [Strings.join (string " ") (Lists.drop (int32 1) (var "parts" :: TypedTerm [String]))])) true)
+      (Logic.ifElse (isDocKeyLine @@ var "ln")
+        (pair (var "cmts") false)
+        (Logic.ifElse (var "inComment")
+          (pair
+            (Lists.concat2
+              (Optionals.withDefault (list ([] :: [TypedTerm String])) (Lists.init (var "cmts" :: TypedTerm [String])))
+              (list [Strings.concat $ list [Optionals.withDefault (string "") (Lists.last (var "cmts" :: TypedTerm [String])), string "\n", var "ln"]]))
+            true)
+          (var "acc")))) $
+  Pairs.first (Lists.foldl (var "step") (pair (list ([] :: [TypedTerm String])) false) (var "lns"))
+
 -- | Parse a single '@seeAlso <ref>' key line's payload into an 'EntityReference', per
 -- 'entityReferenceDoc'/'ParseDocs.parseDocAnnotation' (the same tag vocabulary used by the
 -- existing doc-escape-annotation mechanism, #710 \167 6.6). Returns 'Nothing' if the line isn't
@@ -351,24 +374,38 @@ attachPrimitiveSignatureDocs = define "attachPrimitiveSignatureDocs" $
 -- | Build an 'EntityMetadata' from a doc-comment block's already-captured lines (per
 -- 'docCommentLines') and the enclosing module's name (needed only to qualify '@requirement'/
 -- '@recommendation' provision names, per 'parseProvisionLine'). The inverse of
--- 'entityMetadataDoc': splits the lines into sections (per 'docCommentSections'), classifying
--- each by its first line -- a section whose first line is a '@tag' key line (per
--- 'isDocKeyLine') contributes to seeAlso/lifecycle/provisions; any other section is treated as
--- the description if it is the FIRST such section encountered, or as a block of plain comments
--- (one entry per line, per 'entityMetadataDoc's own 'commentBlocks') if it is a later one --
--- matching 'entityMetadataDoc's fixed emission order [description, comments, keyLines], each
--- independently optional. Shared by 'docCommentBlock' (definition-level: lines captured and
+-- 'entityMetadataDoc' (#878): the description is every line before the first key section (a
+-- '@tag' line, per 'isDocKeyLine', that opens the block or follows a blank '##' line), joined
+-- with '\n' verbatim -- so a blank '##' line inside it is a paragraph break ('\n\n') -- with
+-- trailing blank lines dropped. The remaining lines split into sections (per
+-- 'docCommentSections'); key sections contribute comments ('@comment', per
+-- 'commentsOfKeyLines'), seeAlso, lifecycle, and provisions, and any prose section after the key
+-- block is appended to the description as one more paragraph. Shared by 'docCommentBlock' (definition-level: lines captured and
 -- turned into metadata in one step) and 'moduleParser' (module-level: lines must be captured
 -- BEFORE 'moduleHeader' parses the module name out of the text that follows, so this step is
 -- applied separately, once the name is known).
 docCommentLinesToMetadata :: TypedTerm (ModuleName -> [String] -> EntityMetadata)
 docCommentLinesToMetadata = "modName" ~> "lns" ~>
-  "sections" <~ (docCommentSections @@ var "lns") $
+  -- Pair each line with its predecessor ('' before the first), so a key section's opening line
+  -- is a key line whose predecessor is blank.
+  "isKeyStart" <~ ("p" ~> Logic.and (Strings.isEmpty (Pairs.first (var "p" :: TypedTerm (String, String)))) (isDocKeyLine @@ (Pairs.second $ var "p"))) $
+  "split" <~ Lists.span ("p" ~> Logic.not (var "isKeyStart" @@ var "p")) (Lists.zip (Lists.cons (string "") (var "lns")) (var "lns")) $
+  "descLines" <~ Lists.reverse (Lists.dropWhile (reify Strings.isEmpty)
+    (Lists.reverse (Lists.map (reify Pairs.second) (Pairs.first (var "split" :: TypedTerm ([(String, String)], [(String, String)])))))) $
+  "sections" <~ (docCommentSections @@ Lists.map (reify Pairs.second) (Pairs.second (var "split" :: TypedTerm ([(String, String)], [(String, String)])))) $
   "isKeySection" <~ ("sec" ~> Optionals.match (Lists.head (var "sec" :: TypedTerm [String])) false (isDocKeyLine)) $
   "keyLines" <~ Lists.concat (Lists.filter (var "isKeySection") (var "sections" :: TypedTerm [[String]])) $
-  "nonKeySections" <~ Lists.filter ("sec" ~> Logic.not (var "isKeySection" @@ var "sec")) (var "sections" :: TypedTerm [[String]]) $
-  "mdesc" <~ Optionals.map ("sec" ~> Strings.join (string "\n") (var "sec")) (Lists.head (var "nonKeySections" :: TypedTerm [[String]])) $
-  "comments" <~ Optionals.withDefault (list ([] :: [TypedTerm String])) (Lists.head (Lists.drop (int32 1) (var "nonKeySections" :: TypedTerm [[String]]))) $
+  "extraProse" <~ Lists.map ("sec" ~> Strings.join (string "\n") (var "sec"))
+    (Lists.filter ("sec" ~> Logic.not (var "isKeySection" @@ var "sec")) (var "sections" :: TypedTerm [[String]])) $
+  "paragraphs" <~ Lists.concat2
+    (Logic.ifElse (Lists.isEmpty (var "descLines" :: TypedTerm [String]))
+      (list ([] :: [TypedTerm String]))
+      (list [Strings.join (string "\n") (var "descLines")]))
+    (var "extraProse") $
+  "mdesc" <~ Logic.ifElse (Lists.isEmpty (var "paragraphs" :: TypedTerm [String]))
+    nothing
+    (just $ Strings.join (string "\n\n") (var "paragraphs")) $
+  "comments" <~ (commentsOfKeyLines @@ var "keyLines") $
   "seeAlso" <~ Optionals.givens (Lists.map (asTerm parseSeeAlsoLine) (var "keyLines" :: TypedTerm [String])) $
   "avail" <~ Optionals.givens (Lists.map (parseVersionLine @@ string "@availableSince") (var "keyLines" :: TypedTerm [String])) $
   "depr" <~ Optionals.givens (Lists.map (parseVersionLine @@ string "@deprecatedSince") (var "keyLines" :: TypedTerm [String])) $

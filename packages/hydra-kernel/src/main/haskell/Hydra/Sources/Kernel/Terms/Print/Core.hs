@@ -474,7 +474,7 @@ fieldType = define "fieldType" $
 -- rather than inline with a trailing '@{description=...}' suffix.
 fieldTypeExpr :: TypedTermDefinition (M.Map ModuleName String -> FieldType -> Expr)
 fieldTypeExpr = define "fieldTypeExpr" $
-  doc "Print a field type as a block-layout expression, with its description (if any) as a preceding '##' comment line" $
+  doc "Print a field type as a block-layout expression, with its description (if any) as preceding '##' comment lines, one per line of the description" $
   "aliases" ~> "ft" ~>
   "ftyp" <~ Core.fieldTypeType (var "ft") $
   "peeled" <~ peelDescriptionAnnotation @@ var "ftyp" $
@@ -486,7 +486,14 @@ fieldTypeExpr = define "fieldTypeExpr" $
     typeAliased @@ var "aliases" @@ (Pairs.second $ var "peeled")]) $
   Serialization.cst @@ Optionals.match (var "mdesc")
     (var "declLine")
-    ("d" ~> Strings.concat $ list [string "## ", var "d", string "\n", var "declLine"])
+    -- One '##' line per description line, with an empty line as a bare '##' (#878), matching
+    -- Print/Packaging's 'docCommentLinesOf' and the parser's 'fieldDocComment'.
+    ("d" ~> Strings.concat $ list [
+      Strings.join (string "\n") (Lists.map
+        ("ln" ~> Logic.ifElse (Strings.isEmpty $ var "ln") (string "##") (Strings.concat2 (string "## ") (var "ln")))
+        (Strings.splitOn (string "\n") (var "d"))),
+      string "\n",
+      var "declLine"])
 
 fields :: TypedTermDefinition (M.Map ModuleName String -> [Field] -> String)
 fields = define "fields" $

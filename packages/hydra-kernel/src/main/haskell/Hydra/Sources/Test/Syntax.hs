@@ -509,6 +509,27 @@ moduleWithDescription nsStr d = Packaging.module_
   (Phantoms.list ([] :: [TypedTerm ModuleDependency]))
   (Phantoms.list [Packaging.definitionTerm (termDefOf "x" (varT "y"))])
 
+-- | Build a minimal single-definition module with the given module-level description and comments,
+-- for round-tripping '@comment' lines (#878).
+moduleWithDescriptionAndComments :: String -> String -> [String] -> TypedTerm Module
+moduleWithDescriptionAndComments nsStr d cs = Packaging.module_
+  (nsLit nsStr)
+  (Phantoms.just (Packaging.entityMetadata
+    (Phantoms.just $ Phantoms.string d)
+    (Phantoms.list (Phantoms.string <$> cs)) (Phantoms.list ([] :: [TypedTerm EntityReference])) Phantoms.nothing
+    (Phantoms.list ([] :: [TypedTerm Provision]))))
+  (Phantoms.list ([] :: [TypedTerm ModuleDependency]))
+  (Phantoms.list [Packaging.definitionTerm (termDefOf "x" (varT "y"))])
+
+-- | Build a minimal, no-module-metadata module whose sole type definition is a record with one
+-- described field, for round-tripping multi-line field docs (#878).
+moduleWithFieldDescription :: String -> String -> TypedTerm Module
+moduleWithFieldDescription nsStr d = Packaging.module_
+  (nsLit nsStr) Phantoms.nothing
+  (Phantoms.list ([] :: [TypedTerm ModuleDependency]))
+  (Phantoms.list [Packaging.definitionType (typeDefOf "Pet"
+    (Core.typeRecord (Phantoms.list [Core.fieldType (nm "name") (withTypeDescriptionAnn d T.string)])))])
+
 -- | Build a minimal, no-module-metadata module whose sole term definition carries the given
 -- multi-line description (hoisted to leading '##' lines by 'termDefinition'), for round-tripping
 -- the whole module (#711).
@@ -589,7 +610,7 @@ moduleRoundtripTest testName m = universalCase testName actual expected
 -- a regression that only breaks the parser (not the printer) is caught too.
 multiLineDocCommentGroup :: TypedTermDefinition TestGroup
 multiLineDocCommentGroup = define "multiLineDocCommentGroup" $
-  doc "Print/parse/round-trip cases for multi-line '##' doc-comment descriptions (#711)" $
+  doc "Print/parse/round-trip cases for multi-line and multi-paragraph '##' doc comments (#711/#878)" $
   Testing.testGroup (string "multi-line doc comments") nothing (list ([] :: [TypedTerm TestGroup])) (list [
     termDefinitionPrintTest "multi-line term description hoists to one '##' line per source line"
       (termDefOf "unifyTypeConstraints" (withDescriptionAnn "Robinson's algorithm.\nSee the reference." (varT "impl")))
@@ -610,7 +631,65 @@ multiLineDocCommentGroup = define "multiLineDocCommentGroup" $
       "## Utilities for X.\n## See the reference.\nmodule test.multiline\n\nterm x = y",
 
     moduleRoundtripTest "multi-line module description round-trips (whole module)"
-      (moduleWithDescription "test.multiline.module" "Utilities for X.\nSee the reference.")])
+      (moduleWithDescription "test.multiline.module" "Utilities for X.\nSee the reference."),
+
+    -- #878: a blank line in a description prints as a bare '##' and parses back as a paragraph break
+    typeDefinitionPrintTest "multi-paragraph type description prints a bare '##' between paragraphs (#878)"
+      (typeDefOf "Config" (withTypeDescriptionAnn "First paragraph.\n\nSecond paragraph." T.string))
+      "## First paragraph.\n##\n## Second paragraph.\ntype Config = string",
+
+    moduleRoundtripTest "multi-paragraph type description round-trips (#878)"
+      (moduleWithTypeDescription "test.paragraphs.type" "First paragraph.\n\nSecond paragraph.\nStill second."),
+
+    moduleRoundtripTest "multi-paragraph term description round-trips (#878)"
+      (moduleWithTermDescription "test.paragraphs.term" "First paragraph.\n\nSecond paragraph."),
+
+    moduleRoundtripTest "module description and multi-line comments round-trip (#878)"
+      (moduleWithDescriptionAndComments "test.paragraphs.module" "First paragraph.\n\nSecond paragraph."
+        ["A one-line comment.", "A comment,\nover two lines."]),
+
+    moduleRoundtripTest "multi-paragraph field description round-trips (#878)"
+      (moduleWithFieldDescription "test.paragraphs.field" "Name, line one\n\nName, line two"),
+
+    universalCase "a hand-written multi-line field doc parses (#878)"
+      (textRoundtripText (L.intercalate "\n" [
+        "module test.fielddoc",
+        "",
+        "type Pet = record{",
+        "",
+        "  ## Name, line one",
+        "  ## Name, line two",
+        "  name: string}"]))
+      (Phantoms.string (L.intercalate "\n" [
+        "module test.fielddoc",
+        "",
+        "type Pet = record{",
+        "",
+        "  ## Name, line one",
+        "  ## Name, line two",
+        "  name: string}"])),
+
+    universalCase "a hand-written multi-paragraph type doc keeps its paragraph order (#878)"
+      (textRoundtripText (L.intercalate "\n" [
+        "module test.typedoc",
+        "",
+        "## A pet, first paragraph.",
+        "##",
+        "## A pet, second paragraph.",
+        "type Pet = record{",
+        "",
+        "  ## Name",
+        "  name: string}"]))
+      (Phantoms.string (L.intercalate "\n" [
+        "module test.typedoc",
+        "",
+        "## A pet, first paragraph.",
+        "##",
+        "## A pet, second paragraph.",
+        "type Pet = record{",
+        "",
+        "  ## Name",
+        "  name: string}"]))])
 
 -- | Fixture: 'λa.λb.λc.a' -- three directly-nested Term.lambda constructors, no domain types.
 lambdaTripleNestedTerm :: TypedTerm Term
