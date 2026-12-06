@@ -1913,14 +1913,50 @@
                                                     "body": {
                                                       "application": {
                                                         "function": {"variable": "hydra.core.lib.strings.concat"},
-                                                        "argument": {"list": [{"literal": {"string": "## "}}, {"variable": "d"}, {"literal": {"string": "\n"}}, {"variable": "declLine"}]}}}}}}}}}}}}}}}}}}}}}}},
+                                                        "argument": {
+                                                          "list": [
+                                                            {
+                                                              "application": {
+                                                                "function": {"application": {"function": {"variable": "hydra.core.lib.strings.join"}, "argument": {"literal": {"string": "\n"}}}},
+                                                                "argument": {
+                                                                  "application": {
+                                                                    "function": {
+                                                                      "application": {
+                                                                        "function": {
+                                                                          "typeApplication": {
+                                                                            "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.map"}, "type": {"literal": "string"}}},
+                                                                            "type": {"literal": "string"}}},
+                                                                        "argument": {
+                                                                          "lambda": {
+                                                                            "parameter": "ln",
+                                                                            "domain": {"literal": "string"},
+                                                                            "body": {
+                                                                              "application": {
+                                                                                "function": {
+                                                                                  "application": {
+                                                                                    "function": {
+                                                                                      "application": {
+                                                                                        "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"literal": "string"}}},
+                                                                                        "argument": {"application": {"function": {"variable": "hydra.core.lib.strings.isEmpty"}, "argument": {"variable": "ln"}}}}},
+                                                                                    "argument": {"literal": {"string": "##"}}}},
+                                                                                "argument": {
+                                                                                  "application": {
+                                                                                    "function": {
+                                                                                      "application": {"function": {"variable": "hydra.core.lib.strings.concat2"}, "argument": {"literal": {"string": "## "}}}},
+                                                                                    "argument": {"variable": "ln"}}}}}}}}},
+                                                                    "argument": {
+                                                                      "application": {
+                                                                        "function": {"application": {"function": {"variable": "hydra.core.lib.strings.splitOn"}, "argument": {"literal": {"string": "\n"}}}},
+                                                                        "argument": {"variable": "d"}}}}}}},
+                                                            {"literal": {"string": "\n"}},
+                                                            {"variable": "declLine"}]}}}}}}}}}}}}}}}}}}}}}}},
             "annotation": {
               "map": [
                 {
                   "key": {"variable": "description"},
                   "value": {
                     "literal": {
-                      "string": "Print a field type as a block-layout expression, with its description (if any) as a preceding '##' comment line"}}}]}}}}},
+                      "string": "Print a field type as a block-layout expression, with its description (if any) as preceding '##' comment lines, one per line of the description"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.print.model.fields",
