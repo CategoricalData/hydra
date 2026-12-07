@@ -176,14 +176,24 @@ encodeFieldType = define "encodeFieldType" $
     "fname">: Core.fieldTypeName (var "ft"),
     "ftype">: Core.fieldTypeType (var "ft"),
     "iri">: propertyIri @@ var "rname" @@ var "fname",
+    -- #879: a union variant (encoded with no order) is detected by the presence of its property, so
+    -- its branch requires the property (minCount 1) even for an optional or set payload, whose
+    -- cardinality would otherwise allow zero values and make every sh:xone branch match
+    "isVariant">: Optionals.isNone (var "order"),
     "forType">: lambda "mn" $ lambda "mx" $ lambda "t" $
       match _Type (Strip.deannotateType @@ var "t") (Just (var "forTypeDefault" @@ var "mn" @@ var "mx" @@ var "t")) [
-        _Type_optional>>: lambda "ot" $ var "forType" @@ (just (bigint 0)) @@ var "mx" @@ var "ot",
+        _Type_optional>>: lambda "ot" $
+          Logic.ifElse (var "isVariant")
+            (var "forTypeDefault" @@ (just (bigint 1)) @@ var "mx" @@ (inject _Type _Type_unit unit))
+            (var "forType" @@ (just (bigint 0)) @@ var "mx" @@ var "ot"),
         -- #751: a bare set<X> allows the empty set, so its minCount is 0 — not the field's
         -- inherited minCount (1 for a non-optional field). Force minCount 0 here, exactly as the
         -- optional arm above does; maxCount stays unbounded (nothing). optional<set<X>> remains
         -- correct either way (the outer optional already sets minCount 0, and this passes 0 again).
-        _Type_set>>: lambda "st" $ var "forType" @@ (just (bigint 0)) @@ nothing @@ var "st"],
+        _Type_set>>: lambda "st" $
+          Logic.ifElse (var "isVariant")
+            (var "forTypeDefault" @@ (just (bigint 1)) @@ nothing @@ (inject _Type _Type_unit unit))
+            (var "forType" @@ (just (bigint 0)) @@ nothing @@ var "st")],
     -- Default case: build property shape
     "forTypeDefault">: lambda "mn" $ lambda "mx" $ lambda "t" $
       Eithers.map
@@ -362,9 +372,17 @@ encodeTerm = define "encodeTerm" $
               encodeTerm @@ var "node3" @@ var "t" @@ var "cx3" @@ var "g")
             @@ var "cx"
             @@ (Sets.toList (var "terms" :: TypedTerm (S.Set Term)))),
+      -- #879: the variant's property must always be present, so a none or empty-set payload is
+      -- encoded as a unit marker node (like a unit variant) instead of emitting no triple
       _Term_inject>>: lambda "inj" $ lets [
         "rname">: Core.injectionTypeName (var "inj"),
-        "field">: Core.injectionField (var "inj")] $
+        "field0">: Core.injectionField (var "inj"),
+        "absent">: match _Term (Strip.deannotateTerm @@ (Core.fieldTerm (var "field0"))) (Just false) [
+          _Term_optional>>: lambda "m" $ Optionals.isNone (var "m" :: TypedTerm (Maybe Term)),
+          _Term_set>>: lambda "st" $ Sets.isEmpty (var "st" :: TypedTerm (S.Set Term))],
+        "field">: Logic.ifElse (var "absent")
+          (Core.field (Core.fieldName (var "field0")) Core.termUnit)
+          (var "field0")] $
         Eithers.map
           ("__r" ~> pair
             (list [withType @@ var "rname" @@ record Rdf._Description [
@@ -413,7 +431,20 @@ encodeType = define "encodeType" $
               (Sets.fromList (Lists.map
                 ("__p" ~> inject Shacl._Reference Shacl._Reference_anonymous (node @@ list [
                   inject Shacl._CommonConstraint Shacl._CommonConstraint_property
-                    (Sets.fromList (list [inject Shacl._Reference Shacl._Reference_definition (var "__p")]) :: TypedTerm (S.Set (Shacl.Reference Shacl.PropertyShape)))]))
+                    -- A presence-only guard beside the full property shape: a validator that skips a recursive
+                    -- shape (pyshacl treats it as conforming) would otherwise let the branch match every node
+                    (Sets.fromList (list [
+                      inject Shacl._Reference Shacl._Reference_definition (var "__p"),
+                      inject Shacl._Reference Shacl._Reference_anonymous (record Shacl._PropertyShape [
+                        Shacl._PropertyShape_common>>: common @@ (list ([] :: [TypedTerm Shacl.CommonConstraint])),
+                        Shacl._PropertyShape_constraints>>:
+                          (Sets.fromList (list [inject Shacl._PropertyShapeConstraint Shacl._PropertyShapeConstraint_minCount (bigint 1)]) :: TypedTerm (S.Set Shacl.PropertyShapeConstraint)),
+                        Shacl._PropertyShape_defaultValue>>: nothing,
+                        Shacl._PropertyShape_description>>: wrap Rdf._LangStrings (Maps.empty :: TypedTerm (M.Map (Maybe Rdf.LanguageTag) String)),
+                        Shacl._PropertyShape_name>>: wrap Rdf._LangStrings (Maps.empty :: TypedTerm (M.Map (Maybe Rdf.LanguageTag) String)),
+                        Shacl._PropertyShape_order>>: nothing,
+                        Shacl._PropertyShape_path>>: project Shacl._PropertyShape Shacl._PropertyShape_path @@
+                          (project Shacl._Definition Shacl._Definition_target @@ var "__p")])]) :: TypedTerm (S.Set (Shacl.Reference Shacl.PropertyShape)))]))
                 (var "__props")) :: TypedTerm (S.Set (Shacl.Reference Shacl.Shape)))])
           (Eithers.mapList
             ("__ft" ~> encodeFieldType @@ var "tname" @@ nothing @@ var "__ft" @@ var "cx")

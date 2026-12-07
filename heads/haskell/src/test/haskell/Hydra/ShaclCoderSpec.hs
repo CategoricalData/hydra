@@ -124,6 +124,39 @@ spec = do
           -- and it must not carry minCount 1 (the bug's symptom)
           minCounts `H.shouldSatisfy` notElem 1
 
+ -- #879: a union variant is detected by the presence of its property, so its sh:xone branch must require
+ -- the property (minCount 1) whatever the payload type, while a record field keeps optional/set cardinality.
+ H.describe "Shacl.Coder union variants with optional or set payloads (#879)" $ do
+
+    let minCountsOf order ty =
+          case mapError $ ShaclCoder.encodeFieldType (Name "test.U") order (FieldType (Name "v") ty) () of
+            Left e -> error ("encodeFieldType failed: " ++ e)
+            Right def -> [n | ShaclModel.PropertyShapeConstraintMinCount n
+                                <- S.toList $ ShaclModel.propertyShapeConstraints $ ShaclModel.definitionTarget def]
+        str = TypeLiteral LiteralTypeString
+
+    H.it "requires an optional-typed variant's property (minCount 1)" $
+      minCountsOf Nothing (TypeOptional str) `H.shouldBe` [1]
+
+    H.it "requires a set-typed variant's property (minCount 1)" $
+      minCountsOf Nothing (TypeSet str) `H.shouldBe` [1]
+
+    H.it "keeps minCount 0 for an optional-typed record field" $
+      minCountsOf (Just 0) (TypeOptional str) `H.shouldBe` [0]
+
+    let variantTriples term =
+          case mapError $ ShaclCoder.encodeTerm testSubject
+                 (TermInject (Injection (Name "test.U") (Field (Name "v") term))) 0 testGraph of
+            Left e -> error ("encodeTerm failed: " ++ e)
+            Right (descs, _) -> S.size $ Rdf.unGraph $ Rdf.descriptionGraph $ head descs
+
+    -- rdf:type for the union, the variant's property triple, and rdf:type for the marker node
+    H.it "emits the variant property for a none payload" $
+      variantTriples (TermOptional Nothing) `H.shouldBe` 3
+
+    H.it "emits the variant property for an empty-set payload" $
+      variantTriples (TermSet S.empty) `H.shouldBe` 3
+
  -- Regression test for #751 Bug 1: the serializer dropped anonymous shape references (default `[]`),
  -- and the union encoding consists solely of `sh:xone` over anonymous inline node shapes, so union
  -- shapes enforced nothing. Anonymous references now get deterministic blank nodes, and sh:xone (like
