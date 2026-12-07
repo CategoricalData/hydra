@@ -187,7 +187,7 @@ endToEndGroup = subgroup "end-to-end (graphToTermGraph -> encodeTermGraph)" [
       (Literals.printInt32 $ int32 2),
     universalCase "reference edge label is qualified by the out-label and carries no index"
       (Strings.join (string ",") $ edgeLabels referenceGraph)
-      (string "list<int32>.listElement"),
+      (string "list int32.listElement"),
     universalCase "nested list: three vertices (indexed steps are not folded)"
       (Literals.printInt32 $ vertexCount nestedListGraph)
       (Literals.printInt32 $ int32 3),

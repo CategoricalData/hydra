@@ -69,6 +69,7 @@ module_ = Module {
             moduleMetadata = Bootstrap.descriptionMetadata (Just "String representations of hydra.core.model types")}
   where
    definitions = [
+     toDefinition annotationExpr,
      toDefinition binding,
      toDefinition bindingAliased,
      toDefinition bindingExprAliased,
@@ -80,6 +81,7 @@ module_ = Module {
      toDefinition casesHasCommentedField,
      toDefinition commentLinesOf,
      toDefinition either_,
+     toDefinition eliminationPath,
      toDefinition escapeBacktickChar,
      toDefinition escapeStringChar,
      toDefinition field,
@@ -114,6 +116,7 @@ module_ = Module {
      toDefinition literal,
      toDefinition literalType,
      toDefinition (map_ :: TypedTermDefinition ((Int -> String) -> (v -> String) -> M.Map Int v -> String)),
+     toDefinition mapTermExpr,
      toDefinition optional_,
      toDefinition pair_,
      toDefinition peelCommentForExpr,
@@ -147,7 +150,8 @@ module_ = Module {
      toDefinition typeAliased,
      toDefinition typeAtPrec,
      toDefinition typeScheme,
-     toDefinition typeSchemeAliased]
+     toDefinition typeSchemeAliased,
+     toDefinition whereClause]
 
 define :: String -> TypedTerm a -> TypedTermDefinition a
 define = definitionInModule module_
@@ -164,6 +168,13 @@ define = definitionInModule module_
 -- construct (brackets or keywords) is 3 and is never parenthesized. A construct is wrapped in
 -- parentheses exactly when its own precedence is looser than the minimum precedence required by
 -- the position it is printed in (the "context").
+-- | The context of a keyword constructor's argument ('list T', 'given x'; #857 R5, R8), one level tighter than
+-- postfix so that an annotated argument is parenthesized: the parser attaches a '@{...}' that follows a
+-- parenthesized keyword argument to the whole application, so 'wrap (list X)@{a = 1:int32}' would reparse as an
+-- annotated 'wrap'.
+precKeywordArg :: Int
+precKeywordArg = 4
+
 precPostfix, precApp, precArrow, precMin :: Int
 precPostfix = 3
 precApp = 2
@@ -200,6 +211,26 @@ parenthesizeIfNeededExpr ownPrec ctx e = Logic.ifElse (Ordering.lt (int32 ownPre
 -- so their output is byte-for-byte what it was before #803.
 noAliases :: TypedTerm (M.Map ModuleName String)
 noAliases = Maps.empty
+
+annotationExpr :: TypedTermDefinition (Int -> M.Map ModuleName String -> Term -> Expr)
+annotationExpr = define "annotationExpr" $
+  doc "Print an annotation payload (after '@'): a nonempty map prints headless as '{k = v, ...}', anything else as a term (#857 R7)" $
+  "budget" ~> "aliases" ~> "ann" ~>
+  "asTerm" <~ termExprAtPrecBudget @@ var "budget" @@ var "aliases" @@ int32 precPostfix @@ var "ann" $
+  match _Term (var "ann") (Just $ var "asTerm") [
+    -- The parser reads 'T@{a}@{b}' as T annotated with the payload '{a}@{b}', so an annotated payload prints both
+    -- of its sides as payloads, keeping each map headless.
+    _Term_annotated>>: "pat" ~>
+      Serialization.ifx @@ (Ast.op
+        (Serialization.sym @@ string "@")
+        (Ast.padding Ast.wsNone Ast.wsNone)
+        (Ast.precedence $ int32 0)
+        Ast.associativityNone)
+        @@ (annotationExpr @@ var "budget" @@ var "aliases" @@ (Core.annotatedTermBody $ var "pat"))
+        @@ (annotationExpr @@ var "budget" @@ var "aliases" @@ (Core.annotatedTermAnnotation $ var "pat")),
+    _Term_map>>: "m" ~> Logic.ifElse (Maps.isEmpty (var "m" :: TypedTerm (M.Map Term Term)))
+      (var "asTerm")
+      (mapTermExpr @@ var "budget" @@ var "aliases" @@ false @@ var "m")]
 
 binding :: TypedTermDefinition (Binding -> String)
 binding = define "binding" $
@@ -1288,6 +1319,30 @@ map_ = define "map" $
     Strings.join (string ", ") (var "pairStrs"),
     string "}"]
 
+-- | A map term's entries, ordered by key, in braces: 'map{k = v, ...}' when headed (a map term; #857 R7), or bare
+-- '{k = v, ...}' when not (a nonempty annotation payload, 'x@{k = v}'). An empty map prints as 'map{}' either way:
+-- bare '{}' is the empty set, so a headless empty map would reparse as a set (#711/#842; the one real instance was
+-- the empty-map annotation payload 'mapTermEmpty' in Test/Checking/Advanced.hs).
+mapTermExpr :: TypedTermDefinition (Int -> M.Map ModuleName String -> Bool -> M.Map Term Term -> Expr)
+mapTermExpr = define "mapTermExpr" $
+  doc "Print a map term's entries in braces, with a 'map' head if requested; the empty map is always 'map{}'" $
+  "budget" ~> "aliases" ~> "headed" ~> "m" ~>
+  Logic.ifElse (Maps.isEmpty (var "m" :: TypedTerm (M.Map Term Term)))
+    (Serialization.cst @@ string "map{}")
+    ("entryExpr" <~ ("p" ~> Serialization.ifx @@ (Ast.op
+        (Serialization.sym @@ string "=")
+        (Ast.padding Ast.wsSpace Ast.wsSpace)
+        (Ast.precedence $ int32 0)
+        Ast.associativityNone) @@
+        (termExprAliased @@ var "aliases" @@ (Pairs.first $ var "p")) @@
+        (termExprAliased @@ var "aliases" @@ (Pairs.second $ var "p"))) $
+    "entryExprs" <~ Lists.map (var "entryExpr") (Lists.sortBy (reify Pairs.first) (Maps.toList (var "m" :: TypedTerm (M.Map Term Term)))) $
+    "headWidth" <~ Logic.ifElse (var "headed") (int32 3) (int32 0) $
+    "braces" <~ Serialization.chooseLayout @@ (Math.sub (var "budget") (var "headWidth"))
+      @@ (Serialization.curlyBracesList @@ nothing @@ Serialization.inlineStyle @@ var "entryExprs")
+      @@ (Serialization.curlyBracesList @@ nothing @@ Serialization.halfBlockStyle @@ var "entryExprs") $
+    Logic.ifElse (var "headed") (Serialization.prefix @@ string "map" @@ var "braces") (var "braces"))
+
 optional_ :: TypedTermDefinition ((a -> String) -> Maybe a -> String)
 optional_ = define "optional" $
   doc "Print an optional value using a given function to print the element" $
@@ -1305,6 +1360,26 @@ pair_ = define "pair" $
     var "showB" @@ (Pairs.second $ var "p"),
     string ")"]
 
+-- | The one place that spells projection and unwrap (#857 R13, card 157): 'Name/field' and 'Name/' when the
+-- printed type name is unescaped and its local part is capitalized (what the parser requires to read '/' as a path
+-- rather than division), and the bracket forms 'Name[field]' / 'Name[]' (#809) otherwise, or when a projected field
+-- name is not bare. Should a later release respell the path, only this definition changes.
+eliminationPath :: TypedTermDefinition (String -> Maybe (String, Bool) -> String)
+eliminationPath = define "eliminationPath" $
+  doc "Print a projection ('Name/field') or unwrap ('Name/') from a printed type name and an optional printed field name with its bareness, falling back to 'Name[field]' / 'Name[]' (#857)" $
+  "tname" ~> "mfield" ~>
+  "localName" <~ Optionals.withDefault (string "") (Lists.last (Strings.splitOn (string ".") (var "tname"))) $
+  "capitalized" <~ Optionals.match (Lists.head (Strings.toList (var "localName"))) false ("c" ~> Chars.isUpper (var "c")) $
+  "escaped" <~ Lists.member (int32 96) (Strings.toList (var "tname")) $    -- '`'
+  "pathOk" <~ Logic.and (var "capitalized") (Logic.not (var "escaped")) $
+  Optionals.match (var "mfield")
+    (Logic.ifElse (var "pathOk")
+      (Strings.concat2 (var "tname") (string "/"))
+      (Strings.concat2 (var "tname") (string "[]")))
+    ("f" ~> Logic.ifElse (Logic.and (var "pathOk") (Pairs.second (var "f")))
+      (Strings.concat $ list [var "tname", string "/", Pairs.first (var "f")])
+      (Strings.concat $ list [var "tname", string "[", Pairs.first (var "f"), string "]"]))
+
 -- The projection's type name is a nominal reference and is shortened via the alias map; the field
 -- name is projected within that type and is an unqualified local identifier, so 'printNameAliased'
 -- leaves it unchanged (a single-segment name never matches a module alias). Aliasing both keeps
@@ -1314,15 +1389,11 @@ projection = define "projection" $
   doc "Print a projection as a string, shortening the type name via the given import-alias map (#803)" $
   "aliases" ~> "proj" ~>
   "tname" <~ printNameAliased @@ var "aliases" @@ (Core.projectionTypeName $ var "proj") $
-  "fname" <~ Logic.ifElse (isBareSegment @@ (Core.unName $ Core.projectionFieldName $ var "proj"))
+  "bareField" <~ isBareSegment @@ (Core.unName $ Core.projectionFieldName $ var "proj") $
+  "fname" <~ Logic.ifElse (var "bareField")
     (Core.unName $ Core.projectionFieldName $ var "proj")    -- #857 R1: a field name is never escaped
     (printNameAliased @@ var "aliases" @@ (Core.projectionFieldName $ var "proj")) $
-  -- #809: projection elimination sugar 'Name[field]'. Reparses directly to Term.project.
-  Strings.concat $ list [
-    var "tname",
-    string "[",
-    var "fname",
-    string "]"]
+  eliminationPath @@ var "tname" @@ just (pair (var "fname") (var "bareField"))
 
 set_ :: forall a. Ord a => TypedTermDefinition ((a -> String) -> S.Set a -> String)
 set_ = define "set" $
@@ -1413,6 +1484,12 @@ termExprAtPrecBudget = define "termExprAtPrecBudget" $
     match _Term (var "lhs")
       (Just $ Lists.cons (var "lhs") (Lists.cons (var "rhs") (var "prev"))) [
       _Term_application>>: "app2" ~> var "gatherTerms" @@ (Lists.cons (var "rhs") (var "prev")) @@ var "app2"]) $
+  -- A keyword applied to one argument by juxtaposition, like a function: 'left x', 'given (f x)' (#857 R5).
+  "keywordApplication" <~ ("kw" ~> "arg" ~>
+    parenthesizeIfNeededExpr precApp (var "ctx") $
+      Serialization.prefix @@ Strings.concat2 (var "kw") (string " ") @@
+        (termExprAtPrecBudget @@ (Math.sub (var "budget") (Math.add (Strings.length $ var "kw") (int32 1)))
+          @@ var "aliases" @@ int32 precKeywordArg @@ var "arg")) $
   match _Term (var "t") Nothing [
     _Term_annotated>>: "at" ~>
       "body" <~ Core.annotatedTermBody (var "at") $
@@ -1420,7 +1497,7 @@ termExprAtPrecBudget = define "termExprAtPrecBudget" $
       Optionals.match (var "peeled")
         -- No 'comment' key on this annotation layer: the ordinary '@{...}' suffix form (#711).
         ("bodyExpr" <~ termExprAtPrecBudget @@ var "budget" @@ var "aliases" @@ int32 precPostfix @@ var "body" $
-         "annExpr" <~ termExprAtPrecBudget @@ var "budget" @@ var "aliases" @@ int32 precPostfix @@ (Core.annotatedTermAnnotation $ var "at") $
+         "annExpr" <~ annotationExpr @@ var "budget" @@ var "aliases" @@ (Core.annotatedTermAnnotation $ var "at") $
          parenthesizeIfNeededExpr precPostfix (var "ctx") $
            Serialization.ifx @@ (Ast.op
              (Serialization.sym @@ string "@")
@@ -1487,9 +1564,10 @@ termExprAtPrecBudget = define "termExprAtPrecBudget" $
                   (Ast.precedence $ int32 0)
                   Ast.associativityNone) @@ var "headExpr" @@ (Serialization.newlineSep @@ var "argExprs"))),
     _Term_cases>>: "cs" ~> caseStatementExprAliased @@ var "budget" @@ var "aliases" @@ var "cs",
+    -- #857 R5: 'left x', 'right x' and 'given x' are keyword applications, with the argument at postfix precedence.
     _Term_either>>: "e" ~> Eithers.either
-      ("l" ~> Serialization.suffix @@ string ")" @@ (Serialization.prefix @@ string "left(" @@ (termExprAtPrecBudget @@ (Math.sub (var "budget") (int32 5)) @@ var "aliases" @@ int32 precMin @@ var "l")))
-      ("r" ~> Serialization.suffix @@ string ")" @@ (Serialization.prefix @@ string "right(" @@ (termExprAtPrecBudget @@ (Math.sub (var "budget") (int32 6)) @@ var "aliases" @@ int32 precMin @@ var "r")))
+      ("l" ~> var "keywordApplication" @@ string "left" @@ var "l")
+      ("r" ~> var "keywordApplication" @@ string "right" @@ var "r")
       (var "e"),
     _Term_lambda>>: "l" ~>
       parenthesizeIfNeededExpr precMin (var "ctx") $ lambdaExprAliased @@ var "budget" @@ var "aliases" @@ var "l",
@@ -1498,29 +1576,9 @@ termExprAtPrecBudget = define "termExprAtPrecBudget" $
     _Term_list>>: "els" ~>
       Serialization.bracketListAdaptive @@ Lists.map (termExprAliased @@ var "aliases") (var "els"),
     _Term_literal>>: "lit" ~> Serialization.cst @@ (literal @@ var "lit"),
-    _Term_map>>: "m" ~>
-      -- An empty map prints as '{=}', NOT '{}' -- '{}' is reserved for the empty SET
-      -- (syntax.md #3/'braceContent's own grammar), so an empty map printed as '{}' would
-      -- round-trip back as a TermSet, not a TermMap (#711/#842's map/set literal bug: this
-      -- exact case -- a top-level empty-map annotation payload, 'mapTermEmpty' in
-      -- Test/Checking/Advanced.hs -- was the one real instance of it in the whole kernel test
-      -- corpus, surfaced only by the '.hydra' parse path, since a hand-built in-memory term
-      -- never round-trips through text).
-      Logic.ifElse (Maps.isEmpty (var "m" :: TypedTerm (M.Map Term Term)))
-        (Serialization.cst @@ string "{=}")
-        ("entryExpr" <~ ("p" ~> Serialization.ifx @@ (Ast.op
-            (Serialization.sym @@ string "=")
-            (Ast.padding Ast.wsSpace Ast.wsSpace)
-            (Ast.precedence $ int32 0)
-            Ast.associativityNone) @@
-            (termExprAliased @@ var "aliases" @@ (Pairs.first $ var "p")) @@
-            (termExprAliased @@ var "aliases" @@ (Pairs.second $ var "p"))) $
-        "entryExprs" <~ Lists.map (var "entryExpr") (Lists.sortBy (reify Pairs.first) (Maps.toList (var "m" :: TypedTerm (M.Map Term Term)))) $
-        Serialization.chooseLayout @@ var "budget"
-          @@ (Serialization.curlyBracesList @@ nothing @@ Serialization.inlineStyle @@ var "entryExprs")
-          @@ (Serialization.curlyBracesList @@ nothing @@ Serialization.halfBlockStyle @@ var "entryExprs")),
+    _Term_map>>: "m" ~> mapTermExpr @@ var "budget" @@ var "aliases" @@ true @@ var "m",
     _Term_optional>>: "mt" ~> Optionals.match (var "mt") (Serialization.cst @@ string "none")
-      ("t" ~> Serialization.suffix @@ string ")" @@ (Serialization.prefix @@ string "given(" @@ (termExprAtPrecBudget @@ (Math.sub (var "budget") (int32 6)) @@ var "aliases" @@ int32 precMin @@ var "t"))),
+      ("t" ~> var "keywordApplication" @@ string "given" @@ var "t"),
     _Term_pair>>: "p" ~> Serialization.parenListAdaptive @@ list [
       termExprAliased @@ var "aliases" @@ (Pairs.first $ var "p"),
       termExprAliased @@ var "aliases" @@ (Pairs.second $ var "p")],
@@ -1540,10 +1598,11 @@ termExprAtPrecBudget = define "termExprAtPrecBudget" $
         Ast.associativityNone) @@ (Serialization.cst @@ var "tname") @@
         (sugarFieldsExprAliased @@ (Math.sub (var "budget") (Strings.length $ var "tname")) @@ var "aliases" @@ var "flds"),
     _Term_set>>: "s" ~>
+      -- #857 R7: 'set{x, ...}', and 'set{}' for the empty set.
       "elExprs" <~ Lists.map (termExprAliased @@ var "aliases") (Lists.sort (Sets.toList (var "s" :: TypedTerm (S.Set Term)))) $
-      Serialization.chooseLayout @@ var "budget"
+      Serialization.prefix @@ string "set" @@ (Serialization.chooseLayout @@ (Math.sub (var "budget") (int32 3))
         @@ (Serialization.curlyBracesList @@ nothing @@ Serialization.inlineStyle @@ var "elExprs")
-        @@ (Serialization.curlyBracesList @@ nothing @@ Serialization.halfBlockStyle @@ var "elExprs"),
+        @@ (Serialization.curlyBracesList @@ nothing @@ Serialization.halfBlockStyle @@ var "elExprs")),
     _Term_typeLambda>>: "ta" ~>
       "gathered" <~ gatherTypeLambdaBinders @@ (list ([] :: [TypedTerm Name])) @@ (Core.termTypeLambda $ var "ta") $
       "vs" <~ Pairs.first (var "gathered") $
@@ -1574,11 +1633,8 @@ termExprAtPrecBudget = define "termExprAtPrecBudget" $
             Ast.associativityNone) @@ var "bodyExpr" @@ (Serialization.cst @@ (typeAliased @@ var "aliases" @@ var "typ"))),
     _Term_inject>>: "inj" ~> injectionExprAliased @@ var "budget" @@ var "aliases" @@ var "inj",
     _Term_unit>>: constant $ Serialization.cst @@ string "unit",
-    -- #809: unwrap elimination sugar 'Name[]' (empty brackets = eliminate the wrapper's anonymous
-    -- field). Reparses directly to Term.unwrap -- no graph correction needed.
-    _Term_unwrap>>: "tname" ~> Serialization.cst @@ (Strings.concat $ list [
-      printNameAliased @@ var "aliases" @@ var "tname",
-      string "[]"]),
+    _Term_unwrap>>: "tname" ~> Serialization.cst @@
+      (eliminationPath @@ (printNameAliased @@ var "aliases" @@ var "tname") @@ nothing),
     _Term_variable>>: "name" ~> Serialization.cst @@ (printNameAliased @@ var "aliases" @@ var "name"),
     _Term_wrap>>: "wt" ~>
       -- #809: wrapper construction sugar 'Name{term}'. Safe ONLY when the wrapped body does NOT
@@ -1666,10 +1722,17 @@ typeAtPrec = define "typeAtPrec" $
           "v" <~ Core.forallTypeParameter (var "ft") $
           "body" <~ Core.forallTypeBody (var "ft") $
           var "gatherForallBinders" @@ (Lists.cons (var "v") (var "prev")) @@ var "body"]) $
+  -- A built-in type constructor applied by juxtaposition, like a named type: 'list T', 'map K V', 'wrap T' (#857 R8).
+  -- Each argument is printed at keyword-argument precedence, so a compound or annotated argument is parenthesized:
+  -- 'map string (list int32)', 'wrap ((list X)@{minLength = 1:int32})'.
+  "keywordApplication" <~ ("kw" ~> "args" ~>
+    parenthesizeIfNeeded precApp (var "ctx") $
+      Strings.join (string " ") (Lists.cons (var "kw")
+        (Lists.map ("e" ~> typeAtPrec @@ var "aliases" @@ int32 precKeywordArg @@ var "e") (var "args")))) $
   match _Type (var "typ") Nothing [
     _Type_annotated>>: "at" ~>
       "bodyStr" <~ typeAtPrec @@ var "aliases" @@ int32 precPostfix @@ (Core.annotatedTypeBody $ var "at") $
-      "annStr" <~ termAtPrec @@ var "aliases" @@ int32 precPostfix @@ (Core.annotatedTypeAnnotation $ var "at") $
+      "annStr" <~ Serialization.printExpr @@ (annotationExpr @@ Serialization.maxLineWidth @@ var "aliases" @@ (Core.annotatedTypeAnnotation $ var "at")) $
       parenthesizeIfNeeded precPostfix (var "ctx") $
         Strings.concat $ list [var "bodyStr", string "@", var "annStr"],
     _Type_application>>: "app" ~>
@@ -1677,19 +1740,9 @@ typeAtPrec = define "typeAtPrec" $
       "typeStrs" <~ Lists.map ("e" ~> typeAtPrec @@ var "aliases" @@ int32 precPostfix @@ var "e") (var "types") $
       parenthesizeIfNeeded precApp (var "ctx") $
         Strings.join (string " ") (var "typeStrs"),
-    _Type_effect>>: "etyp" ~> Strings.concat $ list [
-      string "effect<",
-      typeAliased @@ var "aliases" @@ var "etyp",
-      string ">"],
+    _Type_effect>>: "etyp" ~> var "keywordApplication" @@ string "effect" @@ list [var "etyp"],
     _Type_either>>: "et" ~>
-      "leftTyp" <~ Core.eitherTypeLeft (var "et") $
-      "rightTyp" <~ Core.eitherTypeRight (var "et") $
-      Strings.concat $ list [
-        string "either<",
-        typeAliased @@ var "aliases" @@ var "leftTyp",
-        string ", ",
-        typeAliased @@ var "aliases" @@ var "rightTyp",
-        string ">"],
+      var "keywordApplication" @@ string "either" @@ list [Core.eitherTypeLeft (var "et"), Core.eitherTypeRight (var "et")],
     _Type_forall>>: "ft" ~>
       "binderVars" <~ var "gatherForallBinders" @@ (list ([] :: [TypedTerm Name])) @@ var "typ" $
       "vs" <~ Pairs.first (var "binderVars") $
@@ -1706,24 +1759,11 @@ typeAtPrec = define "typeAtPrec" $
       "typeStrs" <~ Lists.map ("e" ~> typeAtPrec @@ var "aliases" @@ int32 precApp @@ var "e") (var "types") $
       parenthesizeIfNeeded precArrow (var "ctx") $
         Strings.join (string " → ") (var "typeStrs"),
-    _Type_list>>: "etyp" ~> Strings.concat $ list [
-      string "list<",
-      typeAliased @@ var "aliases" @@ var "etyp",
-      string ">"],
+    _Type_list>>: "etyp" ~> var "keywordApplication" @@ string "list" @@ list [var "etyp"],
     _Type_literal>>: "lt" ~> literalType @@ var "lt",
     _Type_map>>: "mt" ~>
-      "keyTyp" <~ Core.mapTypeKeys (var "mt") $
-      "valTyp" <~ Core.mapTypeValues (var "mt") $
-      Strings.concat $ list [
-        string "map<",
-        typeAliased @@ var "aliases" @@ var "keyTyp",
-        string ", ",
-        typeAliased @@ var "aliases" @@ var "valTyp",
-        string ">"],
-    _Type_optional>>: "etyp" ~> Strings.concat $ list [
-      string "optional<",
-      typeAliased @@ var "aliases" @@ var "etyp",
-      string ">"],
+      var "keywordApplication" @@ string "map" @@ list [Core.mapTypeKeys (var "mt"), Core.mapTypeValues (var "mt")],
+    _Type_optional>>: "etyp" ~> var "keywordApplication" @@ string "optional" @@ list [var "etyp"],
     _Type_pair>>: "pt" ~>
       "firstTyp" <~ Core.pairTypeFirst (var "pt") $
       "secondTyp" <~ Core.pairTypeSecond (var "pt") $
@@ -1734,16 +1774,12 @@ typeAtPrec = define "typeAtPrec" $
         typeAliased @@ var "aliases" @@ var "secondTyp",
         string ")"],
     _Type_record>>: "rt" ~> Strings.concat2 (string "record") (var "showRowType" @@ var "rt"),
-    _Type_set>>: "etyp" ~> Strings.concat $ list [
-      string "set<",
-      typeAliased @@ var "aliases" @@ var "etyp",
-      string ">"],
+    _Type_set>>: "etyp" ~> var "keywordApplication" @@ string "set" @@ list [var "etyp"],
     _Type_union>>: "rt" ~> Strings.concat2 (string "union") (var "showRowType" @@ var "rt"),
     _Type_unit>>: constant $ string "unit",
     _Type_variable>>: "name" ~> printNameAliased @@ var "aliases" @@ var "name",
     _Type_void>>: constant $ string "void",
-    _Type_wrap>>: "wt" ~>
-      Strings.concat $ list [string "wrap(", typeAliased @@ var "aliases" @@ var "wt", string ")"]]
+    _Type_wrap>>: "wt" ~> var "keywordApplication" @@ string "wrap" @@ list [var "wt"]]
 
 typeScheme :: TypedTermDefinition (TypeScheme -> String)
 typeScheme = define "typeScheme" $
@@ -1776,19 +1812,15 @@ typeSchemeAliased = define "typeSchemeAliased" $
   -- constraints, which are always attached to a quantified variable) -- a monomorphic
   -- type definition like 'type Flag = boolean' reads better than 'type Flag = ∀.boolean'.
   -- Mirrors 'termSignatureAliased's identical convention, settled for signatures first.
+  -- Constraints print as a trailing 'where c1 a, c2 b' clause (#857 D4).
   Logic.ifElse (Lists.isEmpty $ var "varNames")
     (var "bodyStr")
     (Strings.concat $ list [
       string "∀",
       Strings.join (string ", ") (var "varNames"),
       string ". ",
-      Logic.ifElse (Lists.isEmpty $ var "tc")
-        (string "")
-        (Strings.concat $ list [
-          string "(",
-          Strings.join (string ", ") (var "tc"),
-          string ") ⇒ "]),
-      var "bodyStr"])
+      var "bodyStr",
+      whereClause @@ var "tc"])
 
 -- | Parenthesize a printed parameter or result type that contains an annotation, so that a trailing '@{...}' reads
 -- back as the type's annotation rather than the parameter's (#857; see hydra.core.parse.core.boundedPostfixType).
@@ -1812,21 +1844,21 @@ signatureAnnotations = define "signatureAnnotations" $
     (Maps.toList (Optionals.withDefault (Maps.empty :: TypedTerm (M.Map Name Term)) (var "manns"))) $
   Logic.ifElse (Lists.isEmpty (var "entries"))
     (string "")
-    (Strings.concat2 (string " @") (termAtPrec @@ var "aliases" @@ int32 precPostfix @@
+    (Strings.concat2 (string " @") (Serialization.printExpr @@ (annotationExpr @@ Serialization.maxLineWidth @@ var "aliases" @@
       Core.termMap (Maps.fromList (Lists.map
         ("e" ~> pair (Core.termVariable (Pairs.first (var "e" :: TypedTerm (Name, Term)))) (Pairs.second (var "e")))
-        (var "entries")))))
+        (var "entries"))))))
 
--- | Show a primitive's signature as a string: a NAMED, parenthesized parameter list followed by
--- ': resultType' -- '(name1: type1, name2: type2, ...) : resultType' -- rather than termSignature's
--- bare arrow chain (#837 card 87); or, when some parameter is unnamed, the curried form (#857 D3). Parameter/result DESCRIPTIONS are not printed here; the caller
--- (primitiveDefinitionDoc) emits them as '@param'/'@return' lines in the definition's leading
--- '##' doc-comment block instead, since descriptions are prose that belongs in a comment, not
--- in the signature itself. The '∀vars.[constraints⇒]' header is still printed exactly as
--- termSignatureAliased does, omitted entirely for a monomorphic primitive.
+-- | Show a primitive's signature as a string, in the curried form (#857 D3):
+-- ': [∀vars.] (name1: type1) → type2 → ... → resultType [where constraints]', where a named parameter is
+-- parenthesized and an unnamed one is not. The #837 parenthesized form '(name: type, ...) : resultType' is still
+-- parsed but no longer printed. Named parameters' and the result's DESCRIPTIONS are not printed here; the caller
+-- (primitiveDefinitionDoc) emits them as '@param'/'@return' lines in the definition's leading '##' doc-comment block,
+-- since descriptions are prose that belongs in a comment, not in the signature itself. The header is omitted
+-- entirely for a monomorphic primitive.
 primitiveSignatureAliased :: TypedTermDefinition (M.Map ModuleName String -> TermSignature -> String)
 primitiveSignatureAliased = define "primitiveSignatureAliased" $
-  doc "Print a primitive's signature as a string: a named parameter list and result type, shortening nominal references via the given alias map (#837)" $
+  doc "Print a primitive's signature as a string in the curried form, shortening nominal references via the given alias map (#837, #857)" $
   "aliases" ~> "sig" ~>
   "typeParams" <~ Typing.termSignatureTypeParameters (var "sig") $
   "params" <~ Typing.termSignatureParameters (var "sig") $
@@ -1853,8 +1885,6 @@ primitiveSignatureAliased = define "primitiveSignatureAliased" $
         signatureAnnotations @@ var "aliases" @@ (Typing.parameterDescription $ var "p") @@ (Typing.parameterAnnotations $ var "p")])
       ("n" ~> Strings.concat $ list [Core.unName (var "n"), string ": ", var "lazyStr", var "tyStr",
         signatureAnnotations @@ var "aliases" @@ Phantoms.nothing @@ (Typing.parameterAnnotations $ var "p")])) $
-  "paramStrs" <~ Lists.map (var "paramStr") (var "params") $
-  "allNamed" <~ Lists.isEmpty (Lists.filter ("p" ~> Optionals.isNone (Typing.parameterName $ var "p")) (var "params")) $
   -- The result's description is printed as an '@return' doc line; only its other annotations are printed inline.
   "resultStr" <~ Strings.concat2
     (parenthesizeIfAnnotated (typeAtPrec @@ var "aliases" @@ int32 precApp @@ (Typing.resultType $ var "result")))
@@ -1864,32 +1894,20 @@ primitiveSignatureAliased = define "primitiveSignatureAliased" $
     (Strings.concat $ list [
       string "∀",
       Strings.join (string ", ") (var "varNames"),
-      string ". ",
-      Logic.ifElse (Lists.isEmpty $ var "tc")
-        (string "")
-        (Strings.concat $ list [
-          string "(",
-          Strings.join (string ", ") (var "tc"),
-          string ") ⇒ "])]) $
-  -- The parenthesized form (#837) can only express named parameters; with any unnamed parameter,
-  -- print the curried form (#857 D3) instead: ': [header] (name: type) → type → ... → resultType'.
-  Logic.ifElse (var "allNamed")
-    (Strings.concat $ list [
-      var "headerStr",
-      string "(",
-      Strings.join (string ", ") (var "paramStrs"),
-      string ") : ",
-      var "resultStr"])
-    (Strings.concat $ list [
-      string ": ",
-      var "headerStr",
-      Strings.join (string " → ") (Lists.concat2
-        (Lists.map
-          ("p" ~> Optionals.match (Typing.parameterName $ var "p")
-            (var "paramStr" @@ var "p")
-            (constant $ Strings.concat $ list [string "(", var "paramStr" @@ var "p", string ")"]))
-          (var "params"))
-        (list [var "resultStr"]))])
+      string ". "]) $
+  -- The canonical form is curried (#857 D3): ': [header] (name: type) → type → ... → resultType [where ...]'.
+  -- The parenthesized #837 form is still accepted by the parser, but no longer printed.
+  Strings.concat $ list [
+    string ": ",
+    var "headerStr",
+    Strings.join (string " → ") (Lists.concat2
+      (Lists.map
+        ("p" ~> Optionals.match (Typing.parameterName $ var "p")
+          (var "paramStr" @@ var "p")
+          (constant $ Strings.concat $ list [string "(", var "paramStr" @@ var "p", string ")"]))
+        (var "params"))
+      (list [var "resultStr"])),
+    whereClause @@ var "tc"]
 
 -- | Show a term signature as a string: like typeScheme's '∀vars.[constraints⇒]' header, but the
 -- arrow chain is printed from the signature's own parameters/result rather than from a bare
@@ -1935,16 +1953,20 @@ termSignatureAliased = define "termSignatureAliased" $
   -- constraints, which are always attached to a quantified variable) -- a monomorphic
   -- signature like 'not : boolean → boolean' reads better than 'not : ∀.boolean → boolean'.
   -- typeScheme's header is unchanged (not in scope here); only termSignature drops it.
+  -- Constraints print as a trailing 'where c1 a, c2 b' clause (#857 D4).
   Logic.ifElse (Lists.isEmpty $ var "varNames")
     (var "bodyStr")
     (Strings.concat $ list [
       string "∀",
       Strings.join (string ", ") (var "varNames"),
       string ". ",
-      Logic.ifElse (Lists.isEmpty $ var "tc")
-        (string "")
-        (Strings.concat $ list [
-          string "(",
-          Strings.join (string ", ") (var "tc"),
-          string ") ⇒ "]),
-      var "bodyStr"])
+      var "bodyStr",
+      whereClause @@ var "tc"])
+
+-- | Show printed constraints as a trailing ' where c1 a, c2 b' clause (#857 D4), or nothing when there are none.
+whereClause :: TypedTermDefinition ([String] -> String)
+whereClause = define "whereClause" $
+  doc "Print constraints as a trailing ' where c1 a, c2 b' clause, or nothing when there are none (#857 D4)" $
+  "cs" ~> Logic.ifElse (Lists.isEmpty $ var "cs")
+    (string "")
+    (Strings.concat2 (string " where ") (Strings.join (string ", ") (var "cs")))

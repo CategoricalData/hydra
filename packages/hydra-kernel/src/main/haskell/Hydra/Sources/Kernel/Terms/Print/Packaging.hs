@@ -537,17 +537,31 @@ typeDefinition = define "typeDefinition" $
   "peeled" <~ PrintCore.peelDescriptionAnnotation @@ var "body" $
   "mdesc" <~ Pairs.first (var "peeled") $
   "descFreeBody" <~ Pairs.second (var "peeled") $
+  -- #857 R8: a leading Type.forall chain prints as declared parameters, 'type Pair a b = T', which the parser reads
+  -- back as the same chain. Only when the scheme itself has no variables, so that the two never interleave.
+  -- Parameters are gathered before the comment is peeled: the parser nests a comment written after the parameters
+  -- inside the chain, so this order keeps 'type Pair a b =\n  # ...\n  T' a round-trip identity.
+  "gatherParams" <~ ("prev" ~> "t" ~>
+    match _Type (var "t")
+      (Just $ pair (Lists.reverse $ var "prev") (var "t")) [
+        _Type_forall>>: "ft" ~>
+          var "gatherParams" @@ (Lists.cons (Core.forallTypeParameter $ var "ft") (var "prev")) @@ (Core.forallTypeBody $ var "ft")]) $
+  "paramsAndBody" <~ Logic.ifElse (Lists.isEmpty $ Core.typeSchemeVariables $ var "scheme")
+    (var "gatherParams" @@ (list ([] :: [TypedTerm Name])) @@ var "descFreeBody")
+    (pair (list ([] :: [TypedTerm Name])) (var "descFreeBody")) $
   -- Peel a '#' body comment (#842), if present, off the description-free body. Unlike
   -- 'peelDescriptionAnnotation', a type-level comment forces BLOCK form -- 'type Age =\n  #
   -- ...\n  int32' -- since a comment can never share a line with the code it precedes, the same
   -- rule 'termExprAtPrecBudget's comment handling applies to term bodies.
-  "cmtPeeled" <~ PrintCore.peelTypeCommentForDefinition @@ var "descFreeBody" $
+  "cmtPeeled" <~ PrintCore.peelTypeCommentForDefinition @@ (Pairs.second $ var "paramsAndBody") $
   "mcmt" <~ Pairs.first (var "cmtPeeled") $
   "cmtFreeBody" <~ Pairs.second (var "cmtPeeled") $
   "unwrappedScheme" <~ Core.typeScheme (Core.typeSchemeVariables $ var "scheme")
     (var "cmtFreeBody") (Core.typeSchemeConstraints $ var "scheme") $
   "typeStr" <~ (PrintCore.typeSchemeAliased @@ var "aliases" @@ var "unwrappedScheme") $
-  "headStr" <~ (Strings.concat $ list [string "type ", var "localName", string " ="]) $
+  "paramsStr" <~ Strings.concat (Lists.map ("v" ~> Strings.concat2 (string " ") (PrintCore.printBinderName @@ var "v"))
+    (Pairs.first $ var "paramsAndBody")) $
+  "headStr" <~ (Strings.concat $ list [string "type ", var "localName", var "paramsStr", string " ="]) $
   "declStr" <~ Optionals.match (var "mcmt")
     (Strings.concat $ list [var "headStr", string " ", var "typeStr"])
     ("c" ~> Strings.concat $ list [
@@ -778,7 +792,9 @@ moduleDefinitionWith = define "moduleDefinitionWith" $
   "sections" <~ Logic.ifElse (Lists.isEmpty $ var "importStrs")
     (var "defStrs")
     (Lists.cons (Strings.join (string "\n") (var "importStrs")) (var "defStrs")) $
-  Strings.join (string "\n\n") (Lists.cons (var "headerStr") (var "sections"))
+  -- #857 R11: every printed module opens with the syntax-version marker, an ordinary '#' comment.
+  Strings.concat2 (string "# hydra-syntax: 2\n")
+    (Strings.join (string "\n\n") (Lists.cons (var "headerStr") (var "sections")))
 
 -- | Context-free wrapper over 'moduleDefinitionWith': no module's declared-name set is known, so
 -- (per 'moduleAliases') every dependency stays aliased and gets a printed import line, exactly

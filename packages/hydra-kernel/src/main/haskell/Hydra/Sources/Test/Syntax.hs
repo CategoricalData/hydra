@@ -173,7 +173,7 @@ lazyParameterRoundtripGroup = define "lazyParameterRoundtripGroup" $
 
     signaturePrintTest "optionals.match: lazy default value prints with 'lazy' keyword"
       optionalsMatchSignature
-      "\8704x, y. optional<x> \8594 lazy y \8594 (x \8594 y) \8594 y",
+      "\8704x, y. optional x \8594 lazy y \8594 (x \8594 y) \8594 y",
 
     signatureRoundtripTest "optionals.match: lazy default value round-trips" optionalsMatchSignature,
 
@@ -195,21 +195,21 @@ mapSetLiteralGroup :: TypedTermDefinition TestGroup
 mapSetLiteralGroup = define "mapSetLiteralGroup" $
   doc "Empty-map vs. empty-set literal printing/round-trip (#711/#842)" $
   Testing.testGroup (string "map/set literal disambiguation") nothing (list ([] :: [TypedTerm TestGroup])) (list [
-    termPrintTest "empty map prints as '{=}', not '{}'"
+    termPrintTest "empty map prints as 'map{}' (#857 R7)"
       (Core.termMap (Maps.empty :: TypedTerm (M.Map Term Term)))
-      "{=}",
+      "map{}",
 
     termRoundtripTest "empty map round-trips to a map, not a set" (Core.termMap (Maps.empty :: TypedTerm (M.Map Term Term))),
 
-    termPrintTest "nonempty map still prints with '=' entries"
+    termPrintTest "nonempty map prints as 'map{k = v}' (#857 R7)"
       (Core.termMap $ Maps.fromList $ Phantoms.list [Phantoms.pair (strT "k") (strT "v")])
-      "{\"k\" = \"v\"}",
+      "map{\"k\" = \"v\"}",
 
     termRoundtripTest "nonempty map round-trips" (Core.termMap $ Maps.fromList $ Phantoms.list [Phantoms.pair (strT "k") (strT "v")]),
 
-    termPrintTest "empty set still prints as '{}' (unchanged)"
+    termPrintTest "empty set prints as 'set{}' (#857 R7)"
       (Core.termSet (Sets.empty :: TypedTerm (S.Set Term)))
-      "{}",
+      "set{}",
 
     termRoundtripTest "empty set round-trips to a set, not a map" (Core.termSet (Sets.empty :: TypedTerm (S.Set Term)))])
 
@@ -284,6 +284,7 @@ primitiveSignatureSyntaxTest = universalCase
     "## @return true if the character is alphabetic",
     "primitive isAlpha (char: int32) : boolean"]))
   (Phantoms.string (L.intercalate "\n" [
+    "# hydra-syntax: 2",
     "module test.alpha",
     "",
     "import hydra.core.model as model",
@@ -293,7 +294,7 @@ primitiveSignatureSyntaxTest = universalCase
     "## Test whether a character is alphabetic.",
     "## @param char: the character to test, as a Unicode code point",
     "## @return true if the character is alphabetic",
-    "primitive isAlpha (char: int32) : boolean"]))
+    "primitive isAlpha : (char: int32) → boolean"]))
 
 -- | Card 87: a primitive with multiple named parameters, no doc comment at all -- confirms the
 -- signature syntax alone (no '@param'/'@return' lines) round-trips, and that multiple parameters
@@ -303,13 +304,14 @@ primitiveMultiParamSignatureTest = universalCase
   "a primitive's multi-parameter named signature round-trips with no doc comment (#837 card 87)"
   (textRoundtripText "module test.multi\n\nprimitive add (x: int32, y: int32) : int32")
   (Phantoms.string (L.intercalate "\n" [
+    "# hydra-syntax: 2",
     "module test.multi",
     "",
     "import hydra.core.model as model",
     "import hydra.core.packaging as packaging",
     "import hydra.core.typing as typing",
     "",
-    "primitive add (x: int32, y: int32) : int32"]))
+    "primitive add : (x: int32) → (y: int32) → int32"]))
 
 -- | Card 87: a primitive with zero parameters -- confirms the empty parameter list prints as '()'
 -- (not, say, a bare ':'), round-tripping correctly.
@@ -318,13 +320,14 @@ primitiveNoParamSignatureTest = universalCase
   "a primitive's zero-parameter named signature round-trips (#837 card 87)"
   (textRoundtripText "module test.noparam\n\nprimitive currentTime () : int32")
   (Phantoms.string (L.intercalate "\n" [
+    "# hydra-syntax: 2",
     "module test.noparam",
     "",
     "import hydra.core.model as model",
     "import hydra.core.packaging as packaging",
     "import hydra.core.typing as typing",
     "",
-    "primitive currentTime () : int32"]))
+    "primitive currentTime : int32"]))
 
 primitiveSignatureSyntaxGroup :: TypedTermDefinition TestGroup
 primitiveSignatureSyntaxGroup = define "primitiveSignatureSyntaxGroup" $
@@ -507,25 +510,25 @@ commentPreservationGroup = define "commentPreservationGroup" $
   doc "'reformatModule': '#' comments survive a comment-aware print/parse round trip (#842)" $
   Testing.testGroup (string "comment preservation") nothing (list ([] :: [TypedTerm TestGroup])) (list [
     reformatModuleFixpointTest "a '#' comment before a term definition's body round-trips"
-      "module test.comment.term\n\nterm greeting =\n  # Say hello to the given name\n  \"Hello\"",
+      "# hydra-syntax: 2\nmodule test.comment.term\n\nterm greeting =\n  # Say hello to the given name\n  \"Hello\"",
 
     reformatModuleFixpointTest "a '#' comment before a type definition's body round-trips"
-      "module test.comment.type\n\ntype Age =\n  # A person's age in whole years, never negative\n  int32",
+      "# hydra-syntax: 2\nmodule test.comment.type\n\ntype Age =\n  # A person's age in whole years, never negative\n  int32",
 
     reformatModuleFixpointTest "a '#' comment before a let body round-trips"
-      "module test.comment.let\n\nterm compute =\n  let x := 1 in\n    # Return the bound value unchanged\n    x",
+      "# hydra-syntax: 2\nmodule test.comment.let\n\nterm compute =\n  let x := 1 in\n    # Return the bound value unchanged\n    x",
 
     reformatModuleFixpointTest "a '#' comment before a lambda body round-trips"
-      "module test.comment.lambda\n\nterm double = λx.\n  # Return the parameter unchanged\n  x",
+      "# hydra-syntax: 2\nmodule test.comment.lambda\n\nterm double = λx.\n  # Return the parameter unchanged\n  x",
 
     reformatModuleFixpointTest "a '#' comment before a case alternative's body round-trips"
-      "module test.comment.case\n\nterm describe = cases(Bool){\n  true =\n    # The boolean true case\n    \"yes\",\n  false = \"no\"}",
+      "# hydra-syntax: 2\nmodule test.comment.case\n\nterm describe = cases(Bool){\n  true =\n    # The boolean true case\n    \"yes\",\n  false = \"no\"}",
 
     reformatModuleFixpointTest "a '##' doc comment and a leading '#' body comment coexist"
-      "module test.comment.withdoc\n\n## Says hello\nterm greeting =\n  # Returns a greeting string\n  \"Hello\"",
+      "# hydra-syntax: 2\nmodule test.comment.withdoc\n\n## Says hello\nterm greeting =\n  # Returns a greeting string\n  \"Hello\"",
 
     reformatModuleFixpointTest "a definition with no '#' comment round-trips unchanged"
-      "module test.comment.none\n\nterm identity = λx. x"])
+      "# hydra-syntax: 2\nmodule test.comment.none\n\nterm identity = λx. x"])
 
 -- | Build a bare (no pre-existing metadata) TypeDefinition for the given type scheme body, for
 -- exercising 'PrintPackaging.typeDefinition's description-hoisting directly (#711).
@@ -681,7 +684,7 @@ multiLineDocCommentGroup = define "multiLineDocCommentGroup" $
 
     modulePrintTest "multi-line module description hoists to one '##' line per source line"
       (moduleWithDescription "test.multiline" "Utilities for X.\nSee the reference.")
-      "## Utilities for X.\n## See the reference.\nmodule test.multiline\n\nterm x = y",
+      "# hydra-syntax: 2\n## Utilities for X.\n## See the reference.\nmodule test.multiline\n\nterm x = y",
 
     moduleRoundtripTest "multi-line module description round-trips (whole module)"
       (moduleWithDescription "test.multiline.module" "Utilities for X.\nSee the reference."),
@@ -714,6 +717,7 @@ multiLineDocCommentGroup = define "multiLineDocCommentGroup" $
         "  ## Name, line two",
         "  name: string}"]))
       (Phantoms.string (L.intercalate "\n" [
+        "# hydra-syntax: 2",
         "module test.fielddoc",
         "",
         "type Pet = record{",
@@ -734,6 +738,7 @@ multiLineDocCommentGroup = define "multiLineDocCommentGroup" $
         "  ## Name",
         "  name: string}"]))
       (Phantoms.string (L.intercalate "\n" [
+        "# hydra-syntax: 2",
         "module test.typedoc",
         "",
         "## A pet, first paragraph.",
@@ -849,6 +854,7 @@ moduleAliasPrintTest :: TypedTerm TestCaseWithMetadata
 moduleAliasPrintTest = universalCase "no local-name collision: imports are still aliased (round-trip identity)"
   (PrintPackaging.module' @@ aliasExampleModule)
   (Phantoms.string $ L.intercalate "\n" [
+    "# hydra-syntax: 2",
     "module hydra.example.app",
     "",
     "import hydra.core.error.file as error.file",
@@ -869,6 +875,7 @@ moduleCollisionPrintTest :: TypedTerm TestCaseWithMetadata
 moduleCollisionPrintTest = universalCase "local-name collision: both sides are aliased, never bare"
   (PrintPackaging.module' @@ collisionModule)
   (Phantoms.string $ L.intercalate "\n" [
+    "# hydra-syntax: 2",
     "module hydra.app",
     "",
     "import hydra.a as a",
@@ -895,6 +902,7 @@ moduleAliasPathTest :: TypedTerm TestCaseWithMetadata
 moduleAliasPathTest = universalCase "three non-colliding dependencies: all three are still aliased"
   (PrintPackaging.module' @@ pathModule)
   (Phantoms.string $ L.intercalate "\n" [
+    "# hydra-syntax: 2",
     "module hydra.app",
     "",
     "import hydra.aa as aa",
@@ -1077,6 +1085,7 @@ ambiguousOwnerCounterexamplePrintTest = moduleWithUniversePrintTest
   ambiguousOwnerCounterexampleModule
   ambiguousOwnerCounterexampleUniverse
   (L.intercalate "\n" [
+    "# hydra-syntax: 2",
     "module hydra.example.ambiguous",
     "",
     "import hydra.logic",
@@ -1110,6 +1119,7 @@ ownNameCollisionPrintTest = moduleWithUniversePrintTest
   ownNameCollisionModule
   ownNameCollisionUniverse
   (L.intercalate "\n" [
+    "# hydra-syntax: 2",
     "module hydra.example.ownclash",
     "",
     "import hydra.lib as lib",
@@ -1148,6 +1158,7 @@ unimportedCollisionPrintTest = moduleWithUniversePrintTest
   unimportedCollisionModule
   unimportedCollisionUniverse
   (L.intercalate "\n" [
+    "# hydra-syntax: 2",
     "module hydra.example.unimported",
     "",
     "import hydra.logic",
@@ -1452,12 +1463,22 @@ nominalSugarGroup = define "nominalSugarGroup" $
       wrapVariableTerm "wrap(example.Meters){x}",
     termRoundtripTest "wrap: variable body keyword form round-trips" wrapVariableTerm,
 
-    termPrintTest "project sugar: Name[field]"
-      projectTermVal "example.Person[firstName]",
+    termPrintTest "project sugar: Name/field (#857 R13)"
+      projectTermVal "example.Person/firstName",
+    termPrintTest "project sugar: a lowercase type name keeps Name[field] (#857 R13)"
+      (Core.termProject (Core.projection (nm "example.person") (nm "firstName"))) "example.person[firstName]",
+    termRoundtripTest "project sugar: lowercase type name round-trips"
+      (Core.termProject (Core.projection (nm "example.person") (nm "firstName"))),
     termRoundtripTest "project sugar round-trips" projectTermVal,
 
-    termPrintTest "unwrap sugar: Name[]"
-      unwrapTermVal "example.Meters[]",
+    termPrintTest "unwrap sugar: Name/ (#857 R13, card 157)"
+      unwrapTermVal "example.Meters/",
+    termPrintTest "unwrap sugar: a lowercase type name keeps Name[]"
+      (Core.termUnwrap (nm "example.meters")) "example.meters[]",
+    termRoundtripTest "unwrap sugar: lowercase type name round-trips" (Core.termUnwrap (nm "example.meters")),
+    termPrintTest "unwrap sugar: an applied unwrap keeps its space"
+      (appT unwrapTermVal (varT "x")) "example.Meters/ x",
+    termRoundtripTest "unwrap sugar: an applied unwrap round-trips" (appT unwrapTermVal (varT "x")),
     termRoundtripTest "unwrap sugar round-trips" unwrapTermVal,
 
     -- #822: raw 'cases' with a '_' default handler must round-trip print -> parse -> print.
@@ -1812,6 +1833,11 @@ annotatedT :: String -> String -> TypedTerm Type -> TypedTerm Type
 annotatedT k v t = Core.typeAnnotated $ Core.annotatedType t
   (Core.termMap $ Maps.fromList $ Phantoms.list [Phantoms.pair (Core.termVariable $ nm k) (strT v)])
 
+-- | A term with a one-entry '@{tag = "x"}' annotation.
+annotatedTagT :: TypedTerm Term -> TypedTerm Term
+annotatedTagT t = Core.termAnnotated $ Core.annotatedTerm t
+  (Core.termMap $ Maps.fromList $ Phantoms.list [Phantoms.pair (Core.termVariable $ nm "tag") (strT "x")])
+
 -- | A monomorphic term signature with a single parameter.
 unarySig :: TypedTerm Parameter -> TypedTerm Result -> TypedTerm TermSignature
 unarySig p r = Typing.termSignature (Phantoms.list ([] :: [TypedTerm TypeParameter])) (Phantoms.list [p]) r
@@ -1905,13 +1931,14 @@ parameterAnnotationGroup = define "parameterAnnotationGroup" $
     universalCase "a primitive's parameter and result annotations round-trip"
       (textRoundtripText "module test.pann\n\nprimitive f (x: int32 @{tag = \"x\"}) : string @{tag = \"y\"}")
       (Phantoms.string (L.intercalate "\n" [
+        "# hydra-syntax: 2",
         "module test.pann",
         "",
         "import hydra.core.model as model",
         "import hydra.core.packaging as packaging",
         "import hydra.core.typing as typing",
         "",
-        "primitive f (x: int32 @{tag = \"x\"}) : string @{tag = \"y\"}"]))])
+        "primitive f : (x: int32 @{tag = \"x\"}) → string @{tag = \"y\"}"]))])
 
 parseModulesGroup :: TypedTermDefinition TestGroup
 parseModulesGroup = define "parseModulesGroup" $
@@ -2245,7 +2272,7 @@ syntaxRevisionGroup = define "syntaxRevisionGroup" $
     termPrintTest "R1: a reserved bare unit field keeps its backticks"
       (Core.termRecord (Core.record (nm "example.Rec") (Phantoms.list [unitFld "none"]))) "example.Rec{`none`}",
     termPrintTest "R1: projection of a reserved field name prints bare"
-      (Core.termProject (Core.projection (nm "example.Rec") (nm "type"))) "example.Rec[type]",
+      (Core.termProject (Core.projection (nm "example.Rec") (nm "type"))) "example.Rec/type",
     termParseTest "R1: bare '_' binder" "λ_. x" (lamT "_" (varT "x")),
     termPrintTest "R1: '_' binder prints bare" (lamT "_" (varT "x")) "λ_. x",
 
@@ -2278,6 +2305,19 @@ syntaxRevisionGroup = define "syntaxRevisionGroup" $
       "record example.Person {firstName = \"Alice\", age = 30:int32}" recordPersonTerm,
     termParseTest "R5: wrap by juxtaposition" "wrap example.Meters 100:int32" wrapLiteralTerm,
     termParseTest "R5: wrap(...){...} still parses" "wrap(example.Meters){100:int32}" wrapLiteralTerm,
+    termPrintTest "R5: left prints by juxtaposition" (Core.termEither (asTerm (left (varT "x")))) "left x",
+    termPrintTest "R5: a compound argument is parenthesized"
+      (Core.termOptional (just (appT (varT "f") (varT "x")))) "given (f x)",
+    termPrintTest "R5: a keyword application as an argument is parenthesized"
+      (appT (varT "f") (Core.termEither (asTerm (right (varT "x"))))) "f (right x)",
+    termRoundtripTest "R5: nested keyword applications round-trip"
+      (Core.termOptional (just (Core.termEither (asTerm (left (appT (varT "f") (varT "x"))))))),
+    termPrintTest "R5: an annotated argument is parenthesized"
+      (Core.termOptional (just (annotatedTagT (varT "x")))) "given (x@{tag = \"x\"})",
+    termRoundtripTest "R5: an annotated compound argument round-trips"
+      (Core.termOptional (just (annotatedTagT (appT (varT "f") (varT "x"))))),
+    termPrintTest "R7: an annotation map prints without a head"
+      (annotatedTagT (varT "x")) "x@{tag = \"x\"}",
 
     -- R8: type application by juxtaposition for built-in type constructors
     typeParseTest "R8: list T" "list int32" (T.list T.int32),
@@ -2286,6 +2326,28 @@ syntaxRevisionGroup = define "syntaxRevisionGroup" $
     typeParseTest "R8: optional (set T)" "optional (set string)" (T.optional (T.set T.string)),
     typeParseTest "R8: wrap T" "wrap int32" (Core.typeWrap T.int32),
     typeParseTest "R8: list<T> still parses" "list<int32>" (T.list T.int32),
+    typePrintTest "R8: list prints by juxtaposition" (T.list T.int32) "list int32",
+    typePrintTest "R8: a compound argument is parenthesized" (T.map T.string (T.list T.int32)) "map string (list int32)",
+    typePrintTest "R8: wrap T" (Core.typeWrap T.int32) "wrap int32",
+    typePrintTest "R8: an application is a function domain without parentheses"
+      (T.function (T.optional (T.set T.string)) (T.either_ T.string T.int32))
+      "optional (set string) \8594 either string int32",
+    typeRoundtripTest "R8: nested constructors round-trip"
+      (T.map (T.either_ T.string (T.list T.int32)) (T.optional (Core.typeWrap T.string))),
+    -- An annotated keyword argument is parenthesized: the parser attaches the '@{...}' of 'wrap (list int32)@{...}'
+    -- to the whole 'wrap', so without the parentheses a type definition's '##' doc no longer hoists on reprint.
+    typePrintTest "R8: an annotated argument is parenthesized"
+      (Core.typeWrap (annotatedT "tag" "x" (T.list T.int32))) "wrap ((list int32)@{tag = \"x\"})",
+    typeRoundtripTest "R8: an annotated argument round-trips"
+      (Core.typeWrap (annotatedT "tag" "x" (T.list T.int32))),
+    typeRoundtripTest "R8: an annotated keyword application round-trips"
+      (annotatedT "tag" "x" (Core.typeWrap (T.list T.int32))),
+    typeRoundtripTest "R8: an annotated variable argument round-trips"
+      (T.list (annotatedT "tag" "x" (T.variable "a"))),
+    typeDefinitionPrintTest "R8: a leading forall chain prints as declared parameters"
+      (typeDefOf "Pair" (Core.typeForall (Core.forallType (nm "a") (Core.typeForall (Core.forallType (nm "b")
+        (T.pair (T.variable "a") (T.variable "b")))))))
+      "type Pair a b = (a, b)",
 
     -- R9: ASCII alternatives
     termParseTest "R9: backslash for λ" "\\x. f x" (lamT "x" (appT (varT "f") (varT "x"))),
@@ -2308,6 +2370,8 @@ syntaxRevisionGroup = define "syntaxRevisionGroup" $
       (Core.termMap (Maps.fromList (Phantoms.list ([] :: [TypedTerm (Term, Term)])))),
     termParseTest "R7: set {...} with a space" "set {1:int32}"
       (Core.termSet (Sets.fromList (Phantoms.list [i32T 1]))),
+    termPrintTest "R7: a set prints with its head" (Core.termSet (Sets.fromList (Phantoms.list [i32T 1, i32T 2])))
+      "set{1:int32, 2:int32}",
 
     -- R10: trailing commas
     termParseTest "R10: trailing comma in a list" "[1:int32, 2:int32,]"
@@ -2332,9 +2396,14 @@ syntaxRevisionGroup = define "syntaxRevisionGroup" $
       "\8704x. list x where ordering x" "\8704x. (ordering x) \8658 list x",
     signatureParseFailsTest "D4: a trailing constraint on an unbound variable is an error"
       "forall x. x -> boolean where equality y",
+    universalCase "D4: constraints print as a trailing where clause"
+      (reprintedSignature "\8704k, v. (ordering k, equality v) \8658 k \8594 v \8594 boolean")
+      (Phantoms.string "\8704k, v. k \8594 v \8594 boolean where ordering k, equality v"),
+    schemeParseEquivTest "D4: a printed scheme's where clause reads back"
+      "\8704x. list x where ordering x" "\8704x. list x where ordering x",
 
-    -- D3: curried primitive signatures with optionally named parameters. The printer writes the #837 form
-    -- when every parameter is named, and the curried form otherwise.
+    -- D3: curried primitive signatures with optionally named parameters. The #837 parenthesized form still parses,
+    -- but the printer always writes the curried form.
     primitiveFormsEquivTest "D3: curried named primitive signature"
       "primitive add : (x: int32) -> (y: int32) -> int32"
       "primitive add (x: int32, y: int32) : int32",

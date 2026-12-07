@@ -82,7 +82,7 @@ except for the bare `typeScheme` header described under the quantifier.
 | `Λ` | `/\` | term-level type-lambda (System F) binder | `Λ` |
 | `∀` | `forall` | universal quantifier (see below) | `∀` in a scheme header, `forall` in a type |
 | `→` | `->` | function types and signature arrows; also kind arrows (reserved) | `→` |
-| `⇒` | `=>` | constraint arrow of a scheme header | `⇒` |
+| `⇒` | `=>` | constraint arrow of a scheme header | not printed: constraints print as a trailing `where` clause |
 | `⟨T⟩` | `.<T>` | term-level type application; the ASCII `.<` must abut the term | `⟨T⟩` |
 | `¬` | `!` | boolean negation (operator sugar, below) | the prefix form `logic.not x` |
 
@@ -120,7 +120,7 @@ authors. (`!` additionally admits the Unicode synonym `¬`.) The printer never e
 | `\|>` | pipeline operator sugar (§3; `x \|> f` = `f x`) |
 
 **Typing the Unicode operators.**
-The ASCII spellings above are always accepted, but the printer writes `λ`, `Λ`, `∀`, `→`, `⇒`, `⟨`, and `⟩`,
+The ASCII spellings above are always accepted, but the printer writes `λ`, `Λ`, `∀`, `→`, `⟨`, and `⟩`,
 none of which are on a standard keyboard.
 The Hydra VS Code extension ([#806](https://github.com/CategoricalData/hydra/issues/806)) supplies
 them through a Lean/Agda-style abbreviation: type a backslash followed by a name and accept the
@@ -295,7 +295,8 @@ doTerm        ::= 'do' monadTag '{' doClause (',' doClause)* '}'  -- SUGAR (#811
 monadTag      ::= 'either' | 'list' | 'optional' | 'effect'
 doClause      ::= name ':=' term | term   -- 'name := e' binds; a bare 'term' sequences
                                           -- (wildcard binder) or, if LAST, is the result
-eitherTerm    ::= 'left' '(' term ')' | 'right' '(' term ')'
+eitherTerm    ::= 'left' term | 'right' term   -- argument at postfix precedence: 'left x',
+                                               -- 'left (f x)'; 'left(x)' is the same form
 injectTerm    ::= 'inject' '(' name ')' termFields   -- exactly one field
                 | name sugarFields                   -- SUGAR (#809): one field;
                                                      -- disambiguated from a record
@@ -321,18 +322,23 @@ letTerm       ::= 'let' binding (',' binding)* 'in' term
                 | 'let' pattern ':=' term 'in' term   -- SUGAR (#811 Wave 3): destructuring let
 listTerm      ::= '[' [term (',' term)*] ']'
 literalTerm   ::= literal
-mapTerm       ::= '{' '=' '}' | '{' mapEntry (',' mapEntry)* '}'
-                                               -- '{=}' is the empty map
+mapTerm       ::= 'map' '{' [mapEntry (',' mapEntry)*] '}'
+                                               -- canonical (#857 R7); 'map{}' is the empty map
+                | '{' '=' '}' | '{' mapEntry (',' mapEntry)* '}'
+                                               -- headless forms, still accepted; '{=}' is empty
 mapEntry      ::= term '=' term
-optionalTerm  ::= 'given' '(' term ')' | 'none'
+optionalTerm  ::= 'given' term | 'none'       -- argument at postfix precedence, as for 'left'
 pairTerm      ::= '(' term ',' term ')'
 projectTerm   ::= 'project' '(' name ')' '{' name '}'
                 | name '[' name ']'            -- SUGAR (#809): Person[firstName]; canonical
-                | name '/' name                -- SUGAR (#857 R13): Person/firstName
+                                               -- when name's local part is not capitalized
+                | name '/' name                -- SUGAR (#857 R13): Person/firstName; canonical
 recordTerm    ::= 'record' '(' name ')' termFields
                 | name sugarFields             -- SUGAR (#809): Person{a = 1, b}
-setTerm       ::= '{' [term (',' term)*] '}'   -- '{}' is the empty set; nonempty
-                                               -- braces: '=' in entries means map
+setTerm       ::= 'set' '{' [term (',' term)*] '}'
+                                               -- canonical (#857 R7); 'set{}' is the empty set
+                | '{' [term (',' term)*] '}'   -- headless form, still accepted; '{}' is the
+                                               -- empty set; '=' in entries means map
 typeApplicationTerm ::= term '⟨' type '⟩'      -- postfix
 typeLambdaTerm ::= 'Λ' binderName (',' binderName)* '.' term
                                                -- 'Λa,b. T' desugars to 'Λa.Λb. T', same
@@ -340,7 +346,8 @@ typeLambdaTerm ::= 'Λ' binderName (',' binderName)* '.' term
 unitTerm      ::= 'unit'
 unwrapTerm    ::= 'unwrap' '(' name ')'
                 | name '[' ']'                 -- SUGAR (#809): Meters[]; canonical
-                | name '/'                     -- SUGAR (#857 R13): Meters/
+                                               -- when name's local part is not capitalized
+                | name '/'                     -- SUGAR (#857 R13): Meters/; canonical
 variableTerm  ::= name                         -- also primitive references
 wrapTerm      ::= 'wrap' '(' name ')' '{' term '}'
                 | name '{' term '}'            -- SUGAR (#809): Meters{100:int32};
@@ -426,8 +433,8 @@ type          ::= annotatedType | applicationType | effectType | eitherType
 annotatedType ::= type annot
 applicationType ::= type type                  -- adjacency; left-associative:
                                                -- hydra.core.coders.Adapter t1 t2 v1 v2 e
-effectType    ::= 'effect' '<' type '>'
-eitherType    ::= 'either' '<' type ',' type '>'
+effectType    ::= 'effect' type | 'effect' '<' type '>'
+eitherType    ::= 'either' type type | 'either' '<' type ',' type '>'
 forallType    ::= ('forall' | '∀') binder (',' binder)* '.' type
                                                -- either spelling; printed as 'forall' (§2.3)
                                                -- 'forall a, b. T' desugars to 'forall a. forall
@@ -440,26 +447,31 @@ binder        ::= binderName
                 | '(' binderName ':' kind ')'  -- kinded form RESERVED (#226)
 kind          ::= '*' | kind '→' kind          -- RESERVED, not yet emitted
 functionType  ::= type '→' type                -- right-associative
-listType      ::= 'list' '<' type '>'
+listType      ::= 'list' type | 'list' '<' type '>'
 literalType   ::= 'binary' | 'boolean' | 'decimal' | 'string' | intWidth
                 | 'float32' | 'float64'
-mapType       ::= 'map' '<' type ',' type '>'
-optionalType  ::= 'optional' '<' type '>'
+mapType       ::= 'map' type type | 'map' '<' type ',' type '>'
+optionalType  ::= 'optional' type | 'optional' '<' type '>'
 pairType      ::= '(' type ',' type ')'
 recordType    ::= 'record' typeFields          -- row only; no nominal name
-setType       ::= 'set' '<' type '>'
+setType       ::= 'set' type | 'set' '<' type '>'
 unionType     ::= 'union' typeFields
 unitType      ::= 'unit'
 variableType  ::= name
 voidType      ::= 'void'
-wrapType      ::= 'wrap' '(' type ')'          -- body type; no name at type level
+wrapType      ::= 'wrap' type | 'wrap' '(' type ')'
+                                               -- body type; no name at type level
+
+-- Built-in type constructors apply by juxtaposition, like a named type (#857 R8): 'list int32',
+-- 'map string (list int32)'. Each argument is at postfix precedence, so a compound argument is
+-- parenthesized. The angle-bracket forms are still accepted; the printer writes juxtaposition.
 
 typeFields    ::= '{' [typeField (',' typeField)*] '}'
 typeField     ::= name ':' type
 
 -- Type schemes (distinct notation from forallType)
 typeScheme    ::= '∀' [binderName (',' binderName)*] '.'
-                  [schemeConstraints '⇒'] type
+                  [schemeConstraints '⇒'] type [whereClause]
                                                -- only '∀' opens a bare typeScheme's header;
                                                -- 'forall' there starts a forallType body (§2.3).
                                                -- In a type definition, the header's variables
@@ -467,6 +479,9 @@ typeScheme    ::= '∀' [binderName (',' binderName)*] '.'
                                                -- '∀.t' is a monomorphic scheme
 schemeConstraints ::= '(' constraint (',' constraint)* ')'
 constraint    ::= className typeVariable       -- e.g. ordering a
+whereClause   ::= 'where' constraint (',' constraint)* [',']
+                                               -- canonical (#857 D4): the printer writes
+                                               -- constraints here, not in a '(…) ⇒' header
 
 -- Term signatures (hydra.core.typing.TermSignature; distinct from typeScheme):
 -- the notation for a term or primitive definition's ': <signature>' ascription.
@@ -475,8 +490,8 @@ constraint    ::= className typeVariable       -- e.g. ordering a
 -- (#800) -- a bare type (a let-binding's ascription, a type alias, etc.) never
 -- carries 'lazy'.
 termSignature ::= ('∀' | 'forall') [binderName (',' binderName)*] '.'
-                  [schemeConstraints '⇒'] signatureArrow
-                                               -- the header is printed with '∀' 
+                  [schemeConstraints '⇒'] signatureArrow [whereClause]
+                                               -- the header is printed with '∀'
 signatureArrow ::= [lazy] type [positionAnnotation] '→' signatureArrow
                  | type [positionAnnotation]
                                                -- right-associative; 'lazy' may
@@ -499,14 +514,15 @@ Notes:
 - Sets and maps share brace syntax.
   Nonempty braces are a map exactly when entries contain a top-level `=`;
   `{}` is the empty set and `{=}` is the empty map.
+  The printer always writes the headed forms `set{…}` and `map{…}` (#857 R7), whose head decides the kind.
 - Separators: bindings bind with `:=`; fields and map entries use `=`; type fields use `:`.
 - The kinded binder form `forall (f : * → *). τ` is reserved for the kind system (#226)
   and is not yet produced by any printer.
 - `termSignature`'s header (`∀` ... `⇒`) is identical to `typeScheme`'s; only the body differs,
   since a `TermSignature`'s parameters (unlike a bare `type`'s function-arrow chain) can each
   carry a laziness flag. Example: `term ifElse : ∀t. boolean → lazy t → lazy t → t = ...`.
-  A `primitive` definition uses its own named-parameter notation instead (`primitiveSig`, §6.1),
-  not this bare arrow-chain form (#837 card 87).
+  Constraints print as a trailing `where` clause: `term sort : ∀a. list a → list a where ordering a = ...`.
+  A `primitive` definition may also name its parameters (`primitiveSig`, §6.1).
 - **Parameter and result annotations (#857).** A `positionAnnotation` at the very end of a parameter's or the
   result's type annotates that parameter or result (`Parameter.annotations`, `Result.annotations`), not the type.
   Its `description` key, which must be a string literal, sets the description field instead.
@@ -538,7 +554,8 @@ Notes:
     Every token of a path abuts, and the name before `/` must be a capitalized type name, so `a/b` stays
     division. A space after `Meters/` is needed before an argument (`Meters/ x`), since `Meters/x` projects
     field `x`. Chained paths (`Name/f1/f2`) are rejected for now.
-    The printer emits the bracket forms, `Person[firstName]` and `Meters[]`.
+    The printer emits `Person/firstName` and `Meters/` when the type's local name is capitalized (and, for a
+    projection, the field name is bare), and the bracket forms `Person[firstName]` and `Meters[]` otherwise.
   - The whitespace rule is load-bearing: `Name{…}` / `Name[…]` (abutting) are sugar; `Name {…}` /
     `Name […]` (with a space) are ordinary application of `Name` to a set/map/list.
   - **Applied `case` (#809, Wave 2).** `case TypeName scrutinee { variant [binder] = body, …, _ = default }`
@@ -592,7 +609,12 @@ and confirmed by the cross-host formatting tests.
 
 - Canonical output is minimally parenthesized under the precedence table of §3.
   Parenthesization beyond the minimum is grammatically valid input but is not canonical.
-- Canonical spacing: a single space around `:=`, `=`, `→`, `⇒`, and between adjacent
+- **[HYDRA-SYN-CANONICAL-KEYWORD-APPLICATION]** Keyword constructors apply by juxtaposition (#857 R5, R8):
+  `left x`, `right x`, `given x`, and in types `list T`, `map K V`, `wrap T`, with a compound argument
+  parenthesized. An annotated argument is parenthesized too, `wrap ((list T)@{k = v})`, because a `@{…}`
+  after a parenthesized keyword argument annotates the whole application. Collections carry their head:
+  `set{…}`, `map{…}` (R7); an annotation map is the exception and stays headless, `x@{k = v}`.
+- Canonical spacing: a single space around `:=`, `=`, `→`, and between adjacent
   applications (`f x`); a space after `,` everywhere, including inside a `λ`/`Λ`/`∀`
   binder list (`λa, b.`, `Λa, b.`, `∀x, y.`); no space after `λ`/`Λ`/`∀` before the first
   binder, or after the final binder's `.` before the body (`λa, b.body`); no space
@@ -621,8 +643,8 @@ and confirmed by the cross-host formatting tests.
 - The canonical printer backtick-escapes a name if and only if
   one of the three interference cases of §2.4 holds.
 - **[HYDRA-SYN-CANONICAL-NOMINAL-SUGAR]** The canonical printer emits the nominal sugar (#809), not
-  the keyword wrapper, for record (`Name{…}`), injection (`Name{…}`), projection (`Name[field]`),
-  and unwrap (`Name[]`). Record/injection fields print `name = term`, with a unit-valued field
+  the keyword wrapper, for record (`Name{…}`), injection (`Name{…}`), projection (`Name/field`, or
+  `Name[field]` when the path form does not apply; see §3), and unwrap (`Name/`, or `Name[]`). Record/injection fields print `name = term`, with a unit-valued field
   abbreviated bareword `name`. Wrap prints `Name{term}` except when the wrapped body is a bare
   variable, which would reparse as a one-field record; that single case prints the keyword form
   `wrap(Name){x}`. Because injection is distinguished from a one-field record only by the schema,
@@ -658,6 +680,9 @@ aliased, not the syntax of an import line). Produced and consumed by the
 
 ```
 module        ::= moduleDoc? moduleHeader importDecl* definition*
+                                                  -- the printer opens every module with the
+                                                  -- comment line '# hydra-syntax: 2' (#857 R11),
+                                                  -- naming the syntax version it was written in
 
 moduleHeader  ::= 'module' moduleName
 moduleName    ::= name                          -- dotted; read greedily per §2.4
@@ -684,8 +709,14 @@ localName     ::= segment | '`' nameChars '`'     -- unqualified; qualified unde
 -- parameters are NAMED directly in the signature rather than left as a bare arrow chain, and
 -- parameter/result descriptions move into defDoc as '@param'/'@return' lines (§6.2) instead of
 -- living in the signature itself.
-primitiveSig  ::= [('∀' | 'forall') binderName (',' binderName)* '.' [schemeConstraints '⇒']]
+primitiveSig  ::= ':' [('∀' | 'forall') binderName (',' binderName)* '.']
+                  (curriedParam '→')* type [positionAnnotation] [whereClause]
+                                                  -- canonical (#857 D3)
+                | [('∀' | 'forall') binderName (',' binderName)* '.' [schemeConstraints '⇒']]
                   '(' [primitiveParam (',' primitiveParam)*] ')' ':' type [positionAnnotation]
+                                                  -- the #837 form, still accepted
+curriedParam  ::= '(' primitiveParam ')' | [lazy] type [positionAnnotation]
+                                                  -- a parameter is named only in parentheses
 primitiveParam ::= name ':' [lazy] type [positionAnnotation]
                                                   -- positionAnnotation: §3 (#857); a '@param' or
                                                   -- '@return' line overrides its description
@@ -830,13 +861,13 @@ the multi-file entry point (see [downstream-codegen.md](../recipes/downstream-co
 - A `term` definition's `: termSignature` ascription is the term-signature notation of §3
   (`∀` header, `lazy` parameters), not a plain `type`; a `type` definition's own `=` right-hand
   side is always a `typeScheme`, never a `termSignature`. A `primitive` definition uses its own
-  distinct `primitiveSig` notation instead (§6.1) — named parameters plus `: resultType`, with
-  parameter/result descriptions in `defDoc` rather than the signature (#837 card 87).
+  distinct `primitiveSig` notation instead (§6.1): a curried signature in which a parameter may be named
+  (`primitive add : (x: int32) → (y: int32) → int32`), with named parameters' and the result's descriptions in
+  `defDoc` rather than the signature (#837 card 87, #857 D3).
 - The printer emits a `term` definition's `: termSignature` only when the definition carries one
   and relies on inference otherwise; none of the kernel's own `.hydra` term definitions do, so
   every printed `term name = ...` in the corpus omits the ascription.
-- A `type` definition's parameters are printed as a leading `forall a, b.` in the body
-  (`type Pair = forall a, b. (a, b)`).
+- A `type` definition's parameters are printed as declared parameters (`type Pair a b = (a, b)`).
   On input, `type Pair a b = …`, `type Pair = ∀a, b. …` and `type Pair = forall a, b. …` all parse to that same
   `Type.forall` chain, with declared parameters outermost, and the definition's scheme carries no variables
   (#857).
