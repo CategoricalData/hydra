@@ -264,6 +264,7 @@ encodeLiteralType = define "encodeLiteralType" $
     match _LiteralType (var "lt") Nothing [
       _LiteralType_binary>>: constant $ var "xsd" @@ string "base64Binary",
       _LiteralType_boolean>>: constant $ var "xsd" @@ string "boolean",
+      _LiteralType_decimal>>: constant $ var "xsd" @@ string "decimal",
       _LiteralType_float>>: lambda "ft" $
         match _FloatType (var "ft") Nothing [
           _FloatType_float32>>: constant $ var "xsd" @@ string "float",

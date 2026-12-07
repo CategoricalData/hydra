@@ -70,6 +70,12 @@ spec = do
       let wrapped = TermWrap (WrappedTerm (Name "test.Count") (Terms.int32 42))
       shouldSucceed (mapError $ ShaclCoder.encodeTerm testSubject wrapped 0 testGraph)
 
+ H.describe "Shacl.Coder.encodeLiteralType (#880)" $ do
+
+    H.it "maps decimal to a constrained shape (xsd:decimal)" $ do
+      ShaclModel.commonPropertiesConstraints (ShaclCoder.encodeLiteralType LiteralTypeDecimal)
+        `H.shouldNotBe` S.empty
+
  H.describe "Shacl.Coder.encodeType on Type.Wrap (#654 Bug B)" $ do
 
     -- Bug B: encodeType's _Type_wrap case collapsed to `any` (an unconstrained shape),

@@ -158,6 +158,11 @@ encodeLiteral = define "encodeLiteral" $
           Rdf._Literal_lexicalForm>>: Logic.ifElse (var "b") (string "true") (string "false"),
           Rdf._Literal_datatypeIri>>: xmlSchemaDatatypeIri @@ string "boolean",
           Rdf._Literal_languageTag>>: nothing],
+      _Literal_decimal>>: lambda "d" $
+        record Rdf._Literal [
+          Rdf._Literal_lexicalForm>>: Literals.printDecimal (var "d"),
+          Rdf._Literal_datatypeIri>>: xmlSchemaDatatypeIri @@ string "decimal",
+          Rdf._Literal_languageTag>>: nothing],
       _Literal_float>>: lambda "f" $
         match _FloatValue (var "f") Nothing [
           _FloatValue_float32>>: lambda "v" $
