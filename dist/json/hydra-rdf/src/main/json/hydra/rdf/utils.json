@@ -185,6 +185,26 @@
                                         "name": "languageTag",
                                         "term": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "hydra.rdf.syntax.LanguageTag"}}}}]}}}}},
                           {
+                            "name": "decimal",
+                            "handler": {
+                              "lambda": {
+                                "parameter": "d",
+                                "domain": {"literal": "decimal"},
+                                "body": {
+                                  "record": {
+                                    "typeName": "hydra.rdf.syntax.Literal",
+                                    "fields": [
+                                      {
+                                        "name": "lexicalForm",
+                                        "term": {"application": {"function": {"variable": "hydra.core.lib.literals.printDecimal"}, "argument": {"variable": "d"}}}},
+                                      {
+                                        "name": "datatypeIri",
+                                        "term": {
+                                          "application": {"function": {"variable": "hydra.rdf.utils.xmlSchemaDatatypeIri"}, "argument": {"literal": {"string": "decimal"}}}}},
+                                      {
+                                        "name": "languageTag",
+                                        "term": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "hydra.rdf.syntax.LanguageTag"}}}}]}}}}},
+                          {
                             "name": "float",
                             "handler": {
                               "lambda": {
