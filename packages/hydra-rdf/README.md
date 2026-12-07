@@ -11,6 +11,18 @@ For background on how Hydra relates to RDF and SHACL, see the
 - **RDF 1.1 syntax model** — IRIs, literals, blank nodes, triples, graphs, datasets.
 - **SHACL syntax model and coder** — maps Hydra types to SHACL shapes and Hydra terms to
   RDF descriptions (the data triples that conform to those shapes).
+  Details of the encoding that matter when validating:
+  - A union is an `sh:xone` over one-property shapes, so a variant is recognised by the presence of its property.
+    The term encoder therefore always emits that property: a unit payload, a none, or an empty set becomes a
+    typed marker node (`hydra.core.model.Unit`).
+    For the same reason a union branch requires its property (`minCount 1`) even when the payload is
+    `optional` or a `set`, whose payload value is then left unconstrained.
+  - Each union branch also carries a presence-only guard (same path, `minCount 1`, no `sh:node`) beside the full
+    property shape.
+    Validators such as pyshacl skip a self-recursive property shape and count it as conforming, so without the
+    guard a branch like `Type.set` (which recurses into `Type`) would match every node and break the `sh:xone`.
+  - SHACL is not polymorphic: a `forall` is encoded with its bound variable as an unconstrained value, and an
+    applied type `F x` is encoded as `F`.
 - **OWL 2 syntax model** — full coverage of OWL 2 classes, properties, individuals, and axioms.
   Syntax only; there is no OWL coder yet.
 - **ShEx syntax model.**
