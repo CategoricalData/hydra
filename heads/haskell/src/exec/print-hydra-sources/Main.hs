@@ -111,8 +111,11 @@ existingFileHasComments path = do
       case ParsePackaging.parseModuleRaw text of
         Left _ -> return False
         Right m ->
+          -- Compare rendered forms, not with (/=): a float NaN literal is never equal to itself, so a
+          -- comment-free module holding one (test.lib.math, test.lib.equality, test.json.roundtrip)
+          -- would otherwise always look commented (#857).
           let stripped = [ParsePackaging.stripCommentsInDefinition d | d <- moduleDefinitions m]
-          in return (stripped /= moduleDefinitions m)
+          in return (show stripped /= show (moduleDefinitions m))
 
 -- | Print one module, round-trip check it, and write it only if the check passes AND (#842) the
 -- existing file on disk (if any) carries no '#' comment that this plain DSL-print would silently
