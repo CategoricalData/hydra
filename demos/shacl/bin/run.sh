@@ -137,7 +137,7 @@ if [ "$SKIP_VALIDATE" = false ]; then
       echo -e "  ${BOLD}Conforming data:${NC}"
       echo "    Shapes: $SHAPES_FILE"
       echo "    Data:   $DATA_FILE"
-      if "$PYSHACL" -s "$SHAPES_FILE" -sf nt -df nt "$DATA_FILE" > "$RUN_DIR/validation_conforming.txt" 2>&1; then
+      if "$PYSHACL" -s "$SHAPES_FILE" -sf nt -df nt --max-depth 60 "$DATA_FILE" > "$RUN_DIR/validation_conforming.txt" 2>&1; then
         echo -e "    ${GREEN}CONFORMS${NC} (as expected)"
       else
         echo -e "    ${RED}NON-CONFORMANT${NC} (unexpected! exit code $?)"
@@ -151,10 +151,15 @@ if [ "$SKIP_VALIDATE" = false ]; then
         echo -e "  ${BOLD}Non-conforming data:${NC}"
         echo "    Shapes: $SHAPES_FILE"
         echo "    Data:   $INVALID_FILE"
-        if "$PYSHACL" -s "$SHAPES_FILE" -sf nt -df nt "$INVALID_FILE" > "$RUN_DIR/validation_invalid.txt" 2>&1; then
+        # pyshacl exits 0 when the data conforms, 1 on violations, and 2 on a runtime error
+        rc=0
+        "$PYSHACL" -s "$SHAPES_FILE" -sf nt -df nt --max-depth 60 "$INVALID_FILE" > "$RUN_DIR/validation_invalid.txt" 2>&1 || rc=$?
+        if [ "$rc" -eq 0 ]; then
           echo -e "    ${YELLOW}CONFORMS${NC} (unexpected — violations not detected)"
-        else
+        elif [ "$rc" -eq 1 ]; then
           echo -e "    ${RED}NON-CONFORMANT${NC} (as expected)"
+        else
+          echo -e "    ${YELLOW}ERROR${NC} (unexpected — pyshacl exit code $rc)"
         fi
         echo ""
         echo "    Validation report:"

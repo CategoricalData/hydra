@@ -183,16 +183,16 @@ tryEncode subject term cx graph =
 -- wrong value types, etc.
 generateInvalidData :: String
 generateInvalidData = triplesToNtriples $
-  -- A Module missing its required "namespace" field
-  [ triple "urn:invalid:module1" (rdfType) "urn:hydra.module.Module"
-  , tripleL "urn:invalid:module1" "urn:hydra.module#moduleDescription" "A module with no namespace"
+  -- A Module missing its required "name" field (and everything else)
+  [ triple "urn:invalid:module1" (rdfType) "urn:hydra.core.packaging.Module"
+  , tripleL "urn:invalid:module1" "urn:hydra.core.packaging#moduleDescription" "A module with no name"
   ] ++
   -- A ModuleName with a non-string value (integer instead of string)
-  [ triple "urn:invalid:ns1" (rdfType) "urn:hydra.module.ModuleName"
-  , tripleInt "urn:invalid:ns1" "urn:hydra.module#namespace" 42
+  [ triple "urn:invalid:ns1" (rdfType) "urn:hydra.core.packaging.ModuleName"
+  , tripleInt "urn:invalid:ns1" "urn:hydra.core.packaging#moduleNameValue" 42
   ] ++
-  -- A QualifiedName missing its required "local" field
-  [ triple "urn:invalid:qn1" (rdfType) "urn:hydra.module.QualifiedName"
+  -- A TermDefinition missing its required "name" field
+  [ triple "urn:invalid:td1" (rdfType) "urn:hydra.core.packaging.TermDefinition"
   ]
   where
     rdfType = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
