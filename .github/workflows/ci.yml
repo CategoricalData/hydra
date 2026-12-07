@@ -672,7 +672,10 @@ jobs:
     # `haskell` job (which budgets 300min), plus the seeder build, and it pays
     # the full cold-clone JSON-generation cost (no incremental digest; see #592).
     # The original 90min ceiling was an optimistic underestimate that timed out.
-    timeout-minutes: 240
+    # 240min also became too tight as the kernel grew: runs took 3h41m-3h58m in
+    # early December 2026 and one hit the limit, so it now matches the 300min-plus
+    # budget of the `haskell` job, below GitHub's 360min cap for hosted runners.
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
       - uses: haskell-actions/setup@v2
