@@ -35,6 +35,7 @@
         "hydra.pg.rdf.environment",
         "hydra.pg.rdf.mappings",
         "hydra.pg.subtermGraph",
+        "hydra.pg.subtypeGraph",
         "hydra.pg.termsToElements",
         "hydra.pg.tinkerpop.examples.modern",
         "hydra.pg.tinkerpop.features",
@@ -44,7 +45,7 @@
         "hydra.pg.validate.model",
         "hydra.pg.validate.neo4j"
       ],
-      "test": ["hydra.pg.test.subtermGraph", "hydra.pg.test.testSuite"]
+      "test": ["hydra.pg.test.subtermGraph", "hydra.pg.test.subtypeGraph", "hydra.pg.test.testSuite"]
     }
   },
   "generation": {
