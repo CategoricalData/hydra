@@ -64,7 +64,7 @@ run_host() {
 
   case "$host" in
     haskell)
-      local driver="$REPO_ROOT/demos/src/main/haskell/Hydra/Ext/Demos/Shacl/Demo.hs"
+      local driver="$REPO_ROOT/demos/src/main/haskell/Hydra/Demos/Shacl/Demo.hs"
       if [ ! -f "$driver" ]; then
         echo -e "  ${YELLOW}SKIPPED${NC} (driver not found)"; return
       fi
