@@ -76,6 +76,22 @@ spec = do
       ShaclModel.commonPropertiesConstraints (ShaclCoder.encodeLiteralType LiteralTypeDecimal)
         `H.shouldNotBe` S.empty
 
+ H.describe "Shacl.Coder.encodeType on polymorphic types (#881)" $ do
+
+    H.it "encodes a forall record, with the bound variable unconstrained" $ do
+      let box = TypeForall (ForallType (Name "a") (TypeRecord [
+                  FieldType (Name "id") (TypeLiteral LiteralTypeString),
+                  FieldType (Name "content") (TypeVariable (Name "a"))]))
+      case mapError $ ShaclCoder.encodeType (Name "test.Box") box testContext of
+        Left e -> H.expectationFailure $ "encodeType failed: " ++ e
+        Right props -> ShaclModel.commonPropertiesConstraints props `H.shouldNotBe` S.empty
+
+    H.it "encodes an applied type as its function (sh:node Box)" $ do
+      let applied = TypeApplication (ApplicationType (TypeVariable (Name "test.Box")) (TypeVariable (Name "test.Item")))
+          direct = TypeVariable (Name "test.Box")
+      (mapError $ ShaclCoder.encodeType (Name "test.Shipment") applied testContext)
+        `H.shouldBe` (mapError $ ShaclCoder.encodeType (Name "test.Shipment") direct testContext)
+
  H.describe "Shacl.Coder.encodeType on Type.Wrap (#654 Bug B)" $ do
 
     -- Bug B: encodeType's _Type_wrap case collapsed to `any` (an unconstrained shape),

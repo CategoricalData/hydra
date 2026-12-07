@@ -59,6 +59,7 @@ import qualified Hydra.Sources.Kernel.Terms.Names          as Names
 import qualified Hydra.Sources.Kernel.Terms.Reduction      as Reduction
 import qualified Hydra.Sources.Kernel.Terms.Reflect        as Reflect
 import qualified Hydra.Sources.Kernel.Terms.Rewriting      as Rewriting
+import qualified Hydra.Sources.Kernel.Terms.Variables      as Variables
 import qualified Hydra.Sources.Kernel.Terms.Strip          as Strip
 import qualified Hydra.Sources.Kernel.Terms.Serialization  as Serialization
 import qualified Hydra.Sources.Kernel.Terms.Print.Paths as PrintPaths
@@ -96,7 +97,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = Bootstrap.unqualifiedDep <$> ([Names.ns, Strip.ns, Annotations.ns, Constants.ns, ModuleName "hydra.core.decode.model", ExtractCore.ns, Formatting.ns, Lexical.ns, RdfUtils.ns, Rewriting.ns] L.++ (ShaclModel.ns:RdfSyntax.ns:KernelTypes.kernelTypesModuleNames)),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> ([Names.ns, Strip.ns, Annotations.ns, Constants.ns, ModuleName "hydra.core.decode.model", ExtractCore.ns, Formatting.ns, Lexical.ns, RdfUtils.ns, Rewriting.ns, Variables.ns] L.++ (ShaclModel.ns:RdfSyntax.ns:KernelTypes.kernelTypesModuleNames)),
             moduleMetadata = Bootstrap.descriptionMetadata (Just "SHACL coder: converts Hydra types and terms to SHACL shapes and RDF descriptions")}
   where
     definitions = [
@@ -379,7 +380,15 @@ encodeType = define "encodeType" $
   lambda "tname" $ lambda "typ" $ lambda "cx" $ lets [
     "any">: right (common @@ (list ([] :: [TypedTerm Shacl.CommonConstraint])))] $
     match _Type (Strip.deannotateType @@ var "typ") (Just (unexpectedE @@ string "type" @@ string "unsupported type variant")) [
+      -- #881: SHACL is not polymorphic; erase type parameters. A forall's bound variable becomes
+      -- "any value" (unit encodes as no constraint), and an application F x is encoded as F.
+      _Type_application>>: lambda "at" $
+        encodeType @@ var "tname" @@ (Core.applicationTypeFunction (var "at")) @@ var "cx",
       _Type_either>>: lambda "_" $ var "any",
+      _Type_forall>>: lambda "ft" $
+        encodeType @@ var "tname" @@
+          (Variables.replaceFreeTypeVariable @@ (Core.forallTypeParameter (var "ft")) @@ (inject _Type _Type_unit unit) @@ (Core.forallTypeBody (var "ft"))) @@
+          var "cx",
       _Type_list>>: lambda "_" $ var "any",
       _Type_literal>>: lambda "lt" $ right (encodeLiteralType @@ var "lt"),
       _Type_map>>: lambda "_" $ var "any",
