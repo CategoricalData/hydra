@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Test cases for qualified-name construction
 module hydra.core.test.names
 
@@ -19,7 +20,7 @@ term composeProvisionNameTests =
         name = "definition with namespace",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ_. Name[]
+            actual = λ_. Name/
                   (composeProvisionName
                     Name{"hydra.core.lib.lists.concat"}
                     "emptyLists"),
@@ -31,7 +32,7 @@ term composeProvisionNameTests =
         name = "local name with no namespace",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ_. Name[]
+            actual = λ_. Name/
                   (composeProvisionName
                     Name{"concat"}
                     "emptyLists"),
@@ -43,7 +44,7 @@ term composeProvisionNameTests =
         name = "module name as the enclosing entity",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ_. Name[]
+            actual = λ_. Name/
                   (composeProvisionName
                     Name{"hydra.core.model"}
                     "termOrdering"),
@@ -55,7 +56,7 @@ term composeProvisionNameTests =
         name = "composing onto an already-composed provision name (module > definition > provision)",
         case = TestCase{
           universal = UniversalTestCase{
-            actual = λ_. Name[]
+            actual = λ_. Name/
                   (composeProvisionName
                     (composeProvisionName
                       Name{"hydra.core.lib.lists"}

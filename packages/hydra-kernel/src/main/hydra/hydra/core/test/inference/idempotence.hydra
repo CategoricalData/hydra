@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Idempotence tests for type inference: infer(infer(e)) == infer(e). A curated corpus covering lambdas, let-polymorphism, primitives, and phantom type variables -- the term shapes most likely to exercise the re-inference cases (inferTypeOfTypeApplication, inferTypeOfTypeLambda) named in #611.
 module hydra.core.test.inference.idempotence
 
@@ -636,10 +637,10 @@ term testGroupForPrimitives =
                         function = Term{
                           variable = Name{"hydra.core.lib.eithers.isLeft"}},
                         argument = Term{
-                          either = left(Term{
+                          either = left Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  int32 = 42:int32}}})}}}),
+                                  int32 = 42:int32}}}}}}),
             expected = λ_. eithers.either
                   (λe. concat2
                       "INFERENCE ERROR (pass 1): "
@@ -654,10 +655,10 @@ term testGroupForPrimitives =
                         function = Term{
                           variable = Name{"hydra.core.lib.eithers.isLeft"}},
                         argument = Term{
-                          either = left(Term{
+                          either = left Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  int32 = 42:int32}}})}}})}},
+                                  int32 = 42:int32}}}}}})}},
         description = none,
         tags = [],
         provisions = []},

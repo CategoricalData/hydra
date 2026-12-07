@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Type and term classification predicates
 module hydra.core.predicates
 
@@ -28,146 +29,159 @@ import hydra.core.strip
 import hydra.core.variants
 
 ## Check if a binding needs to be treated as a function
-term isComplexBinding =
-  λtc, b.
-    let `term` := Binding[term] b in
-    let mts := Binding[typeScheme] b in
-    match
-      mts
-      (isComplexTerm tc `term`)
-      (λts.
-        let isPolymorphic := not (lists.isEmpty (TypeScheme[variables] ts)) in
-        let isNonNullary := gt (typeArity (TypeScheme[body] ts)) 0:int32 in
-        let isComplex := isComplexTerm tc `term` in
-        or (or isPolymorphic isNonNullary) isComplex)
+term isComplexBinding = λtc, b.
+  let `term` := Binding/term b in
+  let mts := Binding/typeScheme b in
+  match
+    mts
+    (isComplexTerm tc `term`)
+    (λts.
+      let isPolymorphic := not (lists.isEmpty (TypeScheme/variables ts)) in
+      let isNonNullary := gt (typeArity (TypeScheme/body ts)) 0:int32 in
+      let isComplex := isComplexTerm tc `term` in
+      or (or isPolymorphic isNonNullary) isComplex)
 
 ## Check if a term needs to be treated as a function rather than a simple value
-term isComplexTerm =
-  λtc, t. case Term t {
-      let _ = true,
-      typeApplication _ = true,
-      typeLambda _ = true,
-      variable name = isComplexVariable tc name,
-      _ = lists.foldl (λb, sub. or b (isComplexTerm tc sub)) false (subterms t)}
+term isComplexTerm = λtc, t. case Term t {
+    let _ = true,
+    typeApplication _ = true,
+    typeLambda _ = true,
+    variable name = isComplexVariable tc name,
+    _ = lists.foldl (λb, sub. or b (isComplexTerm tc sub)) false (subterms t)}
 
 ## Check if a variable is bound to a complex term
-term isComplexVariable =
-  λtc, name.
-    let metaLookup := maps.lookup name (Graph[metadata] tc)
-    in ifElse
-      (isGiven metaLookup)
+term isComplexVariable = λtc, name.
+  let metaLookup := maps.lookup name (Graph/metadata tc)
+  in ifElse
+    (isGiven metaLookup)
+    true
+    (ifElse
+      (sets.member name (Graph/lambdaVariables tc))
       true
-      (ifElse
-        (sets.member name (Graph[lambdaVariables] tc))
-        true
-        (let typeLookup := maps.lookup name (Graph[boundTypes] tc)
+      (let typeLookup := maps.lookup name (Graph/boundTypes tc)
+      in match
+        typeLookup
+        (let primLookup := maps.lookup name (Graph/primitives tc)
         in match
-          typeLookup
-          (let primLookup := maps.lookup name (Graph[primitives] tc)
-          in match
-            primLookup
-            true
-            (λprim. gt
-                (typeSchemeArity
-                  (termSignatureToTypeScheme (PrimitiveDefinition[signature] (Primitive[definition] prim))))
-                0:int32))
-          (λts. gt (typeSchemeArity ts) 0:int32)))
+          primLookup
+          true
+          (λprim. gt
+              (typeSchemeArity
+                (termSignatureToTypeScheme
+                  (PrimitiveDefinition/signature (Primitive/definition prim))))
+              0:int32))
+        (λts. gt (typeSchemeArity ts) 0:int32)))
 
 ## Determines whether a given term is an encoded term (meta-level term)
-term isEncodedTerm =
-  λt. case Term (deannotateTerm t) {
-      application a = isEncodedTerm (Application[function] a),
-      inject i = equal "hydra.core.model.Term" (Name[] (Injection[typeName] i)),
-      _ = false}
+term isEncodedTerm = λt. case Term (deannotateTerm t) {
+    application a = isEncodedTerm (Application/function a),
+    inject i = equal "hydra.core.model.Term" (Name/ (Injection/typeName i)),
+    _ = false}
 
 ## Determines whether a given term is an encoded type
-term isEncodedType =
-  λt. case Term (deannotateTerm t) {
-      application a = isEncodedType (Application[function] a),
-      inject i = equal "hydra.core.model.Type" (Name[] (Injection[typeName] i)),
-      _ = false}
+term isEncodedType = λt. case Term (deannotateTerm t) {
+    application a = isEncodedType (Application/function a),
+    inject i = equal "hydra.core.model.Type" (Name/ (Injection/typeName i)),
+    _ = false}
 
 ## Check if a row type represents an enum (all fields are unit-typed)
-term isEnumRowType = λrt. lists.foldl and true (lists.map (λf. isUnitType (deannotateType (FieldType[type] f))) rt)
+term isEnumRowType = λrt. lists.foldl and true (lists.map (λf. isUnitType (deannotateType (FieldType/type f))) rt)
 
 ## Check if a type is an enum type
 term isEnumType = λtyp. case Type (deannotateType typ) {union rt = isEnumRowType rt, _ = false}
 
 ## Check whether a type is a nominal type definition (record, union, wrap, or forall wrapping one). Type aliases (applications, functions, literal types, etc.) return false.
-term isNominalType =
-  λtyp. case Type (deannotateType typ) {
-      record rt = true,
-      union rt = true,
-      wrap wt = true,
-      forall fa = isNominalType (ForallType[body] fa),
-      _ = false}
+term isNominalType = λtyp. case Type (deannotateType typ) {
+    record rt = true,
+    union rt = true,
+    wrap wt = true,
+    forall fa = isNominalType (ForallType/body fa),
+    _ = false}
 
 ## Check if an element is serializable (no function, effect, or void types in dependencies) (Either version)
-term isSerializable =
-  λcx, graph, el.
-    let variants := λtyp. lists.map
-          typeVariant
-          (foldOverType TraversalOrder{pre} (λm, t. lists.cons t m) [] typ)
-    in eithers.map
-      (λdeps.
-        let allVariants := sets.fromList (lists.concat (lists.map variants (maps.elems deps)))
-        in not
+term isSerializable = λcx, graph, el.
+  let variants := λtyp. lists.map
+        typeVariant
+        (foldOverType
+          TraversalOrder{pre}
+          (λm, t. lists.cons t m)
+          []
+          typ)
+  in eithers.map
+    (λdeps.
+      let allVariants := sets.fromList
+          (lists.concat (lists.map variants (maps.elems deps)))
+      in not
+        (or
+          (sets.member TypeVariant{`effect`} allVariants)
           (or
-            (sets.member TypeVariant{`effect`} allVariants)
-            (or (sets.member TypeVariant{function} allVariants) (sets.member TypeVariant{`void`} allVariants))))
-      (typeDependencies cx graph false identity (Binding[name] el))
+            (sets.member TypeVariant{function} allVariants)
+            (sets.member TypeVariant{`void`} allVariants))))
+    (typeDependencies cx graph false identity (Binding/name el))
 
 ## Check if a type (by name) is serializable, resolving all type dependencies (no function, effect, or void types) (Either version)
-term isSerializableByName =
-  λcx, graph, name.
-    let variants := λtyp. lists.map
-          typeVariant
-          (foldOverType TraversalOrder{pre} (λm, t. lists.cons t m) [] typ)
-    in eithers.map
-      (λdeps.
-        let allVariants := sets.fromList (lists.concat (lists.map variants (maps.elems deps)))
-        in not
+term isSerializableByName = λcx, graph, name.
+  let variants := λtyp. lists.map
+        typeVariant
+        (foldOverType
+          TraversalOrder{pre}
+          (λm, t. lists.cons t m)
+          []
+          typ)
+  in eithers.map
+    (λdeps.
+      let allVariants := sets.fromList
+          (lists.concat
+            (lists.map variants (maps.elems deps)))
+      in not
+        (or
+          (sets.member TypeVariant{`effect`} allVariants)
           (or
-            (sets.member TypeVariant{`effect`} allVariants)
-            (or
-              (sets.member TypeVariant{function} allVariants)
-              (sets.member TypeVariant{`void`} allVariants))))
-      (typeDependencies cx graph false identity name)
+            (sets.member TypeVariant{function} allVariants)
+            (sets.member TypeVariant{`void`} allVariants))))
+    (typeDependencies cx graph false identity name)
 
 ## Check if a type is serializable (no function, effect, or void types in the type itself)
-term isSerializableType =
-  λtyp.
-    let allVariants := sets.fromList
-        (lists.map typeVariant (foldOverType TraversalOrder{pre} (λm, t. lists.cons t m) [] typ))
-    in not
+term isSerializableType = λtyp.
+  let allVariants := sets.fromList
+      (lists.map
+        typeVariant
+        (foldOverType TraversalOrder{pre} (λm, t. lists.cons t m) [] typ))
+  in not
+    (or
+      (sets.member TypeVariant{`effect`} allVariants)
       (or
-        (sets.member TypeVariant{`effect`} allVariants)
-        (or (sets.member TypeVariant{function} allVariants) (sets.member TypeVariant{`void`} allVariants)))
+        (sets.member TypeVariant{function} allVariants)
+        (sets.member TypeVariant{`void`} allVariants)))
 
 ## Check if a term is trivially cheap (no thunking needed)
-term isTrivialTerm =
-  λt. case Term (deannotateTerm t) {
-      literal _ = true,
-      variable nm = equal (lists.length (splitOn "." (Name[] nm))) 1:int32,
-      unit _ = true,
-      application app = let fun := Application[function] app in
-        let arg := Application[argument] app in
-        case Term fun {project _ = isTrivialTerm arg, unwrap _ = isTrivialTerm arg, _ = false},
-      optional opt = match opt true (λinner. isTrivialTerm inner),
-      record rec = lists.foldl (λacc, fld. and acc (isTrivialTerm (Field[term] fld))) true (Record[fields] rec),
-      wrap wt = isTrivialTerm (WrappedTerm[body] wt),
-      typeApplication ta = isTrivialTerm (TypeApplicationTerm[body] ta),
-      typeLambda tl = isTrivialTerm (TypeLambda[body] tl),
-      _ = false}
+term isTrivialTerm = λt. case Term (deannotateTerm t) {
+    literal _ = true,
+    variable nm = equal (lists.length (splitOn "." (Name/ nm))) 1:int32,
+    unit _ = true,
+    application app = let fun := Application/function app in
+      let arg := Application/argument app in
+      case Term fun {
+        project _ = isTrivialTerm arg,
+        unwrap _ = isTrivialTerm arg,
+        _ = false},
+    optional opt = match opt true (λinner. isTrivialTerm inner),
+    record rec = lists.foldl
+        (λacc, fld. and acc (isTrivialTerm (Field/term fld)))
+        true
+        (Record/fields rec),
+    wrap wt = isTrivialTerm (WrappedTerm/body wt),
+    typeApplication ta = isTrivialTerm (TypeApplicationTerm/body ta),
+    typeLambda tl = isTrivialTerm (TypeLambda/body tl),
+    _ = false}
 
 ## Check whether a type is a type (always true for non-encoded types)
-term isType =
-  λt. case Type (deannotateType t) {
-      application a = isType (ApplicationType[function] a),
-      forall l = isType (ForallType[body] l),
-      union rt = false,
-      variable v = equal v Name{"hydra.core.model.Type"},
-      _ = false}
+term isType = λt. case Type (deannotateType t) {
+    application a = isType (ApplicationType/function a),
+    forall l = isType (ForallType/body l),
+    union rt = false,
+    variable v = equal v Name{"hydra.core.model.Type"},
+    _ = false}
 
 ## Check whether a term is the unit term
 term isUnitTerm = λt. case Term t {unit _ = true, _ = false}
@@ -176,35 +190,37 @@ term isUnitTerm = λt. case Term t {unit _ = true, _ = false}
 term isUnitType = λtyp. case Type typ {unit _ = true, _ = false}
 
 ## Get all type dependencies for a given type name (Either version)
-term typeDependencies =
-  λcx, graph, withSchema, transform, name.
-    let requireType := λname.
-        let cx1 := cx
-        in eithers.bind
-          (requireBinding graph name)
-          (λel. eithers.bimap
-              (λ`_e`. Error{decoding = `_e`})
-              (λ`_a`. `_a`)
-              (model.type graph (Binding[term] el))) in
-    let toPair := λname. eithers.map
-          (λtyp. (name, transform typ))
-          (requireType name) in
-    let deps := λseeds, names. ifElse
-          (sets.isEmpty seeds)
-          right(names)
-          (eithers.bind
-            (eithers.mapList toPair (sets.toList seeds))
-            (λpairs.
-              let newNames := maps.union names (maps.fromList pairs) in
-              let refs := lists.foldl
-                  sets.union
-                  sets.empty
-                  (lists.map
-                    (λpair. typeDependencyNames
-                        withSchema
-                        (second pair))
-                    pairs) in
-              let visited := sets.fromList (maps.keys names) in
-              let newSeeds := sets.difference refs visited in
-              deps newSeeds newNames)) in
-    deps (sets.singleton name) maps.empty
+term typeDependencies = λcx, graph, withSchema, transform, name.
+  let requireType := λname.
+      let cx1 := cx
+      in eithers.bind
+        (requireBinding graph name)
+        (λel. eithers.bimap
+            (λ`_e`. Error{
+                decoding = `_e`})
+            (λ`_a`. `_a`)
+            (model.type graph (Binding/term el))) in
+  let toPair := λname. eithers.map
+        (λtyp. (name, transform typ))
+        (requireType name) in
+  let deps := λseeds, names. ifElse
+        (sets.isEmpty seeds)
+        (right names)
+        (eithers.bind
+          (eithers.mapList
+            toPair
+            (sets.toList seeds))
+          (λpairs.
+            let newNames := maps.union names (maps.fromList pairs) in
+            let refs := lists.foldl
+                sets.union
+                sets.empty
+                (lists.map
+                  (λpair. typeDependencyNames
+                      withSchema
+                      (second pair))
+                  pairs) in
+            let visited := sets.fromList (maps.keys names) in
+            let newSeeds := sets.difference refs visited in
+            deps newSeeds newNames)) in
+  deps (sets.singleton name) maps.empty

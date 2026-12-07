@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Module dependency module name analysis
 module hydra.core.analysis
 
@@ -30,585 +31,634 @@ import hydra.core.util
 import hydra.core.variables
 
 ## Add names to existing module names mapping
-term addNamesToModuleNames =
-  λencodeModuleName, names, ns0.
-    let nss := sets.fromList (optionals.givens (lists.map moduleNameOf (sets.toList names))) in
-    let toPair := λns. (ns, encodeModuleName ns) in
-    ModuleNames{
-      focus = ModuleNames[focus] ns0,
-      mapping = maps.union
-          (ModuleNames[mapping] ns0)
-          (maps.fromList (lists.map toPair (sets.toList nss)))}
+term addNamesToModuleNames = λencodeModuleName, names, ns0.
+  let nss := sets.fromList
+      (optionals.givens
+        (lists.map moduleNameOf (sets.toList names))) in
+  let toPair := λns. (ns, encodeModuleName ns) in
+  ModuleNames{
+    focus = ModuleNames/focus ns0,
+    mapping = maps.union
+        (ModuleNames/mapping ns0)
+        (maps.fromList
+          (lists.map toPair (sets.toList nss)))}
 
 ## Find every lambda/let/forall-bound name anywhere within a list of definitions
-term allBinderNamesInDefinitions =
-  λdefs.
-    let binderSetOf := λdef. case Definition def {
-          type td = sets.union
-              (sets.fromList (TypeScheme[variables] (TypeDefinition[body] td)))
-              (allBinderNamesInType (TypeScheme[body] (TypeDefinition[body] td))),
-          term termDef = allBinderNamesInTerm (TermDefinition[body] termDef),
-          primitive primDef = sets.fromList
-              (TypeScheme[variables]
-                (termSignatureToTypeScheme
-                  (PrimitiveDefinition[signature] primDef)))}
-    in sets.unions (lists.map binderSetOf defs)
+term allBinderNamesInDefinitions = λdefs.
+  let binderSetOf := λdef. case Definition def {
+        type td = sets.union
+            (sets.fromList
+              (TypeScheme/variables
+                (TypeDefinition/body td)))
+            (allBinderNamesInType
+              (TypeScheme/body (TypeDefinition/body td))),
+        term termDef = allBinderNamesInTerm
+            (TermDefinition/body termDef),
+        primitive primDef = sets.fromList
+            (TypeScheme/variables
+              (termSignatureToTypeScheme
+                (PrimitiveDefinition/signature primDef)))}
+  in sets.unions (lists.map binderSetOf defs)
 
 ## Find every name bound by a lambda or let-binding anywhere within a term, including nested binders
-term allBinderNamesInTerm =
-  λ`term`.
-    let ownBinders := case Term `term` {
-        lambda l = sets.singleton (Lambda[parameter] l),
-        let l = sets.fromList (lists.map Binding[name] (Let[bindings] l)),
-        _ = sets.empty}
-    in lists.foldl (λs, t. sets.union s (allBinderNamesInTerm t)) ownBinders (subterms `term`)
+term allBinderNamesInTerm = λ`term`.
+  let ownBinders := case Term `term` {
+      lambda l = sets.singleton (Lambda/parameter l),
+      let l = sets.fromList
+          (lists.map Binding/name (Let/bindings l)),
+      _ = sets.empty}
+  in lists.foldl
+    (λs, t. sets.union s (allBinderNamesInTerm t))
+    ownBinders
+    (subterms `term`)
 
 ## Find every name bound by a forall anywhere within a type, including nested binders
-term allBinderNamesInType =
-  λtyp.
-    let ownBinders := case Type typ {forall ft = sets.singleton (ForallType[parameter] ft), _ = sets.empty}
-    in lists.foldl (λs, t. sets.union s (allBinderNamesInType t)) ownBinders (subtypes typ)
+term allBinderNamesInType = λtyp.
+  let ownBinders := case Type typ {
+      forall ft = sets.singleton (ForallType/parameter ft),
+      _ = sets.empty}
+  in lists.foldl (λs, t. sets.union s (allBinderNamesInType t)) ownBinders (subtypes typ)
 
 ## Analyze a function term, collecting lambdas, type lambdas, lets, and type applications
-term analyzeFunctionTerm =
-  λcx, getTC, setTC, env, `term`. analyzeFunctionTermWith
-      cx
-      (λg, b. ifElse
-          (isComplexBinding g b)
-          given(Term{literal = Literal{boolean = true}})
-          none)
-      getTC
-      setTC
-      env
-      `term`
+term analyzeFunctionTerm = λcx, getTC, setTC, env, `term`. analyzeFunctionTermWith
+    cx
+    (λg, b. ifElse
+        (isComplexBinding g b)
+        (given Term{literal = Literal{boolean = true}})
+        none)
+    getTC
+    setTC
+    env
+    `term`
 
 ## Analyze a function term with configurable binding metadata
-term analyzeFunctionTermWith =
-  λcx, forBinding, getTC, setTC, env, `term`. analyzeFunctionTermWithGather
-      cx
-      forBinding
-      getTC
-      setTC
-      true
-      env
-      []
-      []
-      []
-      []
-      []
-      `term`
+term analyzeFunctionTermWith = λcx, forBinding, getTC, setTC, env, `term`. analyzeFunctionTermWithGather
+    cx
+    forBinding
+    getTC
+    setTC
+    true
+    env
+    []
+    []
+    []
+    []
+    []
+    `term`
 
 ## Final step of the function-term walk: type-apply the body and assemble the FunctionStructure
-term analyzeFunctionTermWithFinish =
-  λcx, getTC, fEnv, tparams, args, bindings, doms, tapps, body.
-    let bodyWithTapps := lists.foldl
-        (λtrm, typ. Term{
-            typeApplication = TypeApplicationTerm{
-              body = trm,
-              type = typ}})
-        body
-        tapps in
-    let mcod := eithers.either
-        (λ_. none)
-        (λc. given(c))
-        (typeOfTerm cx (getTC fEnv) bodyWithTapps) in
-    right(FunctionStructure{
-      typeParams = lists.reverse tparams,
-      params = lists.reverse args,
-      bindings = bindings,
-      body = bodyWithTapps,
-      domains = lists.reverse doms,
-      codomain = mcod,
-      environment = fEnv})
+term analyzeFunctionTermWithFinish = λcx, getTC, fEnv, tparams, args, bindings, doms, tapps, body.
+  let bodyWithTapps := lists.foldl
+      (λtrm, typ. Term{
+          typeApplication = TypeApplicationTerm{
+            body = trm,
+            type = typ}})
+      body
+      tapps in
+  let mcod := eithers.either
+      (λ_. none)
+      (λc. given c)
+      (typeOfTerm cx (getTC fEnv) bodyWithTapps) in
+  right FunctionStructure{
+    typeParams = lists.reverse tparams,
+    params = lists.reverse args,
+    bindings = bindings,
+    body = bodyWithTapps,
+    domains = lists.reverse doms,
+    codomain = mcod,
+    environment = fEnv}
 
 ## Recursive step of the function-term walk: peel lambdas / type-lambdas / type-applications, accumulating params and bindings, then call analyzeFunctionTermWithFinish
-term analyzeFunctionTermWithGather =
-  λcx, forBinding, getTC, setTC, argMode, gEnv, tparams, args, bindings, doms, tapps, t. case Term (deannotateTerm t) {
-      lambda lam = ifElse
+term analyzeFunctionTermWithGather = λcx, forBinding, getTC, setTC, argMode, gEnv, tparams, args, bindings, doms, tapps, t. case Term (deannotateTerm t) {
+    lambda lam = ifElse
+        argMode
+        (let v := Lambda/parameter lam in
+        let dom := optionals.match
+            (Lambda/domain lam)
+            Type{
+              variable = Name{"_"}}
+            (λ`x_`. `x_`) in
+        let body := Lambda/body lam in
+        let newEnv := setTC
+            (extendGraphForLambda (getTC gEnv) lam)
+            gEnv in
+        analyzeFunctionTermWithGather
+          cx
+          forBinding
+          getTC
+          setTC
           argMode
-          (let v := Lambda[parameter] lam in
-          let dom := optionals.match
-              (Lambda[domain] lam)
-              Type{
-                variable = Name{"_"}}
-              (λ`x_`. `x_`) in
-          let body := Lambda[body] lam in
-          let newEnv := setTC
-              (extendGraphForLambda (getTC gEnv) lam)
-              gEnv in
-          analyzeFunctionTermWithGather
-            cx
+          newEnv
+          tparams
+          (lists.cons v args)
+          bindings
+          (lists.cons dom doms)
+          tapps
+          body)
+        (analyzeFunctionTermWithFinish
+          cx
+          getTC
+          gEnv
+          tparams
+          args
+          bindings
+          doms
+          tapps
+          t),
+    let lt = let inScope0 := sets.union
+          (sets.fromList args)
+          (sets.fromList
+            (lists.map Binding/name bindings)) in
+      let resolveBinding := λacc, b.
+          let bname := Binding/name b in
+          let resolvedSoFar := first acc in
+          let scopeSoFar := second acc in
+          ifElse
+            (sets.member bname scopeSoFar)
+            (let bname2 := freshNameAvoiding bname scopeSoFar
+            in (lists.cons (bname, bname2) resolvedSoFar, sets.insert bname2 scopeSoFar))
+            (resolvedSoFar, sets.insert bname scopeSoFar) in
+      let resolveState := lists.foldl
+          resolveBinding
+          ([], inScope0)
+          (Let/bindings lt) in
+      let renames := maps.fromList (first resolveState) in
+      let renameBindingName := λb. Binding{
+            name = optionals.withDefault
+                (Binding/name b)
+                (maps.lookup (Binding/name b) renames),
+            term = substituteVariables
+                renames
+                (Binding/term b),
+            typeScheme = Binding/typeScheme b} in
+      let newBindings := lists.map
+          renameBindingName
+          (Let/bindings lt) in
+      let body := ifElse
+          (maps.isEmpty renames)
+          (Let/body lt)
+          (substituteVariables
+            renames
+            (Let/body lt)) in
+      let newEnv := setTC
+          (extendGraphForLet
             forBinding
-            getTC
-            setTC
-            argMode
-            newEnv
-            tparams
-            (lists.cons v args)
-            bindings
-            (lists.cons dom doms)
-            tapps
-            body)
-          (analyzeFunctionTermWithFinish
-            cx
-            getTC
-            gEnv
-            tparams
-            args
-            bindings
-            doms
-            tapps
-            t),
-      let lt = let inScope0 := sets.union
-            (sets.fromList args)
-            (sets.fromList
-              (lists.map Binding[name] bindings)) in
-        let resolveBinding := λacc, b.
-            let bname := Binding[name] b in
-            let resolvedSoFar := first acc in
-            let scopeSoFar := second acc in
-            ifElse
-              (sets.member bname scopeSoFar)
-              (let bname2 := freshNameAvoiding bname scopeSoFar
-              in (lists.cons (bname, bname2) resolvedSoFar, sets.insert bname2 scopeSoFar))
-              (resolvedSoFar, sets.insert bname scopeSoFar) in
-        let resolveState := lists.foldl
-            resolveBinding
-            ([], inScope0)
-            (Let[bindings] lt) in
-        let renames := maps.fromList (first resolveState) in
-        let renameBindingName := λb. Binding{
-              name = optionals.withDefault
-                  (Binding[name] b)
-                  (maps.lookup (Binding[name] b) renames),
-              term = substituteVariables
-                  renames
-                  (Binding[term] b),
-              typeScheme = Binding[typeScheme] b} in
-        let newBindings := lists.map
-            renameBindingName
-            (Let[bindings] lt) in
-        let body := ifElse
-            (maps.isEmpty renames)
-            (Let[body] lt)
-            (substituteVariables
-              renames
-              (Let[body] lt)) in
-        let newEnv := setTC
-            (extendGraphForLet
-              forBinding
-              (getTC gEnv)
-              lt)
-            gEnv in
-        analyzeFunctionTermWithGather
-          cx
-          forBinding
-          getTC
-          setTC
-          false
-          newEnv
-          tparams
-          args
-          (lists.concat2 bindings newBindings)
-          doms
-          tapps
-          body,
-      typeApplication ta = let taBody := TypeApplicationTerm[body] ta in
-        let typ := TypeApplicationTerm[type] ta in
-        analyzeFunctionTermWithGather
-          cx
-          forBinding
-          getTC
-          setTC
-          argMode
-          gEnv
-          tparams
-          args
-          bindings
-          doms
-          (lists.cons typ tapps)
-          taBody,
-      typeLambda tl = let tvar := TypeLambda[parameter] tl in
-        let tlBody := TypeLambda[body] tl in
-        let newEnv := setTC
-            (extendGraphForTypeLambda (getTC gEnv) tl)
-            gEnv in
-        analyzeFunctionTermWithGather
-          cx
-          forBinding
-          getTC
-          setTC
-          argMode
-          newEnv
-          (lists.cons tvar tparams)
-          args
-          bindings
-          doms
-          tapps
-          tlBody,
-      _ = analyzeFunctionTermWithFinish
-          cx
-          getTC
-          gEnv
-          tparams
-          args
-          bindings
-          doms
-          tapps
-          t}
+            (getTC gEnv)
+            lt)
+          gEnv in
+      analyzeFunctionTermWithGather
+        cx
+        forBinding
+        getTC
+        setTC
+        false
+        newEnv
+        tparams
+        args
+        (lists.concat2 bindings newBindings)
+        doms
+        tapps
+        body,
+    typeApplication ta = let taBody := TypeApplicationTerm/body ta in
+      let typ := TypeApplicationTerm/type ta in
+      analyzeFunctionTermWithGather
+        cx
+        forBinding
+        getTC
+        setTC
+        argMode
+        gEnv
+        tparams
+        args
+        bindings
+        doms
+        (lists.cons typ tapps)
+        taBody,
+    typeLambda tl = let tvar := TypeLambda/parameter tl in
+      let tlBody := TypeLambda/body tl in
+      let newEnv := setTC
+          (extendGraphForTypeLambda (getTC gEnv) tl)
+          gEnv in
+      analyzeFunctionTermWithGather
+        cx
+        forBinding
+        getTC
+        setTC
+        argMode
+        newEnv
+        (lists.cons tvar tparams)
+        args
+        bindings
+        doms
+        tapps
+        tlBody,
+    _ = analyzeFunctionTermWithFinish
+        cx
+        getTC
+        gEnv
+        tparams
+        args
+        bindings
+        doms
+        tapps
+        t}
 
 ## Get dependency module names from definitions
-term definitionDependencyModuleNames =
-  λdefs.
-    let allNames := sets.unions (lists.map definitionReferencedNames defs)
-    in sets.fromList (optionals.givens (lists.map moduleNameOf (sets.toList allNames)))
+term definitionDependencyModuleNames = λdefs.
+  let allNames := sets.unions (lists.map definitionReferencedNames defs)
+  in sets.fromList
+    (optionals.givens (lists.map moduleNameOf (sets.toList allNames)))
 
 ## Get, per dependency module, the counted multiset of its local names referenced by the definitions
-term definitionDependencyNamesByModule =
-  λdefs.
-    let pairs := lists.concat
-        (lists.map
-          (λdef. optionals.givens
-              (lists.map
-                (λnm. optionals.map (λmn. (mn, localNameOf nm)) (moduleNameOf nm))
-                (sets.toList (definitionReferencedNames def))))
-          defs)
-    in lists.foldl
-      (λacc, p.
-        let mn := first p in
-        let local := second p in
-        let inner := optionals.withDefault maps.empty (maps.lookup mn acc) in
-        let newCount := add 1:int32 (optionals.withDefault 0:int32 (maps.lookup local inner)) in
-        maps.insert mn (maps.insert local newCount inner) acc)
-      maps.empty
-      pairs
+term definitionDependencyNamesByModule = λdefs.
+  let pairs := lists.concat
+      (lists.map
+        (λdef. optionals.givens
+            (lists.map
+              (λnm. optionals.map
+                  (λmn. (mn, localNameOf nm))
+                  (moduleNameOf nm))
+              (sets.toList (definitionReferencedNames def))))
+        defs)
+  in lists.foldl
+    (λacc, p.
+      let mn := first p in
+      let local := second p in
+      let inner := optionals.withDefault
+          maps.empty
+          (maps.lookup mn acc) in
+      let newCount := add
+          1:int32
+          (optionals.withDefault
+            0:int32
+            (maps.lookup local inner)) in
+      maps.insert mn (maps.insert local newCount inner) acc)
+    maps.empty
+    pairs
 
 ## Get the names referenced by a definition, including the primitive-shape names for a primitive
-term definitionReferencedNames =
-  λdef. case Definition def {
-      type typeDef = typeDependencyNames true (TypeScheme[body] (TypeDefinition[body] typeDef)),
-      term termDef = termDependencyNames true true true (TermDefinition[body] termDef),
-      primitive primDef = sets.union
-          (sets.fromList
-            [
-              Name{"hydra.core.model.Type"},
-              Name{"hydra.core.packaging.PrimitiveDefinition"},
-              Name{"hydra.core.typing.TermSignature"}])
-          (sets.union
-            (typeDependencyNames
-              true
-              (TypeScheme[body] (termSignatureToTypeScheme (PrimitiveDefinition[signature] primDef))))
-            (optionals.match
-              (PrimitiveDefinition[defaultImplementation] primDef)
-              sets.empty
-              (λimpl. termDependencyNames true true true impl)))}
+term definitionReferencedNames = λdef. case Definition def {
+    type typeDef = typeDependencyNames
+        true
+        (TypeScheme/body (TypeDefinition/body typeDef)),
+    term termDef = termDependencyNames
+        true
+        true
+        true
+        (TermDefinition/body termDef),
+    primitive primDef = sets.union
+        (sets.fromList
+          [
+            Name{"hydra.core.model.Type"},
+            Name{"hydra.core.packaging.PrimitiveDefinition"},
+            Name{"hydra.core.typing.TermSignature"}])
+        (sets.union
+          (typeDependencyNames
+            true
+            (TypeScheme/body
+              (termSignatureToTypeScheme
+                (PrimitiveDefinition/signature primDef))))
+          (optionals.match
+            (PrimitiveDefinition/defaultImplementation primDef)
+            sets.empty
+            (λimpl. termDependencyNames true true true impl)))}
 
 ## Find dependency module names in all of a set of terms (Either version)
-term dependencyModuleNames =
-  λcx, graph, binds, withPrims, withNoms, withSchema, els.
-    let depNames := λel.
-        let `term` := Binding[term] el in
-        let deannotatedTerm := deannotateTerm `term` in
-        let dataNames := termDependencyNames
-            binds
-            withPrims
-            withNoms
-            `term` in
-        let schemaNames := ifElse
-            withSchema
-            (optionals.match
-              (Binding[typeScheme] el)
-              sets.empty
-              (λts. typeDependencyNames
-                  true
-                  (TypeScheme[body] ts)))
-            sets.empty in
-        ifElse
-          (isEncodedType deannotatedTerm)
+term dependencyModuleNames = λcx, graph, binds, withPrims, withNoms, withSchema, els.
+  let depNames := λel.
+      let `term` := Binding/term el in
+      let deannotatedTerm := deannotateTerm `term` in
+      let dataNames := termDependencyNames
+          binds
+          withPrims
+          withNoms
+          `term` in
+      let schemaNames := ifElse
+          withSchema
+          (optionals.match
+            (Binding/typeScheme el)
+            sets.empty
+            (λts. typeDependencyNames
+                true
+                (TypeScheme/body ts)))
+          sets.empty in
+      ifElse
+        (isEncodedType deannotatedTerm)
+        (eithers.map
+          (λtyp. sets.unions
+              [dataNames, schemaNames, typeDependencyNames true typ])
+          (eithers.bimap
+            (λ`_e`. Error{
+                decoding = `_e`})
+            (λ`_a`. `_a`)
+            (decode.model.type graph `term`)))
+        (ifElse
+          (isEncodedTerm deannotatedTerm)
           (eithers.map
-            (λtyp. sets.unions
-                [dataNames, schemaNames, typeDependencyNames true typ])
+            (λdecodedTerm. sets.unions
+                [dataNames, schemaNames, termDependencyNames binds withPrims withNoms decodedTerm])
             (eithers.bimap
-              (λ`_e`. Error{decoding = `_e`})
+              (λ`_e`. Error{
+                  decoding = `_e`})
               (λ`_a`. `_a`)
-              (decode.model.type graph `term`)))
-          (ifElse
-            (isEncodedTerm deannotatedTerm)
-            (eithers.map
-              (λdecodedTerm. sets.unions
-                  [dataNames, schemaNames, termDependencyNames binds withPrims withNoms decodedTerm])
-              (eithers.bimap
-                (λ`_e`. Error{decoding = `_e`})
-                (λ`_a`. `_a`)
-                (decode.model.term graph `term`)))
-            right(sets.unions [dataNames, schemaNames]))
-    in eithers.map
-      (λnamesList. sets.fromList
-          (optionals.givens
-            (lists.map
-              moduleNameOf
-              (sets.toList (sets.unions namesList)))))
-      (eithers.mapList depNames els)
+              (decode.model.term graph `term`)))
+          (right (sets.unions [dataNames, schemaNames])))
+  in eithers.map
+    (λnamesList. sets.fromList
+        (optionals.givens
+          (lists.map
+            moduleNameOf
+            (sets.toList (sets.unions namesList)))))
+    (eithers.mapList depNames els)
 
 ## Gather applications from a term, returning (args, baseTerm)
-term gatherApplications =
-  λ`term`.
-    let go := λargs, t. case Term (deannotateTerm t) {
-          application app = let lhs := Application[function] app in
-            let rhs := Application[argument] app in
-            go (lists.cons rhs args) lhs,
-          _ = (args, t)}
-    in go [] `term`
+term gatherApplications = λ`term`.
+  let go := λargs, t. case Term (deannotateTerm t) {
+        application app = let lhs := Application/function app in
+          let rhs := Application/argument app in
+          go (lists.cons rhs args) lhs,
+        _ = (args, t)}
+  in go [] `term`
 
 ## Gather term arguments, stripping type-level constructs
-term gatherArgs =
-  λ`term`, args. case Term (deannotateTerm `term`) {
-      application app = let lhs := Application[function] app in
-        let rhs := Application[argument] app in
-        gatherArgs lhs (lists.cons rhs args),
-      typeLambda tl = let body := TypeLambda[body] tl in gatherArgs body args,
-      typeApplication ta = let body := TypeApplicationTerm[body] ta in gatherArgs body args,
-      _ = (`term`, args)}
+term gatherArgs = λ`term`, args. case Term (deannotateTerm `term`) {
+    application app = let lhs := Application/function app in
+      let rhs := Application/argument app in
+      gatherArgs lhs (lists.cons rhs args),
+    typeLambda tl = let body := TypeLambda/body tl in gatherArgs body args,
+    typeApplication ta = let body := TypeApplicationTerm/body ta
+      in gatherArgs body args,
+    _ = (`term`, args)}
 
 ## Gather term and type arguments from a term
-term gatherArgsWithTypeApps =
-  λ`term`, args, tyArgs. case Term (deannotateTerm `term`) {
-      application app = let lhs := Application[function] app in
-        let rhs := Application[argument] app in
-        gatherArgsWithTypeApps lhs (lists.cons rhs args) tyArgs,
-      typeLambda tl = let body := TypeLambda[body] tl in gatherArgsWithTypeApps body args tyArgs,
-      typeApplication ta = let body := TypeApplicationTerm[body] ta in
-        let typ := TypeApplicationTerm[type] ta in
-        gatherArgsWithTypeApps body args (lists.cons typ tyArgs),
-      _ = (`term`, (args, tyArgs))}
+term gatherArgsWithTypeApps = λ`term`, args, tyArgs. case Term (deannotateTerm `term`) {
+    application app = let lhs := Application/function app in
+      let rhs := Application/argument app in
+      gatherArgsWithTypeApps
+        lhs
+        (lists.cons rhs args)
+        tyArgs,
+    typeLambda tl = let body := TypeLambda/body tl
+      in gatherArgsWithTypeApps body args tyArgs,
+    typeApplication ta = let body := TypeApplicationTerm/body ta in
+      let typ := TypeApplicationTerm/type ta in
+      gatherArgsWithTypeApps
+        body
+        args
+        (lists.cons typ tyArgs),
+    _ = (`term`, (args, tyArgs))}
 
 ## Check if a term body is self-tail-recursive with respect to a function name
-term isSelfTailRecursive =
-  λfuncName, body.
-    let callsSelf := not (isFreeVariableInTerm funcName body)
-    in ifElse callsSelf (isTailRecursiveInTailPosition funcName body) false
+term isSelfTailRecursive = λfuncName, body.
+  let callsSelf := not (isFreeVariableInTerm funcName body)
+  in ifElse callsSelf (isTailRecursiveInTailPosition funcName body) false
 
 ## Check if a term can be encoded as a simple assignment
-term isSimpleAssignment =
-  λ`term`. case Term `term` {
-      annotated at = isSimpleAssignment (AnnotatedTerm[body] at),
-      lambda _ = false,
-      let _ = false,
-      typeLambda _ = false,
-      typeApplication ta = isSimpleAssignment (TypeApplicationTerm[body] ta),
-      _ = let baseTerm := first (gatherArgs `term` []) in case Term baseTerm {cases _ = false, _ = true}}
+term isSimpleAssignment = λ`term`. case Term `term` {
+    annotated at = isSimpleAssignment (AnnotatedTerm/body at),
+    lambda _ = false,
+    let _ = false,
+    typeLambda _ = false,
+    typeApplication ta = isSimpleAssignment (TypeApplicationTerm/body ta),
+    _ = let baseTerm := first (gatherArgs `term` [])
+      in case Term baseTerm {cases _ = false, _ = true}}
 
 ## Check that all self-references are in tail position
-term isTailRecursiveInTailPosition =
-  λfuncName, `term`.
-    let stripped := deannotateAndDetypeTerm `term`
-    in case Term stripped {
-      application app = let gathered := gatherApplications stripped in
-        let gatherArgs := first gathered in
-        let gatherFun := second gathered in
-        let strippedFun := deannotateAndDetypeTerm gatherFun in
-        case Term strippedFun {
-          variable vname = ifElse
-              (equal vname funcName)
-              (let argsNoFunc := lists.foldl
-                  (λok, arg. and
-                      ok
-                      (isFreeVariableInTerm funcName arg))
-                  true
-                  gatherArgs in
-              let argsNoLambda := lists.foldl
-                  (λok, arg. and
-                      ok
-                      (not
-                        (foldOverTerm
-                          TraversalOrder{pre}
-                          (λfound, t. or
-                              found
-                              (case Term t {
-                                lambda lam = let ignore := Lambda[body] lam
-                                  in true,
-                                _ = false}))
-                          false
-                          arg)))
-                  true
-                  gatherArgs in
-              and argsNoFunc argsNoLambda)
-              (isFreeVariableInTerm funcName `term`),
-          cases cs = let `cases_` := CaseStatement[cases] cs in
-            let dflt := CaseStatement[default] cs in
-            let branchesOk := lists.foldl
-                (λok, field. and
-                    ok
-                    (isTailRecursiveInTailPosition
-                      funcName
-                      (CaseAlternative[handler] field)))
-                true
-                `cases_` in
-            let dfltOk := optionals.match
-                dflt
-                true
-                (λd. isTailRecursiveInTailPosition funcName d) in
-            let argsOk := lists.foldl
+term isTailRecursiveInTailPosition = λfuncName, `term`.
+  let stripped := deannotateAndDetypeTerm `term`
+  in case Term stripped {
+    application app = let gathered := gatherApplications stripped in
+      let gatherArgs := first gathered in
+      let gatherFun := second gathered in
+      let strippedFun := deannotateAndDetypeTerm gatherFun in
+      case Term strippedFun {
+        variable vname = ifElse
+            (equal vname funcName)
+            (let argsNoFunc := lists.foldl
                 (λok, arg. and
                     ok
                     (isFreeVariableInTerm funcName arg))
                 true
                 gatherArgs in
-            and (and branchesOk dfltOk) argsOk,
-          _ = isFreeVariableInTerm funcName `term`},
-      lambda lam = isTailRecursiveInTailPosition funcName (Lambda[body] lam),
-      let lt = let bindingsOk := lists.foldl
-            (λok, b. and ok (isFreeVariableInTerm funcName (Binding[term] b)))
-            true
-            (Let[bindings] lt)
-        in and bindingsOk (isTailRecursiveInTailPosition funcName (Let[body] lt)),
-      _ = isFreeVariableInTerm funcName `term`}
+            let argsNoLambda := lists.foldl
+                (λok, arg. and
+                    ok
+                    (not
+                      (foldOverTerm
+                        TraversalOrder{
+                          pre}
+                        (λfound, t. or
+                            found
+                            (case Term t {
+                              lambda lam = let ignore := Lambda/body lam
+                                in true,
+                              _ = false}))
+                        false
+                        arg)))
+                true
+                gatherArgs in
+            and argsNoFunc argsNoLambda)
+            (isFreeVariableInTerm funcName `term`),
+        cases cs = let `cases_` := CaseStatement/cases cs in
+          let dflt := CaseStatement/default cs in
+          let branchesOk := lists.foldl
+              (λok, field. and
+                  ok
+                  (isTailRecursiveInTailPosition
+                    funcName
+                    (CaseAlternative/handler field)))
+              true
+              `cases_` in
+          let dfltOk := optionals.match
+              dflt
+              true
+              (λd. isTailRecursiveInTailPosition funcName d) in
+          let argsOk := lists.foldl
+              (λok, arg. and
+                  ok
+                  (isFreeVariableInTerm funcName arg))
+              true
+              gatherArgs in
+          and (and branchesOk dfltOk) argsOk,
+        _ = isFreeVariableInTerm funcName `term`},
+    lambda lam = isTailRecursiveInTailPosition
+        funcName
+        (Lambda/body lam),
+    let lt = let bindingsOk := lists.foldl
+          (λok, b. and
+              ok
+              (isFreeVariableInTerm
+                funcName
+                (Binding/term b)))
+          true
+          (Let/bindings lt)
+      in and
+        bindingsOk
+        (isTailRecursiveInTailPosition
+          funcName
+          (Let/body lt)),
+    _ = isFreeVariableInTerm funcName `term`}
 
 ## Lower a self-tail-recursive function body into an explicit TcoLoopPlan, or none if the body is not self-tail-recursive. Mirrors the traversal of isTailRecursiveInTailPosition, but builds a TcoStep tree instead of a boolean verdict.
-term lowerSelfTailRecursion =
-  λfuncName, paramNames, body. ifElse
-      (isSelfTailRecursive funcName body)
-      given(TcoLoopPlan{params = paramNames, body = lowerTcoStep funcName paramNames body})
-      none
+term lowerSelfTailRecursion = λfuncName, paramNames, body. ifElse
+    (isSelfTailRecursive funcName body)
+    (given TcoLoopPlan{
+      params = paramNames,
+      body = lowerTcoStep funcName paramNames body})
+    none
 
 ## Lower a term in tail position into a TcoStep (continue/return/cases/let_)
-term lowerTcoStep =
-  λfuncName, paramNames, `term`.
-    let stripped := deannotateAndDetypeTerm `term`
-    in case Term stripped {
-      application app = let gathered := gatherApplications stripped in
-        let gatherArgs := first gathered in
-        let gatherFun := second gathered in
-        let strippedFun := deannotateAndDetypeTerm gatherFun in
-        case Term strippedFun {
-          variable vname = ifElse
-              (equal vname funcName)
-              TcoStep{continue = gatherArgs}
-              TcoStep{return = `term`},
-          cases cs = let tname := CaseStatement[typeName] cs in
-            let `cases_` := CaseStatement[cases] cs in
-            let dflt := CaseStatement[default] cs in
-            let loweredCases := lists.map
-                (λfield.
-                  let handler := CaseAlternative[handler] field in
-                  let strippedHandler := deannotateAndDetypeTerm handler in
-                  case Term strippedHandler {
-                    lambda lam = let param := Lambda[parameter] lam in
-                      let lamBody := Lambda[body] lam in
-                      TcoCaseAlternative{
-                        name = CaseAlternative[name] field,
-                        parameter = param,
-                        handler = lowerTcoStep funcName paramNames lamBody},
-                    _ = TcoCaseAlternative{
-                      name = CaseAlternative[name] field,
-                      parameter = Name{"_"},
-                      handler = lowerTcoStep funcName paramNames handler}})
-                `cases_` in
-            let loweredDflt := optionals.map
-                (λd. lowerTcoStep funcName paramNames d)
-                dflt in
-            let `scrutinee_` := optionals.withDefault
-                `term`
-                (lists.head gatherArgs) in
+term lowerTcoStep = λfuncName, paramNames, `term`.
+  let stripped := deannotateAndDetypeTerm `term`
+  in case Term stripped {
+    application app = let gathered := gatherApplications stripped in
+      let gatherArgs := first gathered in
+      let gatherFun := second gathered in
+      let strippedFun := deannotateAndDetypeTerm gatherFun in
+      case Term strippedFun {
+        variable vname = ifElse
+            (equal vname funcName)
             TcoStep{
-              cases = TcoCaseStatement{
-                typeName = tname,
-                scrutinee = `scrutinee_`,
-                default = loweredDflt,
-                cases = loweredCases}},
-          _ = TcoStep{return = `term`}},
-      lambda lam = lowerTcoStep funcName paramNames (Lambda[body] lam),
-      let lt = let loweredBindings := lists.map
-            (λb. TcoBinding{
-                name = Binding[name] b,
-                term = Binding[term] b,
-                typeScheme = Binding[typeScheme] b})
-            (Let[bindings] lt)
-        in TcoStep{
-          `let_` = TcoLet{
-            bindings = loweredBindings,
-            body = lowerTcoStep
-                funcName
-                paramNames
-                (Let[body] lt)}},
-      _ = TcoStep{return = `term`}}
+              continue = gatherArgs}
+            TcoStep{return = `term`},
+        cases cs = let tname := CaseStatement/typeName cs in
+          let `cases_` := CaseStatement/cases cs in
+          let dflt := CaseStatement/default cs in
+          let loweredCases := lists.map
+              (λfield.
+                let handler := CaseAlternative/handler field in
+                let strippedHandler := deannotateAndDetypeTerm handler in
+                case Term strippedHandler {
+                  lambda lam = let param := Lambda/parameter lam in
+                    let lamBody := Lambda/body lam in
+                    TcoCaseAlternative{
+                      name = CaseAlternative/name field,
+                      parameter = param,
+                      handler = lowerTcoStep funcName paramNames lamBody},
+                  _ = TcoCaseAlternative{
+                    name = CaseAlternative/name field,
+                    parameter = Name{"_"},
+                    handler = lowerTcoStep funcName paramNames handler}})
+              `cases_` in
+          let loweredDflt := optionals.map
+              (λd. lowerTcoStep funcName paramNames d)
+              dflt in
+          let `scrutinee_` := optionals.withDefault
+              `term`
+              (lists.head gatherArgs) in
+          TcoStep{
+            cases = TcoCaseStatement{
+              typeName = tname,
+              scrutinee = `scrutinee_`,
+              default = loweredDflt,
+              cases = loweredCases}},
+        _ = TcoStep{return = `term`}},
+    lambda lam = lowerTcoStep funcName paramNames (Lambda/body lam),
+    let lt = let loweredBindings := lists.map
+          (λb. TcoBinding{
+              name = Binding/name b,
+              term = Binding/term b,
+              typeScheme = Binding/typeScheme b})
+          (Let/bindings lt)
+      in TcoStep{
+        `let_` = TcoLet{
+          bindings = loweredBindings,
+          body = lowerTcoStep
+              funcName
+              paramNames
+              (Let/body lt)}},
+    _ = TcoStep{return = `term`}}
 
 ## Check whether a module contains any binary literal values
-term moduleContainsBinaryLiterals =
-  λmod.
-    let checkTerm := λfound, `term`. or
-          found
-          (case Term `term` {literal lit = case Literal lit {binary _ = true, _ = false}, _ = false}) in
-    let termContainsBinary := λ`term`. foldOverTerm TraversalOrder{pre} checkTerm false `term` in
-    let defTerms := optionals.givens
-        (lists.map
-          (λd. case Definition d {term td = given(TermDefinition[body] td), _ = none})
-          (Module[definitions] mod)) in
-    lists.foldl (λacc, t. or acc (termContainsBinary t)) false defTerms
+term moduleContainsBinaryLiterals = λmod.
+  let checkTerm := λfound, `term`. or
+        found
+        (case Term `term` {
+          literal lit = case Literal lit {
+              binary _ = true,
+              _ = false},
+          _ = false}) in
+  let termContainsBinary := λ`term`. foldOverTerm
+        TraversalOrder{pre}
+        checkTerm
+        false
+        `term` in
+  let defTerms := optionals.givens
+      (lists.map
+        (λd. case Definition d {term td = given (TermDefinition/body td), _ = none})
+        (Module/definitions mod)) in
+  lists.foldl (λacc, t. or acc (termContainsBinary t)) false defTerms
 
 ## Check whether a module contains any decimal literal values
-term moduleContainsDecimalLiterals =
-  λmod.
-    let checkTerm := λfound, `term`. or
-          found
-          (case Term `term` {literal lit = case Literal lit {decimal _ = true, _ = false}, _ = false}) in
-    let termContainsDecimal := λ`term`. foldOverTerm TraversalOrder{pre} checkTerm false `term` in
-    let defTerms := optionals.givens
-        (lists.map
-          (λd. case Definition d {term td = given(TermDefinition[body] td), _ = none})
-          (Module[definitions] mod)) in
-    lists.foldl (λacc, t. or acc (termContainsDecimal t)) false defTerms
+term moduleContainsDecimalLiterals = λmod.
+  let checkTerm := λfound, `term`. or
+        found
+        (case Term `term` {
+          literal lit = case Literal lit {
+              decimal _ = true,
+              _ = false},
+          _ = false}) in
+  let termContainsDecimal := λ`term`. foldOverTerm
+        TraversalOrder{pre}
+        checkTerm
+        false
+        `term` in
+  let defTerms := optionals.givens
+      (lists.map
+        (λd. case Definition d {term td = given (TermDefinition/body td), _ = none})
+        (Module/definitions mod)) in
+  lists.foldl (λacc, t. or acc (termContainsDecimal t)) false defTerms
 
 ## Find dependency module names in all elements of a module, excluding the module's own module name (Either version)
-term moduleDependencyModuleNames =
-  λcx, graph, binds, withPrims, withNoms, withSchema, mod.
-    let allBindings := optionals.givens
-        (lists.map
-          (λd. case Definition d {
-              type td = given((λname, typ.
-                  let schemaTerm := Term{
-                    variable = Name{"hydra.core.model.Type"}} in
-                  let dataTerm := normalizeTermAnnotations
-                      Term{
-                        annotated = AnnotatedTerm{
-                          body = encode.model.type typ,
-                          annotation = wrapAnnotationMap
-                              (maps.fromList [(keyType, schemaTerm)])}} in
-                  Binding{
-                    name = name,
-                    term = dataTerm,
-                    typeScheme = given(TypeScheme{
-                        variables = [],
-                        body = Type{
-                          variable = Name{"hydra.core.model.Type"}},
-                        constraints = maps.empty})})
-                  (TypeDefinition[name] td)
-                  (TypeScheme[body]
-                    (TypeDefinition[body] td))),
-              term td = given(Binding{
-                  name = TermDefinition[name] td,
-                  term = TermDefinition[body] td,
-                  typeScheme = optionals.map
-                      termSignatureToTypeScheme
-                      (TermDefinition[signature] td)}),
-              _ = none})
-          (Module[definitions] mod))
-    in eithers.map
-      (λdeps. sets.delete (Module[name] mod) deps)
-      (dependencyModuleNames
-        cx
-        graph
-        binds
-        withPrims
-        withNoms
-        withSchema
-        allBindings)
+term moduleDependencyModuleNames = λcx, graph, binds, withPrims, withNoms, withSchema, mod.
+  let allBindings := optionals.givens
+      (lists.map
+        (λd. case Definition d {
+            type td = given ((λname, typ.
+                let schemaTerm := Term{
+                  variable = Name{"hydra.core.model.Type"}} in
+                let dataTerm := normalizeTermAnnotations
+                    Term{
+                      annotated = AnnotatedTerm{
+                        body = encode.model.type typ,
+                        annotation = wrapAnnotationMap
+                            (maps.fromList [(keyType, schemaTerm)])}} in
+                Binding{
+                  name = name,
+                  term = dataTerm,
+                  typeScheme = given TypeScheme{
+                      variables = [],
+                      body = Type{
+                        variable = Name{"hydra.core.model.Type"}},
+                      constraints = maps.empty}})
+                (TypeDefinition/name td)
+                (TypeScheme/body (TypeDefinition/body td))),
+            term td = given Binding{
+                name = TermDefinition/name td,
+                term = TermDefinition/body td,
+                typeScheme = optionals.map
+                    termSignatureToTypeScheme
+                    (TermDefinition/signature td)},
+            _ = none})
+        (Module/definitions mod))
+  in eithers.map
+    (λdeps. sets.delete (Module/name mod) deps)
+    (dependencyModuleNames
+      cx
+      graph
+      binds
+      withPrims
+      withNoms
+      withSchema
+      allBindings)
 
 ## Create module names mapping for definitions
-term moduleNamesForDefinitions =
-  λencodeModuleName, focusNs, defs.
-    let nss := sets.delete focusNs (definitionDependencyModuleNames defs) in
-    let toPair := λns. (ns, encodeModuleName ns) in
-    ModuleNames{
-      focus = toPair focusNs,
-      mapping = maps.fromList (lists.map toPair (sets.toList nss))}
+term moduleNamesForDefinitions = λencodeModuleName, focusNs, defs.
+  let nss := sets.delete
+      focusNs
+      (definitionDependencyModuleNames defs) in
+  let toPair := λns. (ns, encodeModuleName ns) in
+  ModuleNames{
+    focus = toPair focusNs,
+    mapping = maps.fromList
+        (lists.map toPair (sets.toList nss))}

@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Test cases for annotation and type stripping operations
 module hydra.core.test.strip
 
@@ -85,7 +86,7 @@ term allTests =
                               map = mapKeys
                                   (λn. Term{
                                       variable = n})
-                                  {=}}}}),
+                                  map{}}}}),
                 expected = λ_. `term`
                       Term{
                         literal = Literal{
@@ -112,12 +113,12 @@ term allTests =
                                   map = mapKeys
                                       (λn. Term{
                                           variable = n})
-                                      {=}}}},
+                                      map{}}}},
                             annotation = Term{
                               map = mapKeys
                                   (λn. Term{
                                       variable = n})
-                                  {=}}}}),
+                                  map{}}}}),
                 expected = λ_. `term`
                       Term{
                         literal = Literal{
@@ -144,7 +145,7 @@ term allTests =
                               map = mapKeys
                                   (λn. Term{
                                       variable = n})
-                                  {=}}}}),
+                                  map{}}}}),
                 expected = λ_. `term`
                       Term{
                         lambda = Lambda{
@@ -173,7 +174,7 @@ term allTests =
                               map = mapKeys
                                   (λn. Term{
                                       variable = n})
-                                  {=}}}}),
+                                  map{}}}}),
                 expected = λ_. `term`
                       Term{
                         application = Application{
@@ -265,7 +266,7 @@ term allTests =
                               map = mapKeys
                                   (λn. Term{
                                       variable = n})
-                                  {=}}}}),
+                                  map{}}}}),
                 expected = λ_. `type`
                       Type{
                         literal = LiteralType{
@@ -291,12 +292,12 @@ term allTests =
                                   map = mapKeys
                                       (λn. Term{
                                           variable = n})
-                                      {=}}}},
+                                      map{}}}},
                             annotation = Term{
                               map = mapKeys
                                   (λn. Term{
                                       variable = n})
-                                  {=}}}}),
+                                  map{}}}}),
                 expected = λ_. `type`
                       Type{
                         literal = LiteralType{
@@ -321,7 +322,7 @@ term allTests =
                               map = mapKeys
                                   (λn. Term{
                                       variable = n})
-                                  {=}}}}),
+                                  map{}}}}),
                 expected = λ_. `type`
                       Type{
                         list = Type{
@@ -352,7 +353,7 @@ term allTests =
                               map = mapKeys
                                   (λn. Term{
                                       variable = n})
-                                  {=}}}}),
+                                  map{}}}}),
                 expected = λ_. `type`
                       Type{
                         function = FunctionType{

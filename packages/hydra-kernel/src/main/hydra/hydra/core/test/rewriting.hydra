@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Test cases for core rewrite/fold combinators
 module hydra.core.test.rewriting
 
@@ -802,14 +803,14 @@ term allTests =
                                 string = "bar"}}
                             (recurse `term`))
                         Term{
-                          optional = given(Term{
+                          optional = given Term{
                               literal = Literal{
-                                string = "foo"}})}),
+                                string = "foo"}}}),
                 expected = λ_. model.term
                       Term{
-                        optional = given(Term{
+                        optional = given Term{
                             literal = Literal{
-                              string = "bar"}})}}},
+                              string = "bar"}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1166,9 +1167,9 @@ term allTests =
                         Term{
                           cases = CaseStatement{
                             typeName = Name{"Result"},
-                            default = given(Term{
+                            default = given Term{
                                 literal = Literal{
-                                  string = "foo"}}),
+                                  string = "foo"}},
                             cases = [
                               CaseAlternative{name = Name{"success"}, handler = Term{literal = Literal{string = "baz"}}},
                               CaseAlternative{name = Name{"error"}, handler = Term{literal = Literal{string = "baz"}}}]}}),
@@ -1176,9 +1177,9 @@ term allTests =
                       Term{
                         cases = CaseStatement{
                           typeName = Name{"Result"},
-                          default = given(Term{
+                          default = given Term{
                               literal = Literal{
-                                string = "bar"}}),
+                                string = "bar"}},
                           cases = [
                             CaseAlternative{name = Name{"success"}, handler = Term{literal = Literal{string = "baz"}}},
                             CaseAlternative{name = Name{"error"}, handler = Term{literal = Literal{string = "baz"}}}]}}}},
@@ -1318,7 +1319,7 @@ term allTests =
                               map = mapKeys
                                   (λn. Term{
                                       variable = n})
-                                  {=}}}}),
+                                  map{}}}}),
                 expected = λ_. model.term
                       Term{
                         annotated = AnnotatedTerm{
@@ -1329,7 +1330,7 @@ term allTests =
                             map = mapKeys
                                 (λn. Term{
                                     variable = n})
-                                {=}}}}}},
+                                map{}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1454,12 +1455,12 @@ term allTests =
                                 string = "bar"}}
                             (recurse `term`))
                         Term{
-                          set = {
+                          set = set{
                             Term{literal = Literal{string = "baz"}},
                             Term{literal = Literal{string = "foo"}}}}),
                 expected = λ_. model.term
                       Term{
-                        set = {
+                        set = set{
                           Term{literal = Literal{string = "bar"}},
                           Term{literal = Literal{string = "baz"}}}}}},
             description = none,
@@ -1650,7 +1651,7 @@ term allTests =
                               map = mapKeys
                                   (λn. Term{
                                       variable = n})
-                                  {=}}}}),
+                                  map{}}}}),
                 expected = λ_. model.term
                       Term{
                         annotated = AnnotatedTerm{
@@ -1665,7 +1666,7 @@ term allTests =
                             map = mapKeys
                                 (λn. Term{
                                     variable = n})
-                                {=}}}}}},
+                                map{}}}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -1930,10 +1931,10 @@ term allTests =
                                       _ = 0:int32}))
                                 0:int32
                                 Term{
-                                  optional = given(Term{
+                                  optional = given Term{
                                       literal = Literal{
                                         integer = IntegerValue{
-                                          int32 = 42:int32}}})}}}},
+                                          int32 = 42:int32}}}}}}},
                 expected = λ_. model.term
                       Term{
                         literal = Literal{
@@ -2074,7 +2075,7 @@ term allTests =
                                       _ = 0:int32}))
                                 0:int32
                                 Term{
-                                  set = {
+                                  set = set{
                                     Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}}}}}},
@@ -2218,10 +2219,10 @@ term allTests =
                             (λst. second st)
                             (subtermsWithSteps
                               Term{
-                                either = left(Term{
+                                either = left Term{
                                     literal = Literal{
                                       integer = IntegerValue{
-                                        int32 = 1:int32}}})})},
+                                        int32 = 1:int32}}}})},
                 expected = λ_. model.term
                       Term{
                         list = [Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}]}}},
@@ -2238,10 +2239,10 @@ term allTests =
                             (λst. second st)
                             (subtermsWithSteps
                               Term{
-                                either = right(Term{
+                                either = right Term{
                                     literal = Literal{
                                       integer = IntegerValue{
-                                        int32 = 2:int32}}})})},
+                                        int32 = 2:int32}}}})},
                 expected = λ_. model.term
                       Term{
                         list = [Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]}}},
@@ -2302,7 +2303,7 @@ term allTests =
                             (λst. second st)
                             (subtermsWithSteps
                               Term{
-                                set = {
+                                set = set{
                                   Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                   Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                   Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}}})},
@@ -2325,7 +2326,7 @@ term allTests =
                             (λst. second st)
                             (subtermsWithSteps
                               Term{
-                                map = {
+                                map = map{
                                   Term{literal = Literal{string = "a"}} = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                   Term{literal = Literal{string = "b"}} = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}})},
                 expected = λ_. model.term

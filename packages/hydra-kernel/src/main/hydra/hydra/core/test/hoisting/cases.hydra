@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Test cases for subterm hoisting and case statement hoisting
 module hydra.core.test.hoisting.cases
 
@@ -519,7 +520,7 @@ term allTests =
                             bindings = [
                               Binding{
                                 name = Name{"x"},
-                                term = Term{optional = given(Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}})},
+                                term = Term{optional = given Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}},
                                 typeScheme = none}],
                             body = Term{
                               application = Application{
@@ -528,8 +529,8 @@ term allTests =
                                 argument = Term{
                                   cases = CaseStatement{
                                     typeName = Name{"Optional"},
-                                    default = given(Term{
-                                        variable = Name{"x"}}),
+                                    default = given Term{
+                                        variable = Name{"x"}},
                                     cases = [
                                       CaseAlternative{
                                         name = Name{"just"},
@@ -545,7 +546,7 @@ term allTests =
                           bindings = [
                             Binding{
                               name = Name{"x"},
-                              term = Term{optional = given(Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}})},
+                              term = Term{optional = given Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}},
                               typeScheme = none}],
                           body = Term{
                             let = Let{
@@ -555,7 +556,7 @@ term allTests =
                                   term = Term{
                                     cases = CaseStatement{
                                       typeName = Name{"Optional"},
-                                      default = given(Term{variable = Name{"x"}}),
+                                      default = given Term{variable = Name{"x"}},
                                       cases = [
                                         CaseAlternative{
                                           name = Name{"just"},
@@ -595,7 +596,7 @@ term allTests =
                                 Term{
                                   cases = CaseStatement{
                                     typeName = Name{"Result"},
-                                    default = given(Term{variable = Name{"y"}}),
+                                    default = given Term{variable = Name{"y"}},
                                     cases = [
                                       CaseAlternative{name = Name{"ok"}, handler = Term{variable = Name{"x"}}},
                                       CaseAlternative{name = Name{"err"}, handler = Term{literal = Literal{integer = IntegerValue{int32 = 0:int32}}}}]}}]}}}),
@@ -615,7 +616,7 @@ term allTests =
                                   term = Term{
                                     cases = CaseStatement{
                                       typeName = Name{"Result"},
-                                      default = given(Term{variable = Name{"y"}}),
+                                      default = given Term{variable = Name{"y"}},
                                       cases = [
                                         CaseAlternative{name = Name{"ok"}, handler = Term{variable = Name{"x"}}},
                                         CaseAlternative{name = Name{"err"}, handler = Term{literal = Literal{integer = IntegerValue{int32 = 0:int32}}}}]}},
@@ -1275,13 +1276,13 @@ term allTests =
                             bindings = [
                               Binding{
                                 name = Name{"x"},
-                                term = Term{optional = given(Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}})},
+                                term = Term{optional = given Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}},
                                 typeScheme = none}],
                             body = Term{
                               cases = CaseStatement{
                                 typeName = Name{"Optional"},
-                                default = given(Term{
-                                    variable = Name{"x"}}),
+                                default = given Term{
+                                    variable = Name{"x"}},
                                 cases = [
                                   CaseAlternative{
                                     name = Name{"just"},
@@ -1297,13 +1298,13 @@ term allTests =
                           bindings = [
                             Binding{
                               name = Name{"x"},
-                              term = Term{optional = given(Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}})},
+                              term = Term{optional = given Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}},
                               typeScheme = none}],
                           body = Term{
                             cases = CaseStatement{
                               typeName = Name{"Optional"},
-                              default = given(Term{
-                                  variable = Name{"x"}}),
+                              default = given Term{
+                                  variable = Name{"x"}},
                               cases = [
                                 CaseAlternative{
                                   name = Name{"just"},
@@ -1331,7 +1332,7 @@ term allTests =
                                 term = Term{
                                   cases = CaseStatement{
                                     typeName = Name{"Optional"},
-                                    default = given(Term{variable = Name{"y"}}),
+                                    default = given Term{variable = Name{"y"}},
                                     cases = [
                                       CaseAlternative{
                                         name = Name{"just"},
@@ -1353,7 +1354,7 @@ term allTests =
                               term = Term{
                                 cases = CaseStatement{
                                   typeName = Name{"Optional"},
-                                  default = given(Term{variable = Name{"y"}}),
+                                  default = given Term{variable = Name{"y"}},
                                   cases = [
                                     CaseAlternative{
                                       name = Name{"just"},
@@ -1388,7 +1389,7 @@ term allTests =
                                     body = Term{
                                       cases = CaseStatement{
                                         typeName = Name{"Optional"},
-                                        default = given(Term{variable = Name{"a"}}),
+                                        default = given Term{variable = Name{"a"}},
                                         cases = [
                                           CaseAlternative{
                                             name = Name{"just"},
@@ -1404,10 +1405,10 @@ term allTests =
                                 function = Term{
                                   variable = Name{"f"}},
                                 argument = Term{
-                                  optional = given(Term{
+                                  optional = given Term{
                                       literal = Literal{
                                         integer = IntegerValue{
-                                          int32 = 42:int32}}})}}}}}),
+                                          int32 = 42:int32}}}}}}}}),
                 expected = λ_. `term`
                       Term{
                         let = Let{
@@ -1421,7 +1422,7 @@ term allTests =
                                   body = Term{
                                     cases = CaseStatement{
                                       typeName = Name{"Optional"},
-                                      default = given(Term{variable = Name{"a"}}),
+                                      default = given Term{variable = Name{"a"}},
                                       cases = [
                                         CaseAlternative{
                                           name = Name{"just"},
@@ -1437,10 +1438,10 @@ term allTests =
                               function = Term{
                                 variable = Name{"f"}},
                               argument = Term{
-                                optional = given(Term{
+                                optional = given Term{
                                     literal = Literal{
                                       integer = IntegerValue{
-                                        int32 = 42:int32}}})}}}}}}},
+                                        int32 = 42:int32}}}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1467,8 +1468,8 @@ term allTests =
                                         body = Term{
                                           cases = CaseStatement{
                                             typeName = Name{"Result"},
-                                            default = given(Term{
-                                                variable = Name{"a"}}),
+                                            default = given Term{
+                                                variable = Name{"a"}},
                                             cases = [
                                               CaseAlternative{name = Name{"ok"}, handler = Term{variable = Name{"b"}}},
                                               CaseAlternative{name = Name{"err"}, handler = Term{literal = Literal{integer = IntegerValue{int32 = 0:int32}}}}]}}}}}},
@@ -1492,8 +1493,8 @@ term allTests =
                                       body = Term{
                                         cases = CaseStatement{
                                           typeName = Name{"Result"},
-                                          default = given(Term{
-                                              variable = Name{"a"}}),
+                                          default = given Term{
+                                              variable = Name{"a"}},
                                           cases = [
                                             CaseAlternative{name = Name{"ok"}, handler = Term{variable = Name{"b"}}},
                                             CaseAlternative{name = Name{"err"}, handler = Term{literal = Literal{integer = IntegerValue{int32 = 0:int32}}}}]}}}}}},
@@ -1589,7 +1590,7 @@ term allTests =
                                                 domain = none,
                                                 body = Term{variable = Name{"y"}}}}},
                                           CaseAlternative{name = Name{"nothing"}, handler = Term{literal = Literal{integer = IntegerValue{int32 = 0:int32}}}}]}},
-                                    annotation = Term{map = mapKeys (λn. Term{variable = n}) {=}}}},
+                                    annotation = Term{map = mapKeys (λn. Term{variable = n}) map{}}}},
                                 typeScheme = none}],
                             body = Term{
                               variable = Name{"f"}}}}),
@@ -1614,7 +1615,7 @@ term allTests =
                                               domain = none,
                                               body = Term{variable = Name{"y"}}}}},
                                         CaseAlternative{name = Name{"nothing"}, handler = Term{literal = Literal{integer = IntegerValue{int32 = 0:int32}}}}]}},
-                                  annotation = Term{map = mapKeys (λn. Term{variable = n}) {=}}}},
+                                  annotation = Term{map = mapKeys (λn. Term{variable = n}) map{}}}},
                               typeScheme = none}],
                           body = Term{
                             variable = Name{"f"}}}}}},
@@ -1938,7 +1939,7 @@ term allTests =
                                         body = Term{
                                           cases = CaseStatement{
                                             typeName = Name{"Optional"},
-                                            default = given(Term{variable = Name{"a"}}),
+                                            default = given Term{variable = Name{"a"}},
                                             cases = [
                                               CaseAlternative{
                                                 name = Name{"just"},
@@ -1969,7 +1970,7 @@ term allTests =
                                           body = Term{
                                             cases = CaseStatement{
                                               typeName = Name{"Optional"},
-                                              default = given(Term{variable = Name{"a"}}),
+                                              default = given Term{variable = Name{"a"}},
                                               cases = [
                                                 CaseAlternative{
                                                   name = Name{"just"},
@@ -2068,7 +2069,7 @@ term allTests =
                                 term = Term{
                                   cases = CaseStatement{
                                     typeName = Name{"Optional"},
-                                    default = given(Term{variable = Name{"a"}}),
+                                    default = given Term{variable = Name{"a"}},
                                     cases = [
                                       CaseAlternative{
                                         name = Name{"just"},
@@ -2086,8 +2087,8 @@ term allTests =
                                 argument = Term{
                                   cases = CaseStatement{
                                     typeName = Name{"Optional"},
-                                    default = given(Term{
-                                        variable = Name{"b"}}),
+                                    default = given Term{
+                                        variable = Name{"b"}},
                                     cases = [
                                       CaseAlternative{
                                         name = Name{"just"},
@@ -2106,7 +2107,7 @@ term allTests =
                               term = Term{
                                 cases = CaseStatement{
                                   typeName = Name{"Optional"},
-                                  default = given(Term{variable = Name{"a"}}),
+                                  default = given Term{variable = Name{"a"}},
                                   cases = [
                                     CaseAlternative{
                                       name = Name{"just"},
@@ -2125,7 +2126,7 @@ term allTests =
                                   term = Term{
                                     cases = CaseStatement{
                                       typeName = Name{"Optional"},
-                                      default = given(Term{variable = Name{"b"}}),
+                                      default = given Term{variable = Name{"b"}},
                                       cases = [
                                         CaseAlternative{
                                           name = Name{"just"},
@@ -2169,8 +2170,8 @@ term allTests =
                                 body = Term{
                                   cases = CaseStatement{
                                     typeName = Name{"Optional"},
-                                    default = given(Term{
-                                        variable = Name{"z"}}),
+                                    default = given Term{
+                                        variable = Name{"z"}},
                                     cases = [
                                       CaseAlternative{
                                         name = Name{"just"},
@@ -2198,8 +2199,8 @@ term allTests =
                               body = Term{
                                 cases = CaseStatement{
                                   typeName = Name{"Optional"},
-                                  default = given(Term{
-                                      variable = Name{"z"}}),
+                                  default = given Term{
+                                      variable = Name{"z"}},
                                   cases = [
                                     CaseAlternative{
                                       name = Name{"just"},
@@ -2238,8 +2239,8 @@ term allTests =
                                         body = Term{
                                           cases = CaseStatement{
                                             typeName = Name{"Optional"},
-                                            default = given(Term{
-                                                variable = Name{"a"}}),
+                                            default = given Term{
+                                                variable = Name{"a"}},
                                             cases = [
                                               CaseAlternative{
                                                 name = Name{"just"},
@@ -2272,8 +2273,8 @@ term allTests =
                                       body = Term{
                                         cases = CaseStatement{
                                           typeName = Name{"Optional"},
-                                          default = given(Term{
-                                              variable = Name{"a"}}),
+                                          default = given Term{
+                                              variable = Name{"a"}},
                                           cases = [
                                             CaseAlternative{
                                               name = Name{"just"},
@@ -2310,8 +2311,8 @@ term allTests =
                                 body = Term{
                                   cases = CaseStatement{
                                     typeName = Name{"Optional"},
-                                    default = given(Term{
-                                        variable = Name{"a"}}),
+                                    default = given Term{
+                                        variable = Name{"a"}},
                                     cases = [
                                       CaseAlternative{
                                         name = Name{"just"},
@@ -2336,8 +2337,8 @@ term allTests =
                               body = Term{
                                 cases = CaseStatement{
                                   typeName = Name{"Optional"},
-                                  default = given(Term{
-                                      variable = Name{"a"}}),
+                                  default = given Term{
+                                      variable = Name{"a"}},
                                   cases = [
                                     CaseAlternative{
                                       name = Name{"just"},
@@ -2657,8 +2658,8 @@ term allTests =
                                         argument = Term{
                                           cases = CaseStatement{
                                             typeName = Name{"Optional"},
-                                            default = given(Term{
-                                                variable = Name{"a"}}),
+                                            default = given Term{
+                                                variable = Name{"a"}},
                                             cases = [
                                               CaseAlternative{
                                                 name = Name{"just"},
@@ -2671,8 +2672,8 @@ term allTests =
                                     argument = Term{
                                       cases = CaseStatement{
                                         typeName = Name{"Optional"},
-                                        default = given(Term{
-                                            variable = Name{"b"}}),
+                                        default = given Term{
+                                            variable = Name{"b"}},
                                         cases = [
                                           CaseAlternative{
                                             name = Name{"just"},
@@ -2699,7 +2700,7 @@ term allTests =
                                       term = Term{
                                         cases = CaseStatement{
                                           typeName = Name{"Optional"},
-                                          default = given(Term{variable = Name{"a"}}),
+                                          default = given Term{variable = Name{"a"}},
                                           cases = [
                                             CaseAlternative{
                                               name = Name{"just"},
@@ -2715,7 +2716,7 @@ term allTests =
                                       term = Term{
                                         cases = CaseStatement{
                                           typeName = Name{"Optional"},
-                                          default = given(Term{variable = Name{"b"}}),
+                                          default = given Term{variable = Name{"b"}},
                                           cases = [
                                             CaseAlternative{
                                               name = Name{"just"},
@@ -2822,7 +2823,7 @@ term allTests =
                                     Term{
                                       cases = CaseStatement{
                                         typeName = Name{"Optional"},
-                                        default = given(Term{variable = Name{"a"}}),
+                                        default = given Term{variable = Name{"a"}},
                                         cases = [
                                           CaseAlternative{
                                             name = Name{"just"},
@@ -2835,7 +2836,7 @@ term allTests =
                                     Term{
                                       cases = CaseStatement{
                                         typeName = Name{"Optional"},
-                                        default = given(Term{variable = Name{"b"}}),
+                                        default = given Term{variable = Name{"b"}},
                                         cases = [
                                           CaseAlternative{
                                             name = Name{"just"},
@@ -2862,7 +2863,7 @@ term allTests =
                                       term = Term{
                                         cases = CaseStatement{
                                           typeName = Name{"Optional"},
-                                          default = given(Term{variable = Name{"a"}}),
+                                          default = given Term{variable = Name{"a"}},
                                           cases = [
                                             CaseAlternative{
                                               name = Name{"just"},
@@ -2878,7 +2879,7 @@ term allTests =
                                       term = Term{
                                         cases = CaseStatement{
                                           typeName = Name{"Optional"},
-                                          default = given(Term{variable = Name{"b"}}),
+                                          default = given Term{variable = Name{"b"}},
                                           cases = [
                                             CaseAlternative{
                                               name = Name{"just"},
@@ -3276,8 +3277,8 @@ term allTests =
                                         argument = Term{
                                           cases = CaseStatement{
                                             typeName = Name{"Optional"},
-                                            default = given(Term{
-                                                variable = Name{"a"}}),
+                                            default = given Term{
+                                                variable = Name{"a"}},
                                             cases = [
                                               CaseAlternative{
                                                 name = Name{"just"},
@@ -3298,8 +3299,8 @@ term allTests =
                                                 argument = Term{
                                                   cases = CaseStatement{
                                                     typeName = Name{"Optional"},
-                                                    default = given(Term{
-                                                        variable = Name{"b"}}),
+                                                    default = given Term{
+                                                        variable = Name{"b"}},
                                                     cases = [
                                                       CaseAlternative{
                                                         name = Name{"just"},
@@ -3328,7 +3329,7 @@ term allTests =
                                       term = Term{
                                         cases = CaseStatement{
                                           typeName = Name{"Optional"},
-                                          default = given(Term{variable = Name{"a"}}),
+                                          default = given Term{variable = Name{"a"}},
                                           cases = [
                                             CaseAlternative{
                                               name = Name{"just"},
@@ -3360,7 +3361,7 @@ term allTests =
                                                       term = Term{
                                                         cases = CaseStatement{
                                                           typeName = Name{"Optional"},
-                                                          default = given(Term{variable = Name{"b"}}),
+                                                          default = given Term{variable = Name{"b"}},
                                                           cases = [
                                                             CaseAlternative{
                                                               name = Name{"just"},
@@ -3406,8 +3407,8 @@ term allTests =
                                         body = Term{
                                           cases = CaseStatement{
                                             typeName = Name{"Optional"},
-                                            default = given(Term{
-                                                variable = Name{"a"}}),
+                                            default = given Term{
+                                                variable = Name{"a"}},
                                             cases = [
                                               CaseAlternative{
                                                 name = Name{"just"},
@@ -3439,7 +3440,7 @@ term allTests =
                                           body = Term{
                                             cases = CaseStatement{
                                               typeName = Name{"Optional"},
-                                              default = given(Term{variable = Name{"a"}}),
+                                              default = given Term{variable = Name{"a"}},
                                               cases = [
                                                 CaseAlternative{
                                                   name = Name{"just"},
@@ -3484,7 +3485,7 @@ term allTests =
                                 term = Term{
                                   cases = CaseStatement{
                                     typeName = Name{"Optional"},
-                                    default = given(Term{variable = Name{"x"}}),
+                                    default = given Term{variable = Name{"x"}},
                                     cases = [
                                       CaseAlternative{
                                         name = Name{"just"},
@@ -3495,8 +3496,8 @@ term allTests =
                                             body = Term{
                                               cases = CaseStatement{
                                                 typeName = Name{"Optional"},
-                                                default = given(Term{
-                                                    variable = Name{"a"}}),
+                                                default = given Term{
+                                                    variable = Name{"a"}},
                                                 cases = [
                                                   CaseAlternative{
                                                     name = Name{"just"},
@@ -3519,7 +3520,7 @@ term allTests =
                               term = Term{
                                 cases = CaseStatement{
                                   typeName = Name{"Optional"},
-                                  default = given(Term{variable = Name{"x"}}),
+                                  default = given Term{variable = Name{"x"}},
                                   cases = [
                                     CaseAlternative{
                                       name = Name{"just"},
@@ -3530,8 +3531,8 @@ term allTests =
                                           body = Term{
                                             cases = CaseStatement{
                                               typeName = Name{"Optional"},
-                                              default = given(Term{
-                                                  variable = Name{"a"}}),
+                                              default = given Term{
+                                                  variable = Name{"a"}},
                                               cases = [
                                                 CaseAlternative{
                                                   name = Name{"just"},
@@ -3563,7 +3564,7 @@ term allTests =
                                 term = Term{
                                   cases = CaseStatement{
                                     typeName = Name{"Optional"},
-                                    default = given(Term{variable = Name{"x"}}),
+                                    default = given Term{variable = Name{"x"}},
                                     cases = [
                                       CaseAlternative{
                                         name = Name{"just"},
@@ -3577,7 +3578,7 @@ term allTests =
                                         handler = Term{
                                           cases = CaseStatement{
                                             typeName = Name{"Optional"},
-                                            default = given(Term{variable = Name{"y"}}),
+                                            default = given Term{variable = Name{"y"}},
                                             cases = [
                                               CaseAlternative{
                                                 name = Name{"just"},
@@ -3599,7 +3600,7 @@ term allTests =
                               term = Term{
                                 cases = CaseStatement{
                                   typeName = Name{"Optional"},
-                                  default = given(Term{variable = Name{"x"}}),
+                                  default = given Term{variable = Name{"x"}},
                                   cases = [
                                     CaseAlternative{
                                       name = Name{"just"},
@@ -3613,7 +3614,7 @@ term allTests =
                                       handler = Term{
                                         cases = CaseStatement{
                                           typeName = Name{"Optional"},
-                                          default = given(Term{variable = Name{"y"}}),
+                                          default = given Term{variable = Name{"y"}},
                                           cases = [
                                             CaseAlternative{
                                               name = Name{"just"},
@@ -3644,7 +3645,7 @@ term allTests =
                                 term = Term{
                                   cases = CaseStatement{
                                     typeName = Name{"Optional"},
-                                    default = given(Term{variable = Name{"x"}}),
+                                    default = given Term{variable = Name{"x"}},
                                     cases = [
                                       CaseAlternative{
                                         name = Name{"just"},
@@ -3659,8 +3660,8 @@ term allTests =
                                                 argument = Term{
                                                   cases = CaseStatement{
                                                     typeName = Name{"Optional"},
-                                                    default = given(Term{
-                                                        variable = Name{"a"}}),
+                                                    default = given Term{
+                                                        variable = Name{"a"}},
                                                     cases = [
                                                       CaseAlternative{
                                                         name = Name{"just"},
@@ -3692,7 +3693,7 @@ term allTests =
                                           body = Term{
                                             cases = CaseStatement{
                                               typeName = Name{"Optional"},
-                                              default = given(Term{variable = Name{"a"}}),
+                                              default = given Term{variable = Name{"a"}},
                                               cases = [
                                                 CaseAlternative{
                                                   name = Name{"just"},
@@ -3706,7 +3707,7 @@ term allTests =
                                   body = Term{
                                     cases = CaseStatement{
                                       typeName = Name{"Optional"},
-                                      default = given(Term{variable = Name{"x"}}),
+                                      default = given Term{variable = Name{"x"}},
                                       cases = [
                                         CaseAlternative{
                                           name = Name{"just"},

@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Test cases for topological sorting algorithms
 module hydra.core.test.sorting
 
@@ -42,7 +43,7 @@ term allTests =
                       (λxs. concat2
                           "right("
                           (concat2 (`list` printInt32 xs) ")"))
-                      right([])}},
+                      (right [])}},
             description = none,
             tags = [],
             provisions = []},
@@ -69,7 +70,7 @@ term allTests =
                       (λxs. concat2
                           "right("
                           (concat2 (`list` printInt32 xs) ")"))
-                      right([1:int32])}},
+                      (right [1:int32])}},
             description = none,
             tags = [],
             provisions = []},
@@ -97,7 +98,7 @@ term allTests =
                       (λxs. concat2
                           "right("
                           (concat2 (`list` printInt32 xs) ")"))
-                      right([1:int32, 2:int32, 3:int32])}},
+                      (right [1:int32, 2:int32, 3:int32])}},
             description = none,
             tags = [],
             provisions = []},
@@ -125,7 +126,7 @@ term allTests =
                       (λxs. concat2
                           "right("
                           (concat2 (`list` printInt32 xs) ")"))
-                      right([1:int32, 3:int32, 2:int32])}},
+                      (right [1:int32, 3:int32, 2:int32])}},
             description = none,
             tags = [],
             provisions = []},
@@ -159,7 +160,7 @@ term allTests =
                       (λxs. concat2
                           "right("
                           (concat2 (`list` printInt32 xs) ")"))
-                      right([5:int32, 1:int32, 2:int32, 6:int32, 4:int32, 3:int32])}},
+                      (right [5:int32, 1:int32, 2:int32, 6:int32, 4:int32, 3:int32])}},
             description = none,
             tags = [],
             provisions = []},
@@ -194,7 +195,7 @@ term allTests =
                       (λxs. concat2
                           "right("
                           (concat2 (`list` printInt32 xs) ")"))
-                      right([1:int32, 7:int32, 2:int32, 4:int32, 3:int32, 6:int32, 5:int32])}},
+                      (right [1:int32, 7:int32, 2:int32, 4:int32, 3:int32, 6:int32, 5:int32])}},
             description = none,
             tags = [],
             provisions = []},
@@ -222,7 +223,7 @@ term allTests =
                       (λxs. concat2
                           "right("
                           (concat2 (`list` printInt32 xs) ")"))
-                      right([5:int32, 2:int32, 3:int32, 4:int32, 1:int32])}},
+                      (right [5:int32, 2:int32, 3:int32, 4:int32, 1:int32])}},
             description = none,
             tags = [],
             provisions = []},
@@ -250,7 +251,7 @@ term allTests =
                       (λxs. concat2
                           "right("
                           (concat2 (`list` printInt32 xs) ")"))
-                      left([[1:int32, 2:int32]])}},
+                      (left [[1:int32, 2:int32]])}},
             description = none,
             tags = [],
             provisions = []},
@@ -278,7 +279,7 @@ term allTests =
                       (λxs. concat2
                           "right("
                           (concat2 (`list` printInt32 xs) ")"))
-                      left([[2:int32, 3:int32]])}},
+                      (left [[2:int32, 3:int32]])}},
             description = none,
             tags = [],
             provisions = []}]},

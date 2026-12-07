@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Parsers for hydra.core.model types, per docs/specification/syntax.md. The counterpart to hydra.core.print.model.
 module hydra.core.parse.core
 
@@ -54,7 +55,7 @@ term additiveLevel =
                       (parsers.try
                         (parsers.bind
                           Parser{λinput. ifElse
-                              (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                              (gt (ParseInput/offset input) (ParseInput/tokenEnd input))
                               ParseResult{success = ParseSuccess{value, remainder = input}}
                               ParseResult{
                                 failure = ParseError{
@@ -64,7 +65,7 @@ term additiveLevel =
                               (termKeyword "+")
                               (λs. parsers.bind
                                   Parser{λinput. ifElse
-                                      (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                                      (gt (ParseInput/offset input) (ParseInput/tokenEnd input))
                                       ParseResult{success = ParseSuccess{value, remainder = input}}
                                       ParseResult{
                                         failure = ParseError{
@@ -76,7 +77,7 @@ term additiveLevel =
                       (parsers.try
                         (parsers.bind
                           Parser{λinput. ifElse
-                              (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                              (gt (ParseInput/offset input) (ParseInput/tokenEnd input))
                               ParseResult{success = ParseSuccess{value, remainder = input}}
                               ParseResult{
                                 failure = ParseError{
@@ -86,7 +87,7 @@ term additiveLevel =
                               (termKeyword "-")
                               (λs. parsers.bind
                                   Parser{λinput. ifElse
-                                      (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                                      (gt (ParseInput/offset input) (ParseInput/tokenEnd input))
                                       ParseResult{success = ParseSuccess{value, remainder = input}}
                                       ParseResult{
                                         failure = ParseError{
@@ -106,7 +107,7 @@ term andLevel =
               (parsers.try
                 (parsers.bind
                   Parser{λinput. ifElse
-                      (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                      (gt (ParseInput/offset input) (ParseInput/tokenEnd input))
                       ParseResult{success = ParseSuccess{value, remainder = input}}
                       ParseResult{
                         failure = ParseError{
@@ -116,7 +117,7 @@ term andLevel =
                       (termKeyword "&&")
                       (λs. parsers.bind
                           Parser{λinput. ifElse
-                              (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                              (gt (ParseInput/offset input) (ParseInput/tokenEnd input))
                               ParseResult{success = ParseSuccess{value, remainder = input}}
                               ParseResult{
                                 failure = ParseError{
@@ -275,8 +276,8 @@ term boundedPostfixType = λcont. parsers.bind
                 annotated
                 (λts. annotateTypeSpan
                     SourceSpan{
-                      start = SourceSpan[start] ts,
-                      end = SourceSpan[end] (second ps)}
+                      start = SourceSpan/start ts,
+                      end = SourceSpan/end (second ps)}
                     annotated))
             t0
             anns)
@@ -369,7 +370,7 @@ term bracketEliminate =
     (λtname. parsers.alt
         (ifElse
           (match
-            (lists.head (strings.toList (withDefault "" (lists.last (strings.splitOn "." (Name[] tname))))))
+            (lists.head (strings.toList (withDefault "" (lists.last (strings.splitOn "." (Name/ tname))))))
             false
             (λc. isUpper c))
           (parsers.bind
@@ -474,14 +475,12 @@ term caseSugarTerm =
                     (λflds. parsers.bind
                         (termKeyword "}")
                         (λ_.
-                          let isDefault := λf. equal (Name[] (Field[name] f)) "_" in
+                          let isDefault := λf. equal (Name/ (Field/name f)) "_" in
                           let defFields := lists.filter isDefault flds in
                           let caseFields := lists.filter (λf. not (isDefault f)) flds in
-                          let mdef := match (lists.head defFields) none (λf. given(Field[term] f)) in
+                          let mdef := match (lists.head defFields) none (λf. given (Field/term f)) in
                           let alts := lists.map
-                              (λf. CaseAlternative{
-                                  name = Field[name] f,
-                                  handler = Field[term] f})
+                              (λf. CaseAlternative{name = Field/name f, handler = Field/term f})
                               caseFields in
                           let matcher := Term{
                             cases = CaseStatement{
@@ -503,13 +502,11 @@ term caseTerm =
           name))
     (λtname. parsers.map
         (λflds.
-          let isDefault := λf. equal (Name[] (Field[name] f)) "_" in
+          let isDefault := λf. equal (Name/ (Field/name f)) "_" in
           let defFields := lists.filter isDefault flds in
           let caseFields := lists.filter (λf. not (isDefault f)) flds in
-          let mdef := match (lists.head defFields) none (λf. given(Field[term] f)) in
-          let alts := lists.map
-              (λf. CaseAlternative{name = Field[name] f, handler = Field[term] f})
-              caseFields in
+          let mdef := match (lists.head defFields) none (λf. given (Field/term f)) in
+          let alts := lists.map (λf. CaseAlternative{name = Field/name f, handler = Field/term f}) caseFields in
           Term{cases = CaseStatement{typeName = tname, default = mdef, cases = alts}})
         (parsers.bind
           (termKeyword "{")
@@ -553,7 +550,7 @@ term comparisonLevel =
                       (parsers.try
                         (parsers.bind
                           Parser{λinput. ifElse
-                              (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                              (gt (ParseInput/offset input) (ParseInput/tokenEnd input))
                               ParseResult{success = ParseSuccess{value, remainder = input}}
                               ParseResult{
                                 failure = ParseError{
@@ -563,7 +560,7 @@ term comparisonLevel =
                               (termKeyword "<=")
                               (λs. parsers.bind
                                   Parser{λinput. ifElse
-                                      (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                                      (gt (ParseInput/offset input) (ParseInput/tokenEnd input))
                                       ParseResult{success = ParseSuccess{value, remainder = input}}
                                       ParseResult{
                                         failure = ParseError{
@@ -575,7 +572,7 @@ term comparisonLevel =
                       (parsers.try
                         (parsers.bind
                           Parser{λinput. ifElse
-                              (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                              (gt (ParseInput/offset input) (ParseInput/tokenEnd input))
                               ParseResult{success = ParseSuccess{value, remainder = input}}
                               ParseResult{
                                 failure = ParseError{
@@ -585,7 +582,7 @@ term comparisonLevel =
                               (termKeyword ">=")
                               (λs. parsers.bind
                                   Parser{λinput. ifElse
-                                      (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                                      (gt (ParseInput/offset input) (ParseInput/tokenEnd input))
                                       ParseResult{success = ParseSuccess{value, remainder = input}}
                                       ParseResult{
                                         failure = ParseError{
@@ -597,7 +594,7 @@ term comparisonLevel =
                       (parsers.try
                         (parsers.bind
                           Parser{λinput. ifElse
-                              (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                              (gt (ParseInput/offset input) (ParseInput/tokenEnd input))
                               ParseResult{success = ParseSuccess{value, remainder = input}}
                               ParseResult{
                                 failure = ParseError{
@@ -607,7 +604,7 @@ term comparisonLevel =
                               (termKeyword "==")
                               (λs. parsers.bind
                                   Parser{λinput. ifElse
-                                      (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                                      (gt (ParseInput/offset input) (ParseInput/tokenEnd input))
                                       ParseResult{success = ParseSuccess{value, remainder = input}}
                                       ParseResult{
                                         failure = ParseError{
@@ -619,7 +616,7 @@ term comparisonLevel =
                       (parsers.try
                         (parsers.bind
                           Parser{λinput. ifElse
-                              (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                              (gt (ParseInput/offset input) (ParseInput/tokenEnd input))
                               ParseResult{success = ParseSuccess{value, remainder = input}}
                               ParseResult{
                                 failure = ParseError{
@@ -629,7 +626,7 @@ term comparisonLevel =
                               (termKeyword "<")
                               (λs. parsers.bind
                                   Parser{λinput. ifElse
-                                      (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                                      (gt (ParseInput/offset input) (ParseInput/tokenEnd input))
                                       ParseResult{success = ParseSuccess{value, remainder = input}}
                                       ParseResult{
                                         failure = ParseError{
@@ -641,7 +638,7 @@ term comparisonLevel =
                       (parsers.try
                         (parsers.bind
                           Parser{λinput. ifElse
-                              (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                              (gt (ParseInput/offset input) (ParseInput/tokenEnd input))
                               ParseResult{success = ParseSuccess{value, remainder = input}}
                               ParseResult{
                                 failure = ParseError{
@@ -651,7 +648,7 @@ term comparisonLevel =
                               (termKeyword ">")
                               (λs. parsers.bind
                                   Parser{λinput. ifElse
-                                      (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                                      (gt (ParseInput/offset input) (ParseInput/tokenEnd input))
                                       ParseResult{success = ParseSuccess{value, remainder = input}}
                                       ParseResult{
                                         failure = ParseError{
@@ -712,8 +709,8 @@ term doTerm =
                         (let bindRef := Term{variable = wrap(Name){bindName}} in
                         let step := λclause, acc. match
                               acc
-                              given(second clause)
-                              (λk. given(Term{
+                              (given (second clause))
+                              (λk. given Term{
                                   application = Application{
                                     function = Term{
                                       application = Application{
@@ -723,7 +720,7 @@ term doTerm =
                                       lambda = Lambda{
                                         parameter = first clause,
                                         domain = none,
-                                        body = k}}}})) in
+                                        body = k}}}}) in
                         withDefault Term{`unit`} (lists.foldr step none clauses)))))))
 
 ## Parse an either term: 'left' or 'right' followed by '(' term ')' or a postfix-level term (#857)
@@ -731,7 +728,7 @@ term eitherTerm =
   parsers.choice
     [
       parsers.map
-        (λt. Term{either = left(t)})
+        (λt. Term{either = left t})
         (parsers.bind
           (termKeyword "left")
           (λ_. parsers.alt
@@ -741,7 +738,7 @@ term eitherTerm =
                   (λ_. parsers.bind (parsers.lazy (λ_. `term`)) (λt. parsers.bind (termKeyword ")") (λ_. parsers.pure t)))))
               (parsers.lazy (λ_. postfixTerm)))),
       parsers.map
-        (λt. Term{either = right(t)})
+        (λt. Term{either = right t})
         (parsers.bind
           (termKeyword "right")
           (λ_. parsers.alt
@@ -772,11 +769,14 @@ term escapeHexDigit =
 ## Compute the numeric value of a hex digit character code (0-15), or none if not a hex digit
 term escapeHexDigitValue = λc. ifElse
     (and (gte c 48:int32) (lte c 57:int32))
-    given(sub c 48:int32)
+    (given (sub c 48:int32))
     (ifElse
       (and (gte c 97:int32) (lte c 102:int32))
-      given(add 10:int32 (sub c 97:int32))
-      (ifElse (and (gte c 65:int32) (lte c 70:int32)) given(add 10:int32 (sub c 65:int32)) none))
+      (given (add 10:int32 (sub c 97:int32)))
+      (ifElse
+        (and (gte c 65:int32) (lte c 70:int32))
+        (given (add 10:int32 (sub c 65:int32)))
+        none))
 
 ## Parse a string-escape sequence after the backslash, combining surrogate pairs
 term escapedChar =
@@ -830,11 +830,11 @@ term floatSuffix = λdigits. parsers.bind
                 (λv. parsers.pure FloatValue{float64 = v}))])
 
 ## Succeed, consuming nothing, iff the given parser succeeds at the current input
-term followedBy = λp. Parser{λinput. case ParseResult (Parser[] p input) {
+term followedBy = λp. Parser{λinput. case ParseResult (Parser/ p input) {
       success _ = ParseResult{success = ParseSuccess{value, remainder = input}},
       failure e = ParseResult{
         failure = ParseError{
-          message = ParseError[message] e,
+          message = ParseError/message e,
           remainder = input}}}}
 
 ## Parse an inject term: 'inject' ('(' name ')' | name) '{' name '=' term '}'
@@ -1040,7 +1040,7 @@ term lambdaTerm =
                                   (λ_. parsers.bind
                                       (parsers.optional (parsers.char 32:int32))
                                       (λ_. parsers.map
-                                          (λcs. given(strings.fromList cs))
+                                          (λcs. given (strings.fromList cs))
                                           (parsers.many (parsers.satisfy (λc. not (equal c 10:int32)))))))))))))
                 (λcmts. parsers.map
                     (λbody0.
@@ -1216,7 +1216,7 @@ term multiplicativeLevel =
                       (parsers.try
                         (parsers.bind
                           Parser{λinput. ifElse
-                              (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                              (gt (ParseInput/offset input) (ParseInput/tokenEnd input))
                               ParseResult{success = ParseSuccess{value, remainder = input}}
                               ParseResult{
                                 failure = ParseError{
@@ -1226,7 +1226,7 @@ term multiplicativeLevel =
                               (termKeyword "*")
                               (λs. parsers.bind
                                   Parser{λinput. ifElse
-                                      (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                                      (gt (ParseInput/offset input) (ParseInput/tokenEnd input))
                                       ParseResult{success = ParseSuccess{value, remainder = input}}
                                       ParseResult{
                                         failure = ParseError{
@@ -1238,7 +1238,7 @@ term multiplicativeLevel =
                       (parsers.try
                         (parsers.bind
                           Parser{λinput. ifElse
-                              (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                              (gt (ParseInput/offset input) (ParseInput/tokenEnd input))
                               ParseResult{success = ParseSuccess{value, remainder = input}}
                               ParseResult{
                                 failure = ParseError{
@@ -1248,7 +1248,7 @@ term multiplicativeLevel =
                               (termKeyword "/")
                               (λs. parsers.bind
                                   Parser{λinput. ifElse
-                                      (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                                      (gt (ParseInput/offset input) (ParseInput/tokenEnd input))
                                       ParseResult{success = ParseSuccess{value, remainder = input}}
                                       ParseResult{
                                         failure = ParseError{
@@ -1299,7 +1299,7 @@ term optionalTerm =
       parsers.bind
         (termKeyword "given")
         (λ_. parsers.map
-            (λt. Term{optional = given(t)})
+            (λt. Term{optional = given t})
             (parsers.alt
               (parsers.try
                 (parsers.bind
@@ -1317,7 +1317,7 @@ term orLevel =
               (parsers.try
                 (parsers.bind
                   Parser{λinput. ifElse
-                      (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                      (gt (ParseInput/offset input) (ParseInput/tokenEnd input))
                       ParseResult{success = ParseSuccess{value, remainder = input}}
                       ParseResult{
                         failure = ParseError{
@@ -1327,7 +1327,7 @@ term orLevel =
                       (termKeyword "||")
                       (λs. parsers.bind
                           Parser{λinput. ifElse
-                              (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                              (gt (ParseInput/offset input) (ParseInput/tokenEnd input))
                               ParseResult{success = ParseSuccess{value, remainder = input}}
                               ParseResult{
                                 failure = ParseError{
@@ -1393,83 +1393,83 @@ term parameterPosition =
 
 ## Parse a complete term from a string, requiring the parse to consume all input
 term parseTerm = λinput. case ParseResult (parsers.runParser (parsers.bind whitespace (λ_. `term`)) input) {
-    success s = let remainder := ParseSuccess[remainder] s
+    success s = let remainder := ParseSuccess/remainder s
       in ifElse
-        (lists.isEmpty (ParseInput[codepoints] remainder))
-        right(stripComments (stripSpans (ParseSuccess[value] s)))
-        left(formatParseFailure
+        (lists.isEmpty (ParseInput/codepoints remainder))
+        (right (stripComments (stripSpans (ParseSuccess/value s))))
+        (left (formatParseFailure
           input
-          (ParseInput[offset] remainder)
-          "trailing input after term"),
-    failure e = left(formatParseFailure
+          (ParseInput/offset remainder)
+          "trailing input after term")),
+    failure e = left (formatParseFailure
         input
-        (ParseInput[offset] (ParseError[remainder] e))
-        (ParseError[message] e))}
+        (ParseInput/offset (ParseError/remainder e))
+        (ParseError/message e))}
 
 ## Parse a complete term signature from a string, requiring the parse to consume all input
 term parseTermSignature = λinput. case ParseResult (parsers.runParser
     (parsers.bind whitespace (λ_. termSignature))
     input) {
-    success s = let remainder := ParseSuccess[remainder] s
+    success s = let remainder := ParseSuccess/remainder s
       in ifElse
-        (lists.isEmpty (ParseInput[codepoints] remainder))
-        right(ParseSuccess[value] s)
-        left(formatParseFailure
+        (lists.isEmpty (ParseInput/codepoints remainder))
+        (right (ParseSuccess/value s))
+        (left (formatParseFailure
           input
-          (ParseInput[offset] remainder)
-          "trailing input after term signature"),
-    failure e = left(formatParseFailure
+          (ParseInput/offset remainder)
+          "trailing input after term signature")),
+    failure e = left (formatParseFailure
         input
-        (ParseInput[offset] (ParseError[remainder] e))
-        (ParseError[message] e))}
+        (ParseInput/offset (ParseError/remainder e))
+        (ParseError/message e))}
 
 ## Parse a complete term from a string, keeping source spans as reserved annotations. Use hydra.core.positions.spanAtPath to resolve a SubtermPath to a span, and hydra.core.positions.stripSpans to recover the span-free term.
 term parseTermWithSpans = λinput. case ParseResult (parsers.runParser (parsers.bind whitespace (λ_. `term`)) input) {
-    success s = let remainder := ParseSuccess[remainder] s
+    success s = let remainder := ParseSuccess/remainder s
       in ifElse
-        (lists.isEmpty (ParseInput[codepoints] remainder))
-        right(ParseSuccess[value] s)
-        left(formatParseFailure
+        (lists.isEmpty (ParseInput/codepoints remainder))
+        (right (ParseSuccess/value s))
+        (left (formatParseFailure
           input
-          (ParseInput[offset] remainder)
-          "trailing input after term"),
-    failure e = left(formatParseFailure
+          (ParseInput/offset remainder)
+          "trailing input after term")),
+    failure e = left (formatParseFailure
         input
-        (ParseInput[offset] (ParseError[remainder] e))
-        (ParseError[message] e))}
+        (ParseInput/offset (ParseError/remainder e))
+        (ParseError/message e))}
 
 ## Parse a complete type from a string, requiring the parse to consume all input
 term parseType = λinput. eithers.map stripTypeSpans (parseTypeWithSpans input)
 
 ## Parse a complete type scheme from a string, requiring the parse to consume all input
 term parseTypeScheme = λinput. case ParseResult (parsers.runParser (parsers.bind whitespace (λ_. typeScheme)) input) {
-    success s = let remainder := ParseSuccess[remainder] s
+    success s = let remainder := ParseSuccess/remainder s
       in ifElse
-        (lists.isEmpty (ParseInput[codepoints] remainder))
-        right(ParseSuccess[value] s)
-        left(formatParseFailure
+        (lists.isEmpty (ParseInput/codepoints remainder))
+        (right (ParseSuccess/value s))
+        (left (formatParseFailure
           input
-          (ParseInput[offset] remainder)
-          "trailing input after type scheme"),
-    failure e = left(formatParseFailure
+          (ParseInput/offset remainder)
+          "trailing input after type scheme")),
+    failure e = left (formatParseFailure
         input
-        (ParseInput[offset] (ParseError[remainder] e))
-        (ParseError[message] e))}
+        (ParseInput/offset (ParseError/remainder e))
+        (ParseError/message e))}
 
 ## Parse a complete type from a string, keeping source spans as reserved annotations. Use hydra.core.positions.spanAtTypePath to resolve a SubtypePath to a span, and hydra.core.positions.stripTypeSpans to recover the span-free type.
 term parseTypeWithSpans = λinput. case ParseResult (parsers.runParser (parsers.bind whitespace (λ_. `type`)) input) {
-    success s = let remainder := ParseSuccess[remainder] s
+    success s = let remainder := ParseSuccess/remainder s
       in ifElse
-        (lists.isEmpty (ParseInput[codepoints] remainder))
-        right(ParseSuccess[value] s)
-        left(formatParseFailure
+        (lists.isEmpty (ParseInput/codepoints remainder))
+        (right (ParseSuccess/value s))
+        (left (formatParseFailure
           input
-          (ParseInput[offset] remainder)
-          "trailing input after type"),
-    failure e = left(formatParseFailure
+          (ParseInput/offset remainder)
+          "trailing input after type")),
+    failure e = left (formatParseFailure
         input
-        (ParseInput[offset] (ParseError[remainder] e))
-        (ParseError[message] e))}
+        (ParseInput/offset (ParseError/remainder e))
+        (ParseError/message e))}
 
 ## Parse '|>' (left-assoc): 'x |> f' = 'f x' (reversed application)
 term pipelineLevel =
@@ -1486,7 +1486,7 @@ term pipelineLevel =
                 (parsers.try
                   (parsers.bind
                     Parser{λinput. ifElse
-                        (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                        (gt (ParseInput/offset input) (ParseInput/tokenEnd input))
                         ParseResult{success = ParseSuccess{value, remainder = input}}
                         ParseResult{
                           failure = ParseError{
@@ -1496,7 +1496,7 @@ term pipelineLevel =
                         (termKeyword "|>")
                         (λs. parsers.bind
                             Parser{λinput. ifElse
-                                (gt (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+                                (gt (ParseInput/offset input) (ParseInput/tokenEnd input))
                                 ParseResult{success = ParseSuccess{value, remainder = input}}
                                 ParseResult{
                                   failure = ParseError{
@@ -1522,8 +1522,8 @@ term postfixTerm =
                 sufs)
             (parsers.many
               (parsers.alt
-                (parsers.map (λ`left_`. left(`left_`)) annot)
-                (parsers.map (λ`right_`. right(`right_`)) typeApplicationSuffix))))))
+                (parsers.map (λ`left_`. left `left_`) annot)
+                (parsers.map (λ`right_`. right `right_`) typeApplicationSuffix))))))
 
 ## Parse an atomic type followed by zero or more trailing '@annotation' suffixes
 term postfixType =
@@ -1537,7 +1537,7 @@ term postfixType =
                 (typeSpan t)
                 annotated
                 (λts. annotateTypeSpan
-                    SourceSpan{start = SourceSpan[start] ts, end = SourceSpan[end] (second ps)}
+                    SourceSpan{start = SourceSpan/start ts, end = SourceSpan/end (second ps)}
                     annotated))
             t0
             anns)
@@ -1596,11 +1596,11 @@ term primitiveSignature =
                                             (termKeyword ":")
                                             (λ_. parsers.map
                                                 (λp. Parameter{
-                                                    name = given(pname),
-                                                    description = Parameter[description] p,
-                                                    type = Parameter[type] p,
-                                                    isLazy = Parameter[isLazy] p,
-                                                    annotations = Parameter[annotations] p})
+                                                    name = given pname,
+                                                    description = Parameter/description p,
+                                                    type = Parameter/type p,
+                                                    isLazy = Parameter/isLazy p,
+                                                    annotations = Parameter/annotations p})
                                                 parameterPosition)))
                                       (termKeyword ","))
                                     (λparams. parsers.bind
@@ -1650,11 +1650,11 @@ term primitiveSignature =
                             (termKeyword ":")
                             (λ_. parsers.map
                                 (λp. Parameter{
-                                    name = given(pname),
-                                    description = Parameter[description] p,
-                                    type = Parameter[type] p,
-                                    isLazy = Parameter[isLazy] p,
-                                    annotations = Parameter[annotations] p})
+                                    name = given pname,
+                                    description = Parameter/description p,
+                                    type = Parameter/type p,
+                                    isLazy = Parameter/isLazy p,
+                                    annotations = Parameter/annotations p})
                                 parameterPosition)))
                       (termKeyword ","))
                     (λparams. parsers.bind
@@ -1746,7 +1746,7 @@ term primitiveSignature =
                                                                   (termKeyword ")")
                                                                   (λ_. parsers.pure
                                                                       Parameter{
-                                                                        name = given(pname),
+                                                                        name = given pname,
                                                                         description = first da,
                                                                         type = t,
                                                                         isLazy = isGiven mlazy,
@@ -1762,16 +1762,16 @@ term primitiveSignature =
                                       (λuc.
                                         let res := first uc
                                         in ifElse
-                                          (or (isGiven (Parameter[name] res)) (Parameter[isLazy] res))
+                                          (or (isGiven (Parameter/name res)) (Parameter/isLazy res))
                                           (parsers.fail
                                             "the result of a primitive signature cannot be named or lazy")
                                           (parsers.pure
                                             (
                                               lists.reverse (second uc),
                                               Result{
-                                                description = Parameter[description] res,
-                                                type = Parameter[type] res,
-                                                annotations = Parameter[annotations] res}))))))
+                                                description = Parameter/description res,
+                                                type = Parameter/type res,
+                                                annotations = Parameter/annotations res}))))))
                               vars
                               mcs)))))
             ((λvars, mcs.
@@ -1818,7 +1818,7 @@ term primitiveSignature =
                                                   (termKeyword ")")
                                                   (λ_. parsers.pure
                                                       Parameter{
-                                                        name = given(pname),
+                                                        name = given pname,
                                                         description = first da,
                                                         type = t,
                                                         isLazy = isGiven mlazy,
@@ -1831,15 +1831,15 @@ term primitiveSignature =
                       (λuc.
                         let res := first uc
                         in ifElse
-                          (or (isGiven (Parameter[name] res)) (Parameter[isLazy] res))
+                          (or (isGiven (Parameter/name res)) (Parameter/isLazy res))
                           (parsers.fail "the result of a primitive signature cannot be named or lazy")
                           (parsers.pure
                             (
                               lists.reverse (second uc),
                               Result{
-                                description = Parameter[description] res,
-                                type = Parameter[type] res,
-                                annotations = Parameter[annotations] res}))))))
+                                description = Parameter/description res,
+                                type = Parameter/type res,
+                                annotations = Parameter/annotations res}))))))
               []
               none))))
     (λsig0. parsers.bind
@@ -1851,25 +1851,23 @@ term primitiveSignature =
                 (strings.concat2
                   "where"
                   " clause constrains a type variable not bound by the signature's header")))
-            (lists.map (λtp. TypeParameter[name] tp) (TermSignature[typeParameters] sig0))
+            (lists.map (λtp. TypeParameter/name tp) (TermSignature/typeParameters sig0))
             wcs
             ((λcs, sig. TermSignature{
                 typeParameters = lists.map
                     (λtp. TypeParameter{
-                        name = TypeParameter[name] tp,
+                        name = TypeParameter/name tp,
                         constraints = lists.concat2
-                            (TypeParameter[constraints] tp)
+                            (TypeParameter/constraints tp)
                             (lists.map
                               (λp. TypeClassConstraint{
                                   simple = first p})
                               (lists.filter
-                                (λp. equal
-                                    (second p)
-                                    (TypeParameter[name] tp))
+                                (λp. equal (second p) (TypeParameter/name tp))
                                 cs))})
-                    (TermSignature[typeParameters] sig),
-                parameters = TermSignature[parameters] sig,
-                result = TermSignature[result] sig})
+                    (TermSignature/typeParameters sig),
+                parameters = TermSignature/parameters sig,
+                result = TermSignature/result sig})
               wcs
               sig0)))
 
@@ -2080,7 +2078,7 @@ term termKeywordCapturingComments = λkw. parsers.bind
                       (λ_. parsers.bind
                           (parsers.optional (parsers.char 32:int32))
                           (λ_. parsers.map
-                              (λcs. given(strings.fromList cs))
+                              (λcs. given (strings.fromList cs))
                               (parsers.many (parsers.satisfy (λc. not (equal c 10:int32))))))))))))
         (parsers.bind
           (parsers.optional (parsers.satisfy bareNameSegmentChar))
@@ -2103,7 +2101,7 @@ term termKeywordCapturingComments = λkw. parsers.bind
                             (λ_. parsers.bind
                                 (parsers.optional (parsers.char 32:int32))
                                 (λ_. parsers.map
-                                    (λcs. given(strings.fromList cs))
+                                    (λcs. given (strings.fromList cs))
                                     (parsers.many
                                       (parsers.satisfy (λc. not (equal c 10:int32))))))))))))
               (λ_. parsers.fail
@@ -2151,17 +2149,17 @@ term termSignature =
                             let res := second chain in
                             let params := lists.zipWith
                                 (λi, p. Parameter{
-                                    name = given(Name{strings.concat2 "arg" (printInt32 i)}),
-                                    description = Parameter[description] p,
-                                    type = Parameter[type] p,
-                                    isLazy = Parameter[isLazy] p,
-                                    annotations = Parameter[annotations] p})
+                                    name = given Name{strings.concat2 "arg" (printInt32 i)},
+                                    description = Parameter/description p,
+                                    type = Parameter/type p,
+                                    isLazy = Parameter/isLazy p,
+                                    annotations = Parameter/annotations p})
                                 (range 0:int32 (lists.length fwdParams))
                                 fwdParams in
                             let result := Result{
-                              description = Parameter[description] res,
-                              type = Parameter[type] res,
-                              annotations = Parameter[annotations] res} in
+                              description = Parameter/description res,
+                              type = Parameter/type res,
+                              annotations = Parameter/annotations res} in
                             TermSignature{
                               typeParameters = typeParams,
                               parameters = params,
@@ -2188,17 +2186,17 @@ term termSignature =
             let res := second chain in
             let params := lists.zipWith
                 (λi, p. Parameter{
-                    name = given(Name{strings.concat2 "arg" (printInt32 i)}),
-                    description = Parameter[description] p,
-                    type = Parameter[type] p,
-                    isLazy = Parameter[isLazy] p,
-                    annotations = Parameter[annotations] p})
+                    name = given Name{strings.concat2 "arg" (printInt32 i)},
+                    description = Parameter/description p,
+                    type = Parameter/type p,
+                    isLazy = Parameter/isLazy p,
+                    annotations = Parameter/annotations p})
                 (range 0:int32 (lists.length fwdParams))
                 fwdParams in
             let result := Result{
-              description = Parameter[description] res,
-              type = Parameter[type] res,
-              annotations = Parameter[annotations] res} in
+              description = Parameter/description res,
+              type = Parameter/type res,
+              annotations = Parameter/annotations res} in
             TermSignature{typeParameters = typeParams, parameters = params, result = result})
           termSignatureArrowChain)
         []
@@ -2212,25 +2210,23 @@ term termSignature =
                 (strings.concat2
                   "where"
                   " clause constrains a type variable not bound by the signature's header")))
-            (lists.map (λtp. TypeParameter[name] tp) (TermSignature[typeParameters] sig0))
+            (lists.map (λtp. TypeParameter/name tp) (TermSignature/typeParameters sig0))
             wcs
             ((λcs, sig. TermSignature{
                 typeParameters = lists.map
                     (λtp. TypeParameter{
-                        name = TypeParameter[name] tp,
+                        name = TypeParameter/name tp,
                         constraints = lists.concat2
-                            (TypeParameter[constraints] tp)
+                            (TypeParameter/constraints tp)
                             (lists.map
                               (λp. TypeClassConstraint{
                                   simple = first p})
                               (lists.filter
-                                (λp. equal
-                                    (second p)
-                                    (TypeParameter[name] tp))
+                                (λp. equal (second p) (TypeParameter/name tp))
                                 cs))})
-                    (TermSignature[typeParameters] sig),
-                parameters = TermSignature[parameters] sig,
-                result = TermSignature[result] sig})
+                    (TermSignature/typeParameters sig),
+                parameters = TermSignature/parameters sig,
+                result = TermSignature/result sig})
               wcs
               sig0)))
 
@@ -2262,20 +2258,20 @@ term trailingAnnotations =
         (λann. case Term (stripSpans ann) {
             map m = let entries := givens
                   (lists.map
-                    (λkv. case Term (first kv) {variable k = given((k, second kv)), _ = none})
+                    (λkv. case Term (first kv) {variable k = given (k, second kv), _ = none})
                     (maps.toList m))
               in ifElse
                 (not (equal (lists.length entries) (maps.size m)))
                 (parsers.fail "the keys of a parameter or result annotation must be names")
                 (let anns := maps.fromList entries in
                 let rest := maps.delete Name{"description"} anns in
-                let others := ifElse (maps.isEmpty rest) none given(rest) in
+                let others := ifElse (maps.isEmpty rest) none (given rest) in
                 match
                   (maps.lookup Name{"description"} anns)
                   (parsers.pure (none, others))
                   (λd. case Term d {
                       literal lit = case Literal lit {
-                          string s = parsers.pure (given(s), others),
+                          string s = parsers.pure (given s, others),
                           _ = parsers.fail
                               "the description of a parameter or result must be a string literal"},
                       _ = parsers.fail "the description of a parameter or result must be a string literal"})),
@@ -2295,7 +2291,7 @@ term typeApplicationSuffix =
     (parsers.try
       (parsers.bind
         Parser{λinput. ifElse
-            (equal (ParseInput[offset] input) (ParseInput[tokenEnd] input))
+            (equal (ParseInput/offset input) (ParseInput/tokenEnd input))
             ParseResult{success = ParseSuccess{value, remainder = input}}
             ParseResult{failure = ParseError{message = "expected no space before '.<'", remainder = input}}}
         (λ_. parsers.bind
@@ -2396,7 +2392,7 @@ term typeAtomWith = λarg. parsers.map
                       (sepEndBy
                         (parsers.bind
                           (parsers.map
-                            (λlns. ifElse (lists.isEmpty lns) none given(strings.join "\n" lns))
+                            (λlns. ifElse (lists.isEmpty lns) none (given (strings.join "\n" lns)))
                             (parsers.many
                               (parsers.bind
                                 (parsers.char 35:int32)
@@ -2482,7 +2478,7 @@ term typeAtomWith = λarg. parsers.map
                       (sepEndBy
                         (parsers.bind
                           (parsers.map
-                            (λlns. ifElse (lists.isEmpty lns) none given(strings.join "\n" lns))
+                            (λlns. ifElse (lists.isEmpty lns) none (given (strings.join "\n" lns)))
                             (parsers.many
                               (parsers.bind
                                 (parsers.char 35:int32)
@@ -2637,11 +2633,11 @@ term typeScheme =
                 (strings.concat2
                   "where"
                   " clause constrains a type variable not bound by the signature's header")))
-            (TypeScheme[variables] sig0)
+            (TypeScheme/variables sig0)
             wcs
             ((λcs, ts. TypeScheme{
-                variables = TypeScheme[variables] ts,
-                body = TypeScheme[body] ts,
+                variables = TypeScheme/variables ts,
+                body = TypeScheme/body ts,
                 constraints = lists.foldl
                     (λm, p. maps.insert
                         (second p)
@@ -2652,9 +2648,9 @@ term typeScheme =
                               (match
                                 (maps.lookup (second p) m)
                                 sets.empty
-                                (λc. TypeVariableConstraints[classes] c))}
+                                (λc. TypeVariableConstraints/classes c))}
                         m)
-                    (TypeScheme[constraints] ts)
+                    (TypeScheme/constraints ts)
                     cs})
               wcs
               sig0)))

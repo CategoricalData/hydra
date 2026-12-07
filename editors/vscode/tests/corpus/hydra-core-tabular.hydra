@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## A simple, untyped tabular data model, suitable for CSVs and TSVs
 module hydra.core.tabular
 
@@ -10,21 +11,21 @@ type ColumnType = record{
   type: Type}
 
 ## A data row, containing optional-valued cells; one per column
-type DataRow = forall v. wrap(list<optional<v>>)
+type DataRow v = wrap (list (optional v))
 
 ## A header row, containing column names (but no types or data)
-type HeaderRow = wrap(list<string>)
+type HeaderRow = wrap (list string)
 
 ## A simple table as in a CSV file, having an optional header row and any number of data rows
-type Table = forall v. record{
+type Table v = record{
 
   ## The optional header row of the table. If present, the header must have the same number of cells as each data row.
-  header: optional<HeaderRow>,
+  header: optional HeaderRow,
 
   ## The data rows of the table. Each row must have the same number of cells.
-  data: list<DataRow v>}
+  data: list (DataRow v)}
 
 ## A type definition for a table, including column names and types
 type TableType = record{
   name: RelationName,
-  columns: list<ColumnType>}
+  columns: list ColumnType}

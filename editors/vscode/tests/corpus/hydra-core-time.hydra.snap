@@ -1,3 +1,5 @@
+># hydra-syntax: 2
+#^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
 >## A model for points in time
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra

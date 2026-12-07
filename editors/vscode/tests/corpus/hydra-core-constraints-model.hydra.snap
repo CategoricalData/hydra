@@ -1,3 +1,5 @@
+># hydra-syntax: 2
+#^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
 >## A typed vocabulary of value constraints -- data-level restrictions the structural type system cannot express (cardinality, length, range, pattern, membership, boolean combinations, uniqueness, and an arbitrary-predicate escape hatch). Constraints are author-supplied data that travel with a model, declared as freestanding, fully typechecked ConstraintSet values and enforced by hydra.core.validate.model, which emits hydra.core.error.model findings. The normative meaning of each TermConstraint variant is its translation to a boolean predicate term (the #345 Stage-1 refinement reading), shipped with a single reference implementation and conformance fixtures. The first (and, for 1.0, only) inhabited member of the hydra.<pkg>.constraints.model family, paralleling hydra.<pkg>.validate.model and hydra.<pkg>.error.model. See issue #734 (parent #712; #345 Stage 0).
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
@@ -36,31 +38,29 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  min: optional<int32>,
+>  min: optional int32,
 #^^ source.hydra
 #  ^^^ source.hydra variable.other.member.hydra
 #     ^ source.hydra punctuation.separator.type.hydra
 #      ^ source.hydra
 #       ^^^^^^^^ source.hydra support.type.hydra
-#               ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#               ^ source.hydra
 #                ^^^^^ source.hydra support.type.hydra
-#                     ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                      ^^ source.hydra
+#                     ^^ source.hydra
 >
 >  ## The maximum count, inclusive; absent means no upper bound.
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  max: optional<int32>}
+>  max: optional int32}
 #^^ source.hydra
 #  ^^^ source.hydra variable.other.member.hydra
 #     ^ source.hydra punctuation.separator.type.hydra
 #      ^ source.hydra
 #       ^^^^^^^^ source.hydra support.type.hydra
-#               ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#               ^ source.hydra
 #                ^^^^^ source.hydra support.type.hydra
-#                     ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                      ^^ source.hydra
+#                     ^^ source.hydra
 >
 >## All value constraints declared for one named type: the freestanding, fully typechecked unit of attachment. Unlike an annotation payload (an untyped term decoded by convention), a ConstraintSet is ordinary graph data whose type is checked by the normal inference machinery. The typeName resolves against the graph the same way nominal types resolve during validation; a ConstraintSet naming an unknown type is a finding, not a skip. A constraint set can target only a NAMED type (the same discipline SHACL and relational schemas impose). For a polymorphic target, paths are relative to the body with quantifiers stripped, type variables are opaque leaves (no path descends through a variable), and the constraints apply at every instantiation.
 #^^ source.hydra comment.block.documentation.hydra
@@ -91,16 +91,15 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  constraints: list<PathConstraint>}
+>  constraints: list PathConstraint}
 #^^ source.hydra
 #  ^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #             ^ source.hydra punctuation.separator.type.hydra
 #              ^ source.hydra
 #               ^^^^ source.hydra support.type.hydra
-#                   ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                   ^ source.hydra
 #                    ^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                  ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                   ^^ source.hydra
+#                                  ^^ source.hydra
 >
 >## A term constraint located at a position within a type, addressed by a subtype path. The path is declared at the type level and interpreted against instances as a one-to-many map at validation time: listElement/setElement fans out to every element, mapKeys/mapValues to every key/value, optionalElement to the value iff present, unionField f to the injected value iff the instance is variant f, and recordField f / wrapBody select the single corresponding subterm. The empty path selects the instance itself. A non-data step (e.g. functionDomain, forallBody), or a step that cannot apply to the instance's actual shape, is a malformed-constraint finding -- never a silent skip.
 #^^ source.hydra comment.block.documentation.hydra
@@ -253,46 +252,43 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  oneOf: list<Term>,
+>  oneOf: list Term,
 #^^ source.hydra
 #  ^^^^^ source.hydra variable.other.member.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^^ source.hydra support.type.hydra
-#             ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#             ^ source.hydra
 #              ^^^^ source.hydra entity.name.type.hydra
-#                  ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                   ^^ source.hydra
+#                  ^^ source.hydra
 >
 >  ## Every sub-constraint must hold at the focus. Predicate reading: conjunction. (sh:and.)
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  allOf: list<TermConstraint>,
+>  allOf: list TermConstraint,
 #^^ source.hydra
 #  ^^^^^ source.hydra variable.other.member.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^^ source.hydra support.type.hydra
-#             ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#             ^ source.hydra
 #              ^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                            ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                             ^^ source.hydra
+#                            ^^ source.hydra
 >
 >  ## At least one sub-constraint must hold at the focus. Predicate reading: disjunction. (sh:or.)
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  anyOf: list<TermConstraint>,
+>  anyOf: list TermConstraint,
 #^^ source.hydra
 #  ^^^^^ source.hydra variable.other.member.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^^ source.hydra support.type.hydra
-#             ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#             ^ source.hydra
 #              ^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                            ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                             ^^ source.hydra
+#                            ^^ source.hydra
 >
 >  ## The sub-constraint must NOT hold at the focus. Predicate reading: negation. (sh:not.)
 #^^ source.hydra
@@ -347,28 +343,26 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  min: optional<TermBound>,
+>  min: optional TermBound,
 #^^ source.hydra
 #  ^^^ source.hydra variable.other.member.hydra
 #     ^ source.hydra punctuation.separator.type.hydra
 #      ^ source.hydra
 #       ^^^^^^^^ source.hydra support.type.hydra
-#               ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#               ^ source.hydra
 #                ^^^^^^^^^ source.hydra entity.name.type.hydra
-#                         ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                          ^^ source.hydra
+#                         ^^ source.hydra
 >
 >  ## The upper bound; absent means unbounded above.
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  max: optional<TermBound>}
+>  max: optional TermBound}
 #^^ source.hydra
 #  ^^^ source.hydra variable.other.member.hydra
 #     ^ source.hydra punctuation.separator.type.hydra
 #      ^ source.hydra
 #       ^^^^^^^^ source.hydra support.type.hydra
-#               ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#               ^ source.hydra
 #                ^^^^^^^^^ source.hydra entity.name.type.hydra
-#                         ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                          ^^ source.hydra
+#                         ^^ source.hydra

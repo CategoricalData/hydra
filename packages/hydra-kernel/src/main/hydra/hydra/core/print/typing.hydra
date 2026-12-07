@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## String representations of hydra.core.typing types
 module hydra.core.print.typing
 
@@ -10,15 +11,13 @@ import hydra.core.print.model
 import hydra.core.typing
 
 ## Print a type constraint as a string
-term typeConstraint =
-  λtc.
-    let ltyp := TypeConstraint[left] tc, rtyp := TypeConstraint[right] tc
-    in strings.concat [`type` ltyp, "≡", `type` rtyp]
+term typeConstraint = λtc.
+  let ltyp := TypeConstraint/left tc, rtyp := TypeConstraint/right tc
+  in strings.concat [`type` ltyp, "≡", `type` rtyp]
 
 ## Print a type substitution as a string
-term typeSubst =
-  λts.
-    let subst := TypeSubst[] ts, pairs := maps.toList subst, showPair := λpair.
-        let name := Name[] (first pair), typ := second pair
-        in strings.concat [name, "↦", `type` typ], pairStrs := lists.map showPair pairs
-    in strings.concat ["{", strings.join "," pairStrs, "}"]
+term typeSubst = λts.
+  let subst := TypeSubst/ ts, pairs := maps.toList subst, showPair := λpair.
+      let name := Name/ (first pair), typ := second pair
+      in strings.concat [name, "↦", `type` typ], pairStrs := lists.map showPair pairs
+  in strings.concat ["{", strings.join "," pairStrs, "}"]

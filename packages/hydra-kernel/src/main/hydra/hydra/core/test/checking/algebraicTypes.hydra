@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Algebraic type checking test cases: unit, pairs, eithers, optionals
 module hydra.core.test.checking.algebraicTypes
 
@@ -635,10 +636,10 @@ term leftValuesTests =
                     testContext
                     testGraph
                     Term{
-                      either = left(Term{
+                      either = left Term{
                           literal = Literal{
                             integer = IntegerValue{
-                              int32 = 42:int32}}})}),
+                              int32 = 42:int32}}}}),
             expected = λ_. `type`
                   Type{
                     forall = ForallType{
@@ -667,9 +668,9 @@ term leftValuesTests =
                     testContext
                     testGraph
                     Term{
-                      either = left(Term{
+                      either = left Term{
                           literal = Literal{
-                            string = "error"}})}),
+                            string = "error"}}}),
             expected = λ_. `type`
                   Type{
                     forall = ForallType{
@@ -697,9 +698,9 @@ term leftValuesTests =
                     testContext
                     testGraph
                     Term{
-                      either = left(Term{
+                      either = left Term{
                           literal = Literal{
-                            boolean = false}})}),
+                            boolean = false}}}),
             expected = λ_. `type`
                   Type{
                     forall = ForallType{
@@ -734,10 +735,10 @@ term rightValuesTests =
                     testContext
                     testGraph
                     Term{
-                      either = right(Term{
+                      either = right Term{
                           literal = Literal{
                             integer = IntegerValue{
-                              int32 = 42:int32}}})}),
+                              int32 = 42:int32}}}}),
             expected = λ_. `type`
                   Type{
                     forall = ForallType{
@@ -766,9 +767,9 @@ term rightValuesTests =
                     testContext
                     testGraph
                     Term{
-                      either = right(Term{
+                      either = right Term{
                           literal = Literal{
-                            string = "success"}})}),
+                            string = "success"}}}),
             expected = λ_. `type`
                   Type{
                     forall = ForallType{
@@ -796,9 +797,9 @@ term rightValuesTests =
                     testContext
                     testGraph
                     Term{
-                      either = right(Term{
+                      either = right Term{
                           literal = Literal{
-                            boolean = true}})}),
+                            boolean = true}}}),
             expected = λ_. `type`
                   Type{
                     forall = ForallType{
@@ -837,8 +838,8 @@ term polymorphicEithersTests =
                         parameter = Name{"x"},
                         domain = none,
                         body = Term{
-                          either = left(Term{
-                              variable = Name{"x"}})}}}),
+                          either = left Term{
+                              variable = Name{"x"}}}}}),
             expected = λ_. `type`
                   Type{
                     forall = ForallType{
@@ -876,8 +877,8 @@ term polymorphicEithersTests =
                         parameter = Name{"x"},
                         domain = none,
                         body = Term{
-                          either = right(Term{
-                              variable = Name{"x"}})}}}),
+                          either = right Term{
+                              variable = Name{"x"}}}}}),
             expected = λ_. `type`
                   Type{
                     forall = ForallType{
@@ -929,11 +930,11 @@ term polymorphicEithersTests =
                                         argument = Term{
                                           variable = Name{"flag"}}}},
                                     argument = Term{
-                                      either = left(Term{
-                                          variable = Name{"x"}})}}},
+                                      either = left Term{
+                                          variable = Name{"x"}}}}},
                                 argument = Term{
-                                  either = right(Term{
-                                      variable = Name{"x"}})}}}}}}}),
+                                  either = right Term{
+                                      variable = Name{"x"}}}}}}}}}),
             expected = λ_. `type`
                   Type{
                     forall = ForallType{
@@ -977,8 +978,8 @@ term eithersInComplexContextsTests =
                     testGraph
                     Term{
                       list = [
-                        Term{either = left(Term{literal = Literal{string = "error"}})},
-                        Term{either = right(Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}})}]}),
+                        Term{either = left Term{literal = Literal{string = "error"}}},
+                        Term{either = right Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}]}),
             expected = λ_. `type`
                   Type{
                     list = Type{
@@ -1010,7 +1011,7 @@ term eithersInComplexContextsTests =
                         bindings = [
                           Binding{
                             name = Name{"result"},
-                            term = Term{either = right(Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}})},
+                            term = Term{either = right Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}},
                             typeScheme = none}],
                         body = Term{
                           variable = Name{"result"}}}}),
@@ -1049,11 +1050,11 @@ term nestedEithersTests =
                     testContext
                     testGraph
                     Term{
-                      either = left(Term{
-                          either = left(Term{
+                      either = left Term{
+                          either = left Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  int32 = 1:int32}}})})}),
+                                  int32 = 1:int32}}}}}),
             expected = λ_. `type`
                   Type{
                     forall = ForallType{
@@ -1089,10 +1090,10 @@ term nestedEithersTests =
                     testContext
                     testGraph
                     Term{
-                      either = left(Term{
-                          either = right(Term{
+                      either = left Term{
+                          either = right Term{
                               literal = Literal{
-                                string = "nested"}})})}),
+                                string = "nested"}}}}),
             expected = λ_. `type`
                   Type{
                     forall = ForallType{
@@ -1127,9 +1128,9 @@ term nestedEithersTests =
                     testContext
                     testGraph
                     Term{
-                      either = right(Term{
+                      either = right Term{
                           literal = Literal{
-                            boolean = true}})}),
+                            boolean = true}}}),
             expected = λ_. `type`
                   Type{
                     forall = ForallType{
@@ -1157,10 +1158,10 @@ term nestedEithersTests =
                     testContext
                     testGraph
                     Term{
-                      either = left(Term{
+                      either = left Term{
                           list = [
                             Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
-                            Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]})}),
+                            Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]}}),
             expected = λ_. `type`
                   Type{
                     forall = ForallType{
@@ -1191,9 +1192,9 @@ term nestedEithersTests =
                     testGraph
                     Term{
                       list = [
-                        Term{either = left(Term{literal = Literal{string = "a"}})},
-                        Term{either = right(Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}})},
-                        Term{either = left(Term{literal = Literal{string = "b"}})}]}),
+                        Term{either = left Term{literal = Literal{string = "a"}}},
+                        Term{either = right Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}},
+                        Term{either = left Term{literal = Literal{string = "b"}}}]}),
             expected = λ_. `type`
                   Type{
                     list = Type{
@@ -1228,13 +1229,13 @@ term eithersWithComplexTypesTests =
                     testContext
                     testGraph
                     Term{
-                      either = left(Term{
+                      either = left Term{
                           record = Record{
                             typeName = testTypePersonName,
                             fields = [
                               Field{name = Name{"firstName"}, term = Term{literal = Literal{string = "Alice"}}},
                               Field{name = Name{"lastName"}, term = Term{literal = Literal{string = "Smith"}}},
-                              Field{name = Name{"age"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 30:int32}}}}]}})}),
+                              Field{name = Name{"age"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 30:int32}}}}]}}}),
             expected = λ_. `type`
                   Type{
                     forall = ForallType{
@@ -1261,13 +1262,13 @@ term eithersWithComplexTypesTests =
                     testContext
                     testGraph
                     Term{
-                      either = right(Term{
+                      either = right Term{
                           record = Record{
                             typeName = testTypePersonName,
                             fields = [
                               Field{name = Name{"firstName"}, term = Term{literal = Literal{string = "Bob"}}},
                               Field{name = Name{"lastName"}, term = Term{literal = Literal{string = "Jones"}}},
-                              Field{name = Name{"age"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 25:int32}}}}]}})}),
+                              Field{name = Name{"age"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 25:int32}}}}]}}}),
             expected = λ_. `type`
                   Type{
                     forall = ForallType{
@@ -1336,10 +1337,10 @@ term monomorphicOptionalsTests =
                     testContext
                     testGraph
                     Term{
-                      optional = given(Term{
+                      optional = given Term{
                           literal = Literal{
                             integer = IntegerValue{
-                              int32 = 42:int32}}})}),
+                              int32 = 42:int32}}}}),
             expected = λ_. `type`
                   Type{
                     optional = Type{
@@ -1362,9 +1363,9 @@ term monomorphicOptionalsTests =
                     testContext
                     testGraph
                     Term{
-                      optional = given(Term{
+                      optional = given Term{
                           literal = Literal{
-                            string = "hello"}})}),
+                            string = "hello"}}}),
             expected = λ_. `type`
                   Type{
                     optional = Type{
@@ -1386,9 +1387,9 @@ term monomorphicOptionalsTests =
                     testContext
                     testGraph
                     Term{
-                      optional = given(Term{
+                      optional = given Term{
                           literal = Literal{
-                            boolean = true}})}),
+                            boolean = true}}}),
             expected = λ_. `type`
                   Type{
                     optional = Type{
@@ -1421,8 +1422,8 @@ term polymorphicOptionalsTests =
                         parameter = Name{"x"},
                         domain = none,
                         body = Term{
-                          optional = given(Term{
-                              variable = Name{"x"}})}}}),
+                          optional = given Term{
+                              variable = Name{"x"}}}}}),
             expected = λ_. `type`
                   Type{
                     forall = ForallType{
@@ -1503,8 +1504,8 @@ term polymorphicOptionalsTests =
                                         argument = Term{
                                           variable = Name{"flag"}}}},
                                     argument = Term{
-                                      optional = given(Term{
-                                          variable = Name{"x"}})}}},
+                                      optional = given Term{
+                                          variable = Name{"x"}}}}},
                                 argument = Term{
                                   optional = none}}}}}}}),
             expected = λ_. `type`
@@ -1553,12 +1554,12 @@ term optionalsInComplexContextsTests =
                           Field{
                             name = Name{"tail"},
                             term = Term{
-                              optional = given(Term{
+                              optional = given Term{
                                   record = Record{
                                     typeName = testTypeBuddyListBName,
                                     fields = [
                                       Field{name = Name{"head"}, term = Term{literal = Literal{string = "second"}}},
-                                      Field{name = Name{"tail"}, term = Term{optional = none}}]}})}}]}}),
+                                      Field{name = Name{"tail"}, term = Term{optional = none}}]}}}}]}}),
             expected = λ_. `type`
                   Type{
                     application = ApplicationType{
@@ -1587,7 +1588,7 @@ term optionalsInComplexContextsTests =
                         bindings = [
                           Binding{
                             name = Name{"maybeValue"},
-                            term = Term{optional = given(Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}})},
+                            term = Term{optional = given Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}},
                             typeScheme = none}],
                         body = Term{
                           variable = Name{"maybeValue"}}}}),
@@ -1620,10 +1621,10 @@ term nestedOptionalsTests =
                     testContext
                     testGraph
                     Term{
-                      optional = given(Term{
-                          optional = given(Term{
+                      optional = given Term{
+                          optional = given Term{
                               literal = Literal{
-                                string = "nested"}})})}),
+                                string = "nested"}}}}),
             expected = λ_. `type`
                   Type{
                     optional = Type{
@@ -1646,11 +1647,11 @@ term nestedOptionalsTests =
                     testContext
                     testGraph
                     Term{
-                      optional = given(Term{
+                      optional = given Term{
                           list = [
                             Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                             Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
-                            Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]})}),
+                            Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}),
             expected = λ_. `type`
                   Type{
                     optional = Type{
@@ -1675,9 +1676,9 @@ term nestedOptionalsTests =
                     testGraph
                     Term{
                       list = [
-                        Term{optional = given(Term{literal = Literal{string = "a"}})},
+                        Term{optional = given Term{literal = Literal{string = "a"}}},
                         Term{optional = none},
-                        Term{optional = given(Term{literal = Literal{string = "b"}})}]}),
+                        Term{optional = given Term{literal = Literal{string = "b"}}}]}),
             expected = λ_. `type`
                   Type{
                     list = Type{
@@ -1707,9 +1708,9 @@ term optionalsWithComplexTypesTests =
                     testContext
                     testGraph
                     Term{
-                      optional = given(Term{
-                          map = {
-                            Term{literal = Literal{string = "key"}} = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}})}),
+                      optional = given Term{
+                          map = map{
+                            Term{literal = Literal{string = "key"}} = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}}}),
             expected = λ_. `type`
                   Type{
                     optional = Type{

@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Conversion functions for literal values.
 module hydra.core.literals
 
@@ -5,27 +6,25 @@ import hydra.core.lib.literals
 import hydra.core.model
 
 ## Convert a bigint to an integer value of a given type (note: lossy)
-term bigintToIntegerValue =
-  λit, bi. case IntegerType it {
-      bigint _ = IntegerValue{bigint = bi},
-      int8 _ = IntegerValue{int8 = bigintToInt8 bi},
-      int16 _ = IntegerValue{int16 = bigintToInt16 bi},
-      int32 _ = IntegerValue{int32 = bigintToInt32 bi},
-      int64 _ = IntegerValue{int64 = bigintToInt64 bi},
-      uint8 _ = IntegerValue{uint8 = bigintToUint8 bi},
-      uint16 _ = IntegerValue{uint16 = bigintToUint16 bi},
-      uint32 _ = IntegerValue{uint32 = bigintToUint32 bi},
-      uint64 _ = IntegerValue{uint64 = bigintToUint64 bi}}
+term bigintToIntegerValue = λit, bi. case IntegerType it {
+    bigint _ = IntegerValue{bigint = bi},
+    int8 _ = IntegerValue{int8 = bigintToInt8 bi},
+    int16 _ = IntegerValue{int16 = bigintToInt16 bi},
+    int32 _ = IntegerValue{int32 = bigintToInt32 bi},
+    int64 _ = IntegerValue{int64 = bigintToInt64 bi},
+    uint8 _ = IntegerValue{uint8 = bigintToUint8 bi},
+    uint16 _ = IntegerValue{uint16 = bigintToUint16 bi},
+    uint32 _ = IntegerValue{uint32 = bigintToUint32 bi},
+    uint64 _ = IntegerValue{uint64 = bigintToUint64 bi}}
 
 ## Convert an integer value of any precision to a bigint
-term integerValueToBigint =
-  λiv. case IntegerValue iv {
-      bigint bi = bi,
-      int8 i8 = int8ToBigint i8,
-      int16 i16 = int16ToBigint i16,
-      int32 i32 = int32ToBigint i32,
-      int64 i64 = int64ToBigint i64,
-      uint8 ui8 = uint8ToBigint ui8,
-      uint16 ui16 = uint16ToBigint ui16,
-      uint32 ui32 = uint32ToBigint ui32,
-      uint64 ui64 = uint64ToBigint ui64}
+term integerValueToBigint = λiv. case IntegerValue iv {
+    bigint bi = bi,
+    int8 i8 = int8ToBigint i8,
+    int16 i16 = int16ToBigint i16,
+    int32 i32 = int32ToBigint i32,
+    int64 i64 = int64ToBigint i64,
+    uint8 ui8 = uint8ToBigint ui8,
+    uint16 ui16 = uint16ToBigint ui16,
+    uint32 ui32 = uint32ToBigint ui32,
+    uint64 ui64 = uint64ToBigint ui64}

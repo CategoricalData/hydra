@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Error types for type checking
 module hydra.core.error.checking
 
@@ -61,7 +62,7 @@ type NotAForallTypeError = record{
   type: Type,
 
   ## The type arguments that were being applied
-  typeArguments: list<Type>}
+  typeArguments: list Type}
 
 ## A type that is not a function type when one was expected in an application
 type NotAFunctionTypeError = record{
@@ -91,7 +92,7 @@ type TypeArityMismatchError = record{
   actualArity: int32,
 
   ## The type arguments that were provided
-  typeArguments: list<Type>}
+  typeArguments: list Type}
 
 ## A type mismatch between expected and actual types
 type TypeMismatchError = record{
@@ -106,7 +107,7 @@ type TypeMismatchError = record{
 type UnboundTypeVariablesError = record{
 
   ## The set of unbound type variable names
-  variables: set<Name>,
+  variables: set Name,
 
   ## The type containing the unbound variables
   type: Type}
@@ -124,7 +125,7 @@ type UndefinedTermVariableCheckingError = record{
 type UnequalTypesError = record{
 
   ## The list of types that are not all equal
-  types: list<Type>,
+  types: list Type,
 
   ## A description of the context in which the types were expected to be equal
   description: string}

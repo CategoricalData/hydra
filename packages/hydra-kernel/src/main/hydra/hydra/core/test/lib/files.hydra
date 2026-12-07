@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Effectful test cases for hydra.core.lib.files primitives
 module hydra.core.test.lib.files
 
@@ -478,7 +479,7 @@ term allTests =
                           (λ`_w`. effects.map
                               (λr. `either`
                                   (λ`_e`. "ERR")
-                                  (λs. printInt64 (FileStatus[size] s))
+                                  (λs. printInt64 (FileStatus/size s))
                                   r)
                               (status
                                 true
@@ -498,7 +499,7 @@ term allTests =
                           (λ`_d`. effects.map
                               (λr. `either`
                                   (λ`_e`. "ERR")
-                                  (λs. case FileType (FileStatus[fileType] s) {
+                                  (λs. case FileType (FileStatus/fileType s) {
                                       block `_x` = "block",
                                       character `_x` = "character",
                                       directory `_x` = "directory",
@@ -560,7 +561,7 @@ term allTests =
                               (λ`_l`. effects.map
                                   (λr. `either`
                                       (λ`_e`. "ERR")
-                                      (λs. case FileType (FileStatus[fileType] s) {
+                                      (λs. case FileType (FileStatus/fileType s) {
                                           block `_x` = "block",
                                           character `_x` = "character",
                                           directory `_x` = "directory",
@@ -596,7 +597,7 @@ term allTests =
                               (λ`_l`. effects.map
                                   (λr. `either`
                                       (λ`_e`. "ERR")
-                                      (λs. case FileType (FileStatus[fileType] s) {
+                                      (λs. case FileType (FileStatus/fileType s) {
                                           block `_x` = "block",
                                           character `_x` = "character",
                                           directory `_x` = "directory",
@@ -627,7 +628,7 @@ term allTests =
                               (λ`_l`. effects.map
                                   (λr. `either`
                                       (λ`_e`. "ERR")
-                                      (λs. case FileType (FileStatus[fileType] s) {
+                                      (λs. case FileType (FileStatus/fileType s) {
                                           block `_x` = "block",
                                           character `_x` = "character",
                                           directory `_x` = "directory",
@@ -659,7 +660,7 @@ term allTests =
                           (λ`_l`. effects.map
                               (λr. `either`
                                   (λ`_e`. "ERR")
-                                  (λs. case FileType (FileStatus[fileType] s) {
+                                  (λs. case FileType (FileStatus/fileType s) {
                                       block `_x` = "block",
                                       character `_x` = "character",
                                       directory `_x` = "directory",
@@ -730,7 +731,7 @@ term allTests =
                           (λ`_l`. effects.map
                               (λr. `either`
                                   (λ`_e`. "ERR")
-                                  (λt. FilePath[] t)
+                                  (λt. FilePath/ t)
                                   r)
                               (readSymlink
                                 FilePath{"/tmp/hydra-testing/relative-link"})),
@@ -758,7 +759,7 @@ term allTests =
                               (λ`_l`. effects.map
                                   (λr. `either`
                                       (λ`_e`. "ERR")
-                                      (λt. FilePath[] t)
+                                      (λt. FilePath/ t)
                                       r)
                                   (readSymlink
                                     FilePath{"/tmp/hydra-testing/link-to-target2"}))),

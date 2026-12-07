@@ -1,3 +1,5 @@
+># hydra-syntax: 2
+#^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
 >## Typed (phantom) wrappers for use with Hydra DSLs
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
@@ -14,20 +16,16 @@
 >## An association of a named term (element) with a phantom type
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->type TypedBinding = forall a. record{
+>type TypedBinding a = record{
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                 ^ source.hydra
-#                  ^ source.hydra keyword.operator.equals.hydra
+#                 ^^ source.hydra variable.parameter.type.hydra
 #                   ^ source.hydra
-#                    ^^^^^^ source.hydra support.type.hydra
-#                          ^ source.hydra
-#                           ^ source.hydra variable.parameter.hydra
-#                            ^ source.hydra punctuation.separator.binder.hydra
-#                             ^ source.hydra
-#                              ^^^^^^ source.hydra support.type.hydra
-#                                    ^^ source.hydra
+#                    ^ source.hydra keyword.operator.equals.hydra
+#                     ^ source.hydra
+#                      ^^^^^^ source.hydra support.type.hydra
+#                            ^^ source.hydra
 >
 >  ## The name of the term
 #^^ source.hydra
@@ -58,60 +56,46 @@
 >## An association of a name with a phantom type
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->type TypedName = forall a. wrap(Name)
+>type TypedName a = wrap Name
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^ source.hydra entity.name.type.hydra
-#              ^ source.hydra
-#               ^ source.hydra keyword.operator.equals.hydra
+#              ^^ source.hydra variable.parameter.type.hydra
 #                ^ source.hydra
-#                 ^^^^^^ source.hydra support.type.hydra
+#                 ^ source.hydra keyword.operator.equals.hydra
+#                  ^ source.hydra
+#                   ^^^^ source.hydra support.type.hydra
 #                       ^ source.hydra
-#                        ^ source.hydra variable.parameter.hydra
-#                         ^ source.hydra punctuation.separator.binder.hydra
-#                          ^ source.hydra
-#                           ^^^^ source.hydra support.type.hydra
-#                               ^ source.hydra
-#                                ^^^^ source.hydra entity.name.type.hydra
-#                                    ^^ source.hydra
+#                        ^^^^ source.hydra entity.name.type.hydra
 >
 >## An association of a term with a phantom type
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->type TypedTerm = forall a. wrap(Term)
+>type TypedTerm a = wrap Term
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^ source.hydra entity.name.type.hydra
-#              ^ source.hydra
-#               ^ source.hydra keyword.operator.equals.hydra
+#              ^^ source.hydra variable.parameter.type.hydra
 #                ^ source.hydra
-#                 ^^^^^^ source.hydra support.type.hydra
+#                 ^ source.hydra keyword.operator.equals.hydra
+#                  ^ source.hydra
+#                   ^^^^ source.hydra support.type.hydra
 #                       ^ source.hydra
-#                        ^ source.hydra variable.parameter.hydra
-#                         ^ source.hydra punctuation.separator.binder.hydra
-#                          ^ source.hydra
-#                           ^^^^ source.hydra support.type.hydra
-#                               ^ source.hydra
-#                                ^^^^ source.hydra entity.name.type.hydra
-#                                    ^^ source.hydra
+#                        ^^^^ source.hydra entity.name.type.hydra
 >
 >## An association of a term definition with a phantom type
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->type TypedTermDefinition = forall a. record{
+>type TypedTermDefinition a = record{
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                        ^ source.hydra
-#                         ^ source.hydra keyword.operator.equals.hydra
+#                        ^^ source.hydra variable.parameter.type.hydra
 #                          ^ source.hydra
-#                           ^^^^^^ source.hydra support.type.hydra
-#                                 ^ source.hydra
-#                                  ^ source.hydra variable.parameter.hydra
-#                                   ^ source.hydra punctuation.separator.binder.hydra
-#                                    ^ source.hydra
-#                                     ^^^^^^ source.hydra support.type.hydra
-#                                           ^^ source.hydra
+#                           ^ source.hydra keyword.operator.equals.hydra
+#                            ^ source.hydra
+#                             ^^^^^^ source.hydra support.type.hydra
+#                                   ^^ source.hydra
 >
 >  ## The name of the term
 #^^ source.hydra

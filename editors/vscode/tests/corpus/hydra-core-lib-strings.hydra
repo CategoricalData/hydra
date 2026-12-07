@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Primitives in the hydra.core.lib.strings module.
 ##
 ## @comment Strings as sequences of Unicode code points: a Hydra string is a sequence of Unicode code points -- not UTF-16 code units and not grapheme clusters -- and length and index positions count code points.
@@ -19,7 +20,7 @@ import hydra.core.typing
 ##
 ## @param i: the index of the character to retrieve
 ## @param s: the string to index into
-primitive charAt (i: int32, s: string) : optional<int32>
+primitive charAt : (i: int32) → (s: string) → optional int32
 
 ## Concatenate a list of strings into a single string.
 ##
@@ -31,7 +32,7 @@ primitive charAt (i: int32, s: string) : optional<int32>
 ## @requirement emptyInputs: concat of a list containing only empty strings, or of an empty list of strings, is the empty string; empty strings elsewhere in the list contribute nothing to the result.
 ##
 ## @param xs: the list of strings to concatenate
-primitive concat (xs: list<string>) : string
+primitive concat : (xs: list string) → string
 
 ## Concatenate two strings.
 ##
@@ -44,7 +45,7 @@ primitive concat (xs: list<string>) : string
 ##
 ## @param s: the first string
 ## @param t: the second string
-primitive concat2 (s: string, t: string) : string
+primitive concat2 : (s: string) → (t: string) → string
 
 ## Convert a list of Unicode code points to a string.
 ##
@@ -56,7 +57,7 @@ primitive concat2 (s: string, t: string) : string
 ## @requirement emptyInput: fromList of an empty list of code points is the empty string.
 ##
 ## @param cs: the list of Unicode code points to convert
-primitive fromList (cs: list<int32>) : string
+primitive fromList : (cs: list int32) → string
 
 ## Check whether a string is empty.
 ##
@@ -66,7 +67,7 @@ primitive fromList (cs: list<int32>) : string
 ## @requirement testsZeroLength: isEmpty returns true exactly when the string has no code points; any non-empty content — including whitespace, control characters, or a null character — makes it false.
 ##
 ## @param s: the string to test for emptiness
-primitive isEmpty (s: string) : boolean
+primitive isEmpty : (s: string) → boolean
 
 ## Join a list of strings with a separator between each element.
 ##
@@ -79,7 +80,7 @@ primitive isEmpty (s: string) : boolean
 ##
 ## @param sep: the separator to insert between elements
 ## @param xs: the list of strings to join
-primitive join (sep: string, xs: list<string>) : string
+primitive join : (sep: string) → (xs: list string) → string
 
 ## Return the length of a string.
 ##
@@ -90,7 +91,7 @@ primitive join (sep: string, xs: list<string>) : string
 ## @requirement countsCodePoints: length returns the number of Unicode code points in the string, not the byte count or grapheme-cluster count — so a multi-byte character counts as one code point and a combining-character sequence counts as multiple.
 ##
 ## @param s: the string to measure
-primitive length (s: string) : int32
+primitive length : (s: string) → int32
 
 ## Split a string on a delimiter string.
 ##
@@ -104,7 +105,7 @@ primitive length (s: string) : int32
 ##
 ## @param sep: the delimiter to split on
 ## @param s: the string to split
-primitive splitOn (sep: string, s: string) : list<string>
+primitive splitOn : (sep: string) → (s: string) → list string
 
 ## Convert a string to a list of Unicode code points.
 ##
@@ -115,7 +116,7 @@ primitive splitOn (sep: string, s: string) : list<string>
 ## @requirement emptyInput: toList of the empty string is the empty list.
 ##
 ## @param s: the string to convert
-primitive toList (s: string) : list<int32>
+primitive toList : (s: string) → list int32
 
 ## Convert a string to lowercase.
 ##
@@ -128,7 +129,7 @@ primitive toList (s: string) : list<int32>
 ## @requirement noFullCaseFoldingExpansion: toLower does not perform full Unicode case folding: a character whose full lowercase mapping would expand to multiple code points (e.g. U+0130) is still mapped to its simple, single-code-point lowercase form, not the multi-code-point expansion.
 ##
 ## @param s: the string to convert to lowercase
-primitive toLower (s: string) : string
+primitive toLower : (s: string) → string
 
 ## Convert a string to uppercase.
 ##
@@ -141,4 +142,4 @@ primitive toLower (s: string) : string
 ## @requirement noFullCaseFoldingExpansion: toUpper does not perform full Unicode case folding: a character whose full uppercase mapping would expand to multiple code points, or whose simple mapping targets a single precomposed code point rather than a decomposed sequence, is mapped only to its simple, single-code-point uppercase form.
 ##
 ## @param s: the string to convert to uppercase
-primitive toUpper (s: string) : string
+primitive toUpper : (s: string) → string

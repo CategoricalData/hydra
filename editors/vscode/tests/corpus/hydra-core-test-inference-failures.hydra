@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Inference tests for expected failures
 module hydra.core.test.inference.failures
 
@@ -3894,7 +3895,7 @@ term primitiveTypeErrorTests =
                           literal = LiteralType{
                             float = FloatType{
                               `float64`}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -3937,7 +3938,7 @@ term primitiveTypeErrorTests =
                           literal = LiteralType{
                             float = FloatType{
                               `float64`}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]}],

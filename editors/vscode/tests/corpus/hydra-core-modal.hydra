@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## A model for modally qualified assertions over typed graphs
 module hydra.core.modal
 
@@ -23,7 +24,7 @@ type Envelope = record{
   modality: Name,
 
   ## The index of the modality; required if and only if the modality is indexed
-  index: optional<Term>,
+  index: optional Term,
 
   ## The qualified statement
   body: Statement}
@@ -47,16 +48,16 @@ type Fiber = record{
   graph: Graph,
 
   ## The unresolved variables of this fiber; each is an obligation
-  nulls: set<Name>}
+  nulls: set Name}
 
 ## A set of bindings, some of whose free variables are nulls (typed unknowns) rather than references
 type Fragment = record{
 
   ## The bindings of the fragment, e.g. ford := record(Person){name = "Ford Prefect", birthPlace = v0}
-  bindings: list<Binding>,
+  bindings: list Binding,
 
   ## The free variables of the bindings which are unknowns. Globally unique; scoped to the world of the enclosing envelope.
-  nulls: set<Name>}
+  nulls: set Name}
 
 ## A frame condition on the accessibility relation of a modality (the Sahlqvist menu: T, D, 4, B, 5)
 type FrameCondition = union{
@@ -83,22 +84,22 @@ type Modality = record{
   name: Name,
 
   ## The frame conditions of the modality
-  frameConditions: set<FrameCondition>,
+  frameConditions: set FrameCondition,
 
   ## The index type, if any: an agent for knows, a time type for during, a place type for at
-  index: optional<Type>,
+  index: optional Type,
 
   ## A schema record type realizing the accessibility relation (e.g. PartOf), if it is explicit rather than implicit
-  accessibility: optional<Name>}
+  accessibility: optional Name}
 
 ## The logic of an application: its modalities, and the rules relating them
 type ModeTheory = record{
 
   ## The declared modalities
-  modalities: list<Modality>,
+  modalities: list Modality,
 
   ## The rules, including bridge rules between modalities
-  rules: list<Rule>}
+  rules: list Rule}
 
 ## A tuple-generating dependency; with only equations in the consequent, an equality-generating dependency
 type Rule = record{
@@ -107,7 +108,7 @@ type Rule = record{
   name: Name,
 
   ## The pattern variables; consequent-only variables are existential and become fresh nulls on firing
-  parameters: list<RuleParameter>,
+  parameters: list RuleParameter,
 
   ## The condition under which the rule fires
   antecedent: Statement,
@@ -134,10 +135,10 @@ type Statement = union{
   fragment: Fragment,
 
   ## All of the statements hold
-  conjunction: list<Statement>,
+  conjunction: list Statement,
 
   ## Store policy: opaque unless a rule case-splits on it
-  disjunction: list<Statement>,
+  disjunction: list Statement,
 
   ## Store policy: admitted only under a modality
   negation: Statement,
@@ -152,13 +153,13 @@ type Statement = union{
 type Store = record{
 
   ## The schema, shared by every world
-  schema: map<Name, TypeScheme>,
+  schema: map Name TypeScheme,
 
   ## The modalities and rules of the application
   modeTheory: ModeTheory,
 
   ## The assertions
-  assertions: list<Assertion>}
+  assertions: list Assertion}
 
 ## A world: an assignment of terms to modality names, e.g. {knows = alice, during = 1946}. The ground world is the empty map.
-type World = wrap(map<Name, Term>)
+type World = wrap (map Name Term)

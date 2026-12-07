@@ -1,3 +1,5 @@
+># hydra-syntax: 2
+#^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
 >## Test cases for core term and type validation
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
@@ -249,13 +251,12 @@
 #^^^^^^^^^^^^^^^^^^ source.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                    (ValidationResult[errors]
+>                    (ValidationResult/errors
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                     ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                     ^ source.hydra punctuation.definition.projection.hydra
 #                                      ^^^^^^ source.hydra variable.other.member.hydra
-#                                            ^ source.hydra punctuation.definition.projection.end.hydra
 >                      (`term`
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
@@ -474,13 +475,12 @@
 #^^^^^^^^^^^^^^^^^^ source.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                    (ValidationResult[errors]
+>                    (ValidationResult/errors
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                     ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                     ^ source.hydra punctuation.definition.projection.hydra
 #                                      ^^^^^^ source.hydra variable.other.member.hydra
-#                                            ^ source.hydra punctuation.definition.projection.end.hydra
 >                      (`term`
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
@@ -653,13 +653,12 @@
 #^^^^^^^^^^^^^^^^^^ source.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                    (ValidationResult[errors]
+>                    (ValidationResult/errors
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                     ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                     ^ source.hydra punctuation.definition.projection.hydra
 #                                      ^^^^^^ source.hydra variable.other.member.hydra
-#                                            ^ source.hydra punctuation.definition.projection.end.hydra
 >                      (`term`
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
@@ -900,13 +899,12 @@
 #^^^^^^^^^^^^^^^^^^ source.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                    (ValidationResult[errors]
+>                    (ValidationResult/errors
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                     ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                     ^ source.hydra punctuation.definition.projection.hydra
 #                                      ^^^^^^ source.hydra variable.other.member.hydra
-#                                            ^ source.hydra punctuation.definition.projection.end.hydra
 >                      (`term`
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
@@ -1204,13 +1202,12 @@
 #^^^^^^^^^^^^^^^^^^ source.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                    (ValidationResult[errors]
+>                    (ValidationResult/errors
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                     ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                     ^ source.hydra punctuation.definition.projection.hydra
 #                                      ^^^^^^ source.hydra variable.other.member.hydra
-#                                            ^ source.hydra punctuation.definition.projection.end.hydra
 >                      (`term`
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
@@ -1414,12 +1411,13 @@
 #                         ^ source.hydra punctuation.separator.binder.hydra
 #                          ^ source.hydra
 #                           ^^^^^ source.hydra variable.other.hydra
->                  given(InvalidTermError{
+>                  (given InvalidTermError{
 #^^^^^^^^^^^^^^^^^^ source.hydra
-#                  ^^^^^ source.hydra keyword.control.hydra
-#                       ^ source.hydra
-#                        ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                        ^ source.hydra punctuation.definition.fields.begin.hydra
+#                  ^ source.hydra
+#                   ^^^^^ source.hydra keyword.control.hydra
+#                        ^ source.hydra
+#                         ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                         ^ source.hydra punctuation.definition.fields.begin.hydra
 >                    duplicateBinding = DuplicateBindingError{
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -1546,13 +1544,12 @@
 #^^^^^^^^^^^^^^^^^^ source.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                    (ValidationResult[errors]
+>                    (ValidationResult/errors
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                     ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                     ^ source.hydra punctuation.definition.projection.hydra
 #                                      ^^^^^^ source.hydra variable.other.member.hydra
-#                                            ^ source.hydra punctuation.definition.projection.end.hydra
 >                      (`term`
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
@@ -1795,12 +1792,13 @@
 #                         ^ source.hydra punctuation.separator.binder.hydra
 #                          ^ source.hydra
 #                           ^^^^^ source.hydra variable.other.hydra
->                  given(InvalidTermError{
+>                  (given InvalidTermError{
 #^^^^^^^^^^^^^^^^^^ source.hydra
-#                  ^^^^^ source.hydra keyword.control.hydra
-#                       ^ source.hydra
-#                        ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                        ^ source.hydra punctuation.definition.fields.begin.hydra
+#                  ^ source.hydra
+#                   ^^^^^ source.hydra keyword.control.hydra
+#                        ^ source.hydra
+#                         ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                         ^ source.hydra punctuation.definition.fields.begin.hydra
 >                    duplicateBinding = DuplicateBindingError{
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -1931,13 +1929,12 @@
 #^^^^^^^^^^^^^^^^^^ source.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                    (ValidationResult[errors]
+>                    (ValidationResult/errors
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                     ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                     ^ source.hydra punctuation.definition.projection.hydra
 #                                      ^^^^^^ source.hydra variable.other.member.hydra
-#                                            ^ source.hydra punctuation.definition.projection.end.hydra
 >                      (`term`
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
@@ -2224,12 +2221,13 @@
 #                         ^ source.hydra punctuation.separator.binder.hydra
 #                          ^ source.hydra
 #                           ^^^^^ source.hydra variable.other.hydra
->                  given(InvalidTermError{
+>                  (given InvalidTermError{
 #^^^^^^^^^^^^^^^^^^ source.hydra
-#                  ^^^^^ source.hydra keyword.control.hydra
-#                       ^ source.hydra
-#                        ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                        ^ source.hydra punctuation.definition.fields.begin.hydra
+#                  ^ source.hydra
+#                   ^^^^^ source.hydra keyword.control.hydra
+#                        ^ source.hydra
+#                         ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                         ^ source.hydra punctuation.definition.fields.begin.hydra
 >                    duplicateBinding = DuplicateBindingError{
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -2360,13 +2358,12 @@
 #^^^^^^^^^^^^^^^^^^ source.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                    (ValidationResult[errors]
+>                    (ValidationResult/errors
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                     ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                     ^ source.hydra punctuation.definition.projection.hydra
 #                                      ^^^^^^ source.hydra variable.other.member.hydra
-#                                            ^ source.hydra punctuation.definition.projection.end.hydra
 >                      (`term`
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
@@ -2642,12 +2639,13 @@
 #                         ^ source.hydra punctuation.separator.binder.hydra
 #                          ^ source.hydra
 #                           ^^^^^ source.hydra variable.other.hydra
->                  given(InvalidTermError{
+>                  (given InvalidTermError{
 #^^^^^^^^^^^^^^^^^^ source.hydra
-#                  ^^^^^ source.hydra keyword.control.hydra
-#                       ^ source.hydra
-#                        ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                        ^ source.hydra punctuation.definition.fields.begin.hydra
+#                  ^ source.hydra
+#                   ^^^^^ source.hydra keyword.control.hydra
+#                        ^ source.hydra
+#                         ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                         ^ source.hydra punctuation.definition.fields.begin.hydra
 >                    duplicateBinding = DuplicateBindingError{
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -2787,13 +2785,12 @@
 #^^^^^^^^^^^^^^^^^^ source.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                    (ValidationResult[errors]
+>                    (ValidationResult/errors
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                     ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                     ^ source.hydra punctuation.definition.projection.hydra
 #                                      ^^^^^^ source.hydra variable.other.member.hydra
-#                                            ^ source.hydra punctuation.definition.projection.end.hydra
 >                      (`term`
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
@@ -3163,13 +3160,12 @@
 #^^^^^^^^^^^^^^^^^^ source.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                    (ValidationResult[errors]
+>                    (ValidationResult/errors
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                     ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                     ^ source.hydra punctuation.definition.projection.hydra
 #                                      ^^^^^^ source.hydra variable.other.member.hydra
-#                                            ^ source.hydra punctuation.definition.projection.end.hydra
 >                      (`term`
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
@@ -3342,13 +3338,12 @@
 #^^^^^^^^^^^^^^^^^^ source.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                    (ValidationResult[errors]
+>                    (ValidationResult/errors
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                     ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                     ^ source.hydra punctuation.definition.projection.hydra
 #                                      ^^^^^^ source.hydra variable.other.member.hydra
-#                                            ^ source.hydra punctuation.definition.projection.end.hydra
 >                      (`term`
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
@@ -3615,13 +3610,12 @@
 #^^^^^^^^^^^^^^^^^^ source.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                    (ValidationResult[errors]
+>                    (ValidationResult/errors
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                     ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                     ^ source.hydra punctuation.definition.projection.hydra
 #                                      ^^^^^^ source.hydra variable.other.member.hydra
-#                                            ^ source.hydra punctuation.definition.projection.end.hydra
 >                      (`term`
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
@@ -3794,12 +3788,13 @@
 #                         ^ source.hydra punctuation.separator.binder.hydra
 #                          ^ source.hydra
 #                           ^^^^^ source.hydra variable.other.hydra
->                  given(InvalidTermError{
+>                  (given InvalidTermError{
 #^^^^^^^^^^^^^^^^^^ source.hydra
-#                  ^^^^^ source.hydra keyword.control.hydra
-#                       ^ source.hydra
-#                        ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                        ^ source.hydra punctuation.definition.fields.begin.hydra
+#                  ^ source.hydra
+#                   ^^^^^ source.hydra keyword.control.hydra
+#                        ^ source.hydra
+#                         ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                         ^ source.hydra punctuation.definition.fields.begin.hydra
 >                    duplicateField = DuplicateFieldError{
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -3926,13 +3921,12 @@
 #^^^^^^^^^^^^^^^^^^ source.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                    (ValidationResult[errors]
+>                    (ValidationResult/errors
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                     ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                     ^ source.hydra punctuation.definition.projection.hydra
 #                                      ^^^^^^ source.hydra variable.other.member.hydra
-#                                            ^ source.hydra punctuation.definition.projection.end.hydra
 >                      (`term`
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
@@ -4144,12 +4138,13 @@
 #                         ^ source.hydra punctuation.separator.binder.hydra
 #                          ^ source.hydra
 #                           ^^^^^ source.hydra variable.other.hydra
->                  given(InvalidTermError{
+>                  (given InvalidTermError{
 #^^^^^^^^^^^^^^^^^^ source.hydra
-#                  ^^^^^ source.hydra keyword.control.hydra
-#                       ^ source.hydra
-#                        ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                        ^ source.hydra punctuation.definition.fields.begin.hydra
+#                  ^ source.hydra
+#                   ^^^^^ source.hydra keyword.control.hydra
+#                        ^ source.hydra
+#                         ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                         ^ source.hydra punctuation.definition.fields.begin.hydra
 >                    duplicateField = DuplicateFieldError{
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -4280,13 +4275,12 @@
 #^^^^^^^^^^^^^^^^^^ source.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                    (ValidationResult[errors]
+>                    (ValidationResult/errors
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                     ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                     ^ source.hydra punctuation.definition.projection.hydra
 #                                      ^^^^^^ source.hydra variable.other.member.hydra
-#                                            ^ source.hydra punctuation.definition.projection.end.hydra
 >                      (`term`
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
@@ -4542,12 +4536,13 @@
 #                         ^ source.hydra punctuation.separator.binder.hydra
 #                          ^ source.hydra
 #                           ^^^^^ source.hydra variable.other.hydra
->                  given(InvalidTermError{
+>                  (given InvalidTermError{
 #^^^^^^^^^^^^^^^^^^ source.hydra
-#                  ^^^^^ source.hydra keyword.control.hydra
-#                       ^ source.hydra
-#                        ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                        ^ source.hydra punctuation.definition.fields.begin.hydra
+#                  ^ source.hydra
+#                   ^^^^^ source.hydra keyword.control.hydra
+#                        ^ source.hydra
+#                         ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                         ^ source.hydra punctuation.definition.fields.begin.hydra
 >                    duplicateField = DuplicateFieldError{
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -4724,13 +4719,12 @@
 #^^^^^^^^^^^^^^^^^^ source.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                    (ValidationResult[errors]
+>                    (ValidationResult/errors
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                     ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                     ^ source.hydra punctuation.definition.projection.hydra
 #                                      ^^^^^^ source.hydra variable.other.member.hydra
-#                                            ^ source.hydra punctuation.definition.projection.end.hydra
 >                      (`term`
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
@@ -4971,13 +4965,12 @@
 #^^^^^^^^^^^^^^^^^^ source.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                    (ValidationResult[errors]
+>                    (ValidationResult/errors
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                     ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                     ^ source.hydra punctuation.definition.projection.hydra
 #                                      ^^^^^^ source.hydra variable.other.member.hydra
-#                                            ^ source.hydra punctuation.definition.projection.end.hydra
 >                      (`term`
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
@@ -5083,12 +5076,13 @@
 #                         ^ source.hydra punctuation.separator.binder.hydra
 #                          ^ source.hydra
 #                           ^^^^^ source.hydra variable.other.hydra
->                  given(InvalidTermError{
+>                  (given InvalidTermError{
 #^^^^^^^^^^^^^^^^^^ source.hydra
-#                  ^^^^^ source.hydra keyword.control.hydra
-#                       ^ source.hydra
-#                        ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                        ^ source.hydra punctuation.definition.fields.begin.hydra
+#                  ^ source.hydra
+#                   ^^^^^ source.hydra keyword.control.hydra
+#                        ^ source.hydra
+#                         ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                         ^ source.hydra punctuation.definition.fields.begin.hydra
 >                    emptyLetBindings = EmptyLetBindingsError{
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -5248,13 +5242,12 @@
 #^^^^^^^^^^^^^^^^^^ source.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                    (ValidationResult[errors]
+>                    (ValidationResult/errors
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                     ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                     ^ source.hydra punctuation.definition.projection.hydra
 #                                      ^^^^^^ source.hydra variable.other.member.hydra
-#                                            ^ source.hydra punctuation.definition.projection.end.hydra
 >                      (`term`
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
@@ -5521,13 +5514,12 @@
 #^^^^^^^^^^^^^^^^^^ source.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                    (ValidationResult[errors]
+>                    (ValidationResult/errors
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                     ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                     ^ source.hydra punctuation.definition.projection.hydra
 #                                      ^^^^^^ source.hydra variable.other.member.hydra
-#                                            ^ source.hydra punctuation.definition.projection.end.hydra
 >                      (`term`
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
@@ -5685,12 +5677,13 @@
 #                         ^ source.hydra punctuation.separator.binder.hydra
 #                          ^ source.hydra
 #                           ^^^^^ source.hydra variable.other.hydra
->                  given(InvalidTermError{
+>                  (given InvalidTermError{
 #^^^^^^^^^^^^^^^^^^ source.hydra
-#                  ^^^^^ source.hydra keyword.control.hydra
-#                       ^ source.hydra
-#                        ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                        ^ source.hydra punctuation.definition.fields.begin.hydra
+#                  ^ source.hydra
+#                   ^^^^^ source.hydra keyword.control.hydra
+#                        ^ source.hydra
+#                         ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                         ^ source.hydra punctuation.definition.fields.begin.hydra
 >                    unnecessaryIdentityApplication = UnnecessaryIdentityApplicationError{
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -5883,13 +5876,12 @@
 #                                               ^ source.hydra
 #                                                ^ source.hydra variable.other.hydra
 #                                                 ^ source.hydra
->                          (ValidationResult[errors]
+>                          (ValidationResult/errors
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^ source.hydra
 #                           ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                           ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                           ^ source.hydra punctuation.definition.projection.hydra
 #                                            ^^^^^^ source.hydra variable.other.member.hydra
-#                                                  ^ source.hydra punctuation.definition.projection.end.hydra
 >                            (`term`
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^ source.hydra
@@ -6089,13 +6081,12 @@
 #                                               ^ source.hydra
 #                                                ^ source.hydra variable.other.hydra
 #                                                 ^ source.hydra
->                          (ValidationResult[warnings]
+>                          (ValidationResult/warnings
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^ source.hydra
 #                           ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                           ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                           ^ source.hydra punctuation.definition.projection.hydra
 #                                            ^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                    ^ source.hydra punctuation.definition.projection.end.hydra
 >                            (`term`
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^ source.hydra
@@ -6307,13 +6298,12 @@
 #                                               ^ source.hydra
 #                                                ^ source.hydra variable.other.hydra
 #                                                 ^ source.hydra
->                          (ValidationResult[errors]
+>                          (ValidationResult/errors
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^ source.hydra
 #                           ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                           ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                           ^ source.hydra punctuation.definition.projection.hydra
 #                                            ^^^^^^ source.hydra variable.other.member.hydra
-#                                                  ^ source.hydra punctuation.definition.projection.end.hydra
 >                            ValidationResult{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
@@ -6430,13 +6420,12 @@
 #                                               ^ source.hydra
 #                                                ^ source.hydra variable.other.hydra
 #                                                 ^ source.hydra
->                          (ValidationResult[warnings]
+>                          (ValidationResult/warnings
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^ source.hydra
 #                           ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                           ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                           ^ source.hydra punctuation.definition.projection.hydra
 #                                            ^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                    ^ source.hydra punctuation.definition.projection.end.hydra
 >                            ValidationResult{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
@@ -6624,13 +6613,12 @@
 #                                               ^ source.hydra
 #                                                ^ source.hydra variable.other.hydra
 #                                                 ^ source.hydra
->                          (ValidationResult[errors]
+>                          (ValidationResult/errors
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^ source.hydra
 #                           ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                           ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                           ^ source.hydra punctuation.definition.projection.hydra
 #                                            ^^^^^^ source.hydra variable.other.member.hydra
-#                                                  ^ source.hydra punctuation.definition.projection.end.hydra
 >                            (`term`
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^ source.hydra
@@ -6830,13 +6818,12 @@
 #                                               ^ source.hydra
 #                                                ^ source.hydra variable.other.hydra
 #                                                 ^ source.hydra
->                          (ValidationResult[warnings]
+>                          (ValidationResult/warnings
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^ source.hydra
 #                           ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                           ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                           ^ source.hydra punctuation.definition.projection.hydra
 #                                            ^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                    ^ source.hydra punctuation.definition.projection.end.hydra
 >                            (`term`
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^ source.hydra
@@ -7048,13 +7035,12 @@
 #                                               ^ source.hydra
 #                                                ^ source.hydra variable.other.hydra
 #                                                 ^ source.hydra
->                          (ValidationResult[errors]
+>                          (ValidationResult/errors
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^ source.hydra
 #                           ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                           ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                           ^ source.hydra punctuation.definition.projection.hydra
 #                                            ^^^^^^ source.hydra variable.other.member.hydra
-#                                                  ^ source.hydra punctuation.definition.projection.end.hydra
 >                            ValidationResult{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
@@ -7171,13 +7157,12 @@
 #                                               ^ source.hydra
 #                                                ^ source.hydra variable.other.hydra
 #                                                 ^ source.hydra
->                          (ValidationResult[warnings]
+>                          (ValidationResult/warnings
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^ source.hydra
 #                           ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                           ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                           ^ source.hydra punctuation.definition.projection.hydra
 #                                            ^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                    ^ source.hydra punctuation.definition.projection.end.hydra
 >                            ValidationResult{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
@@ -7365,13 +7350,12 @@
 #                                               ^ source.hydra
 #                                                ^ source.hydra variable.other.hydra
 #                                                 ^ source.hydra
->                          (ValidationResult[errors]
+>                          (ValidationResult/errors
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^ source.hydra
 #                           ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                           ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                           ^ source.hydra punctuation.definition.projection.hydra
 #                                            ^^^^^^ source.hydra variable.other.member.hydra
-#                                                  ^ source.hydra punctuation.definition.projection.end.hydra
 >                            (`term`
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^ source.hydra
@@ -7537,13 +7521,12 @@
 #                                               ^ source.hydra
 #                                                ^ source.hydra variable.other.hydra
 #                                                 ^ source.hydra
->                          (ValidationResult[warnings]
+>                          (ValidationResult/warnings
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^ source.hydra
 #                           ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                           ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                           ^ source.hydra punctuation.definition.projection.hydra
 #                                            ^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                    ^ source.hydra punctuation.definition.projection.end.hydra
 >                            (`term`
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^ source.hydra
@@ -7721,13 +7704,12 @@
 #                                               ^ source.hydra
 #                                                ^ source.hydra variable.other.hydra
 #                                                 ^ source.hydra
->                          (ValidationResult[errors]
+>                          (ValidationResult/errors
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^ source.hydra
 #                           ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                           ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                           ^ source.hydra punctuation.definition.projection.hydra
 #                                            ^^^^^^ source.hydra variable.other.member.hydra
-#                                                  ^ source.hydra punctuation.definition.projection.end.hydra
 >                            ValidationResult{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
@@ -7797,13 +7779,12 @@
 #                                               ^ source.hydra
 #                                                ^ source.hydra variable.other.hydra
 #                                                 ^ source.hydra
->                          (ValidationResult[warnings]
+>                          (ValidationResult/warnings
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^ source.hydra
 #                           ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                           ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                           ^ source.hydra punctuation.definition.projection.hydra
 #                                            ^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                    ^ source.hydra punctuation.definition.projection.end.hydra
 >                            ValidationResult{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
@@ -7944,13 +7925,12 @@
 #                                               ^ source.hydra
 #                                                ^ source.hydra variable.other.hydra
 #                                                 ^ source.hydra
->                          (ValidationResult[errors]
+>                          (ValidationResult/errors
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^ source.hydra
 #                           ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                           ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                           ^ source.hydra punctuation.definition.projection.hydra
 #                                            ^^^^^^ source.hydra variable.other.member.hydra
-#                                                  ^ source.hydra punctuation.definition.projection.end.hydra
 >                            (`term`
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^ source.hydra
@@ -8150,13 +8130,12 @@
 #                                               ^ source.hydra
 #                                                ^ source.hydra variable.other.hydra
 #                                                 ^ source.hydra
->                          (ValidationResult[warnings]
+>                          (ValidationResult/warnings
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^ source.hydra
 #                           ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                           ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                           ^ source.hydra punctuation.definition.projection.hydra
 #                                            ^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                    ^ source.hydra punctuation.definition.projection.end.hydra
 >                            (`term`
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^ source.hydra
@@ -8368,13 +8347,12 @@
 #                                               ^ source.hydra
 #                                                ^ source.hydra variable.other.hydra
 #                                                 ^ source.hydra
->                          (ValidationResult[errors]
+>                          (ValidationResult/errors
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^ source.hydra
 #                           ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                           ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                           ^ source.hydra punctuation.definition.projection.hydra
 #                                            ^^^^^^ source.hydra variable.other.member.hydra
-#                                                  ^ source.hydra punctuation.definition.projection.end.hydra
 >                            ValidationResult{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
@@ -8463,13 +8441,12 @@
 #                                               ^ source.hydra
 #                                                ^ source.hydra variable.other.hydra
 #                                                 ^ source.hydra
->                          (ValidationResult[warnings]
+>                          (ValidationResult/warnings
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^ source.hydra
 #                           ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                           ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                           ^ source.hydra punctuation.definition.projection.hydra
 #                                            ^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                    ^ source.hydra punctuation.definition.projection.end.hydra
 >                            ValidationResult{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
@@ -8642,13 +8619,12 @@
 #^^^^^^^^^^^^^^^^^^ source.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                    (ValidationResult[errors]
+>                    (ValidationResult/errors
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                     ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                     ^ source.hydra punctuation.definition.projection.hydra
 #                                      ^^^^^^ source.hydra variable.other.member.hydra
-#                                            ^ source.hydra punctuation.definition.projection.end.hydra
 >                      (`term`
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
@@ -8726,7 +8702,7 @@
 #                                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                     ^^ source.hydra
->                                domain = given(Type{
+>                                domain = given Type{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                ^^^^^^ source.hydra variable.other.member.hydra
 #                                      ^ source.hydra
@@ -8810,10 +8786,11 @@
 #                                                           ^ source.hydra variable.other.hydra
 #                                                            ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                             ^ source.hydra
->                                            {
+>                                            map{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                            ^ source.hydra
->                                              Name{"k"} = Term{variable = Name{"y"}}}}}}),
+#                                            ^^^ source.hydra entity.name.type.nominal.hydra
+#                                               ^ source.hydra punctuation.definition.fields.begin.hydra
+>                                              Name{"k"} = Term{variable = Name{"y"}}}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                              ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                  ^ source.hydra punctuation.definition.fields.begin.hydra
@@ -8837,12 +8814,11 @@
 #                                                                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                    ^ source.hydra
+#                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                     ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                        ^ source.hydra
-#                                                                                         ^^ source.hydra
+#                                                                                        ^^ source.hydra
 >                                body = Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                ^^^^ source.hydra variable.other.member.hydra
@@ -8993,13 +8969,12 @@
 #^^^^^^^^^^^^^^^^^^ source.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                    (ValidationResult[errors]
+>                    (ValidationResult/errors
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                     ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                     ^ source.hydra punctuation.definition.projection.hydra
 #                                      ^^^^^^ source.hydra variable.other.member.hydra
-#                                            ^ source.hydra punctuation.definition.projection.end.hydra
 >                      (`term`
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
@@ -9040,7 +9015,7 @@
 #                                               ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                 ^^ source.hydra
->                            domain = given(Type{
+>                            domain = given Type{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^ source.hydra variable.other.member.hydra
 #                                  ^ source.hydra
@@ -9124,10 +9099,11 @@
 #                                                       ^ source.hydra variable.other.hydra
 #                                                        ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                         ^ source.hydra
->                                        {
+>                                        map{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                        ^ source.hydra
->                                          Name{"k"} = Term{variable = Name{"unbound"}}}}}}),
+#                                        ^^^ source.hydra entity.name.type.nominal.hydra
+#                                           ^ source.hydra punctuation.definition.fields.begin.hydra
+>                                          Name{"k"} = Term{variable = Name{"unbound"}}}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                          ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                              ^ source.hydra punctuation.definition.fields.begin.hydra
@@ -9151,12 +9127,11 @@
 #                                                                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                     ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                      ^ source.hydra
+#                                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                        ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                         ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                          ^ source.hydra
-#                                                                                           ^^ source.hydra
+#                                                                                          ^^ source.hydra
 >                            body = Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^ source.hydra variable.other.member.hydra
@@ -9250,12 +9225,13 @@
 #                         ^ source.hydra punctuation.separator.binder.hydra
 #                          ^ source.hydra
 #                           ^^^^^ source.hydra variable.other.hydra
->                  given(InvalidTermError{
+>                  (given InvalidTermError{
 #^^^^^^^^^^^^^^^^^^ source.hydra
-#                  ^^^^^ source.hydra keyword.control.hydra
-#                       ^ source.hydra
-#                        ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                        ^ source.hydra punctuation.definition.fields.begin.hydra
+#                  ^ source.hydra
+#                   ^^^^^ source.hydra keyword.control.hydra
+#                        ^ source.hydra
+#                         ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                         ^ source.hydra punctuation.definition.fields.begin.hydra
 >                    undefinedTermVariable = UndefinedTermVariableError{
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -9382,13 +9358,12 @@
 #^^^^^^^^^^^^^^^^^^ source.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                    (ValidationResult[errors]
+>                    (ValidationResult/errors
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                     ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                     ^ source.hydra punctuation.definition.projection.hydra
 #                                      ^^^^^^ source.hydra variable.other.member.hydra
-#                                            ^ source.hydra punctuation.definition.projection.end.hydra
 >                      (`term`
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
@@ -9429,7 +9404,7 @@
 #                                               ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                 ^^ source.hydra
->                            domain = given(Type{
+>                            domain = given Type{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^ source.hydra variable.other.member.hydra
 #                                  ^ source.hydra
@@ -9513,10 +9488,11 @@
 #                                                       ^ source.hydra variable.other.hydra
 #                                                        ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                         ^ source.hydra
->                                        {
+>                                        map{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                        ^ source.hydra
->                                          Name{"k"} = Term{variable = Name{"x"}}}}}}),
+#                                        ^^^ source.hydra entity.name.type.nominal.hydra
+#                                           ^ source.hydra punctuation.definition.fields.begin.hydra
+>                                          Name{"k"} = Term{variable = Name{"x"}}}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                          ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                              ^ source.hydra punctuation.definition.fields.begin.hydra
@@ -9540,12 +9516,11 @@
 #                                                                             ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                                              ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                               ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                ^ source.hydra
+#                                                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                    ^ source.hydra
-#                                                                                     ^^ source.hydra
+#                                                                                    ^^ source.hydra
 >                            body = Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^ source.hydra variable.other.member.hydra
@@ -9600,12 +9575,13 @@
 #                         ^ source.hydra punctuation.separator.binder.hydra
 #                          ^ source.hydra
 #                           ^^^^^ source.hydra variable.other.hydra
->                  given(InvalidTermError{
+>                  (given InvalidTermError{
 #^^^^^^^^^^^^^^^^^^ source.hydra
-#                  ^^^^^ source.hydra keyword.control.hydra
-#                       ^ source.hydra
-#                        ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                        ^ source.hydra punctuation.definition.fields.begin.hydra
+#                  ^ source.hydra
+#                   ^^^^^ source.hydra keyword.control.hydra
+#                        ^ source.hydra
+#                         ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                         ^ source.hydra punctuation.definition.fields.begin.hydra
 >                    undefinedTermVariable = UndefinedTermVariableError{
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -9732,13 +9708,12 @@
 #^^^^^^^^^^^^^^^^^^ source.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                    (ValidationResult[errors]
+>                    (ValidationResult/errors
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                     ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                     ^ source.hydra punctuation.definition.projection.hydra
 #                                      ^^^^^^ source.hydra variable.other.member.hydra
-#                                            ^ source.hydra punctuation.definition.projection.end.hydra
 >                      (`term`
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
@@ -9821,7 +9796,7 @@
 #                                                                                                     ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                       ^^ source.hydra
->                                typeScheme = given(TypeScheme{
+>                                typeScheme = given TypeScheme{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                ^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                          ^ source.hydra
@@ -9922,9 +9897,10 @@
 #                                                             ^ source.hydra variable.other.hydra
 #                                                              ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                               ^ source.hydra
->                                              {
+>                                              map{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                              ^ source.hydra
+#                                              ^^^ source.hydra entity.name.type.nominal.hydra
+#                                                 ^ source.hydra punctuation.definition.fields.begin.hydra
 >                                                Name{"k"} = Term{variable = Name{"a"}}}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                                ^^^^ source.hydra entity.name.type.nominal.hydra
@@ -9949,25 +9925,24 @@
 #                                                                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                     ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                      ^ source.hydra
+#                                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                        ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                         ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                          ^^ source.hydra
->                                    constraints = {=}})}],
+>                                    constraints = map{}}}],
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                    ^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                               ^ source.hydra
 #                                                ^ source.hydra keyword.operator.equals.hydra
 #                                                 ^ source.hydra
-#                                                  ^ source.hydra
-#                                                   ^ source.hydra keyword.operator.equals.hydra
-#                                                    ^ source.hydra
-#                                                     ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                      ^ source.hydra
+#                                                  ^^^ source.hydra entity.name.type.nominal.hydra
+#                                                     ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                                      ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                        ^ source.hydra
-#                                                         ^^ source.hydra
+#                                                        ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                         ^ source.hydra
+#                                                          ^^ source.hydra
 >                            body = Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^ source.hydra variable.other.member.hydra
@@ -10022,12 +9997,13 @@
 #                         ^ source.hydra punctuation.separator.binder.hydra
 #                          ^ source.hydra
 #                           ^^^^^ source.hydra variable.other.hydra
->                  given(InvalidTermError{
+>                  (given InvalidTermError{
 #^^^^^^^^^^^^^^^^^^ source.hydra
-#                  ^^^^^ source.hydra keyword.control.hydra
-#                       ^ source.hydra
-#                        ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                        ^ source.hydra punctuation.definition.fields.begin.hydra
+#                  ^ source.hydra
+#                   ^^^^^ source.hydra keyword.control.hydra
+#                        ^ source.hydra
+#                         ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                         ^ source.hydra punctuation.definition.fields.begin.hydra
 >                    undefinedTermVariable = UndefinedTermVariableError{
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -10154,13 +10130,12 @@
 #^^^^^^^^^^^^^^^^^^ source.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                    (ValidationResult[errors]
+>                    (ValidationResult/errors
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                     ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                     ^ source.hydra punctuation.definition.projection.hydra
 #                                      ^^^^^^ source.hydra variable.other.member.hydra
-#                                            ^ source.hydra punctuation.definition.projection.end.hydra
 >                      (`term`
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
@@ -10280,7 +10255,7 @@
 #                                                                                                         ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                          ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                           ^^ source.hydra
->                                    typeScheme = given(TypeScheme{
+>                                    typeScheme = given TypeScheme{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                    ^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                              ^ source.hydra
@@ -10381,9 +10356,10 @@
 #                                                                 ^ source.hydra variable.other.hydra
 #                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                   ^ source.hydra
->                                                  {
+>                                                  map{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                                  ^ source.hydra
+#                                                  ^^^ source.hydra entity.name.type.nominal.hydra
+#                                                     ^ source.hydra punctuation.definition.fields.begin.hydra
 >                                                    Name{"k"} = Term{variable = Name{"y"}}}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                                    ^^^^ source.hydra entity.name.type.nominal.hydra
@@ -10408,25 +10384,24 @@
 #                                                                                       ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                                                        ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                         ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                          ^ source.hydra
+#                                                                                          ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                           ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                            ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                             ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                              ^^ source.hydra
->                                        constraints = {=}})}],
+>                                        constraints = map{}}}],
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                        ^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                   ^ source.hydra
 #                                                    ^ source.hydra keyword.operator.equals.hydra
 #                                                     ^ source.hydra
-#                                                      ^ source.hydra
-#                                                       ^ source.hydra keyword.operator.equals.hydra
-#                                                        ^ source.hydra
-#                                                         ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                          ^ source.hydra
+#                                                      ^^^ source.hydra entity.name.type.nominal.hydra
+#                                                         ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                                          ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                           ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                            ^ source.hydra
-#                                                             ^^ source.hydra
+#                                                            ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                             ^ source.hydra
+#                                                              ^^ source.hydra
 >                                body = Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                ^^^^ source.hydra variable.other.member.hydra
@@ -10577,13 +10552,12 @@
 #^^^^^^^^^^^^^^^^^^ source.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                    (ValidationResult[errors]
+>                    (ValidationResult/errors
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                     ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                     ^ source.hydra punctuation.definition.projection.hydra
 #                                      ^^^^^^ source.hydra variable.other.member.hydra
-#                                            ^ source.hydra punctuation.definition.projection.end.hydra
 >                      (`term`
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
@@ -10661,7 +10635,7 @@
 #                                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                     ^^ source.hydra
->                                domain = given(Type{
+>                                domain = given Type{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                ^^^^^^ source.hydra variable.other.member.hydra
 #                                      ^ source.hydra
@@ -10745,9 +10719,10 @@
 #                                                           ^ source.hydra variable.other.hydra
 #                                                            ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                             ^ source.hydra
->                                            {
+>                                            map{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                            ^ source.hydra
+#                                            ^^^ source.hydra entity.name.type.nominal.hydra
+#                                               ^ source.hydra punctuation.definition.fields.begin.hydra
 >                                              Name{"k"} = Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                              ^^^^ source.hydra entity.name.type.nominal.hydra
@@ -10782,7 +10757,7 @@
 #                                                                     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                       ^^ source.hydra
->                                                  domain = given(Type{
+>                                                  domain = given Type{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                                  ^^^^^^ source.hydra variable.other.member.hydra
 #                                                        ^ source.hydra
@@ -10864,10 +10839,11 @@
 #                                                                                   ^ source.hydra variable.other.hydra
 #                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                     ^ source.hydra
->                                                              {
+>                                                              map{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                                              ^ source.hydra
->                                                                Name{"k"} = Term{variable = Name{"y"}}}}}}),
+#                                                              ^^^ source.hydra entity.name.type.nominal.hydra
+#                                                                 ^ source.hydra punctuation.definition.fields.begin.hydra
+>                                                                Name{"k"} = Term{variable = Name{"y"}}}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                                                ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                                    ^ source.hydra punctuation.definition.fields.begin.hydra
@@ -10891,13 +10867,12 @@
 #                                                                                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                     ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                      ^ source.hydra
+#                                                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                        ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                         ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                          ^ source.hydra
-#                                                                                                           ^^ source.hydra
->                                                  body = Term{variable = Name{"w"}}}}}}}}),
+#                                                                                                          ^^ source.hydra
+>                                                  body = Term{variable = Name{"w"}}}}}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                                  ^^^^ source.hydra variable.other.member.hydra
 #                                                      ^ source.hydra
@@ -10918,12 +10893,11 @@
 #                                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                     ^ source.hydra
+#                                                                                     ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                        ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                         ^ source.hydra
-#                                                                                          ^^ source.hydra
+#                                                                                         ^^ source.hydra
 >                                body = Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                ^^^^ source.hydra variable.other.member.hydra
@@ -11120,13 +11094,12 @@
 #^^^^^^^^^^^^^^^^^^ source.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                    (ValidationResult[errors]
+>                    (ValidationResult/errors
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                     ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                     ^ source.hydra punctuation.definition.projection.hydra
 #                                      ^^^^^^ source.hydra variable.other.member.hydra
-#                                            ^ source.hydra punctuation.definition.projection.end.hydra
 >                      (`term`
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
@@ -11284,13 +11257,12 @@
 #^^^^^^^^^^^^^^^^^^ source.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                    (ValidationResult[errors]
+>                    (ValidationResult/errors
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                     ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                     ^ source.hydra punctuation.definition.projection.hydra
 #                                      ^^^^^^ source.hydra variable.other.member.hydra
-#                                            ^ source.hydra punctuation.definition.projection.end.hydra
 >                      (`term`
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
@@ -11354,12 +11326,13 @@
 #                         ^ source.hydra punctuation.separator.binder.hydra
 #                          ^ source.hydra
 #                           ^^^^^ source.hydra variable.other.hydra
->                  given(InvalidTermError{
+>                  (given InvalidTermError{
 #^^^^^^^^^^^^^^^^^^ source.hydra
-#                  ^^^^^ source.hydra keyword.control.hydra
-#                       ^ source.hydra
-#                        ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                        ^ source.hydra punctuation.definition.fields.begin.hydra
+#                  ^ source.hydra
+#                   ^^^^^ source.hydra keyword.control.hydra
+#                        ^ source.hydra
+#                         ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                         ^ source.hydra punctuation.definition.fields.begin.hydra
 >                    unknownPrimitiveName = UnknownPrimitiveNameError{
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -11532,13 +11505,12 @@
 #^^^^^^^^^^^^^^^^^^ source.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                    (ValidationResult[errors]
+>                    (ValidationResult/errors
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                     ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                     ^ source.hydra punctuation.definition.projection.hydra
 #                                      ^^^^^^ source.hydra variable.other.member.hydra
-#                                            ^ source.hydra punctuation.definition.projection.end.hydra
 >                      (`term`
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
@@ -11641,12 +11613,13 @@
 #                         ^ source.hydra punctuation.separator.binder.hydra
 #                          ^ source.hydra
 #                           ^^^^^ source.hydra variable.other.hydra
->                  given(InvalidTermError{
+>                  (given InvalidTermError{
 #^^^^^^^^^^^^^^^^^^ source.hydra
-#                  ^^^^^ source.hydra keyword.control.hydra
-#                       ^ source.hydra
-#                        ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                        ^ source.hydra punctuation.definition.fields.begin.hydra
+#                  ^ source.hydra
+#                   ^^^^^ source.hydra keyword.control.hydra
+#                        ^ source.hydra
+#                         ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                         ^ source.hydra punctuation.definition.fields.begin.hydra
 >                    untypedTermVariable = UntypedTermVariableError{
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -11773,13 +11746,12 @@
 #^^^^^^^^^^^^^^^^^^ source.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                    (ValidationResult[errors]
+>                    (ValidationResult/errors
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                     ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                     ^ source.hydra punctuation.definition.projection.hydra
 #                                      ^^^^^^ source.hydra variable.other.member.hydra
-#                                            ^ source.hydra punctuation.definition.projection.end.hydra
 >                      (`term`
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
@@ -12022,13 +11994,12 @@
 #^^^^^^^^^^^^^^^^^^ source.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                    (ValidationResult[errors]
+>                    (ValidationResult/errors
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                     ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                     ^ source.hydra punctuation.definition.projection.hydra
 #                                      ^^^^^^ source.hydra variable.other.member.hydra
-#                                            ^ source.hydra punctuation.definition.projection.end.hydra
 >                      (`term`
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
@@ -12225,13 +12196,12 @@
 #^^^^^^^^^^^^^^^^^^ source.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                    (ValidationResult[errors]
+>                    (ValidationResult/errors
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                     ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                     ^ source.hydra punctuation.definition.projection.hydra
 #                                      ^^^^^^ source.hydra variable.other.member.hydra
-#                                            ^ source.hydra punctuation.definition.projection.end.hydra
 >                      (`term`
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
@@ -12467,13 +12437,12 @@
 #^^^^^^^^^^^^^^^^^^ source.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                    (ValidationResult[errors]
+>                    (ValidationResult/errors
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                     ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                     ^ source.hydra punctuation.definition.projection.hydra
 #                                      ^^^^^^ source.hydra variable.other.member.hydra
-#                                            ^ source.hydra punctuation.definition.projection.end.hydra
 >                      (`term`
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra

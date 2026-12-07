@@ -1,3 +1,5 @@
+># hydra-syntax: 2
+#^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
 >## String representations of hydra.core.error.packaging types
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
@@ -34,1200 +36,1113 @@
 >## Print a conflicting module name error as a string
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term conflictingModuleNameError =
+>term conflictingModuleNameError = λe. concat
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
 #                               ^ source.hydra
 #                                ^ source.hydra keyword.operator.equals.hydra
->  λe. concat
-#^^ source.hydra
-#  ^ source.hydra storage.type.function.lambda.hydra
-#   ^ source.hydra variable.parameter.hydra
-#    ^ source.hydra punctuation.separator.binder.hydra
-#     ^ source.hydra
-#      ^^^^^^ source.hydra variable.other.hydra
->      [
-#^^^^^^^^ source.hydra
->        "module names conflict when mapped to target language path: ",
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                                     ^^ source.hydra
->        ModuleName[] (ConflictingModuleNameError[first] e),
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                  ^ source.hydra punctuation.definition.projection.begin.hydra
-#                   ^ source.hydra punctuation.definition.projection.end.hydra
-#                    ^^ source.hydra
-#                      ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                 ^^^^^ source.hydra variable.other.member.hydra
-#                                                      ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                       ^ source.hydra
-#                                                        ^ source.hydra variable.other.hydra
-#                                                         ^^^ source.hydra
->        " vs ",
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^ source.hydra string.quoted.double.hydra
-#             ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#              ^^ source.hydra
->        ModuleName[] (ConflictingModuleNameError[second] e)]
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                  ^ source.hydra punctuation.definition.projection.begin.hydra
-#                   ^ source.hydra punctuation.definition.projection.end.hydra
-#                    ^^ source.hydra
-#                      ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                 ^^^^^^ source.hydra variable.other.member.hydra
-#                                                       ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                        ^ source.hydra
-#                                                         ^ source.hydra variable.other.hydra
-#                                                          ^^^ source.hydra
+#                                 ^ source.hydra
+#                                  ^ source.hydra storage.type.function.lambda.hydra
+#                                   ^ source.hydra variable.parameter.hydra
+#                                    ^ source.hydra punctuation.separator.binder.hydra
+#                                     ^ source.hydra
+#                                      ^^^^^^ source.hydra variable.other.hydra
+>    [
+#^^^^^^ source.hydra
+>      "module names conflict when mapped to target language path: ",
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                                  ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                   ^^ source.hydra
+>      ModuleName/ (ConflictingModuleNameError/first e),
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                ^ source.hydra punctuation.definition.projection.hydra
+#                 ^^ source.hydra
+#                   ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                             ^ source.hydra punctuation.definition.projection.hydra
+#                                              ^^^^^ source.hydra variable.other.member.hydra
+#                                                   ^ source.hydra
+#                                                    ^ source.hydra variable.other.hydra
+#                                                     ^^^ source.hydra
+>      " vs ",
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^ source.hydra string.quoted.double.hydra
+#           ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#            ^^ source.hydra
+>      ModuleName/ (ConflictingModuleNameError/second e)]
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                ^ source.hydra punctuation.definition.projection.hydra
+#                 ^^ source.hydra
+#                   ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                             ^ source.hydra punctuation.definition.projection.hydra
+#                                              ^^^^^^ source.hydra variable.other.member.hydra
+#                                                    ^ source.hydra
+#                                                     ^ source.hydra variable.other.hydra
+#                                                      ^^^ source.hydra
 >
 >## Print a conflicting variant name error as a string
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term conflictingVariantNameError =
+>term conflictingVariantNameError = λe. concat
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
 #                                ^ source.hydra
 #                                 ^ source.hydra keyword.operator.equals.hydra
->  λe. concat
-#^^ source.hydra
-#  ^ source.hydra storage.type.function.lambda.hydra
-#   ^ source.hydra variable.parameter.hydra
-#    ^ source.hydra punctuation.separator.binder.hydra
-#     ^ source.hydra
-#      ^^^^^^ source.hydra variable.other.hydra
->      [
-#^^^^^^^^ source.hydra
->        "in module ",
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                    ^^ source.hydra
->        ModuleName[] (ConflictingVariantNameError[moduleName] e),
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                  ^ source.hydra punctuation.definition.projection.begin.hydra
-#                   ^ source.hydra punctuation.definition.projection.end.hydra
-#                    ^^ source.hydra
-#                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                 ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                  ^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                            ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                             ^ source.hydra
-#                                                              ^ source.hydra variable.other.hydra
-#                                                               ^^^ source.hydra
->        ": variant ",
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                    ^^ source.hydra
->        Name[] (ConflictingVariantNameError[variantName] e),
-#^^^^^^^^ source.hydra
-#        ^^^^ source.hydra entity.name.type.nominal.hydra
-#            ^ source.hydra punctuation.definition.projection.begin.hydra
-#             ^ source.hydra punctuation.definition.projection.end.hydra
-#              ^^ source.hydra
-#                ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                           ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                            ^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                       ^ source.hydra punctuation.definition.projection.end.hydra
+#                                  ^ source.hydra
+#                                   ^ source.hydra storage.type.function.lambda.hydra
+#                                    ^ source.hydra variable.parameter.hydra
+#                                     ^ source.hydra punctuation.separator.binder.hydra
+#                                      ^ source.hydra
+#                                       ^^^^^^ source.hydra variable.other.hydra
+>    [
+#^^^^^^ source.hydra
+>      "in module ",
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                  ^^ source.hydra
+>      ModuleName/ (ConflictingVariantNameError/moduleName e),
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                ^ source.hydra punctuation.definition.projection.hydra
+#                 ^^ source.hydra
+#                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                              ^ source.hydra punctuation.definition.projection.hydra
+#                                               ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                         ^ source.hydra
+#                                                          ^ source.hydra variable.other.hydra
+#                                                           ^^^ source.hydra
+>      ": variant ",
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                  ^^ source.hydra
+>      Name/ (ConflictingVariantNameError/variantName e),
+#^^^^^^ source.hydra
+#      ^^^^ source.hydra entity.name.type.nominal.hydra
+#          ^ source.hydra punctuation.definition.projection.hydra
+#           ^^ source.hydra
+#             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                        ^ source.hydra punctuation.definition.projection.hydra
+#                                         ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                    ^ source.hydra
+#                                                     ^ source.hydra variable.other.hydra
+#                                                      ^^^ source.hydra
+>      " of type ",
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                 ^^ source.hydra
+>      Name/ (ConflictingVariantNameError/typeName e),
+#^^^^^^ source.hydra
+#      ^^^^ source.hydra entity.name.type.nominal.hydra
+#          ^ source.hydra punctuation.definition.projection.hydra
+#           ^^ source.hydra
+#             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                        ^ source.hydra punctuation.definition.projection.hydra
+#                                         ^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                 ^ source.hydra
+#                                                  ^ source.hydra variable.other.hydra
+#                                                   ^^^ source.hydra
+>      " produces constructor name ",
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                  ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                   ^^ source.hydra
+>      Name/ (ConflictingVariantNameError/conflictingName e),
+#^^^^^^ source.hydra
+#      ^^^^ source.hydra entity.name.type.nominal.hydra
+#          ^ source.hydra punctuation.definition.projection.hydra
+#           ^^ source.hydra
+#             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                        ^ source.hydra punctuation.definition.projection.hydra
+#                                         ^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                        ^ source.hydra
 #                                                         ^ source.hydra variable.other.hydra
 #                                                          ^^^ source.hydra
->        " of type ",
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                  ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                   ^^ source.hydra
->        Name[] (ConflictingVariantNameError[typeName] e),
-#^^^^^^^^ source.hydra
-#        ^^^^ source.hydra entity.name.type.nominal.hydra
-#            ^ source.hydra punctuation.definition.projection.begin.hydra
-#             ^ source.hydra punctuation.definition.projection.end.hydra
-#              ^^ source.hydra
-#                ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                           ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                            ^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                    ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                     ^ source.hydra
-#                                                      ^ source.hydra variable.other.hydra
-#                                                       ^^^ source.hydra
->        " produces constructor name ",
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                     ^^ source.hydra
->        Name[] (ConflictingVariantNameError[conflictingName] e),
-#^^^^^^^^ source.hydra
-#        ^^^^ source.hydra entity.name.type.nominal.hydra
-#            ^ source.hydra punctuation.definition.projection.begin.hydra
-#             ^ source.hydra punctuation.definition.projection.end.hydra
-#              ^^ source.hydra
-#                ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                           ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                            ^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                           ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                            ^ source.hydra
-#                                                             ^ source.hydra variable.other.hydra
-#                                                              ^^^ source.hydra
->        " which conflicts with another type definition"]
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                       ^^ source.hydra
+>      " which conflicts with another type definition"]
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                     ^^ source.hydra
 >
 >## Print a definition-not-in-module-namespace error as a string
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term definitionNotInModuleNameError =
+>term definitionNotInModuleNameError = λe. concat
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
 #                                   ^ source.hydra
 #                                    ^ source.hydra keyword.operator.equals.hydra
->  λe. concat
-#^^ source.hydra
-#  ^ source.hydra storage.type.function.lambda.hydra
-#   ^ source.hydra variable.parameter.hydra
-#    ^ source.hydra punctuation.separator.binder.hydra
-#     ^ source.hydra
-#      ^^^^^^ source.hydra variable.other.hydra
->      [
-#^^^^^^^^ source.hydra
->        "definition ",
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                     ^^ source.hydra
->        Name[] (DefinitionNotInModuleNameError[name] e),
-#^^^^^^^^ source.hydra
-#        ^^^^ source.hydra entity.name.type.nominal.hydra
-#            ^ source.hydra punctuation.definition.projection.begin.hydra
-#             ^ source.hydra punctuation.definition.projection.end.hydra
-#              ^^ source.hydra
-#                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                              ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                               ^^^^ source.hydra variable.other.member.hydra
-#                                                   ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                    ^ source.hydra
-#                                                     ^ source.hydra variable.other.hydra
-#                                                      ^^^ source.hydra
->        " is not in module name ",
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                 ^^ source.hydra
->        ModuleName[] (DefinitionNotInModuleNameError[moduleName] e)]
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                  ^ source.hydra punctuation.definition.projection.begin.hydra
-#                   ^ source.hydra punctuation.definition.projection.end.hydra
-#                    ^^ source.hydra
-#                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                    ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                     ^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                               ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                                ^ source.hydra
-#                                                                 ^ source.hydra variable.other.hydra
-#                                                                  ^^^ source.hydra
+#                                     ^ source.hydra
+#                                      ^ source.hydra storage.type.function.lambda.hydra
+#                                       ^ source.hydra variable.parameter.hydra
+#                                        ^ source.hydra punctuation.separator.binder.hydra
+#                                         ^ source.hydra
+#                                          ^^^^^^ source.hydra variable.other.hydra
+>    [
+#^^^^^^ source.hydra
+>      "definition ",
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                  ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                   ^^ source.hydra
+>      Name/ (DefinitionNotInModuleNameError/name e),
+#^^^^^^ source.hydra
+#      ^^^^ source.hydra entity.name.type.nominal.hydra
+#          ^ source.hydra punctuation.definition.projection.hydra
+#           ^^ source.hydra
+#             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                           ^ source.hydra punctuation.definition.projection.hydra
+#                                            ^^^^ source.hydra variable.other.member.hydra
+#                                                ^ source.hydra
+#                                                 ^ source.hydra variable.other.hydra
+#                                                  ^^^ source.hydra
+>      " is not in module name ",
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                              ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                               ^^ source.hydra
+>      ModuleName/ (DefinitionNotInModuleNameError/moduleName e)]
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                ^ source.hydra punctuation.definition.projection.hydra
+#                 ^^ source.hydra
+#                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                 ^ source.hydra punctuation.definition.projection.hydra
+#                                                  ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                            ^ source.hydra
+#                                                             ^ source.hydra variable.other.hydra
+#                                                              ^^^ source.hydra
 >
 >## Print a definitions-out-of-order error as a string
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term definitionsOutOfOrderError =
+>term definitionsOutOfOrderError = λe. concat
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
 #                               ^ source.hydra
 #                                ^ source.hydra keyword.operator.equals.hydra
->  λe. concat
-#^^ source.hydra
-#  ^ source.hydra storage.type.function.lambda.hydra
-#   ^ source.hydra variable.parameter.hydra
-#    ^ source.hydra punctuation.separator.binder.hydra
-#     ^ source.hydra
-#      ^^^^^^ source.hydra variable.other.hydra
->      [
-#^^^^^^^^ source.hydra
->        "in module ",
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                    ^^ source.hydra
->        ModuleName[] (DefinitionsOutOfOrderError[moduleName] e),
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                  ^ source.hydra punctuation.definition.projection.begin.hydra
-#                   ^ source.hydra punctuation.definition.projection.end.hydra
-#                    ^^ source.hydra
-#                      ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                 ^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                           ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                            ^ source.hydra
-#                                                             ^ source.hydra variable.other.hydra
-#                                                              ^^^ source.hydra
->        ": definitions out of order: ",
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                      ^^ source.hydra
->        Name[] (DefinitionsOutOfOrderError[precedingName] e),
-#^^^^^^^^ source.hydra
-#        ^^^^ source.hydra entity.name.type.nominal.hydra
-#            ^ source.hydra punctuation.definition.projection.begin.hydra
-#             ^ source.hydra punctuation.definition.projection.end.hydra
-#              ^^ source.hydra
-#                ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                          ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                           ^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                        ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                         ^ source.hydra
-#                                                          ^ source.hydra variable.other.hydra
-#                                                           ^^^ source.hydra
->        " precedes ",
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                    ^^ source.hydra
->        Name[] (DefinitionsOutOfOrderError[followingName] e)]
-#^^^^^^^^ source.hydra
-#        ^^^^ source.hydra entity.name.type.nominal.hydra
-#            ^ source.hydra punctuation.definition.projection.begin.hydra
-#             ^ source.hydra punctuation.definition.projection.end.hydra
-#              ^^ source.hydra
-#                ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                          ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                           ^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                        ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                         ^ source.hydra
-#                                                          ^ source.hydra variable.other.hydra
-#                                                           ^^^ source.hydra
+#                                 ^ source.hydra
+#                                  ^ source.hydra storage.type.function.lambda.hydra
+#                                   ^ source.hydra variable.parameter.hydra
+#                                    ^ source.hydra punctuation.separator.binder.hydra
+#                                     ^ source.hydra
+#                                      ^^^^^^ source.hydra variable.other.hydra
+>    [
+#^^^^^^ source.hydra
+>      "in module ",
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                  ^^ source.hydra
+>      ModuleName/ (DefinitionsOutOfOrderError/moduleName e),
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                ^ source.hydra punctuation.definition.projection.hydra
+#                 ^^ source.hydra
+#                   ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                             ^ source.hydra punctuation.definition.projection.hydra
+#                                              ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                        ^ source.hydra
+#                                                         ^ source.hydra variable.other.hydra
+#                                                          ^^^ source.hydra
+>      ": definitions out of order: ",
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                    ^^ source.hydra
+>      Name/ (DefinitionsOutOfOrderError/precedingName e),
+#^^^^^^ source.hydra
+#      ^^^^ source.hydra entity.name.type.nominal.hydra
+#          ^ source.hydra punctuation.definition.projection.hydra
+#           ^^ source.hydra
+#             ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                       ^ source.hydra punctuation.definition.projection.hydra
+#                                        ^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                     ^ source.hydra
+#                                                      ^ source.hydra variable.other.hydra
+#                                                       ^^^ source.hydra
+>      " precedes ",
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                  ^^ source.hydra
+>      Name/ (DefinitionsOutOfOrderError/followingName e)]
+#^^^^^^ source.hydra
+#      ^^^^ source.hydra entity.name.type.nominal.hydra
+#          ^ source.hydra punctuation.definition.projection.hydra
+#           ^^ source.hydra
+#             ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                       ^ source.hydra punctuation.definition.projection.hydra
+#                                        ^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                     ^ source.hydra
+#                                                      ^ source.hydra variable.other.hydra
+#                                                       ^^^ source.hydra
 >
 >## Print a duplicate definition name error as a string
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term duplicateDefinitionNameError =
+>term duplicateDefinitionNameError = λe. concat
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
 #                                 ^ source.hydra
 #                                  ^ source.hydra keyword.operator.equals.hydra
->  λe. concat
-#^^ source.hydra
-#  ^ source.hydra storage.type.function.lambda.hydra
-#   ^ source.hydra variable.parameter.hydra
-#    ^ source.hydra punctuation.separator.binder.hydra
-#     ^ source.hydra
-#      ^^^^^^ source.hydra variable.other.hydra
->      [
-#^^^^^^^^ source.hydra
->        "in module ",
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                    ^^ source.hydra
->        ModuleName[] (DuplicateDefinitionNameError[moduleName] e),
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                  ^ source.hydra punctuation.definition.projection.begin.hydra
-#                   ^ source.hydra punctuation.definition.projection.end.hydra
-#                    ^^ source.hydra
-#                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                  ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                   ^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                             ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                              ^ source.hydra
-#                                                               ^ source.hydra variable.other.hydra
-#                                                                ^^^ source.hydra
->        ": duplicate definition name ",
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                      ^^ source.hydra
->        Name[] (DuplicateDefinitionNameError[name] e)]
-#^^^^^^^^ source.hydra
-#        ^^^^ source.hydra entity.name.type.nominal.hydra
-#            ^ source.hydra punctuation.definition.projection.begin.hydra
-#             ^ source.hydra punctuation.definition.projection.end.hydra
-#              ^^ source.hydra
-#                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                            ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                             ^^^^ source.hydra variable.other.member.hydra
-#                                                 ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                  ^ source.hydra
-#                                                   ^ source.hydra variable.other.hydra
-#                                                    ^^^ source.hydra
+#                                   ^ source.hydra
+#                                    ^ source.hydra storage.type.function.lambda.hydra
+#                                     ^ source.hydra variable.parameter.hydra
+#                                      ^ source.hydra punctuation.separator.binder.hydra
+#                                       ^ source.hydra
+#                                        ^^^^^^ source.hydra variable.other.hydra
+>    [
+#^^^^^^ source.hydra
+>      "in module ",
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                  ^^ source.hydra
+>      ModuleName/ (DuplicateDefinitionNameError/moduleName e),
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                ^ source.hydra punctuation.definition.projection.hydra
+#                 ^^ source.hydra
+#                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                               ^ source.hydra punctuation.definition.projection.hydra
+#                                                ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                          ^ source.hydra
+#                                                           ^ source.hydra variable.other.hydra
+#                                                            ^^^ source.hydra
+>      ": duplicate definition name ",
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                    ^^ source.hydra
+>      Name/ (DuplicateDefinitionNameError/name e)]
+#^^^^^^ source.hydra
+#      ^^^^ source.hydra entity.name.type.nominal.hydra
+#          ^ source.hydra punctuation.definition.projection.hydra
+#           ^^ source.hydra
+#             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                         ^ source.hydra punctuation.definition.projection.hydra
+#                                          ^^^^ source.hydra variable.other.member.hydra
+#                                              ^ source.hydra
+#                                               ^ source.hydra variable.other.hydra
+#                                                ^^^ source.hydra
 >
 >## Print a duplicate module name error as a string
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term duplicateModuleNameError =
+>term duplicateModuleNameError = λe. concat
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
 #                             ^ source.hydra
 #                              ^ source.hydra keyword.operator.equals.hydra
->  λe. concat ["duplicate module name ", ModuleName[] (DuplicateModuleNameError[moduleName] e)]
-#^^ source.hydra
-#  ^ source.hydra storage.type.function.lambda.hydra
-#   ^ source.hydra variable.parameter.hydra
-#    ^ source.hydra punctuation.separator.binder.hydra
-#     ^ source.hydra
-#      ^^^^^^ source.hydra variable.other.hydra
-#            ^^ source.hydra
-#              ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#               ^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                      ^^ source.hydra
-#                                        ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                  ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                   ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                    ^^ source.hydra
-#                                                      ^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                                              ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                                               ^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                                                         ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                                                          ^ source.hydra
-#                                                                                           ^ source.hydra variable.other.hydra
-#                                                                                            ^^^ source.hydra
+#                               ^ source.hydra
+#                                ^ source.hydra storage.type.function.lambda.hydra
+#                                 ^ source.hydra variable.parameter.hydra
+#                                  ^ source.hydra punctuation.separator.binder.hydra
+#                                   ^ source.hydra
+#                                    ^^^^^^ source.hydra variable.other.hydra
+>    ["duplicate module name ", ModuleName/ (DuplicateModuleNameError/moduleName e)]
+#^^^^^ source.hydra
+#     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#      ^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                            ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                             ^^ source.hydra
+#                               ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                         ^ source.hydra punctuation.definition.projection.hydra
+#                                          ^^ source.hydra
+#                                            ^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                                    ^ source.hydra punctuation.definition.projection.hydra
+#                                                                     ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                                               ^ source.hydra
+#                                                                                ^ source.hydra variable.other.hydra
+#                                                                                 ^^^ source.hydra
 >
 >## Print an invalid definition name error as a string
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term invalidDefinitionNameError =
+>term invalidDefinitionNameError = λe. concat
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
 #                               ^ source.hydra
 #                                ^ source.hydra keyword.operator.equals.hydra
->  λe. concat
-#^^ source.hydra
-#  ^ source.hydra storage.type.function.lambda.hydra
-#   ^ source.hydra variable.parameter.hydra
-#    ^ source.hydra punctuation.separator.binder.hydra
-#     ^ source.hydra
-#      ^^^^^^ source.hydra variable.other.hydra
->      [
-#^^^^^^^^ source.hydra
->        "in module ",
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                    ^^ source.hydra
->        ModuleName[] (InvalidDefinitionNameError[moduleName] e),
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                  ^ source.hydra punctuation.definition.projection.begin.hydra
-#                   ^ source.hydra punctuation.definition.projection.end.hydra
+#                                 ^ source.hydra
+#                                  ^ source.hydra storage.type.function.lambda.hydra
+#                                   ^ source.hydra variable.parameter.hydra
+#                                    ^ source.hydra punctuation.separator.binder.hydra
+#                                     ^ source.hydra
+#                                      ^^^^^^ source.hydra variable.other.hydra
+>    [
+#^^^^^^ source.hydra
+>      "in module ",
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                  ^^ source.hydra
+>      ModuleName/ (InvalidDefinitionNameError/moduleName e),
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                ^ source.hydra punctuation.definition.projection.hydra
+#                 ^^ source.hydra
+#                   ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                             ^ source.hydra punctuation.definition.projection.hydra
+#                                              ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                        ^ source.hydra
+#                                                         ^ source.hydra variable.other.hydra
+#                                                          ^^^ source.hydra
+>      ": definition ",
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                     ^^ source.hydra
+>      Name/ (InvalidDefinitionNameError/name e),
+#^^^^^^ source.hydra
+#      ^^^^ source.hydra entity.name.type.nominal.hydra
+#          ^ source.hydra punctuation.definition.projection.hydra
+#           ^^ source.hydra
+#             ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                       ^ source.hydra punctuation.definition.projection.hydra
+#                                        ^^^^ source.hydra variable.other.member.hydra
+#                                            ^ source.hydra
+#                                             ^ source.hydra variable.other.hydra
+#                                              ^^^ source.hydra
+>      " does not match expected ",
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                 ^^ source.hydra
+>      caseConvention (InvalidDefinitionNameError/expectedConvention e)]
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
 #                    ^^ source.hydra
 #                      ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                 ^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                           ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                            ^ source.hydra
-#                                                             ^ source.hydra variable.other.hydra
-#                                                              ^^^ source.hydra
->        ": definition ",
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                       ^^ source.hydra
->        Name[] (InvalidDefinitionNameError[name] e),
-#^^^^^^^^ source.hydra
-#        ^^^^ source.hydra entity.name.type.nominal.hydra
-#            ^ source.hydra punctuation.definition.projection.begin.hydra
-#             ^ source.hydra punctuation.definition.projection.end.hydra
-#              ^^ source.hydra
-#                ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                          ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                           ^^^^ source.hydra variable.other.member.hydra
-#                                               ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                ^ source.hydra
-#                                                 ^ source.hydra variable.other.hydra
-#                                                  ^^^ source.hydra
->        " does not match expected ",
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                  ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                   ^^ source.hydra
->        caseConvention (InvalidDefinitionNameError[expectedConvention] e)]
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                      ^^ source.hydra
-#                        ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                  ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                   ^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                                     ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                                      ^ source.hydra
-#                                                                       ^ source.hydra variable.other.hydra
-#                                                                        ^^^ source.hydra
+#                                                ^ source.hydra punctuation.definition.projection.hydra
+#                                                 ^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                                   ^ source.hydra
+#                                                                    ^ source.hydra variable.other.hydra
+#                                                                     ^^^ source.hydra
 >
 >## Print an invalid module error as a string
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term invalidModuleError =
+>term invalidModuleError = λe. concat2
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
 #                       ^ source.hydra
 #                        ^ source.hydra keyword.operator.equals.hydra
->  λe. concat2
-#^^ source.hydra
-#  ^ source.hydra storage.type.function.lambda.hydra
-#   ^ source.hydra variable.parameter.hydra
-#    ^ source.hydra punctuation.separator.binder.hydra
-#     ^ source.hydra
-#      ^^^^^^^ source.hydra variable.other.hydra
->      "invalid module: "
+#                         ^ source.hydra
+#                          ^ source.hydra storage.type.function.lambda.hydra
+#                           ^ source.hydra variable.parameter.hydra
+#                            ^ source.hydra punctuation.separator.binder.hydra
+#                             ^ source.hydra
+#                              ^^^^^^^ source.hydra variable.other.hydra
+>    "invalid module: "
+#^^^^ source.hydra
+#    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#     ^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+>    (case InvalidModuleError e {
+#^^^^^ source.hydra
+#     ^^^^ source.hydra keyword.control.hydra
+#         ^ source.hydra
+#          ^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
+#                            ^ source.hydra
+#                             ^ source.hydra variable.other.hydra
+#                              ^^^ source.hydra
+>      conflictingVariantName = conflictingVariantNameError,
 #^^^^^^ source.hydra
-#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#       ^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                       ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
->      (case InvalidModuleError e {
-#^^^^^^^ source.hydra
-#       ^^^^ source.hydra keyword.control.hydra
-#           ^ source.hydra
-#            ^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                              ^ source.hydra
-#                               ^ source.hydra variable.other.hydra
-#                                ^^^ source.hydra
->        conflictingVariantName = conflictingVariantNameError,
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                              ^ source.hydra
-#                               ^ source.hydra keyword.operator.equals.hydra
-#                                ^ source.hydra
-#                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                            ^^ source.hydra
->        definitionNotInModuleName = definitionNotInModuleNameError,
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                 ^ source.hydra
-#                                  ^ source.hydra keyword.operator.equals.hydra
-#                                   ^ source.hydra
-#                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                  ^^ source.hydra
->        definitionsOutOfOrder = definitionsOutOfOrderError,
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                             ^ source.hydra
-#                              ^ source.hydra keyword.operator.equals.hydra
-#                               ^ source.hydra
-#                                ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                          ^^ source.hydra
->        duplicateDefinitionName = duplicateDefinitionNameError,
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                               ^ source.hydra
-#                                ^ source.hydra keyword.operator.equals.hydra
-#                                 ^ source.hydra
-#                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                              ^^ source.hydra
->        invalidDefinitionName = invalidDefinitionNameError,
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                             ^ source.hydra
-#                              ^ source.hydra keyword.operator.equals.hydra
-#                               ^ source.hydra
-#                                ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                          ^^ source.hydra
->        invalidModuleNameConvention = invalidModuleNameConventionError,
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                   ^ source.hydra
-#                                    ^ source.hydra keyword.operator.equals.hydra
-#                                     ^ source.hydra
-#                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                      ^^ source.hydra
->        missingDocumentation = missingDocumentationError,
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#      ^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                            ^ source.hydra
 #                             ^ source.hydra keyword.operator.equals.hydra
 #                              ^ source.hydra
-#                               ^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                          ^^ source.hydra
+>      definitionNotInModuleName = definitionNotInModuleNameError,
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                               ^ source.hydra
+#                                ^ source.hydra keyword.operator.equals.hydra
+#                                 ^ source.hydra
+#                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                ^^ source.hydra
+>      definitionsOutOfOrder = definitionsOutOfOrderError,
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                           ^ source.hydra
+#                            ^ source.hydra keyword.operator.equals.hydra
+#                             ^ source.hydra
+#                              ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
 #                                                        ^^ source.hydra
->        parameterNameMismatch = parameterNameMismatchError,
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+>      duplicateDefinitionName = duplicateDefinitionNameError,
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                             ^ source.hydra
 #                              ^ source.hydra keyword.operator.equals.hydra
 #                               ^ source.hydra
-#                                ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                          ^^ source.hydra
->        unnamedPrimitiveParameter = unnamedPrimitiveParameterError})
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                            ^^ source.hydra
+>      invalidDefinitionName = invalidDefinitionNameError,
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                           ^ source.hydra
+#                            ^ source.hydra keyword.operator.equals.hydra
+#                             ^ source.hydra
+#                              ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                        ^^ source.hydra
+>      invalidModuleNameConvention = invalidModuleNameConventionError,
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                 ^ source.hydra
 #                                  ^ source.hydra keyword.operator.equals.hydra
 #                                   ^ source.hydra
-#                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                  ^^^ source.hydra
+#                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                    ^^ source.hydra
+>      missingDocumentation = missingDocumentationError,
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                          ^ source.hydra
+#                           ^ source.hydra keyword.operator.equals.hydra
+#                            ^ source.hydra
+#                             ^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                      ^^ source.hydra
+>      parameterNameMismatch = parameterNameMismatchError,
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                           ^ source.hydra
+#                            ^ source.hydra keyword.operator.equals.hydra
+#                             ^ source.hydra
+#                              ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                        ^^ source.hydra
+>      unnamedPrimitiveParameter = unnamedPrimitiveParameterError})
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                               ^ source.hydra
+#                                ^ source.hydra keyword.operator.equals.hydra
+#                                 ^ source.hydra
+#                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                ^^^ source.hydra
 >
 >## Print an invalid module name convention error as a string
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term invalidModuleNameConventionError =
+>term invalidModuleNameConventionError = λe. concat
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
 #                                     ^ source.hydra
 #                                      ^ source.hydra keyword.operator.equals.hydra
->  λe. concat
-#^^ source.hydra
-#  ^ source.hydra storage.type.function.lambda.hydra
-#   ^ source.hydra variable.parameter.hydra
-#    ^ source.hydra punctuation.separator.binder.hydra
-#     ^ source.hydra
-#      ^^^^^^ source.hydra variable.other.hydra
->      [
-#^^^^^^^^ source.hydra
->        "module name ",
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                      ^^ source.hydra
->        ModuleName[] (InvalidModuleNameConventionError[moduleName] e),
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                  ^ source.hydra punctuation.definition.projection.begin.hydra
-#                   ^ source.hydra punctuation.definition.projection.end.hydra
+#                                       ^ source.hydra
+#                                        ^ source.hydra storage.type.function.lambda.hydra
+#                                         ^ source.hydra variable.parameter.hydra
+#                                          ^ source.hydra punctuation.separator.binder.hydra
+#                                           ^ source.hydra
+#                                            ^^^^^^ source.hydra variable.other.hydra
+>    [
+#^^^^^^ source.hydra
+>      "module name ",
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                    ^^ source.hydra
-#                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                      ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                       ^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                                 ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                                  ^ source.hydra
-#                                                                   ^ source.hydra variable.other.hydra
-#                                                                    ^^^ source.hydra
->        " does not match the dotted-camelCase naming convention"]
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                               ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                                ^^ source.hydra
+>      ModuleName/ (InvalidModuleNameConventionError/moduleName e),
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                ^ source.hydra punctuation.definition.projection.hydra
+#                 ^^ source.hydra
+#                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                   ^ source.hydra punctuation.definition.projection.hydra
+#                                                    ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                              ^ source.hydra
+#                                                               ^ source.hydra variable.other.hydra
+#                                                                ^^^ source.hydra
+>      " does not match the dotted-camelCase naming convention"]
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                             ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                              ^^ source.hydra
 >
 >## Print an invalid package error as a string
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term invalidPackageError =
+>term invalidPackageError = λe. concat2
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
 #                        ^ source.hydra
 #                         ^ source.hydra keyword.operator.equals.hydra
->  λe. concat2
-#^^ source.hydra
-#  ^ source.hydra storage.type.function.lambda.hydra
-#   ^ source.hydra variable.parameter.hydra
-#    ^ source.hydra punctuation.separator.binder.hydra
-#     ^ source.hydra
-#      ^^^^^^^ source.hydra variable.other.hydra
->      "invalid package: "
-#^^^^^^ source.hydra
-#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#       ^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
->      (case InvalidPackageError e {
-#^^^^^^^ source.hydra
-#       ^^^^ source.hydra keyword.control.hydra
-#           ^ source.hydra
-#            ^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                               ^ source.hydra
-#                                ^ source.hydra variable.other.hydra
-#                                 ^^^ source.hydra
->        conflictingModuleName = conflictingModuleNameError,
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                          ^ source.hydra
+#                           ^ source.hydra storage.type.function.lambda.hydra
+#                            ^ source.hydra variable.parameter.hydra
+#                             ^ source.hydra punctuation.separator.binder.hydra
+#                              ^ source.hydra
+#                               ^^^^^^^ source.hydra variable.other.hydra
+>    "invalid package: "
+#^^^^ source.hydra
+#    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#     ^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+>    (case InvalidPackageError e {
+#^^^^^ source.hydra
+#     ^^^^ source.hydra keyword.control.hydra
+#         ^ source.hydra
+#          ^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
 #                             ^ source.hydra
-#                              ^ source.hydra keyword.operator.equals.hydra
-#                               ^ source.hydra
-#                                ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                          ^^ source.hydra
->        duplicateModuleName = duplicateModuleNameError,
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                              ^ source.hydra variable.other.hydra
+#                               ^^^ source.hydra
+>      conflictingModuleName = conflictingModuleNameError,
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                           ^ source.hydra
 #                            ^ source.hydra keyword.operator.equals.hydra
 #                             ^ source.hydra
-#                              ^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                      ^^ source.hydra
->        invalidModule = invalidModuleError,
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                     ^ source.hydra
-#                      ^ source.hydra keyword.operator.equals.hydra
-#                       ^ source.hydra
-#                        ^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                          ^^ source.hydra
->        invalidPackageName = invalidPackageNameError,
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                          ^ source.hydra
-#                           ^ source.hydra keyword.operator.equals.hydra
-#                            ^ source.hydra
-#                             ^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                              ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                        ^^ source.hydra
+>      duplicateModuleName = duplicateModuleNameError,
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                         ^ source.hydra
+#                          ^ source.hydra keyword.operator.equals.hydra
+#                           ^ source.hydra
+#                            ^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
 #                                                    ^^ source.hydra
->        moduleInMultiplePackages = moduleInMultiplePackagesError,
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                ^ source.hydra
-#                                 ^ source.hydra keyword.operator.equals.hydra
-#                                  ^ source.hydra
-#                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                ^^ source.hydra
->        nestedModuleName = nestedModuleNameError,
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+>      invalidModule = invalidModuleError,
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                   ^ source.hydra
+#                    ^ source.hydra keyword.operator.equals.hydra
+#                     ^ source.hydra
+#                      ^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                        ^^ source.hydra
+>      invalidPackageName = invalidPackageNameError,
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                        ^ source.hydra
 #                         ^ source.hydra keyword.operator.equals.hydra
 #                          ^ source.hydra
-#                           ^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                ^^ source.hydra
->        undeclaredDependency = undeclaredDependencyError})
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                            ^ source.hydra
-#                             ^ source.hydra keyword.operator.equals.hydra
+#                           ^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                  ^^ source.hydra
+>      moduleInMultiplePackages = moduleInMultiplePackagesError,
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                              ^ source.hydra
-#                               ^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                        ^^^ source.hydra
+#                               ^ source.hydra keyword.operator.equals.hydra
+#                                ^ source.hydra
+#                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                              ^^ source.hydra
+>      nestedModuleName = nestedModuleNameError,
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                      ^ source.hydra
+#                       ^ source.hydra keyword.operator.equals.hydra
+#                        ^ source.hydra
+#                         ^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                              ^^ source.hydra
+>      undeclaredDependency = undeclaredDependencyError})
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                          ^ source.hydra
+#                           ^ source.hydra keyword.operator.equals.hydra
+#                            ^ source.hydra
+#                             ^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                      ^^^ source.hydra
 >
 >## Print an invalid package name error as a string
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term invalidPackageNameError =
+>term invalidPackageNameError = λe. concat
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
 #                            ^ source.hydra
 #                             ^ source.hydra keyword.operator.equals.hydra
->  λe. concat
-#^^ source.hydra
-#  ^ source.hydra storage.type.function.lambda.hydra
-#   ^ source.hydra variable.parameter.hydra
-#    ^ source.hydra punctuation.separator.binder.hydra
-#     ^ source.hydra
-#      ^^^^^^ source.hydra variable.other.hydra
->      [
-#^^^^^^^^ source.hydra
->        "package name ",
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                       ^^ source.hydra
->        PackageName[] (InvalidPackageNameError[packageName] e),
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                   ^ source.hydra punctuation.definition.projection.begin.hydra
-#                    ^ source.hydra punctuation.definition.projection.end.hydra
+#                              ^ source.hydra
+#                               ^ source.hydra storage.type.function.lambda.hydra
+#                                ^ source.hydra variable.parameter.hydra
+#                                 ^ source.hydra punctuation.separator.binder.hydra
+#                                  ^ source.hydra
+#                                   ^^^^^^ source.hydra variable.other.hydra
+>    [
+#^^^^^^ source.hydra
+>      "package name ",
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                     ^^ source.hydra
-#                       ^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                              ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                               ^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                          ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                           ^ source.hydra
-#                                                            ^ source.hydra variable.other.hydra
-#                                                             ^^^ source.hydra
->        " does not match the hyphen-separated lowercase naming convention"]
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                                         ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                                          ^^ source.hydra
+>      PackageName/ (InvalidPackageNameError/packageName e),
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                 ^ source.hydra punctuation.definition.projection.hydra
+#                  ^^ source.hydra
+#                    ^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                           ^ source.hydra punctuation.definition.projection.hydra
+#                                            ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                       ^ source.hydra
+#                                                        ^ source.hydra variable.other.hydra
+#                                                         ^^^ source.hydra
+>      " does not match the hyphen-separated lowercase naming convention"]
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                                       ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                        ^^ source.hydra
 >
 >## Print a missing documentation error as a string
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term missingDocumentationError =
+>term missingDocumentationError = λe. concat
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
 #                              ^ source.hydra
 #                               ^ source.hydra keyword.operator.equals.hydra
->  λe. concat
-#^^ source.hydra
-#  ^ source.hydra storage.type.function.lambda.hydra
-#   ^ source.hydra variable.parameter.hydra
-#    ^ source.hydra punctuation.separator.binder.hydra
-#     ^ source.hydra
-#      ^^^^^^ source.hydra variable.other.hydra
->      [
-#^^^^^^^^ source.hydra
->        "in module ",
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                    ^^ source.hydra
->        ModuleName[] (MissingDocumentationError[moduleName] e),
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                  ^ source.hydra punctuation.definition.projection.begin.hydra
-#                   ^ source.hydra punctuation.definition.projection.end.hydra
-#                    ^^ source.hydra
-#                      ^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                               ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                ^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                          ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                           ^ source.hydra
-#                                                            ^ source.hydra variable.other.hydra
-#                                                             ^^^ source.hydra
->        ": definition ",
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                       ^^ source.hydra
->        Name[] (MissingDocumentationError[name] e),
-#^^^^^^^^ source.hydra
-#        ^^^^ source.hydra entity.name.type.nominal.hydra
-#            ^ source.hydra punctuation.definition.projection.begin.hydra
-#             ^ source.hydra punctuation.definition.projection.end.hydra
-#              ^^ source.hydra
-#                ^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                         ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                          ^^^^ source.hydra variable.other.member.hydra
-#                                              ^ source.hydra punctuation.definition.projection.end.hydra
-#                                               ^ source.hydra
-#                                                ^ source.hydra variable.other.hydra
-#                                                 ^^^ source.hydra
->        " lacks a description annotation"]
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                         ^^ source.hydra
+#                                ^ source.hydra
+#                                 ^ source.hydra storage.type.function.lambda.hydra
+#                                  ^ source.hydra variable.parameter.hydra
+#                                   ^ source.hydra punctuation.separator.binder.hydra
+#                                    ^ source.hydra
+#                                     ^^^^^^ source.hydra variable.other.hydra
+>    [
+#^^^^^^ source.hydra
+>      "in module ",
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                  ^^ source.hydra
+>      ModuleName/ (MissingDocumentationError/moduleName e),
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                ^ source.hydra punctuation.definition.projection.hydra
+#                 ^^ source.hydra
+#                   ^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                            ^ source.hydra punctuation.definition.projection.hydra
+#                                             ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                       ^ source.hydra
+#                                                        ^ source.hydra variable.other.hydra
+#                                                         ^^^ source.hydra
+>      ": definition ",
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                     ^^ source.hydra
+>      Name/ (MissingDocumentationError/name e),
+#^^^^^^ source.hydra
+#      ^^^^ source.hydra entity.name.type.nominal.hydra
+#          ^ source.hydra punctuation.definition.projection.hydra
+#           ^^ source.hydra
+#             ^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                      ^ source.hydra punctuation.definition.projection.hydra
+#                                       ^^^^ source.hydra variable.other.member.hydra
+#                                           ^ source.hydra
+#                                            ^ source.hydra variable.other.hydra
+#                                             ^^^ source.hydra
+>      " lacks a description annotation"]
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                       ^^ source.hydra
 >
 >## Print a module-in-multiple-packages error as a string
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term moduleInMultiplePackagesError =
+>term moduleInMultiplePackagesError = λe. concat
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
 #                                  ^ source.hydra
 #                                   ^ source.hydra keyword.operator.equals.hydra
->  λe. concat
-#^^ source.hydra
-#  ^ source.hydra storage.type.function.lambda.hydra
-#   ^ source.hydra variable.parameter.hydra
-#    ^ source.hydra punctuation.separator.binder.hydra
-#     ^ source.hydra
-#      ^^^^^^ source.hydra variable.other.hydra
->      [
-#^^^^^^^^ source.hydra
->        "module name ",
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                      ^^ source.hydra
->        ModuleName[] (ModuleInMultiplePackagesError[moduleName] e),
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                  ^ source.hydra punctuation.definition.projection.begin.hydra
-#                   ^ source.hydra punctuation.definition.projection.end.hydra
+#                                    ^ source.hydra
+#                                     ^ source.hydra storage.type.function.lambda.hydra
+#                                      ^ source.hydra variable.parameter.hydra
+#                                       ^ source.hydra punctuation.separator.binder.hydra
+#                                        ^ source.hydra
+#                                         ^^^^^^ source.hydra variable.other.hydra
+>    [
+#^^^^^^ source.hydra
+>      "module name ",
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                    ^^ source.hydra
-#                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                   ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                    ^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                              ^ source.hydra punctuation.definition.projection.end.hydra
+>      ModuleName/ (ModuleInMultiplePackagesError/moduleName e),
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                ^ source.hydra punctuation.definition.projection.hydra
+#                 ^^ source.hydra
+#                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                ^ source.hydra punctuation.definition.projection.hydra
+#                                                 ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                           ^ source.hydra
+#                                                            ^ source.hydra variable.other.hydra
+#                                                             ^^^ source.hydra
+>      " is declared by more than one package: ",
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                              ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                               ^^ source.hydra
+>      PackageName/ (ModuleInMultiplePackagesError/firstPackage e),
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                 ^ source.hydra punctuation.definition.projection.hydra
+#                  ^^ source.hydra
+#                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                 ^ source.hydra punctuation.definition.projection.hydra
+#                                                  ^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                              ^ source.hydra
+#                                                               ^ source.hydra variable.other.hydra
+#                                                                ^^^ source.hydra
+>      " vs ",
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^ source.hydra string.quoted.double.hydra
+#           ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#            ^^ source.hydra
+>      PackageName/ (ModuleInMultiplePackagesError/secondPackage e)]
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                 ^ source.hydra punctuation.definition.projection.hydra
+#                  ^^ source.hydra
+#                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                 ^ source.hydra punctuation.definition.projection.hydra
+#                                                  ^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                               ^ source.hydra
 #                                                                ^ source.hydra variable.other.hydra
 #                                                                 ^^^ source.hydra
->        " is declared by more than one package: ",
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                 ^^ source.hydra
->        PackageName[] (ModuleInMultiplePackagesError[firstPackage] e),
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                   ^ source.hydra punctuation.definition.projection.begin.hydra
-#                    ^ source.hydra punctuation.definition.projection.end.hydra
-#                     ^^ source.hydra
-#                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                    ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                     ^^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                                 ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                                  ^ source.hydra
-#                                                                   ^ source.hydra variable.other.hydra
-#                                                                    ^^^ source.hydra
->        " vs ",
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^ source.hydra string.quoted.double.hydra
-#             ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#              ^^ source.hydra
->        PackageName[] (ModuleInMultiplePackagesError[secondPackage] e)]
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                   ^ source.hydra punctuation.definition.projection.begin.hydra
-#                    ^ source.hydra punctuation.definition.projection.end.hydra
-#                     ^^ source.hydra
-#                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                    ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                     ^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                                  ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                                   ^ source.hydra
-#                                                                    ^ source.hydra variable.other.hydra
-#                                                                     ^^^ source.hydra
 >
 >## Print a nested module name error as a string
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term nestedModuleNameError =
+>term nestedModuleNameError = λe. concat
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
 #                          ^ source.hydra
 #                           ^ source.hydra keyword.operator.equals.hydra
->  λe. concat
-#^^ source.hydra
-#  ^ source.hydra storage.type.function.lambda.hydra
-#   ^ source.hydra variable.parameter.hydra
-#    ^ source.hydra punctuation.separator.binder.hydra
-#     ^ source.hydra
-#      ^^^^^^ source.hydra variable.other.hydra
->      [
-#^^^^^^^^ source.hydra
->        "module name ",
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                      ^^ source.hydra
->        ModuleName[] (NestedModuleNameError[outer] e),
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                  ^ source.hydra punctuation.definition.projection.begin.hydra
-#                   ^ source.hydra punctuation.definition.projection.end.hydra
+#                            ^ source.hydra
+#                             ^ source.hydra storage.type.function.lambda.hydra
+#                              ^ source.hydra variable.parameter.hydra
+#                               ^ source.hydra punctuation.separator.binder.hydra
+#                                ^ source.hydra
+#                                 ^^^^^^ source.hydra variable.other.hydra
+>    [
+#^^^^^^ source.hydra
+>      "module name ",
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                    ^^ source.hydra
-#                      ^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                           ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                            ^^^^^ source.hydra variable.other.member.hydra
-#                                                 ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                  ^ source.hydra
-#                                                   ^ source.hydra variable.other.hydra
-#                                                    ^^^ source.hydra
->        " is a strict dotted-prefix of module name ",
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                    ^^ source.hydra
->        ModuleName[] (NestedModuleNameError[inner] e)]
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                  ^ source.hydra punctuation.definition.projection.begin.hydra
-#                   ^ source.hydra punctuation.definition.projection.end.hydra
-#                    ^^ source.hydra
-#                      ^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                           ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                            ^^^^^ source.hydra variable.other.member.hydra
-#                                                 ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                  ^ source.hydra
-#                                                   ^ source.hydra variable.other.hydra
-#                                                    ^^^ source.hydra
+>      ModuleName/ (NestedModuleNameError/outer e),
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                ^ source.hydra punctuation.definition.projection.hydra
+#                 ^^ source.hydra
+#                   ^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                        ^ source.hydra punctuation.definition.projection.hydra
+#                                         ^^^^^ source.hydra variable.other.member.hydra
+#                                              ^ source.hydra
+#                                               ^ source.hydra variable.other.hydra
+#                                                ^^^ source.hydra
+>      " is a strict dotted-prefix of module name ",
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                  ^^ source.hydra
+>      ModuleName/ (NestedModuleNameError/inner e)]
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                ^ source.hydra punctuation.definition.projection.hydra
+#                 ^^ source.hydra
+#                   ^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                        ^ source.hydra punctuation.definition.projection.hydra
+#                                         ^^^^^ source.hydra variable.other.member.hydra
+#                                              ^ source.hydra
+#                                               ^ source.hydra variable.other.hydra
+#                                                ^^^ source.hydra
 >
 >## Print a parameter name mismatch error as a string
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term parameterNameMismatchError =
+>term parameterNameMismatchError = λe. concat
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
 #                               ^ source.hydra
 #                                ^ source.hydra keyword.operator.equals.hydra
->  λe. concat
-#^^ source.hydra
-#  ^ source.hydra storage.type.function.lambda.hydra
-#   ^ source.hydra variable.parameter.hydra
-#    ^ source.hydra punctuation.separator.binder.hydra
-#     ^ source.hydra
-#      ^^^^^^ source.hydra variable.other.hydra
->      [
-#^^^^^^^^ source.hydra
->        "in module ",
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                    ^^ source.hydra
->        ModuleName[] (ParameterNameMismatchError[moduleName] e),
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                  ^ source.hydra punctuation.definition.projection.begin.hydra
-#                   ^ source.hydra punctuation.definition.projection.end.hydra
-#                    ^^ source.hydra
-#                      ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                 ^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                           ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                            ^ source.hydra
-#                                                             ^ source.hydra variable.other.hydra
-#                                                              ^^^ source.hydra
->        ": the signature of ",
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                            ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                             ^^ source.hydra
->        Name[] (ParameterNameMismatchError[name] e),
-#^^^^^^^^ source.hydra
-#        ^^^^ source.hydra entity.name.type.nominal.hydra
-#            ^ source.hydra punctuation.definition.projection.begin.hydra
-#             ^ source.hydra punctuation.definition.projection.end.hydra
-#              ^^ source.hydra
-#                ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                          ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                           ^^^^ source.hydra variable.other.member.hydra
-#                                               ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                ^ source.hydra
-#                                                 ^ source.hydra variable.other.hydra
-#                                                  ^^^ source.hydra
->        " names parameter ",
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                          ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                           ^^ source.hydra
->        printInt32 (ParameterNameMismatchError[position] e),
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^ source.hydra variable.other.hydra
+#                                 ^ source.hydra
+#                                  ^ source.hydra storage.type.function.lambda.hydra
+#                                   ^ source.hydra variable.parameter.hydra
+#                                    ^ source.hydra punctuation.separator.binder.hydra
+#                                     ^ source.hydra
+#                                      ^^^^^^ source.hydra variable.other.hydra
+>    [
+#^^^^^^ source.hydra
+>      "in module ",
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                  ^^ source.hydra
-#                    ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                              ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                               ^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                       ^ source.hydra punctuation.definition.projection.end.hydra
+>      ModuleName/ (ParameterNameMismatchError/moduleName e),
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                ^ source.hydra punctuation.definition.projection.hydra
+#                 ^^ source.hydra
+#                   ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                             ^ source.hydra punctuation.definition.projection.hydra
+#                                              ^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                        ^ source.hydra
 #                                                         ^ source.hydra variable.other.hydra
 #                                                          ^^^ source.hydra
->        " ",
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^ source.hydra string.quoted.double.hydra
-#          ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+>      ": the signature of ",
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                          ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                           ^^ source.hydra
+>      Name/ (ParameterNameMismatchError/name e),
+#^^^^^^ source.hydra
+#      ^^^^ source.hydra entity.name.type.nominal.hydra
+#          ^ source.hydra punctuation.definition.projection.hydra
 #           ^^ source.hydra
->        Name[] (ParameterNameMismatchError[signatureName] e),
-#^^^^^^^^ source.hydra
-#        ^^^^ source.hydra entity.name.type.nominal.hydra
-#            ^ source.hydra punctuation.definition.projection.begin.hydra
-#             ^ source.hydra punctuation.definition.projection.end.hydra
-#              ^^ source.hydra
-#                ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                          ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                           ^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                        ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                         ^ source.hydra
-#                                                          ^ source.hydra variable.other.hydra
-#                                                           ^^^ source.hydra
->        ", but its lambda binds ",
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                 ^^ source.hydra
->        Name[] (ParameterNameMismatchError[binderName] e)]
-#^^^^^^^^ source.hydra
-#        ^^^^ source.hydra entity.name.type.nominal.hydra
-#            ^ source.hydra punctuation.definition.projection.begin.hydra
-#             ^ source.hydra punctuation.definition.projection.end.hydra
-#              ^^ source.hydra
-#                ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                          ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                           ^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                     ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                      ^ source.hydra
-#                                                       ^ source.hydra variable.other.hydra
-#                                                        ^^^ source.hydra
+#             ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                       ^ source.hydra punctuation.definition.projection.hydra
+#                                        ^^^^ source.hydra variable.other.member.hydra
+#                                            ^ source.hydra
+#                                             ^ source.hydra variable.other.hydra
+#                                              ^^^ source.hydra
+>      " names parameter ",
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                         ^^ source.hydra
+>      printInt32 (ParameterNameMismatchError/position e),
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^ source.hydra variable.other.hydra
+#                ^^ source.hydra
+#                  ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                            ^ source.hydra punctuation.definition.projection.hydra
+#                                             ^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                     ^ source.hydra
+#                                                      ^ source.hydra variable.other.hydra
+#                                                       ^^^ source.hydra
+>      " ",
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^ source.hydra string.quoted.double.hydra
+#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#         ^^ source.hydra
+>      Name/ (ParameterNameMismatchError/signatureName e),
+#^^^^^^ source.hydra
+#      ^^^^ source.hydra entity.name.type.nominal.hydra
+#          ^ source.hydra punctuation.definition.projection.hydra
+#           ^^ source.hydra
+#             ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                       ^ source.hydra punctuation.definition.projection.hydra
+#                                        ^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                     ^ source.hydra
+#                                                      ^ source.hydra variable.other.hydra
+#                                                       ^^^ source.hydra
+>      ", but its lambda binds ",
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                              ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                               ^^ source.hydra
+>      Name/ (ParameterNameMismatchError/binderName e)]
+#^^^^^^ source.hydra
+#      ^^^^ source.hydra entity.name.type.nominal.hydra
+#          ^ source.hydra punctuation.definition.projection.hydra
+#           ^^ source.hydra
+#             ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                       ^ source.hydra punctuation.definition.projection.hydra
+#                                        ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                  ^ source.hydra
+#                                                   ^ source.hydra variable.other.hydra
+#                                                    ^^^ source.hydra
 >
 >## Print an undeclared dependency error as a string
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term undeclaredDependencyError =
+>term undeclaredDependencyError = λe. concat
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
 #                              ^ source.hydra
 #                               ^ source.hydra keyword.operator.equals.hydra
->  λe. concat
-#^^ source.hydra
-#  ^ source.hydra storage.type.function.lambda.hydra
-#   ^ source.hydra variable.parameter.hydra
-#    ^ source.hydra punctuation.separator.binder.hydra
-#     ^ source.hydra
-#      ^^^^^^ source.hydra variable.other.hydra
->      [
-#^^^^^^^^ source.hydra
->        "module ",
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^^^^ source.hydra string.quoted.double.hydra
-#                ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                ^ source.hydra
+#                                 ^ source.hydra storage.type.function.lambda.hydra
+#                                  ^ source.hydra variable.parameter.hydra
+#                                   ^ source.hydra punctuation.separator.binder.hydra
+#                                    ^ source.hydra
+#                                     ^^^^^^ source.hydra variable.other.hydra
+>    [
+#^^^^^^ source.hydra
+>      "module ",
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^ source.hydra string.quoted.double.hydra
+#              ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#               ^^ source.hydra
+>      ModuleName/ (UndeclaredDependencyError/moduleName e),
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                ^ source.hydra punctuation.definition.projection.hydra
 #                 ^^ source.hydra
->        ModuleName[] (UndeclaredDependencyError[moduleName] e),
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                  ^ source.hydra punctuation.definition.projection.begin.hydra
-#                   ^ source.hydra punctuation.definition.projection.end.hydra
+#                   ^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                            ^ source.hydra punctuation.definition.projection.hydra
+#                                             ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                       ^ source.hydra
+#                                                        ^ source.hydra variable.other.hydra
+#                                                         ^^^ source.hydra
+>      " references ",
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                    ^^ source.hydra
-#                      ^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                               ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                ^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                          ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                           ^ source.hydra
-#                                                            ^ source.hydra variable.other.hydra
-#                                                             ^^^ source.hydra
->        " references ",
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                      ^^ source.hydra
->        Name[] (UndeclaredDependencyError[referencedName] e),
-#^^^^^^^^ source.hydra
-#        ^^^^ source.hydra entity.name.type.nominal.hydra
-#            ^ source.hydra punctuation.definition.projection.begin.hydra
-#             ^ source.hydra punctuation.definition.projection.end.hydra
-#              ^^ source.hydra
-#                ^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                         ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                          ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                        ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                         ^ source.hydra
-#                                                          ^ source.hydra variable.other.hydra
-#                                                           ^^^ source.hydra
->        ", whose owning module ",
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                               ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                ^^ source.hydra
->        ModuleName[] (UndeclaredDependencyError[owningModuleName] e),
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                  ^ source.hydra punctuation.definition.projection.begin.hydra
-#                   ^ source.hydra punctuation.definition.projection.end.hydra
-#                    ^^ source.hydra
-#                      ^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                               ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                ^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                                ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                                 ^ source.hydra
-#                                                                  ^ source.hydra variable.other.hydra
-#                                                                   ^^^ source.hydra
->        " is not among its declared dependencies; add it to moduleDependencies"]
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                                              ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                                               ^^ source.hydra
+>      Name/ (UndeclaredDependencyError/referencedName e),
+#^^^^^^ source.hydra
+#      ^^^^ source.hydra entity.name.type.nominal.hydra
+#          ^ source.hydra punctuation.definition.projection.hydra
+#           ^^ source.hydra
+#             ^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                      ^ source.hydra punctuation.definition.projection.hydra
+#                                       ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                     ^ source.hydra
+#                                                      ^ source.hydra variable.other.hydra
+#                                                       ^^^ source.hydra
+>      ", whose owning module ",
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                             ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                              ^^ source.hydra
+>      ModuleName/ (UndeclaredDependencyError/owningModuleName e),
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                ^ source.hydra punctuation.definition.projection.hydra
+#                 ^^ source.hydra
+#                   ^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                            ^ source.hydra punctuation.definition.projection.hydra
+#                                             ^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                             ^ source.hydra
+#                                                              ^ source.hydra variable.other.hydra
+#                                                               ^^^ source.hydra
+>      " is not among its declared dependencies; add it to moduleDependencies"]
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                                            ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                             ^^ source.hydra
 >
 >## Print an unnamed primitive parameter error as a string
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term unnamedPrimitiveParameterError =
+>term unnamedPrimitiveParameterError = λe. concat
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
 #                                   ^ source.hydra
 #                                    ^ source.hydra keyword.operator.equals.hydra
->  λe. concat
-#^^ source.hydra
-#  ^ source.hydra storage.type.function.lambda.hydra
-#   ^ source.hydra variable.parameter.hydra
-#    ^ source.hydra punctuation.separator.binder.hydra
-#     ^ source.hydra
-#      ^^^^^^ source.hydra variable.other.hydra
->      [
-#^^^^^^^^ source.hydra
->        "in module ",
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                    ^^ source.hydra
->        ModuleName[] (UnnamedPrimitiveParameterError[moduleName] e),
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                  ^ source.hydra punctuation.definition.projection.begin.hydra
-#                   ^ source.hydra punctuation.definition.projection.end.hydra
-#                    ^^ source.hydra
-#                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                    ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                     ^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                               ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                                ^ source.hydra
-#                                                                 ^ source.hydra variable.other.hydra
-#                                                                  ^^^ source.hydra
->        ": parameter ",
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                      ^^ source.hydra
->        printInt32 (UnnamedPrimitiveParameterError[position] e),
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^ source.hydra variable.other.hydra
+#                                     ^ source.hydra
+#                                      ^ source.hydra storage.type.function.lambda.hydra
+#                                       ^ source.hydra variable.parameter.hydra
+#                                        ^ source.hydra punctuation.separator.binder.hydra
+#                                         ^ source.hydra
+#                                          ^^^^^^ source.hydra variable.other.hydra
+>    [
+#^^^^^^ source.hydra
+>      "in module ",
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                  ^^ source.hydra
-#                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                  ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                   ^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                           ^ source.hydra punctuation.definition.projection.end.hydra
+>      ModuleName/ (UnnamedPrimitiveParameterError/moduleName e),
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                ^ source.hydra punctuation.definition.projection.hydra
+#                 ^^ source.hydra
+#                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                 ^ source.hydra punctuation.definition.projection.hydra
+#                                                  ^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                            ^ source.hydra
 #                                                             ^ source.hydra variable.other.hydra
 #                                                              ^^^ source.hydra
->        " of primitive ",
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                       ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                        ^^ source.hydra
->        Name[] (UnnamedPrimitiveParameterError[name] e),
-#^^^^^^^^ source.hydra
-#        ^^^^ source.hydra entity.name.type.nominal.hydra
-#            ^ source.hydra punctuation.definition.projection.begin.hydra
-#             ^ source.hydra punctuation.definition.projection.end.hydra
-#              ^^ source.hydra
-#                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                              ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                               ^^^^ source.hydra variable.other.member.hydra
-#                                                   ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                    ^ source.hydra
-#                                                     ^ source.hydra variable.other.hydra
-#                                                      ^^^ source.hydra
->        " has no name; primitive signatures must name every parameter"]
-#^^^^^^^^ source.hydra
-#        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                                     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                                      ^^ source.hydra
+>      ": parameter ",
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                    ^^ source.hydra
+>      printInt32 (UnnamedPrimitiveParameterError/position e),
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^ source.hydra variable.other.hydra
+#                ^^ source.hydra
+#                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                ^ source.hydra punctuation.definition.projection.hydra
+#                                                 ^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                         ^ source.hydra
+#                                                          ^ source.hydra variable.other.hydra
+#                                                           ^^^ source.hydra
+>      " of primitive ",
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                      ^^ source.hydra
+>      Name/ (UnnamedPrimitiveParameterError/name e),
+#^^^^^^ source.hydra
+#      ^^^^ source.hydra entity.name.type.nominal.hydra
+#          ^ source.hydra punctuation.definition.projection.hydra
+#           ^^ source.hydra
+#             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                           ^ source.hydra punctuation.definition.projection.hydra
+#                                            ^^^^ source.hydra variable.other.member.hydra
+#                                                ^ source.hydra
+#                                                 ^ source.hydra variable.other.hydra
+#                                                  ^^^ source.hydra
+>      " has no name; primitive signatures must name every parameter"]
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                    ^^ source.hydra

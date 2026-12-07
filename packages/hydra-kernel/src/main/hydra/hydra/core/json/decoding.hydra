@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Decoding functions for JSON data
 module hydra.core.json.decoding
 
@@ -8,24 +9,24 @@ import hydra.core.lib.optionals
 import hydra.core.lib.strings
 
 ## Decode a JSON array using a decoder for elements
-term decodeArray =
-  λdecodeElem, v. case Value v {array a = eithers.mapList decodeElem a, _ = left("expected an array")}
+term decodeArray = λdecodeElem, v. case Value v {array a = eithers.mapList decodeElem a, _ = left "expected an array"}
 
 ## Decode a JSON boolean value
-term decodeBoolean = λv. case Value v {boolean b = right(b), _ = left("expected a boolean")}
+term decodeBoolean = λv. case Value v {boolean b = right b, _ = left "expected a boolean"}
 
 ## Decode a required field from a JSON object
-term decodeField =
-  λdecodeValue, name, m. eithers.bind
-      (decodeOptionalField decodeValue name m)
-      (λmf. match mf left(concat2 "missing field: " name) (λf. right(f)))
+term decodeField = λdecodeValue, name, m. eithers.bind
+    (decodeOptionalField decodeValue name m)
+    (λmf. match mf (left (concat2 "missing field: " name)) (λf. right f))
 
 ## Decode a JSON object value to a name-keyed map. Field order is not preserved; decoding looks fields up by name.
-term decodeObject = λv. case Value v {object o = right(maps.fromList o), _ = left("expected an object")}
+term decodeObject = λv. case Value v {object o = right (maps.fromList o), _ = left "expected an object"}
 
 ## Decode an optional field from a JSON object
-term decodeOptionalField =
-  λdecodeValue, name, m. match (maps.lookup name m) right(none) (λv. eithers.map (λx. given(x)) (decodeValue v))
+term decodeOptionalField = λdecodeValue, name, m. match
+    (maps.lookup name m)
+    (right none)
+    (λv. eithers.map (λx. given x) (decodeValue v))
 
 ## Decode a JSON string value
-term decodeString = λv. case Value v {string s = right(s), _ = left("expected a string")}
+term decodeString = λv. case Value v {string s = right s, _ = left "expected a string"}

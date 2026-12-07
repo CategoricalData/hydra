@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Hydra's type checking test suite
 module hydra.core.test.checking.all
 

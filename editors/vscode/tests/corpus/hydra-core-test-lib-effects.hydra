@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Effectful test cases for hydra.core.lib.effects primitives
 module hydra.core.test.lib.effects
 
@@ -234,7 +235,7 @@ term allTests =
                       (λm. withDefault "<none>" m)
                       (effects.mapOptional
                         (λx. effects.pure (concat2 x "!"))
-                        given("present")),
+                        (given "present")),
                 expected = λ_. "present!"}},
             description = none,
             tags = [],
@@ -298,7 +299,7 @@ term allTests =
                             (λ`_x`. appendFile
                                 FilePath{"/tmp/hydra-testing/mapopt-given.txt"}
                                 "WA==":binary)
-                            given("YW55dGhpbmc=":binary))
+                            (given "YW55dGhpbmc=":binary))
                           (λ`_m`. effects.map
                               (λr. `either`
                                   (λ`_e`. "ERR")

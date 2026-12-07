@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## A basic YAML representation model. Based on:
 ##   https://yaml.org/spec/1.2/spec.html
 ## The Serialization and Presentation properties of YAML,
@@ -9,13 +10,13 @@ module hydra.core.yaml.model
 type Node = union{
 
   ## A mapping from nodes to nodes
-  mapping: map<Node, Node>,
+  mapping: map Node Node,
 
   ## A scalar value
   scalar: Scalar,
 
   ## A sequence of nodes
-  sequence: list<Node>}
+  sequence: list Node}
 
 ## A union of scalars supported in the YAML failsafe and JSON schemas. Other scalars are not supported here
 type Scalar = union{

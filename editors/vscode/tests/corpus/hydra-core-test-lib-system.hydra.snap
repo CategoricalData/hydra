@@ -1,3 +1,5 @@
+># hydra-syntax: 2
+#^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
 >## Effectful test cases for hydra.core.lib.system primitives
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
@@ -284,21 +286,20 @@
 #                                      ^ source.hydra
 #                                       ^ source.hydra variable.other.hydra
 #                                        ^ source.hydra
->                                  (decodeUtf8 (ProcessResult[stdout] r)))
+>                                  (decodeUtf8 (ProcessResult/stdout r)))
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                  ^ source.hydra
 #                                   ^^^^^^^^^^ source.hydra variable.other.hydra
 #                                             ^ source.hydra
 #                                              ^ source.hydra
 #                                               ^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                            ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                                            ^ source.hydra punctuation.definition.projection.hydra
 #                                                             ^^^^^^ source.hydra variable.other.member.hydra
-#                                                                   ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                                    ^ source.hydra
-#                                                                     ^ source.hydra variable.other.hydra
+#                                                                   ^ source.hydra
+#                                                                    ^ source.hydra variable.other.hydra
+#                                                                     ^ source.hydra
 #                                                                      ^ source.hydra
 #                                                                       ^ source.hydra
-#                                                                        ^ source.hydra
 >                              r)
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^ source.hydra variable.other.hydra
@@ -500,21 +501,20 @@
 #                                      ^ source.hydra
 #                                       ^ source.hydra variable.other.hydra
 #                                        ^ source.hydra
->                                  (decodeUtf8 (ProcessResult[stdout] r)))
+>                                  (decodeUtf8 (ProcessResult/stdout r)))
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                  ^ source.hydra
 #                                   ^^^^^^^^^^ source.hydra variable.other.hydra
 #                                             ^ source.hydra
 #                                              ^ source.hydra
 #                                               ^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                            ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                                            ^ source.hydra punctuation.definition.projection.hydra
 #                                                             ^^^^^^ source.hydra variable.other.member.hydra
-#                                                                   ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                                    ^ source.hydra
-#                                                                     ^ source.hydra variable.other.hydra
+#                                                                   ^ source.hydra
+#                                                                    ^ source.hydra variable.other.hydra
+#                                                                     ^ source.hydra
 #                                                                      ^ source.hydra
 #                                                                       ^ source.hydra
-#                                                                        ^ source.hydra
 >                              r)
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^ source.hydra variable.other.hydra
@@ -724,21 +724,20 @@
 #                                      ^ source.hydra
 #                                       ^ source.hydra variable.other.hydra
 #                                        ^ source.hydra
->                                  (decodeUtf8 (ProcessResult[stdout] r)))
+>                                  (decodeUtf8 (ProcessResult/stdout r)))
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                  ^ source.hydra
 #                                   ^^^^^^^^^^ source.hydra variable.other.hydra
 #                                             ^ source.hydra
 #                                              ^ source.hydra
 #                                               ^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                            ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                                            ^ source.hydra punctuation.definition.projection.hydra
 #                                                             ^^^^^^ source.hydra variable.other.member.hydra
-#                                                                   ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                                    ^ source.hydra
-#                                                                     ^ source.hydra variable.other.hydra
+#                                                                   ^ source.hydra
+#                                                                    ^ source.hydra variable.other.hydra
+#                                                                     ^ source.hydra
 #                                                                      ^ source.hydra
 #                                                                       ^ source.hydra
-#                                                                        ^ source.hydra
 >                              r)
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^ source.hydra variable.other.hydra
@@ -955,23 +954,21 @@
 #                                 ^ source.hydra punctuation.separator.binder.hydra
 #                                  ^ source.hydra
 #                                   ^^^^^^^^^^ source.hydra variable.other.hydra
->                                  (StatusCode[] (ProcessResult[exitCode] r)))
+>                                  (StatusCode/ (ProcessResult/exitCode r)))
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                  ^ source.hydra
 #                                   ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                             ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                              ^ source.hydra punctuation.definition.projection.end.hydra
+#                                             ^ source.hydra punctuation.definition.projection.hydra
+#                                              ^ source.hydra
 #                                               ^ source.hydra
-#                                                ^ source.hydra
-#                                                 ^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                              ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                               ^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                                       ^ source.hydra punctuation.definition.projection.end.hydra
+#                                                ^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                             ^ source.hydra punctuation.definition.projection.hydra
+#                                                              ^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                                      ^ source.hydra
+#                                                                       ^ source.hydra variable.other.hydra
 #                                                                        ^ source.hydra
-#                                                                         ^ source.hydra variable.other.hydra
+#                                                                         ^ source.hydra
 #                                                                          ^ source.hydra
-#                                                                           ^ source.hydra
-#                                                                            ^ source.hydra
 >                              r)
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^ source.hydra variable.other.hydra
@@ -1149,22 +1146,20 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                  ^ source.hydra
 #                                   ^^ source.hydra variable.other.hydra
->                                    (StatusCode[] (ProcessResult[exitCode] r))
+>                                    (StatusCode/ (ProcessResult/exitCode r))
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                    ^ source.hydra
 #                                     ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                               ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                ^ source.hydra punctuation.definition.projection.end.hydra
+#                                               ^ source.hydra punctuation.definition.projection.hydra
+#                                                ^ source.hydra
 #                                                 ^ source.hydra
-#                                                  ^ source.hydra
-#                                                   ^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                                ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                                 ^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                                         ^ source.hydra punctuation.definition.projection.end.hydra
+#                                                  ^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                               ^ source.hydra punctuation.definition.projection.hydra
+#                                                                ^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                                        ^ source.hydra
+#                                                                         ^ source.hydra variable.other.hydra
 #                                                                          ^ source.hydra
-#                                                                           ^ source.hydra variable.other.hydra
-#                                                                            ^ source.hydra
-#                                                                             ^ source.hydra
+#                                                                           ^ source.hydra
 >                                    0:int32))
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                    ^ source.hydra constant.numeric.integer.hydra
@@ -1421,24 +1416,23 @@
 #                                            ^ source.hydra
 #                                             ^ source.hydra variable.other.hydra
 #                                              ^ source.hydra
->                                        (decodeUtf8 (ProcessResult[stderr] r))))))
+>                                        (decodeUtf8 (ProcessResult/stderr r))))))
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                        ^ source.hydra
 #                                         ^^^^^^^^^^ source.hydra variable.other.hydra
 #                                                   ^ source.hydra
 #                                                    ^ source.hydra
 #                                                     ^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                                  ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                                                  ^ source.hydra punctuation.definition.projection.hydra
 #                                                                   ^^^^^^ source.hydra variable.other.member.hydra
-#                                                                         ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                                          ^ source.hydra
-#                                                                           ^ source.hydra variable.other.hydra
+#                                                                         ^ source.hydra
+#                                                                          ^ source.hydra variable.other.hydra
+#                                                                           ^ source.hydra
 #                                                                            ^ source.hydra
 #                                                                             ^ source.hydra
 #                                                                              ^ source.hydra
 #                                                                               ^ source.hydra
 #                                                                                ^ source.hydra
-#                                                                                 ^ source.hydra
 >                              r)
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^ source.hydra variable.other.hydra
@@ -1639,21 +1633,20 @@
 #                                      ^ source.hydra
 #                                       ^ source.hydra variable.other.hydra
 #                                        ^ source.hydra
->                                  (decodeUtf8 (ProcessResult[stdout] r)))
+>                                  (decodeUtf8 (ProcessResult/stdout r)))
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                  ^ source.hydra
 #                                   ^^^^^^^^^^ source.hydra variable.other.hydra
 #                                             ^ source.hydra
 #                                              ^ source.hydra
 #                                               ^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                            ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                                            ^ source.hydra punctuation.definition.projection.hydra
 #                                                             ^^^^^^ source.hydra variable.other.member.hydra
-#                                                                   ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                                    ^ source.hydra
-#                                                                     ^ source.hydra variable.other.hydra
+#                                                                   ^ source.hydra
+#                                                                    ^ source.hydra variable.other.hydra
+#                                                                     ^ source.hydra
 #                                                                      ^ source.hydra
 #                                                                       ^ source.hydra
-#                                                                        ^ source.hydra
 >                              r)
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^ source.hydra variable.other.hydra
@@ -1893,21 +1886,20 @@
 #                                      ^ source.hydra
 #                                       ^ source.hydra variable.other.hydra
 #                                        ^ source.hydra
->                                  (decodeUtf8 (ProcessResult[stdout] r)))
+>                                  (decodeUtf8 (ProcessResult/stdout r)))
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                  ^ source.hydra
 #                                   ^^^^^^^^^^ source.hydra variable.other.hydra
 #                                             ^ source.hydra
 #                                              ^ source.hydra
 #                                               ^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                            ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                                            ^ source.hydra punctuation.definition.projection.hydra
 #                                                             ^^^^^^ source.hydra variable.other.member.hydra
-#                                                                   ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                                    ^ source.hydra
-#                                                                     ^ source.hydra variable.other.hydra
+#                                                                   ^ source.hydra
+#                                                                    ^ source.hydra variable.other.hydra
+#                                                                     ^ source.hydra
 #                                                                      ^ source.hydra
 #                                                                       ^ source.hydra
-#                                                                        ^ source.hydra
 >                              r)
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^ source.hydra variable.other.hydra
@@ -1942,7 +1934,7 @@
 #                                          ^ source.hydra
 #                                           ^ source.hydra
 #                                            ^^ source.hydra
->                              workingDirectory = given(FilePath{"/"}),
+>                              workingDirectory = given FilePath{"/"},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                              ^ source.hydra
@@ -1956,8 +1948,7 @@
 #                                                                 ^ source.hydra string.quoted.double.hydra
 #                                                                  ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                    ^ source.hydra
-#                                                                     ^^ source.hydra
+#                                                                    ^^ source.hydra
 >                              environment = none}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -2114,21 +2105,20 @@
 #                                      ^ source.hydra
 #                                       ^ source.hydra variable.other.hydra
 #                                        ^ source.hydra
->                                  (decodeUtf8 (ProcessResult[stdout] r)))
+>                                  (decodeUtf8 (ProcessResult/stdout r)))
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                  ^ source.hydra
 #                                   ^^^^^^^^^^ source.hydra variable.other.hydra
 #                                             ^ source.hydra
 #                                              ^ source.hydra
 #                                               ^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                            ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                                            ^ source.hydra punctuation.definition.projection.hydra
 #                                                             ^^^^^^ source.hydra variable.other.member.hydra
-#                                                                   ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                                    ^ source.hydra
-#                                                                     ^ source.hydra variable.other.hydra
+#                                                                   ^ source.hydra
+#                                                                    ^ source.hydra variable.other.hydra
+#                                                                     ^ source.hydra
 #                                                                      ^ source.hydra
 #                                                                       ^ source.hydra
-#                                                                        ^ source.hydra
 >                              r)
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^ source.hydra variable.other.hydra
@@ -2171,7 +2161,7 @@
 #                                                ^ source.hydra
 #                                                 ^^^^ source.hydra keyword.control.hydra
 #                                                     ^^ source.hydra
->                              environment = given({
+>                              environment = given map{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                         ^ source.hydra
@@ -2179,8 +2169,9 @@
 #                                           ^ source.hydra
 #                                            ^^^^^ source.hydra keyword.control.hydra
 #                                                 ^ source.hydra
-#                                                  ^ source.hydra
->                                  EnvironmentVariable{"HYDRA_X"} = "hydra-value"})}),
+#                                                  ^^^ source.hydra entity.name.type.nominal.hydra
+#                                                     ^ source.hydra punctuation.definition.fields.begin.hydra
+>                                  EnvironmentVariable{"HYDRA_X"} = "hydra-value"}}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                  ^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                     ^ source.hydra punctuation.definition.fields.begin.hydra
@@ -2194,11 +2185,10 @@
 #                                                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
 #                                                                    ^^^^^^^^^^^ source.hydra string.quoted.double.hydra
 #                                                                               ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                                                ^ source.hydra
-#                                                                                 ^ source.hydra
-#                                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                   ^ source.hydra
-#                                                                                    ^^ source.hydra
+#                                                                                ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                  ^ source.hydra
+#                                                                                   ^^ source.hydra
 >                    expected = λ_. "HYDRA_X=hydra-value\n"}},
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -2986,25 +2976,24 @@
 #                             ^ source.hydra punctuation.separator.binder.hydra
 #                              ^ source.hydra
 #                               ^^^^^^^^^^^^ source.hydra variable.other.hydra
->                              (gt (Timespec[seconds] t) 0:int64))
+>                              (gt (Timespec/seconds t) 0:int64))
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^ source.hydra
 #                               ^^ source.hydra variable.other.hydra
 #                                 ^ source.hydra
 #                                  ^ source.hydra
 #                                   ^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                           ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                           ^ source.hydra punctuation.definition.projection.hydra
 #                                            ^^^^^^^ source.hydra variable.other.member.hydra
-#                                                   ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                    ^ source.hydra
-#                                                     ^ source.hydra variable.other.hydra
+#                                                   ^ source.hydra
+#                                                    ^ source.hydra variable.other.hydra
+#                                                     ^ source.hydra
 #                                                      ^ source.hydra
-#                                                       ^ source.hydra
-#                                                        ^ source.hydra constant.numeric.integer.hydra
-#                                                         ^ source.hydra punctuation.separator.type.hydra
-#                                                          ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                       ^ source.hydra constant.numeric.integer.hydra
+#                                                        ^ source.hydra punctuation.separator.type.hydra
+#                                                         ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                              ^ source.hydra
 #                                                               ^ source.hydra
-#                                                                ^ source.hydra
 >                          getTime,
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^^^^ source.hydra variable.other.hydra
@@ -3151,38 +3140,36 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^ source.hydra
 #                               ^^^ source.hydra variable.other.hydra
->                                (gte (Timespec[nanoseconds] t) 0:uint32)
+>                                (gte (Timespec/nanoseconds t) 0:uint32)
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                ^ source.hydra
 #                                 ^^^ source.hydra variable.other.hydra
 #                                    ^ source.hydra
 #                                     ^ source.hydra
 #                                      ^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                              ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                              ^ source.hydra punctuation.definition.projection.hydra
 #                                               ^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                          ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                           ^ source.hydra
-#                                                            ^ source.hydra variable.other.hydra
+#                                                          ^ source.hydra
+#                                                           ^ source.hydra variable.other.hydra
+#                                                            ^ source.hydra
 #                                                             ^ source.hydra
-#                                                              ^ source.hydra
-#                                                               ^ source.hydra constant.numeric.integer.hydra
-#                                                                ^ source.hydra punctuation.separator.type.hydra
-#                                                                 ^^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                                       ^ source.hydra
+#                                                              ^ source.hydra constant.numeric.integer.hydra
+#                                                               ^ source.hydra punctuation.separator.type.hydra
+#                                                                ^^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                                      ^ source.hydra
 >                                (lt
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                ^ source.hydra
 #                                 ^^ source.hydra variable.other.hydra
->                                  (Timespec[nanoseconds] t)
+>                                  (Timespec/nanoseconds t)
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                  ^ source.hydra
 #                                   ^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                           ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                           ^ source.hydra punctuation.definition.projection.hydra
 #                                            ^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                       ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                        ^ source.hydra
-#                                                         ^ source.hydra variable.other.hydra
-#                                                          ^ source.hydra
+#                                                       ^ source.hydra
+#                                                        ^ source.hydra variable.other.hydra
+#                                                         ^ source.hydra
 >                                  1000000000:uint32)))
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                  ^^^^^^^^^^ source.hydra constant.numeric.integer.hydra
@@ -3412,27 +3399,25 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                        ^ source.hydra
 #                                         ^^ source.hydra variable.other.hydra
->                                          (Timespec[seconds] t2)
+>                                          (Timespec/seconds t2)
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                          ^ source.hydra
 #                                           ^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                   ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                                   ^ source.hydra punctuation.definition.projection.hydra
 #                                                    ^^^^^^^ source.hydra variable.other.member.hydra
-#                                                           ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                            ^ source.hydra
-#                                                             ^^ source.hydra variable.other.hydra
-#                                                               ^ source.hydra
->                                          (Timespec[seconds] t1))
+#                                                           ^ source.hydra
+#                                                            ^^ source.hydra variable.other.hydra
+#                                                              ^ source.hydra
+>                                          (Timespec/seconds t1))
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                          ^ source.hydra
 #                                           ^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                   ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                                   ^ source.hydra punctuation.definition.projection.hydra
 #                                                    ^^^^^^^ source.hydra variable.other.member.hydra
-#                                                           ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                            ^ source.hydra
-#                                                             ^^ source.hydra variable.other.hydra
+#                                                           ^ source.hydra
+#                                                            ^^ source.hydra variable.other.hydra
+#                                                              ^ source.hydra
 #                                                               ^ source.hydra
-#                                                                ^ source.hydra
 >                                        (and
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                        ^ source.hydra
@@ -3441,55 +3426,51 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                          ^ source.hydra
 #                                           ^^^^^ source.hydra variable.other.hydra
->                                            (Timespec[seconds] t2)
+>                                            (Timespec/seconds t2)
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                            ^ source.hydra
 #                                             ^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                     ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                                     ^ source.hydra punctuation.definition.projection.hydra
 #                                                      ^^^^^^^ source.hydra variable.other.member.hydra
-#                                                             ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                              ^ source.hydra
-#                                                               ^^ source.hydra variable.other.hydra
-#                                                                 ^ source.hydra
->                                            (Timespec[seconds] t1))
+#                                                             ^ source.hydra
+#                                                              ^^ source.hydra variable.other.hydra
+#                                                                ^ source.hydra
+>                                            (Timespec/seconds t1))
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                            ^ source.hydra
 #                                             ^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                     ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                                     ^ source.hydra punctuation.definition.projection.hydra
 #                                                      ^^^^^^^ source.hydra variable.other.member.hydra
-#                                                             ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                              ^ source.hydra
-#                                                               ^^ source.hydra variable.other.hydra
+#                                                             ^ source.hydra
+#                                                              ^^ source.hydra variable.other.hydra
+#                                                                ^ source.hydra
 #                                                                 ^ source.hydra
-#                                                                  ^ source.hydra
 >                                          (gt
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                          ^ source.hydra
 #                                           ^^ source.hydra variable.other.hydra
->                                            (Timespec[nanoseconds] t2)
+>                                            (Timespec/nanoseconds t2)
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                            ^ source.hydra
 #                                             ^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                     ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                                     ^ source.hydra punctuation.definition.projection.hydra
 #                                                      ^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                                 ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                                  ^ source.hydra
-#                                                                   ^^ source.hydra variable.other.hydra
-#                                                                     ^ source.hydra
->                                            (Timespec[nanoseconds] t1)))))
+#                                                                 ^ source.hydra
+#                                                                  ^^ source.hydra variable.other.hydra
+#                                                                    ^ source.hydra
+>                                            (Timespec/nanoseconds t1)))))
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                            ^ source.hydra
 #                                             ^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                     ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                                     ^ source.hydra punctuation.definition.projection.hydra
 #                                                      ^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                                 ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                                  ^ source.hydra
-#                                                                   ^^ source.hydra variable.other.hydra
+#                                                                 ^ source.hydra
+#                                                                  ^^ source.hydra variable.other.hydra
+#                                                                    ^ source.hydra
 #                                                                     ^ source.hydra
 #                                                                      ^ source.hydra
 #                                                                       ^ source.hydra
 #                                                                        ^ source.hydra
-#                                                                         ^ source.hydra
 >                                  getTime)),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                  ^^^^^^^ source.hydra variable.other.hydra
@@ -3668,7 +3649,7 @@
 #                             ^ source.hydra punctuation.separator.binder.hydra
 #                              ^ source.hydra
 #                               ^^^^^^^^^^^^ source.hydra variable.other.hydra
->                              (not (strings.isEmpty (FilePath[] p))))
+>                              (not (strings.isEmpty (FilePath/ p))))
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^ source.hydra
 #                               ^^^ source.hydra variable.other.hydra
@@ -3678,14 +3659,13 @@
 #                                                   ^ source.hydra
 #                                                    ^ source.hydra
 #                                                     ^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                             ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                              ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                               ^ source.hydra
-#                                                                ^ source.hydra variable.other.hydra
+#                                                             ^ source.hydra punctuation.definition.projection.hydra
+#                                                              ^ source.hydra
+#                                                               ^ source.hydra variable.other.hydra
+#                                                                ^ source.hydra
 #                                                                 ^ source.hydra
 #                                                                  ^ source.hydra
 #                                                                   ^ source.hydra
-#                                                                    ^ source.hydra
 >                          r)
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^ source.hydra variable.other.hydra

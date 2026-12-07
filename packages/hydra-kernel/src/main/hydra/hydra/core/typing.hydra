@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Types supporting type inference and type reconstruction.
 module hydra.core.typing
 
@@ -5,25 +6,25 @@ import hydra.core.model
 import hydra.core.paths
 
 ## A structured representation of a function term's components, replacing ad-hoc tuples. This captures all the information extracted from peeling lambdas, type lambdas, lets, and type applications from a term.
-type FunctionStructure = forall env. record{
+type FunctionStructure env = record{
 
   ## Type parameters (from type lambdas)
-  typeParams: list<Name>,
+  typeParams: list Name,
 
   ## Value parameters (from lambdas)
-  params: list<Name>,
+  params: list Name,
 
   ## Let bindings accumulated from the term
-  bindings: list<Binding>,
+  bindings: list Binding,
 
   ## The body term after removing all lambdas, lets, etc.
   body: Term,
 
   ## Domain types of the value parameters
-  domains: list<Type>,
+  domains: list Type,
 
   ## The return type of the function (if type inference succeeded)
-  codomain: optional<Type>,
+  codomain: optional Type,
 
   ## Updated environment after processing all bindings
   environment: env}
@@ -35,7 +36,7 @@ type InferenceContext = record{
   freshTypeVariableCount: int32,
 
   ## The current subterm-path trace, accumulated backwards (head = most-recently-pushed step, corresponding to the deepest point in the descent). At the moment an inference error is constructed, the list is reversed and wrapped into a SubtermPath (root-to-leaf order) and stamped onto the error.
-  trace: list<SubtermStep>}
+  trace: list SubtermStep}
 
 ## The result of applying inference rules to a term.
 type InferenceResult = record{
@@ -50,7 +51,7 @@ type InferenceResult = record{
   subst: TypeSubst,
 
   ## Class constraints discovered during inference (e.g., Ord constraints from Map.lookup)
-  classConstraints: map<Name, TypeVariableConstraints>,
+  classConstraints: map Name TypeVariableConstraints,
 
   ## The updated InferenceContext after inference (carries fresh-variable counter and trace)
   context: InferenceContext}
@@ -59,10 +60,10 @@ type InferenceResult = record{
 type Parameter = record{
 
   ## The name of the parameter, if any. Primitive parameters are always named; a term signature may leave a parameter unnamed, in which case the term's own lambda binder names it
-  name: optional<Name>,
+  name: optional Name,
 
   ## An optional human-readable description of the parameter
-  description: optional<string>,
+  description: optional string,
 
   ## The type of the parameter
   type: Type,
@@ -71,19 +72,19 @@ type Parameter = record{
   isLazy: boolean,
 
   ## Any annotations on the parameter other than its description, which has its own field. Absent when there are none, so that signatures without annotations are encoded as before
-  annotations: optional<map<Name, Term>>}
+  annotations: optional (map Name Term)}
 
 ## The result of a term, consisting of a type, an optional human-readable description, and any further annotations.
 type Result = record{
 
   ## An optional human-readable description of the result
-  description: optional<string>,
+  description: optional string,
 
   ## The type of the result
   type: Type,
 
   ## Any annotations on the result other than its description, which has its own field. Absent when there are none, so that signatures without annotations are encoded as before
-  annotations: optional<map<Name, Term>>}
+  annotations: optional (map Name Term)}
 
 ## An assertion that two terms can be unified into a single term
 type TermConstraint = record{
@@ -101,16 +102,16 @@ type TermConstraint = record{
 type TermSignature = record{
 
   ## The type parameters of the term, in order
-  typeParameters: list<TypeParameter>,
+  typeParameters: list TypeParameter,
 
   ## The value parameters of the term, in order
-  parameters: list<Parameter>,
+  parameters: list Parameter,
 
   ## The result of the term
   result: Result}
 
 ## A substitution of term variables for terms
-type TermSubst = wrap(map<Name, Term>)
+type TermSubst = wrap (map Name Term)
 
 ## A type class identifier together with a human-readable description. Type classes are referenced as bare names (e.g. the local name "equality") in TypeVariableConstraints.classes; the canonical definitions live as term bindings under hydra.core.classes.
 type TypeClass = record{
@@ -137,7 +138,7 @@ type TypeParameter = record{
   name: Name,
 
   ## Any type class constraints on the type parameter
-  constraints: list<TypeClassConstraint>}
+  constraints: list TypeClassConstraint}
 
 ## A substitution of type variables for types
-type TypeSubst = wrap(map<Name, Type>)
+type TypeSubst = wrap (map Name Type)

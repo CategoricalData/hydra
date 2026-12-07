@@ -1,3 +1,5 @@
+># hydra-syntax: 2
+#^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
 >## Typed references to derived encode/decode/show functions, and structural coder builders
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
@@ -62,7 +64,7 @@
 >## Look up the decoder function for a type given its TypedName token
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term decodeRef = λtn. Term{variable = derivedBindingName ["decode"] true (TypedName[] tn)}
+>term decodeRef = λtn. Term{variable = derivedBindingName ["decode"] true (TypedName/ tn)}
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^ source.hydra entity.name.function.hydra
@@ -91,12 +93,11 @@
 #                                                                        ^ source.hydra
 #                                                                         ^ source.hydra
 #                                                                          ^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                                                   ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                                                    ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                                                     ^ source.hydra
-#                                                                                      ^^ source.hydra variable.other.hydra
-#                                                                                        ^ source.hydra
-#                                                                                         ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                   ^ source.hydra punctuation.definition.projection.hydra
+#                                                                                    ^ source.hydra
+#                                                                                     ^^ source.hydra variable.other.hydra
+#                                                                                       ^ source.hydra
+#                                                                                        ^ source.hydra punctuation.definition.fields.end.hydra
 >
 >## Build an encoder for a list, given an encoder for its element type
 #^^ source.hydra comment.block.documentation.hydra
@@ -231,7 +232,7 @@
 >## Look up the encoder function for a type given its TypedName token
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term encodeRef = λtn. Term{variable = derivedBindingName ["encode"] true (TypedName[] tn)}
+>term encodeRef = λtn. Term{variable = derivedBindingName ["encode"] true (TypedName/ tn)}
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^ source.hydra entity.name.function.hydra
@@ -260,12 +261,11 @@
 #                                                                        ^ source.hydra
 #                                                                         ^ source.hydra
 #                                                                          ^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                                                   ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                                                    ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                                                     ^ source.hydra
-#                                                                                      ^^ source.hydra variable.other.hydra
-#                                                                                        ^ source.hydra
-#                                                                                         ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                   ^ source.hydra punctuation.definition.projection.hydra
+#                                                                                    ^ source.hydra
+#                                                                                     ^^ source.hydra variable.other.hydra
+#                                                                                       ^ source.hydra
+#                                                                                        ^ source.hydra punctuation.definition.fields.end.hydra
 >
 >## Build an encoder for a set, given an encoder for its element type
 #^^ source.hydra comment.block.documentation.hydra
@@ -300,7 +300,7 @@
 >## Look up the string-shower function for a type given its TypedName token
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term showRef = λtn. Term{variable = derivedBindingName ["show"] true (TypedName[] tn)}
+>term showRef = λtn. Term{variable = derivedBindingName ["show"] true (TypedName/ tn)}
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^ source.hydra entity.name.function.hydra
@@ -329,9 +329,8 @@
 #                                                                    ^ source.hydra
 #                                                                     ^ source.hydra
 #                                                                      ^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                                               ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                                                ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                                                 ^ source.hydra
-#                                                                                  ^^ source.hydra variable.other.hydra
-#                                                                                    ^ source.hydra
-#                                                                                     ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                               ^ source.hydra punctuation.definition.projection.hydra
+#                                                                                ^ source.hydra
+#                                                                                 ^^ source.hydra variable.other.hydra
+#                                                                                   ^ source.hydra
+#                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra

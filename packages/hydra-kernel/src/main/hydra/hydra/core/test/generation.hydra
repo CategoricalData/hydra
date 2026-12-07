@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Test cases for code generation operations such as inferModules and inferModulesGiven
 module hydra.core.test.generation
 
@@ -40,13 +41,13 @@ term allTests =
                             Definition{
                               term = TermDefinition{
                                 name = Name{"hydra.testInput.doc.identity"},
-                                metadata = given(EntityMetadata{
-                                    description = given("The identity function"),
+                                metadata = given EntityMetadata{
+                                    description = given "The identity function",
                                     comments = [],
                                     seeAlso = [],
                                     lifecycle = none,
-                                    provisions = []}),
-                                signature = given(typeSchemeToTermSignature
+                                    provisions = []},
+                                signature = given (typeSchemeToTermSignature
                                     TypeScheme{
                                       variables = [Name{"a"}],
                                       body = Type{
@@ -55,7 +56,7 @@ term allTests =
                                             variable = Name{"a"}},
                                           codomain = Type{
                                             variable = Name{"a"}}}},
-                                      constraints = {=}}),
+                                      constraints = map{}}),
                                 body = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
@@ -79,13 +80,13 @@ term allTests =
                             Definition{
                               term = TermDefinition{
                                 name = Name{"hydra.testInput.doc.identity"},
-                                metadata = given(EntityMetadata{
-                                    description = given("The identity function"),
+                                metadata = given EntityMetadata{
+                                    description = given "The identity function",
                                     comments = [],
                                     seeAlso = [],
                                     lifecycle = none,
-                                    provisions = []}),
-                                signature = given(typeSchemeToTermSignature
+                                    provisions = []},
+                                signature = given (typeSchemeToTermSignature
                                     TypeScheme{
                                       variables = [Name{"a"}],
                                       body = Type{
@@ -94,7 +95,7 @@ term allTests =
                                             variable = Name{"a"}},
                                           codomain = Type{
                                             variable = Name{"a"}}}},
-                                      constraints = {=}}),
+                                      constraints = map{}}),
                                 body = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
@@ -104,7 +105,7 @@ term allTests =
                               term = TermDefinition{
                                 name = Name{"hydra.testInput.doc.identity2"},
                                 metadata = none,
-                                signature = given(typeSchemeToTermSignature
+                                signature = given (typeSchemeToTermSignature
                                     TypeScheme{
                                       variables = [Name{"a"}],
                                       body = Type{
@@ -113,7 +114,7 @@ term allTests =
                                             variable = Name{"a"}},
                                           codomain = Type{
                                             variable = Name{"a"}}}},
-                                      constraints = {=}}),
+                                      constraints = map{}}),
                                 body = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
@@ -137,8 +138,8 @@ term allTests =
                             Definition{
                               primitive = PrimitiveDefinition{
                                 name = Name{"hydra.testInput.prim.example"},
-                                metadata = given(EntityMetadata{
-                                    description = given("A trivial constant primitive"),
+                                metadata = given EntityMetadata{
+                                    description = given "A trivial constant primitive",
                                     comments = [],
                                     seeAlso = [],
                                     lifecycle = none,
@@ -146,7 +147,7 @@ term allTests =
                                       Provision{
                                         name = Name{"hydra.testInput.prim.example.constantValue"},
                                         kind = ProvisionKind{requirement},
-                                        statement = "This primitive always returns the same string value."}]}),
+                                        statement = "This primitive always returns the same string value."}]},
                                 signature = typeSchemeToTermSignature
                                     TypeScheme{
                                       variables = [],
@@ -173,12 +174,12 @@ term allTests =
                             Definition{
                               type = TypeDefinition{
                                 name = Name{"hydra.testInput.typ.Example"},
-                                metadata = given(EntityMetadata{
-                                    description = given("A type alias for string"),
+                                metadata = given EntityMetadata{
+                                    description = given "A type alias for string",
                                     comments = [],
                                     seeAlso = [],
                                     lifecycle = none,
-                                    provisions = []}),
+                                    provisions = []},
                                 body = TypeScheme{
                                   variables = [],
                                   body = Type{literal = LiteralType{`string`}},
@@ -202,7 +203,7 @@ term allTests =
                               term = TermDefinition{
                                 name = Name{"hydra.testInput.undoc.identity"},
                                 metadata = none,
-                                signature = given(typeSchemeToTermSignature
+                                signature = given (typeSchemeToTermSignature
                                     TypeScheme{
                                       variables = [Name{"a"}],
                                       body = Type{
@@ -211,7 +212,7 @@ term allTests =
                                             variable = Name{"a"}},
                                           codomain = Type{
                                             variable = Name{"a"}}}},
-                                      constraints = {=}}),
+                                      constraints = map{}}),
                                 body = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
@@ -240,18 +241,18 @@ term allTests =
                                       type td = "",
                                       term td = strings.concat
                                           [
-                                            Name[] (TermDefinition[name] td),
+                                            Name/ (TermDefinition/name td),
                                             " :: ",
                                             optionals.match
-                                              (optionals.map termSignatureToTypeScheme (TermDefinition[signature] td))
+                                              (optionals.map termSignatureToTypeScheme (TermDefinition/signature td))
                                               "<no scheme>"
                                               (λts. typeScheme ts),
                                             " = ",
-                                            `term` (TermDefinition[body] td),
+                                            `term` (TermDefinition/body td),
                                             "\n"],
                                       primitive pd = strings.concat
-                                          [Name[] (PrimitiveDefinition[name] pd), " :: <primitive>\n"]})
-                                  (Module[definitions] m)))
+                                          [Name/ (PrimitiveDefinition/name pd), " :: <primitive>\n"]})
+                                  (Module/definitions m)))
                             ms))
                       (inferModulesGiven
                         testContext
@@ -266,7 +267,7 @@ term allTests =
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.a.idA"},
                                   metadata = none,
-                                  signature = given(typeSchemeToTermSignature
+                                  signature = given (typeSchemeToTermSignature
                                       TypeScheme{
                                         variables = [Name{"a"}],
                                         body = Type{
@@ -275,7 +276,7 @@ term allTests =
                                               variable = Name{"a"}},
                                             codomain = Type{
                                               variable = Name{"a"}}}},
-                                        constraints = {=}}),
+                                        constraints = map{}}),
                                   body = Term{
                                     lambda = Lambda{
                                       parameter = Name{"x"},
@@ -328,18 +329,18 @@ term allTests =
                                       type td = "",
                                       term td = strings.concat
                                           [
-                                            Name[] (TermDefinition[name] td),
+                                            Name/ (TermDefinition/name td),
                                             " :: ",
                                             optionals.match
-                                              (optionals.map termSignatureToTypeScheme (TermDefinition[signature] td))
+                                              (optionals.map termSignatureToTypeScheme (TermDefinition/signature td))
                                               "<no scheme>"
                                               (λts. typeScheme ts),
                                             " = ",
-                                            `term` (TermDefinition[body] td),
+                                            `term` (TermDefinition/body td),
                                             "\n"],
                                       primitive pd = strings.concat
-                                          [Name[] (PrimitiveDefinition[name] pd), " :: <primitive>\n"]})
-                                  (Module[definitions] m)))
+                                          [Name/ (PrimitiveDefinition/name pd), " :: <primitive>\n"]})
+                                  (Module/definitions m)))
                             ms))
                       (inferModules
                         testContext
@@ -354,7 +355,7 @@ term allTests =
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.a.idA"},
                                   metadata = none,
-                                  signature = given(typeSchemeToTermSignature
+                                  signature = given (typeSchemeToTermSignature
                                       TypeScheme{
                                         variables = [Name{"a"}],
                                         body = Type{
@@ -363,7 +364,7 @@ term allTests =
                                               variable = Name{"a"}},
                                             codomain = Type{
                                               variable = Name{"a"}}}},
-                                        constraints = {=}}),
+                                        constraints = map{}}),
                                   body = Term{
                                     lambda = Lambda{
                                       parameter = Name{"x"},
@@ -423,18 +424,18 @@ term allTests =
                                       type td = "",
                                       term td = strings.concat
                                           [
-                                            Name[] (TermDefinition[name] td),
+                                            Name/ (TermDefinition/name td),
                                             " :: ",
                                             optionals.match
-                                              (optionals.map termSignatureToTypeScheme (TermDefinition[signature] td))
+                                              (optionals.map termSignatureToTypeScheme (TermDefinition/signature td))
                                               "<no scheme>"
                                               (λts. typeScheme ts),
                                             " = ",
-                                            `term` (TermDefinition[body] td),
+                                            `term` (TermDefinition/body td),
                                             "\n"],
                                       primitive pd = strings.concat
-                                          [Name[] (PrimitiveDefinition[name] pd), " :: <primitive>\n"]})
-                                  (Module[definitions] m)))
+                                          [Name/ (PrimitiveDefinition/name pd), " :: <primitive>\n"]})
+                                  (Module/definitions m)))
                             ms))
                       (inferModulesGiven
                         testContext
@@ -449,7 +450,7 @@ term allTests =
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.a.idA"},
                                   metadata = none,
-                                  signature = given(typeSchemeToTermSignature
+                                  signature = given (typeSchemeToTermSignature
                                       TypeScheme{
                                         variables = [Name{"a"}],
                                         body = Type{
@@ -458,7 +459,7 @@ term allTests =
                                               variable = Name{"a"}},
                                             codomain = Type{
                                               variable = Name{"a"}}}},
-                                        constraints = {=}}),
+                                        constraints = map{}}),
                                   body = Term{
                                     lambda = Lambda{
                                       parameter = Name{"x"},
@@ -492,7 +493,7 @@ term allTests =
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.a.idA"},
                                   metadata = none,
-                                  signature = given(typeSchemeToTermSignature
+                                  signature = given (typeSchemeToTermSignature
                                       TypeScheme{
                                         variables = [Name{"a"}],
                                         body = Type{
@@ -501,7 +502,7 @@ term allTests =
                                               variable = Name{"a"}},
                                             codomain = Type{
                                               variable = Name{"a"}}}},
-                                        constraints = {=}}),
+                                        constraints = map{}}),
                                   body = Term{
                                     lambda = Lambda{
                                       parameter = Name{"x"},
@@ -535,18 +536,18 @@ term allTests =
                                       type td = "",
                                       term td = strings.concat
                                           [
-                                            Name[] (TermDefinition[name] td),
+                                            Name/ (TermDefinition/name td),
                                             " :: ",
                                             optionals.match
-                                              (optionals.map termSignatureToTypeScheme (TermDefinition[signature] td))
+                                              (optionals.map termSignatureToTypeScheme (TermDefinition/signature td))
                                               "<no scheme>"
                                               (λts. typeScheme ts),
                                             " = ",
-                                            `term` (TermDefinition[body] td),
+                                            `term` (TermDefinition/body td),
                                             "\n"],
                                       primitive pd = strings.concat
-                                          [Name[] (PrimitiveDefinition[name] pd), " :: <primitive>\n"]})
-                                  (Module[definitions] m)))
+                                          [Name/ (PrimitiveDefinition/name pd), " :: <primitive>\n"]})
+                                  (Module/definitions m)))
                             ms))
                       (inferModules
                         testContext
@@ -561,7 +562,7 @@ term allTests =
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.a.idA"},
                                   metadata = none,
-                                  signature = given(typeSchemeToTermSignature
+                                  signature = given (typeSchemeToTermSignature
                                       TypeScheme{
                                         variables = [Name{"a"}],
                                         body = Type{
@@ -570,7 +571,7 @@ term allTests =
                                               variable = Name{"a"}},
                                             codomain = Type{
                                               variable = Name{"a"}}}},
-                                        constraints = {=}}),
+                                        constraints = map{}}),
                                   body = Term{
                                     lambda = Lambda{
                                       parameter = Name{"x"},
@@ -604,7 +605,7 @@ term allTests =
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.a.idA"},
                                   metadata = none,
-                                  signature = given(typeSchemeToTermSignature
+                                  signature = given (typeSchemeToTermSignature
                                       TypeScheme{
                                         variables = [Name{"a"}],
                                         body = Type{
@@ -613,7 +614,7 @@ term allTests =
                                               variable = Name{"a"}},
                                             codomain = Type{
                                               variable = Name{"a"}}}},
-                                        constraints = {=}}),
+                                        constraints = map{}}),
                                   body = Term{
                                     lambda = Lambda{
                                       parameter = Name{"x"},
@@ -654,18 +655,18 @@ term allTests =
                                       type td = "",
                                       term td = strings.concat
                                           [
-                                            Name[] (TermDefinition[name] td),
+                                            Name/ (TermDefinition/name td),
                                             " :: ",
                                             optionals.match
-                                              (optionals.map termSignatureToTypeScheme (TermDefinition[signature] td))
+                                              (optionals.map termSignatureToTypeScheme (TermDefinition/signature td))
                                               "<no scheme>"
                                               (λts. typeScheme ts),
                                             " = ",
-                                            `term` (TermDefinition[body] td),
+                                            `term` (TermDefinition/body td),
                                             "\n"],
                                       primitive pd = strings.concat
-                                          [Name[] (PrimitiveDefinition[name] pd), " :: <primitive>\n"]})
-                                  (Module[definitions] m)))
+                                          [Name/ (PrimitiveDefinition/name pd), " :: <primitive>\n"]})
+                                  (Module/definitions m)))
                             ms))
                       (inferModulesGiven
                         testContext
@@ -680,7 +681,7 @@ term allTests =
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.v.funky"},
                                   metadata = none,
-                                  signature = given(typeSchemeToTermSignature
+                                  signature = given (typeSchemeToTermSignature
                                       TypeScheme{
                                         variables = [Name{"t0"}, Name{"t1"}, Name{"t2"}],
                                         body = Type{
@@ -697,7 +698,7 @@ term allTests =
                                                       variable = Name{"t2"}},
                                                     codomain = Type{
                                                       variable = Name{"t2"}}}}}}}},
-                                        constraints = {=}}),
+                                        constraints = map{}}),
                                   body = Term{
                                     lambda = Lambda{
                                       parameter = Name{"x"},
@@ -789,18 +790,18 @@ term allTests =
                                       type td = "",
                                       term td = strings.concat
                                           [
-                                            Name[] (TermDefinition[name] td),
+                                            Name/ (TermDefinition/name td),
                                             " :: ",
                                             optionals.match
-                                              (optionals.map termSignatureToTypeScheme (TermDefinition[signature] td))
+                                              (optionals.map termSignatureToTypeScheme (TermDefinition/signature td))
                                               "<no scheme>"
                                               (λts. typeScheme ts),
                                             " = ",
-                                            `term` (TermDefinition[body] td),
+                                            `term` (TermDefinition/body td),
                                             "\n"],
                                       primitive pd = strings.concat
-                                          [Name[] (PrimitiveDefinition[name] pd), " :: <primitive>\n"]})
-                                  (Module[definitions] m)))
+                                          [Name/ (PrimitiveDefinition/name pd), " :: <primitive>\n"]})
+                                  (Module/definitions m)))
                             ms))
                       (inferModulesGiven
                         testContext
@@ -816,7 +817,7 @@ term allTests =
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.a.idA"},
                                   metadata = none,
-                                  signature = given(typeSchemeToTermSignature
+                                  signature = given (typeSchemeToTermSignature
                                       TypeScheme{
                                         variables = [Name{"a"}],
                                         body = Type{
@@ -825,7 +826,7 @@ term allTests =
                                               variable = Name{"a"}},
                                             codomain = Type{
                                               variable = Name{"a"}}}},
-                                        constraints = {=}}),
+                                        constraints = map{}}),
                                   body = Term{
                                     lambda = Lambda{
                                       parameter = Name{"x"},
@@ -859,18 +860,18 @@ term allTests =
                                       type td = "",
                                       term td = strings.concat
                                           [
-                                            Name[] (TermDefinition[name] td),
+                                            Name/ (TermDefinition/name td),
                                             " :: ",
                                             optionals.match
-                                              (optionals.map termSignatureToTypeScheme (TermDefinition[signature] td))
+                                              (optionals.map termSignatureToTypeScheme (TermDefinition/signature td))
                                               "<no scheme>"
                                               (λts. typeScheme ts),
                                             " = ",
-                                            `term` (TermDefinition[body] td),
+                                            `term` (TermDefinition/body td),
                                             "\n"],
                                       primitive pd = strings.concat
-                                          [Name[] (PrimitiveDefinition[name] pd), " :: <primitive>\n"]})
-                                  (Module[definitions] m)))
+                                          [Name/ (PrimitiveDefinition/name pd), " :: <primitive>\n"]})
+                                  (Module/definitions m)))
                             ms))
                       (inferModulesGiven
                         testContext
@@ -885,7 +886,7 @@ term allTests =
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.a.idA"},
                                   metadata = none,
-                                  signature = given(typeSchemeToTermSignature
+                                  signature = given (typeSchemeToTermSignature
                                       TypeScheme{
                                         variables = [Name{"a"}],
                                         body = Type{
@@ -894,7 +895,7 @@ term allTests =
                                               variable = Name{"a"}},
                                             codomain = Type{
                                               variable = Name{"a"}}}},
-                                        constraints = {=}}),
+                                        constraints = map{}}),
                                   body = Term{
                                     lambda = Lambda{
                                       parameter = Name{"x"},
@@ -928,7 +929,7 @@ term allTests =
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.a.idA"},
                                   metadata = none,
-                                  signature = given(typeSchemeToTermSignature
+                                  signature = given (typeSchemeToTermSignature
                                       TypeScheme{
                                         variables = [Name{"a"}],
                                         body = Type{
@@ -937,7 +938,7 @@ term allTests =
                                               variable = Name{"a"}},
                                             codomain = Type{
                                               variable = Name{"a"}}}},
-                                        constraints = {=}}),
+                                        constraints = map{}}),
                                   body = Term{
                                     lambda = Lambda{
                                       parameter = Name{"x"},
@@ -978,18 +979,18 @@ term allTests =
                                       type td = "",
                                       term td = strings.concat
                                           [
-                                            Name[] (TermDefinition[name] td),
+                                            Name/ (TermDefinition/name td),
                                             " :: ",
                                             optionals.match
-                                              (optionals.map termSignatureToTypeScheme (TermDefinition[signature] td))
+                                              (optionals.map termSignatureToTypeScheme (TermDefinition/signature td))
                                               "<no scheme>"
                                               (λts. typeScheme ts),
                                             " = ",
-                                            `term` (TermDefinition[body] td),
+                                            `term` (TermDefinition/body td),
                                             "\n"],
                                       primitive pd = strings.concat
-                                          [Name[] (PrimitiveDefinition[name] pd), " :: <primitive>\n"]})
-                                  (Module[definitions] m)))
+                                          [Name/ (PrimitiveDefinition/name pd), " :: <primitive>\n"]})
+                                  (Module/definitions m)))
                             ms))
                       (inferModules
                         testContext
@@ -1005,7 +1006,7 @@ term allTests =
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.a.idA"},
                                   metadata = none,
-                                  signature = given(typeSchemeToTermSignature
+                                  signature = given (typeSchemeToTermSignature
                                       TypeScheme{
                                         variables = [Name{"a"}],
                                         body = Type{
@@ -1014,7 +1015,7 @@ term allTests =
                                               variable = Name{"a"}},
                                             codomain = Type{
                                               variable = Name{"a"}}}},
-                                        constraints = {=}}),
+                                        constraints = map{}}),
                                   body = Term{
                                     lambda = Lambda{
                                       parameter = Name{"x"},
@@ -1048,18 +1049,18 @@ term allTests =
                                       type td = "",
                                       term td = strings.concat
                                           [
-                                            Name[] (TermDefinition[name] td),
+                                            Name/ (TermDefinition/name td),
                                             " :: ",
                                             optionals.match
-                                              (optionals.map termSignatureToTypeScheme (TermDefinition[signature] td))
+                                              (optionals.map termSignatureToTypeScheme (TermDefinition/signature td))
                                               "<no scheme>"
                                               (λts. typeScheme ts),
                                             " = ",
-                                            `term` (TermDefinition[body] td),
+                                            `term` (TermDefinition/body td),
                                             "\n"],
                                       primitive pd = strings.concat
-                                          [Name[] (PrimitiveDefinition[name] pd), " :: <primitive>\n"]})
-                                  (Module[definitions] m)))
+                                          [Name/ (PrimitiveDefinition/name pd), " :: <primitive>\n"]})
+                                  (Module/definitions m)))
                             ms))
                       (inferModules
                         testContext
@@ -1074,7 +1075,7 @@ term allTests =
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.a.idA"},
                                   metadata = none,
-                                  signature = given(typeSchemeToTermSignature
+                                  signature = given (typeSchemeToTermSignature
                                       TypeScheme{
                                         variables = [Name{"a"}],
                                         body = Type{
@@ -1083,7 +1084,7 @@ term allTests =
                                               variable = Name{"a"}},
                                             codomain = Type{
                                               variable = Name{"a"}}}},
-                                        constraints = {=}}),
+                                        constraints = map{}}),
                                   body = Term{
                                     lambda = Lambda{
                                       parameter = Name{"x"},
@@ -1117,7 +1118,7 @@ term allTests =
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.a.idA"},
                                   metadata = none,
-                                  signature = given(typeSchemeToTermSignature
+                                  signature = given (typeSchemeToTermSignature
                                       TypeScheme{
                                         variables = [Name{"a"}],
                                         body = Type{
@@ -1126,7 +1127,7 @@ term allTests =
                                               variable = Name{"a"}},
                                             codomain = Type{
                                               variable = Name{"a"}}}},
-                                        constraints = {=}}),
+                                        constraints = map{}}),
                                   body = Term{
                                     lambda = Lambda{
                                       parameter = Name{"x"},

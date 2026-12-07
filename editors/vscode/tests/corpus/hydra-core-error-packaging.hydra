@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Error types for module and package validation
 module hydra.core.error.packaging
 

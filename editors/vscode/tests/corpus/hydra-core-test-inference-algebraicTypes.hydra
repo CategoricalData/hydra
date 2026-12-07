@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Inference tests for algebraic data types
 module hydra.core.test.inference.algebraicTypes
 
@@ -69,9 +70,9 @@ term testGroupForCollectionPrimitives =
                                   variable = Name{"t0"}},
                                 values = Type{
                                   variable = Name{"t1"}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}},
-                          Name{"t1"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}},
+                          Name{"t1"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -113,8 +114,8 @@ term testGroupForCollectionPrimitives =
                                 values = Type{
                                   list = Type{
                                     variable = Name{"t1"}}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -153,9 +154,9 @@ term testGroupForCollectionPrimitives =
                                 values = Type{
                                   set = Type{
                                     variable = Name{"t1"}}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}},
-                          Name{"t1"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}},
+                          Name{"t1"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -191,9 +192,9 @@ term testGroupForCollectionPrimitives =
                             codomain = Type{
                               set = Type{
                                 variable = Name{"t0"}}}}},
-                        constraints = {
+                        constraints = map{
                           Name{"t0"} = TypeVariableConstraints{
-                            classes = {
+                            classes = set{
                               TypeClassConstraint{simple = Name{"numeric"}},
                               TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
@@ -229,8 +230,8 @@ term testGroupForCollectionPrimitives =
                                 literal = LiteralType{
                                   integer = IntegerType{
                                     `int32`}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -280,9 +281,9 @@ term testGroupForCollectionPrimitives =
                                 values = Type{
                                   set = Type{
                                     variable = Name{"t1"}}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}},
-                          Name{"t1"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}},
+                          Name{"t1"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -312,7 +313,7 @@ term testGroupForCollectionPrimitives =
                                   application = Application{
                                     function = Term{variable = Name{"f"}},
                                     argument = Term{
-                                      map = {
+                                      map = map{
                                         Term{literal = Literal{string = "a"}} = Term{
                                           list = [
                                             Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
@@ -333,7 +334,7 @@ term testGroupForCollectionPrimitives =
                                 literal = LiteralType{
                                   integer = IntegerType{
                                     `int32`}}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -386,8 +387,8 @@ term testGroupForCollectionPrimitives =
                                   literal = LiteralType{
                                     integer = IntegerType{
                                       `int32`}}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -444,8 +445,8 @@ term testGroupForCollectionPrimitives =
                                       variable = Name{"t2"}},
                                     values = Type{
                                       variable = Name{"t1"}}}}}}}},
-                        constraints = {
-                          Name{"t2"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                        constraints = map{
+                          Name{"t2"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -481,7 +482,7 @@ term testGroupForCollectionPrimitives =
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -526,7 +527,7 @@ term testGroupForCollectionPrimitives =
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -574,7 +575,7 @@ term testGroupForCollectionPrimitives =
                                 literal = LiteralType{
                                   integer = IntegerType{
                                     `int32`}}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]}],
@@ -602,8 +603,8 @@ term testGroupForEithers =
                         testGraph
                         Term{
                           list = [
-                            Term{either = left(Term{literal = Literal{string = "error"}})},
-                            Term{either = right(Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}})}]}),
+                            Term{either = left Term{literal = Literal{string = "error"}}},
+                            Term{either = right Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}]}),
                 expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
@@ -617,7 +618,7 @@ term testGroupForEithers =
                                 literal = LiteralType{
                                   integer = IntegerType{
                                     `int32`}}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -632,9 +633,9 @@ term testGroupForEithers =
                         testContext
                         testGraph
                         Term{
-                          either = left(Term{
+                          either = left Term{
                               literal = Literal{
-                                string = "error"}})}),
+                                string = "error"}}}),
                 expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
@@ -645,7 +646,7 @@ term testGroupForEithers =
                                 `string`}},
                             right = Type{
                               variable = Name{"t0"}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -666,8 +667,8 @@ term testGroupForEithers =
                         testGraph
                         Term{
                           list = [
-                            Term{either = right(Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}})},
-                            Term{either = left(Term{literal = Literal{string = "error"}})}]}),
+                            Term{either = right Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}},
+                            Term{either = left Term{literal = Literal{string = "error"}}}]}),
                 expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
@@ -681,7 +682,7 @@ term testGroupForEithers =
                                 literal = LiteralType{
                                   integer = IntegerType{
                                     `int32`}}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -696,10 +697,10 @@ term testGroupForEithers =
                         testContext
                         testGraph
                         Term{
-                          either = right(Term{
+                          either = right Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  int32 = 42:int32}}})}),
+                                  int32 = 42:int32}}}}),
                 expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
@@ -711,7 +712,7 @@ term testGroupForEithers =
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -730,8 +731,7 @@ term testGroupForEithers =
                       (inferTypeOf
                         testContext
                         testGraph
-                        Term{
-                          either = left(Term{list = []})}),
+                        Term{either = left Term{list = []}}),
                 expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}, Name{"t1"}],
@@ -742,7 +742,7 @@ term testGroupForEithers =
                                 variable = Name{"t0"}}},
                             right = Type{
                               variable = Name{"t1"}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -757,7 +757,7 @@ term testGroupForEithers =
                         testContext
                         testGraph
                         Term{
-                          either = right(Term{list = []})}),
+                          either = right Term{list = []}}),
                 expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}, Name{"t1"}],
@@ -768,7 +768,7 @@ term testGroupForEithers =
                             right = Type{
                               list = Type{
                                 variable = Name{"t1"}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -789,9 +789,9 @@ term testGroupForEithers =
                         testGraph
                         Term{
                           list = [
-                            Term{either = left(Term{either = left(Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}})})},
-                            Term{either = left(Term{either = right(Term{literal = Literal{string = "nested"}})})},
-                            Term{either = right(Term{literal = Literal{boolean = true}})}]}),
+                            Term{either = left Term{either = left Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}},
+                            Term{either = left Term{either = right Term{literal = Literal{string = "nested"}}}},
+                            Term{either = right Term{literal = Literal{boolean = true}}}]}),
                 expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
@@ -810,7 +810,7 @@ term testGroupForEithers =
                               right = Type{
                                 literal = LiteralType{
                                   `boolean`}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -826,9 +826,9 @@ term testGroupForEithers =
                         testGraph
                         Term{
                           list = [
-                            Term{either = right(Term{either = left(Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}})})},
-                            Term{either = right(Term{either = right(Term{literal = Literal{boolean = true}})})},
-                            Term{either = left(Term{literal = Literal{string = "foo"}})}]}),
+                            Term{either = right Term{either = left Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}},
+                            Term{either = right Term{either = right Term{literal = Literal{boolean = true}}}},
+                            Term{either = left Term{literal = Literal{string = "foo"}}}]}),
                 expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
@@ -847,7 +847,7 @@ term testGroupForEithers =
                                   right = Type{
                                     literal = LiteralType{
                                       `boolean`}}}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -871,8 +871,8 @@ term testGroupForEithers =
                             parameter = Name{"x"},
                             domain = none,
                             body = Term{
-                              either = left(Term{
-                                  variable = Name{"x"}})}}}),
+                              either = left Term{
+                                  variable = Name{"x"}}}}}),
                 expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}, Name{"t1"}],
@@ -886,7 +886,7 @@ term testGroupForEithers =
                                   variable = Name{"t0"}},
                                 right = Type{
                                   variable = Name{"t1"}}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -905,8 +905,8 @@ term testGroupForEithers =
                             parameter = Name{"x"},
                             domain = none,
                             body = Term{
-                              either = right(Term{
-                                  variable = Name{"x"}})}}}),
+                              either = right Term{
+                                  variable = Name{"x"}}}}}),
                 expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}, Name{"t1"}],
@@ -920,7 +920,7 @@ term testGroupForEithers =
                                   variable = Name{"t1"}},
                                 right = Type{
                                   variable = Name{"t0"}}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -941,8 +941,8 @@ term testGroupForEithers =
                         testGraph
                         Term{
                           list = [
-                            Term{either = left(Term{literal = Literal{string = "error"}})},
-                            Term{either = right(Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}})}]}),
+                            Term{either = left Term{literal = Literal{string = "error"}}},
+                            Term{either = right Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}]}),
                 expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
@@ -956,7 +956,7 @@ term testGroupForEithers =
                                 literal = LiteralType{
                                   integer = IntegerType{
                                     `int32`}}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -974,8 +974,8 @@ term testGroupForEithers =
                           pair = (
                               Term{
                                 list = [
-                                  Term{either = left(Term{literal = Literal{string = "error"}})},
-                                  Term{either = right(Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}})}]},
+                                  Term{either = left Term{literal = Literal{string = "error"}}},
+                                  Term{either = right Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}]},
                               Term{list = []})}),
                 expected = λ_. typeScheme
                       TypeScheme{
@@ -995,7 +995,7 @@ term testGroupForEithers =
                             second = Type{
                               list = Type{
                                 variable = Name{"t0"}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]}],
@@ -1041,8 +1041,8 @@ term testGroupForFolds =
                                     variable = Name{"t0"}}},
                                 codomain = Type{
                                   variable = Name{"t0"}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1082,7 +1082,7 @@ term testGroupForFolds =
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1124,7 +1124,7 @@ term testGroupForFolds =
                           literal = LiteralType{
                             integer = IntegerType{
                               `int32`}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -1177,7 +1177,7 @@ term testGroupForFolds =
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1200,10 +1200,10 @@ term testGroupForFolds =
                                     function = Term{
                                       variable = Name{"hydra.core.lib.optionals.match"}},
                                     argument = Term{
-                                      optional = given(Term{
+                                      optional = given Term{
                                           literal = Literal{
                                             integer = IntegerValue{
-                                              int32 = 137:int32}}})}}},
+                                              int32 = 137:int32}}}}}},
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
@@ -1217,7 +1217,7 @@ term testGroupForFolds =
                           literal = LiteralType{
                             integer = IntegerType{
                               `int32`}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1254,7 +1254,7 @@ term testGroupForFolds =
                           literal = LiteralType{
                             integer = IntegerType{
                               `int32`}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1297,7 +1297,7 @@ term testGroupForFolds =
                             codomain = Type{
                               optional = Type{
                                 variable = Name{"t0"}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1344,7 +1344,7 @@ term testGroupForFolds =
                             codomain = Type{
                               list = Type{
                                 variable = Name{"t0"}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]}],
@@ -1379,7 +1379,7 @@ term testGroupForLists =
                           list = Type{
                             literal = LiteralType{
                               `string`}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -1408,7 +1408,7 @@ term testGroupForLists =
                             list = Type{
                               literal = LiteralType{
                                 `string`}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -1434,7 +1434,7 @@ term testGroupForLists =
                         body = Type{
                           list = Type{
                             variable = Name{"t0"}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -1461,7 +1461,7 @@ term testGroupForLists =
                           list = Type{
                             list = Type{
                               variable = Name{"t0"}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -1496,7 +1496,7 @@ term testGroupForLists =
                             codomain = Type{
                               list = Type{
                                 variable = Name{"t0"}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -1535,7 +1535,7 @@ term testGroupForLists =
                                 literal = LiteralType{
                                   integer = IntegerType{
                                     `int32`}}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -1572,7 +1572,7 @@ term testGroupForLists =
                               list = Type{
                                 literal = LiteralType{
                                   `string`}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]}],
@@ -1595,7 +1595,7 @@ term testGroupForMaps =
                     testContext
                     testGraph
                     Term{
-                      map = {
+                      map = map{
                         Term{literal = Literal{string = "firstName"}} = Term{literal = Literal{string = "Arthur"}},
                         Term{literal = Literal{string = "lastName"}} = Term{literal = Literal{string = "Dent"}}}}),
             expected = λ_. typeScheme
@@ -1609,7 +1609,7 @@ term testGroupForMaps =
                         values = Type{
                           literal = LiteralType{
                             `string`}}}},
-                    constraints = {=}}}},
+                    constraints = map{}}}},
         description = none,
         tags = [],
         provisions = []},
@@ -1623,7 +1623,7 @@ term testGroupForMaps =
                   (inferTypeOf
                     testContext
                     testGraph
-                    Term{map = {=}}),
+                    Term{map = map{}}),
             expected = λ_. typeScheme
                   TypeScheme{
                     variables = [Name{"t0"}, Name{"t1"}],
@@ -1633,8 +1633,8 @@ term testGroupForMaps =
                           variable = Name{"t0"}},
                         values = Type{
                           variable = Name{"t1"}}}},
-                    constraints = {
-                      Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                    constraints = map{
+                      Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
         description = none,
         tags = [],
         provisions = []},
@@ -1657,7 +1657,7 @@ term testGroupForMaps =
                             parameter = Name{"y"},
                             domain = none,
                             body = Term{
-                              map = {
+                              map = map{
                                 Term{variable = Name{"x"}} = Term{literal = Literal{float = FloatValue{float64 = 0.1:float64}}},
                                 Term{variable = Name{"y"}} = Term{literal = Literal{float = FloatValue{float64 = 0.2:float64}}}}}}}}}),
             expected = λ_. typeScheme
@@ -1679,8 +1679,8 @@ term testGroupForMaps =
                                   literal = LiteralType{
                                     float = FloatType{
                                       `float64`}}}}}}}}},
-                    constraints = {
-                      Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                    constraints = map{
+                      Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
         description = none,
         tags = [],
         provisions = []}]}
@@ -1702,10 +1702,10 @@ term testGroupForOptionals =
                     testContext
                     testGraph
                     Term{
-                      optional = given(Term{
+                      optional = given Term{
                           literal = Literal{
                             integer = IntegerValue{
-                              int32 = 42:int32}}})}),
+                              int32 = 42:int32}}}}),
             expected = λ_. typeScheme
                   TypeScheme{
                     variables = [],
@@ -1714,7 +1714,7 @@ term testGroupForOptionals =
                         literal = LiteralType{
                           integer = IntegerType{
                             `int32`}}}},
-                    constraints = {=}}}},
+                    constraints = map{}}}},
         description = none,
         tags = [],
         provisions = []},
@@ -1735,7 +1735,7 @@ term testGroupForOptionals =
                     body = Type{
                       optional = Type{
                         variable = Name{"t0"}}},
-                    constraints = {=}}}},
+                    constraints = map{}}}},
         description = none,
         tags = [],
         provisions = []}]}
@@ -1774,7 +1774,7 @@ term testGroupForPairs =
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1808,7 +1808,7 @@ term testGroupForPairs =
                                 literal = LiteralType{
                                   float = FloatType{
                                     `float32`}}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -1840,7 +1840,7 @@ term testGroupForPairs =
                             second = Type{
                               literal = LiteralType{
                                 `string`}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1867,7 +1867,7 @@ term testGroupForPairs =
                             second = Type{
                               list = Type{
                                 variable = Name{"t1"}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -1908,7 +1908,7 @@ term testGroupForPairs =
                             second = Type{
                               literal = LiteralType{
                                 `boolean`}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1948,7 +1948,7 @@ term testGroupForPairs =
                                     literal = LiteralType{
                                       float = FloatType{
                                         `float32`}}}}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -1987,7 +1987,7 @@ term testGroupForPairs =
                                 second = Type{
                                   literal = LiteralType{
                                     `string`}}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -2020,7 +2020,7 @@ term testGroupForPairs =
                                   variable = Name{"t0"}},
                                 second = Type{
                                   variable = Name{"t0"}}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -2058,7 +2058,7 @@ term testGroupForPairs =
                                 literal = LiteralType{
                                   integer = IntegerType{
                                     `int32`}}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -2086,7 +2086,7 @@ term testGroupForPairs =
                               second = Type{
                                 literal = LiteralType{
                                   `string`}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -2119,7 +2119,7 @@ term testGroupForPairs =
                             second = Type{
                               literal = LiteralType{
                                 `string`}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -2146,7 +2146,7 @@ term testGroupForPairs =
                             second = Type{
                               literal = LiteralType{
                                 `string`}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -2173,7 +2173,7 @@ term testGroupForPairs =
                             second = Type{
                               list = Type{
                                 variable = Name{"t1"}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]}],
@@ -2196,7 +2196,7 @@ term testGroupForSets =
                     testContext
                     testGraph
                     Term{
-                      set = {
+                      set = set{
                         Term{literal = Literal{boolean = true}}}}),
             expected = λ_. typeScheme
                   TypeScheme{
@@ -2205,7 +2205,7 @@ term testGroupForSets =
                       set = Type{
                         literal = LiteralType{
                           `boolean`}}},
-                    constraints = {=}}}},
+                    constraints = map{}}}},
         description = none,
         tags = [],
         provisions = []},
@@ -2219,7 +2219,7 @@ term testGroupForSets =
                   (inferTypeOf
                     testContext
                     testGraph
-                    Term{set = {Term{set = {}}}}),
+                    Term{set = set{Term{set = set{}}}}),
             expected = λ_. typeScheme
                   TypeScheme{
                     variables = [Name{"t0"}],
@@ -2227,8 +2227,8 @@ term testGroupForSets =
                       set = Type{
                         set = Type{
                           variable = Name{"t0"}}}},
-                    constraints = {
-                      Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                    constraints = map{
+                      Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
         description = none,
         tags = [],
         provisions = []}]}

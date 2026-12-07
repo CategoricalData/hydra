@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Test cases for hydra.core.lib.eithers primitives
 module hydra.core.test.lib.eithers
 
@@ -31,16 +32,16 @@ term allTests =
                         (λn. printInt32 n)
                         e)
                       (eithers.bind
-                        right("ab")
+                        (right "ab")
                         (λs. ifElse
                             (isEmpty s)
-                            left(0:int32)
-                            right(length s))),
+                            (left 0:int32)
+                            (right (length s)))),
                 expected = λ_. (λe. model.either
                         (λn. printInt32 n)
                         (λn. printInt32 n)
                         e)
-                      right(2:int32)}},
+                      (right 2:int32)}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.bind.chainsOnRightShortCircuitsOnLeft"}]},
@@ -53,16 +54,16 @@ term allTests =
                         (λn. printInt32 n)
                         e)
                       (eithers.bind
-                        right("")
+                        (right "")
                         (λs. ifElse
                             (isEmpty s)
-                            left(0:int32)
-                            right(length s))),
+                            (left 0:int32)
+                            (right (length s)))),
                 expected = λ_. (λe. model.either
                         (λn. printInt32 n)
                         (λn. printInt32 n)
                         e)
-                      left(0:int32)}},
+                      (left 0:int32)}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.bind.chainsOnRightShortCircuitsOnLeft"}]},
@@ -75,16 +76,16 @@ term allTests =
                         (λn. printInt32 n)
                         e)
                       (eithers.bind
-                        left(42:int32)
+                        (left 42:int32)
                         (λs. ifElse
                             (isEmpty s)
-                            left(0:int32)
-                            right(length s))),
+                            (left 0:int32)
+                            (right (length s)))),
                 expected = λ_. (λe. model.either
                         (λn. printInt32 n)
                         (λn. printInt32 n)
                         e)
-                      left(42:int32)}},
+                      (left 42:int32)}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.bind.chainsOnRightShortCircuitsOnLeft"}]}]},
@@ -104,12 +105,12 @@ term allTests =
                       (eithers.bimap
                         (λx. mul x 2:int32)
                         (λs. length s)
-                        left(5:int32)),
+                        (left 5:int32)),
                 expected = λ_. (λe. model.either
                         (λn. printInt32 n)
                         (λn. printInt32 n)
                         e)
-                      left(10:int32)}},
+                      (left 10:int32)}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.bimap.mapsBothSidesIndependently"}]},
@@ -124,12 +125,12 @@ term allTests =
                       (eithers.bimap
                         (λx. mul x 2:int32)
                         (λs. length s)
-                        right("ab")),
+                        (right "ab")),
                 expected = λ_. (λe. model.either
                         (λn. printInt32 n)
                         (λn. printInt32 n)
                         e)
-                      right(2:int32)}},
+                      (right 2:int32)}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.bimap.mapsBothSidesIndependently"}]}]},
@@ -143,7 +144,7 @@ term allTests =
             case = TestCase{
               universal = UniversalTestCase{
                 actual = λ_. (λb. printBoolean b)
-                      (eithers.isLeft left(42:int32)),
+                      (eithers.isLeft (left 42:int32)),
                 expected = λ_. (λb. printBoolean b) true}},
             description = none,
             tags = [],
@@ -153,7 +154,7 @@ term allTests =
             case = TestCase{
               universal = UniversalTestCase{
                 actual = λ_. (λb. printBoolean b)
-                      (eithers.isLeft right("test")),
+                      (eithers.isLeft (right "test")),
                 expected = λ_. (λb. printBoolean b) false}},
             description = none,
             tags = [],
@@ -168,7 +169,7 @@ term allTests =
             case = TestCase{
               universal = UniversalTestCase{
                 actual = λ_. (λb. printBoolean b)
-                      (eithers.isRight right("test")),
+                      (eithers.isRight (right "test")),
                 expected = λ_. (λb. printBoolean b) true}},
             description = none,
             tags = [],
@@ -178,7 +179,7 @@ term allTests =
             case = TestCase{
               universal = UniversalTestCase{
                 actual = λ_. (λb. printBoolean b)
-                      (eithers.isRight left(42:int32)),
+                      (eithers.isRight (left 42:int32)),
                 expected = λ_. (λb. printBoolean b) false}},
             description = none,
             tags = [],
@@ -196,7 +197,7 @@ term allTests =
                       (eithers.either
                         (λx. mul x 2:int32)
                         (λs. length s)
-                        left(5:int32)),
+                        (left 5:int32)),
                 expected = λ_. (λn. printInt32 n) 10:int32}},
             description = none,
             tags = [],
@@ -209,7 +210,7 @@ term allTests =
                       (eithers.either
                         (λx. mul x 2:int32)
                         (λs. length s)
-                        right("ab")),
+                        (right "ab")),
                 expected = λ_. (λn. printInt32 n) 2:int32}},
             description = none,
             tags = [],
@@ -230,15 +231,15 @@ term allTests =
                       (eithers.foldList
                         (λacc, el. ifElse
                             (equal el 0:int32)
-                            left("zero")
-                            right(add acc el))
+                            (left "zero")
+                            (right (add acc el)))
                         0:int32
                         [1:int32, 2:int32, 3:int32]),
                 expected = λ_. (λe. model.either
                         (λs. printString s)
                         (λn. printInt32 n)
                         e)
-                      right(6:int32)}},
+                      (right 6:int32)}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.foldList.foldsLeftShortCircuitingOnLeft"}]},
@@ -253,15 +254,15 @@ term allTests =
                       (eithers.foldList
                         (λacc, el. ifElse
                             (equal el 0:int32)
-                            left("zero")
-                            right(add acc el))
+                            (left "zero")
+                            (right (add acc el)))
                         0:int32
                         [1:int32, 0:int32, 3:int32]),
                 expected = λ_. (λe. model.either
                         (λs. printString s)
                         (λn. printInt32 n)
                         e)
-                      left("zero")}},
+                      (left "zero")}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.foldList.foldsLeftShortCircuitingOnLeft"}]},
@@ -276,15 +277,15 @@ term allTests =
                       (eithers.foldList
                         (λacc, el. ifElse
                             (equal el 0:int32)
-                            left("zero")
-                            right(add acc el))
+                            (left "zero")
+                            (right (add acc el)))
                         0:int32
                         []),
                 expected = λ_. (λe. model.either
                         (λs. printString s)
                         (λn. printInt32 n)
                         e)
-                      right(0:int32)}},
+                      (right 0:int32)}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.foldList.foldsLeftShortCircuitingOnLeft"}]}]},
@@ -306,7 +307,7 @@ term allTests =
                         (λn. printInt32 n)
                         (λn. printInt32 n)
                         e)
-                      left(5:int32)}},
+                      (left 5:int32)}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.left.constructsLeftVariant"}]}]},
@@ -321,7 +322,7 @@ term allTests =
               universal = UniversalTestCase{
                 actual = λ_. (λxs. model.list (λn. printInt32 n) xs)
                       (eithers.lefts
-                        [left(1:int32), right("a"), left(2:int32), right("b")]),
+                        [left 1:int32, right "a", left 2:int32, right "b"]),
                 expected = λ_. (λxs. model.list (λn. printInt32 n) xs)
                       [1:int32, 2:int32]}},
             description = none,
@@ -333,7 +334,7 @@ term allTests =
               universal = UniversalTestCase{
                 actual = λ_. (λxs. model.list (λn. printInt32 n) xs)
                       (eithers.lefts
-                        [left(1:int32), left(2:int32)]),
+                        [left 1:int32, left 2:int32]),
                 expected = λ_. (λxs. model.list (λn. printInt32 n) xs)
                       [1:int32, 2:int32]}},
             description = none,
@@ -344,7 +345,7 @@ term allTests =
             case = TestCase{
               universal = UniversalTestCase{
                 actual = λ_. (λxs. model.list (λn. printInt32 n) xs)
-                      (eithers.lefts [right("a"), right("b")]),
+                      (eithers.lefts [right "a", right "b"]),
                 expected = λ_. (λxs. model.list (λn. printInt32 n) xs)
                       []}},
             description = none,
@@ -379,7 +380,7 @@ term allTests =
                         (λn. printInt32 n)
                         (λn. printInt32 n)
                         e)
-                      right(5:int32)}},
+                      (right 5:int32)}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.right.constructsRightVariant"}]}]},
@@ -394,7 +395,7 @@ term allTests =
               universal = UniversalTestCase{
                 actual = λ_. (λxs. model.list (λs. printString s) xs)
                       (eithers.rights
-                        [left(1:int32), right("a"), left(2:int32), right("b")]),
+                        [left 1:int32, right "a", left 2:int32, right "b"]),
                 expected = λ_. (λxs. model.list (λs. printString s) xs)
                       ["a", "b"]}},
             description = none,
@@ -405,7 +406,7 @@ term allTests =
             case = TestCase{
               universal = UniversalTestCase{
                 actual = λ_. (λxs. model.list (λs. printString s) xs)
-                      (eithers.rights [right("a"), right("b")]),
+                      (eithers.rights [right "a", right "b"]),
                 expected = λ_. (λxs. model.list (λs. printString s) xs)
                       ["a", "b"]}},
             description = none,
@@ -417,7 +418,7 @@ term allTests =
               universal = UniversalTestCase{
                 actual = λ_. (λxs. model.list (λs. printString s) xs)
                       (eithers.rights
-                        [left(1:int32), left(2:int32)]),
+                        [left 1:int32, left 2:int32]),
                 expected = λ_. (λxs. model.list (λs. printString s) xs)
                       []}},
             description = none,
@@ -448,7 +449,7 @@ term allTests =
                         (λxs. model.list (λs. printString s) xs)
                         p)
                       (eithers.partition
-                        [left(1:int32), right("a"), left(2:int32), right("b")]),
+                        [left 1:int32, right "a", left 2:int32, right "b"]),
                 expected = λ_. (λp. model.pair
                         (λxs. model.list (λn. printInt32 n) xs)
                         (λxs. model.list (λs. printString s) xs)
@@ -466,7 +467,7 @@ term allTests =
                         (λxs. model.list (λs. printString s) xs)
                         p)
                       (eithers.partition
-                        [left(1:int32), left(2:int32)]),
+                        [left 1:int32, left 2:int32]),
                 expected = λ_. (λp. model.pair
                         (λxs. model.list (λn. printInt32 n) xs)
                         (λxs. model.list (λs. printString s) xs)
@@ -483,8 +484,7 @@ term allTests =
                         (λxs. model.list (λn. printInt32 n) xs)
                         (λxs. model.list (λs. printString s) xs)
                         p)
-                      (eithers.partition
-                        [right("a"), right("b")]),
+                      (eithers.partition [right "a", right "b"]),
                 expected = λ_. (λp. model.pair
                         (λxs. model.list (λn. printInt32 n) xs)
                         (λxs. model.list (λs. printString s) xs)
@@ -525,12 +525,12 @@ term allTests =
                         e)
                       (eithers.map
                         (λx. mul x 2:int32)
-                        right(5:int32)),
+                        (right 5:int32)),
                 expected = λ_. (λe. model.either
                         (λn. printInt32 n)
                         (λn. printInt32 n)
                         e)
-                      right(10:int32)}},
+                      (right 10:int32)}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.map.mapsRightPreservesLeft"}]},
@@ -544,12 +544,12 @@ term allTests =
                         e)
                       (eithers.map
                         (λx. mul x 2:int32)
-                        left(99:int32)),
+                        (left 99:int32)),
                 expected = λ_. (λe. model.either
                         (λn. printInt32 n)
                         (λn. printInt32 n)
                         e)
-                      left(99:int32)}},
+                      (left 99:int32)}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.map.mapsRightPreservesLeft"}]}]},
@@ -569,14 +569,14 @@ term allTests =
                       (eithers.mapList
                         (λx. ifElse
                             (equal x 0:int32)
-                            left("zero")
-                            right(mul x 2:int32))
+                            (left "zero")
+                            (right (mul x 2:int32)))
                         [1:int32, 2:int32, 3:int32]),
                 expected = λ_. (λe. model.either
                         (λs. printString s)
                         (λxs. model.list (λn. printInt32 n) xs)
                         e)
-                      right([2:int32, 4:int32, 6:int32])}},
+                      (right [2:int32, 4:int32, 6:int32])}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.mapList.traversesCollectingOrShortCircuiting"}]},
@@ -591,14 +591,14 @@ term allTests =
                       (eithers.mapList
                         (λx. ifElse
                             (equal x 0:int32)
-                            left("zero")
-                            right(mul x 2:int32))
+                            (left "zero")
+                            (right (mul x 2:int32)))
                         [1:int32, 0:int32, 3:int32]),
                 expected = λ_. (λe. model.either
                         (λs. printString s)
                         (λxs. model.list (λn. printInt32 n) xs)
                         e)
-                      left("zero")}},
+                      (left "zero")}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.mapList.traversesCollectingOrShortCircuiting"}]},
@@ -613,14 +613,14 @@ term allTests =
                       (eithers.mapList
                         (λx. ifElse
                             (equal x 0:int32)
-                            left("zero")
-                            right(mul x 2:int32))
+                            (left "zero")
+                            (right (mul x 2:int32)))
                         []),
                 expected = λ_. (λe. model.either
                         (λs. printString s)
                         (λxs. model.list (λn. printInt32 n) xs)
                         e)
-                      right([])}},
+                      (right [])}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.mapList.traversesCollectingOrShortCircuiting"}]}]},
@@ -640,14 +640,14 @@ term allTests =
                       (eithers.mapOptional
                         (λx. ifElse
                             (equal x 0:int32)
-                            left("zero")
-                            right(mul x 2:int32))
-                        given(5:int32)),
+                            (left "zero")
+                            (right (mul x 2:int32)))
+                        (given 5:int32)),
                 expected = λ_. (λe. model.either
                         (λs. printString s)
                         (λmx. model.optional (λn. printInt32 n) mx)
                         e)
-                      right(given(10:int32))}},
+                      (right (given 10:int32))}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.mapOptional.traversesOptionalCollectingOrShortCircuiting"}]},
@@ -662,14 +662,14 @@ term allTests =
                       (eithers.mapOptional
                         (λx. ifElse
                             (equal x 0:int32)
-                            left("zero")
-                            right(mul x 2:int32))
-                        given(0:int32)),
+                            (left "zero")
+                            (right (mul x 2:int32)))
+                        (given 0:int32)),
                 expected = λ_. (λe. model.either
                         (λs. printString s)
                         (λmx. model.optional (λn. printInt32 n) mx)
                         e)
-                      left("zero")}},
+                      (left "zero")}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.mapOptional.traversesOptionalCollectingOrShortCircuiting"}]},
@@ -684,14 +684,14 @@ term allTests =
                       (eithers.mapOptional
                         (λx. ifElse
                             (equal x 0:int32)
-                            left("zero")
-                            right(mul x 2:int32))
+                            (left "zero")
+                            (right (mul x 2:int32)))
                         none),
                 expected = λ_. (λe. model.either
                         (λs. printString s)
                         (λmx. model.optional (λn. printInt32 n) mx)
                         e)
-                      right(none)}},
+                      (right none)}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.mapOptional.traversesOptionalCollectingOrShortCircuiting"}]}]},
@@ -711,14 +711,17 @@ term allTests =
                       (eithers.mapSet
                         (λx. ifElse
                             (equal x 0:int32)
-                            left(-1:int32)
-                            right(mul x 2:int32))
-                        {1:int32, 2:int32, 3:int32}),
+                            (left -1:int32)
+                            (right (mul x 2:int32)))
+                        set{1:int32, 2:int32, 3:int32}),
                 expected = λ_. (λe. model.either
                         (λn. printInt32 n)
                         (λs. model.set (λn. printInt32 n) s)
                         e)
-                      right({2:int32, 4:int32, 6:int32})}},
+                      (right set{
+                        2:int32,
+                        4:int32,
+                        6:int32})}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.mapSet.traversesSetCollectingOrShortCircuiting"}]},
@@ -733,14 +736,14 @@ term allTests =
                       (eithers.mapSet
                         (λx. ifElse
                             (equal x 0:int32)
-                            left(-1:int32)
-                            right(mul x 2:int32))
-                        {0:int32, 1:int32, 3:int32}),
+                            (left -1:int32)
+                            (right (mul x 2:int32)))
+                        set{0:int32, 1:int32, 3:int32}),
                 expected = λ_. (λe. model.either
                         (λn. printInt32 n)
                         (λs. model.set (λn. printInt32 n) s)
                         e)
-                      left(-1:int32)}},
+                      (left -1:int32)}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.mapSet.traversesSetCollectingOrShortCircuiting"}]},
@@ -755,14 +758,14 @@ term allTests =
                       (eithers.mapSet
                         (λx. ifElse
                             (equal x 0:int32)
-                            left(-1:int32)
-                            right(mul x 2:int32))
-                        {}),
+                            (left -1:int32)
+                            (right (mul x 2:int32)))
+                        set{}),
                 expected = λ_. (λe. model.either
                         (λn. printInt32 n)
                         (λs. model.set (λn. printInt32 n) s)
                         e)
-                      right({})}},
+                      (right set{})}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.mapSet.traversesSetCollectingOrShortCircuiting"}]}]}],

@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Source-to-source automatic differentiation for Float64 terms.
 module hydra.core.differentiation
 
@@ -9,59 +10,117 @@ import hydra.core.lib.pairs
 import hydra.core.model
 
 ## Differentiate a binary primitive application given both arguments and their derivatives
-term differentiateBinary =
-  λbfname, a, b, da, db. ifElse
+term differentiateBinary = λbfname, a, b, da, db. ifElse
+    (or
+      (equal bfname Name{"hydra.core.lib.math.add"})
+      (equal bfname Name{"hydra.core.lib.math.addFloat64"}))
+    Term{
+      application = Application{
+        function = Term{
+          application = Application{
+            function = Term{
+              variable = Name{"hydra.core.lib.math.addFloat64"}},
+            argument = da}},
+        argument = db}}
+    (ifElse
       (or
-        (equal bfname Name{"hydra.core.lib.math.add"})
-        (equal bfname Name{"hydra.core.lib.math.addFloat64"}))
+        (equal bfname Name{"hydra.core.lib.math.sub"})
+        (equal bfname Name{"hydra.core.lib.math.subFloat64"}))
       Term{
         application = Application{
           function = Term{
             application = Application{
               function = Term{
-                variable = Name{"hydra.core.lib.math.addFloat64"}},
+                variable = Name{"hydra.core.lib.math.subFloat64"}},
               argument = da}},
           argument = db}}
       (ifElse
         (or
-          (equal bfname Name{"hydra.core.lib.math.sub"})
-          (equal bfname Name{"hydra.core.lib.math.subFloat64"}))
+          (equal bfname Name{"hydra.core.lib.math.mul"})
+          (equal bfname Name{"hydra.core.lib.math.mulFloat64"}))
         Term{
           application = Application{
             function = Term{
               application = Application{
                 function = Term{
-                  variable = Name{"hydra.core.lib.math.subFloat64"}},
-                argument = da}},
-            argument = db}}
+                  variable = Name{"hydra.core.lib.math.addFloat64"}},
+                argument = Term{
+                  application = Application{
+                    function = Term{
+                      application = Application{
+                        function = Term{
+                          variable = Name{"hydra.core.lib.math.mulFloat64"}},
+                        argument = a}},
+                    argument = db}}}},
+            argument = Term{
+              application = Application{
+                function = Term{
+                  application = Application{
+                    function = Term{
+                      variable = Name{"hydra.core.lib.math.mulFloat64"}},
+                    argument = b}},
+                argument = da}}}}
         (ifElse
-          (or
-            (equal bfname Name{"hydra.core.lib.math.mul"})
-            (equal bfname Name{"hydra.core.lib.math.mulFloat64"}))
+          (equal bfname Name{"hydra.core.lib.math.pow"})
           Term{
             application = Application{
               function = Term{
                 application = Application{
                   function = Term{
-                    variable = Name{"hydra.core.lib.math.addFloat64"}},
+                    variable = Name{"hydra.core.lib.math.mulFloat64"}},
+                  argument = Term{
+                    application = Application{
+                      function = Term{
+                        application = Application{
+                          function = Term{
+                            variable = Name{"hydra.core.lib.math.pow"}},
+                          argument = a}},
+                      argument = b}}}},
+              argument = Term{
+                application = Application{
+                  function = Term{
+                    application = Application{
+                      function = Term{
+                        variable = Name{"hydra.core.lib.math.addFloat64"}},
+                      argument = Term{
+                        application = Application{
+                          function = Term{
+                            application = Application{
+                              function = Term{
+                                variable = Name{"hydra.core.lib.math.mulFloat64"}},
+                              argument = db}},
+                          argument = Term{
+                            application = Application{
+                              function = Term{
+                                variable = Name{"hydra.core.lib.math.log"}},
+                              argument = a}}}}}},
                   argument = Term{
                     application = Application{
                       function = Term{
                         application = Application{
                           function = Term{
                             variable = Name{"hydra.core.lib.math.mulFloat64"}},
-                          argument = a}},
-                      argument = db}}}},
-              argument = Term{
-                application = Application{
-                  function = Term{
-                    application = Application{
-                      function = Term{
-                        variable = Name{"hydra.core.lib.math.mulFloat64"}},
-                      argument = b}},
-                  argument = da}}}}
+                          argument = Term{
+                            application = Application{
+                              function = Term{
+                                application = Application{
+                                  function = Term{
+                                    variable = Name{"hydra.core.lib.math.mulFloat64"}},
+                                  argument = b}},
+                              argument = da}}}},
+                      argument = Term{
+                        application = Application{
+                          function = Term{
+                            application = Application{
+                              function = Term{
+                                variable = Name{"hydra.core.lib.math.pow"}},
+                              argument = a}},
+                          argument = Term{
+                            literal = Literal{
+                              float = FloatValue{
+                                float64 = -1.0:float64}}}}}}}}}}}
           (ifElse
-            (equal bfname Name{"hydra.core.lib.math.pow"})
+            (equal bfname Name{"hydra.core.lib.math.atan2"})
             Term{
               application = Application{
                 function = Term{
@@ -73,33 +132,7 @@ term differentiateBinary =
                         function = Term{
                           application = Application{
                             function = Term{
-                              variable = Name{"hydra.core.lib.math.pow"}},
-                            argument = a}},
-                        argument = b}}}},
-                argument = Term{
-                  application = Application{
-                    function = Term{
-                      application = Application{
-                        function = Term{
-                          variable = Name{"hydra.core.lib.math.addFloat64"}},
-                        argument = Term{
-                          application = Application{
-                            function = Term{
-                              application = Application{
-                                function = Term{
-                                  variable = Name{"hydra.core.lib.math.mulFloat64"}},
-                                argument = db}},
-                            argument = Term{
-                              application = Application{
-                                function = Term{
-                                  variable = Name{"hydra.core.lib.math.log"}},
-                                argument = a}}}}}},
-                    argument = Term{
-                      application = Application{
-                        function = Term{
-                          application = Application{
-                            function = Term{
-                              variable = Name{"hydra.core.lib.math.mulFloat64"}},
+                              variable = Name{"hydra.core.lib.math.subFloat64"}},
                             argument = Term{
                               application = Application{
                                 function = Term{
@@ -113,14 +146,43 @@ term differentiateBinary =
                             function = Term{
                               application = Application{
                                 function = Term{
-                                  variable = Name{"hydra.core.lib.math.pow"}},
+                                  variable = Name{"hydra.core.lib.math.mulFloat64"}},
                                 argument = a}},
+                            argument = db}}}}}},
+                argument = Term{
+                  application = Application{
+                    function = Term{
+                      application = Application{
+                        function = Term{
+                          variable = Name{"hydra.core.lib.math.pow"}},
+                        argument = Term{
+                          application = Application{
+                            function = Term{
+                              application = Application{
+                                function = Term{
+                                  variable = Name{"hydra.core.lib.math.addFloat64"}},
+                                argument = Term{
+                                  application = Application{
+                                    function = Term{
+                                      application = Application{
+                                        function = Term{
+                                          variable = Name{"hydra.core.lib.math.mulFloat64"}},
+                                        argument = a}},
+                                    argument = a}}}},
                             argument = Term{
-                              literal = Literal{
-                                float = FloatValue{
-                                  float64 = -1.0:float64}}}}}}}}}}}
+                              application = Application{
+                                function = Term{
+                                  application = Application{
+                                    function = Term{
+                                      variable = Name{"hydra.core.lib.math.mulFloat64"}},
+                                    argument = b}},
+                                argument = b}}}}}},
+                    argument = Term{
+                      literal = Literal{
+                        float = FloatValue{
+                          float64 = -1.0:float64}}}}}}}
             (ifElse
-              (equal bfname Name{"hydra.core.lib.math.atan2"})
+              (equal bfname Name{"hydra.core.lib.math.logBase"})
               Term{
                 application = Application{
                   function = Term{
@@ -139,16 +201,58 @@ term differentiateBinary =
                                     application = Application{
                                       function = Term{
                                         variable = Name{"hydra.core.lib.math.mulFloat64"}},
-                                      argument = b}},
-                                  argument = da}}}},
+                                      argument = Term{
+                                        application = Application{
+                                          function = Term{
+                                            variable = Name{"hydra.core.lib.math.log"}},
+                                          argument = a}}}},
+                                  argument = Term{
+                                    application = Application{
+                                      function = Term{
+                                        application = Application{
+                                          function = Term{
+                                            variable = Name{"hydra.core.lib.math.mulFloat64"}},
+                                          argument = db}},
+                                      argument = Term{
+                                        application = Application{
+                                          function = Term{
+                                            application = Application{
+                                              function = Term{
+                                                variable = Name{"hydra.core.lib.math.pow"}},
+                                              argument = b}},
+                                          argument = Term{
+                                            literal = Literal{
+                                              float = FloatValue{
+                                                float64 = -1.0:float64}}}}}}}}}}},
                           argument = Term{
                             application = Application{
                               function = Term{
                                 application = Application{
                                   function = Term{
                                     variable = Name{"hydra.core.lib.math.mulFloat64"}},
-                                  argument = a}},
-                              argument = db}}}}}},
+                                  argument = Term{
+                                    application = Application{
+                                      function = Term{
+                                        variable = Name{"hydra.core.lib.math.log"}},
+                                      argument = b}}}},
+                              argument = Term{
+                                application = Application{
+                                  function = Term{
+                                    application = Application{
+                                      function = Term{
+                                        variable = Name{"hydra.core.lib.math.mulFloat64"}},
+                                      argument = da}},
+                                  argument = Term{
+                                    application = Application{
+                                      function = Term{
+                                        application = Application{
+                                          function = Term{
+                                            variable = Name{"hydra.core.lib.math.pow"}},
+                                          argument = a}},
+                                      argument = Term{
+                                        literal = Literal{
+                                          float = FloatValue{
+                                            float64 = -1.0:float64}}}}}}}}}}}}},
                   argument = Term{
                     application = Application{
                       function = Term{
@@ -160,311 +264,248 @@ term differentiateBinary =
                               function = Term{
                                 application = Application{
                                   function = Term{
-                                    variable = Name{"hydra.core.lib.math.addFloat64"}},
+                                    variable = Name{"hydra.core.lib.math.mulFloat64"}},
                                   argument = Term{
                                     application = Application{
                                       function = Term{
-                                        application = Application{
-                                          function = Term{
-                                            variable = Name{"hydra.core.lib.math.mulFloat64"}},
-                                          argument = a}},
+                                        variable = Name{"hydra.core.lib.math.log"}},
                                       argument = a}}}},
                               argument = Term{
                                 application = Application{
                                   function = Term{
-                                    application = Application{
-                                      function = Term{
-                                        variable = Name{"hydra.core.lib.math.mulFloat64"}},
-                                      argument = b}},
-                                  argument = b}}}}}},
+                                    variable = Name{"hydra.core.lib.math.log"}},
+                                  argument = a}}}}}},
                       argument = Term{
                         literal = Literal{
                           float = FloatValue{
                             float64 = -1.0:float64}}}}}}}
-              (ifElse
-                (equal bfname Name{"hydra.core.lib.math.logBase"})
-                Term{
-                  application = Application{
-                    function = Term{
-                      application = Application{
-                        function = Term{
-                          variable = Name{"hydra.core.lib.math.mulFloat64"}},
-                        argument = Term{
-                          application = Application{
-                            function = Term{
-                              application = Application{
-                                function = Term{
-                                  variable = Name{"hydra.core.lib.math.subFloat64"}},
-                                argument = Term{
-                                  application = Application{
-                                    function = Term{
-                                      application = Application{
-                                        function = Term{
-                                          variable = Name{"hydra.core.lib.math.mulFloat64"}},
-                                        argument = Term{
-                                          application = Application{
-                                            function = Term{
-                                              variable = Name{"hydra.core.lib.math.log"}},
-                                            argument = a}}}},
-                                    argument = Term{
-                                      application = Application{
-                                        function = Term{
-                                          application = Application{
-                                            function = Term{
-                                              variable = Name{"hydra.core.lib.math.mulFloat64"}},
-                                            argument = db}},
-                                        argument = Term{
-                                          application = Application{
-                                            function = Term{
-                                              application = Application{
-                                                function = Term{
-                                                  variable = Name{"hydra.core.lib.math.pow"}},
-                                                argument = b}},
-                                            argument = Term{
-                                              literal = Literal{
-                                                float = FloatValue{
-                                                  float64 = -1.0:float64}}}}}}}}}}},
-                            argument = Term{
-                              application = Application{
-                                function = Term{
-                                  application = Application{
-                                    function = Term{
-                                      variable = Name{"hydra.core.lib.math.mulFloat64"}},
-                                    argument = Term{
-                                      application = Application{
-                                        function = Term{
-                                          variable = Name{"hydra.core.lib.math.log"}},
-                                        argument = b}}}},
-                                argument = Term{
-                                  application = Application{
-                                    function = Term{
-                                      application = Application{
-                                        function = Term{
-                                          variable = Name{"hydra.core.lib.math.mulFloat64"}},
-                                        argument = da}},
-                                    argument = Term{
-                                      application = Application{
-                                        function = Term{
-                                          application = Application{
-                                            function = Term{
-                                              variable = Name{"hydra.core.lib.math.pow"}},
-                                            argument = a}},
-                                        argument = Term{
-                                          literal = Literal{
-                                            float = FloatValue{
-                                              float64 = -1.0:float64}}}}}}}}}}}}},
-                    argument = Term{
-                      application = Application{
-                        function = Term{
-                          application = Application{
-                            function = Term{
-                              variable = Name{"hydra.core.lib.math.pow"}},
-                            argument = Term{
-                              application = Application{
-                                function = Term{
-                                  application = Application{
-                                    function = Term{
-                                      variable = Name{"hydra.core.lib.math.mulFloat64"}},
-                                    argument = Term{
-                                      application = Application{
-                                        function = Term{
-                                          variable = Name{"hydra.core.lib.math.log"}},
-                                        argument = a}}}},
-                                argument = Term{
-                                  application = Application{
-                                    function = Term{
-                                      variable = Name{"hydra.core.lib.math.log"}},
-                                    argument = a}}}}}},
-                        argument = Term{
-                          literal = Literal{
-                            float = FloatValue{
-                              float64 = -1.0:float64}}}}}}}
-                Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}})))))
+              Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}})))))
 
 ## Differentiate a function term (Float64 -> Float64) with respect to its parameter
-term differentiateFunction =
-  λ`term`. case Term `term` {
-      annotated at = differentiateFunction (AnnotatedTerm[body] at),
-      lambda l = let paramName := Lambda[parameter] l in
-        let body := Lambda[body] l in
-        Term{
-          lambda = Lambda{
-            parameter = paramName,
-            domain = Lambda[domain] l,
-            body = differentiateTerm paramName body}},
-      _ = `term`}
+term differentiateFunction = λ`term`. case Term `term` {
+    annotated at = differentiateFunction (AnnotatedTerm/body at),
+    lambda l = let paramName := Lambda/parameter l in
+      let body := Lambda/body l in
+      Term{
+        lambda = Lambda{
+          parameter = paramName,
+          domain = Lambda/domain l,
+          body = differentiateTerm paramName body}},
+    _ = `term`}
 
 ## Differentiate a term with respect to a named variable
-term differentiateTerm =
-  λdx, `term`. case Term `term` {
-      variable v = ifElse
-          (equal v dx)
-          Term{literal = Literal{float = FloatValue{float64 = 1.0:float64}}}
-          Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}},
-      literal _ = Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}},
-      application app = let func := Application[function] app in
-        let arg := Application[argument] app in
-        case Term func {
-          variable fname = match
-              (primitiveDerivative fname)
-              (differentiateTerm
-                dx
-                Term{
-                  application = Application{
-                    function = func,
-                    argument = arg}})
-              (λderivTerm. Term{
-                  application = Application{
-                    function = Term{
-                      application = Application{
-                        function = Term{
-                          variable = Name{"hydra.core.lib.math.mulFloat64"}},
-                        argument = Term{
-                          application = Application{
-                            function = derivTerm,
-                            argument = arg}}}},
-                    argument = differentiateTerm dx arg}}),
-          application innerApp = let innerFunc := Application[function] innerApp in
-            let innerArg := Application[argument] innerApp in
-            case Term innerFunc {
-              variable bfname = differentiateBinary
-                  bfname
-                  innerArg
-                  arg
-                  (differentiateTerm dx innerArg)
-                  (differentiateTerm dx arg),
-              _ = Term{
+term differentiateTerm = λdx, `term`. case Term `term` {
+    variable v = ifElse
+        (equal v dx)
+        Term{
+          literal = Literal{
+            float = FloatValue{
+              float64 = 1.0:float64}}}
+        Term{
+          literal = Literal{
+            float = FloatValue{
+              float64 = 0.0:float64}}},
+    literal _ = Term{
+      literal = Literal{
+        float = FloatValue{
+          float64 = 0.0:float64}}},
+    application app = let func := Application/function app in
+      let arg := Application/argument app in
+      case Term func {
+        variable fname = match
+            (primitiveDerivative fname)
+            (differentiateTerm
+              dx
+              Term{
+                application = Application{
+                  function = func,
+                  argument = arg}})
+            (λderivTerm. Term{
                 application = Application{
                   function = Term{
                     application = Application{
                       function = Term{
                         variable = Name{"hydra.core.lib.math.mulFloat64"}},
-                      argument = differentiateTerm
-                          dx
-                          Term{
-                            application = Application{
-                              function = func,
-                              argument = arg}}}},
-                  argument = differentiateTerm dx arg}}},
-          _ = Term{
-            application = Application{
-              function = Term{
-                application = Application{
-                  function = Term{
-                    variable = Name{"hydra.core.lib.math.mulFloat64"}},
-                  argument = differentiateTerm
-                      dx
-                      Term{
+                      argument = Term{
                         application = Application{
-                          function = func,
+                          function = derivTerm,
                           argument = arg}}}},
-              argument = differentiateTerm dx arg}}},
-      lambda l = ifElse
-          (equal (Lambda[parameter] l) dx)
-          Term{
-            lambda = Lambda{
-              parameter = Lambda[parameter] l,
-              domain = Lambda[domain] l,
-              body = Term{
-                literal = Literal{
-                  float = FloatValue{
-                    float64 = 0.0:float64}}}}}
-          Term{
-            lambda = Lambda{
-              parameter = Lambda[parameter] l,
-              domain = Lambda[domain] l,
-              body = differentiateTerm dx (Lambda[body] l)}},
-      cases _ = Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}},
-      project _ = Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}},
-      unwrap _ = Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}},
-      let l = Term{
-        let = Let{
-          bindings = lists.map
-              (λb. Binding{
-                  name = Binding[name] b,
-                  term = differentiateTerm dx (Binding[term] b),
-                  typeScheme = none})
-              (Let[bindings] l),
-          body = differentiateTerm dx (Let[body] l)}},
-      annotated at = differentiateTerm dx (AnnotatedTerm[body] at),
-      list elems = Term{list = lists.map (differentiateTerm dx) elems},
-      pair p = Term{pair = (differentiateTerm dx (first p), differentiateTerm dx (second p))},
-      record r = Term{
-        record = Record{
-          typeName = Record[typeName] r,
-          fields = lists.map
-              (λfld. Field{
-                  name = Field[name] fld,
-                  term = differentiateTerm dx (Field[term] fld)})
-              (Record[fields] r)}},
-      typeApplication ta = differentiateTerm dx (TypeApplicationTerm[body] ta),
-      typeLambda tl = differentiateTerm dx (TypeLambda[body] tl),
-      unit _ = Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}},
-      set _ = Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}},
-      map _ = Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}},
-      either _ = Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}},
-      optional _ = Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}},
-      inject _ = Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}},
-      wrap _ = Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}}}
+                  argument = differentiateTerm dx arg}}),
+        application innerApp = let innerFunc := Application/function innerApp in
+          let innerArg := Application/argument innerApp in
+          case Term innerFunc {
+            variable bfname = differentiateBinary
+                bfname
+                innerArg
+                arg
+                (differentiateTerm dx innerArg)
+                (differentiateTerm dx arg),
+            _ = Term{
+              application = Application{
+                function = Term{
+                  application = Application{
+                    function = Term{
+                      variable = Name{"hydra.core.lib.math.mulFloat64"}},
+                    argument = differentiateTerm
+                        dx
+                        Term{
+                          application = Application{
+                            function = func,
+                            argument = arg}}}},
+                argument = differentiateTerm dx arg}}},
+        _ = Term{
+          application = Application{
+            function = Term{
+              application = Application{
+                function = Term{
+                  variable = Name{"hydra.core.lib.math.mulFloat64"}},
+                argument = differentiateTerm
+                    dx
+                    Term{
+                      application = Application{
+                        function = func,
+                        argument = arg}}}},
+            argument = differentiateTerm dx arg}}},
+    lambda l = ifElse
+        (equal (Lambda/parameter l) dx)
+        Term{
+          lambda = Lambda{
+            parameter = Lambda/parameter l,
+            domain = Lambda/domain l,
+            body = Term{
+              literal = Literal{
+                float = FloatValue{
+                  float64 = 0.0:float64}}}}}
+        Term{
+          lambda = Lambda{
+            parameter = Lambda/parameter l,
+            domain = Lambda/domain l,
+            body = differentiateTerm dx (Lambda/body l)}},
+    cases _ = Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}},
+    project _ = Term{
+      literal = Literal{
+        float = FloatValue{
+          float64 = 0.0:float64}}},
+    unwrap _ = Term{
+      literal = Literal{
+        float = FloatValue{
+          float64 = 0.0:float64}}},
+    let l = Term{
+      let = Let{
+        bindings = lists.map
+            (λb. Binding{
+                name = Binding/name b,
+                term = differentiateTerm dx (Binding/term b),
+                typeScheme = none})
+            (Let/bindings l),
+        body = differentiateTerm dx (Let/body l)}},
+    annotated at = differentiateTerm dx (AnnotatedTerm/body at),
+    list elems = Term{list = lists.map (differentiateTerm dx) elems},
+    pair p = Term{
+      pair = (differentiateTerm dx (first p), differentiateTerm dx (second p))},
+    record r = Term{
+      record = Record{
+        typeName = Record/typeName r,
+        fields = lists.map
+            (λfld. Field{
+                name = Field/name fld,
+                term = differentiateTerm dx (Field/term fld)})
+            (Record/fields r)}},
+    typeApplication ta = differentiateTerm dx (TypeApplicationTerm/body ta),
+    typeLambda tl = differentiateTerm dx (TypeLambda/body tl),
+    unit _ = Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}},
+    set _ = Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}},
+    map _ = Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}},
+    either _ = Term{
+      literal = Literal{
+        float = FloatValue{
+          float64 = 0.0:float64}}},
+    optional _ = Term{
+      literal = Literal{
+        float = FloatValue{
+          float64 = 0.0:float64}}},
+    inject _ = Term{
+      literal = Literal{
+        float = FloatValue{
+          float64 = 0.0:float64}}},
+    wrap _ = Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}}}
 
 ## Compute the gradient of a term as a record of partial derivatives
-term gradient =
-  λtypeName, vars, `term`. Term{
-      record = Record{
-        typeName = typeName,
-        fields = lists.map
-            (λv. Field{name = v, term = differentiateTerm v `term`})
-            vars}}
+term gradient = λtypeName, vars, `term`. Term{
+    record = Record{
+      typeName = typeName,
+      fields = lists.map
+          (λv. Field{
+              name = v,
+              term = differentiateTerm v `term`})
+          vars}}
 
 ## Look up the derivative of a unary Float64 primitive
-term primitiveDerivative =
-  λname. ifElse
-      (equal name Name{"hydra.core.lib.math.sin"})
-      given(Term{variable = Name{"hydra.core.lib.math.cos"}})
+term primitiveDerivative = λname. ifElse
+    (equal name Name{"hydra.core.lib.math.sin"})
+    (given Term{variable = Name{"hydra.core.lib.math.cos"}})
+    (ifElse
+      (equal name Name{"hydra.core.lib.math.cos"})
+      (given Term{
+        lambda = Lambda{
+          parameter = Name{"_x"},
+          domain = none,
+          body = Term{
+            application = Application{
+              function = Term{
+                variable = Name{"hydra.core.lib.math.negateFloat64"}},
+              argument = Term{
+                application = Application{
+                  function = Term{
+                    variable = Name{"hydra.core.lib.math.sin"}},
+                  argument = Term{
+                    variable = Name{"_x"}}}}}}}})
       (ifElse
-        (equal name Name{"hydra.core.lib.math.cos"})
-        given(Term{
+        (equal name Name{"hydra.core.lib.math.tan"})
+        (given Term{
           lambda = Lambda{
             parameter = Name{"_x"},
             domain = none,
             body = Term{
               application = Application{
                 function = Term{
-                  variable = Name{"hydra.core.lib.math.negateFloat64"}},
-                argument = Term{
                   application = Application{
                     function = Term{
-                      variable = Name{"hydra.core.lib.math.sin"}},
+                      variable = Name{"hydra.core.lib.math.pow"}},
                     argument = Term{
-                      variable = Name{"_x"}}}}}}}})
+                      application = Application{
+                        function = Term{
+                          variable = Name{"hydra.core.lib.math.cos"}},
+                        argument = Term{
+                          variable = Name{"_x"}}}}}},
+                argument = Term{
+                  literal = Literal{
+                    float = FloatValue{
+                      float64 = -2.0:float64}}}}}}})
         (ifElse
-          (equal name Name{"hydra.core.lib.math.tan"})
-          given(Term{
-            lambda = Lambda{
-              parameter = Name{"_x"},
-              domain = none,
-              body = Term{
-                application = Application{
-                  function = Term{
-                    application = Application{
-                      function = Term{
-                        variable = Name{"hydra.core.lib.math.pow"}},
-                      argument = Term{
-                        application = Application{
-                          function = Term{
-                            variable = Name{"hydra.core.lib.math.cos"}},
-                          argument = Term{
-                            variable = Name{"_x"}}}}}},
-                  argument = Term{
-                    literal = Literal{
-                      float = FloatValue{
-                        float64 = -2.0:float64}}}}}}})
+          (equal name Name{"hydra.core.lib.math.exp"})
+          (given Term{variable = Name{"hydra.core.lib.math.exp"}})
           (ifElse
-            (equal name Name{"hydra.core.lib.math.exp"})
-            given(Term{variable = Name{"hydra.core.lib.math.exp"}})
+            (equal name Name{"hydra.core.lib.math.log"})
+            (given Term{
+              lambda = Lambda{
+                parameter = Name{"_x"},
+                domain = none,
+                body = Term{
+                  application = Application{
+                    function = Term{
+                      application = Application{
+                        function = Term{
+                          variable = Name{"hydra.core.lib.math.pow"}},
+                        argument = Term{
+                          variable = Name{"_x"}}}},
+                    argument = Term{
+                      literal = Literal{
+                        float = FloatValue{
+                          float64 = -1.0:float64}}}}}}})
             (ifElse
-              (equal name Name{"hydra.core.lib.math.log"})
-              given(Term{
+              (equal name Name{"hydra.core.lib.math.sqrt"})
+              (given Term{
                 lambda = Lambda{
                   parameter = Name{"_x"},
                   domain = none,
@@ -473,52 +514,12 @@ term primitiveDerivative =
                       function = Term{
                         application = Application{
                           function = Term{
-                            variable = Name{"hydra.core.lib.math.pow"}},
+                            variable = Name{"hydra.core.lib.math.mulFloat64"}},
                           argument = Term{
-                            variable = Name{"_x"}}}},
+                            literal = Literal{
+                              float = FloatValue{
+                                float64 = 0.5:float64}}}}},
                       argument = Term{
-                        literal = Literal{
-                          float = FloatValue{
-                            float64 = -1.0:float64}}}}}}})
-              (ifElse
-                (equal name Name{"hydra.core.lib.math.sqrt"})
-                given(Term{
-                  lambda = Lambda{
-                    parameter = Name{"_x"},
-                    domain = none,
-                    body = Term{
-                      application = Application{
-                        function = Term{
-                          application = Application{
-                            function = Term{
-                              variable = Name{"hydra.core.lib.math.mulFloat64"}},
-                            argument = Term{
-                              literal = Literal{
-                                float = FloatValue{
-                                  float64 = 0.5:float64}}}}},
-                        argument = Term{
-                          application = Application{
-                            function = Term{
-                              application = Application{
-                                function = Term{
-                                  variable = Name{"hydra.core.lib.math.pow"}},
-                                argument = Term{
-                                  application = Application{
-                                    function = Term{
-                                      variable = Name{"hydra.core.lib.math.sqrt"}},
-                                    argument = Term{
-                                      variable = Name{"_x"}}}}}},
-                            argument = Term{
-                              literal = Literal{
-                                float = FloatValue{
-                                  float64 = -1.0:float64}}}}}}}}})
-                (ifElse
-                  (equal name Name{"hydra.core.lib.math.asin"})
-                  given(Term{
-                    lambda = Lambda{
-                      parameter = Name{"_x"},
-                      domain = none,
-                      body = Term{
                         application = Application{
                           function = Term{
                             application = Application{
@@ -529,122 +530,28 @@ term primitiveDerivative =
                                   function = Term{
                                     variable = Name{"hydra.core.lib.math.sqrt"}},
                                   argument = Term{
-                                    application = Application{
-                                      function = Term{
-                                        application = Application{
-                                          function = Term{
-                                            variable = Name{"hydra.core.lib.math.subFloat64"}},
-                                          argument = Term{
-                                            literal = Literal{
-                                              float = FloatValue{
-                                                float64 = 1.0:float64}}}}},
-                                      argument = Term{
-                                        application = Application{
-                                          function = Term{
-                                            application = Application{
-                                              function = Term{
-                                                variable = Name{"hydra.core.lib.math.mulFloat64"}},
-                                              argument = Term{
-                                                variable = Name{"_x"}}}},
-                                          argument = Term{
-                                            variable = Name{"_x"}}}}}}}}}},
+                                    variable = Name{"_x"}}}}}},
                           argument = Term{
                             literal = Literal{
                               float = FloatValue{
-                                float64 = -1.0:float64}}}}}}})
-                  (ifElse
-                    (equal name Name{"hydra.core.lib.math.acos"})
-                    given(Term{
-                      lambda = Lambda{
-                        parameter = Name{"_x"},
-                        domain = none,
-                        body = Term{
+                                float64 = -1.0:float64}}}}}}}}})
+              (ifElse
+                (equal name Name{"hydra.core.lib.math.asin"})
+                (given Term{
+                  lambda = Lambda{
+                    parameter = Name{"_x"},
+                    domain = none,
+                    body = Term{
+                      application = Application{
+                        function = Term{
                           application = Application{
                             function = Term{
-                              variable = Name{"hydra.core.lib.math.negateFloat64"}},
+                              variable = Name{"hydra.core.lib.math.pow"}},
                             argument = Term{
                               application = Application{
                                 function = Term{
-                                  application = Application{
-                                    function = Term{
-                                      variable = Name{"hydra.core.lib.math.pow"}},
-                                    argument = Term{
-                                      application = Application{
-                                        function = Term{
-                                          variable = Name{"hydra.core.lib.math.sqrt"}},
-                                        argument = Term{
-                                          application = Application{
-                                            function = Term{
-                                              application = Application{
-                                                function = Term{
-                                                  variable = Name{"hydra.core.lib.math.subFloat64"}},
-                                                argument = Term{
-                                                  literal = Literal{
-                                                    float = FloatValue{
-                                                      float64 = 1.0:float64}}}}},
-                                            argument = Term{
-                                              application = Application{
-                                                function = Term{
-                                                  application = Application{
-                                                    function = Term{
-                                                      variable = Name{"hydra.core.lib.math.mulFloat64"}},
-                                                    argument = Term{
-                                                      variable = Name{"_x"}}}},
-                                                argument = Term{
-                                                  variable = Name{"_x"}}}}}}}}}},
+                                  variable = Name{"hydra.core.lib.math.sqrt"}},
                                 argument = Term{
-                                  literal = Literal{
-                                    float = FloatValue{
-                                      float64 = -1.0:float64}}}}}}}}})
-                    (ifElse
-                      (equal name Name{"hydra.core.lib.math.atan"})
-                      given(Term{
-                        lambda = Lambda{
-                          parameter = Name{"_x"},
-                          domain = none,
-                          body = Term{
-                            application = Application{
-                              function = Term{
-                                application = Application{
-                                  function = Term{
-                                    variable = Name{"hydra.core.lib.math.pow"}},
-                                  argument = Term{
-                                    application = Application{
-                                      function = Term{
-                                        application = Application{
-                                          function = Term{
-                                            variable = Name{"hydra.core.lib.math.addFloat64"}},
-                                          argument = Term{
-                                            literal = Literal{
-                                              float = FloatValue{
-                                                float64 = 1.0:float64}}}}},
-                                      argument = Term{
-                                        application = Application{
-                                          function = Term{
-                                            application = Application{
-                                              function = Term{
-                                                variable = Name{"hydra.core.lib.math.mulFloat64"}},
-                                              argument = Term{
-                                                variable = Name{"_x"}}}},
-                                          argument = Term{
-                                            variable = Name{"_x"}}}}}}}},
-                              argument = Term{
-                                literal = Literal{
-                                  float = FloatValue{
-                                    float64 = -1.0:float64}}}}}}})
-                      (ifElse
-                        (equal name Name{"hydra.core.lib.math.sinh"})
-                        given(Term{variable = Name{"hydra.core.lib.math.cosh"}})
-                        (ifElse
-                          (equal name Name{"hydra.core.lib.math.cosh"})
-                          given(Term{variable = Name{"hydra.core.lib.math.sinh"}})
-                          (ifElse
-                            (equal name Name{"hydra.core.lib.math.tanh"})
-                            given(Term{
-                              lambda = Lambda{
-                                parameter = Name{"_x"},
-                                domain = none,
-                                body = Term{
                                   application = Application{
                                     function = Term{
                                       application = Application{
@@ -661,20 +568,176 @@ term primitiveDerivative =
                                             function = Term{
                                               variable = Name{"hydra.core.lib.math.mulFloat64"}},
                                             argument = Term{
-                                              application = Application{
-                                                function = Term{
-                                                  variable = Name{"hydra.core.lib.math.tanh"}},
-                                                argument = Term{
-                                                  variable = Name{"_x"}}}}}},
+                                              variable = Name{"_x"}}}},
+                                        argument = Term{
+                                          variable = Name{"_x"}}}}}}}}}},
+                        argument = Term{
+                          literal = Literal{
+                            float = FloatValue{
+                              float64 = -1.0:float64}}}}}}})
+                (ifElse
+                  (equal name Name{"hydra.core.lib.math.acos"})
+                  (given Term{
+                    lambda = Lambda{
+                      parameter = Name{"_x"},
+                      domain = none,
+                      body = Term{
+                        application = Application{
+                          function = Term{
+                            variable = Name{"hydra.core.lib.math.negateFloat64"}},
+                          argument = Term{
+                            application = Application{
+                              function = Term{
+                                application = Application{
+                                  function = Term{
+                                    variable = Name{"hydra.core.lib.math.pow"}},
+                                  argument = Term{
+                                    application = Application{
+                                      function = Term{
+                                        variable = Name{"hydra.core.lib.math.sqrt"}},
+                                      argument = Term{
+                                        application = Application{
+                                          function = Term{
+                                            application = Application{
+                                              function = Term{
+                                                variable = Name{"hydra.core.lib.math.subFloat64"}},
+                                              argument = Term{
+                                                literal = Literal{
+                                                  float = FloatValue{
+                                                    float64 = 1.0:float64}}}}},
+                                          argument = Term{
+                                            application = Application{
+                                              function = Term{
+                                                application = Application{
+                                                  function = Term{
+                                                    variable = Name{"hydra.core.lib.math.mulFloat64"}},
+                                                  argument = Term{
+                                                    variable = Name{"_x"}}}},
+                                              argument = Term{
+                                                variable = Name{"_x"}}}}}}}}}},
+                              argument = Term{
+                                literal = Literal{
+                                  float = FloatValue{
+                                    float64 = -1.0:float64}}}}}}}}})
+                  (ifElse
+                    (equal name Name{"hydra.core.lib.math.atan"})
+                    (given Term{
+                      lambda = Lambda{
+                        parameter = Name{"_x"},
+                        domain = none,
+                        body = Term{
+                          application = Application{
+                            function = Term{
+                              application = Application{
+                                function = Term{
+                                  variable = Name{"hydra.core.lib.math.pow"}},
+                                argument = Term{
+                                  application = Application{
+                                    function = Term{
+                                      application = Application{
+                                        function = Term{
+                                          variable = Name{"hydra.core.lib.math.addFloat64"}},
+                                        argument = Term{
+                                          literal = Literal{
+                                            float = FloatValue{
+                                              float64 = 1.0:float64}}}}},
+                                    argument = Term{
+                                      application = Application{
+                                        function = Term{
+                                          application = Application{
+                                            function = Term{
+                                              variable = Name{"hydra.core.lib.math.mulFloat64"}},
+                                            argument = Term{
+                                              variable = Name{"_x"}}}},
+                                        argument = Term{
+                                          variable = Name{"_x"}}}}}}}},
+                            argument = Term{
+                              literal = Literal{
+                                float = FloatValue{
+                                  float64 = -1.0:float64}}}}}}})
+                    (ifElse
+                      (equal name Name{"hydra.core.lib.math.sinh"})
+                      (given Term{variable = Name{"hydra.core.lib.math.cosh"}})
+                      (ifElse
+                        (equal name Name{"hydra.core.lib.math.cosh"})
+                        (given Term{variable = Name{"hydra.core.lib.math.sinh"}})
+                        (ifElse
+                          (equal name Name{"hydra.core.lib.math.tanh"})
+                          (given Term{
+                            lambda = Lambda{
+                              parameter = Name{"_x"},
+                              domain = none,
+                              body = Term{
+                                application = Application{
+                                  function = Term{
+                                    application = Application{
+                                      function = Term{
+                                        variable = Name{"hydra.core.lib.math.subFloat64"}},
+                                      argument = Term{
+                                        literal = Literal{
+                                          float = FloatValue{
+                                            float64 = 1.0:float64}}}}},
+                                  argument = Term{
+                                    application = Application{
+                                      function = Term{
+                                        application = Application{
+                                          function = Term{
+                                            variable = Name{"hydra.core.lib.math.mulFloat64"}},
+                                          argument = Term{
+                                            application = Application{
+                                              function = Term{
+                                                variable = Name{"hydra.core.lib.math.tanh"}},
+                                              argument = Term{
+                                                variable = Name{"_x"}}}}}},
+                                      argument = Term{
+                                        application = Application{
+                                          function = Term{
+                                            variable = Name{"hydra.core.lib.math.tanh"}},
+                                          argument = Term{
+                                            variable = Name{"_x"}}}}}}}}}})
+                          (ifElse
+                            (equal name Name{"hydra.core.lib.math.asinh"})
+                            (given Term{
+                              lambda = Lambda{
+                                parameter = Name{"_x"},
+                                domain = none,
+                                body = Term{
+                                  application = Application{
+                                    function = Term{
+                                      application = Application{
+                                        function = Term{
+                                          variable = Name{"hydra.core.lib.math.pow"}},
                                         argument = Term{
                                           application = Application{
                                             function = Term{
-                                              variable = Name{"hydra.core.lib.math.tanh"}},
+                                              variable = Name{"hydra.core.lib.math.sqrt"}},
                                             argument = Term{
-                                              variable = Name{"_x"}}}}}}}}}})
+                                              application = Application{
+                                                function = Term{
+                                                  application = Application{
+                                                    function = Term{
+                                                      variable = Name{"hydra.core.lib.math.addFloat64"}},
+                                                    argument = Term{
+                                                      application = Application{
+                                                        function = Term{
+                                                          application = Application{
+                                                            function = Term{
+                                                              variable = Name{"hydra.core.lib.math.mulFloat64"}},
+                                                            argument = Term{
+                                                              variable = Name{"_x"}}}},
+                                                        argument = Term{
+                                                          variable = Name{"_x"}}}}}},
+                                                argument = Term{
+                                                  literal = Literal{
+                                                    float = FloatValue{
+                                                      float64 = 1.0:float64}}}}}}}}},
+                                    argument = Term{
+                                      literal = Literal{
+                                        float = FloatValue{
+                                          float64 = -1.0:float64}}}}}}})
                             (ifElse
-                              (equal name Name{"hydra.core.lib.math.asinh"})
-                              given(Term{
+                              (equal name Name{"hydra.core.lib.math.acosh"})
+                              (given Term{
                                 lambda = Lambda{
                                   parameter = Name{"_x"},
                                   domain = none,
@@ -693,7 +756,7 @@ term primitiveDerivative =
                                                   function = Term{
                                                     application = Application{
                                                       function = Term{
-                                                        variable = Name{"hydra.core.lib.math.addFloat64"}},
+                                                        variable = Name{"hydra.core.lib.math.subFloat64"}},
                                                       argument = Term{
                                                         application = Application{
                                                           function = Term{
@@ -713,8 +776,8 @@ term primitiveDerivative =
                                           float = FloatValue{
                                             float64 = -1.0:float64}}}}}}})
                               (ifElse
-                                (equal name Name{"hydra.core.lib.math.acosh"})
-                                given(Term{
+                                (equal name Name{"hydra.core.lib.math.atanh"})
+                                (given Term{
                                   lambda = Lambda{
                                     parameter = Name{"_x"},
                                     domain = none,
@@ -727,110 +790,88 @@ term primitiveDerivative =
                                             argument = Term{
                                               application = Application{
                                                 function = Term{
-                                                  variable = Name{"hydra.core.lib.math.sqrt"}},
+                                                  application = Application{
+                                                    function = Term{
+                                                      variable = Name{"hydra.core.lib.math.subFloat64"}},
+                                                    argument = Term{
+                                                      literal = Literal{
+                                                        float = FloatValue{
+                                                          float64 = 1.0:float64}}}}},
                                                 argument = Term{
                                                   application = Application{
                                                     function = Term{
                                                       application = Application{
                                                         function = Term{
-                                                          variable = Name{"hydra.core.lib.math.subFloat64"}},
+                                                          variable = Name{"hydra.core.lib.math.mulFloat64"}},
                                                         argument = Term{
-                                                          application = Application{
-                                                            function = Term{
-                                                              application = Application{
-                                                                function = Term{
-                                                                  variable = Name{"hydra.core.lib.math.mulFloat64"}},
-                                                                argument = Term{
-                                                                  variable = Name{"_x"}}}},
-                                                            argument = Term{
-                                                              variable = Name{"_x"}}}}}},
+                                                          variable = Name{"_x"}}}},
                                                     argument = Term{
-                                                      literal = Literal{
-                                                        float = FloatValue{
-                                                          float64 = 1.0:float64}}}}}}}}},
+                                                      variable = Name{"_x"}}}}}}}},
                                         argument = Term{
                                           literal = Literal{
                                             float = FloatValue{
                                               float64 = -1.0:float64}}}}}}})
                                 (ifElse
-                                  (equal name Name{"hydra.core.lib.math.atanh"})
-                                  given(Term{
+                                  (equal name Name{"hydra.core.lib.math.negate"})
+                                  (given Term{
                                     lambda = Lambda{
                                       parameter = Name{"_x"},
                                       domain = none,
                                       body = Term{
-                                        application = Application{
-                                          function = Term{
-                                            application = Application{
-                                              function = Term{
-                                                variable = Name{"hydra.core.lib.math.pow"}},
-                                              argument = Term{
-                                                application = Application{
-                                                  function = Term{
-                                                    application = Application{
-                                                      function = Term{
-                                                        variable = Name{"hydra.core.lib.math.subFloat64"}},
-                                                      argument = Term{
-                                                        literal = Literal{
-                                                          float = FloatValue{
-                                                            float64 = 1.0:float64}}}}},
-                                                  argument = Term{
-                                                    application = Application{
-                                                      function = Term{
-                                                        application = Application{
-                                                          function = Term{
-                                                            variable = Name{"hydra.core.lib.math.mulFloat64"}},
-                                                          argument = Term{
-                                                            variable = Name{"_x"}}}},
-                                                      argument = Term{
-                                                        variable = Name{"_x"}}}}}}}},
-                                          argument = Term{
+                                        literal = Literal{
+                                          float = FloatValue{
+                                            float64 = -1.0:float64}}}}})
+                                  (ifElse
+                                    (equal name Name{"hydra.core.lib.math.abs"})
+                                    (given Term{variable = Name{"hydra.core.lib.math.signum"}})
+                                    (ifElse
+                                      (equal name Name{"hydra.core.lib.math.ceiling"})
+                                      (given Term{
+                                        lambda = Lambda{
+                                          parameter = Name{"_x"},
+                                          domain = none,
+                                          body = Term{
                                             literal = Literal{
                                               float = FloatValue{
-                                                float64 = -1.0:float64}}}}}}})
-                                  (ifElse
-                                    (equal name Name{"hydra.core.lib.math.negate"})
-                                    given(Term{
-                                      lambda = Lambda{
-                                        parameter = Name{"_x"},
-                                        domain = none,
-                                        body = Term{literal = Literal{float = FloatValue{float64 = -1.0:float64}}}}})
-                                    (ifElse
-                                      (equal name Name{"hydra.core.lib.math.abs"})
-                                      given(Term{variable = Name{"hydra.core.lib.math.signum"}})
+                                                float64 = 0.0:float64}}}}})
                                       (ifElse
-                                        (equal name Name{"hydra.core.lib.math.ceiling"})
-                                        given(Term{
+                                        (equal name Name{"hydra.core.lib.math.floor"})
+                                        (given Term{
                                           lambda = Lambda{
                                             parameter = Name{"_x"},
                                             domain = none,
-                                            body = Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}}}})
+                                            body = Term{
+                                              literal = Literal{
+                                                float = FloatValue{
+                                                  float64 = 0.0:float64}}}}})
                                         (ifElse
-                                          (equal name Name{"hydra.core.lib.math.floor"})
-                                          given(Term{
+                                          (equal name Name{"hydra.core.lib.math.round"})
+                                          (given Term{
                                             lambda = Lambda{
                                               parameter = Name{"_x"},
                                               domain = none,
-                                              body = Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}}}})
+                                              body = Term{
+                                                literal = Literal{
+                                                  float = FloatValue{
+                                                    float64 = 0.0:float64}}}}})
                                           (ifElse
-                                            (equal name Name{"hydra.core.lib.math.round"})
-                                            given(Term{
+                                            (equal name Name{"hydra.core.lib.math.truncate"})
+                                            (given Term{
                                               lambda = Lambda{
                                                 parameter = Name{"_x"},
                                                 domain = none,
-                                                body = Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}}}})
+                                                body = Term{
+                                                  literal = Literal{
+                                                    float = FloatValue{
+                                                      float64 = 0.0:float64}}}}})
                                             (ifElse
-                                              (equal name Name{"hydra.core.lib.math.truncate"})
-                                              given(Term{
+                                              (equal name Name{"hydra.core.lib.math.signum"})
+                                              (given Term{
                                                 lambda = Lambda{
                                                   parameter = Name{"_x"},
                                                   domain = none,
-                                                  body = Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}}}})
-                                              (ifElse
-                                                (equal name Name{"hydra.core.lib.math.signum"})
-                                                given(Term{
-                                                  lambda = Lambda{
-                                                    parameter = Name{"_x"},
-                                                    domain = none,
-                                                    body = Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}}}})
-                                                none)))))))))))))))))))))
+                                                  body = Term{
+                                                    literal = Literal{
+                                                      float = FloatValue{
+                                                        float64 = 0.0:float64}}}}})
+                                              none)))))))))))))))))))))

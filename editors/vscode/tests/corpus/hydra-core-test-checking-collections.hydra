@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Collection type checking test cases: lists, sets, maps
 module hydra.core.test.checking.collections
 
@@ -486,7 +487,7 @@ term monomorphicMapsTests =
                   (inferTypeOf
                     testContext
                     testGraph
-                    Term{map = {=}}),
+                    Term{map = map{}}),
             expected = λ_. `type`
                   Type{
                     forall = ForallType{
@@ -516,7 +517,7 @@ term monomorphicMapsTests =
                     testContext
                     testGraph
                     Term{
-                      map = {
+                      map = map{
                         Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{literal = Literal{string = "one"}},
                         Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}} = Term{literal = Literal{string = "two"}}}}),
             expected = λ_. `type`
@@ -545,7 +546,7 @@ term monomorphicMapsTests =
                     testContext
                     testGraph
                     Term{
-                      map = {
+                      map = map{
                         Term{literal = Literal{string = "a"}} = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                         Term{literal = Literal{string = "b"}} = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}}),
             expected = λ_. `type`
@@ -574,7 +575,7 @@ term monomorphicMapsTests =
                     testContext
                     testGraph
                     Term{
-                      map = {
+                      map = map{
                         Term{literal = Literal{integer = IntegerValue{bigint = 42:bigint}}} = Term{literal = Literal{boolean = true}}}}),
             expected = λ_. `type`
                   Type{
@@ -613,7 +614,7 @@ term polymorphicMapsTests =
                         parameter = Name{"k"},
                         domain = none,
                         body = Term{
-                          map = {
+                          map = map{
                             Term{variable = Name{"k"}} = Term{literal = Literal{string = "value"}}}}}}),
             expected = λ_. `type`
                   Type{
@@ -650,7 +651,7 @@ term polymorphicMapsTests =
                         parameter = Name{"v"},
                         domain = none,
                         body = Term{
-                          map = {
+                          map = map{
                             Term{literal = Literal{string = "key"}} = Term{variable = Name{"v"}}}}}}),
             expected = λ_. `type`
                   Type{
@@ -691,7 +692,7 @@ term polymorphicMapsTests =
                             parameter = Name{"v"},
                             domain = none,
                             body = Term{
-                              map = {
+                              map = map{
                                 Term{variable = Name{"k"}} = Term{variable = Name{"v"}}}}}}}}),
             expected = λ_. `type`
                   Type{
@@ -734,7 +735,7 @@ term polymorphicMapsTests =
                         parameter = Name{"x"},
                         domain = none,
                         body = Term{
-                          map = {
+                          map = map{
                             Term{variable = Name{"x"}} = Term{variable = Name{"x"}}}}}}),
             expected = λ_. `type`
                   Type{
@@ -775,7 +776,7 @@ term mapsInComplexContextsTests =
                     Term{
                       pair = (
                           Term{
-                            map = {
+                            map = map{
                               Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{literal = Literal{string = "one"}}}},
                           Term{literal = Literal{string = "context"}})}),
             expected = λ_. `type`
@@ -809,9 +810,9 @@ term mapsInComplexContextsTests =
                     testContext
                     testGraph
                     Term{
-                      map = {
+                      map = map{
                         Term{literal = Literal{string = "outer"}} = Term{
-                          map = {
+                          map = map{
                             Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{literal = Literal{boolean = true}}}}}}),
             expected = λ_. `type`
                   Type{
@@ -849,7 +850,7 @@ term mapsInComplexContextsTests =
                           Binding{
                             name = Name{"lookup"},
                             term = Term{
-                              map = {
+                              map = map{
                                 Term{literal = Literal{string = "key1"}} = Term{literal = Literal{integer = IntegerValue{int32 = 100:int32}}},
                                 Term{literal = Literal{string = "key2"}} = Term{literal = Literal{integer = IntegerValue{int32 = 200:int32}}}}},
                             typeScheme = none}],
@@ -888,7 +889,7 @@ term mapsWithComplexTypesTests =
                     testContext
                     testGraph
                     Term{
-                      map = {
+                      map = map{
                         Term{literal = Literal{string = "person1"}} = Term{
                           record = Record{
                             typeName = testTypePersonName,
@@ -920,7 +921,7 @@ term mapsWithComplexTypesTests =
                     testContext
                     testGraph
                     Term{
-                      map = {
+                      map = map{
                         Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{list = [Term{literal = Literal{string = "a"}}, Term{literal = Literal{string = "b"}}]},
                         Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}} = Term{list = [Term{literal = Literal{string = "c"}}, Term{literal = Literal{string = "d"}}]}}}),
             expected = λ_. `type`
@@ -950,7 +951,7 @@ term mapsWithComplexTypesTests =
                     testContext
                     testGraph
                     Term{
-                      map = {
+                      map = map{
                         Term{literal = Literal{string = "coords"}} = Term{
                           pair = (
                               Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}},
@@ -1000,7 +1001,7 @@ term monomorphicSetsTests =
                   (inferTypeOf
                     testContext
                     testGraph
-                    Term{set = {}}),
+                    Term{set = set{}}),
             expected = λ_. `type`
                   Type{
                     forall = ForallType{
@@ -1024,7 +1025,7 @@ term monomorphicSetsTests =
                     testContext
                     testGraph
                     Term{
-                      set = {
+                      set = set{
                         Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                         Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                         Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}}}),
@@ -1050,7 +1051,7 @@ term monomorphicSetsTests =
                     testContext
                     testGraph
                     Term{
-                      set = {
+                      set = set{
                         Term{literal = Literal{string = "apple"}},
                         Term{literal = Literal{string = "banana"}},
                         Term{literal = Literal{string = "cherry"}}}}),
@@ -1075,7 +1076,7 @@ term monomorphicSetsTests =
                     testContext
                     testGraph
                     Term{
-                      set = {
+                      set = set{
                         Term{literal = Literal{boolean = true}}}}),
             expected = λ_. `type`
                   Type{
@@ -1109,7 +1110,7 @@ term polymorphicSetsTests =
                         parameter = Name{"x"},
                         domain = none,
                         body = Term{
-                          set = {
+                          set = set{
                             Term{variable = Name{"x"}}}}}}),
             expected = λ_. `type`
                   Type{
@@ -1142,7 +1143,7 @@ term polymorphicSetsTests =
                         parameter = Name{"x"},
                         domain = none,
                         body = Term{
-                          set = {
+                          set = set{
                             Term{variable = Name{"x"}}}}}}),
             expected = λ_. `type`
                   Type{
@@ -1179,7 +1180,7 @@ term polymorphicSetsTests =
                             parameter = Name{"y"},
                             domain = none,
                             body = Term{
-                              set = {
+                              set = set{
                                 Term{variable = Name{"x"}},
                                 Term{variable = Name{"y"}}}}}}}}),
             expected = λ_. `type`
@@ -1222,7 +1223,7 @@ term setsInComplexContextsTests =
                     Term{
                       pair = (
                           Term{
-                            set = {
+                            set = set{
                               Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}},
                           Term{literal = Literal{string = "context"}})}),
@@ -1258,7 +1259,7 @@ term setsInComplexContextsTests =
                           Binding{
                             name = Name{"numbers"},
                             term = Term{
-                              set = {
+                              set = set{
                                 Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}},
                                 Term{literal = Literal{integer = IntegerValue{int32 = 20:int32}}},
                                 Term{literal = Literal{integer = IntegerValue{int32 = 30:int32}}}}},
@@ -1294,7 +1295,7 @@ term nestedSetsTests =
                     testContext
                     testGraph
                     Term{
-                      set = {
+                      set = set{
                         Term{list = [Term{literal = Literal{string = "a"}}, Term{literal = Literal{string = "b"}}]},
                         Term{list = [Term{literal = Literal{string = "c"}}, Term{literal = Literal{string = "d"}}]}}}),
             expected = λ_. `type`
@@ -1319,7 +1320,7 @@ term nestedSetsTests =
                     testContext
                     testGraph
                     Term{
-                      set = {
+                      set = set{
                         Term{
                           pair = (
                               Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
@@ -1356,8 +1357,8 @@ term nestedSetsTests =
                     testContext
                     testGraph
                     Term{
-                      set = {
-                        Term{set = {Term{literal = Literal{string = "nested"}}}}}}),
+                      set = set{
+                        Term{set = set{Term{literal = Literal{string = "nested"}}}}}}),
             expected = λ_. `type`
                   Type{
                     set = Type{
@@ -1387,7 +1388,7 @@ term setsWithComplexTypesTests =
                     testContext
                     testGraph
                     Term{
-                      set = {
+                      set = set{
                         Term{
                           record = Record{
                             typeName = testTypePersonName,
@@ -1415,9 +1416,9 @@ term setsWithComplexTypesTests =
                     testContext
                     testGraph
                     Term{
-                      set = {
+                      set = set{
                         Term{optional = none},
-                        Term{optional = given(Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}})}}}),
+                        Term{optional = given Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}}}),
             expected = λ_. `type`
                   Type{
                     set = Type{
@@ -1441,9 +1442,9 @@ term setsWithComplexTypesTests =
                     testContext
                     testGraph
                     Term{
-                      set = {
+                      set = set{
                         Term{
-                          map = {
+                          map = map{
                             Term{literal = Literal{string = "key"}} = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}}}}),
             expected = λ_. `type`
                   Type{

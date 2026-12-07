@@ -1,51 +1,50 @@
+# hydra-syntax: 2
 ## String representations of hydra.core.variants types
 module hydra.core.print.variants
 
 import hydra.core.variants
 
 ## Print a term variant as a string
-term termVariant =
-  λv. case TermVariant v {
-      annotated _ = "annotated",
-      application _ = "application",
-      cases _ = "cases",
-      either _ = "either",
-      lambda _ = "lambda",
-      let _ = "let",
-      list _ = "list",
-      literal _ = "literal",
-      map _ = "map",
-      optional _ = "optional",
-      pair _ = "pair",
-      project _ = "project",
-      record _ = "record",
-      set _ = "set",
-      typeLambda _ = "typeLambda",
-      typeApplication _ = "typeApplication",
-      inject _ = "inject",
-      unit _ = "unit",
-      unwrap _ = "unwrap",
-      variable _ = "variable",
-      wrap _ = "wrap"}
+term termVariant = λv. case TermVariant v {
+    annotated _ = "annotated",
+    application _ = "application",
+    cases _ = "cases",
+    either _ = "either",
+    lambda _ = "lambda",
+    let _ = "let",
+    list _ = "list",
+    literal _ = "literal",
+    map _ = "map",
+    optional _ = "optional",
+    pair _ = "pair",
+    project _ = "project",
+    record _ = "record",
+    set _ = "set",
+    typeLambda _ = "typeLambda",
+    typeApplication _ = "typeApplication",
+    inject _ = "inject",
+    unit _ = "unit",
+    unwrap _ = "unwrap",
+    variable _ = "variable",
+    wrap _ = "wrap"}
 
 ## Print a type variant as a string
-term typeVariant =
-  λv. case TypeVariant v {
-      annotated _ = "annotated",
-      application _ = "application",
-      effect _ = "effect",
-      either _ = "either",
-      forall _ = "forall",
-      function _ = "function",
-      list _ = "list",
-      literal _ = "literal",
-      map _ = "map",
-      optional _ = "optional",
-      pair _ = "pair",
-      record _ = "record",
-      set _ = "set",
-      union _ = "union",
-      unit _ = "unit",
-      variable _ = "variable",
-      void _ = "void",
-      wrap _ = "wrap"}
+term typeVariant = λv. case TypeVariant v {
+    annotated _ = "annotated",
+    application _ = "application",
+    effect _ = "effect",
+    either _ = "either",
+    forall _ = "forall",
+    function _ = "function",
+    list _ = "list",
+    literal _ = "literal",
+    map _ = "map",
+    optional _ = "optional",
+    pair _ = "pair",
+    record _ = "record",
+    set _ = "set",
+    union _ = "union",
+    unit _ = "unit",
+    variable _ = "variable",
+    void _ = "void",
+    wrap _ = "wrap"}

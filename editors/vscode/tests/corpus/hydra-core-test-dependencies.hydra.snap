@@ -1,3 +1,5 @@
+># hydra-syntax: 2
+#^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
 >## Test cases for dependency analysis and let-term transformations
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
@@ -9153,16 +9155,16 @@
 #                                                 ^ source.hydra variable.other.hydra
 #                                                  ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                   ^ source.hydra
->                                  {=}}}}),
+>                                  map{}}}}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                  ^ source.hydra
-#                                   ^ source.hydra keyword.operator.equals.hydra
-#                                    ^ source.hydra
-#                                     ^ source.hydra punctuation.definition.fields.end.hydra
+#                                  ^^^ source.hydra entity.name.type.nominal.hydra
+#                                     ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                      ^ source.hydra punctuation.definition.fields.end.hydra
 #                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                        ^ source.hydra
-#                                         ^^ source.hydra
+#                                        ^ source.hydra punctuation.definition.fields.end.hydra
+#                                         ^ source.hydra punctuation.definition.fields.end.hydra
+#                                          ^ source.hydra
+#                                           ^^ source.hydra
 >                expected = λ_. `term`
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -9365,17 +9367,17 @@
 #                                               ^ source.hydra variable.other.hydra
 #                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                 ^ source.hydra
->                                {=}}}}}},
+>                                map{}}}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                ^ source.hydra
-#                                 ^ source.hydra keyword.operator.equals.hydra
-#                                  ^ source.hydra
-#                                   ^ source.hydra punctuation.definition.fields.end.hydra
+#                                ^^^ source.hydra entity.name.type.nominal.hydra
+#                                   ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                     ^ source.hydra punctuation.definition.fields.end.hydra
 #                                      ^ source.hydra punctuation.definition.fields.end.hydra
 #                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                        ^^ source.hydra
+#                                        ^ source.hydra punctuation.definition.fields.end.hydra
+#                                         ^ source.hydra punctuation.definition.fields.end.hydra
+#                                          ^^ source.hydra
 >            description = none,
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -9637,18 +9639,18 @@
 #                                                     ^ source.hydra variable.other.hydra
 #                                                      ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                       ^ source.hydra
->                                      {=}}}}}}),
+>                                      map{}}}}}}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                      ^ source.hydra
-#                                       ^ source.hydra keyword.operator.equals.hydra
-#                                        ^ source.hydra
-#                                         ^ source.hydra punctuation.definition.fields.end.hydra
+#                                      ^^^ source.hydra entity.name.type.nominal.hydra
+#                                         ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                          ^ source.hydra punctuation.definition.fields.end.hydra
 #                                           ^ source.hydra punctuation.definition.fields.end.hydra
 #                                            ^ source.hydra punctuation.definition.fields.end.hydra
 #                                             ^ source.hydra punctuation.definition.fields.end.hydra
-#                                              ^ source.hydra
-#                                               ^^ source.hydra
+#                                              ^ source.hydra punctuation.definition.fields.end.hydra
+#                                               ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                ^ source.hydra
+#                                                 ^^ source.hydra
 >                expected = λ_. `term`
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -9849,19 +9851,19 @@
 #                                                   ^ source.hydra variable.other.hydra
 #                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                     ^ source.hydra
->                                    {=}}}}}}}},
+>                                    map{}}}}}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                    ^ source.hydra
-#                                     ^ source.hydra keyword.operator.equals.hydra
-#                                      ^ source.hydra
-#                                       ^ source.hydra punctuation.definition.fields.end.hydra
+#                                    ^^^ source.hydra entity.name.type.nominal.hydra
+#                                       ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                        ^ source.hydra punctuation.definition.fields.end.hydra
 #                                         ^ source.hydra punctuation.definition.fields.end.hydra
 #                                          ^ source.hydra punctuation.definition.fields.end.hydra
 #                                           ^ source.hydra punctuation.definition.fields.end.hydra
 #                                            ^ source.hydra punctuation.definition.fields.end.hydra
 #                                             ^ source.hydra punctuation.definition.fields.end.hydra
-#                                              ^^ source.hydra
+#                                              ^ source.hydra punctuation.definition.fields.end.hydra
+#                                               ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                ^^ source.hydra
 >            description = none,
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -10160,20 +10162,20 @@
 #                                                         ^ source.hydra variable.other.hydra
 #                                                          ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                           ^ source.hydra
->                                          {=}}}}}}}}),
+>                                          map{}}}}}}}}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                          ^ source.hydra
-#                                           ^ source.hydra keyword.operator.equals.hydra
-#                                            ^ source.hydra
-#                                             ^ source.hydra punctuation.definition.fields.end.hydra
+#                                          ^^^ source.hydra entity.name.type.nominal.hydra
+#                                             ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                              ^ source.hydra punctuation.definition.fields.end.hydra
 #                                               ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                 ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                  ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                   ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                    ^ source.hydra
-#                                                     ^^ source.hydra
+#                                                    ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                     ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                      ^ source.hydra
+#                                                       ^^ source.hydra
 >                expected = λ_. `term`
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -10411,12 +10413,10 @@
 #                                                       ^ source.hydra variable.other.hydra
 #                                                        ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                         ^ source.hydra
->                                        {=}}}}}}}}}},
+>                                        map{}}}}}}}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                        ^ source.hydra
-#                                         ^ source.hydra keyword.operator.equals.hydra
-#                                          ^ source.hydra
-#                                           ^ source.hydra punctuation.definition.fields.end.hydra
+#                                        ^^^ source.hydra entity.name.type.nominal.hydra
+#                                           ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                            ^ source.hydra punctuation.definition.fields.end.hydra
 #                                             ^ source.hydra punctuation.definition.fields.end.hydra
 #                                              ^ source.hydra punctuation.definition.fields.end.hydra
@@ -10425,7 +10425,9 @@
 #                                                 ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                  ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                   ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                    ^^ source.hydra
+#                                                    ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                     ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                      ^^ source.hydra
 >            description = none,
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -10685,20 +10687,20 @@
 #                                                         ^ source.hydra variable.other.hydra
 #                                                          ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                           ^ source.hydra
->                                          {=}}}}}}}}),
+>                                          map{}}}}}}}}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                          ^ source.hydra
-#                                           ^ source.hydra keyword.operator.equals.hydra
-#                                            ^ source.hydra
-#                                             ^ source.hydra punctuation.definition.fields.end.hydra
+#                                          ^^^ source.hydra entity.name.type.nominal.hydra
+#                                             ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                              ^ source.hydra punctuation.definition.fields.end.hydra
 #                                               ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                 ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                  ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                   ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                    ^ source.hydra
-#                                                     ^^ source.hydra
+#                                                    ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                     ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                      ^ source.hydra
+#                                                       ^^ source.hydra
 >                expected = λ_. `term`
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -10897,12 +10899,10 @@
 #                                                       ^ source.hydra variable.other.hydra
 #                                                        ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                         ^ source.hydra
->                                        {=}}}}}}}}}},
+>                                        map{}}}}}}}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                        ^ source.hydra
-#                                         ^ source.hydra keyword.operator.equals.hydra
-#                                          ^ source.hydra
-#                                           ^ source.hydra punctuation.definition.fields.end.hydra
+#                                        ^^^ source.hydra entity.name.type.nominal.hydra
+#                                           ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                            ^ source.hydra punctuation.definition.fields.end.hydra
 #                                             ^ source.hydra punctuation.definition.fields.end.hydra
 #                                              ^ source.hydra punctuation.definition.fields.end.hydra
@@ -10911,7 +10911,9 @@
 #                                                 ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                  ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                   ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                    ^^ source.hydra
+#                                                    ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                     ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                      ^^ source.hydra
 >            description = none,
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -11175,16 +11177,16 @@
 #                                                 ^ source.hydra variable.other.hydra
 #                                                  ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                   ^ source.hydra
->                                  {=}}}}),
+>                                  map{}}}}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                  ^ source.hydra
-#                                   ^ source.hydra keyword.operator.equals.hydra
-#                                    ^ source.hydra
-#                                     ^ source.hydra punctuation.definition.fields.end.hydra
+#                                  ^^^ source.hydra entity.name.type.nominal.hydra
+#                                     ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                      ^ source.hydra punctuation.definition.fields.end.hydra
 #                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                        ^ source.hydra
-#                                         ^^ source.hydra
+#                                        ^ source.hydra punctuation.definition.fields.end.hydra
+#                                         ^ source.hydra punctuation.definition.fields.end.hydra
+#                                          ^ source.hydra
+#                                           ^^ source.hydra
 >                expected = λ_. `term`
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -11387,17 +11389,17 @@
 #                                               ^ source.hydra variable.other.hydra
 #                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                 ^ source.hydra
->                                {=}}}}}},
+>                                map{}}}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                ^ source.hydra
-#                                 ^ source.hydra keyword.operator.equals.hydra
-#                                  ^ source.hydra
-#                                   ^ source.hydra punctuation.definition.fields.end.hydra
+#                                ^^^ source.hydra entity.name.type.nominal.hydra
+#                                   ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                     ^ source.hydra punctuation.definition.fields.end.hydra
 #                                      ^ source.hydra punctuation.definition.fields.end.hydra
 #                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                        ^^ source.hydra
+#                                        ^ source.hydra punctuation.definition.fields.end.hydra
+#                                         ^ source.hydra punctuation.definition.fields.end.hydra
+#                                          ^^ source.hydra
 >            description = none,
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -14720,7 +14722,7 @@
 #                                ^ source.hydra punctuation.separator.binder.hydra
 #                                 ^ source.hydra
 #                                  ^^^^^^ source.hydra variable.other.hydra
->                              ["(", Name[] (first pair), ", ", `term` (second pair), ")"])
+>                              ["(", Name/ (first pair), ", ", `term` (second pair), ")"])
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^ source.hydra
 #                               ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
@@ -14728,34 +14730,33 @@
 #                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                  ^^ source.hydra
 #                                    ^^^^ source.hydra entity.name.type.nominal.hydra
-#                                        ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                         ^ source.hydra punctuation.definition.projection.end.hydra
+#                                        ^ source.hydra punctuation.definition.projection.hydra
+#                                         ^ source.hydra
 #                                          ^ source.hydra
-#                                           ^ source.hydra
-#                                            ^^^^^ source.hydra variable.other.hydra
-#                                                 ^ source.hydra
-#                                                  ^^^^ source.hydra variable.other.hydra
-#                                                      ^ source.hydra
-#                                                       ^^ source.hydra
-#                                                         ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                          ^^ source.hydra string.quoted.double.hydra
-#                                                            ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                             ^^ source.hydra
-#                                                               ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                                                                ^^^^ source.hydra variable.other.escaped.hydra
-#                                                                    ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#                                           ^^^^^ source.hydra variable.other.hydra
+#                                                ^ source.hydra
+#                                                 ^^^^ source.hydra variable.other.hydra
+#                                                     ^ source.hydra
+#                                                      ^^ source.hydra
+#                                                        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                                         ^^ source.hydra string.quoted.double.hydra
+#                                                           ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                            ^^ source.hydra
+#                                                              ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
+#                                                               ^^^^ source.hydra variable.other.escaped.hydra
+#                                                                   ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#                                                                    ^ source.hydra
 #                                                                     ^ source.hydra
-#                                                                      ^ source.hydra
-#                                                                       ^^^^^^ source.hydra variable.other.hydra
-#                                                                             ^ source.hydra
-#                                                                              ^^^^ source.hydra variable.other.hydra
-#                                                                                  ^ source.hydra
-#                                                                                   ^^ source.hydra
-#                                                                                     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                                                      ^ source.hydra string.quoted.double.hydra
-#                                                                                       ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                      ^^^^^^ source.hydra variable.other.hydra
+#                                                                            ^ source.hydra
+#                                                                             ^^^^ source.hydra variable.other.hydra
+#                                                                                 ^ source.hydra
+#                                                                                  ^^ source.hydra
+#                                                                                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                                                                     ^ source.hydra string.quoted.double.hydra
+#                                                                                      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                                       ^ source.hydra
 #                                                                                        ^ source.hydra
-#                                                                                         ^ source.hydra
 >                          group)
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^^ source.hydra variable.other.hydra
@@ -14859,7 +14860,7 @@
 #                                ^ source.hydra punctuation.separator.binder.hydra
 #                                 ^ source.hydra
 #                                  ^^^^^^ source.hydra variable.other.hydra
->                              ["(", Name[] (first pair), ", ", `term` (second pair), ")"])
+>                              ["(", Name/ (first pair), ", ", `term` (second pair), ")"])
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^ source.hydra
 #                               ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
@@ -14867,34 +14868,33 @@
 #                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                  ^^ source.hydra
 #                                    ^^^^ source.hydra entity.name.type.nominal.hydra
-#                                        ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                         ^ source.hydra punctuation.definition.projection.end.hydra
+#                                        ^ source.hydra punctuation.definition.projection.hydra
+#                                         ^ source.hydra
 #                                          ^ source.hydra
-#                                           ^ source.hydra
-#                                            ^^^^^ source.hydra variable.other.hydra
-#                                                 ^ source.hydra
-#                                                  ^^^^ source.hydra variable.other.hydra
-#                                                      ^ source.hydra
-#                                                       ^^ source.hydra
-#                                                         ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                          ^^ source.hydra string.quoted.double.hydra
-#                                                            ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                             ^^ source.hydra
-#                                                               ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                                                                ^^^^ source.hydra variable.other.escaped.hydra
-#                                                                    ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#                                           ^^^^^ source.hydra variable.other.hydra
+#                                                ^ source.hydra
+#                                                 ^^^^ source.hydra variable.other.hydra
+#                                                     ^ source.hydra
+#                                                      ^^ source.hydra
+#                                                        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                                         ^^ source.hydra string.quoted.double.hydra
+#                                                           ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                            ^^ source.hydra
+#                                                              ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
+#                                                               ^^^^ source.hydra variable.other.escaped.hydra
+#                                                                   ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#                                                                    ^ source.hydra
 #                                                                     ^ source.hydra
-#                                                                      ^ source.hydra
-#                                                                       ^^^^^^ source.hydra variable.other.hydra
-#                                                                             ^ source.hydra
-#                                                                              ^^^^ source.hydra variable.other.hydra
-#                                                                                  ^ source.hydra
-#                                                                                   ^^ source.hydra
-#                                                                                     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                                                      ^ source.hydra string.quoted.double.hydra
-#                                                                                       ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                      ^^^^^^ source.hydra variable.other.hydra
+#                                                                            ^ source.hydra
+#                                                                             ^^^^ source.hydra variable.other.hydra
+#                                                                                 ^ source.hydra
+#                                                                                  ^^ source.hydra
+#                                                                                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                                                                     ^ source.hydra string.quoted.double.hydra
+#                                                                                      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                                       ^ source.hydra
 #                                                                                        ^ source.hydra
-#                                                                                         ^ source.hydra
 >                          group)
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^^ source.hydra variable.other.hydra
@@ -15051,7 +15051,7 @@
 #                                ^ source.hydra punctuation.separator.binder.hydra
 #                                 ^ source.hydra
 #                                  ^^^^^^ source.hydra variable.other.hydra
->                              ["(", Name[] (first pair), ", ", `term` (second pair), ")"])
+>                              ["(", Name/ (first pair), ", ", `term` (second pair), ")"])
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^ source.hydra
 #                               ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
@@ -15059,34 +15059,33 @@
 #                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                  ^^ source.hydra
 #                                    ^^^^ source.hydra entity.name.type.nominal.hydra
-#                                        ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                         ^ source.hydra punctuation.definition.projection.end.hydra
+#                                        ^ source.hydra punctuation.definition.projection.hydra
+#                                         ^ source.hydra
 #                                          ^ source.hydra
-#                                           ^ source.hydra
-#                                            ^^^^^ source.hydra variable.other.hydra
-#                                                 ^ source.hydra
-#                                                  ^^^^ source.hydra variable.other.hydra
-#                                                      ^ source.hydra
-#                                                       ^^ source.hydra
-#                                                         ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                          ^^ source.hydra string.quoted.double.hydra
-#                                                            ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                             ^^ source.hydra
-#                                                               ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                                                                ^^^^ source.hydra variable.other.escaped.hydra
-#                                                                    ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#                                           ^^^^^ source.hydra variable.other.hydra
+#                                                ^ source.hydra
+#                                                 ^^^^ source.hydra variable.other.hydra
+#                                                     ^ source.hydra
+#                                                      ^^ source.hydra
+#                                                        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                                         ^^ source.hydra string.quoted.double.hydra
+#                                                           ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                            ^^ source.hydra
+#                                                              ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
+#                                                               ^^^^ source.hydra variable.other.escaped.hydra
+#                                                                   ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#                                                                    ^ source.hydra
 #                                                                     ^ source.hydra
-#                                                                      ^ source.hydra
-#                                                                       ^^^^^^ source.hydra variable.other.hydra
-#                                                                             ^ source.hydra
-#                                                                              ^^^^ source.hydra variable.other.hydra
-#                                                                                  ^ source.hydra
-#                                                                                   ^^ source.hydra
-#                                                                                     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                                                      ^ source.hydra string.quoted.double.hydra
-#                                                                                       ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                      ^^^^^^ source.hydra variable.other.hydra
+#                                                                            ^ source.hydra
+#                                                                             ^^^^ source.hydra variable.other.hydra
+#                                                                                 ^ source.hydra
+#                                                                                  ^^ source.hydra
+#                                                                                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                                                                     ^ source.hydra string.quoted.double.hydra
+#                                                                                      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                                       ^ source.hydra
 #                                                                                        ^ source.hydra
-#                                                                                         ^ source.hydra
 >                          group)
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^^ source.hydra variable.other.hydra
@@ -15168,7 +15167,7 @@
 #                                ^ source.hydra punctuation.separator.binder.hydra
 #                                 ^ source.hydra
 #                                  ^^^^^^ source.hydra variable.other.hydra
->                              ["(", Name[] (first pair), ", ", `term` (second pair), ")"])
+>                              ["(", Name/ (first pair), ", ", `term` (second pair), ")"])
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^ source.hydra
 #                               ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
@@ -15176,34 +15175,33 @@
 #                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                  ^^ source.hydra
 #                                    ^^^^ source.hydra entity.name.type.nominal.hydra
-#                                        ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                         ^ source.hydra punctuation.definition.projection.end.hydra
+#                                        ^ source.hydra punctuation.definition.projection.hydra
+#                                         ^ source.hydra
 #                                          ^ source.hydra
-#                                           ^ source.hydra
-#                                            ^^^^^ source.hydra variable.other.hydra
-#                                                 ^ source.hydra
-#                                                  ^^^^ source.hydra variable.other.hydra
-#                                                      ^ source.hydra
-#                                                       ^^ source.hydra
-#                                                         ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                          ^^ source.hydra string.quoted.double.hydra
-#                                                            ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                             ^^ source.hydra
-#                                                               ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                                                                ^^^^ source.hydra variable.other.escaped.hydra
-#                                                                    ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#                                           ^^^^^ source.hydra variable.other.hydra
+#                                                ^ source.hydra
+#                                                 ^^^^ source.hydra variable.other.hydra
+#                                                     ^ source.hydra
+#                                                      ^^ source.hydra
+#                                                        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                                         ^^ source.hydra string.quoted.double.hydra
+#                                                           ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                            ^^ source.hydra
+#                                                              ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
+#                                                               ^^^^ source.hydra variable.other.escaped.hydra
+#                                                                   ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#                                                                    ^ source.hydra
 #                                                                     ^ source.hydra
-#                                                                      ^ source.hydra
-#                                                                       ^^^^^^ source.hydra variable.other.hydra
-#                                                                             ^ source.hydra
-#                                                                              ^^^^ source.hydra variable.other.hydra
-#                                                                                  ^ source.hydra
-#                                                                                   ^^ source.hydra
-#                                                                                     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                                                      ^ source.hydra string.quoted.double.hydra
-#                                                                                       ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                      ^^^^^^ source.hydra variable.other.hydra
+#                                                                            ^ source.hydra
+#                                                                             ^^^^ source.hydra variable.other.hydra
+#                                                                                 ^ source.hydra
+#                                                                                  ^^ source.hydra
+#                                                                                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                                                                     ^ source.hydra string.quoted.double.hydra
+#                                                                                      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                                       ^ source.hydra
 #                                                                                        ^ source.hydra
-#                                                                                         ^ source.hydra
 >                          group)
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^^ source.hydra variable.other.hydra
@@ -15336,7 +15334,7 @@
 #                                ^ source.hydra punctuation.separator.binder.hydra
 #                                 ^ source.hydra
 #                                  ^^^^^^ source.hydra variable.other.hydra
->                              ["(", Name[] (first pair), ", ", `term` (second pair), ")"])
+>                              ["(", Name/ (first pair), ", ", `term` (second pair), ")"])
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^ source.hydra
 #                               ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
@@ -15344,34 +15342,33 @@
 #                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                  ^^ source.hydra
 #                                    ^^^^ source.hydra entity.name.type.nominal.hydra
-#                                        ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                         ^ source.hydra punctuation.definition.projection.end.hydra
+#                                        ^ source.hydra punctuation.definition.projection.hydra
+#                                         ^ source.hydra
 #                                          ^ source.hydra
-#                                           ^ source.hydra
-#                                            ^^^^^ source.hydra variable.other.hydra
-#                                                 ^ source.hydra
-#                                                  ^^^^ source.hydra variable.other.hydra
-#                                                      ^ source.hydra
-#                                                       ^^ source.hydra
-#                                                         ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                          ^^ source.hydra string.quoted.double.hydra
-#                                                            ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                             ^^ source.hydra
-#                                                               ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                                                                ^^^^ source.hydra variable.other.escaped.hydra
-#                                                                    ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#                                           ^^^^^ source.hydra variable.other.hydra
+#                                                ^ source.hydra
+#                                                 ^^^^ source.hydra variable.other.hydra
+#                                                     ^ source.hydra
+#                                                      ^^ source.hydra
+#                                                        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                                         ^^ source.hydra string.quoted.double.hydra
+#                                                           ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                            ^^ source.hydra
+#                                                              ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
+#                                                               ^^^^ source.hydra variable.other.escaped.hydra
+#                                                                   ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#                                                                    ^ source.hydra
 #                                                                     ^ source.hydra
-#                                                                      ^ source.hydra
-#                                                                       ^^^^^^ source.hydra variable.other.hydra
-#                                                                             ^ source.hydra
-#                                                                              ^^^^ source.hydra variable.other.hydra
-#                                                                                  ^ source.hydra
-#                                                                                   ^^ source.hydra
-#                                                                                     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                                                      ^ source.hydra string.quoted.double.hydra
-#                                                                                       ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                      ^^^^^^ source.hydra variable.other.hydra
+#                                                                            ^ source.hydra
+#                                                                             ^^^^ source.hydra variable.other.hydra
+#                                                                                 ^ source.hydra
+#                                                                                  ^^ source.hydra
+#                                                                                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                                                                     ^ source.hydra string.quoted.double.hydra
+#                                                                                      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                                       ^ source.hydra
 #                                                                                        ^ source.hydra
-#                                                                                         ^ source.hydra
 >                          group)
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^^ source.hydra variable.other.hydra
@@ -15485,7 +15482,7 @@
 #                                ^ source.hydra punctuation.separator.binder.hydra
 #                                 ^ source.hydra
 #                                  ^^^^^^ source.hydra variable.other.hydra
->                              ["(", Name[] (first pair), ", ", `term` (second pair), ")"])
+>                              ["(", Name/ (first pair), ", ", `term` (second pair), ")"])
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^ source.hydra
 #                               ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
@@ -15493,34 +15490,33 @@
 #                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                  ^^ source.hydra
 #                                    ^^^^ source.hydra entity.name.type.nominal.hydra
-#                                        ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                         ^ source.hydra punctuation.definition.projection.end.hydra
+#                                        ^ source.hydra punctuation.definition.projection.hydra
+#                                         ^ source.hydra
 #                                          ^ source.hydra
-#                                           ^ source.hydra
-#                                            ^^^^^ source.hydra variable.other.hydra
-#                                                 ^ source.hydra
-#                                                  ^^^^ source.hydra variable.other.hydra
-#                                                      ^ source.hydra
-#                                                       ^^ source.hydra
-#                                                         ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                          ^^ source.hydra string.quoted.double.hydra
-#                                                            ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                             ^^ source.hydra
-#                                                               ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                                                                ^^^^ source.hydra variable.other.escaped.hydra
-#                                                                    ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#                                           ^^^^^ source.hydra variable.other.hydra
+#                                                ^ source.hydra
+#                                                 ^^^^ source.hydra variable.other.hydra
+#                                                     ^ source.hydra
+#                                                      ^^ source.hydra
+#                                                        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                                         ^^ source.hydra string.quoted.double.hydra
+#                                                           ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                            ^^ source.hydra
+#                                                              ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
+#                                                               ^^^^ source.hydra variable.other.escaped.hydra
+#                                                                   ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#                                                                    ^ source.hydra
 #                                                                     ^ source.hydra
-#                                                                      ^ source.hydra
-#                                                                       ^^^^^^ source.hydra variable.other.hydra
-#                                                                             ^ source.hydra
-#                                                                              ^^^^ source.hydra variable.other.hydra
-#                                                                                  ^ source.hydra
-#                                                                                   ^^ source.hydra
-#                                                                                     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                                                      ^ source.hydra string.quoted.double.hydra
-#                                                                                       ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                      ^^^^^^ source.hydra variable.other.hydra
+#                                                                            ^ source.hydra
+#                                                                             ^^^^ source.hydra variable.other.hydra
+#                                                                                 ^ source.hydra
+#                                                                                  ^^ source.hydra
+#                                                                                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                                                                     ^ source.hydra string.quoted.double.hydra
+#                                                                                      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                                       ^ source.hydra
 #                                                                                        ^ source.hydra
-#                                                                                         ^ source.hydra
 >                          group)
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^^ source.hydra variable.other.hydra
@@ -15685,7 +15681,7 @@
 #                                ^ source.hydra punctuation.separator.binder.hydra
 #                                 ^ source.hydra
 #                                  ^^^^^^ source.hydra variable.other.hydra
->                              ["(", Name[] (first pair), ", ", `term` (second pair), ")"])
+>                              ["(", Name/ (first pair), ", ", `term` (second pair), ")"])
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^ source.hydra
 #                               ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
@@ -15693,34 +15689,33 @@
 #                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                  ^^ source.hydra
 #                                    ^^^^ source.hydra entity.name.type.nominal.hydra
-#                                        ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                         ^ source.hydra punctuation.definition.projection.end.hydra
+#                                        ^ source.hydra punctuation.definition.projection.hydra
+#                                         ^ source.hydra
 #                                          ^ source.hydra
-#                                           ^ source.hydra
-#                                            ^^^^^ source.hydra variable.other.hydra
-#                                                 ^ source.hydra
-#                                                  ^^^^ source.hydra variable.other.hydra
-#                                                      ^ source.hydra
-#                                                       ^^ source.hydra
-#                                                         ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                          ^^ source.hydra string.quoted.double.hydra
-#                                                            ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                             ^^ source.hydra
-#                                                               ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                                                                ^^^^ source.hydra variable.other.escaped.hydra
-#                                                                    ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#                                           ^^^^^ source.hydra variable.other.hydra
+#                                                ^ source.hydra
+#                                                 ^^^^ source.hydra variable.other.hydra
+#                                                     ^ source.hydra
+#                                                      ^^ source.hydra
+#                                                        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                                         ^^ source.hydra string.quoted.double.hydra
+#                                                           ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                            ^^ source.hydra
+#                                                              ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
+#                                                               ^^^^ source.hydra variable.other.escaped.hydra
+#                                                                   ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#                                                                    ^ source.hydra
 #                                                                     ^ source.hydra
-#                                                                      ^ source.hydra
-#                                                                       ^^^^^^ source.hydra variable.other.hydra
-#                                                                             ^ source.hydra
-#                                                                              ^^^^ source.hydra variable.other.hydra
-#                                                                                  ^ source.hydra
-#                                                                                   ^^ source.hydra
-#                                                                                     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                                                      ^ source.hydra string.quoted.double.hydra
-#                                                                                       ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                      ^^^^^^ source.hydra variable.other.hydra
+#                                                                            ^ source.hydra
+#                                                                             ^^^^ source.hydra variable.other.hydra
+#                                                                                 ^ source.hydra
+#                                                                                  ^^ source.hydra
+#                                                                                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                                                                     ^ source.hydra string.quoted.double.hydra
+#                                                                                      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                                       ^ source.hydra
 #                                                                                        ^ source.hydra
-#                                                                                         ^ source.hydra
 >                          group)
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^^ source.hydra variable.other.hydra
@@ -15901,7 +15896,7 @@
 #                                ^ source.hydra punctuation.separator.binder.hydra
 #                                 ^ source.hydra
 #                                  ^^^^^^ source.hydra variable.other.hydra
->                              ["(", Name[] (first pair), ", ", `term` (second pair), ")"])
+>                              ["(", Name/ (first pair), ", ", `term` (second pair), ")"])
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^ source.hydra
 #                               ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
@@ -15909,34 +15904,33 @@
 #                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                  ^^ source.hydra
 #                                    ^^^^ source.hydra entity.name.type.nominal.hydra
-#                                        ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                         ^ source.hydra punctuation.definition.projection.end.hydra
+#                                        ^ source.hydra punctuation.definition.projection.hydra
+#                                         ^ source.hydra
 #                                          ^ source.hydra
-#                                           ^ source.hydra
-#                                            ^^^^^ source.hydra variable.other.hydra
-#                                                 ^ source.hydra
-#                                                  ^^^^ source.hydra variable.other.hydra
-#                                                      ^ source.hydra
-#                                                       ^^ source.hydra
-#                                                         ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                          ^^ source.hydra string.quoted.double.hydra
-#                                                            ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                             ^^ source.hydra
-#                                                               ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                                                                ^^^^ source.hydra variable.other.escaped.hydra
-#                                                                    ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#                                           ^^^^^ source.hydra variable.other.hydra
+#                                                ^ source.hydra
+#                                                 ^^^^ source.hydra variable.other.hydra
+#                                                     ^ source.hydra
+#                                                      ^^ source.hydra
+#                                                        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                                         ^^ source.hydra string.quoted.double.hydra
+#                                                           ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                            ^^ source.hydra
+#                                                              ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
+#                                                               ^^^^ source.hydra variable.other.escaped.hydra
+#                                                                   ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#                                                                    ^ source.hydra
 #                                                                     ^ source.hydra
-#                                                                      ^ source.hydra
-#                                                                       ^^^^^^ source.hydra variable.other.hydra
-#                                                                             ^ source.hydra
-#                                                                              ^^^^ source.hydra variable.other.hydra
-#                                                                                  ^ source.hydra
-#                                                                                   ^^ source.hydra
-#                                                                                     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                                                      ^ source.hydra string.quoted.double.hydra
-#                                                                                       ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                      ^^^^^^ source.hydra variable.other.hydra
+#                                                                            ^ source.hydra
+#                                                                             ^^^^ source.hydra variable.other.hydra
+#                                                                                 ^ source.hydra
+#                                                                                  ^^ source.hydra
+#                                                                                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                                                                     ^ source.hydra string.quoted.double.hydra
+#                                                                                      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                                       ^ source.hydra
 #                                                                                        ^ source.hydra
-#                                                                                         ^ source.hydra
 >                          group)
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^^ source.hydra variable.other.hydra
@@ -16174,7 +16168,7 @@
 #                                ^ source.hydra punctuation.separator.binder.hydra
 #                                 ^ source.hydra
 #                                  ^^^^^^ source.hydra variable.other.hydra
->                              ["(", Name[] (first pair), ", ", `term` (second pair), ")"])
+>                              ["(", Name/ (first pair), ", ", `term` (second pair), ")"])
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^ source.hydra
 #                               ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
@@ -16182,34 +16176,33 @@
 #                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                  ^^ source.hydra
 #                                    ^^^^ source.hydra entity.name.type.nominal.hydra
-#                                        ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                         ^ source.hydra punctuation.definition.projection.end.hydra
+#                                        ^ source.hydra punctuation.definition.projection.hydra
+#                                         ^ source.hydra
 #                                          ^ source.hydra
-#                                           ^ source.hydra
-#                                            ^^^^^ source.hydra variable.other.hydra
-#                                                 ^ source.hydra
-#                                                  ^^^^ source.hydra variable.other.hydra
-#                                                      ^ source.hydra
-#                                                       ^^ source.hydra
-#                                                         ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                          ^^ source.hydra string.quoted.double.hydra
-#                                                            ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                             ^^ source.hydra
-#                                                               ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                                                                ^^^^ source.hydra variable.other.escaped.hydra
-#                                                                    ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#                                           ^^^^^ source.hydra variable.other.hydra
+#                                                ^ source.hydra
+#                                                 ^^^^ source.hydra variable.other.hydra
+#                                                     ^ source.hydra
+#                                                      ^^ source.hydra
+#                                                        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                                         ^^ source.hydra string.quoted.double.hydra
+#                                                           ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                            ^^ source.hydra
+#                                                              ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
+#                                                               ^^^^ source.hydra variable.other.escaped.hydra
+#                                                                   ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#                                                                    ^ source.hydra
 #                                                                     ^ source.hydra
-#                                                                      ^ source.hydra
-#                                                                       ^^^^^^ source.hydra variable.other.hydra
-#                                                                             ^ source.hydra
-#                                                                              ^^^^ source.hydra variable.other.hydra
-#                                                                                  ^ source.hydra
-#                                                                                   ^^ source.hydra
-#                                                                                     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                                                      ^ source.hydra string.quoted.double.hydra
-#                                                                                       ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                      ^^^^^^ source.hydra variable.other.hydra
+#                                                                            ^ source.hydra
+#                                                                             ^^^^ source.hydra variable.other.hydra
+#                                                                                 ^ source.hydra
+#                                                                                  ^^ source.hydra
+#                                                                                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                                                                     ^ source.hydra string.quoted.double.hydra
+#                                                                                      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                                       ^ source.hydra
 #                                                                                        ^ source.hydra
-#                                                                                         ^ source.hydra
 >                          group)
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^^ source.hydra variable.other.hydra
@@ -16300,36 +16293,37 @@
 #                                                             ^ source.hydra variable.other.hydra
 #                                                              ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                               ^ source.hydra
->                                        {keyType = Term{literal = Literal{string = "someType"}}}}}}),
+>                                        map{keyType = Term{literal = Literal{string = "someType"}}}}}}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                        ^ source.hydra
-#                                         ^^^^^^^ source.hydra variable.other.member.hydra
-#                                                ^ source.hydra
-#                                                 ^ source.hydra keyword.operator.equals.hydra
-#                                                  ^ source.hydra
-#                                                   ^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                       ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                                        ^^^^^^^ source.hydra variable.other.member.hydra
-#                                                               ^ source.hydra
-#                                                                ^ source.hydra keyword.operator.equals.hydra
-#                                                                 ^ source.hydra
-#                                                                  ^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                                         ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                                                          ^^^^^^ source.hydra variable.other.member.hydra
-#                                                                                ^ source.hydra
-#                                                                                 ^ source.hydra keyword.operator.equals.hydra
-#                                                                                  ^ source.hydra
-#                                                                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                                                    ^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                                                            ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                                                             ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                              ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                               ^ source.hydra
+#                                        ^^^ source.hydra entity.name.type.nominal.hydra
+#                                           ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                            ^^^^^^^ source.hydra variable.other.member.hydra
+#                                                   ^ source.hydra
+#                                                    ^ source.hydra keyword.operator.equals.hydra
+#                                                     ^ source.hydra
+#                                                      ^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                          ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                                           ^^^^^^^ source.hydra variable.other.member.hydra
+#                                                                  ^ source.hydra
+#                                                                   ^ source.hydra keyword.operator.equals.hydra
+#                                                                    ^ source.hydra
+#                                                                     ^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                                            ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                                                             ^^^^^^ source.hydra variable.other.member.hydra
+#                                                                                   ^ source.hydra
+#                                                                                    ^ source.hydra keyword.operator.equals.hydra
+#                                                                                     ^ source.hydra
+#                                                                                      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                                                                       ^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                                                               ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                   ^ source.hydra
-#                                                                                                    ^^ source.hydra
+#                                                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                                     ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                                      ^ source.hydra
+#                                                                                                       ^^ source.hydra
 >                            (Name{"b"}, Term{literal = Literal{string = "bar"}})])),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^ source.hydra
@@ -16393,7 +16387,7 @@
 #                                ^ source.hydra punctuation.separator.binder.hydra
 #                                 ^ source.hydra
 #                                  ^^^^^^ source.hydra variable.other.hydra
->                              ["(", Name[] (first pair), ", ", `term` (second pair), ")"])
+>                              ["(", Name/ (first pair), ", ", `term` (second pair), ")"])
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^ source.hydra
 #                               ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
@@ -16401,34 +16395,33 @@
 #                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                  ^^ source.hydra
 #                                    ^^^^ source.hydra entity.name.type.nominal.hydra
-#                                        ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                         ^ source.hydra punctuation.definition.projection.end.hydra
+#                                        ^ source.hydra punctuation.definition.projection.hydra
+#                                         ^ source.hydra
 #                                          ^ source.hydra
-#                                           ^ source.hydra
-#                                            ^^^^^ source.hydra variable.other.hydra
-#                                                 ^ source.hydra
-#                                                  ^^^^ source.hydra variable.other.hydra
-#                                                      ^ source.hydra
-#                                                       ^^ source.hydra
-#                                                         ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                          ^^ source.hydra string.quoted.double.hydra
-#                                                            ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                             ^^ source.hydra
-#                                                               ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                                                                ^^^^ source.hydra variable.other.escaped.hydra
-#                                                                    ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#                                           ^^^^^ source.hydra variable.other.hydra
+#                                                ^ source.hydra
+#                                                 ^^^^ source.hydra variable.other.hydra
+#                                                     ^ source.hydra
+#                                                      ^^ source.hydra
+#                                                        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                                         ^^ source.hydra string.quoted.double.hydra
+#                                                           ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                            ^^ source.hydra
+#                                                              ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
+#                                                               ^^^^ source.hydra variable.other.escaped.hydra
+#                                                                   ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
+#                                                                    ^ source.hydra
 #                                                                     ^ source.hydra
-#                                                                      ^ source.hydra
-#                                                                       ^^^^^^ source.hydra variable.other.hydra
-#                                                                             ^ source.hydra
-#                                                                              ^^^^ source.hydra variable.other.hydra
-#                                                                                  ^ source.hydra
-#                                                                                   ^^ source.hydra
-#                                                                                     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                                                      ^ source.hydra string.quoted.double.hydra
-#                                                                                       ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                      ^^^^^^ source.hydra variable.other.hydra
+#                                                                            ^ source.hydra
+#                                                                             ^^^^ source.hydra variable.other.hydra
+#                                                                                 ^ source.hydra
+#                                                                                  ^^ source.hydra
+#                                                                                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                                                                     ^ source.hydra string.quoted.double.hydra
+#                                                                                      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                                       ^ source.hydra
 #                                                                                        ^ source.hydra
-#                                                                                         ^ source.hydra
 >                          group)
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^^ source.hydra variable.other.hydra
@@ -16514,37 +16507,38 @@
 #                                                           ^ source.hydra variable.other.hydra
 #                                                            ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                             ^ source.hydra
->                                      {keyType = Term{literal = Literal{string = "someType"}}}}}})],
+>                                      map{keyType = Term{literal = Literal{string = "someType"}}}}}})],
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                      ^ source.hydra
-#                                       ^^^^^^^ source.hydra variable.other.member.hydra
-#                                              ^ source.hydra
-#                                               ^ source.hydra keyword.operator.equals.hydra
-#                                                ^ source.hydra
-#                                                 ^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                     ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                                      ^^^^^^^ source.hydra variable.other.member.hydra
-#                                                             ^ source.hydra
-#                                                              ^ source.hydra keyword.operator.equals.hydra
-#                                                               ^ source.hydra
-#                                                                ^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                                       ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                                                        ^^^^^^ source.hydra variable.other.member.hydra
-#                                                                              ^ source.hydra
-#                                                                               ^ source.hydra keyword.operator.equals.hydra
-#                                                                                ^ source.hydra
-#                                                                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                                                  ^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                                                          ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                                                           ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                            ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                             ^ source.hydra
+#                                      ^^^ source.hydra entity.name.type.nominal.hydra
+#                                         ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                          ^^^^^^^ source.hydra variable.other.member.hydra
+#                                                 ^ source.hydra
+#                                                  ^ source.hydra keyword.operator.equals.hydra
+#                                                   ^ source.hydra
+#                                                    ^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                        ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                                         ^^^^^^^ source.hydra variable.other.member.hydra
+#                                                                ^ source.hydra
+#                                                                 ^ source.hydra keyword.operator.equals.hydra
+#                                                                  ^ source.hydra
+#                                                                   ^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                                          ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                                                           ^^^^^^ source.hydra variable.other.member.hydra
+#                                                                                 ^ source.hydra
+#                                                                                  ^ source.hydra keyword.operator.equals.hydra
+#                                                                                   ^ source.hydra
+#                                                                                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                                                                     ^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                                                             ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                                                              ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                               ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                 ^ source.hydra
-#                                                                                                  ^ source.hydra
-#                                                                                                   ^^ source.hydra
+#                                                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                                    ^ source.hydra
+#                                                                                                     ^ source.hydra
+#                                                                                                      ^^ source.hydra
 >                        [(Name{"b"}, Term{literal = Literal{string = "bar"}})]]}},
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                        ^ source.hydra

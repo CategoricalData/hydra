@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## A model for points in time
 module hydra.core.time
 

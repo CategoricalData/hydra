@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## String representations of hydra.core.error types
 module hydra.core.print.errors
 
@@ -16,192 +17,196 @@ import hydra.core.print.typing
 import hydra.core.print.variants
 
 ## Print a checking error as a string
-term checkingError =
-  λce. case CheckingError ce {
-      incorrectUnification = incorrectUnificationError,
-      notAForallType = notAForallTypeError,
-      notAFunctionType = notAFunctionTypeError,
-      typeArityMismatch = typeArityMismatchError,
-      typeMismatch = typeMismatchError,
-      unboundTypeVariables = unboundTypeVariablesError,
-      unequalTypes = unequalTypesError,
-      unsupportedTermVariant = unsupportedTermVariantError,
-      untypedLambda = untypedLambdaError,
-      untypedLetBinding = untypedLetBindingError}
+term checkingError = λce. case CheckingError ce {
+    incorrectUnification = incorrectUnificationError,
+    notAForallType = notAForallTypeError,
+    notAFunctionType = notAFunctionTypeError,
+    typeArityMismatch = typeArityMismatchError,
+    typeMismatch = typeMismatchError,
+    unboundTypeVariables = unboundTypeVariablesError,
+    unequalTypes = unequalTypesError,
+    unsupportedTermVariant = unsupportedTermVariantError,
+    untypedLambda = untypedLambdaError,
+    untypedLetBinding = untypedLetBindingError}
 
 ## Print a decoding error as a string
-term decodingError = λde. strings.concat2 "decoding error: " (DecodingError[] de)
+term decodingError = λde. strings.concat2 "decoding error: " (DecodingError/ de)
 
 ## Print an error as a string
-term error =
-  λe. case Error e {
-      checking = checkingError,
-      decoding = decodingError,
-      duplicateBinding = duplicateBindingError,
-      duplicateField = duplicateFieldError,
-      extraction = extractionError,
-      inference = inferenceError,
-      other = otherError,
-      resolution = resolutionError,
-      undefinedField = undefinedFieldError,
-      undefinedTermVariable = undefinedTermVariableError,
-      untypedTermVariable = untypedTermVariableError,
-      unexpectedTermVariant = unexpectedTermVariantError,
-      unexpectedTypeVariant = unexpectedTypeVariantError,
-      unification = unificationError}
+term error = λe. case Error e {
+    checking = checkingError,
+    decoding = decodingError,
+    duplicateBinding = duplicateBindingError,
+    duplicateField = duplicateFieldError,
+    extraction = extractionError,
+    inference = inferenceError,
+    other = otherError,
+    resolution = resolutionError,
+    undefinedField = undefinedFieldError,
+    undefinedTermVariable = undefinedTermVariableError,
+    untypedTermVariable = untypedTermVariableError,
+    unexpectedTermVariant = unexpectedTermVariantError,
+    unexpectedTypeVariant = unexpectedTypeVariantError,
+    unification = unificationError}
 
 ## Print an extraction error as a string
-term extractionError =
-  λe. case ExtractionError e {
-      emptyList _ = "empty list",
-      multipleBindings e = strings.concat2 "multiple bindings with name: " (Name[] (MultipleBindingsError[name] e)),
-      multipleFields e = strings.concat2 "multiple fields with name: " (Name[] (MultipleFieldsError[fieldName] e)),
-      noMatchingField e = strings.concat2 "no matching field: " (Name[] (NoMatchingFieldError[fieldName] e)),
-      noSuchBinding e = strings.concat2 "no such binding: " (Name[] (NoSuchBindingError[name] e)),
-      notEnoughCases _ = "not enough cases",
-      unexpectedShape e = strings.concat
-          ["unexpected shape: expected ", UnexpectedShapeError[expected] e, " but got ", UnexpectedShapeError[actual] e]}
+term extractionError = λe. case ExtractionError e {
+    emptyList _ = "empty list",
+    multipleBindings e = strings.concat2
+        "multiple bindings with name: "
+        (Name/ (MultipleBindingsError/name e)),
+    multipleFields e = strings.concat2
+        "multiple fields with name: "
+        (Name/ (MultipleFieldsError/fieldName e)),
+    noMatchingField e = strings.concat2
+        "no matching field: "
+        (Name/ (NoMatchingFieldError/fieldName e)),
+    noSuchBinding e = strings.concat2 "no such binding: " (Name/ (NoSuchBindingError/name e)),
+    notEnoughCases _ = "not enough cases",
+    unexpectedShape e = strings.concat
+        ["unexpected shape: expected ", UnexpectedShapeError/expected e, " but got ", UnexpectedShapeError/actual e]}
 
 ## Print an incorrect unification error as a string
-term incorrectUnificationError =
-  λe.
-    let subst := IncorrectUnificationError[substitution] e
-    in strings.concat2 "incorrect unification: " (typeSubst subst)
+term incorrectUnificationError = λe.
+  let subst := IncorrectUnificationError/substitution e
+  in strings.concat2 "incorrect unification: " (typeSubst subst)
 
 ## Print an inference error as a string, including the subterm path where applicable
-term inferenceError =
-  λe. case InferenceError e {
-      checking = checkingError,
-      other e = let path := OtherInferenceError[path] e in
-        let msg := OtherInferenceError[message] e in
-        strings.concat ["inference error at ", subtermPath path, ": ", msg],
-      unification e = let path := UnificationInferenceError[path] e in
-        let cause := UnificationInferenceError[cause] e in
-        strings.concat ["inference error at ", subtermPath path, ": ", unificationError cause]}
+term inferenceError = λe. case InferenceError e {
+    checking = checkingError,
+    other e = let path := OtherInferenceError/path e in
+      let msg := OtherInferenceError/message e in
+      strings.concat ["inference error at ", subtermPath path, ": ", msg],
+    unification e = let path := UnificationInferenceError/path e in
+      let cause := UnificationInferenceError/cause e in
+      strings.concat
+        ["inference error at ", subtermPath path, ": ", unificationError cause]}
 
 ## Print a not-a-forall-type error as a string
-term notAForallTypeError =
-  λe.
-    let typ := NotAForallTypeError[type] e in
-    let args := NotAForallTypeError[typeArguments] e in
-    strings.concat
-      [
-        "not a forall type: ",
-        `type` typ,
-        ". Trying to apply ",
-        printInt32 (lists.length args),
-        " type argument(s): ",
-        showList `type` args]
+term notAForallTypeError = λe.
+  let typ := NotAForallTypeError/type e in
+  let args := NotAForallTypeError/typeArguments e in
+  strings.concat
+    [
+      "not a forall type: ",
+      `type` typ,
+      ". Trying to apply ",
+      printInt32 (lists.length args),
+      " type argument(s): ",
+      showList `type` args]
 
 ## Print a not-a-function-type error as a string
-term notAFunctionTypeError =
-  λe. let typ := NotAFunctionTypeError[type] e in strings.concat2 "not a function type: " (`type` typ)
+term notAFunctionTypeError = λe.
+  let typ := NotAFunctionTypeError/type e
+  in strings.concat2 "not a function type: " (`type` typ)
 
 ## Print an other error as a string
-term otherError = λoe. OtherError[] oe
+term otherError = λoe. OtherError/ oe
 
 ## Print a resolution error as a string, including the offending name or shape
-term resolutionError =
-  λre. case ResolutionError re {
-      noSuchBinding e = strings.concat2 "no such binding: " (Name[] (NoSuchBindingError[name] e)),
-      noSuchPrimitive e = strings.concat2 "no such primitive: " (Name[] (NoSuchPrimitiveError[name] e)),
-      noMatchingField e = strings.concat2 "no matching field: " (Name[] (NoMatchingFieldError[fieldName] e)),
-      other e = strings.concat2 "resolution error: " (OtherResolutionError[] e),
-      unexpectedShape e = strings.concat
-          ["unexpected shape: expected ", UnexpectedShapeError[expected] e, " but got ", UnexpectedShapeError[actual] e]}
+term resolutionError = λre. case ResolutionError re {
+    noSuchBinding e = strings.concat2
+        "no such binding: "
+        (Name/ (NoSuchBindingError/name e)),
+    noSuchPrimitive e = strings.concat2
+        "no such primitive: "
+        (Name/ (NoSuchPrimitiveError/name e)),
+    noMatchingField e = strings.concat2
+        "no matching field: "
+        (Name/ (NoMatchingFieldError/fieldName e)),
+    other e = strings.concat2 "resolution error: " (OtherResolutionError/ e),
+    unexpectedShape e = strings.concat
+        ["unexpected shape: expected ", UnexpectedShapeError/expected e, " but got ", UnexpectedShapeError/actual e]}
 
 ## Print a subterm path as its steps joined by '/'
-term subtermPath = λpath. strings.join "/" (lists.map subtermStep (SubtermPath[] path))
+term subtermPath = λpath. strings.join "/" (lists.map subtermStep (SubtermPath/ path))
 
 ## Print a subterm step in its round-trippable notation
-term subtermStep =
-  λstep. case SubtermStep step {
-      annotatedAnnotation _ = "annotatedAnnotation",
-      annotatedBody _ = "annotatedBody",
-      applicationArgument _ = "applicationArgument",
-      applicationFunction _ = "applicationFunction",
-      casesCase name = strings.concat2 "casesCase:" (Name[] name),
-      casesDefault _ = "casesDefault",
-      eitherLeft _ = "eitherLeft",
-      eitherRight _ = "eitherRight",
-      injectField name = strings.concat2 "injectField:" (Name[] name),
-      lambdaBody _ = "lambdaBody",
-      letBinding name = strings.concat2 "letBinding:" (Name[] name),
-      letBody _ = "letBody",
-      listElement i = strings.concat2 "listElement:" (printInt32 i),
-      mapEntry i = strings.concat2 "mapEntry:" (printInt32 i),
-      optionalGiven _ = "optionalGiven",
-      pairFirst _ = "pairFirst",
-      pairSecond _ = "pairSecond",
-      recordField name = strings.concat2 "recordField:" (Name[] name),
-      setElement i = strings.concat2 "setElement:" (printInt32 i),
-      typeApplicationBody _ = "typeApplicationBody",
-      typeLambdaBody _ = "typeLambdaBody",
-      wrapBody _ = "wrapBody"}
+term subtermStep = λstep. case SubtermStep step {
+    annotatedAnnotation _ = "annotatedAnnotation",
+    annotatedBody _ = "annotatedBody",
+    applicationArgument _ = "applicationArgument",
+    applicationFunction _ = "applicationFunction",
+    casesCase name = strings.concat2 "casesCase:" (Name/ name),
+    casesDefault _ = "casesDefault",
+    eitherLeft _ = "eitherLeft",
+    eitherRight _ = "eitherRight",
+    injectField name = strings.concat2 "injectField:" (Name/ name),
+    lambdaBody _ = "lambdaBody",
+    letBinding name = strings.concat2 "letBinding:" (Name/ name),
+    letBody _ = "letBody",
+    listElement i = strings.concat2 "listElement:" (printInt32 i),
+    mapEntry i = strings.concat2 "mapEntry:" (printInt32 i),
+    optionalGiven _ = "optionalGiven",
+    pairFirst _ = "pairFirst",
+    pairSecond _ = "pairSecond",
+    recordField name = strings.concat2 "recordField:" (Name/ name),
+    setElement i = strings.concat2 "setElement:" (printInt32 i),
+    typeApplicationBody _ = "typeApplicationBody",
+    typeLambdaBody _ = "typeLambdaBody",
+    wrapBody _ = "wrapBody"}
 
 ## Print a term unification error as a string
-term termUnificationError =
-  λe.
-    let lt := TermUnificationError[leftTerm] e in
-    let rt := TermUnificationError[rightTerm] e in
-    let msg := TermUnificationError[message] e in
-    strings.concat ["term unification error: cannot unify ", `term` lt, " with ", `term` rt, ": ", msg]
+term termUnificationError = λe.
+  let lt := TermUnificationError/leftTerm e in
+  let rt := TermUnificationError/rightTerm e in
+  let msg := TermUnificationError/message e in
+  strings.concat
+    ["term unification error: cannot unify ", `term` lt, " with ", `term` rt, ": ", msg]
 
 ## Print a type arity mismatch error as a string
-term typeArityMismatchError =
-  λe.
-    let typ := TypeArityMismatchError[type] e in
-    let expected := TypeArityMismatchError[expectedArity] e in
-    let actual := TypeArityMismatchError[actualArity] e in
-    let args := TypeArityMismatchError[typeArguments] e in
-    strings.concat
-      [
-        "type ",
-        `type` typ,
-        " applied to the wrong number of type arguments (expected ",
-        printInt32 expected,
-        ", got ",
-        printInt32 actual,
-        "): ",
-        showList `type` args]
+term typeArityMismatchError = λe.
+  let typ := TypeArityMismatchError/type e in
+  let expected := TypeArityMismatchError/expectedArity e in
+  let actual := TypeArityMismatchError/actualArity e in
+  let args := TypeArityMismatchError/typeArguments e in
+  strings.concat
+    [
+      "type ",
+      `type` typ,
+      " applied to the wrong number of type arguments (expected ",
+      printInt32 expected,
+      ", got ",
+      printInt32 actual,
+      "): ",
+      showList `type` args]
 
 ## Print a type mismatch error as a string
-term typeMismatchError =
-  λe.
-    let expected := TypeMismatchError[expectedType] e in
-    let actual := TypeMismatchError[actualType] e in
-    strings.concat ["type mismatch: expected ", `type` expected, " but found ", `type` actual]
+term typeMismatchError = λe.
+  let expected := TypeMismatchError/expectedType e in
+  let actual := TypeMismatchError/actualType e in
+  strings.concat ["type mismatch: expected ", `type` expected, " but found ", `type` actual]
 
 ## Print an unbound type variables error as a string
-term unboundTypeVariablesError =
-  λe.
-    let vars := UnboundTypeVariablesError[variables] e in
-    let typ := UnboundTypeVariablesError[type] e in
-    strings.concat
-      ["unbound type variables: {", strings.join ", " (lists.map Name[] (sets.toList vars)), "} in type ", `type` typ]
+term unboundTypeVariablesError = λe.
+  let vars := UnboundTypeVariablesError/variables e in
+  let typ := UnboundTypeVariablesError/type e in
+  strings.concat
+    ["unbound type variables: {", strings.join ", " (lists.map Name/ (sets.toList vars)), "} in type ", `type` typ]
 
 ## Print an unequal types error as a string
-term unequalTypesError =
-  λe.
-    let types := UnequalTypesError[types] e in
-    let desc := UnequalTypesError[description] e in
-    strings.concat ["unequal types ", showList `type` types, " in ", desc]
+term unequalTypesError = λe.
+  let types := UnequalTypesError/types e in
+  let desc := UnequalTypesError/description e in
+  strings.concat ["unequal types ", showList `type` types, " in ", desc]
 
 ## Print a unification error as a string
-term unificationError =
-  λe.
-    let lt := UnificationError[leftType] e in
-    let rt := UnificationError[rightType] e in
-    let msg := UnificationError[message] e in
-    strings.concat ["unification error: cannot unify ", `type` lt, " with ", `type` rt, ": ", msg]
+term unificationError = λe.
+  let lt := UnificationError/leftType e in
+  let rt := UnificationError/rightType e in
+  let msg := UnificationError/message e in
+  strings.concat
+    ["unification error: cannot unify ", `type` lt, " with ", `type` rt, ": ", msg]
 
 ## Print an unsupported term variant error as a string
-term unsupportedTermVariantError =
-  λe. strings.concat2 "unsupported term variant: " (termVariant (UnsupportedTermVariantError[termVariant] e))
+term unsupportedTermVariantError = λe. strings.concat2
+    "unsupported term variant: "
+    (termVariant (UnsupportedTermVariantError/termVariant e))
 
 ## Print an untyped lambda error as a string
 term untypedLambdaError = λ_. "untyped lambda"
 
 ## Print an untyped let binding error as a string
-term untypedLetBindingError =
-  λe. let b := UntypedLetBindingError[binding] e in strings.concat2 "untyped let binding: " (binding b)
+term untypedLetBindingError = λe.
+  let b := UntypedLetBindingError/binding e
+  in strings.concat2 "untyped let binding: " (binding b)

@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Primitives in the hydra.core.lib.literals module.
 ##
 ## @comment Conversion and parse/print for literal values.
@@ -18,7 +19,7 @@ import hydra.core.typing
 ## @requirement decodesStandardBase64: base64ToBinary decodes a standard base64 (RFC 4648) ASCII string to the binary data it represents, including the empty string decoding to empty binary data.
 ##
 ## @param s: the base64 string to decode
-primitive base64ToBinary (s: string) : binary
+primitive base64ToBinary : (s: string) → binary
 
 ## Convert a bigint to a decimal.
 ##
@@ -28,7 +29,7 @@ primitive base64ToBinary (s: string) : binary
 ## @requirement losslessConversion: bigintToDecimal returns the exact decimal representation of a bigint, with no precision loss, for positive, negative, and zero values.
 ##
 ## @param x: the bigint to convert
-primitive bigintToDecimal (x: bigint) : decimal
+primitive bigintToDecimal : (x: bigint) → decimal
 
 ## Convert a bigint to an int16 (truncating).
 ##
@@ -39,7 +40,7 @@ primitive bigintToDecimal (x: bigint) : decimal
 ## @requirement wrapsTwosComplementOutOfRange: bigintToInt16 on a value outside the int16 range ([-2^15, 2^15-1]) wraps silently to the corresponding two's-complement int16, with no exception, at both the positive and negative (all-bits-set) boundary.
 ##
 ## @param x: the bigint to convert
-primitive bigintToInt16 (x: bigint) : int16
+primitive bigintToInt16 : (x: bigint) → int16
 
 ## Convert a bigint to an int32 (truncating).
 ##
@@ -50,7 +51,7 @@ primitive bigintToInt16 (x: bigint) : int16
 ## @requirement wrapsTwosComplementOutOfRange: bigintToInt32 on a value outside the int32 range ([-2^31, 2^31-1]) wraps silently to the corresponding two's-complement int32, with no exception, at both the positive and negative (all-bits-set) boundary; this holds even on hosts where int32 is represented as a wider native integer, which must not skip the narrowing step.
 ##
 ## @param x: the bigint to convert
-primitive bigintToInt32 (x: bigint) : int32
+primitive bigintToInt32 : (x: bigint) → int32
 
 ## Convert a bigint to an int64 (truncating).
 ##
@@ -60,7 +61,7 @@ primitive bigintToInt32 (x: bigint) : int32
 ## @requirement convertsInRange: bigintToInt64 returns the int64 with the same numeric value as the bigint, for positive and negative values within the int64 range.
 ##
 ## @param x: the bigint to convert
-primitive bigintToInt64 (x: bigint) : int64
+primitive bigintToInt64 : (x: bigint) → int64
 
 ## Convert a bigint to an int8 (truncating).
 ##
@@ -71,7 +72,7 @@ primitive bigintToInt64 (x: bigint) : int64
 ## @requirement wrapsTwosComplementOutOfRange: bigintToInt8 on a value outside the int8 range ([-128, 127]) wraps silently to the corresponding two's-complement int8, with no exception, at both the positive and negative (all-bits-set) boundary.
 ##
 ## @param x: the bigint to convert
-primitive bigintToInt8 (x: bigint) : int8
+primitive bigintToInt8 : (x: bigint) → int8
 
 ## Convert a bigint to a uint16 (truncating).
 ##
@@ -81,7 +82,7 @@ primitive bigintToInt8 (x: bigint) : int8
 ## @requirement convertsInRange: bigintToUint16 returns the uint16 with the same numeric value as the bigint, for a zero or typical in-range value.
 ##
 ## @param x: the bigint to convert
-primitive bigintToUint16 (x: bigint) : uint16
+primitive bigintToUint16 : (x: bigint) → uint16
 
 ## Convert a bigint to a uint32 (truncating).
 ##
@@ -91,7 +92,7 @@ primitive bigintToUint16 (x: bigint) : uint16
 ## @requirement convertsInRange: bigintToUint32 returns the uint32 with the same numeric value as the bigint, for a zero or typical in-range value.
 ##
 ## @param x: the bigint to convert
-primitive bigintToUint32 (x: bigint) : uint32
+primitive bigintToUint32 : (x: bigint) → uint32
 
 ## Convert a bigint to a uint64 (truncating).
 ##
@@ -101,7 +102,7 @@ primitive bigintToUint32 (x: bigint) : uint32
 ## @requirement convertsInRange: bigintToUint64 returns the uint64 with the same numeric value as the bigint, for a zero or typical in-range value.
 ##
 ## @param x: the bigint to convert
-primitive bigintToUint64 (x: bigint) : uint64
+primitive bigintToUint64 : (x: bigint) → uint64
 
 ## Convert a bigint to a uint8 (truncating).
 ##
@@ -111,7 +112,7 @@ primitive bigintToUint64 (x: bigint) : uint64
 ## @requirement convertsInRange: bigintToUint8 returns the uint8 with the same numeric value as the bigint, for a zero or typical in-range value.
 ##
 ## @param x: the bigint to convert
-primitive bigintToUint8 (x: bigint) : uint8
+primitive bigintToUint8 : (x: bigint) → uint8
 
 ## Encode binary data as a base64 ASCII string.
 ##
@@ -122,7 +123,7 @@ primitive bigintToUint8 (x: bigint) : uint8
 ## @requirement encodesStandardBase64: binaryToBase64 encodes binary data as a standard base64 (RFC 4648) ASCII string, including empty binary data encoding to the empty string.
 ##
 ## @param b: the binary data to encode
-primitive binaryToBase64 (b: binary) : string
+primitive binaryToBase64 : (b: binary) → string
 
 ## Convert binary data to a list of byte values.
 ##
@@ -133,7 +134,7 @@ primitive binaryToBase64 (b: binary) : string
 ## @requirement returnsUnsignedByteValues: binaryToBytes returns the bytes of the binary data as a list of int32 values in [0, 255], preserving byte order, including byte values above 127 (which remain unsigned, not reinterpreted as negative), and the empty list for empty binary data.
 ##
 ## @param b: the binary data to convert
-primitive binaryToBytes (b: binary) : list<int32>
+primitive binaryToBytes : (b: binary) → list int32
 
 ## Convert a decimal to a bigint (truncating).
 ##
@@ -144,7 +145,7 @@ primitive binaryToBytes (b: binary) : list<int32>
 ## @requirement truncatesFractionTowardZero: decimalToBigint on a decimal with a fractional part discards the fraction, truncating toward zero (rounding down for positive values, up for negative values), not rounding to nearest.
 ##
 ## @param x: the decimal to convert
-primitive decimalToBigint (x: decimal) : bigint
+primitive decimalToBigint : (x: decimal) → bigint
 
 ## Convert a decimal to a float32.
 ##
@@ -154,7 +155,7 @@ primitive decimalToBigint (x: decimal) : bigint
 ## @requirement convertsExactlyRepresentableValues: decimalToFloat32 returns the float32 value with the same numeric value as a decimal that is exactly representable in binary32, for zero and whole-number values.
 ##
 ## @param x: the decimal to convert
-primitive decimalToFloat32 (x: decimal) : float32
+primitive decimalToFloat32 : (x: decimal) → float32
 
 ## Convert a decimal to a float64.
 ##
@@ -164,7 +165,7 @@ primitive decimalToFloat32 (x: decimal) : float32
 ## @requirement convertsExactlyRepresentableValues: decimalToFloat64 returns the float64 value with the same numeric value as a decimal that is exactly representable in binary64, for zero and whole-number values.
 ##
 ## @param x: the decimal to convert
-primitive decimalToFloat64 (x: decimal) : float64
+primitive decimalToFloat64 : (x: decimal) → float64
 
 ## Convert a float32 to a decimal.
 ##
@@ -175,7 +176,7 @@ primitive decimalToFloat64 (x: decimal) : float64
 ## @requirement convertsToMinimalScale: float32ToDecimal returns the decimal at minimal scale (no trailing fractional zeros) for every finite value, including exponential-notation magnitudes and subnormals, not only zero and whole numbers.
 ##
 ## @param x: the float32 to convert
-primitive float32ToDecimal (x: float32) : decimal
+primitive float32ToDecimal : (x: float32) → decimal
 
 ## Convert a float32 to a float64.
 ##
@@ -185,7 +186,7 @@ primitive float32ToDecimal (x: float32) : decimal
 ## @requirement losslessWidening: float32ToFloat64 returns the float64 value with the same numeric value as a float32, with no precision loss, for positive, negative, and zero values.
 ##
 ## @param x: the float32 to convert
-primitive float32ToFloat64 (x: float32) : float64
+primitive float32ToFloat64 : (x: float32) → float64
 
 ## Convert a float64 to a decimal.
 ##
@@ -196,7 +197,7 @@ primitive float32ToFloat64 (x: float32) : float64
 ## @requirement convertsToMinimalScale: float64ToDecimal returns the decimal at minimal scale (no trailing fractional zeros) for every finite value, including exponential-notation magnitudes and subnormals, not only zero and whole numbers.
 ##
 ## @param x: the float64 to convert
-primitive float64ToDecimal (x: float64) : decimal
+primitive float64ToDecimal : (x: float64) → decimal
 
 ## Convert a float64 to a float32 (lossy).
 ##
@@ -206,7 +207,7 @@ primitive float64ToDecimal (x: float64) : decimal
 ## @requirement convertsExactlyRepresentableValues: float64ToFloat32 returns the float32 value with the same numeric value as a float64 that is exactly representable in binary32, for positive, negative, and zero values.
 ##
 ## @param x: the float64 to convert
-primitive float64ToFloat32 (x: float64) : float32
+primitive float64ToFloat32 : (x: float64) → float32
 
 ## Convert an int16 to a bigint.
 ##
@@ -216,7 +217,7 @@ primitive float64ToFloat32 (x: float64) : float32
 ## @requirement losslessConversion: int16ToBigint returns the bigint with the same numeric value as the int16, with no precision loss, for positive and negative values.
 ##
 ## @param x: the int16 to convert
-primitive int16ToBigint (x: int16) : bigint
+primitive int16ToBigint : (x: int16) → bigint
 
 ## Convert an int32 to a bigint.
 ##
@@ -226,7 +227,7 @@ primitive int16ToBigint (x: int16) : bigint
 ## @requirement losslessConversion: int32ToBigint returns the bigint with the same numeric value as the int32, with no precision loss, for positive, negative, and zero values.
 ##
 ## @param x: the int32 to convert
-primitive int32ToBigint (x: int32) : bigint
+primitive int32ToBigint : (x: int32) → bigint
 
 ## Convert an int64 to a bigint.
 ##
@@ -236,7 +237,7 @@ primitive int32ToBigint (x: int32) : bigint
 ## @requirement losslessConversion: int64ToBigint returns the bigint with the same numeric value as the int64, with no precision loss, for positive and negative values.
 ##
 ## @param x: the int64 to convert
-primitive int64ToBigint (x: int64) : bigint
+primitive int64ToBigint : (x: int64) → bigint
 
 ## Convert an int8 to a bigint.
 ##
@@ -246,7 +247,7 @@ primitive int64ToBigint (x: int64) : bigint
 ## @requirement losslessConversion: int8ToBigint returns the bigint with the same numeric value as the int8, with no precision loss, for positive and negative values including the int8 min/max boundary.
 ##
 ## @param x: the int8 to convert
-primitive int8ToBigint (x: int8) : bigint
+primitive int8ToBigint : (x: int8) → bigint
 
 ## Parse a string as a bigint.
 ##
@@ -259,7 +260,7 @@ primitive int8ToBigint (x: int8) : bigint
 ## @requirement noneOnInvalidInput: parseBigint returns none when the string is not a valid bigint literal.
 ##
 ## @param s: the string to parse
-primitive parseBigint (s: string) : optional<bigint>
+primitive parseBigint : (s: string) → optional bigint
 
 ## Parse a string as a boolean.
 ##
@@ -271,7 +272,7 @@ primitive parseBigint (s: string) : optional<bigint>
 ## @requirement noneOnInvalidInput: parseBoolean returns none for any string other than the exact lowercase literals "true" or "false".
 ##
 ## @param s: the string to parse
-primitive parseBoolean (s: string) : optional<boolean>
+primitive parseBoolean : (s: string) → optional boolean
 
 ## Parse a string as a decimal.
 ##
@@ -284,7 +285,7 @@ primitive parseBoolean (s: string) : optional<boolean>
 ## @requirement noneOnInvalidInput: parseDecimal returns none when the string is not a valid decimal literal.
 ##
 ## @param s: the string to parse
-primitive parseDecimal (s: string) : optional<decimal>
+primitive parseDecimal : (s: string) → optional decimal
 
 ## Parse a string as a float32.
 ##
@@ -297,7 +298,7 @@ primitive parseDecimal (s: string) : optional<decimal>
 ## @requirement noneOnInvalidInput: parseFloat32 returns none when the string is not a valid float literal.
 ##
 ## @param s: the string to parse
-primitive parseFloat32 (s: string) : optional<float32>
+primitive parseFloat32 : (s: string) → optional float32
 
 ## Parse a string as a float64.
 ##
@@ -310,7 +311,7 @@ primitive parseFloat32 (s: string) : optional<float32>
 ## @requirement noneOnInvalidInput: parseFloat64 returns none when the string is not a valid float literal.
 ##
 ## @param s: the string to parse
-primitive parseFloat64 (s: string) : optional<float64>
+primitive parseFloat64 : (s: string) → optional float64
 
 ## Parse a string as an int16.
 ##
@@ -322,7 +323,7 @@ primitive parseFloat64 (s: string) : optional<float64>
 ## @requirement noneOnInvalidInput: parseInt16 returns none when the string is not a valid integer literal.
 ##
 ## @param s: the string to parse
-primitive parseInt16 (s: string) : optional<int16>
+primitive parseInt16 : (s: string) → optional int16
 
 ## Parse a string as an int32.
 ##
@@ -334,7 +335,7 @@ primitive parseInt16 (s: string) : optional<int16>
 ## @requirement noneOnInvalidInput: parseInt32 returns none when the string is not a valid integer literal.
 ##
 ## @param s: the string to parse
-primitive parseInt32 (s: string) : optional<int32>
+primitive parseInt32 : (s: string) → optional int32
 
 ## Parse a string as an int64.
 ##
@@ -346,7 +347,7 @@ primitive parseInt32 (s: string) : optional<int32>
 ## @requirement noneOnInvalidInput: parseInt64 returns none when the string is not a valid integer literal.
 ##
 ## @param s: the string to parse
-primitive parseInt64 (s: string) : optional<int64>
+primitive parseInt64 : (s: string) → optional int64
 
 ## Parse a string as an int8.
 ##
@@ -358,7 +359,7 @@ primitive parseInt64 (s: string) : optional<int64>
 ## @requirement noneOnOutOfRangeOrInvalidInput: parseInt8 returns none when the string is not a valid integer literal, or when the parsed value is outside the int8 range [-128, 127].
 ##
 ## @param s: the string to parse
-primitive parseInt8 (s: string) : optional<int8>
+primitive parseInt8 : (s: string) → optional int8
 
 ## Parse a string-literal token to a plain string (given) or none on parse failure.
 ##
@@ -370,7 +371,7 @@ primitive parseInt8 (s: string) : optional<int8>
 ## @requirement noneOnUnquotedInput: parseString returns none when the string is not a well-formed double-quoted string literal (for example, an unquoted bare string).
 ##
 ## @param s: the string-literal token to parse
-primitive parseString (s: string) : optional<string>
+primitive parseString : (s: string) → optional string
 
 ## Parse a string as a uint16.
 ##
@@ -382,7 +383,7 @@ primitive parseString (s: string) : optional<string>
 ## @requirement noneOnInvalidOrNegativeInput: parseUint16 returns none when the string is not a valid integer literal, or when it represents a negative value.
 ##
 ## @param s: the string to parse
-primitive parseUint16 (s: string) : optional<uint16>
+primitive parseUint16 : (s: string) → optional uint16
 
 ## Parse a string as a uint32.
 ##
@@ -395,7 +396,7 @@ primitive parseUint16 (s: string) : optional<uint16>
 ## @requirement noneOnOverflow: parseUint32 returns none when the parsed value exceeds the uint32 maximum (2^32-1), one past the boundary.
 ##
 ## @param s: the string to parse
-primitive parseUint32 (s: string) : optional<uint32>
+primitive parseUint32 : (s: string) → optional uint32
 
 ## Parse a string as a uint64.
 ##
@@ -408,7 +409,7 @@ primitive parseUint32 (s: string) : optional<uint32>
 ## @requirement noneOnOverflow: parseUint64 returns none when the parsed value exceeds the uint64 maximum (2^64-1), one past the boundary.
 ##
 ## @param s: the string to parse
-primitive parseUint64 (s: string) : optional<uint64>
+primitive parseUint64 : (s: string) → optional uint64
 
 ## Parse a string as a uint8.
 ##
@@ -420,7 +421,7 @@ primitive parseUint64 (s: string) : optional<uint64>
 ## @requirement noneOnInvalidOrNegativeInput: parseUint8 returns none when the string is not a valid integer literal, or when it represents a negative value.
 ##
 ## @param s: the string to parse
-primitive parseUint8 (s: string) : optional<uint8>
+primitive parseUint8 : (s: string) → optional uint8
 
 ## Render a bigint as a string.
 ##
@@ -431,7 +432,7 @@ primitive parseUint8 (s: string) : optional<uint8>
 ## @requirement rendersCanonicalDecimal: printBigint renders a bigint as its canonical decimal string, with a leading minus sign for negative values and no leading sign for positive values or zero.
 ##
 ## @param x: the bigint to render
-primitive printBigint (x: bigint) : string
+primitive printBigint : (x: bigint) → string
 
 ## Render a boolean as a string.
 ##
@@ -442,7 +443,7 @@ primitive printBigint (x: bigint) : string
 ## @requirement rendersLowercaseLiterals: printBoolean renders true as the exact string "true" and false as "false".
 ##
 ## @param b: the boolean to render
-primitive printBoolean (b: boolean) : string
+primitive printBoolean : (b: boolean) → string
 
 ## Render a decimal as a string.
 ##
@@ -453,7 +454,7 @@ primitive printBoolean (b: boolean) : string
 ## @requirement rendersCanonicalDecimal: printDecimal renders a decimal as a string, for positive and negative whole and fractional values, that always round-trips through parseDecimal back to the original value.
 ##
 ## @param x: the decimal to render
-primitive printDecimal (x: decimal) : string
+primitive printDecimal : (x: decimal) → string
 
 ## Render a float32 as a string.
 ##
@@ -464,7 +465,7 @@ primitive printDecimal (x: decimal) : string
 ## @requirement rendersRoundTrippableRepresentation: printFloat32 renders a float32 as a string, for positive, negative, zero, and small-magnitude values, that round-trips through parseFloat32 back to the original value.
 ##
 ## @param x: the float32 to render
-primitive printFloat32 (x: float32) : string
+primitive printFloat32 : (x: float32) → string
 
 ## Render a float64 as a string.
 ##
@@ -475,7 +476,7 @@ primitive printFloat32 (x: float32) : string
 ## @requirement rendersRoundTrippableRepresentation: printFloat64 renders a float64 as a string, for positive, zero, and small-magnitude values, that round-trips through parseFloat64 back to the original value.
 ##
 ## @param x: the float64 to render
-primitive printFloat64 (x: float64) : string
+primitive printFloat64 : (x: float64) → string
 
 ## Render an int16 as a string.
 ##
@@ -486,7 +487,7 @@ primitive printFloat64 (x: float64) : string
 ## @requirement rendersCanonicalDecimal: printInt16 renders an int16 as its canonical decimal string, with a leading minus sign for negative values.
 ##
 ## @param x: the int16 to render
-primitive printInt16 (x: int16) : string
+primitive printInt16 : (x: int16) → string
 
 ## Render an int32 as a string.
 ##
@@ -497,7 +498,7 @@ primitive printInt16 (x: int16) : string
 ## @requirement rendersCanonicalDecimal: printInt32 renders an int32 as its canonical decimal string, with a leading minus sign for negative values and no sign for zero.
 ##
 ## @param x: the int32 to render
-primitive printInt32 (x: int32) : string
+primitive printInt32 : (x: int32) → string
 
 ## Render an int64 as a string.
 ##
@@ -508,7 +509,7 @@ primitive printInt32 (x: int32) : string
 ## @requirement rendersCanonicalDecimal: printInt64 renders an int64 as its canonical decimal string, with a leading minus sign for negative values.
 ##
 ## @param x: the int64 to render
-primitive printInt64 (x: int64) : string
+primitive printInt64 : (x: int64) → string
 
 ## Render an int8 as a string.
 ##
@@ -519,7 +520,7 @@ primitive printInt64 (x: int64) : string
 ## @requirement rendersCanonicalDecimal: printInt8 renders an int8 as its canonical decimal string, with a leading minus sign for negative values.
 ##
 ## @param x: the int8 to render
-primitive printInt8 (x: int8) : string
+primitive printInt8 : (x: int8) → string
 
 ## Render a string as a string-literal token (escaped and quoted).
 ##
@@ -532,7 +533,7 @@ primitive printInt8 (x: int8) : string
 ## @requirement escapesNamedControlCharacters: printString renders the characters with standard Haskell-syntax named escapes (tab, newline, carriage return, backslash, double quote, NUL, bell, backspace, form feed, vertical tab, delete) using their named escape form, not a raw or decimal-code representation.
 ##
 ## @param s: the string to render
-primitive printString (s: string) : string
+primitive printString : (s: string) → string
 
 ## Render a uint16 as a string.
 ##
@@ -543,7 +544,7 @@ primitive printString (s: string) : string
 ## @requirement rendersCanonicalDecimal: printUint16 renders a uint16 as its canonical unsigned decimal string, for zero and typical values.
 ##
 ## @param x: the uint16 to render
-primitive printUint16 (x: uint16) : string
+primitive printUint16 : (x: uint16) → string
 
 ## Render a uint32 as a string.
 ##
@@ -554,7 +555,7 @@ primitive printUint16 (x: uint16) : string
 ## @requirement rendersCanonicalDecimal: printUint32 renders a uint32 as its canonical unsigned decimal string, for zero and typical values.
 ##
 ## @param x: the uint32 to render
-primitive printUint32 (x: uint32) : string
+primitive printUint32 : (x: uint32) → string
 
 ## Render a uint64 as a string.
 ##
@@ -565,7 +566,7 @@ primitive printUint32 (x: uint32) : string
 ## @requirement rendersCanonicalDecimal: printUint64 renders a uint64 as its canonical unsigned decimal string, for zero and typical values.
 ##
 ## @param x: the uint64 to render
-primitive printUint64 (x: uint64) : string
+primitive printUint64 : (x: uint64) → string
 
 ## Render a uint8 as a string.
 ##
@@ -576,7 +577,7 @@ primitive printUint64 (x: uint64) : string
 ## @requirement rendersCanonicalDecimal: printUint8 renders a uint8 as its canonical unsigned decimal string, for zero and the maximum representable value (255).
 ##
 ## @param x: the uint8 to render
-primitive printUint8 (x: uint8) : string
+primitive printUint8 : (x: uint8) → string
 
 ## Convert a uint16 to a bigint.
 ##
@@ -586,7 +587,7 @@ primitive printUint8 (x: uint8) : string
 ## @requirement losslessConversion: uint16ToBigint returns the bigint with the same numeric value as the uint16, with no precision loss, for zero and typical in-range values.
 ##
 ## @param x: the uint16 to convert
-primitive uint16ToBigint (x: uint16) : bigint
+primitive uint16ToBigint : (x: uint16) → bigint
 
 ## Convert a uint32 to a bigint.
 ##
@@ -596,7 +597,7 @@ primitive uint16ToBigint (x: uint16) : bigint
 ## @requirement losslessConversion: uint32ToBigint returns the bigint with the same numeric value as the uint32, with no precision loss, for zero and typical in-range values.
 ##
 ## @param x: the uint32 to convert
-primitive uint32ToBigint (x: uint32) : bigint
+primitive uint32ToBigint : (x: uint32) → bigint
 
 ## Convert a uint64 to a bigint.
 ##
@@ -606,7 +607,7 @@ primitive uint32ToBigint (x: uint32) : bigint
 ## @requirement losslessConversion: uint64ToBigint returns the bigint with the same numeric value as the uint64, with no precision loss, for zero and typical in-range values.
 ##
 ## @param x: the uint64 to convert
-primitive uint64ToBigint (x: uint64) : bigint
+primitive uint64ToBigint : (x: uint64) → bigint
 
 ## Convert a uint8 to a bigint.
 ##
@@ -616,4 +617,4 @@ primitive uint64ToBigint (x: uint64) : bigint
 ## @requirement losslessConversion: uint8ToBigint returns the bigint with the same numeric value as the uint8, with no precision loss, for zero and the maximum representable value (255).
 ##
 ## @param x: the uint8 to convert
-primitive uint8ToBigint (x: uint8) : bigint
+primitive uint8ToBigint : (x: uint8) → bigint

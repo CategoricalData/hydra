@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## System-call error types
 module hydra.core.error.system
 

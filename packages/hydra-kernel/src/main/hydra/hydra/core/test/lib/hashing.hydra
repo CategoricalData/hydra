@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Test cases for hydra.core.lib.hashing primitives
 module hydra.core.test.lib.hashing
 

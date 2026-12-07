@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## A module defining the graph used in the test suite.
 module hydra.core.test.testGraph
 

@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Primitives in the hydra.core.lib.system module.
 ##
 ## @comment Process and environment access.
@@ -23,7 +24,7 @@ import hydra.core.typing
 ## @requirement leftCommandNotFoundOnMissingProgram: execute returns left(commandNotFound) when the program does not exist, distinguishing a launch failure from a program that ran and exited non-zero.
 ##
 ## @param command: the program and arguments to run
-impure primitive execute (command: Command) : effect<either<SystemError, ProcessResult>>
+impure primitive execute : (command: Command) → effect (either SystemError ProcessResult)
 
 ## Terminate the current process with a status code.
 ##
@@ -31,14 +32,14 @@ impure primitive execute (command: Command) : effect<either<SystemError, Process
 ## @availableSince 0.17
 ##
 ## @param code: the status code to terminate the process with
-impure primitive exit (code: StatusCode) : effect<unit>
+impure primitive exit : (code: StatusCode) → effect unit
 
 ## Get the full set of environment variables.
 ##
 ## @comment getEnvironment describes an effectful computation which returns the entire environment of the current process -- the POSIX environment list environ (XBD section 8, Environment Variables, https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap08.html) -- as a map from variable name to value. POSIX represents each entry as a "name=value" string; this primitive splits each at the first '=' into an EnvironmentVariable key and a string value. This computation does not fail; an empty environment yields an empty map.
 ## @availableSince 0.17
 ## @requirement returnsExactEnvironmentContents: getEnvironment returns a map containing exactly the current process's environment, with no entries for variables that are not actually set (observed by the absence of a guaranteed-unset variable name).
-impure primitive getEnvironment () : effect<map<EnvironmentVariable, string>>
+impure primitive getEnvironment : effect (map EnvironmentVariable string)
 
 ## Look up a single environment variable by name.
 ##
@@ -47,7 +48,7 @@ impure primitive getEnvironment () : effect<map<EnvironmentVariable, string>>
 ## @requirement noneForAbsentVariable: getEnvironmentVariable returns none when the named environment variable is not set.
 ##
 ## @param name: the name of the environment variable to look up
-impure primitive getEnvironmentVariable (name: EnvironmentVariable) : effect<optional<string>>
+impure primitive getEnvironmentVariable : (name: EnvironmentVariable) → effect (optional string)
 
 ## Get the current wall-clock time.
 ##
@@ -56,20 +57,20 @@ impure primitive getEnvironmentVariable (name: EnvironmentVariable) : effect<opt
 ## @requirement returnsPositiveEpochSeconds: getTime returns a Timespec whose seconds field is a positive number of seconds since the Unix epoch.
 ## @requirement returnsNanosecondsInValidRange: getTime returns a Timespec whose nanoseconds field is within the documented range [0, 1000000000).
 ## @requirement readsTheClockWhenRun: getTime reads the clock each time the computation runs, not once when it is defined or loaded: a read taken after a pause is later than a read taken before it.
-impure primitive getTime () : effect<Timespec>
+impure primitive getTime : effect Timespec
 
 ## Get the current working directory.
 ##
 ## @comment getWorkingDirectory describes an effectful computation which returns the absolute pathname of the current working directory -- the POSIX getcwd() function (XSH, https://pubs.opengroup.org/onlinepubs/9799919799/functions/getcwd.html) -- as a FilePath. A recoverable failure (for example POSIX EACCES, or the working directory having been removed) is returned as left(error); success is returned as right(path).
 ## @availableSince 0.17
 ## @requirement returnsNonEmptyPath: getWorkingDirectory returns a non-empty absolute path for the current working directory.
-impure primitive getWorkingDirectory () : effect<either<SystemError, FilePath>>
+impure primitive getWorkingDirectory : effect (either SystemError FilePath)
 
 ## Read the complete contents of standard input as raw bytes.
 ##
 ## @comment readStdin describes an effectful computation which reads standard input (POSIX file descriptor 0) until end-of-file and returns the complete contents as raw bytes, with no character decoding or newline translation -- the POSIX read() function (XSH, https://pubs.opengroup.org/onlinepubs/9799919799/functions/read.html) applied repeatedly to fd 0 until it signals end-of-file. To interpret the result as text, decode it (e.g. via hydra.core.lib.text.decodeUtf8). A recoverable I/O failure is returned as left(error); success is returned as right(contents), including the empty byte string if stdin is closed or empty.
 ## @availableSince 0.17.6
-impure primitive readStdin () : effect<either<SystemError, binary>>
+impure primitive readStdin : effect (either SystemError binary)
 
 ## Write raw bytes to standard error.
 ##
@@ -77,7 +78,7 @@ impure primitive readStdin () : effect<either<SystemError, binary>>
 ## @availableSince 0.17.6
 ##
 ## @param bytes: the raw bytes to write to standard error
-impure primitive writeStderr (bytes: binary) : effect<either<SystemError, unit>>
+impure primitive writeStderr : (bytes: binary) → effect (either SystemError unit)
 
 ## Write raw bytes to standard output.
 ##
@@ -85,4 +86,4 @@ impure primitive writeStderr (bytes: binary) : effect<either<SystemError, unit>>
 ## @availableSince 0.17.6
 ##
 ## @param bytes: the raw bytes to write to standard output
-impure primitive writeStdout (bytes: binary) : effect<either<SystemError, unit>>
+impure primitive writeStdout : (bytes: binary) → effect (either SystemError unit)

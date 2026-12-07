@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Fundamental type checking test cases: literals, variables, lambdas, applications, let terms, and primitives
 module hydra.core.test.checking.fundamentals
 
@@ -2031,7 +2032,7 @@ term mutualRecursionTests =
                                 typeName = testTypeBuddyListAName,
                                 fields = [
                                   Field{name = Name{"head"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}},
-                                  Field{name = Name{"tail"}, term = Term{optional = given(Term{variable = Name{"listB"}})}}]}},
+                                  Field{name = Name{"tail"}, term = Term{optional = given Term{variable = Name{"listB"}}}}]}},
                             typeScheme = none},
                           Binding{
                             name = Name{"listB"},
@@ -4345,7 +4346,7 @@ term variablesInComplexContextsTests =
                             parameter = Name{"value"},
                             domain = none,
                             body = Term{
-                              map = {
+                              map = map{
                                 Term{variable = Name{"key"}} = Term{variable = Name{"value"}}}}}}}}),
             expected = λ_. `type`
                   Type{
@@ -4388,8 +4389,8 @@ term variablesInComplexContextsTests =
                         parameter = Name{"x"},
                         domain = none,
                         body = Term{
-                          optional = given(Term{
-                              variable = Name{"x"}})}}}),
+                          optional = given Term{
+                              variable = Name{"x"}}}}}),
             expected = λ_. `type`
                   Type{
                     forall = ForallType{

@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Primitives in the hydra.core.lib.files module.
 ##
 ## @comment Every primitive in this module is effectful: it describes a computation against the file system, and executing that computation is separate from describing it.
@@ -17,7 +18,7 @@ import hydra.core.typing
 ##
 ## @param path: the path of the file to append to
 ## @param contents: the raw bytes to append
-impure primitive appendFile (path: FilePath, contents: binary) : effect<either<FileError, unit>>
+impure primitive appendFile : (path: FilePath) → (contents: binary) → effect (either FileError unit)
 
 ## Copy a file, or a directory tree, to a destination path.
 ##
@@ -31,7 +32,7 @@ impure primitive appendFile (path: FilePath, contents: binary) : effect<either<F
 ## @param recursive: whether to copy a directory tree rather than a single file
 ## @param source: the path to copy from
 ## @param destination: the path to copy to
-impure primitive copy (recursive: boolean, source: FilePath, destination: FilePath) : effect<either<FileError, unit>>
+impure primitive copy : (recursive: boolean) → (source: FilePath) → (destination: FilePath) → effect (either FileError unit)
 
 ## Create a directory.
 ##
@@ -42,7 +43,7 @@ impure primitive copy (recursive: boolean, source: FilePath, destination: FilePa
 ##
 ## @param recursive: whether to create missing parent directories as well
 ## @param path: the path of the directory to create
-impure primitive createDirectory (recursive: boolean, path: FilePath) : effect<either<FileError, unit>>
+impure primitive createDirectory : (recursive: boolean) → (path: FilePath) → effect (either FileError unit)
 
 ## Create a symbolic link.
 ##
@@ -55,7 +56,7 @@ impure primitive createDirectory (recursive: boolean, path: FilePath) : effect<e
 ##
 ## @param target: the path that the new symbolic link will point to
 ## @param link: the path of the symbolic link to create
-impure primitive createSymlink (target: FilePath, link: FilePath) : effect<either<FileError, unit>>
+impure primitive createSymlink : (target: FilePath) → (link: FilePath) → effect (either FileError unit)
 
 ## Test whether a path exists.
 ##
@@ -65,7 +66,7 @@ impure primitive createSymlink (target: FilePath, link: FilePath) : effect<eithe
 ## @requirement trueAfterCreation: exists returns right(true) for a path immediately after a file or directory has been created there.
 ##
 ## @param path: the path to test for existence
-impure primitive exists (path: FilePath) : effect<either<FileError, boolean>>
+impure primitive exists : (path: FilePath) → effect (either FileError boolean)
 
 ## List the immediate entries of a directory.
 ##
@@ -74,7 +75,7 @@ impure primitive exists (path: FilePath) : effect<either<FileError, boolean>>
 ## @requirement listsImmediateEntries: listDirectory returns exactly the immediate entries of the directory, one entry per file actually present, excluding the special "." and ".." entries.
 ##
 ## @param path: the path of the directory to list
-impure primitive listDirectory (path: FilePath) : effect<either<FileError, list<FilePath>>>
+impure primitive listDirectory : (path: FilePath) → effect (either FileError (list FilePath))
 
 ## Read the complete contents of a file as raw bytes.
 ##
@@ -83,7 +84,7 @@ impure primitive listDirectory (path: FilePath) : effect<either<FileError, list<
 ## @requirement roundTripsWithWriteFile: readFile returns exactly the bytes most recently written to a file via writeFile (and any subsequent appendFile calls), byte-exactly, with no character decoding or translation.
 ##
 ## @param path: the path of the file to read
-impure primitive readFile (path: FilePath) : effect<either<FileError, binary>>
+impure primitive readFile : (path: FilePath) → effect (either FileError binary)
 
 ## Read the target of a symbolic link.
 ##
@@ -93,7 +94,7 @@ impure primitive readFile (path: FilePath) : effect<either<FileError, binary>>
 ## @requirement errorsOnNonLinkOrMissingPath: readSymlink yields left(invalidPath) when the path exists but is not a symbolic link, and left(notFound) when the path does not exist at all -- two distinct error conditions, neither of which is confused with a successful read.
 ##
 ## @param path: the path of the symbolic link to read
-impure primitive readSymlink (path: FilePath) : effect<either<FileError, FilePath>>
+impure primitive readSymlink : (path: FilePath) → effect (either FileError FilePath)
 
 ## Remove a directory.
 ##
@@ -106,7 +107,7 @@ impure primitive readSymlink (path: FilePath) : effect<either<FileError, FilePat
 ##
 ## @param recursive: whether to remove the directory's contents as well
 ## @param path: the path of the directory to remove
-impure primitive removeDirectory (recursive: boolean, path: FilePath) : effect<either<FileError, unit>>
+impure primitive removeDirectory : (recursive: boolean) → (path: FilePath) → effect (either FileError unit)
 
 ## Remove a file.
 ##
@@ -115,7 +116,7 @@ impure primitive removeDirectory (recursive: boolean, path: FilePath) : effect<e
 ## @requirement deletesFileSoItNoLongerExists: removeFile deletes the file at the given path, so that a subsequent exists check reports false.
 ##
 ## @param path: the path of the file to remove
-impure primitive removeFile (path: FilePath) : effect<either<FileError, unit>>
+impure primitive removeFile : (path: FilePath) → effect (either FileError unit)
 
 ## Rename or move a file or directory.
 ##
@@ -125,7 +126,7 @@ impure primitive removeFile (path: FilePath) : effect<either<FileError, unit>>
 ##
 ## @param source: the path to rename from
 ## @param destination: the path to rename to
-impure primitive rename (source: FilePath, destination: FilePath) : effect<either<FileError, unit>>
+impure primitive rename : (source: FilePath) → (destination: FilePath) → effect (either FileError unit)
 
 ## Retrieve metadata about a file or directory.
 ##
@@ -137,7 +138,7 @@ impure primitive rename (source: FilePath, destination: FilePath) : effect<eithe
 ##
 ## @param followLinks: whether to resolve symbolic links (true reproduces the previous, follow, behavior; false inspects the entry itself)
 ## @param path: the path to retrieve metadata for
-impure primitive status (followLinks: boolean, path: FilePath) : effect<either<FileError, FileStatus>>
+impure primitive status : (followLinks: boolean) → (path: FilePath) → effect (either FileError FileStatus)
 
 ## Write raw bytes as the complete contents of a file.
 ##
@@ -147,4 +148,4 @@ impure primitive status (followLinks: boolean, path: FilePath) : effect<either<F
 ##
 ## @param path: the path of the file to write
 ## @param contents: the raw bytes to write as the file's contents
-impure primitive writeFile (path: FilePath, contents: binary) : effect<either<FileError, unit>>
+impure primitive writeFile : (path: FilePath) → (contents: binary) → effect (either FileError unit)

@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Test cases for type and term unification operations
 module hydra.core.test.unification
 
@@ -444,13 +445,13 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = map{}}))
                             []))
                         Type{
                           literal = LiteralType{
@@ -466,7 +467,7 @@ term allTests =
                         "{",
                         strings.join
                           ", "
-                          (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] TypeSubst{{=}}))),
+                          (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ TypeSubst{map{}}))),
                         "}"]}},
             description = none,
             tags = [],
@@ -482,13 +483,13 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = map{}}))
                             []))
                         Type{literal = LiteralType{`string`}}
                         Type{literal = LiteralType{`string`}}
@@ -498,7 +499,7 @@ term allTests =
                         "{",
                         strings.join
                           ", "
-                          (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] TypeSubst{{=}}))),
+                          (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ TypeSubst{map{}}))),
                         "}"]}},
             description = none,
             tags = [],
@@ -514,13 +515,13 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = map{}}))
                             []))
                         Type{variable = Name{"a"}}
                         Type{variable = Name{"a"}}
@@ -530,7 +531,7 @@ term allTests =
                         "{",
                         strings.join
                           ", "
-                          (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] TypeSubst{{=}}))),
+                          (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ TypeSubst{map{}}))),
                         "}"]}},
             description = none,
             tags = [],
@@ -546,13 +547,13 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = map{}}))
                             []))
                         Type{variable = Name{"a"}}
                         Type{
@@ -566,8 +567,8 @@ term allTests =
                         strings.join
                           ", "
                           (lists.map
-                            (λp. strings.concat [Name[] (first p), ": ", `type` (second p)])
-                            (maps.toList (TypeSubst[] TypeSubst{{Name{"a"} = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}))),
+                            (λp. strings.concat [Name/ (first p), ": ", `type` (second p)])
+                            (maps.toList (TypeSubst/ TypeSubst{map{Name{"a"} = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}))),
                         "}"]}},
             description = none,
             tags = [],
@@ -583,13 +584,13 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = map{}}))
                             []))
                         Type{
                           literal = LiteralType{
@@ -603,8 +604,8 @@ term allTests =
                         strings.join
                           ", "
                           (lists.map
-                            (λp. strings.concat [Name[] (first p), ": ", `type` (second p)])
-                            (maps.toList (TypeSubst[] TypeSubst{{Name{"a"} = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}))),
+                            (λp. strings.concat [Name/ (first p), ": ", `type` (second p)])
+                            (maps.toList (TypeSubst/ TypeSubst{map{Name{"a"} = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}))),
                         "}"]}},
             description = none,
             tags = [],
@@ -620,13 +621,13 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = map{}}))
                             []))
                         Type{variable = Name{"a"}}
                         Type{variable = Name{"b"}}
@@ -637,8 +638,8 @@ term allTests =
                         strings.join
                           ", "
                           (lists.map
-                            (λp. strings.concat [Name[] (first p), ": ", `type` (second p)])
-                            (maps.toList (TypeSubst[] TypeSubst{{Name{"a"} = Type{variable = Name{"b"}}}}))),
+                            (λp. strings.concat [Name/ (first p), ": ", `type` (second p)])
+                            (maps.toList (TypeSubst/ TypeSubst{map{Name{"a"} = Type{variable = Name{"b"}}}}))),
                         "}"]}},
             description = none,
             tags = [],
@@ -654,13 +655,13 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = map{}}))
                             []))
                         Type{
                           list = Type{
@@ -677,8 +678,8 @@ term allTests =
                         strings.join
                           ", "
                           (lists.map
-                            (λp. strings.concat [Name[] (first p), ": ", `type` (second p)])
-                            (maps.toList (TypeSubst[] TypeSubst{{Name{"a"} = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}))),
+                            (λp. strings.concat [Name/ (first p), ": ", `type` (second p)])
+                            (maps.toList (TypeSubst/ TypeSubst{map{Name{"a"} = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}))),
                         "}"]}},
             description = none,
             tags = [],
@@ -694,13 +695,13 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = map{}}))
                             []))
                         Type{
                           list = Type{
@@ -716,7 +717,7 @@ term allTests =
                         "{",
                         strings.join
                           ", "
-                          (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] TypeSubst{{=}}))),
+                          (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ TypeSubst{map{}}))),
                         "}"]}},
             description = none,
             tags = [],
@@ -732,13 +733,13 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = map{}}))
                             []))
                         Type{
                           function = FunctionType{
@@ -762,10 +763,10 @@ term allTests =
                         strings.join
                           ", "
                           (lists.map
-                            (λp. strings.concat [Name[] (first p), ": ", `type` (second p)])
+                            (λp. strings.concat [Name/ (first p), ": ", `type` (second p)])
                             (maps.toList
-                              (TypeSubst[]
-                                TypeSubst{{
+                              (TypeSubst/
+                                TypeSubst{map{
                                   Name{"a"} = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                   Name{"b"} = Type{literal = LiteralType{`string`}}}}))),
                         "}"]}},
@@ -783,13 +784,13 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = map{}}))
                             []))
                         Type{
                           function = FunctionType{
@@ -815,7 +816,7 @@ term allTests =
                         "{",
                         strings.join
                           ", "
-                          (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] TypeSubst{{=}}))),
+                          (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ TypeSubst{map{}}))),
                         "}"]}},
             description = none,
             tags = [],
@@ -831,13 +832,13 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = map{}}))
                             []))
                         Type{
                           optional = Type{
@@ -854,8 +855,8 @@ term allTests =
                         strings.join
                           ", "
                           (lists.map
-                            (λp. strings.concat [Name[] (first p), ": ", `type` (second p)])
-                            (maps.toList (TypeSubst[] TypeSubst{{Name{"a"} = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}))),
+                            (λp. strings.concat [Name/ (first p), ": ", `type` (second p)])
+                            (maps.toList (TypeSubst/ TypeSubst{map{Name{"a"} = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}))),
                         "}"]}},
             description = none,
             tags = [],
@@ -871,13 +872,13 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = map{}}))
                             []))
                         Type{
                           pair = PairType{
@@ -901,10 +902,10 @@ term allTests =
                         strings.join
                           ", "
                           (lists.map
-                            (λp. strings.concat [Name[] (first p), ": ", `type` (second p)])
+                            (λp. strings.concat [Name/ (first p), ": ", `type` (second p)])
                             (maps.toList
-                              (TypeSubst[]
-                                TypeSubst{{
+                              (TypeSubst/
+                                TypeSubst{map{
                                   Name{"a"} = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                   Name{"b"} = Type{literal = LiteralType{`string`}}}}))),
                         "}"]}},
@@ -922,13 +923,13 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = map{}}))
                             []))
                         Type{
                           either = EitherType{
@@ -952,10 +953,10 @@ term allTests =
                         strings.join
                           ", "
                           (lists.map
-                            (λp. strings.concat [Name[] (first p), ": ", `type` (second p)])
+                            (λp. strings.concat [Name/ (first p), ": ", `type` (second p)])
                             (maps.toList
-                              (TypeSubst[]
-                                TypeSubst{{
+                              (TypeSubst/
+                                TypeSubst{map{
                                   Name{"a"} = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                   Name{"b"} = Type{literal = LiteralType{`string`}}}}))),
                         "}"]}},
@@ -973,13 +974,13 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = map{}}))
                             []))
                         Type{
                           map = MapType{
@@ -1003,10 +1004,10 @@ term allTests =
                         strings.join
                           ", "
                           (lists.map
-                            (λp. strings.concat [Name[] (first p), ": ", `type` (second p)])
+                            (λp. strings.concat [Name/ (first p), ": ", `type` (second p)])
                             (maps.toList
-                              (TypeSubst[]
-                                TypeSubst{{
+                              (TypeSubst/
+                                TypeSubst{map{
                                   Name{"k"} = Type{literal = LiteralType{`string`}},
                                   Name{"v"} = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}))),
                         "}"]}},
@@ -1024,13 +1025,13 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = map{}}))
                             []))
                         Type{
                           set = Type{
@@ -1047,8 +1048,8 @@ term allTests =
                         strings.join
                           ", "
                           (lists.map
-                            (λp. strings.concat [Name[] (first p), ": ", `type` (second p)])
-                            (maps.toList (TypeSubst[] TypeSubst{{Name{"a"} = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}))),
+                            (λp. strings.concat [Name/ (first p), ": ", `type` (second p)])
+                            (maps.toList (TypeSubst/ TypeSubst{map{Name{"a"} = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}))),
                         "}"]}},
             description = none,
             tags = [],
@@ -1064,13 +1065,13 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = map{}}))
                             []))
                         Type{`unit`}
                         Type{`unit`}
@@ -1080,7 +1081,7 @@ term allTests =
                         "{",
                         strings.join
                           ", "
-                          (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] TypeSubst{{=}}))),
+                          (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ TypeSubst{map{}}))),
                         "}"]}},
             description = none,
             tags = [],
@@ -1096,13 +1097,13 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = map{}}))
                             []))
                         Type{
                           literal = LiteralType{
@@ -1125,13 +1126,13 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = map{}}))
                             []))
                         Type{
                           list = Type{
@@ -1164,13 +1165,13 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = map{}}))
                             []))
                         Type{variable = Name{"a"}}
                         Type{
@@ -1192,13 +1193,13 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = map{}}))
                             [Name{"Foo"}]))
                         Type{variable = Name{"Foo"}}
                         Type{variable = Name{"Foo"}}
@@ -1208,7 +1209,7 @@ term allTests =
                         "{",
                         strings.join
                           ", "
-                          (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] TypeSubst{{=}}))),
+                          (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ TypeSubst{map{}}))),
                         "}"]}},
             description = none,
             tags = [],
@@ -1224,13 +1225,13 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = map{}}))
                             [Name{"Foo"}]))
                         Type{variable = Name{"Foo"}}
                         Type{variable = Name{"a"}}
@@ -1241,8 +1242,8 @@ term allTests =
                         strings.join
                           ", "
                           (lists.map
-                            (λp. strings.concat [Name[] (first p), ": ", `type` (second p)])
-                            (maps.toList (TypeSubst[] TypeSubst{{Name{"a"} = Type{variable = Name{"Foo"}}}}))),
+                            (λp. strings.concat [Name/ (first p), ": ", `type` (second p)])
+                            (maps.toList (TypeSubst/ TypeSubst{map{Name{"a"} = Type{variable = Name{"Foo"}}}}))),
                         "}"]}},
             description = none,
             tags = [],
@@ -1258,13 +1259,13 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = map{}}))
                             [Name{"Foo"}]))
                         Type{variable = Name{"a"}}
                         Type{variable = Name{"Foo"}}
@@ -1275,8 +1276,8 @@ term allTests =
                         strings.join
                           ", "
                           (lists.map
-                            (λp. strings.concat [Name[] (first p), ": ", `type` (second p)])
-                            (maps.toList (TypeSubst[] TypeSubst{{Name{"a"} = Type{variable = Name{"Foo"}}}}))),
+                            (λp. strings.concat [Name/ (first p), ": ", `type` (second p)])
+                            (maps.toList (TypeSubst/ TypeSubst{map{Name{"a"} = Type{variable = Name{"Foo"}}}}))),
                         "}"]}},
             description = none,
             tags = [],
@@ -1292,13 +1293,13 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn. (n, TypeScheme{variables = [], body = Type{record = []}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{record = []}, constraints = map{}}))
                             [Name{"Foo"}]))
                         Type{variable = Name{"Foo"}}
                         Type{
@@ -1321,13 +1322,13 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn. (n, TypeScheme{variables = [], body = Type{record = []}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{record = []}, constraints = map{}}))
                             [Name{"Foo"}]))
                         Type{
                           literal = LiteralType{
@@ -1350,7 +1351,7 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
@@ -1358,7 +1359,7 @@ term allTests =
                           [
                             (
                               Name{"Foo"},
-                              TypeScheme{variables = [], body = Type{literal = LiteralType{integer = IntegerType{`int32`}}}, constraints = {=}})])
+                              TypeScheme{variables = [], body = Type{literal = LiteralType{integer = IntegerType{`int32`}}}, constraints = map{}})])
                         Type{variable = Name{"Foo"}}
                         Type{
                           literal = LiteralType{
@@ -1370,7 +1371,7 @@ term allTests =
                         "{",
                         strings.join
                           ", "
-                          (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] TypeSubst{{=}}))),
+                          (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ TypeSubst{map{}}))),
                         "}"]}},
             description = none,
             tags = [],
@@ -1386,13 +1387,13 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = map{}}))
                             [Name{"Foo"}]))
                         Type{
                           list = Type{
@@ -1406,7 +1407,7 @@ term allTests =
                         "{",
                         strings.join
                           ", "
-                          (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] TypeSubst{{=}}))),
+                          (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ TypeSubst{map{}}))),
                         "}"]}},
             description = none,
             tags = [],
@@ -1422,13 +1423,13 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ ts))),
                             "}"])
                       (unifyTypes
                         emptyInferenceContext
                         (maps.fromList
                           (lists.map
-                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = {=}}))
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = map{}}))
                             [Name{"Foo"}, Name{"Bar"}]))
                         Type{variable = Name{"Foo"}}
                         Type{variable = Name{"Bar"}}
@@ -1453,7 +1454,7 @@ term allTests =
                             "[",
                             strings.join
                               ", "
-                              (lists.map (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"]) cs),
+                              (lists.map (λc. strings.concat ["(", `type` (TypeConstraint/left c), " ~ ", `type` (TypeConstraint/right c), ")"]) cs),
                             "]"])
                       (joinTypes
                         emptyInferenceContext
@@ -1471,7 +1472,7 @@ term allTests =
                         "[",
                         strings.join
                           ", "
-                          (lists.map (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"]) []),
+                          (lists.map (λc. strings.concat ["(", `type` (TypeConstraint/left c), " ~ ", `type` (TypeConstraint/right c), ")"]) []),
                         "]"]}},
             description = none,
             tags = [],
@@ -1487,7 +1488,7 @@ term allTests =
                             "[",
                             strings.join
                               ", "
-                              (lists.map (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"]) cs),
+                              (lists.map (λc. strings.concat ["(", `type` (TypeConstraint/left c), " ~ ", `type` (TypeConstraint/right c), ")"]) cs),
                             "]"])
                       (joinTypes
                         emptyInferenceContext
@@ -1499,7 +1500,7 @@ term allTests =
                         "[",
                         strings.join
                           ", "
-                          (lists.map (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"]) []),
+                          (lists.map (λc. strings.concat ["(", `type` (TypeConstraint/left c), " ~ ", `type` (TypeConstraint/right c), ")"]) []),
                         "]"]}},
             description = none,
             tags = [],
@@ -1515,7 +1516,7 @@ term allTests =
                             "[",
                             strings.join
                               ", "
-                              (lists.map (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"]) cs),
+                              (lists.map (λc. strings.concat ["(", `type` (TypeConstraint/left c), " ~ ", `type` (TypeConstraint/right c), ")"]) cs),
                             "]"])
                       (joinTypes
                         emptyInferenceContext
@@ -1534,7 +1535,7 @@ term allTests =
                         strings.join
                           ", "
                           (lists.map
-                            (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"])
+                            (λc. strings.concat ["(", `type` (TypeConstraint/left c), " ~ ", `type` (TypeConstraint/right c), ")"])
                             [
                               TypeConstraint{
                                 left = Type{variable = Name{"a"}},
@@ -1555,7 +1556,7 @@ term allTests =
                             "[",
                             strings.join
                               ", "
-                              (lists.map (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"]) cs),
+                              (lists.map (λc. strings.concat ["(", `type` (TypeConstraint/left c), " ~ ", `type` (TypeConstraint/right c), ")"]) cs),
                             "]"])
                       (joinTypes
                         emptyInferenceContext
@@ -1581,7 +1582,7 @@ term allTests =
                         strings.join
                           ", "
                           (lists.map
-                            (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"])
+                            (λc. strings.concat ["(", `type` (TypeConstraint/left c), " ~ ", `type` (TypeConstraint/right c), ")"])
                             [
                               TypeConstraint{
                                 left = Type{variable = Name{"a"}},
@@ -1606,7 +1607,7 @@ term allTests =
                             "[",
                             strings.join
                               ", "
-                              (lists.map (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"]) cs),
+                              (lists.map (λc. strings.concat ["(", `type` (TypeConstraint/left c), " ~ ", `type` (TypeConstraint/right c), ")"]) cs),
                             "]"])
                       (joinTypes
                         emptyInferenceContext
@@ -1625,7 +1626,7 @@ term allTests =
                         strings.join
                           ", "
                           (lists.map
-                            (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"])
+                            (λc. strings.concat ["(", `type` (TypeConstraint/left c), " ~ ", `type` (TypeConstraint/right c), ")"])
                             [
                               TypeConstraint{
                                 left = Type{variable = Name{"a"}},
@@ -1646,7 +1647,7 @@ term allTests =
                             "[",
                             strings.join
                               ", "
-                              (lists.map (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"]) cs),
+                              (lists.map (λc. strings.concat ["(", `type` (TypeConstraint/left c), " ~ ", `type` (TypeConstraint/right c), ")"]) cs),
                             "]"])
                       (joinTypes
                         emptyInferenceContext
@@ -1672,7 +1673,7 @@ term allTests =
                         strings.join
                           ", "
                           (lists.map
-                            (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"])
+                            (λc. strings.concat ["(", `type` (TypeConstraint/left c), " ~ ", `type` (TypeConstraint/right c), ")"])
                             [
                               TypeConstraint{
                                 left = Type{variable = Name{"a"}},
@@ -1697,7 +1698,7 @@ term allTests =
                             "[",
                             strings.join
                               ", "
-                              (lists.map (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"]) cs),
+                              (lists.map (λc. strings.concat ["(", `type` (TypeConstraint/left c), " ~ ", `type` (TypeConstraint/right c), ")"]) cs),
                             "]"])
                       (joinTypes
                         emptyInferenceContext
@@ -1723,7 +1724,7 @@ term allTests =
                         strings.join
                           ", "
                           (lists.map
-                            (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"])
+                            (λc. strings.concat ["(", `type` (TypeConstraint/left c), " ~ ", `type` (TypeConstraint/right c), ")"])
                             [
                               TypeConstraint{
                                 left = Type{variable = Name{"a"}},
@@ -1748,7 +1749,7 @@ term allTests =
                             "[",
                             strings.join
                               ", "
-                              (lists.map (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"]) cs),
+                              (lists.map (λc. strings.concat ["(", `type` (TypeConstraint/left c), " ~ ", `type` (TypeConstraint/right c), ")"]) cs),
                             "]"])
                       (joinTypes
                         emptyInferenceContext
@@ -1774,7 +1775,7 @@ term allTests =
                         strings.join
                           ", "
                           (lists.map
-                            (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"])
+                            (λc. strings.concat ["(", `type` (TypeConstraint/left c), " ~ ", `type` (TypeConstraint/right c), ")"])
                             [
                               TypeConstraint{
                                 left = Type{variable = Name{"k"}},
@@ -1799,7 +1800,7 @@ term allTests =
                             "[",
                             strings.join
                               ", "
-                              (lists.map (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"]) cs),
+                              (lists.map (λc. strings.concat ["(", `type` (TypeConstraint/left c), " ~ ", `type` (TypeConstraint/right c), ")"]) cs),
                             "]"])
                       (joinTypes
                         emptyInferenceContext
@@ -1818,7 +1819,7 @@ term allTests =
                         strings.join
                           ", "
                           (lists.map
-                            (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"])
+                            (λc. strings.concat ["(", `type` (TypeConstraint/left c), " ~ ", `type` (TypeConstraint/right c), ")"])
                             [
                               TypeConstraint{
                                 left = Type{variable = Name{"a"}},
@@ -1839,7 +1840,7 @@ term allTests =
                             "[",
                             strings.join
                               ", "
-                              (lists.map (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"]) cs),
+                              (lists.map (λc. strings.concat ["(", `type` (TypeConstraint/left c), " ~ ", `type` (TypeConstraint/right c), ")"]) cs),
                             "]"])
                       (joinTypes
                         emptyInferenceContext
@@ -1851,7 +1852,7 @@ term allTests =
                         "[",
                         strings.join
                           ", "
-                          (lists.map (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"]) []),
+                          (lists.map (λc. strings.concat ["(", `type` (TypeConstraint/left c), " ~ ", `type` (TypeConstraint/right c), ")"]) []),
                         "]"]}},
             description = none,
             tags = [],
@@ -1867,7 +1868,7 @@ term allTests =
                             "[",
                             strings.join
                               ", "
-                              (lists.map (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"]) cs),
+                              (lists.map (λc. strings.concat ["(", `type` (TypeConstraint/left c), " ~ ", `type` (TypeConstraint/right c), ")"]) cs),
                             "]"])
                       (joinTypes
                         emptyInferenceContext
@@ -1892,7 +1893,7 @@ term allTests =
                             "[",
                             strings.join
                               ", "
-                              (lists.map (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"]) cs),
+                              (lists.map (λc. strings.concat ["(", `type` (TypeConstraint/left c), " ~ ", `type` (TypeConstraint/right c), ")"]) cs),
                             "]"])
                       (joinTypes
                         emptyInferenceContext
@@ -1927,7 +1928,7 @@ term allTests =
                             "[",
                             strings.join
                               ", "
-                              (lists.map (λc. strings.concat ["(", `type` (TypeConstraint[left] c), " ~ ", `type` (TypeConstraint[right] c), ")"]) cs),
+                              (lists.map (λc. strings.concat ["(", `type` (TypeConstraint/left c), " ~ ", `type` (TypeConstraint/right c), ")"]) cs),
                             "]"])
                       (joinTypes
                         emptyInferenceContext
@@ -1970,7 +1971,7 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `term` (second p)]) (maps.toList (TermSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `term` (second p)]) (maps.toList (TermSubst/ ts))),
                             "}"])
                       (unifyTerms
                         (sets.fromList [])
@@ -1988,7 +1989,7 @@ term allTests =
                         "{",
                         strings.join
                           ", "
-                          (lists.map (λp. strings.concat [Name[] (first p), ": ", `term` (second p)]) (maps.toList (TermSubst[] TermSubst{{=}}))),
+                          (lists.map (λp. strings.concat [Name/ (first p), ": ", `term` (second p)]) (maps.toList (TermSubst/ TermSubst{map{}}))),
                         "}"]}},
             description = none,
             tags = [],
@@ -2004,7 +2005,7 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `term` (second p)]) (maps.toList (TermSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `term` (second p)]) (maps.toList (TermSubst/ ts))),
                             "}"])
                       (unifyTerms
                         (sets.fromList [])
@@ -2016,7 +2017,7 @@ term allTests =
                         "{",
                         strings.join
                           ", "
-                          (lists.map (λp. strings.concat [Name[] (first p), ": ", `term` (second p)]) (maps.toList (TermSubst[] TermSubst{{=}}))),
+                          (lists.map (λp. strings.concat [Name/ (first p), ": ", `term` (second p)]) (maps.toList (TermSubst/ TermSubst{map{}}))),
                         "}"]}},
             description = none,
             tags = [],
@@ -2032,7 +2033,7 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `term` (second p)]) (maps.toList (TermSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `term` (second p)]) (maps.toList (TermSubst/ ts))),
                             "}"])
                       (unifyTerms
                         (sets.fromList [Name{"x"}])
@@ -2047,8 +2048,8 @@ term allTests =
                         strings.join
                           ", "
                           (lists.map
-                            (λp. strings.concat [Name[] (first p), ": ", `term` (second p)])
-                            (maps.toList (TermSubst[] TermSubst{{Name{"x"} = Term{literal = Literal{string = "a"}}}}))),
+                            (λp. strings.concat [Name/ (first p), ": ", `term` (second p)])
+                            (maps.toList (TermSubst/ TermSubst{map{Name{"x"} = Term{literal = Literal{string = "a"}}}}))),
                         "}"]}},
             description = none,
             tags = [],
@@ -2064,7 +2065,7 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `term` (second p)]) (maps.toList (TermSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `term` (second p)]) (maps.toList (TermSubst/ ts))),
                             "}"])
                       (unifyTerms
                         (sets.fromList [Name{"x"}])
@@ -2079,8 +2080,8 @@ term allTests =
                         strings.join
                           ", "
                           (lists.map
-                            (λp. strings.concat [Name[] (first p), ": ", `term` (second p)])
-                            (maps.toList (TermSubst[] TermSubst{{Name{"x"} = Term{literal = Literal{string = "a"}}}}))),
+                            (λp. strings.concat [Name/ (first p), ": ", `term` (second p)])
+                            (maps.toList (TermSubst/ TermSubst{map{Name{"x"} = Term{literal = Literal{string = "a"}}}}))),
                         "}"]}},
             description = none,
             tags = [],
@@ -2096,7 +2097,7 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `term` (second p)]) (maps.toList (TermSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `term` (second p)]) (maps.toList (TermSubst/ ts))),
                             "}"])
                       (unifyTerms
                         (sets.fromList [Name{"x"}, Name{"y"}])
@@ -2109,8 +2110,8 @@ term allTests =
                         strings.join
                           ", "
                           (lists.map
-                            (λp. strings.concat [Name[] (first p), ": ", `term` (second p)])
-                            (maps.toList (TermSubst[] TermSubst{{Name{"x"} = Term{variable = Name{"y"}}}}))),
+                            (λp. strings.concat [Name/ (first p), ": ", `term` (second p)])
+                            (maps.toList (TermSubst/ TermSubst{map{Name{"x"} = Term{variable = Name{"y"}}}}))),
                         "}"]}},
             description = none,
             tags = [],
@@ -2126,7 +2127,7 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `term` (second p)]) (maps.toList (TermSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `term` (second p)]) (maps.toList (TermSubst/ ts))),
                             "}"])
                       (unifyTerms
                         (sets.fromList [Name{"x"}, Name{"y"}])
@@ -2143,10 +2144,10 @@ term allTests =
                         strings.join
                           ", "
                           (lists.map
-                            (λp. strings.concat [Name[] (first p), ": ", `term` (second p)])
+                            (λp. strings.concat [Name/ (first p), ": ", `term` (second p)])
                             (maps.toList
-                              (TermSubst[]
-                                TermSubst{{
+                              (TermSubst/
+                                TermSubst{map{
                                   Name{"x"} = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                   Name{"y"} = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}}))),
                         "}"]}},
@@ -2164,7 +2165,7 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `term` (second p)]) (maps.toList (TermSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `term` (second p)]) (maps.toList (TermSubst/ ts))),
                             "}"])
                       (unifyTerms
                         (sets.fromList [Name{"x"}])
@@ -2181,8 +2182,8 @@ term allTests =
                         strings.join
                           ", "
                           (lists.map
-                            (λp. strings.concat [Name[] (first p), ": ", `term` (second p)])
-                            (maps.toList (TermSubst[] TermSubst{{Name{"x"} = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}))),
+                            (λp. strings.concat [Name/ (first p), ": ", `term` (second p)])
+                            (maps.toList (TermSubst/ TermSubst{map{Name{"x"} = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}))),
                         "}"]}},
             description = none,
             tags = [],
@@ -2198,7 +2199,7 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `term` (second p)]) (maps.toList (TermSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `term` (second p)]) (maps.toList (TermSubst/ ts))),
                             "}"])
                       (unifyTerms
                         (sets.fromList [Name{"x"}])
@@ -2217,8 +2218,8 @@ term allTests =
                         strings.join
                           ", "
                           (lists.map
-                            (λp. strings.concat [Name[] (first p), ": ", `term` (second p)])
-                            (maps.toList (TermSubst[] TermSubst{{Name{"x"} = Term{literal = Literal{string = "Ford"}}}}))),
+                            (λp. strings.concat [Name/ (first p), ": ", `term` (second p)])
+                            (maps.toList (TermSubst/ TermSubst{map{Name{"x"} = Term{literal = Literal{string = "Ford"}}}}))),
                         "}"]}},
             description = none,
             tags = [],
@@ -2234,18 +2235,18 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `term` (second p)]) (maps.toList (TermSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `term` (second p)]) (maps.toList (TermSubst/ ts))),
                             "}"])
                       (unifyTerms
                         (sets.fromList [Name{"x"}])
                         Term{
-                          optional = given(Term{
-                              variable = Name{"x"}})}
+                          optional = given Term{
+                              variable = Name{"x"}}}
                         Term{
-                          optional = given(Term{
+                          optional = given Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  int32 = 1:int32}}})}
+                                  int32 = 1:int32}}}}
                         "test"),
                 expected = λ_. strings.concat
                       [
@@ -2253,8 +2254,8 @@ term allTests =
                         strings.join
                           ", "
                           (lists.map
-                            (λp. strings.concat [Name[] (first p), ": ", `term` (second p)])
-                            (maps.toList (TermSubst[] TermSubst{{Name{"x"} = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}))),
+                            (λp. strings.concat [Name/ (first p), ": ", `term` (second p)])
+                            (maps.toList (TermSubst/ TermSubst{map{Name{"x"} = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}))),
                         "}"]}},
             description = none,
             tags = [],
@@ -2270,7 +2271,7 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `term` (second p)]) (maps.toList (TermSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `term` (second p)]) (maps.toList (TermSubst/ ts))),
                             "}"])
                       (unifyTerms
                         (sets.fromList [Name{"x"}])
@@ -2287,8 +2288,8 @@ term allTests =
                         strings.join
                           ", "
                           (lists.map
-                            (λp. strings.concat [Name[] (first p), ": ", `term` (second p)])
-                            (maps.toList (TermSubst[] TermSubst{{Name{"x"} = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}))),
+                            (λp. strings.concat [Name/ (first p), ": ", `term` (second p)])
+                            (maps.toList (TermSubst/ TermSubst{map{Name{"x"} = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}))),
                         "}"]}},
             description = none,
             tags = [],
@@ -2304,7 +2305,7 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `term` (second p)]) (maps.toList (TermSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `term` (second p)]) (maps.toList (TermSubst/ ts))),
                             "}"])
                       (unifyTerms
                         (sets.fromList [Name{"x"}])
@@ -2330,7 +2331,7 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `term` (second p)]) (maps.toList (TermSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `term` (second p)]) (maps.toList (TermSubst/ ts))),
                             "}"])
                       (unifyTerms
                         (sets.fromList [])
@@ -2354,7 +2355,7 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `term` (second p)]) (maps.toList (TermSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `term` (second p)]) (maps.toList (TermSubst/ ts))),
                             "}"])
                       (unifyTerms
                         (sets.fromList [])
@@ -2376,7 +2377,7 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `term` (second p)]) (maps.toList (TermSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `term` (second p)]) (maps.toList (TermSubst/ ts))),
                             "}"])
                       (unifyTerms
                         (sets.fromList [Name{"x"}])
@@ -2399,7 +2400,7 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `term` (second p)]) (maps.toList (TermSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `term` (second p)]) (maps.toList (TermSubst/ ts))),
                             "}"])
                       (unifyTerms
                         (sets.fromList [])
@@ -2427,7 +2428,7 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `term` (second p)]) (maps.toList (TermSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `term` (second p)]) (maps.toList (TermSubst/ ts))),
                             "}"])
                       (unifyTerms
                         (sets.fromList [])
@@ -2453,7 +2454,7 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `term` (second p)]) (maps.toList (TermSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `term` (second p)]) (maps.toList (TermSubst/ ts))),
                             "}"])
                       (unifyTerms
                         (sets.fromList [])
@@ -2481,13 +2482,13 @@ term allTests =
                             "{",
                             strings.join
                               ", "
-                              (lists.map (λp. strings.concat [Name[] (first p), ": ", `term` (second p)]) (maps.toList (TermSubst[] ts))),
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `term` (second p)]) (maps.toList (TermSubst/ ts))),
                             "}"])
                       (unifyTerms
                         (sets.fromList [Name{"x"}])
                         Term{
-                          optional = given(Term{
-                              variable = Name{"x"}})}
+                          optional = given Term{
+                              variable = Name{"x"}}}
                         Term{optional = none}
                         "test"),
                 expected = λ_. "failure"}},

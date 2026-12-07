@@ -1,3 +1,5 @@
+># hydra-syntax: 2
+#^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
 >## Hydra's core data model, consisting of the fundamental hydra.core.model.Term type and all of its dependencies.
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
@@ -195,16 +197,15 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  typeScheme: optional<TypeScheme>}
+>  typeScheme: optional TypeScheme}
 #^^ source.hydra
 #  ^^^^^^^^^^ source.hydra variable.other.member.hydra
 #            ^ source.hydra punctuation.separator.type.hydra
 #             ^ source.hydra
 #              ^^^^^^^^ source.hydra support.type.hydra
-#                      ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                      ^ source.hydra
 #                       ^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                 ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                  ^^ source.hydra
+#                                 ^^ source.hydra
 >
 >## A single alternative of a case statement (union elimination): the variant being matched, together with the term that handles it.
 #^^ source.hydra comment.block.documentation.hydra
@@ -272,31 +273,29 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  default: optional<Term>,
+>  default: optional Term,
 #^^ source.hydra
 #  ^^^^^^^ source.hydra variable.other.member.hydra
 #         ^ source.hydra punctuation.separator.type.hydra
 #          ^ source.hydra
 #           ^^^^^^^^ source.hydra support.type.hydra
-#                   ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                   ^ source.hydra
 #                    ^^^^ source.hydra entity.name.type.hydra
-#                        ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                         ^^ source.hydra
+#                        ^^ source.hydra
 >
 >  ## A list of case alternatives, one per union variant being handled
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  cases: list<CaseAlternative>}
+>  cases: list CaseAlternative}
 #^^ source.hydra
 #  ^^^^^ source.hydra variable.other.member.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^^ source.hydra support.type.hydra
-#             ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#             ^ source.hydra
 #              ^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                             ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                              ^^ source.hydra
+#                             ^^ source.hydra
 >
 >## A type which provides a choice between a 'left' type and a 'right' type
 #^^ source.hydra comment.block.documentation.hydra
@@ -865,16 +864,15 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  domain: optional<Type>,
+>  domain: optional Type,
 #^^ source.hydra
 #  ^^^^^^ source.hydra variable.other.member.hydra
 #        ^ source.hydra punctuation.separator.type.hydra
 #         ^ source.hydra
 #          ^^^^^^^^ source.hydra support.type.hydra
-#                  ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                  ^ source.hydra
 #                   ^^^^ source.hydra entity.name.type.hydra
-#                       ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                        ^^ source.hydra
+#                       ^^ source.hydra
 >
 >  ## The body of the lambda
 #^^ source.hydra
@@ -905,16 +903,15 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  bindings: list<Binding>,
+>  bindings: list Binding,
 #^^ source.hydra
 #  ^^^^^^^^ source.hydra variable.other.member.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^ source.hydra support.type.hydra
-#                ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                ^ source.hydra
 #                 ^^^^^^^ source.hydra entity.name.type.hydra
-#                        ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                         ^^ source.hydra
+#                        ^^ source.hydra
 >
 >  ## The body term in which the variables are bound
 #^^ source.hydra
@@ -1138,7 +1135,7 @@
 >## A unique identifier in some context; a string-valued key
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->type Name = wrap(string)
+>type Name = wrap string
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^ source.hydra entity.name.type.hydra
@@ -1148,7 +1145,6 @@
 #            ^^^^ source.hydra support.type.hydra
 #                ^ source.hydra
 #                 ^^^^^^ source.hydra support.type.hydra
-#                       ^^ source.hydra
 >
 >## A type which pairs a 'first' type and a 'second' type
 #^^ source.hydra comment.block.documentation.hydra
@@ -1253,16 +1249,15 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  fields: list<Field>}
+>  fields: list Field}
 #^^ source.hydra
 #  ^^^^^^ source.hydra variable.other.member.hydra
 #        ^ source.hydra punctuation.separator.type.hydra
 #         ^ source.hydra
 #          ^^^^ source.hydra support.type.hydra
-#              ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#              ^ source.hydra
 #               ^^^^^ source.hydra entity.name.type.hydra
-#                    ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                     ^^ source.hydra
+#                    ^^ source.hydra
 >
 >## A data term
 #^^ source.hydra comment.block.documentation.hydra
@@ -1317,19 +1312,17 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  either: either<Term, Term>,
+>  either: either Term Term,
 #^^ source.hydra
 #  ^^^^^^ source.hydra variable.other.member.hydra
 #        ^ source.hydra punctuation.separator.type.hydra
 #         ^ source.hydra
 #          ^^^^^^ source.hydra support.type.hydra
-#                ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                ^ source.hydra
 #                 ^^^^ source.hydra entity.name.type.hydra
-#                     ^ source.hydra punctuation.separator.type.hydra
-#                      ^ source.hydra
-#                       ^^^^ source.hydra entity.name.type.hydra
-#                           ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                            ^^ source.hydra
+#                     ^ source.hydra
+#                      ^^^^ source.hydra entity.name.type.hydra
+#                          ^^ source.hydra
 >
 >  ## An injection; an instance of a union type
 #^^ source.hydra
@@ -1371,16 +1364,15 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^ source.hydra comment.block.documentation.hydra
->  list: list<Term>,
+>  list: list Term,
 #^^ source.hydra
 #  ^^^^ source.hydra variable.other.member.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra support.type.hydra
-#            ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#            ^ source.hydra
 #             ^^^^ source.hydra entity.name.type.hydra
-#                 ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                  ^^ source.hydra
+#                 ^^ source.hydra
 >
 >  ## A literal value
 #^^ source.hydra
@@ -1398,34 +1390,31 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  map: map<Term, Term>,
+>  map: map Term Term,
 #^^ source.hydra
 #  ^^^ source.hydra variable.other.member.hydra
 #     ^ source.hydra punctuation.separator.type.hydra
 #      ^ source.hydra
 #       ^^^ source.hydra support.type.hydra
-#          ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#          ^ source.hydra
 #           ^^^^ source.hydra entity.name.type.hydra
-#               ^ source.hydra punctuation.separator.type.hydra
-#                ^ source.hydra
-#                 ^^^^ source.hydra entity.name.type.hydra
-#                     ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                      ^^ source.hydra
+#               ^ source.hydra
+#                ^^^^ source.hydra entity.name.type.hydra
+#                    ^^ source.hydra
 >
 >  ## An optional value
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  optional: optional<Term>,
+>  optional: optional Term,
 #^^ source.hydra
 #  ^^^^^^^^ source.hydra variable.other.member.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^ source.hydra support.type.hydra
-#                    ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                    ^ source.hydra
 #                     ^^^^ source.hydra entity.name.type.hydra
-#                         ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                          ^^ source.hydra
+#                         ^^ source.hydra
 >
 >  ## A pair (2-tuple)
 #^^ source.hydra
@@ -1469,16 +1458,15 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  set: set<Term>,
+>  set: set Term,
 #^^ source.hydra
 #  ^^^ source.hydra variable.other.member.hydra
 #     ^ source.hydra punctuation.separator.type.hydra
 #      ^ source.hydra
 #       ^^^ source.hydra support.type.hydra
-#          ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#          ^ source.hydra
 #           ^^^^ source.hydra entity.name.type.hydra
-#               ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                ^^ source.hydra
+#               ^^ source.hydra
 >
 >  ## A System F type application term
 #^^ source.hydra
@@ -1701,16 +1689,15 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  record: list<FieldType>,
+>  record: list FieldType,
 #^^ source.hydra
 #  ^^^^^^ source.hydra variable.other.member.hydra
 #        ^ source.hydra punctuation.separator.type.hydra
 #         ^ source.hydra
 #          ^^^^ source.hydra support.type.hydra
-#              ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#              ^ source.hydra
 #               ^^^^^^^^^ source.hydra entity.name.type.hydra
-#                        ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                         ^^ source.hydra
+#                        ^^ source.hydra
 >
 >  ## A set type
 #^^ source.hydra
@@ -1728,16 +1715,15 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  union: list<FieldType>,
+>  union: list FieldType,
 #^^ source.hydra
 #  ^^^^^ source.hydra variable.other.member.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^^ source.hydra support.type.hydra
-#             ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#             ^ source.hydra
 #              ^^^^^^^^^ source.hydra entity.name.type.hydra
-#                       ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                        ^^ source.hydra
+#                       ^^ source.hydra
 >
 >  ## The unit type — the nullary conjunction; one inhabitant. Dual to `void`.
 #^^ source.hydra
@@ -1903,16 +1889,15 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  variables: list<Name>,
+>  variables: list Name,
 #^^ source.hydra
 #  ^^^^^^^^^ source.hydra variable.other.member.hydra
 #           ^ source.hydra punctuation.separator.type.hydra
 #            ^ source.hydra
 #             ^^^^ source.hydra support.type.hydra
-#                 ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                 ^ source.hydra
 #                  ^^^^ source.hydra entity.name.type.hydra
-#                      ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                       ^^ source.hydra
+#                      ^^ source.hydra
 >
 >  ## The type expression
 #^^ source.hydra
@@ -1930,19 +1915,17 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  constraints: map<Name, TypeVariableConstraints>}
+>  constraints: map Name TypeVariableConstraints}
 #^^ source.hydra
 #  ^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #             ^ source.hydra punctuation.separator.type.hydra
 #              ^ source.hydra
 #               ^^^ source.hydra support.type.hydra
-#                  ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                  ^ source.hydra
 #                   ^^^^ source.hydra entity.name.type.hydra
-#                       ^ source.hydra punctuation.separator.type.hydra
-#                        ^ source.hydra
-#                         ^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                                ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                                 ^^ source.hydra
+#                       ^ source.hydra
+#                        ^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
+#                                               ^^ source.hydra
 >
 >## Constraints associated with a type variable, including typeclass constraints
 #^^ source.hydra comment.block.documentation.hydra
@@ -1961,16 +1944,15 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  classes: set<TypeClassConstraint>}
+>  classes: set TypeClassConstraint}
 #^^ source.hydra
 #  ^^^^^^^ source.hydra variable.other.member.hydra
 #         ^ source.hydra punctuation.separator.type.hydra
 #          ^ source.hydra
 #           ^^^ source.hydra support.type.hydra
-#              ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#              ^ source.hydra
 #               ^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                  ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                   ^^ source.hydra
+#                                  ^^ source.hydra
 >
 >## A term wrapped in a type name
 #^^ source.hydra comment.block.documentation.hydra

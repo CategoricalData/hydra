@@ -1,3 +1,5 @@
+># hydra-syntax: 2
+#^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
 >## A model for Hydra module names, modules, and packages
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
@@ -191,76 +193,71 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  description: optional<string>,
+>  description: optional string,
 #^^ source.hydra
 #  ^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #             ^ source.hydra punctuation.separator.type.hydra
 #              ^ source.hydra
 #               ^^^^^^^^ source.hydra support.type.hydra
-#                       ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                       ^ source.hydra
 #                        ^^^^^^ source.hydra support.type.hydra
-#                              ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                               ^^ source.hydra
+#                              ^^ source.hydra
 >
 >  ## Zero or more long-form prose paragraphs: cross-cutting semantic conventions, caveats, and references that would otherwise be repeated across the entity's constituents.
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  comments: list<string>,
+>  comments: list string,
 #^^ source.hydra
 #  ^^^^^^^^ source.hydra variable.other.member.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^ source.hydra support.type.hydra
-#                ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                ^ source.hydra
 #                 ^^^^^^ source.hydra support.type.hydra
-#                       ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                        ^^ source.hydra
+#                       ^^ source.hydra
 >
 >  ## Typed cross-references to related entities, for navigation and documentation.
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  seeAlso: list<EntityReference>,
+>  seeAlso: list EntityReference,
 #^^ source.hydra
 #  ^^^^^^^ source.hydra variable.other.member.hydra
 #         ^ source.hydra punctuation.separator.type.hydra
 #          ^ source.hydra
 #           ^^^^ source.hydra support.type.hydra
-#               ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#               ^ source.hydra
 #                ^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                               ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                ^^ source.hydra
+#                               ^^ source.hydra
 >
 >  ## Optional version-lifecycle milestones for the entity.
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  lifecycle: optional<LifecycleInfo>,
+>  lifecycle: optional LifecycleInfo,
 #^^ source.hydra
 #  ^^^^^^^^^ source.hydra variable.other.member.hydra
 #           ^ source.hydra punctuation.separator.type.hydra
 #            ^ source.hydra
 #             ^^^^^^^^ source.hydra support.type.hydra
-#                     ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                     ^ source.hydra
 #                      ^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                   ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                    ^^ source.hydra
+#                                   ^^ source.hydra
 >
 >  ## Named normative provisions (requirements and recommendations) concerning this entity. Empty when the entity states none.
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  provisions: list<Provision>}
+>  provisions: list Provision}
 #^^ source.hydra
 #  ^^^^^^^^^^ source.hydra variable.other.member.hydra
 #            ^ source.hydra punctuation.separator.type.hydra
 #             ^ source.hydra
 #              ^^^^ source.hydra support.type.hydra
-#                  ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                  ^ source.hydra
 #                   ^^^^^^^^^ source.hydra entity.name.type.hydra
-#                            ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                             ^^ source.hydra
+#                            ^^ source.hydra
 >
 >## A typed reference to a Hydra entity: a package, a module, a definition (by name), or an inline type or term expression in Hydra textual syntax.
 #^^ source.hydra comment.block.documentation.hydra
@@ -352,31 +349,29 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  availableSince: optional<Version>,
+>  availableSince: optional Version,
 #^^ source.hydra
 #  ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                ^ source.hydra punctuation.separator.type.hydra
 #                 ^ source.hydra
 #                  ^^^^^^^^ source.hydra support.type.hydra
-#                          ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                          ^ source.hydra
 #                           ^^^^^^^ source.hydra entity.name.type.hydra
-#                                  ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                   ^^ source.hydra
+#                                  ^^ source.hydra
 >
 >  ## The version in which the entity was deprecated, if applicable.
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  deprecatedSince: optional<Version>}
+>  deprecatedSince: optional Version}
 #^^ source.hydra
 #  ^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                 ^ source.hydra punctuation.separator.type.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^ source.hydra support.type.hydra
-#                           ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                           ^ source.hydra
 #                            ^^^^^^^ source.hydra entity.name.type.hydra
-#                                   ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                    ^^ source.hydra
+#                                   ^^ source.hydra
 >
 >## A logical collection of elements sharing a common module name, having dependencies on zero or more other modules
 #^^ source.hydra comment.block.documentation.hydra
@@ -407,46 +402,43 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  metadata: optional<EntityMetadata>,
+>  metadata: optional EntityMetadata,
 #^^ source.hydra
 #  ^^^^^^^^ source.hydra variable.other.member.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^ source.hydra support.type.hydra
-#                    ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                   ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                    ^^ source.hydra
+#                                   ^^ source.hydra
 >
 >  ## Any modules which this module directly depends on
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  dependencies: list<ModuleDependency>,
+>  dependencies: list ModuleDependency,
 #^^ source.hydra
 #  ^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #              ^ source.hydra punctuation.separator.type.hydra
 #               ^ source.hydra
 #                ^^^^ source.hydra support.type.hydra
-#                    ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                     ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                      ^^ source.hydra
+#                                     ^^ source.hydra
 >
 >  ## The definitions in this module
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  definitions: list<Definition>}
+>  definitions: list Definition}
 #^^ source.hydra
 #  ^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #             ^ source.hydra punctuation.separator.type.hydra
 #              ^ source.hydra
 #               ^^^^ source.hydra support.type.hydra
-#                   ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                   ^ source.hydra
 #                    ^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                              ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                               ^^ source.hydra
+#                              ^^ source.hydra
 >
 >## A dependency on another module, identified by its name and (optionally) the package which provides it. When the package is omitted, the resolver searches all packages in scope; a duplicate module name across packages is a resolution error which can be disambiguated by naming the intended package explicitly.
 #^^ source.hydra comment.block.documentation.hydra
@@ -477,21 +469,20 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  package: optional<PackageName>}
+>  package: optional PackageName}
 #^^ source.hydra
 #  ^^^^^^^ source.hydra variable.other.member.hydra
 #         ^ source.hydra punctuation.separator.type.hydra
 #          ^ source.hydra
 #           ^^^^^^^^ source.hydra support.type.hydra
-#                   ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                   ^ source.hydra
 #                    ^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                               ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                ^^ source.hydra
+#                               ^^ source.hydra
 >
 >## The unique name of a module; a prefix for the names of elements defined in the module.
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->type ModuleName = wrap(string)
+>type ModuleName = wrap string
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -501,7 +492,6 @@
 #                  ^^^^ source.hydra support.type.hydra
 #                      ^ source.hydra
 #                       ^^^^^^ source.hydra support.type.hydra
-#                             ^^ source.hydra
 >
 >## A package, which is a named collection of modules with metadata and dependencies
 #^^ source.hydra comment.block.documentation.hydra
@@ -532,46 +522,43 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  metadata: optional<EntityMetadata>,
+>  metadata: optional EntityMetadata,
 #^^ source.hydra
 #  ^^^^^^^^ source.hydra variable.other.member.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^ source.hydra support.type.hydra
-#                    ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                   ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                    ^^ source.hydra
+#                                   ^^ source.hydra
 >
 >  ## The packages which this package depends on
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  dependencies: list<PackageDependency>,
+>  dependencies: list PackageDependency,
 #^^ source.hydra
 #  ^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #              ^ source.hydra punctuation.separator.type.hydra
 #               ^ source.hydra
 #                ^^^^ source.hydra support.type.hydra
-#                    ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                      ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                       ^^ source.hydra
+#                                      ^^ source.hydra
 >
 >  ## The modules in this package
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  modules: list<Module>}
+>  modules: list Module}
 #^^ source.hydra
 #  ^^^^^^^ source.hydra variable.other.member.hydra
 #         ^ source.hydra punctuation.separator.type.hydra
 #          ^ source.hydra
 #           ^^^^ source.hydra support.type.hydra
-#               ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#               ^ source.hydra
 #                ^^^^^^ source.hydra entity.name.type.hydra
-#                      ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                       ^^ source.hydra
+#                      ^^ source.hydra
 >
 >## A dependency on another package, identified by name and constrained by an optional version specifier
 #^^ source.hydra comment.block.documentation.hydra
@@ -614,21 +601,20 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  scope: optional<DependencyScope>}
+>  scope: optional DependencyScope}
 #^^ source.hydra
 #  ^^^^^ source.hydra variable.other.member.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^^^^^^ source.hydra support.type.hydra
-#                 ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                 ^ source.hydra
 #                  ^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                 ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                  ^^ source.hydra
+#                                 ^^ source.hydra
 >
 >## The unique name of a package, e.g. "hydra-kernel" or "hydra-python". For dependencies on third-party artifacts in ecosystems with a group/namespace component (notably Maven), the group and artifact are carried in a single name separated by a colon, e.g. "org.eclipse.rdf4j:rdf4j-rio-ntriples"; the consuming host splits on the colon to recover the group when emitting build configuration. Hydra package names contain no colon.
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->type PackageName = wrap(string)
+>type PackageName = wrap string
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -638,7 +624,6 @@
 #                   ^^^^ source.hydra support.type.hydra
 #                       ^ source.hydra
 #                        ^^^^^^ source.hydra support.type.hydra
-#                              ^^ source.hydra
 >
 >## A primitive definition: the universal, host-independent declarative metadata for a primitive, including name, signature, documentation and lifecycle metadata, totality and purity flags, and an optional default implementation expressed as a Hydra term.
 #^^ source.hydra comment.block.documentation.hydra
@@ -669,16 +654,15 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  metadata: optional<EntityMetadata>,
+>  metadata: optional EntityMetadata,
 #^^ source.hydra
 #  ^^^^^^^^ source.hydra variable.other.member.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^ source.hydra support.type.hydra
-#                    ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                   ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                    ^^ source.hydra
+#                                   ^^ source.hydra
 >
 >  ## The signature of the primitive. Always explicit, never inferred.
 #^^ source.hydra
@@ -720,16 +704,15 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  defaultImplementation: optional<Term>}
+>  defaultImplementation: optional Term}
 #^^ source.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                       ^ source.hydra punctuation.separator.type.hydra
 #                        ^ source.hydra
 #                         ^^^^^^^^ source.hydra support.type.hydra
-#                                 ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                                 ^ source.hydra
 #                                  ^^^^ source.hydra entity.name.type.hydra
-#                                      ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                       ^^ source.hydra
+#                                      ^^ source.hydra
 >
 >## A named normative statement concerning an entity: a single falsifiable condition a conforming implementation is measured against. Tests reference provisions by name.
 #^^ source.hydra comment.block.documentation.hydra
@@ -846,31 +829,29 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  metadata: optional<EntityMetadata>,
+>  metadata: optional EntityMetadata,
 #^^ source.hydra
 #  ^^^^^^^^ source.hydra variable.other.member.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^ source.hydra support.type.hydra
-#                    ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                   ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                    ^^ source.hydra
+#                                   ^^ source.hydra
 >
 >  ## The optional signature of the term. When absent, the signature has yet to be inferred.
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  signature: optional<TermSignature>,
+>  signature: optional TermSignature,
 #^^ source.hydra
 #  ^^^^^^^^^ source.hydra variable.other.member.hydra
 #           ^ source.hydra punctuation.separator.type.hydra
 #            ^ source.hydra
 #             ^^^^^^^^ source.hydra support.type.hydra
-#                     ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                     ^ source.hydra
 #                      ^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                   ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                    ^^ source.hydra
+#                                   ^^ source.hydra
 >
 >  ## The term being defined
 #^^ source.hydra
@@ -913,16 +894,15 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  metadata: optional<EntityMetadata>,
+>  metadata: optional EntityMetadata,
 #^^ source.hydra
 #  ^^^^^^^^ source.hydra variable.other.member.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^ source.hydra support.type.hydra
-#                    ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                   ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                    ^^ source.hydra
+#                                   ^^ source.hydra
 >
 >  ## The type scheme being defined
 #^^ source.hydra
@@ -939,7 +919,7 @@
 >## A version string, e.g. "0.15" or "1.0.0".
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->type Version = wrap(string)
+>type Version = wrap string
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^ source.hydra entity.name.type.hydra
@@ -949,7 +929,6 @@
 #               ^^^^ source.hydra support.type.hydra
 #                   ^ source.hydra
 #                    ^^^^^^ source.hydra support.type.hydra
-#                          ^^ source.hydra
 >
 >## A version range with an optional inclusive lower bound and an optional exclusive upper bound.
 #^^ source.hydra comment.block.documentation.hydra
@@ -968,31 +947,29 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  lowerInclusive: optional<Version>,
+>  lowerInclusive: optional Version,
 #^^ source.hydra
 #  ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                ^ source.hydra punctuation.separator.type.hydra
 #                 ^ source.hydra
 #                  ^^^^^^^^ source.hydra support.type.hydra
-#                          ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                          ^ source.hydra
 #                           ^^^^^^^ source.hydra entity.name.type.hydra
-#                                  ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                   ^^ source.hydra
+#                                  ^^ source.hydra
 >
 >  ## The exclusive upper bound, if any (versions strictly below this are acceptable).
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  upperExclusive: optional<Version>}
+>  upperExclusive: optional Version}
 #^^ source.hydra
 #  ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                ^ source.hydra punctuation.separator.type.hydra
 #                 ^ source.hydra
 #                  ^^^^^^^^ source.hydra support.type.hydra
-#                          ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                          ^ source.hydra
 #                           ^^^^^^^ source.hydra entity.name.type.hydra
-#                                  ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                   ^^ source.hydra
+#                                  ^^ source.hydra
 >
 >## A specifier constraining acceptable versions of a dependency. Build systems render each variant into their own syntax (e.g. a range becomes ">=3.7,<4.0" for PyPI or "[3.7,4.0)" for Maven). Further variants such as `caret` may be added without breaking consumers of the existing forms.
 #^^ source.hydra comment.block.documentation.hydra

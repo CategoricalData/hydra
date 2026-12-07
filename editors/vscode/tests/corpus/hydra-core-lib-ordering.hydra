@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Primitives in the hydra.core.lib.ordering module.
 ##
 ## @comment Every type admitted by the ordering constraint has a total order, defined per type constructor: integers numerically; strings lexicographically by code point; lists element-wise; records by field in declaration order; union variants by declaration order; floats per the extended total order.
@@ -24,7 +25,7 @@ import hydra.core.util
 ##
 ## @param x: the first value to compare
 ## @param y: the second value to compare
-primitive compare ∀x. (ordering x) ⇒ (x: x, y: x) : Comparison
+primitive compare : ∀x. (x: x) → (y: x) → Comparison where ordering x
 
 ## Check whether the first value is greater than the second.
 ##
@@ -38,7 +39,7 @@ primitive compare ∀x. (ordering x) ⇒ (x: x, y: x) : Comparison
 ##
 ## @param x: the first value to compare
 ## @param y: the second value to compare
-primitive gt ∀x. (ordering x) ⇒ (x: x, y: x) : boolean
+primitive gt : ∀x. (x: x) → (y: x) → boolean where ordering x
 
 ## Check whether the first value is greater than or equal to the second.
 ##
@@ -52,7 +53,7 @@ primitive gt ∀x. (ordering x) ⇒ (x: x, y: x) : boolean
 ##
 ## @param x: the first value to compare
 ## @param y: the second value to compare
-primitive gte ∀x. (ordering x) ⇒ (x: x, y: x) : boolean
+primitive gte : ∀x. (x: x) → (y: x) → boolean where ordering x
 
 ## Check whether the first value is less than the second.
 ##
@@ -66,7 +67,7 @@ primitive gte ∀x. (ordering x) ⇒ (x: x, y: x) : boolean
 ##
 ## @param x: the first value to compare
 ## @param y: the second value to compare
-primitive lt ∀x. (ordering x) ⇒ (x: x, y: x) : boolean
+primitive lt : ∀x. (x: x) → (y: x) → boolean where ordering x
 
 ## Check whether the first value is less than or equal to the second.
 ##
@@ -80,7 +81,7 @@ primitive lt ∀x. (ordering x) ⇒ (x: x, y: x) : boolean
 ##
 ## @param x: the first value to compare
 ## @param y: the second value to compare
-primitive lte ∀x. (ordering x) ⇒ (x: x, y: x) : boolean
+primitive lte : ∀x. (x: x) → (y: x) → boolean where ordering x
 
 ## Return the maximum of two values.
 ##
@@ -94,7 +95,7 @@ primitive lte ∀x. (ordering x) ⇒ (x: x, y: x) : boolean
 ##
 ## @param x: the first value to compare
 ## @param y: the second value to compare
-primitive max ∀x. (ordering x) ⇒ (x: x, y: x) : x = λx, y. ifElse (gte x y) x y
+primitive max : ∀x. (x: x) → (y: x) → x where ordering x = λx, y. ifElse (gte x y) x y
 
 ## Return the minimum of two values.
 ##
@@ -108,4 +109,4 @@ primitive max ∀x. (ordering x) ⇒ (x: x, y: x) : x = λx, y. ifElse (gte x y)
 ##
 ## @param x: the first value to compare
 ## @param y: the second value to compare
-primitive min ∀x. (ordering x) ⇒ (x: x, y: x) : x = λx, y. ifElse (lte x y) x y
+primitive min : ∀x. (x: x) → (y: x) → x where ordering x = λx, y. ifElse (lte x y) x y

@@ -1,3 +1,5 @@
+># hydra-syntax: 2
+#^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
 >## An interpretation of Codd's Relational Model, as described in 'A Relational Model of Data for Large Shared Data Banks' (1970). Types ('domains') and values are parameterized so as to allow for application-specific implementations. No special support is provided for 'nonsimple' domains; i.e. relations are assumed to be normalized.
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
@@ -9,7 +11,7 @@
 >## A name for a domain which serves to identify the role played by that domain in the given relation; a 'role name' in Codd
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->type ColumnName = wrap(string)
+>type ColumnName = wrap string
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -19,25 +21,20 @@
 #                  ^^^^ source.hydra support.type.hydra
 #                      ^ source.hydra
 #                       ^^^^^^ source.hydra support.type.hydra
-#                             ^^ source.hydra
 >
 >## An abstract specification of the domain represented by a column in a relation; a role
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->type ColumnSchema = forall t. record{
+>type ColumnSchema t = record{
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                 ^ source.hydra
-#                  ^ source.hydra keyword.operator.equals.hydra
+#                 ^^ source.hydra variable.parameter.type.hydra
 #                   ^ source.hydra
-#                    ^^^^^^ source.hydra support.type.hydra
-#                          ^ source.hydra
-#                           ^ source.hydra variable.parameter.hydra
-#                            ^ source.hydra punctuation.separator.binder.hydra
-#                             ^ source.hydra
-#                              ^^^^^^ source.hydra support.type.hydra
-#                                    ^^ source.hydra
+#                    ^ source.hydra keyword.operator.equals.hydra
+#                     ^ source.hydra
+#                      ^^^^^^ source.hydra support.type.hydra
+#                            ^^ source.hydra
 >
 >  ## A unique name for the column
 #^^ source.hydra
@@ -88,18 +85,17 @@
 #                   ^^^^^^^^^^^^ source.hydra entity.name.type.hydra
 #                               ^^ source.hydra
 >
->  keys: map<ColumnName, ColumnName>@{
+>  keys: (map ColumnName ColumnName)@{
 #^^ source.hydra
 #  ^^^^ source.hydra variable.other.member.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
-#       ^ source.hydra
-#        ^^^ source.hydra support.type.hydra
-#           ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#            ^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                      ^ source.hydra punctuation.separator.type.hydra
+#       ^^ source.hydra
+#         ^^^ source.hydra support.type.hydra
+#            ^ source.hydra
+#             ^^^^^^^^^^ source.hydra entity.name.type.hydra
 #                       ^ source.hydra
 #                        ^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                  ^ source.hydra punctuation.definition.typeargs.end.hydra
+#                                  ^ source.hydra
 #                                   ^ source.hydra keyword.operator.annotation.hydra
 #                                    ^^ source.hydra
 >    description = "The mapping of source column names to target column names. The target column names must together make up the primary key of the target relation.",
@@ -126,7 +122,7 @@
 >## A primary key of a relation, specified either as a single column, or as a list of columns
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->type PrimaryKey = wrap(list<ColumnName>@{minLength = 1:int32})
+>type PrimaryKey = wrap ((list ColumnName)@{minLength = 1:int32})
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -134,51 +130,46 @@
 #                ^ source.hydra keyword.operator.equals.hydra
 #                 ^ source.hydra
 #                  ^^^^ source.hydra support.type.hydra
-#                      ^ source.hydra
-#                       ^^^^ source.hydra support.type.hydra
-#                           ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                            ^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                      ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                       ^ source.hydra keyword.operator.annotation.hydra
+#                      ^^^ source.hydra
+#                         ^^^^ source.hydra support.type.hydra
+#                             ^ source.hydra
+#                              ^^^^^^^^^^ source.hydra entity.name.type.hydra
 #                                        ^ source.hydra
-#                                         ^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                  ^ source.hydra
-#                                                   ^ source.hydra keyword.operator.equals.hydra
+#                                         ^ source.hydra keyword.operator.annotation.hydra
+#                                          ^ source.hydra
+#                                           ^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                    ^ source.hydra
-#                                                     ^ source.hydra constant.numeric.integer.hydra
-#                                                      ^ source.hydra punctuation.separator.type.hydra
-#                                                       ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                            ^^^ source.hydra
+#                                                     ^ source.hydra keyword.operator.equals.hydra
+#                                                      ^ source.hydra
+#                                                       ^ source.hydra constant.numeric.integer.hydra
+#                                                        ^ source.hydra punctuation.separator.type.hydra
+#                                                         ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                              ^^^ source.hydra
 >
 >## A set of distinct n-tuples; a table
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->type Relation = forall v. wrap(list<Row v>)
+>type Relation v = wrap (list (Row v))
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^ source.hydra entity.name.type.hydra
-#             ^ source.hydra
-#              ^ source.hydra keyword.operator.equals.hydra
+#             ^^ source.hydra variable.parameter.type.hydra
 #               ^ source.hydra
-#                ^^^^^^ source.hydra support.type.hydra
-#                      ^ source.hydra
-#                       ^ source.hydra variable.parameter.hydra
-#                        ^ source.hydra punctuation.separator.binder.hydra
-#                         ^ source.hydra
-#                          ^^^^ source.hydra support.type.hydra
-#                              ^ source.hydra
-#                               ^^^^ source.hydra support.type.hydra
-#                                   ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                                    ^^^ source.hydra entity.name.type.hydra
-#                                       ^ source.hydra
-#                                        ^ source.hydra entity.name.type.hydra
-#                                         ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                          ^^ source.hydra
+#                ^ source.hydra keyword.operator.equals.hydra
+#                 ^ source.hydra
+#                  ^^^^ source.hydra support.type.hydra
+#                      ^^ source.hydra
+#                        ^^^^ source.hydra support.type.hydra
+#                            ^^ source.hydra
+#                              ^^^ source.hydra entity.name.type.hydra
+#                                 ^ source.hydra
+#                                  ^ source.hydra variable.other.hydra
+#                                   ^^^ source.hydra
 >
 >## A unique relation (table) name
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->type RelationName = wrap(string)
+>type RelationName = wrap string
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -188,25 +179,20 @@
 #                    ^^^^ source.hydra support.type.hydra
 #                        ^ source.hydra
 #                         ^^^^^^ source.hydra support.type.hydra
-#                               ^^ source.hydra
 >
 >## An abstract relation; the name and columns of a relation without its actual data
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->type RelationSchema = forall t. record{
+>type RelationSchema t = record{
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                   ^ source.hydra
-#                    ^ source.hydra keyword.operator.equals.hydra
+#                   ^^ source.hydra variable.parameter.type.hydra
 #                     ^ source.hydra
-#                      ^^^^^^ source.hydra support.type.hydra
-#                            ^ source.hydra
-#                             ^ source.hydra variable.parameter.hydra
-#                              ^ source.hydra punctuation.separator.binder.hydra
-#                               ^ source.hydra
-#                                ^^^^^^ source.hydra support.type.hydra
-#                                      ^^ source.hydra
+#                      ^ source.hydra keyword.operator.equals.hydra
+#                       ^ source.hydra
+#                        ^^^^^^ source.hydra support.type.hydra
+#                              ^^ source.hydra
 >
 >  ## A unique name for the relation
 #^^ source.hydra
@@ -220,124 +206,111 @@
 #        ^^^^^^^^^^^^ source.hydra entity.name.type.hydra
 #                    ^^ source.hydra
 >
->  columns: list<ColumnSchema t>@{description = "A list of column specifications", minLength = 1:int32},
+>  columns: (list (ColumnSchema t))@{description = "A list of column specifications", minLength = 1:int32},
 #^^ source.hydra
 #  ^^^^^^^ source.hydra variable.other.member.hydra
 #         ^ source.hydra punctuation.separator.type.hydra
-#          ^ source.hydra
-#           ^^^^ source.hydra support.type.hydra
-#               ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                ^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                            ^ source.hydra
-#                             ^ source.hydra entity.name.type.hydra
-#                              ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                               ^ source.hydra keyword.operator.annotation.hydra
-#                                ^ source.hydra
-#                                 ^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                            ^ source.hydra
-#                                             ^ source.hydra keyword.operator.equals.hydra
-#                                              ^ source.hydra
-#                                               ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                                               ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                                                ^ source.hydra
-#                                                                                 ^ source.hydra
-#                                                                                  ^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                                                           ^ source.hydra
-#                                                                                            ^ source.hydra keyword.operator.equals.hydra
-#                                                                                             ^ source.hydra
-#                                                                                              ^ source.hydra constant.numeric.integer.hydra
-#                                                                                               ^ source.hydra punctuation.separator.type.hydra
-#                                                                                                ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                                                                     ^^^ source.hydra
+#          ^^ source.hydra
+#            ^^^^ source.hydra support.type.hydra
+#                ^^ source.hydra
+#                  ^^^^^^^^^^^^ source.hydra entity.name.type.hydra
+#                              ^ source.hydra
+#                               ^ source.hydra variable.other.hydra
+#                                ^^ source.hydra
+#                                  ^ source.hydra keyword.operator.annotation.hydra
+#                                   ^ source.hydra
+#                                    ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                               ^ source.hydra
+#                                                ^ source.hydra keyword.operator.equals.hydra
+#                                                 ^ source.hydra
+#                                                  ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                                                  ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                                   ^ source.hydra
+#                                                                                    ^ source.hydra
+#                                                                                     ^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                                                              ^ source.hydra
+#                                                                                               ^ source.hydra keyword.operator.equals.hydra
+#                                                                                                ^ source.hydra
+#                                                                                                 ^ source.hydra constant.numeric.integer.hydra
+#                                                                                                  ^ source.hydra punctuation.separator.type.hydra
+#                                                                                                   ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                                                                        ^^^ source.hydra
 >
 >  ## Any number of primary keys for the relation, each of which must be valid for this relation
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  primaryKeys: list<PrimaryKey>,
+>  primaryKeys: list PrimaryKey,
 #^^ source.hydra
 #  ^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #             ^ source.hydra punctuation.separator.type.hydra
 #              ^ source.hydra
 #               ^^^^ source.hydra support.type.hydra
-#                   ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                   ^ source.hydra
 #                    ^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                              ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                               ^^ source.hydra
+#                              ^^ source.hydra
 >
 >  ## Any number of foreign keys, each of which must be valid for both this relation and the target relation
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  foreignKeys: list<ForeignKey>}
+>  foreignKeys: list ForeignKey}
 #^^ source.hydra
 #  ^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #             ^ source.hydra punctuation.separator.type.hydra
 #              ^ source.hydra
 #               ^^^^ source.hydra support.type.hydra
-#                   ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                   ^ source.hydra
 #                    ^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                              ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                               ^^ source.hydra
+#                              ^^ source.hydra
 >
 >## A domain-unordered (string-indexed, rather than position-indexed) relation
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->type Relationship = forall v. wrap(set<map<ColumnName, v>>)
+>type Relationship v = wrap (set (map ColumnName v))
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                 ^ source.hydra
-#                  ^ source.hydra keyword.operator.equals.hydra
+#                 ^^ source.hydra variable.parameter.type.hydra
 #                   ^ source.hydra
-#                    ^^^^^^ source.hydra support.type.hydra
-#                          ^ source.hydra
-#                           ^ source.hydra variable.parameter.hydra
-#                            ^ source.hydra punctuation.separator.binder.hydra
-#                             ^ source.hydra
-#                              ^^^^ source.hydra support.type.hydra
-#                                  ^ source.hydra
-#                                   ^^^ source.hydra support.type.hydra
-#                                      ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                                       ^^^ source.hydra support.type.hydra
-#                                          ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                                           ^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                                     ^ source.hydra punctuation.separator.type.hydra
-#                                                      ^ source.hydra
-#                                                       ^ source.hydra entity.name.type.hydra
-#                                                        ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                                         ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                                          ^^ source.hydra
+#                    ^ source.hydra keyword.operator.equals.hydra
+#                     ^ source.hydra
+#                      ^^^^ source.hydra support.type.hydra
+#                          ^^ source.hydra
+#                            ^^^ source.hydra support.type.hydra
+#                               ^^ source.hydra
+#                                 ^^^ source.hydra support.type.hydra
+#                                    ^ source.hydra
+#                                     ^^^^^^^^^^ source.hydra entity.name.type.hydra
+#                                               ^ source.hydra
+#                                                ^ source.hydra variable.other.hydra
+#                                                 ^^^ source.hydra
 >
 >## An n-tuple which is an element of a given relation
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->type Row = forall v. wrap(list<v>@{minLength = 1:int32})
+>type Row v = wrap ((list v)@{minLength = 1:int32})
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^ source.hydra entity.name.type.hydra
-#        ^ source.hydra
-#         ^ source.hydra keyword.operator.equals.hydra
+#        ^^ source.hydra variable.parameter.type.hydra
 #          ^ source.hydra
-#           ^^^^^^ source.hydra support.type.hydra
-#                 ^ source.hydra
-#                  ^ source.hydra variable.parameter.hydra
-#                   ^ source.hydra punctuation.separator.binder.hydra
-#                    ^ source.hydra
-#                     ^^^^ source.hydra support.type.hydra
-#                         ^ source.hydra
-#                          ^^^^ source.hydra support.type.hydra
-#                              ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                               ^ source.hydra entity.name.type.hydra
-#                                ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                 ^ source.hydra keyword.operator.annotation.hydra
-#                                  ^ source.hydra
-#                                   ^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                            ^ source.hydra
-#                                             ^ source.hydra keyword.operator.equals.hydra
-#                                              ^ source.hydra
-#                                               ^ source.hydra constant.numeric.integer.hydra
-#                                                ^ source.hydra punctuation.separator.type.hydra
-#                                                 ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                      ^^^ source.hydra
+#           ^ source.hydra keyword.operator.equals.hydra
+#            ^ source.hydra
+#             ^^^^ source.hydra support.type.hydra
+#                 ^^^ source.hydra
+#                    ^^^^ source.hydra support.type.hydra
+#                        ^ source.hydra
+#                         ^ source.hydra variable.other.hydra
+#                          ^ source.hydra
+#                           ^ source.hydra keyword.operator.annotation.hydra
+#                            ^ source.hydra
+#                             ^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                      ^ source.hydra
+#                                       ^ source.hydra keyword.operator.equals.hydra
+#                                        ^ source.hydra
+#                                         ^ source.hydra constant.numeric.integer.hydra
+#                                          ^ source.hydra punctuation.separator.type.hydra
+#                                           ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                ^^^ source.hydra

@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Test cases for path serialization round-trips, term-graph paths, and path erasure
 module hydra.core.test.subterms
 
@@ -1037,10 +1038,10 @@ term allTests =
                             body = Term{
                               typeApplication = TypeApplicationTerm{
                                 body = Term{
-                                  either = left(Term{
+                                  either = left Term{
                                       literal = Literal{
                                         integer = IntegerValue{
-                                          int32 = 1:int32}}})},
+                                          int32 = 1:int32}}}},
                                 type = Type{
                                   literal = LiteralType{
                                     integer = IntegerType{
@@ -1088,10 +1089,10 @@ term allTests =
                             body = Term{
                               typeApplication = TypeApplicationTerm{
                                 body = Term{
-                                  either = right(Term{
+                                  either = right Term{
                                       literal = Literal{
                                         float = FloatValue{
-                                          float64 = 1.5:float64}}})},
+                                          float64 = 1.5:float64}}}},
                                 type = Type{
                                   literal = LiteralType{
                                     `string`}}}},
@@ -1139,10 +1140,10 @@ term allTests =
                             body = Term{
                               typeApplication = TypeApplicationTerm{
                                 body = Term{
-                                  either = left(Term{
+                                  either = left Term{
                                       literal = Literal{
                                         integer = IntegerValue{
-                                          int32 = 1:int32}}})},
+                                          int32 = 1:int32}}}},
                                 type = Type{
                                   variable = Name{"r"}}}},
                             type = Type{
@@ -1262,7 +1263,7 @@ term allTests =
                                         Field{name = Name{"start"}, term = Term{literal = Literal{float = FloatValue{float64 = 1.5:float64}}}},
                                         Field{
                                           name = Name{"end"},
-                                          term = Term{optional = given(Term{literal = Literal{float = FloatValue{float64 = 2.0:float64}}})}}]}})],
+                                          term = Term{optional = given Term{literal = Literal{float = FloatValue{float64 = 2.0:float64}}}}}]}})],
                           boundTypes = maps.fromList
                               [
                                 (
@@ -1438,7 +1439,7 @@ term allTests =
                                                     Field{name = Name{"value"}, term = Term{literal = Literal{float = FloatValue{float64 = 1.5:float64}}}},
                                                     Field{
                                                       name = Name{"error"},
-                                                      term = Term{optional = given(Term{literal = Literal{float = FloatValue{float64 = 0.1:float64}}})}}]}},
+                                                      term = Term{optional = given Term{literal = Literal{float = FloatValue{float64 = 0.1:float64}}}}}]}},
                                               type = Type{
                                                 variable = Name{"example.TimeUnit"}}}}}}}})],
                           boundTypes = maps.fromList

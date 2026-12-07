@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## A typed vocabulary of value constraints -- data-level restrictions the structural type system cannot express (cardinality, length, range, pattern, membership, boolean combinations, uniqueness, and an arbitrary-predicate escape hatch). Constraints are author-supplied data that travel with a model, declared as freestanding, fully typechecked ConstraintSet values and enforced by hydra.core.validate.model, which emits hydra.core.error.model findings. The normative meaning of each TermConstraint variant is its translation to a boolean predicate term (the #345 Stage-1 refinement reading), shipped with a single reference implementation and conformance fixtures. The first (and, for 1.0, only) inhabited member of the hydra.<pkg>.constraints.model family, paralleling hydra.<pkg>.validate.model and hydra.<pkg>.error.model. See issue #734 (parent #712; #345 Stage 0).
 module hydra.core.constraints.model
 
@@ -9,10 +10,10 @@ import hydra.core.regex
 type Bounds = record{
 
   ## The minimum count, inclusive; absent means no lower bound.
-  min: optional<int32>,
+  min: optional int32,
 
   ## The maximum count, inclusive; absent means no upper bound.
-  max: optional<int32>}
+  max: optional int32}
 
 ## All value constraints declared for one named type: the freestanding, fully typechecked unit of attachment. Unlike an annotation payload (an untyped term decoded by convention), a ConstraintSet is ordinary graph data whose type is checked by the normal inference machinery. The typeName resolves against the graph the same way nominal types resolve during validation; a ConstraintSet naming an unknown type is a finding, not a skip. A constraint set can target only a NAMED type (the same discipline SHACL and relational schemas impose). For a polymorphic target, paths are relative to the body with quantifiers stripped, type variables are opaque leaves (no path descends through a variable), and the constraints apply at every instantiation.
 type ConstraintSet = record{
@@ -21,7 +22,7 @@ type ConstraintSet = record{
   typeName: Name,
 
   ## The path-located constraints that apply to instances of the named type.
-  constraints: list<PathConstraint>}
+  constraints: list PathConstraint}
 
 ## A term constraint located at a position within a type, addressed by a subtype path. The path is declared at the type level and interpreted against instances as a one-to-many map at validation time: listElement/setElement fans out to every element, mapKeys/mapValues to every key/value, optionalElement to the value iff present, unionField f to the injected value iff the instance is variant f, and recordField f / wrapBody select the single corresponding subterm. The empty path selects the instance itself. A non-data step (e.g. functionDomain, forallBody), or a step that cannot apply to the instance's actual shape, is a malformed-constraint finding -- never a silent skip.
 type PathConstraint = record{
@@ -60,13 +61,13 @@ type TermConstraint = union{
   equals: Term,
 
   ## The focus term must equal one of the given terms. Predicate reading: membership by equality. Requires the equality class on the focus type. (sh:in.)
-  oneOf: list<Term>,
+  oneOf: list Term,
 
   ## Every sub-constraint must hold at the focus. Predicate reading: conjunction. (sh:and.)
-  allOf: list<TermConstraint>,
+  allOf: list TermConstraint,
 
   ## At least one sub-constraint must hold at the focus. Predicate reading: disjunction. (sh:or.)
-  anyOf: list<TermConstraint>,
+  anyOf: list TermConstraint,
 
   ## The sub-constraint must NOT hold at the focus. Predicate reading: negation. (sh:not.)
   not: TermConstraint,
@@ -81,7 +82,7 @@ type TermConstraint = union{
 type TermRange = record{
 
   ## The lower bound; absent means unbounded below.
-  min: optional<TermBound>,
+  min: optional TermBound,
 
   ## The upper bound; absent means unbounded above.
-  max: optional<TermBound>}
+  max: optional TermBound}

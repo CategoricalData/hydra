@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Source positions: reserved span annotations on parsed terms, resolution of a SubtermPath to a span, and conversion of codepoint offsets to (line, column) positions.
 module hydra.core.positions
 
@@ -27,14 +28,14 @@ term annotateApplicationSpan = λfunction, argument, application. optionals.matc
         application
         (λ`as`. annotateSpan
             SourceSpan{
-              start = SourceSpan[start] fs,
-              end = SourceSpan[end] `as`}
+              start = SourceSpan/start fs,
+              end = SourceSpan/end `as`}
             application))
 
 ## Attach a '#' comment's text to a term via the reserved 'comment' key, merged into its existing annotation map
 term annotateComment = λtext, `term`. setTermAnnotation
     keyComment
-    given(Term{literal = Literal{string = text}})
+    (given Term{literal = Literal{string = text}})
     `term`
 
 ## Wrap a term in a layer whose only annotation is the reserved span key. This is surface trivia, like comments: it is exempt from the round-trip contract and is removed by stripSpans.
@@ -55,8 +56,8 @@ term annotateTypeApplicationSpan = λfirst, last, composite. optionals.match
         composite
         (λls. annotateTypeSpan
             SourceSpan{
-              start = SourceSpan[start] fs,
-              end = SourceSpan[end] ls}
+              start = SourceSpan/start fs,
+              end = SourceSpan/end ls}
             composite))
 
 ## Wrap a type in a layer whose only annotation is the reserved span key. Like term spans, this is surface trivia, exempt from the round-trip contract, and is removed by stripTypeSpans.
@@ -71,8 +72,8 @@ term annotateTypeSpan = λspan, `type`. Type{
 ## Format a parse failure as 'line:col: message' (1-based line/column), given the full input text, the codepoint offset of the failure, and the raw error message
 term formatParseFailure = λtext, offset, message.
   let pos := offsetToPosition text offset in
-  let line1 := add (SourcePosition[line] pos) 1:int32 in
-  let col1 := add (SourcePosition[column] pos) 1:int32 in
+  let line1 := add (SourcePosition/line pos) 1:int32 in
+  let col1 := add (SourcePosition/column pos) 1:int32 in
   strings.concat [printInt32 line1, ":", printInt32 col1, ": ", message]
 
 ## Reserved annotation key for a preceding '#' comment's text, recorded by a comment-aware parse
@@ -114,7 +115,7 @@ term peelTypeSpans = λ`type`. optionals.match
     (λlayer. peelTypeSpans (pairs.second layer))
 
 ## Resolve a subterm path (as carried by type-checking errors, computed on the span-free term) against a span-annotated term, returning the span of the node it reaches. If the node itself has no span, the span of its nearest enclosing node that has one is returned; if the path cannot be followed, the span of the last node reached.
-term spanAtPath = λpath, `term`. spanAtSteps (SubtermPath[] path) `term`
+term spanAtPath = λpath, `term`. spanAtSteps (SubtermPath/ path) `term`
 
 ## Resolve a list of subterm steps against a span-annotated term; see spanAtPath
 term spanAtSteps = λsteps, `term`.
@@ -128,10 +129,10 @@ term spanAtSteps = λsteps, `term`.
         (λchild. optionals.match
             (spanAtSteps (pairs.second uc) child)
             outer
-            (λfound. given(found))))
+            (λfound. given found)))
 
 ## Resolve a subtype path (computed on the span-free type) against a span-annotated type, returning the span of the type it reaches. If that type has no span, the span of its nearest enclosing type that has one is returned; if the path cannot be followed, the span of the last type reached.
-term spanAtTypePath = λpath, `type`. spanAtTypeSteps (SubtypePath[] path) `type`
+term spanAtTypePath = λpath, `type`. spanAtTypeSteps (SubtypePath/ path) `type`
 
 ## Resolve a list of subtype steps against a span-annotated type; see spanAtTypePath
 term spanAtTypeSteps = λsteps, `type`.
@@ -145,13 +146,13 @@ term spanAtTypeSteps = λsteps, `type`.
         (λchild. optionals.match
             (spanAtTypeSteps (pairs.second uc) child)
             outer
-            (λfound. given(found))))
+            (λfound. given found)))
 
 ## Decode a span from its annotation value, a pair of int32 literals (start, end)
 term spanFromTerm = λ`term`.
   let int32Of := λt. case Term t {
         literal l = case Literal l {
-            integer i = case IntegerValue i {int32 n = given(n), _ = none},
+            integer i = case IntegerValue i {int32 n = given n, _ = none},
             _ = none},
         _ = none}
   in case Term `term` {
@@ -164,32 +165,31 @@ term spanFromTerm = λ`term`.
 
 ## If a term is a span-only annotation layer (see annotateSpan), return its span and the term it wraps
 term spanLayer = λ`term`. case Term `term` {
-    annotated at = let anns := getAnnotationMap (AnnotatedTerm[annotation] at)
+    annotated at = let anns := getAnnotationMap (AnnotatedTerm/annotation at)
       in ifElse
         (equal (maps.size anns) 1:int32)
         (optionals.bind
           (maps.lookup keySourceSpan anns)
-          (λv. optionals.map (λsp. (sp, AnnotatedTerm[body] at)) (spanFromTerm v)))
+          (λv. optionals.map (λsp. (sp, AnnotatedTerm/body at)) (spanFromTerm v)))
         none,
     _ = none}
 
 ## Encode a span as an annotation value: a pair of int32 literals (start, end)
 term spanToTerm = λspan.
   let int32Term := λn. Term{literal = Literal{integer = IntegerValue{int32 = n}}}
-  in Term{pair = (int32Term (SourceSpan[start] span), int32Term (SourceSpan[end] span))}
+  in Term{pair = (int32Term (SourceSpan/start span), int32Term (SourceSpan/end span))}
 
 ## Remove the 'comment' annotation key from a term and its subterms, wherever present (#842)
 term stripComments = λ`term`. rewriteTerm
     (λrecurse, t. case Term t {
-        annotated at = let anns := getAnnotationMap
-              (AnnotatedTerm[annotation] at) in
+        annotated at = let anns := getAnnotationMap (AnnotatedTerm/annotation at) in
           let stripped := maps.delete keyComment anns in
           ifElse
             (maps.isEmpty stripped)
-            (recurse (AnnotatedTerm[body] at))
+            (recurse (AnnotatedTerm/body at))
             Term{
               annotated = AnnotatedTerm{
-                body = recurse (AnnotatedTerm[body] at),
+                body = recurse (AnnotatedTerm/body at),
                 annotation = wrapAnnotationMap stripped}},
         _ = recurse t})
     `term`
@@ -201,9 +201,8 @@ term stripSpans = λ`term`. rewriteTerm
         (case Term t {
           annotated at = Term{
             annotated = AnnotatedTerm{
-              body = stripSpans (AnnotatedTerm[body] at),
-              annotation = stripSpans
-                  (AnnotatedTerm[annotation] at)}},
+              body = stripSpans (AnnotatedTerm/body at),
+              annotation = stripSpans (AnnotatedTerm/annotation at)}},
           _ = stripTermTypeSpans (recurse t)})
         (λlayer. stripSpans (pairs.second layer)))
     `term`
@@ -211,33 +210,33 @@ term stripSpans = λ`term`. rewriteTerm
 ## Remove span annotations from the types held directly by a term node: a lambda domain, a type application payload, or the type schemes of let bindings. Subterms are not visited.
 term stripTermTypeSpans = λ`term`.
   let stripScheme := λts. TypeScheme{
-        variables = TypeScheme[variables] ts,
-        body = stripTypeSpans (TypeScheme[body] ts),
-        constraints = TypeScheme[constraints] ts}
+        variables = TypeScheme/variables ts,
+        body = stripTypeSpans (TypeScheme/body ts),
+        constraints = TypeScheme/constraints ts}
   in case Term `term` {
     lambda l = Term{
       lambda = Lambda{
-        parameter = Lambda[parameter] l,
+        parameter = Lambda/parameter l,
         domain = optionals.map
             stripTypeSpans
-            (Lambda[domain] l),
-        body = Lambda[body] l}},
+            (Lambda/domain l),
+        body = Lambda/body l}},
     let lt = Term{
       let = Let{
         bindings = lists.map
             (λb. Binding{
-                name = Binding[name] b,
-                term = Binding[term] b,
+                name = Binding/name b,
+                term = Binding/term b,
                 typeScheme = optionals.map
                     stripScheme
-                    (Binding[typeScheme] b)})
-            (Let[bindings] lt),
-        body = Let[body] lt}},
+                    (Binding/typeScheme b)})
+            (Let/bindings lt),
+        body = Let/body lt}},
     typeApplication ta = Term{
       typeApplication = TypeApplicationTerm{
-        body = TypeApplicationTerm[body] ta,
+        body = TypeApplicationTerm/body ta,
         type = stripTypeSpans
-            (TypeApplicationTerm[type] ta)}},
+            (TypeApplicationTerm/type ta)}},
     _ = `term`}
 
 ## Remove every span-only annotation layer from a type, including those inside user annotation payloads. Applied to a freshly parsed type, this yields exactly the type that parsing without spans produces.
@@ -247,9 +246,8 @@ term stripTypeSpans = λ`type`. rewriteType
         (case Type t {
           annotated at = Type{
             annotated = AnnotatedType{
-              body = stripTypeSpans (AnnotatedType[body] at),
-              annotation = stripSpans
-                  (AnnotatedType[annotation] at)}},
+              body = stripTypeSpans (AnnotatedType/body at),
+              annotation = stripSpans (AnnotatedType/annotation at)}},
           _ = recurse t})
         (λlayer. stripTypeSpans (pairs.second layer)))
     `type`
@@ -257,94 +255,92 @@ term stripTypeSpans = λ`type`. rewriteType
 ## Follow a single subterm step from a (span-free) term to the immediate subterm it names, if the term has that shape. Map-entry and set-element steps depend on a term ordering and are not resolved.
 term subtermAtStep = λstep, `term`.
   let fieldTerm := λfname, fields. optionals.map
-        (λf. Field[term] f)
+        (λf. Field/term f)
         (lists.find
-          (λf. equal (Field[name] f) fname)
+          (λf. equal (Field/name f) fname)
           fields)
   in case SubtermStep step {
     annotatedAnnotation _ = case Term `term` {
-        annotated a = given(AnnotatedTerm[annotation] a),
+        annotated a = given (AnnotatedTerm/annotation a),
         _ = none},
-    annotatedBody _ = case Term `term` {annotated a = given(AnnotatedTerm[body] a), _ = none},
+    annotatedBody _ = case Term `term` {annotated a = given (AnnotatedTerm/body a), _ = none},
     applicationArgument _ = case Term `term` {
-        application a = given(Application[argument] a),
+        application a = given (Application/argument a),
         _ = none},
     applicationFunction _ = case Term `term` {
-        application a = given(Application[function] a),
+        application a = given (Application/function a),
         _ = none},
     casesCase cname = case Term `term` {
         cases cs = optionals.map
-            (λa. CaseAlternative[handler] a)
+            (λa. CaseAlternative/handler a)
             (lists.find
-              (λa. equal (CaseAlternative[name] a) cname)
-              (CaseStatement[cases] cs)),
+              (λa. equal (CaseAlternative/name a) cname)
+              (CaseStatement/cases cs)),
         _ = none},
-    casesDefault _ = case Term `term` {cases cs = CaseStatement[default] cs, _ = none},
+    casesDefault _ = case Term `term` {cases cs = CaseStatement/default cs, _ = none},
     eitherLeft _ = case Term `term` {
-        either e = `either` (λl. given(l)) (λr. none) e,
+        either e = `either` (λl. given l) (λr. none) e,
         _ = none},
     eitherRight _ = case Term `term` {
-        either e = `either` (λl. none) (λr. given(r)) e,
+        either e = `either` (λl. none) (λr. given r) e,
         _ = none},
     injectField fname = case Term `term` {
-        inject i = fieldTerm fname [Injection[field] i],
+        inject i = fieldTerm fname [Injection/field i],
         _ = none},
-    lambdaBody _ = case Term `term` {lambda l = given(Lambda[body] l), _ = none},
+    lambdaBody _ = case Term `term` {lambda l = given (Lambda/body l), _ = none},
     letBinding bname = case Term `term` {
         let lt = optionals.map
-            (λb. Binding[term] b)
+            (λb. Binding/term b)
             (lists.find
-              (λb. equal (Binding[name] b) bname)
-              (Let[bindings] lt)),
+              (λb. equal (Binding/name b) bname)
+              (Let/bindings lt)),
         _ = none},
-    letBody _ = case Term `term` {let lt = given(Let[body] lt), _ = none},
+    letBody _ = case Term `term` {let lt = given (Let/body lt), _ = none},
     listElement i = case Term `term` {list els = lists.at i els, _ = none},
     optionalGiven _ = case Term `term` {optional m = m, _ = none},
-    pairFirst _ = case Term `term` {pair p = given(pairs.first p), _ = none},
-    pairSecond _ = case Term `term` {pair p = given(pairs.second p), _ = none},
-    recordField fname = case Term `term` {
-        record r = fieldTerm fname (Record[fields] r),
-        _ = none},
+    pairFirst _ = case Term `term` {pair p = given (pairs.first p), _ = none},
+    pairSecond _ = case Term `term` {pair p = given (pairs.second p), _ = none},
+    recordField fname = case Term `term` {record r = fieldTerm fname (Record/fields r), _ = none},
     typeApplicationBody _ = case Term `term` {
-        typeApplication ta = given(TypeApplicationTerm[body] ta),
+        typeApplication ta = given (TypeApplicationTerm/body ta),
         _ = none},
-    typeLambdaBody _ = case Term `term` {typeLambda tl = given(TypeLambda[body] tl), _ = none},
-    wrapBody _ = case Term `term` {wrap w = given(WrappedTerm[body] w), _ = none},
+    typeLambdaBody _ = case Term `term` {typeLambda tl = given (TypeLambda/body tl), _ = none},
+    wrapBody _ = case Term `term` {wrap w = given (WrappedTerm/body w), _ = none},
     _ = none}
 
 ## Follow a single subtype step from a (span-free) type to the immediate subtype it names, if the type has that shape.
 term subtypeAtStep = λstep, `type`.
   let fieldType := λfname, fields. optionals.map
-        (λf. FieldType[type] f)
+        (λf. FieldType/type f)
         (lists.find
-          (λf. equal (FieldType[name] f) fname)
+          (λf. equal (FieldType/name f) fname)
           fields)
   in case SubtypeStep step {
-    annotatedBody _ = case Type `type` {annotated a = given(AnnotatedType[body] a), _ = none},
+    annotatedBody _ = case Type `type` {annotated a = given (AnnotatedType/body a), _ = none},
     applicationArgument _ = case Type `type` {
-        application a = given(ApplicationType[argument] a),
+        application a = given (ApplicationType/argument a),
         _ = none},
     applicationFunction _ = case Type `type` {
-        application a = given(ApplicationType[function] a),
+        application a = given (ApplicationType/function a),
         _ = none},
-    effectValue _ = case Type `type` {effect t = given(t), _ = none},
-    eitherLeft _ = case Type `type` {either e = given(EitherType[left] e), _ = none},
-    eitherRight _ = case Type `type` {either e = given(EitherType[right] e), _ = none},
-    forallBody _ = case Type `type` {forall f = given(ForallType[body] f), _ = none},
+    effectValue _ = case Type `type` {effect t = given t, _ = none},
+    eitherLeft _ = case Type `type` {either e = given (EitherType/left e), _ = none},
+    eitherRight _ = case Type `type` {either e = given (EitherType/right e), _ = none},
+    forallBody _ = case Type `type` {forall f = given (ForallType/body f), _ = none},
     functionCodomain _ = case Type `type` {
-        function f = given(FunctionType[codomain] f),
+        function f = given (FunctionType/codomain f),
         _ = none},
-    functionDomain _ = case Type `type` {function f = given(FunctionType[domain] f), _ = none},
-    listElement _ = case Type `type` {list t = given(t), _ = none},
-    mapKeys _ = case Type `type` {map m = given(MapType[keys] m), _ = none},
-    mapValues _ = case Type `type` {map m = given(MapType[values] m), _ = none},
-    optionalElement _ = case Type `type` {optional t = given(t), _ = none},
-    pairFirst _ = case Type `type` {pair p = given(PairType[first] p), _ = none},
-    pairSecond _ = case Type `type` {pair p = given(PairType[second] p), _ = none},
+    functionDomain _ = case Type `type` {function f = given (FunctionType/domain f), _ = none},
+    listElement _ = case Type `type` {list t = given t, _ = none},
+    mapKeys _ = case Type `type` {map m = given (MapType/keys m), _ = none},
+    mapValues _ = case Type `type` {map m = given (MapType/values m), _ = none},
+    optionalElement _ = case Type `type` {optional t = given t, _ = none},
+    pairFirst _ = case Type `type` {pair p = given (PairType/first p), _ = none},
+    pairSecond _ = case Type `type` {pair p = given (PairType/second p), _ = none},
     recordField fname = case Type `type` {record fs = fieldType fname fs, _ = none},
-    setElement _ = case Type `type` {set t = given(t), _ = none},
+    setElement _ = case Type `type` {set t = given t, _ = none},
     unionField fname = case Type `type` {union fs = fieldType fname fs, _ = none},
-    wrapBody _ = case Type `type` {wrap t = given(t), _ = none},
+    wrapBody _ = case Type `type` {wrap t = given t, _ = none},
     _ = none}
 
 ## The source span recorded on a term by the parser, if the term's outermost layer is a span annotation
@@ -355,13 +351,11 @@ term typeSpan = λ`type`. optionals.map (λlayer. pairs.first layer) (typeSpanLa
 
 ## If a type is a span-only annotation layer (see annotateTypeSpan), return its span and the type it wraps
 term typeSpanLayer = λ`type`. case Type `type` {
-    annotated at = let anns := getAnnotationMap (AnnotatedType[annotation] at)
+    annotated at = let anns := getAnnotationMap (AnnotatedType/annotation at)
       in ifElse
         (equal (maps.size anns) 1:int32)
         (optionals.bind
           (maps.lookup keySourceSpan anns)
-          (λv. optionals.map
-              (λsp. (sp, AnnotatedType[body] at))
-              (spanFromTerm v)))
+          (λv. optionals.map (λsp. (sp, AnnotatedType/body at)) (spanFromTerm v)))
         none,
     _ = none}

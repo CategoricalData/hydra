@@ -1,3 +1,5 @@
+># hydra-syntax: 2
+#^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
 >## Per-dialect printer rendering the hydra.core.regex AST into POSIX ERE syntax (Haskell Text.Regex.TDFA, Scheme Guile (ice-9 regex)). Differs from the canonical hydra.core.print.regex in three places, each probe-verified against BOTH TDFA and Guile (docs/specification/regex.md and issue #567/#603/#729-land): (1) Hydra's . (any character INCLUDING newline) renders as (.|<newline>), a grouped alternation, because POSIX ERE's native . excludes newline, does not support the \s / \S shorthands, and (on Guile specifically) rejects a literal NUL byte inside a bracket expression, ruling out an explicit [<U+0000>-<U+10FFFF>] range class; (2) anchors ^ and $ (whole-STRING boundaries in Hydra) render as the GNU/glibc whole-buffer anchors \` and \', because TDFA's native ^ and $ are line-oriented; (3) character-class metacharacters ] ^ - are disambiguated POSITIONALLY (] first, - last, ^ never first) rather than by backslash-escaping, because POSIX ERE bracket expressions have no escape mechanism at all (a backslash inside [...] is an ordinary character on TDFA). All other productions are native POSIX ERE.
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
@@ -100,62 +102,48 @@
 >## Render a single atom; . renders as (.|<newline>), portable across POSIX ERE engines.
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term atom =
+>term atom = λa. case Atom a {
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^ source.hydra entity.name.function.hydra
 #         ^ source.hydra
 #          ^ source.hydra keyword.operator.equals.hydra
->  λa. case Atom a {
-#^^ source.hydra
-#  ^ source.hydra storage.type.function.lambda.hydra
-#   ^ source.hydra variable.parameter.hydra
-#    ^ source.hydra punctuation.separator.binder.hydra
-#     ^ source.hydra
-#      ^^^^ source.hydra keyword.control.hydra
-#          ^ source.hydra
-#           ^^^^ source.hydra entity.name.type.hydra
-#               ^ source.hydra
-#                ^ source.hydra variable.other.hydra
-#                 ^^^ source.hydra
->      literal c = escapeLiteral c,
-#^^^^^^ source.hydra
-#      ^^^^^^^ source.hydra variable.other.member.hydra
-#             ^ source.hydra
-#              ^ source.hydra variable.parameter.hydra
-#               ^ source.hydra
-#                ^ source.hydra keyword.operator.equals.hydra
-#                 ^ source.hydra
-#                  ^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                               ^ source.hydra
-#                                ^ source.hydra variable.other.hydra
-#                                 ^^ source.hydra
->      any _ = anyClass,
-#^^^^^^ source.hydra
-#      ^^^ source.hydra variable.other.member.hydra
-#         ^ source.hydra
-#          ^ source.hydra variable.parameter.hydra
 #           ^ source.hydra
-#            ^ source.hydra keyword.operator.equals.hydra
+#            ^ source.hydra storage.type.function.lambda.hydra
+#             ^ source.hydra variable.parameter.hydra
+#              ^ source.hydra punctuation.separator.binder.hydra
+#               ^ source.hydra
+#                ^^^^ source.hydra keyword.control.hydra
+#                    ^ source.hydra
+#                     ^^^^ source.hydra entity.name.type.hydra
+#                         ^ source.hydra
+#                          ^ source.hydra variable.other.hydra
+#                           ^^^ source.hydra
+>    literal c = escapeLiteral c,
+#^^^^ source.hydra
+#    ^^^^^^^ source.hydra variable.other.member.hydra
+#           ^ source.hydra
+#            ^ source.hydra variable.parameter.hydra
 #             ^ source.hydra
-#              ^^^^^^^^ source.hydra variable.other.hydra
-#                      ^^ source.hydra
->      anchorStart _ = "\\`",
-#^^^^^^ source.hydra
-#      ^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                 ^ source.hydra
-#                  ^ source.hydra variable.parameter.hydra
-#                   ^ source.hydra
-#                    ^ source.hydra keyword.operator.equals.hydra
-#                     ^ source.hydra
-#                      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                       ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
-#                         ^ source.hydra string.quoted.double.hydra
-#                          ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                           ^^ source.hydra
->      anchorEnd _ = "\\'",
-#^^^^^^ source.hydra
-#      ^^^^^^^^^ source.hydra variable.other.member.hydra
+#              ^ source.hydra keyword.operator.equals.hydra
+#               ^ source.hydra
+#                ^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                             ^ source.hydra
+#                              ^ source.hydra variable.other.hydra
+#                               ^^ source.hydra
+>    any _ = anyClass,
+#^^^^ source.hydra
+#    ^^^ source.hydra variable.other.member.hydra
+#       ^ source.hydra
+#        ^ source.hydra variable.parameter.hydra
+#         ^ source.hydra
+#          ^ source.hydra keyword.operator.equals.hydra
+#           ^ source.hydra
+#            ^^^^^^^^ source.hydra variable.other.hydra
+#                    ^^ source.hydra
+>    anchorStart _ = "\\`",
+#^^^^ source.hydra
+#    ^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #               ^ source.hydra
 #                ^ source.hydra variable.parameter.hydra
 #                 ^ source.hydra
@@ -166,307 +154,315 @@
 #                       ^ source.hydra string.quoted.double.hydra
 #                        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                         ^^ source.hydra
->      group g = strings.concat ["(", alternation g, ")"],
-#^^^^^^ source.hydra
-#      ^^^^^ source.hydra variable.other.member.hydra
-#           ^ source.hydra
-#            ^ source.hydra variable.parameter.hydra
+>    anchorEnd _ = "\\'",
+#^^^^ source.hydra
+#    ^^^^^^^^^ source.hydra variable.other.member.hydra
 #             ^ source.hydra
-#              ^ source.hydra keyword.operator.equals.hydra
+#              ^ source.hydra variable.parameter.hydra
 #               ^ source.hydra
-#                ^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                              ^^ source.hydra
-#                                ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                 ^ source.hydra string.quoted.double.hydra
-#                                  ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                   ^^ source.hydra
-#                                     ^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                ^ source.hydra
-#                                                 ^ source.hydra variable.other.hydra
-#                                                  ^^ source.hydra
-#                                                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                     ^ source.hydra string.quoted.double.hydra
-#                                                      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                       ^^^ source.hydra
->      class cc = characterClass cc}
-#^^^^^^ source.hydra
-#      ^^^^^ source.hydra variable.other.member.hydra
+#                ^ source.hydra keyword.operator.equals.hydra
+#                 ^ source.hydra
+#                  ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                   ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
+#                     ^ source.hydra string.quoted.double.hydra
+#                      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                       ^^ source.hydra
+>    group g = strings.concat ["(", alternation g, ")"],
+#^^^^ source.hydra
+#    ^^^^^ source.hydra variable.other.member.hydra
+#         ^ source.hydra
+#          ^ source.hydra variable.parameter.hydra
 #           ^ source.hydra
-#            ^^ source.hydra variable.parameter.hydra
+#            ^ source.hydra keyword.operator.equals.hydra
+#             ^ source.hydra
+#              ^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                            ^^ source.hydra
+#                              ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                               ^ source.hydra string.quoted.double.hydra
+#                                ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                 ^^ source.hydra
+#                                   ^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                              ^ source.hydra
+#                                               ^ source.hydra variable.other.hydra
+#                                                ^^ source.hydra
+#                                                  ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                                   ^ source.hydra string.quoted.double.hydra
+#                                                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                     ^^^ source.hydra
+>    class cc = characterClass cc}
+#^^^^ source.hydra
+#    ^^^^^ source.hydra variable.other.member.hydra
+#         ^ source.hydra
+#          ^^ source.hydra variable.parameter.hydra
+#            ^ source.hydra
+#             ^ source.hydra keyword.operator.equals.hydra
 #              ^ source.hydra
-#               ^ source.hydra keyword.operator.equals.hydra
-#                ^ source.hydra
-#                 ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                               ^ source.hydra
-#                                ^^ source.hydra variable.other.hydra
-#                                  ^^ source.hydra
+#               ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                             ^ source.hydra
+#                              ^^ source.hydra variable.other.hydra
+#                                ^^ source.hydra
 >
 >## Render a character class, including the leading ^ for a negated class. Reorders items positionally for POSIX ERE (which has no bracket-expression escaping): a literal ] is moved to the front (immediately after the optional negating ^), a literal - is moved to the back, and (only when there is no literal ] item to occupy the first slot) a literal ^ is moved after the first non-^ item -- POSIX treats a leading ^ as the negation marker regardless of Hydra's negated flag. The one residual gap: a class whose only member is a literal ^ has no safe position on POSIX ERE; this is an extreme corner case (single-item classes are otherwise unremarkable) and is left unhandled here.
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term characterClass =
+>term characterClass = λcc.
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
 #                   ^ source.hydra
 #                    ^ source.hydra keyword.operator.equals.hydra
->  λcc.
+#                     ^ source.hydra
+#                      ^ source.hydra storage.type.function.lambda.hydra
+#                       ^^ source.hydra variable.parameter.hydra
+#                         ^ source.hydra punctuation.separator.binder.hydra
+>  let items := CharacterClass/items cc, bracketAndRest := lists.partition (classItemIsLiteral 93:int32) items, bracketItems := first bracketAndRest, afterBracket := second bracketAndRest, dashAndRest := lists.partition (classItemIsLiteral 45:int32) afterBracket, dashItems := first dashAndRest, rest := second dashAndRest, caretAndNonCaret := lists.partition (classItemIsLiteral 94:int32) rest, caretItems := first caretAndNonCaret, nonCaretItems := second caretAndNonCaret, safeRest := ifElse
 #^^ source.hydra
-#  ^ source.hydra storage.type.function.lambda.hydra
-#   ^^ source.hydra variable.parameter.hydra
-#     ^ source.hydra punctuation.separator.binder.hydra
->    let items := CharacterClass[items] cc, bracketAndRest := lists.partition (classItemIsLiteral 93:int32) items, bracketItems := first bracketAndRest, afterBracket := second bracketAndRest, dashAndRest := lists.partition (classItemIsLiteral 45:int32) afterBracket, dashItems := first dashAndRest, rest := second dashAndRest, caretAndNonCaret := lists.partition (classItemIsLiteral 94:int32) rest, caretItems := first caretAndNonCaret, nonCaretItems := second caretAndNonCaret, safeRest := ifElse
-#^^^^ source.hydra
-#    ^^^ source.hydra keyword.control.hydra
-#       ^ source.hydra
-#        ^^^^^ source.hydra variable.other.hydra
-#             ^ source.hydra
-#              ^^ source.hydra keyword.operator.assignment.hydra
-#                ^ source.hydra
-#                 ^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                               ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                ^^^^^ source.hydra variable.other.member.hydra
-#                                     ^ source.hydra punctuation.definition.projection.end.hydra
-#                                      ^ source.hydra
-#                                       ^^ source.hydra variable.other.hydra
-#                                         ^^ source.hydra
-#                                           ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#  ^^^ source.hydra keyword.control.hydra
+#     ^ source.hydra
+#      ^^^^^ source.hydra variable.other.hydra
+#           ^ source.hydra
+#            ^^ source.hydra keyword.operator.assignment.hydra
+#              ^ source.hydra
+#               ^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                             ^ source.hydra punctuation.definition.projection.hydra
+#                              ^^^^^ source.hydra variable.other.member.hydra
+#                                   ^ source.hydra
+#                                    ^^ source.hydra variable.other.hydra
+#                                      ^^ source.hydra
+#                                        ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                      ^ source.hydra
+#                                                       ^^ source.hydra keyword.operator.assignment.hydra
 #                                                         ^ source.hydra
-#                                                          ^^ source.hydra keyword.operator.assignment.hydra
-#                                                            ^ source.hydra
-#                                                             ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                                                            ^^ source.hydra
-#                                                                              ^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                                                ^ source.hydra
-#                                                                                                 ^^ source.hydra constant.numeric.integer.hydra
-#                                                                                                   ^ source.hydra punctuation.separator.type.hydra
-#                                                                                                    ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                                                                         ^^ source.hydra
-#                                                                                                           ^^^^^ source.hydra variable.other.hydra
-#                                                                                                                ^^ source.hydra
-#                                                                                                                  ^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                                                                              ^ source.hydra
-#                                                                                                                               ^^ source.hydra keyword.operator.assignment.hydra
-#                                                                                                                                 ^ source.hydra
-#                                                                                                                                  ^^^^^ source.hydra variable.other.hydra
-#                                                                                                                                       ^ source.hydra
-#                                                                                                                                        ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                                                                                                      ^^ source.hydra
-#                                                                                                                                                        ^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                                                                                                                    ^ source.hydra
-#                                                                                                                                                                     ^^ source.hydra keyword.operator.assignment.hydra
-#                                                                                                                                                                       ^ source.hydra
-#                                                                                                                                                                        ^^^^^^ source.hydra variable.other.hydra
-#                                                                                                                                                                              ^ source.hydra
-#                                                                                                                                                                               ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                                                                                                                                             ^^ source.hydra
-#                                                                                                                                                                                               ^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                                                                                                                                                          ^ source.hydra
-#                                                                                                                                                                                                           ^^ source.hydra keyword.operator.assignment.hydra
-#                                                                                                                                                                                                             ^ source.hydra
-#                                                                                                                                                                                                              ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                                                                                                                                                                                                             ^^ source.hydra
-#                                                                                                                                                                                                                               ^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                                                                                                                                                                                                 ^ source.hydra
-#                                                                                                                                                                                                                                                  ^^ source.hydra constant.numeric.integer.hydra
-#                                                                                                                                                                                                                                                    ^ source.hydra punctuation.separator.type.hydra
-#                                                                                                                                                                                                                                                     ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                                                                                                                                                                                                                          ^^ source.hydra
-#                                                                                                                                                                                                                                                            ^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                                                                                                                                                                                                                        ^^ source.hydra
-#                                                                                                                                                                                                                                                                          ^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                                                                                                                                                                                                                                   ^ source.hydra
-#                                                                                                                                                                                                                                                                                    ^^ source.hydra keyword.operator.assignment.hydra
-#                                                                                                                                                                                                                                                                                      ^ source.hydra
-#                                                                                                                                                                                                                                                                                       ^^^^^ source.hydra variable.other.hydra
-#                                                                                                                                                                                                                                                                                            ^ source.hydra
-#                                                                                                                                                                                                                                                                                             ^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                                                                                                                                                                                                                                                        ^^ source.hydra
-#                                                                                                                                                                                                                                                                                                          ^^^^ source.hydra variable.other.hydra
-#                                                                                                                                                                                                                                                                                                              ^ source.hydra
-#                                                                                                                                                                                                                                                                                                               ^^ source.hydra keyword.operator.assignment.hydra
-#                                                                                                                                                                                                                                                                                                                 ^ source.hydra
-#                                                                                                                                                                                                                                                                                                                  ^^^^^^ source.hydra variable.other.hydra
-#                                                                                                                                                                                                                                                                                                                        ^ source.hydra
-#                                                                                                                                                                                                                                                                                                                         ^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                                                                                                                                                                                                                                                                                    ^^ source.hydra
-#                                                                                                                                                                                                                                                                                                                                      ^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                                                                                                                                                                                                                                                                                                      ^ source.hydra
-#                                                                                                                                                                                                                                                                                                                                                       ^^ source.hydra keyword.operator.assignment.hydra
-#                                                                                                                                                                                                                                                                                                                                                         ^ source.hydra
-#                                                                                                                                                                                                                                                                                                                                                          ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                                                                                                                                                                                                                                                                                                                                                         ^^ source.hydra
-#                                                                                                                                                                                                                                                                                                                                                                           ^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                                                                                                                                                                                                                                                                                                                                             ^ source.hydra
-#                                                                                                                                                                                                                                                                                                                                                                                              ^^ source.hydra constant.numeric.integer.hydra
-#                                                                                                                                                                                                                                                                                                                                                                                                ^ source.hydra punctuation.separator.type.hydra
-#                                                                                                                                                                                                                                                                                                                                                                                                 ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                                                                                                                                                                                                                                                                                                                                                                      ^^ source.hydra
-#                                                                                                                                                                                                                                                                                                                                                                                                        ^^^^ source.hydra variable.other.hydra
-#                                                                                                                                                                                                                                                                                                                                                                                                            ^^ source.hydra
-#                                                                                                                                                                                                                                                                                                                                                                                                              ^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                                                                                                                                                                                                                                                                                                                                                                        ^ source.hydra
-#                                                                                                                                                                                                                                                                                                                                                                                                                         ^^ source.hydra keyword.operator.assignment.hydra
-#                                                                                                                                                                                                                                                                                                                                                                                                                           ^ source.hydra
-#                                                                                                                                                                                                                                                                                                                                                                                                                            ^^^^^ source.hydra variable.other.hydra
-#                                                                                                                                                                                                                                                                                                                                                                                                                                 ^ source.hydra
-#                                                                                                                                                                                                                                                                                                                                                                                                                                  ^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                                                                                                                                                                                                                                                                                                                                                                                                  ^^ source.hydra
-#                                                                                                                                                                                                                                                                                                                                                                                                                                                    ^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ^ source.hydra
-#                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ^^ source.hydra keyword.operator.assignment.hydra
-#                                                                                                                                                                                                                                                                                                                                                                                                                                                                    ^ source.hydra
-#                                                                                                                                                                                                                                                                                                                                                                                                                                                                     ^^^^^^ source.hydra variable.other.hydra
-#                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ^ source.hydra
-#                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ^^ source.hydra
-#                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              ^^^^^^^^ source.hydra variable.other.hydra
-#                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ^ source.hydra
-#                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       ^^ source.hydra keyword.operator.assignment.hydra
-#                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         ^ source.hydra
-#                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          ^^^^^^ source.hydra variable.other.hydra
->        (or (not (lists.isEmpty bracketItems)) (lists.isEmpty nonCaretItems))
-#^^^^^^^^^ source.hydra
-#         ^^ source.hydra variable.other.hydra
-#           ^^ source.hydra
-#             ^^^ source.hydra variable.other.hydra
-#                ^^ source.hydra
-#                  ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                               ^ source.hydra
-#                                ^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                            ^^^^ source.hydra
-#                                                ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                                             ^ source.hydra
-#                                                              ^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                           ^^^ source.hydra
->        rest
-#^^^^^^^^ source.hydra
-#        ^^^^ source.hydra variable.other.hydra
->        (lists.concat2 nonCaretItems caretItems), ordered := lists.concat [bracketItems, safeRest, dashItems]
-#^^^^^^^^^ source.hydra
-#         ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                      ^ source.hydra
-#                       ^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                    ^ source.hydra
-#                                     ^^^^^^^^^^ source.hydra variable.other.hydra
-#                                               ^^^ source.hydra
-#                                                  ^^^^^^^ source.hydra variable.other.hydra
-#                                                         ^ source.hydra
-#                                                          ^^ source.hydra keyword.operator.assignment.hydra
-#                                                            ^ source.hydra
-#                                                             ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                                          ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                                                                         ^^ source.hydra
-#                                                                           ^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                                       ^^ source.hydra
-#                                                                                         ^^^^^^^^ source.hydra variable.other.hydra
-#                                                                                                 ^^ source.hydra
-#                                                                                                   ^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                                                            ^^ source.hydra
->    in strings.concat ["[", ifElse (CharacterClass[negated] cc) "^" "", strings.concat (lists.map classItem ordered), "]"]
-#^^^^ source.hydra
-#    ^^ source.hydra keyword.control.hydra
-#      ^ source.hydra
-#       ^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                     ^^ source.hydra
-#                       ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                        ^ source.hydra string.quoted.double.hydra
-#                         ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                          ^^ source.hydra
-#                            ^^^^^^ source.hydra variable.other.hydra
-#                                  ^^ source.hydra
-#                                    ^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                  ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                   ^^^^^^^ source.hydra variable.other.member.hydra
-#                                                          ^ source.hydra punctuation.definition.projection.end.hydra
+#                                                                           ^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                                             ^ source.hydra
+#                                                                                              ^^ source.hydra constant.numeric.integer.hydra
+#                                                                                                ^ source.hydra punctuation.separator.type.hydra
+#                                                                                                 ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                                                                      ^^ source.hydra
+#                                                                                                        ^^^^^ source.hydra variable.other.hydra
+#                                                                                                             ^^ source.hydra
+#                                                                                                               ^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                                                                           ^ source.hydra
+#                                                                                                                            ^^ source.hydra keyword.operator.assignment.hydra
+#                                                                                                                              ^ source.hydra
+#                                                                                                                               ^^^^^ source.hydra variable.other.hydra
+#                                                                                                                                    ^ source.hydra
+#                                                                                                                                     ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                                                                                                   ^^ source.hydra
+#                                                                                                                                                     ^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                                                                                                                 ^ source.hydra
+#                                                                                                                                                                  ^^ source.hydra keyword.operator.assignment.hydra
+#                                                                                                                                                                    ^ source.hydra
+#                                                                                                                                                                     ^^^^^^ source.hydra variable.other.hydra
+#                                                                                                                                                                           ^ source.hydra
+#                                                                                                                                                                            ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                                                                                                                                          ^^ source.hydra
+#                                                                                                                                                                                            ^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                                                                                                                                                       ^ source.hydra
+#                                                                                                                                                                                                        ^^ source.hydra keyword.operator.assignment.hydra
+#                                                                                                                                                                                                          ^ source.hydra
+#                                                                                                                                                                                                           ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                                                                                                                                                                                                          ^^ source.hydra
+#                                                                                                                                                                                                                            ^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                                                                                                                                                                                              ^ source.hydra
+#                                                                                                                                                                                                                                               ^^ source.hydra constant.numeric.integer.hydra
+#                                                                                                                                                                                                                                                 ^ source.hydra punctuation.separator.type.hydra
+#                                                                                                                                                                                                                                                  ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                                                                                                                                                                                                                       ^^ source.hydra
+#                                                                                                                                                                                                                                                         ^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                                                                                                                                                                                                                     ^^ source.hydra
+#                                                                                                                                                                                                                                                                       ^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                                                                                                                                                                                                                                ^ source.hydra
+#                                                                                                                                                                                                                                                                                 ^^ source.hydra keyword.operator.assignment.hydra
+#                                                                                                                                                                                                                                                                                   ^ source.hydra
+#                                                                                                                                                                                                                                                                                    ^^^^^ source.hydra variable.other.hydra
+#                                                                                                                                                                                                                                                                                         ^ source.hydra
+#                                                                                                                                                                                                                                                                                          ^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                                                                                                                                                                                                                                                     ^^ source.hydra
+#                                                                                                                                                                                                                                                                                                       ^^^^ source.hydra variable.other.hydra
+#                                                                                                                                                                                                                                                                                                           ^ source.hydra
+#                                                                                                                                                                                                                                                                                                            ^^ source.hydra keyword.operator.assignment.hydra
+#                                                                                                                                                                                                                                                                                                              ^ source.hydra
+#                                                                                                                                                                                                                                                                                                               ^^^^^^ source.hydra variable.other.hydra
+#                                                                                                                                                                                                                                                                                                                     ^ source.hydra
+#                                                                                                                                                                                                                                                                                                                      ^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                                                                                                                                                                                                                                                                                 ^^ source.hydra
+#                                                                                                                                                                                                                                                                                                                                   ^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                                                                                                                                                                                                                                                                                                   ^ source.hydra
+#                                                                                                                                                                                                                                                                                                                                                    ^^ source.hydra keyword.operator.assignment.hydra
+#                                                                                                                                                                                                                                                                                                                                                      ^ source.hydra
+#                                                                                                                                                                                                                                                                                                                                                       ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                                                                                                                                                                                                                                                                                                                                                      ^^ source.hydra
+#                                                                                                                                                                                                                                                                                                                                                                        ^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                                                                                                                                                                                                                                                                                                                                          ^ source.hydra
+#                                                                                                                                                                                                                                                                                                                                                                                           ^^ source.hydra constant.numeric.integer.hydra
+#                                                                                                                                                                                                                                                                                                                                                                                             ^ source.hydra punctuation.separator.type.hydra
+#                                                                                                                                                                                                                                                                                                                                                                                              ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                                                                                                                                                                                                                                                                                                                                                                   ^^ source.hydra
+#                                                                                                                                                                                                                                                                                                                                                                                                     ^^^^ source.hydra variable.other.hydra
+#                                                                                                                                                                                                                                                                                                                                                                                                         ^^ source.hydra
+#                                                                                                                                                                                                                                                                                                                                                                                                           ^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                                                                                                                                                                                                                                                                                                                                                                     ^ source.hydra
+#                                                                                                                                                                                                                                                                                                                                                                                                                      ^^ source.hydra keyword.operator.assignment.hydra
+#                                                                                                                                                                                                                                                                                                                                                                                                                        ^ source.hydra
+#                                                                                                                                                                                                                                                                                                                                                                                                                         ^^^^^ source.hydra variable.other.hydra
+#                                                                                                                                                                                                                                                                                                                                                                                                                              ^ source.hydra
+#                                                                                                                                                                                                                                                                                                                                                                                                                               ^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                                                                                                                                                                                                                                                                                                                                                                                               ^^ source.hydra
+#                                                                                                                                                                                                                                                                                                                                                                                                                                                 ^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                                                                                                                                                                                                                                                                                                                                                                                                              ^ source.hydra
+#                                                                                                                                                                                                                                                                                                                                                                                                                                                               ^^ source.hydra keyword.operator.assignment.hydra
+#                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ^ source.hydra
+#                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ^^^^^^ source.hydra variable.other.hydra
+#                                                                                                                                                                                                                                                                                                                                                                                                                                                                        ^ source.hydra
+#                                                                                                                                                                                                                                                                                                                                                                                                                                                                         ^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         ^^ source.hydra
+#                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ^^^^^^^^ source.hydra variable.other.hydra
+#                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   ^ source.hydra
+#                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    ^^ source.hydra keyword.operator.assignment.hydra
+#                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ^ source.hydra
+#                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       ^^^^^^ source.hydra variable.other.hydra
+>      (or (not (lists.isEmpty bracketItems)) (lists.isEmpty nonCaretItems))
+#^^^^^^^ source.hydra
+#       ^^ source.hydra variable.other.hydra
+#         ^^ source.hydra
+#           ^^^ source.hydra variable.other.hydra
+#              ^^ source.hydra
+#                ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                             ^ source.hydra
+#                              ^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                          ^^^^ source.hydra
+#                                              ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                                                           ^ source.hydra
-#                                                            ^^ source.hydra variable.other.hydra
-#                                                              ^^ source.hydra
-#                                                                ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                                 ^ source.hydra string.quoted.double.hydra
-#                                                                  ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                                   ^ source.hydra
-#                                                                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                                     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                                      ^^ source.hydra
-#                                                                        ^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                                                                      ^^ source.hydra
-#                                                                                        ^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                                                                                 ^ source.hydra
-#                                                                                                  ^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                                                           ^ source.hydra
-#                                                                                                            ^^^^^^^ source.hydra variable.other.hydra
-#                                                                                                                   ^^^ source.hydra
-#                                                                                                                      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                                                                                       ^ source.hydra string.quoted.double.hydra
-#                                                                                                                        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                                                                                         ^^ source.hydra
+#                                                            ^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                         ^^^ source.hydra
+>      rest
+#^^^^^^ source.hydra
+#      ^^^^ source.hydra variable.other.hydra
+>      (lists.concat2 nonCaretItems caretItems), ordered := lists.concat [bracketItems, safeRest, dashItems]
+#^^^^^^^ source.hydra
+#       ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                    ^ source.hydra
+#                     ^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                  ^ source.hydra
+#                                   ^^^^^^^^^^ source.hydra variable.other.hydra
+#                                             ^^^ source.hydra
+#                                                ^^^^^^^ source.hydra variable.other.hydra
+#                                                       ^ source.hydra
+#                                                        ^^ source.hydra keyword.operator.assignment.hydra
+#                                                          ^ source.hydra
+#                                                           ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                                                       ^^ source.hydra
+#                                                                         ^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                                     ^^ source.hydra
+#                                                                                       ^^^^^^^^ source.hydra variable.other.hydra
+#                                                                                               ^^ source.hydra
+#                                                                                                 ^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                                                          ^^ source.hydra
+>  in strings.concat
+#^^ source.hydra
+#  ^^ source.hydra keyword.control.hydra
+#    ^ source.hydra
+#     ^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+>    ["[", ifElse (CharacterClass/negated cc) "^" "", strings.concat (lists.map classItem ordered), "]"]
+#^^^^^ source.hydra
+#     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#      ^ source.hydra string.quoted.double.hydra
+#       ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#        ^^ source.hydra
+#          ^^^^^^ source.hydra variable.other.hydra
+#                ^^ source.hydra
+#                  ^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                ^ source.hydra punctuation.definition.projection.hydra
+#                                 ^^^^^^^ source.hydra variable.other.member.hydra
+#                                        ^ source.hydra
+#                                         ^^ source.hydra variable.other.hydra
+#                                           ^^ source.hydra
+#                                             ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                              ^ source.hydra string.quoted.double.hydra
+#                                               ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                ^ source.hydra
+#                                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                                  ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                   ^^ source.hydra
+#                                                     ^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                                                   ^^ source.hydra
+#                                                                     ^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                                                              ^ source.hydra
+#                                                                               ^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                                        ^ source.hydra
+#                                                                                         ^^^^^^^ source.hydra variable.other.hydra
+#                                                                                                ^^^ source.hydra
+#                                                                                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                                                                                    ^ source.hydra string.quoted.double.hydra
+#                                                                                                     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                                                      ^^ source.hydra
 >
 >## Render one character-class member (a single character or an inclusive range). POSIX ERE bracket expressions do NOT support backslash escaping (confirmed by TDFA probe: \- and \] inside [...] are two literal characters, not an escape); the metacharacters ] ^ - are instead disambiguated positionally by characterClass (] first, - last, ^ never first), so a plain character or range here never needs an escape.
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term classItem =
+>term classItem = λitem. case ClassItem item {
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^ source.hydra entity.name.function.hydra
 #              ^ source.hydra
 #               ^ source.hydra keyword.operator.equals.hydra
->  λitem. case ClassItem item {
-#^^ source.hydra
-#  ^ source.hydra storage.type.function.lambda.hydra
-#   ^^^^ source.hydra variable.parameter.hydra
-#       ^ source.hydra punctuation.separator.binder.hydra
-#        ^ source.hydra
-#         ^^^^ source.hydra keyword.control.hydra
-#             ^ source.hydra
-#              ^^^^^^^^^ source.hydra entity.name.type.hydra
+#                ^ source.hydra
+#                 ^ source.hydra storage.type.function.lambda.hydra
+#                  ^^^^ source.hydra variable.parameter.hydra
+#                      ^ source.hydra punctuation.separator.binder.hydra
 #                       ^ source.hydra
-#                        ^^^^ source.hydra variable.other.hydra
-#                            ^^^ source.hydra
->      character c = printCodePoint c,
-#^^^^^^ source.hydra
-#      ^^^^^^^^^ source.hydra variable.other.member.hydra
-#               ^ source.hydra
-#                ^ source.hydra variable.parameter.hydra
-#                 ^ source.hydra
-#                  ^ source.hydra keyword.operator.equals.hydra
-#                   ^ source.hydra
-#                    ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                  ^ source.hydra
-#                                   ^ source.hydra variable.other.hydra
-#                                    ^^ source.hydra
->      range r = strings.concat
-#^^^^^^ source.hydra
-#      ^^^^^ source.hydra variable.other.member.hydra
-#           ^ source.hydra
-#            ^ source.hydra variable.parameter.hydra
+#                        ^^^^ source.hydra keyword.control.hydra
+#                            ^ source.hydra
+#                             ^^^^^^^^^ source.hydra entity.name.type.hydra
+#                                      ^ source.hydra
+#                                       ^^^^ source.hydra variable.other.hydra
+#                                           ^^^ source.hydra
+>    character c = printCodePoint c,
+#^^^^ source.hydra
+#    ^^^^^^^^^ source.hydra variable.other.member.hydra
 #             ^ source.hydra
-#              ^ source.hydra keyword.operator.equals.hydra
+#              ^ source.hydra variable.parameter.hydra
 #               ^ source.hydra
-#                ^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->          [printCodePoint (CharacterRange[from] r), "-", printCodePoint (CharacterRange[to] r)]}
-#^^^^^^^^^^^ source.hydra
-#           ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                         ^^ source.hydra
-#                           ^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                         ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                          ^^^^ source.hydra variable.other.member.hydra
-#                                              ^ source.hydra punctuation.definition.projection.end.hydra
-#                                               ^ source.hydra
-#                                                ^ source.hydra variable.other.hydra
-#                                                 ^^^ source.hydra
-#                                                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                     ^ source.hydra string.quoted.double.hydra
-#                                                      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                       ^^ source.hydra
-#                                                         ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                       ^^ source.hydra
-#                                                                         ^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                                                       ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                                                        ^^ source.hydra variable.other.member.hydra
-#                                                                                          ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                                                           ^ source.hydra
-#                                                                                            ^ source.hydra variable.other.hydra
-#                                                                                             ^^^^ source.hydra
+#                ^ source.hydra keyword.operator.equals.hydra
+#                 ^ source.hydra
+#                  ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                ^ source.hydra
+#                                 ^ source.hydra variable.other.hydra
+#                                  ^^ source.hydra
+>    range r = strings.concat
+#^^^^ source.hydra
+#    ^^^^^ source.hydra variable.other.member.hydra
+#         ^ source.hydra
+#          ^ source.hydra variable.parameter.hydra
+#           ^ source.hydra
+#            ^ source.hydra keyword.operator.equals.hydra
+#             ^ source.hydra
+#              ^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+>        [printCodePoint (CharacterRange/from r), "-", printCodePoint (CharacterRange/to r)]}
+#^^^^^^^^^ source.hydra
+#         ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                       ^^ source.hydra
+#                         ^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                       ^ source.hydra punctuation.definition.projection.hydra
+#                                        ^^^^ source.hydra variable.other.member.hydra
+#                                            ^ source.hydra
+#                                             ^ source.hydra variable.other.hydra
+#                                              ^^^ source.hydra
+#                                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                                  ^ source.hydra string.quoted.double.hydra
+#                                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                    ^^ source.hydra
+#                                                      ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                    ^^ source.hydra
+#                                                                      ^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                                                    ^ source.hydra punctuation.definition.projection.hydra
+#                                                                                     ^^ source.hydra variable.other.member.hydra
+#                                                                                       ^ source.hydra
+#                                                                                        ^ source.hydra variable.other.hydra
+#                                                                                         ^^^^ source.hydra
 >
 >## True if a ClassItem is the single literal character code point c (not a range).
 #^^ source.hydra comment.block.documentation.hydra
@@ -513,156 +509,155 @@
 >## Render a literal code point in top-level context, backslash-escaping POSIX ERE metacharacters.
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term escapeLiteral =
+>term escapeLiteral = λc.
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
 #                  ^ source.hydra
 #                   ^ source.hydra keyword.operator.equals.hydra
->  λc.
-#^^ source.hydra
-#  ^ source.hydra storage.type.function.lambda.hydra
-#   ^ source.hydra variable.parameter.hydra
-#    ^ source.hydra punctuation.separator.binder.hydra
->    let isMeta := lists.foldl
-#^^^^ source.hydra
-#    ^^^ source.hydra keyword.control.hydra
-#       ^ source.hydra
-#        ^^^^^^ source.hydra variable.other.hydra
-#              ^ source.hydra
-#               ^^ source.hydra keyword.operator.assignment.hydra
-#                 ^ source.hydra
-#                  ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->        (λacc, m. or acc (equal c m))
-#^^^^^^^^^ source.hydra
-#         ^ source.hydra storage.type.function.lambda.hydra
-#          ^^^ source.hydra variable.parameter.hydra
-#             ^ source.hydra punctuation.separator.binder.hydra
-#              ^ source.hydra
-#               ^ source.hydra variable.parameter.hydra
-#                ^ source.hydra punctuation.separator.binder.hydra
-#                 ^ source.hydra
-#                  ^^ source.hydra variable.other.hydra
 #                    ^ source.hydra
-#                     ^^^ source.hydra variable.other.hydra
-#                        ^^ source.hydra
-#                          ^^^^^ source.hydra variable.other.hydra
+#                     ^ source.hydra storage.type.function.lambda.hydra
+#                      ^ source.hydra variable.parameter.hydra
+#                       ^ source.hydra punctuation.separator.binder.hydra
+>  let isMeta := lists.foldl
+#^^ source.hydra
+#  ^^^ source.hydra keyword.control.hydra
+#     ^ source.hydra
+#      ^^^^^^ source.hydra variable.other.hydra
+#            ^ source.hydra
+#             ^^ source.hydra keyword.operator.assignment.hydra
+#               ^ source.hydra
+#                ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+>      (λacc, m. or acc (equal c m))
+#^^^^^^^ source.hydra
+#       ^ source.hydra storage.type.function.lambda.hydra
+#        ^^^ source.hydra variable.parameter.hydra
+#           ^ source.hydra punctuation.separator.binder.hydra
+#            ^ source.hydra
+#             ^ source.hydra variable.parameter.hydra
+#              ^ source.hydra punctuation.separator.binder.hydra
+#               ^ source.hydra
+#                ^^ source.hydra variable.other.hydra
+#                  ^ source.hydra
+#                   ^^^ source.hydra variable.other.hydra
+#                      ^^ source.hydra
+#                        ^^^^^ source.hydra variable.other.hydra
+#                             ^ source.hydra
+#                              ^ source.hydra variable.other.hydra
 #                               ^ source.hydra
 #                                ^ source.hydra variable.other.hydra
-#                                 ^ source.hydra
-#                                  ^ source.hydra variable.other.hydra
-#                                   ^^^ source.hydra
->        false
+#                                 ^^^ source.hydra
+>      false
+#^^^^^^ source.hydra
+#      ^^^^^ source.hydra constant.language.boolean.hydra
+>      [
 #^^^^^^^^ source.hydra
-#        ^^^^^ source.hydra constant.language.boolean.hydra
->        [
-#^^^^^^^^^^ source.hydra
->          46:int32,
-#^^^^^^^^^^ source.hydra
-#          ^^ source.hydra constant.numeric.integer.hydra
-#            ^ source.hydra punctuation.separator.type.hydra
-#             ^^^^^ source.hydra support.type.literal.integer.hydra
+>        46:int32,
+#^^^^^^^^ source.hydra
+#        ^^ source.hydra constant.numeric.integer.hydra
+#          ^ source.hydra punctuation.separator.type.hydra
+#           ^^^^^ source.hydra support.type.literal.integer.hydra
+#                ^^ source.hydra
+>        94:int32,
+#^^^^^^^^ source.hydra
+#        ^^ source.hydra constant.numeric.integer.hydra
+#          ^ source.hydra punctuation.separator.type.hydra
+#           ^^^^^ source.hydra support.type.literal.integer.hydra
+#                ^^ source.hydra
+>        36:int32,
+#^^^^^^^^ source.hydra
+#        ^^ source.hydra constant.numeric.integer.hydra
+#          ^ source.hydra punctuation.separator.type.hydra
+#           ^^^^^ source.hydra support.type.literal.integer.hydra
+#                ^^ source.hydra
+>        42:int32,
+#^^^^^^^^ source.hydra
+#        ^^ source.hydra constant.numeric.integer.hydra
+#          ^ source.hydra punctuation.separator.type.hydra
+#           ^^^^^ source.hydra support.type.literal.integer.hydra
+#                ^^ source.hydra
+>        43:int32,
+#^^^^^^^^ source.hydra
+#        ^^ source.hydra constant.numeric.integer.hydra
+#          ^ source.hydra punctuation.separator.type.hydra
+#           ^^^^^ source.hydra support.type.literal.integer.hydra
+#                ^^ source.hydra
+>        63:int32,
+#^^^^^^^^ source.hydra
+#        ^^ source.hydra constant.numeric.integer.hydra
+#          ^ source.hydra punctuation.separator.type.hydra
+#           ^^^^^ source.hydra support.type.literal.integer.hydra
+#                ^^ source.hydra
+>        40:int32,
+#^^^^^^^^ source.hydra
+#        ^^ source.hydra constant.numeric.integer.hydra
+#          ^ source.hydra punctuation.separator.type.hydra
+#           ^^^^^ source.hydra support.type.literal.integer.hydra
+#                ^^ source.hydra
+>        41:int32,
+#^^^^^^^^ source.hydra
+#        ^^ source.hydra constant.numeric.integer.hydra
+#          ^ source.hydra punctuation.separator.type.hydra
+#           ^^^^^ source.hydra support.type.literal.integer.hydra
+#                ^^ source.hydra
+>        91:int32,
+#^^^^^^^^ source.hydra
+#        ^^ source.hydra constant.numeric.integer.hydra
+#          ^ source.hydra punctuation.separator.type.hydra
+#           ^^^^^ source.hydra support.type.literal.integer.hydra
+#                ^^ source.hydra
+>        93:int32,
+#^^^^^^^^ source.hydra
+#        ^^ source.hydra constant.numeric.integer.hydra
+#          ^ source.hydra punctuation.separator.type.hydra
+#           ^^^^^ source.hydra support.type.literal.integer.hydra
+#                ^^ source.hydra
+>        123:int32,
+#^^^^^^^^ source.hydra
+#        ^^^ source.hydra constant.numeric.integer.hydra
+#           ^ source.hydra punctuation.separator.type.hydra
+#            ^^^^^ source.hydra support.type.literal.integer.hydra
+#                 ^^ source.hydra
+>        125:int32,
+#^^^^^^^^ source.hydra
+#        ^^^ source.hydra constant.numeric.integer.hydra
+#           ^ source.hydra punctuation.separator.type.hydra
+#            ^^^^^ source.hydra support.type.literal.integer.hydra
+#                 ^^ source.hydra
+>        124:int32,
+#^^^^^^^^ source.hydra
+#        ^^^ source.hydra constant.numeric.integer.hydra
+#           ^ source.hydra punctuation.separator.type.hydra
+#            ^^^^^ source.hydra support.type.literal.integer.hydra
+#                 ^^ source.hydra
+>        92:int32]
+#^^^^^^^^ source.hydra
+#        ^^ source.hydra constant.numeric.integer.hydra
+#          ^ source.hydra punctuation.separator.type.hydra
+#           ^^^^^ source.hydra support.type.literal.integer.hydra
+#                ^^ source.hydra
+>  in ifElse isMeta (strings.concat2 "\\" (printCodePoint c)) (printCodePoint c)
+#^^ source.hydra
+#  ^^ source.hydra keyword.control.hydra
+#    ^ source.hydra
+#     ^^^^^^ source.hydra variable.other.hydra
+#           ^ source.hydra
+#            ^^^^^^ source.hydra variable.other.hydra
 #                  ^^ source.hydra
->          94:int32,
-#^^^^^^^^^^ source.hydra
-#          ^^ source.hydra constant.numeric.integer.hydra
-#            ^ source.hydra punctuation.separator.type.hydra
-#             ^^^^^ source.hydra support.type.literal.integer.hydra
-#                  ^^ source.hydra
->          36:int32,
-#^^^^^^^^^^ source.hydra
-#          ^^ source.hydra constant.numeric.integer.hydra
-#            ^ source.hydra punctuation.separator.type.hydra
-#             ^^^^^ source.hydra support.type.literal.integer.hydra
-#                  ^^ source.hydra
->          42:int32,
-#^^^^^^^^^^ source.hydra
-#          ^^ source.hydra constant.numeric.integer.hydra
-#            ^ source.hydra punctuation.separator.type.hydra
-#             ^^^^^ source.hydra support.type.literal.integer.hydra
-#                  ^^ source.hydra
->          43:int32,
-#^^^^^^^^^^ source.hydra
-#          ^^ source.hydra constant.numeric.integer.hydra
-#            ^ source.hydra punctuation.separator.type.hydra
-#             ^^^^^ source.hydra support.type.literal.integer.hydra
-#                  ^^ source.hydra
->          63:int32,
-#^^^^^^^^^^ source.hydra
-#          ^^ source.hydra constant.numeric.integer.hydra
-#            ^ source.hydra punctuation.separator.type.hydra
-#             ^^^^^ source.hydra support.type.literal.integer.hydra
-#                  ^^ source.hydra
->          40:int32,
-#^^^^^^^^^^ source.hydra
-#          ^^ source.hydra constant.numeric.integer.hydra
-#            ^ source.hydra punctuation.separator.type.hydra
-#             ^^^^^ source.hydra support.type.literal.integer.hydra
-#                  ^^ source.hydra
->          41:int32,
-#^^^^^^^^^^ source.hydra
-#          ^^ source.hydra constant.numeric.integer.hydra
-#            ^ source.hydra punctuation.separator.type.hydra
-#             ^^^^^ source.hydra support.type.literal.integer.hydra
-#                  ^^ source.hydra
->          91:int32,
-#^^^^^^^^^^ source.hydra
-#          ^^ source.hydra constant.numeric.integer.hydra
-#            ^ source.hydra punctuation.separator.type.hydra
-#             ^^^^^ source.hydra support.type.literal.integer.hydra
-#                  ^^ source.hydra
->          93:int32,
-#^^^^^^^^^^ source.hydra
-#          ^^ source.hydra constant.numeric.integer.hydra
-#            ^ source.hydra punctuation.separator.type.hydra
-#             ^^^^^ source.hydra support.type.literal.integer.hydra
-#                  ^^ source.hydra
->          123:int32,
-#^^^^^^^^^^ source.hydra
-#          ^^^ source.hydra constant.numeric.integer.hydra
-#             ^ source.hydra punctuation.separator.type.hydra
-#              ^^^^^ source.hydra support.type.literal.integer.hydra
-#                   ^^ source.hydra
->          125:int32,
-#^^^^^^^^^^ source.hydra
-#          ^^^ source.hydra constant.numeric.integer.hydra
-#             ^ source.hydra punctuation.separator.type.hydra
-#              ^^^^^ source.hydra support.type.literal.integer.hydra
-#                   ^^ source.hydra
->          124:int32,
-#^^^^^^^^^^ source.hydra
-#          ^^^ source.hydra constant.numeric.integer.hydra
-#             ^ source.hydra punctuation.separator.type.hydra
-#              ^^^^^ source.hydra support.type.literal.integer.hydra
-#                   ^^ source.hydra
->          92:int32]
-#^^^^^^^^^^ source.hydra
-#          ^^ source.hydra constant.numeric.integer.hydra
-#            ^ source.hydra punctuation.separator.type.hydra
-#             ^^^^^ source.hydra support.type.literal.integer.hydra
-#                  ^^ source.hydra
->    in ifElse isMeta (strings.concat2 "\\" (printCodePoint c)) (printCodePoint c)
-#^^^^ source.hydra
-#    ^^ source.hydra keyword.control.hydra
-#      ^ source.hydra
-#       ^^^^^^ source.hydra variable.other.hydra
-#             ^ source.hydra
-#              ^^^^^^ source.hydra variable.other.hydra
-#                    ^^ source.hydra
-#                      ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                     ^ source.hydra
-#                                      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                       ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
-#                                         ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                          ^^ source.hydra
-#                                            ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                          ^ source.hydra
-#                                                           ^ source.hydra variable.other.hydra
-#                                                            ^^^^ source.hydra
-#                                                                ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                              ^ source.hydra
-#                                                                               ^ source.hydra variable.other.hydra
-#                                                                                ^^ source.hydra
+#                    ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                   ^ source.hydra
+#                                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                     ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
+#                                       ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                        ^^ source.hydra
+#                                          ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                        ^ source.hydra
+#                                                         ^ source.hydra variable.other.hydra
+#                                                          ^^^^ source.hydra
+#                                                              ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                            ^ source.hydra
+#                                                                             ^ source.hydra variable.other.hydra
+#                                                                              ^^ source.hydra
 >
 >## Render a single Unicode code point as a one-character string.
 #^^ source.hydra comment.block.documentation.hydra
@@ -704,7 +699,7 @@
 >## Render an atom followed by its quantifier suffix.
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term quantified = λqa. strings.concat2 (atom (Quantified[atom] qa)) (quantifier (Quantified[quantifier] qa))
+>term quantified = λqa. strings.concat2 (atom (Quantified/atom qa)) (quantifier (Quantified/quantifier qa))
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^ source.hydra entity.name.function.hydra
@@ -720,137 +715,90 @@
 #                                        ^^^^ source.hydra variable.other.hydra
 #                                            ^^ source.hydra
 #                                              ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                        ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                                        ^ source.hydra punctuation.definition.projection.hydra
 #                                                         ^^^^ source.hydra variable.other.member.hydra
-#                                                             ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                              ^ source.hydra
-#                                                               ^^ source.hydra variable.other.hydra
-#                                                                 ^^^^ source.hydra
-#                                                                     ^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                               ^^ source.hydra
-#                                                                                 ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                                                           ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                                                            ^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                                                                      ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                                                                       ^ source.hydra
-#                                                                                                        ^^ source.hydra variable.other.hydra
-#                                                                                                          ^^^ source.hydra
+#                                                             ^ source.hydra
+#                                                              ^^ source.hydra variable.other.hydra
+#                                                                ^^^^ source.hydra
+#                                                                    ^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                              ^^ source.hydra
+#                                                                                ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                                                          ^ source.hydra punctuation.definition.projection.hydra
+#                                                                                           ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                                                                     ^ source.hydra
+#                                                                                                      ^^ source.hydra variable.other.hydra
+#                                                                                                        ^^^ source.hydra
 >
 >## Render a quantifier suffix; the 'one' quantifier renders as the empty string.
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term quantifier =
+>term quantifier = λq. case Quantifier q {
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^ source.hydra entity.name.function.hydra
 #               ^ source.hydra
 #                ^ source.hydra keyword.operator.equals.hydra
->  λq. case Quantifier q {
-#^^ source.hydra
-#  ^ source.hydra storage.type.function.lambda.hydra
-#   ^ source.hydra variable.parameter.hydra
-#    ^ source.hydra punctuation.separator.binder.hydra
-#     ^ source.hydra
-#      ^^^^ source.hydra keyword.control.hydra
-#          ^ source.hydra
-#           ^^^^^^^^^^ source.hydra entity.name.type.hydra
+#                 ^ source.hydra
+#                  ^ source.hydra storage.type.function.lambda.hydra
+#                   ^ source.hydra variable.parameter.hydra
+#                    ^ source.hydra punctuation.separator.binder.hydra
 #                     ^ source.hydra
-#                      ^ source.hydra variable.other.hydra
-#                       ^^^ source.hydra
->      one _ = "",
-#^^^^^^ source.hydra
-#      ^^^ source.hydra variable.other.member.hydra
+#                      ^^^^ source.hydra keyword.control.hydra
+#                          ^ source.hydra
+#                           ^^^^^^^^^^ source.hydra entity.name.type.hydra
+#                                     ^ source.hydra
+#                                      ^ source.hydra variable.other.hydra
+#                                       ^^^ source.hydra
+>    one _ = "",
+#^^^^ source.hydra
+#    ^^^ source.hydra variable.other.member.hydra
+#       ^ source.hydra
+#        ^ source.hydra variable.parameter.hydra
 #         ^ source.hydra
-#          ^ source.hydra variable.parameter.hydra
+#          ^ source.hydra keyword.operator.equals.hydra
 #           ^ source.hydra
-#            ^ source.hydra keyword.operator.equals.hydra
+#            ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#             ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#              ^^ source.hydra
+>    zeroOrOne _ = "?",
+#^^^^ source.hydra
+#    ^^^^^^^^^ source.hydra variable.other.member.hydra
 #             ^ source.hydra
-#              ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#               ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                ^^ source.hydra
->      zeroOrOne _ = "?",
-#^^^^^^ source.hydra
-#      ^^^^^^^^^ source.hydra variable.other.member.hydra
+#              ^ source.hydra variable.parameter.hydra
 #               ^ source.hydra
-#                ^ source.hydra variable.parameter.hydra
+#                ^ source.hydra keyword.operator.equals.hydra
 #                 ^ source.hydra
-#                  ^ source.hydra keyword.operator.equals.hydra
-#                   ^ source.hydra
-#                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                     ^ source.hydra string.quoted.double.hydra
-#                      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                       ^^ source.hydra
->      zeroOrMore _ = "*",
-#^^^^^^ source.hydra
-#      ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                  ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                   ^ source.hydra string.quoted.double.hydra
+#                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                     ^^ source.hydra
+>    zeroOrMore _ = "*",
+#^^^^ source.hydra
+#    ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#              ^ source.hydra
+#               ^ source.hydra variable.parameter.hydra
 #                ^ source.hydra
-#                 ^ source.hydra variable.parameter.hydra
+#                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
-#                   ^ source.hydra keyword.operator.equals.hydra
-#                    ^ source.hydra
-#                     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                      ^ source.hydra string.quoted.double.hydra
-#                       ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                        ^^ source.hydra
->      oneOrMore _ = "+",
-#^^^^^^ source.hydra
-#      ^^^^^^^^^ source.hydra variable.other.member.hydra
-#               ^ source.hydra
-#                ^ source.hydra variable.parameter.hydra
-#                 ^ source.hydra
-#                  ^ source.hydra keyword.operator.equals.hydra
-#                   ^ source.hydra
-#                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                     ^ source.hydra string.quoted.double.hydra
-#                      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                       ^^ source.hydra
->      exactly n = strings.concat ["{", printInt32 n, "}"],
-#^^^^^^ source.hydra
-#      ^^^^^^^ source.hydra variable.other.member.hydra
+#                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                    ^ source.hydra string.quoted.double.hydra
+#                     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                      ^^ source.hydra
+>    oneOrMore _ = "+",
+#^^^^ source.hydra
+#    ^^^^^^^^^ source.hydra variable.other.member.hydra
 #             ^ source.hydra
 #              ^ source.hydra variable.parameter.hydra
 #               ^ source.hydra
 #                ^ source.hydra keyword.operator.equals.hydra
 #                 ^ source.hydra
-#                  ^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                ^^ source.hydra
-#                                  ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                   ^ source.hydra string.quoted.double.hydra
-#                                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                     ^^ source.hydra
-#                                       ^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                 ^ source.hydra
-#                                                  ^ source.hydra variable.other.hydra
-#                                                   ^^ source.hydra
-#                                                     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                      ^ source.hydra string.quoted.double.hydra
-#                                                       ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                        ^^^ source.hydra
->      atLeast n = strings.concat ["{", printInt32 n, ",}"],
-#^^^^^^ source.hydra
-#      ^^^^^^^ source.hydra variable.other.member.hydra
-#             ^ source.hydra
-#              ^ source.hydra variable.parameter.hydra
-#               ^ source.hydra
-#                ^ source.hydra keyword.operator.equals.hydra
-#                 ^ source.hydra
-#                  ^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                ^^ source.hydra
-#                                  ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                   ^ source.hydra string.quoted.double.hydra
-#                                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                     ^^ source.hydra
-#                                       ^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                 ^ source.hydra
-#                                                  ^ source.hydra variable.other.hydra
-#                                                   ^^ source.hydra
-#                                                     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                      ^^ source.hydra string.quoted.double.hydra
-#                                                        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                         ^^^ source.hydra
->      range r = strings.concat ["{", printInt32 (Range[min] r), ",", printInt32 (Range[max] r), "}"]}
-#^^^^^^ source.hydra
-#      ^^^^^ source.hydra variable.other.member.hydra
+#                  ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                   ^ source.hydra string.quoted.double.hydra
+#                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                     ^^ source.hydra
+>    exactly n = strings.concat ["{", printInt32 n, "}"],
+#^^^^ source.hydra
+#    ^^^^^^^ source.hydra variable.other.member.hydra
 #           ^ source.hydra
 #            ^ source.hydra variable.parameter.hydra
 #             ^ source.hydra
@@ -863,31 +811,73 @@
 #                                  ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                   ^^ source.hydra
 #                                     ^^^^^^^^^^ source.hydra variable.other.hydra
-#                                               ^^ source.hydra
-#                                                 ^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                      ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                       ^^^ source.hydra variable.other.member.hydra
-#                                                          ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                           ^ source.hydra
-#                                                            ^ source.hydra variable.other.hydra
-#                                                             ^^^ source.hydra
-#                                                                ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                                 ^ source.hydra string.quoted.double.hydra
-#                                                                  ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                                   ^^ source.hydra
-#                                                                     ^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                               ^^ source.hydra
-#                                                                                 ^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                                                      ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                                                       ^^^ source.hydra variable.other.member.hydra
-#                                                                                          ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                                                           ^ source.hydra
-#                                                                                            ^ source.hydra variable.other.hydra
-#                                                                                             ^^^ source.hydra
-#                                                                                                ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                                                                 ^ source.hydra string.quoted.double.hydra
-#                                                                                                  ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                                                                   ^^^ source.hydra
+#                                               ^ source.hydra
+#                                                ^ source.hydra variable.other.hydra
+#                                                 ^^ source.hydra
+#                                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                                    ^ source.hydra string.quoted.double.hydra
+#                                                     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                      ^^^ source.hydra
+>    atLeast n = strings.concat ["{", printInt32 n, ",}"],
+#^^^^ source.hydra
+#    ^^^^^^^ source.hydra variable.other.member.hydra
+#           ^ source.hydra
+#            ^ source.hydra variable.parameter.hydra
+#             ^ source.hydra
+#              ^ source.hydra keyword.operator.equals.hydra
+#               ^ source.hydra
+#                ^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                              ^^ source.hydra
+#                                ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                 ^ source.hydra string.quoted.double.hydra
+#                                  ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                   ^^ source.hydra
+#                                     ^^^^^^^^^^ source.hydra variable.other.hydra
+#                                               ^ source.hydra
+#                                                ^ source.hydra variable.other.hydra
+#                                                 ^^ source.hydra
+#                                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                                    ^^ source.hydra string.quoted.double.hydra
+#                                                      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                       ^^^ source.hydra
+>    range r = strings.concat ["{", printInt32 (Range/min r), ",", printInt32 (Range/max r), "}"]}
+#^^^^ source.hydra
+#    ^^^^^ source.hydra variable.other.member.hydra
+#         ^ source.hydra
+#          ^ source.hydra variable.parameter.hydra
+#           ^ source.hydra
+#            ^ source.hydra keyword.operator.equals.hydra
+#             ^ source.hydra
+#              ^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                            ^^ source.hydra
+#                              ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                               ^ source.hydra string.quoted.double.hydra
+#                                ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                 ^^ source.hydra
+#                                   ^^^^^^^^^^ source.hydra variable.other.hydra
+#                                             ^^ source.hydra
+#                                               ^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                    ^ source.hydra punctuation.definition.projection.hydra
+#                                                     ^^^ source.hydra variable.other.member.hydra
+#                                                        ^ source.hydra
+#                                                         ^ source.hydra variable.other.hydra
+#                                                          ^^^ source.hydra
+#                                                             ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                                              ^ source.hydra string.quoted.double.hydra
+#                                                               ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                ^^ source.hydra
+#                                                                  ^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                            ^^ source.hydra
+#                                                                              ^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                                                   ^ source.hydra punctuation.definition.projection.hydra
+#                                                                                    ^^^ source.hydra variable.other.member.hydra
+#                                                                                       ^ source.hydra
+#                                                                                        ^ source.hydra variable.other.hydra
+#                                                                                         ^^^ source.hydra
+#                                                                                            ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                                                                             ^ source.hydra string.quoted.double.hydra
+#                                                                                              ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                                               ^^^ source.hydra
 >
 >## Render a sequence of quantified atoms by concatenation.
 #^^ source.hydra comment.block.documentation.hydra

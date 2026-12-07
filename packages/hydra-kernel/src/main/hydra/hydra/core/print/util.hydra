@@ -1,17 +1,16 @@
+# hydra-syntax: 2
 ## String representations of hydra.core.util types
 module hydra.core.print.util
 
 import hydra.core.util
 
 ## Print a case convention as a string
-term caseConvention =
-  λc. case CaseConvention c {
-      lowerSnake _ = "lower_snake_case",
-      upperSnake _ = "UPPER_SNAKE_CASE",
-      camel _ = "camelCase",
-      pascal _ = "PascalCase",
-      upperDashed _ = "UPPER-DASHED-CASE"}
+term caseConvention = λc. case CaseConvention c {
+    lowerSnake _ = "lower_snake_case",
+    upperSnake _ = "UPPER_SNAKE_CASE",
+    camel _ = "camelCase",
+    pascal _ = "PascalCase",
+    upperDashed _ = "UPPER-DASHED-CASE"}
 
 ## Print a comparison result as a string
-term comparison =
-  λc. case Comparison c {lessThan _ = "lessThan", equalTo _ = "equalTo", greaterThan _ = "greaterThan"}
+term comparison = λc. case Comparison c {lessThan _ = "lessThan", equalTo _ = "equalTo", greaterThan _ = "greaterThan"}

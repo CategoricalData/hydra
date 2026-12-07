@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Test cases for dependency analysis and let-term transformations
 module hydra.core.test.dependencies
 
@@ -824,7 +825,7 @@ term allTests =
                               map = maps.mapKeys
                                   (λn. Term{
                                       variable = n})
-                                  {=}}}}),
+                                  map{}}}}),
                 expected = λ_. `term`
                       Term{
                         annotated = AnnotatedTerm{
@@ -845,7 +846,7 @@ term allTests =
                             map = maps.mapKeys
                                 (λn. Term{
                                     variable = n})
-                                {=}}}}}},
+                                map{}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -874,7 +875,7 @@ term allTests =
                                   map = maps.mapKeys
                                       (λn. Term{
                                           variable = n})
-                                      {=}}}}}}),
+                                      map{}}}}}}),
                 expected = λ_. `term`
                       Term{
                         lambda = Lambda{
@@ -895,7 +896,7 @@ term allTests =
                                 map = maps.mapKeys
                                     (λn. Term{
                                         variable = n})
-                                    {=}}}}}}}},
+                                    map{}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -928,7 +929,7 @@ term allTests =
                                       map = maps.mapKeys
                                           (λn. Term{
                                               variable = n})
-                                          {=}}}}}}}}),
+                                          map{}}}}}}}}),
                 expected = λ_. `term`
                       Term{
                         lambda = Lambda{
@@ -953,7 +954,7 @@ term allTests =
                                     map = maps.mapKeys
                                         (λn. Term{
                                             variable = n})
-                                        {=}}}}}}}}}},
+                                        map{}}}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -982,7 +983,7 @@ term allTests =
                                       map = maps.mapKeys
                                           (λn. Term{
                                               variable = n})
-                                          {=}}}}}}}}),
+                                          map{}}}}}}}}),
                 expected = λ_. `term`
                       Term{
                         lambda = Lambda{
@@ -1003,7 +1004,7 @@ term allTests =
                                     map = maps.mapKeys
                                         (λn. Term{
                                             variable = n})
-                                        {=}}}}}}}}}},
+                                        map{}}}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1032,7 +1033,7 @@ term allTests =
                               map = maps.mapKeys
                                   (λn. Term{
                                       variable = n})
-                                  {=}}}}),
+                                  map{}}}}),
                 expected = λ_. `term`
                       Term{
                         annotated = AnnotatedTerm{
@@ -1053,7 +1054,7 @@ term allTests =
                             map = maps.mapKeys
                                 (λn. Term{
                                     variable = n})
-                                {=}}}}}},
+                                map{}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1345,7 +1346,7 @@ term allTests =
                 actual = λ_. `list`
                       (λgroup. `list`
                           (λpair. concat
-                              ["(", Name[] (first pair), ", ", `term` (second pair), ")"])
+                              ["(", Name/ (first pair), ", ", `term` (second pair), ")"])
                           group)
                       (topologicalSortBindingMap
                         (maps.fromList
@@ -1353,7 +1354,7 @@ term allTests =
                 expected = λ_. `list`
                       (λgroup. `list`
                           (λpair. concat
-                              ["(", Name[] (first pair), ", ", `term` (second pair), ")"])
+                              ["(", Name/ (first pair), ", ", `term` (second pair), ")"])
                           group)
                       [[(Name{"a"}, Term{literal = Literal{string = "foo"}})], [(Name{"b"}, Term{literal = Literal{string = "bar"}})]]}},
             description = none,
@@ -1366,7 +1367,7 @@ term allTests =
                 actual = λ_. `list`
                       (λgroup. `list`
                           (λpair. concat
-                              ["(", Name[] (first pair), ", ", `term` (second pair), ")"])
+                              ["(", Name/ (first pair), ", ", `term` (second pair), ")"])
                           group)
                       (topologicalSortBindingMap
                         (maps.fromList
@@ -1374,7 +1375,7 @@ term allTests =
                 expected = λ_. `list`
                       (λgroup. `list`
                           (λpair. concat
-                              ["(", Name[] (first pair), ", ", `term` (second pair), ")"])
+                              ["(", Name/ (first pair), ", ", `term` (second pair), ")"])
                           group)
                       [[(Name{"a"}, Term{list = [Term{variable = Name{"a"}}]})]]}},
             description = none,
@@ -1387,7 +1388,7 @@ term allTests =
                 actual = λ_. `list`
                       (λgroup. `list`
                           (λpair. concat
-                              ["(", Name[] (first pair), ", ", `term` (second pair), ")"])
+                              ["(", Name/ (first pair), ", ", `term` (second pair), ")"])
                           group)
                       (topologicalSortBindingMap
                         (maps.fromList
@@ -1395,7 +1396,7 @@ term allTests =
                 expected = λ_. `list`
                       (λgroup. `list`
                           (λpair. concat
-                              ["(", Name[] (first pair), ", ", `term` (second pair), ")"])
+                              ["(", Name/ (first pair), ", ", `term` (second pair), ")"])
                           group)
                       [[(Name{"a"}, Term{list = [Term{variable = Name{"b"}}]}), (Name{"b"}, Term{list = [Term{variable = Name{"a"}}]})]]}},
             description = none,
@@ -1408,7 +1409,7 @@ term allTests =
                 actual = λ_. `list`
                       (λgroup. `list`
                           (λpair. concat
-                              ["(", Name[] (first pair), ", ", `term` (second pair), ")"])
+                              ["(", Name/ (first pair), ", ", `term` (second pair), ")"])
                           group)
                       (topologicalSortBindingMap
                         (maps.fromList
@@ -1420,7 +1421,7 @@ term allTests =
                 expected = λ_. `list`
                       (λgroup. `list`
                           (λpair. concat
-                              ["(", Name[] (first pair), ", ", `term` (second pair), ")"])
+                              ["(", Name/ (first pair), ", ", `term` (second pair), ")"])
                           group)
                       [
                         [(Name{"c"}, Term{literal = Literal{string = "foo"}})],
@@ -1438,7 +1439,7 @@ term allTests =
                 actual = λ_. `list`
                       (λgroup. `list`
                           (λpair. concat
-                              ["(", Name[] (first pair), ", ", `term` (second pair), ")"])
+                              ["(", Name/ (first pair), ", ", `term` (second pair), ")"])
                           group)
                       (topologicalSortBindingMap
                         (maps.fromList
@@ -1451,12 +1452,12 @@ term allTests =
                                   annotation = Term{
                                     map = maps.mapKeys
                                         (λn. Term{variable = n})
-                                        {keyType = Term{literal = Literal{string = "someType"}}}}}}),
+                                        map{keyType = Term{literal = Literal{string = "someType"}}}}}}),
                             (Name{"b"}, Term{literal = Literal{string = "bar"}})])),
                 expected = λ_. `list`
                       (λgroup. `list`
                           (λpair. concat
-                              ["(", Name[] (first pair), ", ", `term` (second pair), ")"])
+                              ["(", Name/ (first pair), ", ", `term` (second pair), ")"])
                           group)
                       [
                         [
@@ -1468,7 +1469,7 @@ term allTests =
                                 annotation = Term{
                                   map = maps.mapKeys
                                       (λn. Term{variable = n})
-                                      {keyType = Term{literal = Literal{string = "someType"}}}}}})],
+                                      map{keyType = Term{literal = Literal{string = "someType"}}}}}})],
                         [(Name{"b"}, Term{literal = Literal{string = "bar"}})]]}},
             description = none,
             tags = [],

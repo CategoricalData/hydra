@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Nominal type checking test cases: records, unions, field access, injection, projection
 module hydra.core.test.checking.nominalTypes
 
@@ -459,12 +460,12 @@ term recordsInComplexContextsTests =
                           Field{
                             name = Name{"tail"},
                             term = Term{
-                              optional = given(Term{
+                              optional = given Term{
                                   record = Record{
                                     typeName = Name{"IntList"},
                                     fields = [
                                       Field{name = Name{"head"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 43:int32}}}},
-                                      Field{name = Name{"tail"}, term = Term{optional = none}}]}})}}]}}),
+                                      Field{name = Name{"tail"}, term = Term{optional = none}}]}}}}]}}),
             expected = λ_. `type` Type{variable = Name{"IntList"}}}},
         description = none,
         tags = [],
@@ -550,7 +551,7 @@ term multiParameterPolymorphicRecordsTests =
                                         field = Field{
                                           name = Name{"other"},
                                           term = Term{
-                                            map = {
+                                            map = map{
                                               Term{variable = Name{"k"}} = Term{variable = Name{"v"}}}}}}}},
                                   Field{name = Name{"third"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 999:int32}}}}]}}}}}}),
             expected = λ_. `type`
@@ -2698,7 +2699,7 @@ term multiParameterPolymorphicInjectionsTests =
                                 parameter = Name{"x2"},
                                 domain = none,
                                 body = Term{
-                                  map = {
+                                  map = map{
                                     Term{literal = Literal{string = "key"}} = Term{
                                       record = Record{
                                         typeName = testTypeTripleName,
@@ -3349,7 +3350,7 @@ term usingUnionPolymorphicRecursiveTests =
                             term = Term{
                               cases = CaseStatement{
                                 typeName = testTypeUnionPolymorphicRecursiveName,
-                                default = given(Term{literal = Literal{string = "other"}}),
+                                default = given Term{literal = Literal{string = "other"}},
                                 cases = [
                                   CaseAlternative{
                                     name = Name{"value"},
@@ -3405,9 +3406,9 @@ term usingUnionPolymorphicRecursiveTests =
                                 function = Term{
                                   cases = CaseStatement{
                                     typeName = testTypeUnionPolymorphicRecursiveName,
-                                    default = given(Term{
+                                    default = given Term{
                                         literal = Literal{
-                                          string = "other"}}),
+                                          string = "other"}},
                                     cases = [
                                       CaseAlternative{
                                         name = Name{"value"},
@@ -3466,9 +3467,9 @@ term usingUnionPolymorphicRecursiveTests =
                                     function = Term{
                                       cases = CaseStatement{
                                         typeName = testTypeUnionPolymorphicRecursiveName,
-                                        default = given(Term{
+                                        default = given Term{
                                             literal = Literal{
-                                              string = "other"}}),
+                                              string = "other"}},
                                         cases = [
                                           CaseAlternative{
                                             name = Name{"value"},
@@ -3529,9 +3530,9 @@ term usingUnionPolymorphicRecursiveTests =
                                     function = Term{
                                       cases = CaseStatement{
                                         typeName = testTypeUnionPolymorphicRecursiveName,
-                                        default = given(Term{
+                                        default = given Term{
                                             literal = Literal{
-                                              string = "other"}}),
+                                              string = "other"}},
                                         cases = [
                                           CaseAlternative{
                                             name = Name{"value"},
@@ -3704,9 +3705,9 @@ term unionEliminationsWithDefaultsTests =
                     Term{
                       cases = CaseStatement{
                         typeName = testTypeComparisonName,
-                        default = given(Term{
+                        default = given Term{
                             literal = Literal{
-                              string = "unknown"}}),
+                              string = "unknown"}},
                         cases = [
                           CaseAlternative{
                             name = Name{"lessThan"},
@@ -3748,10 +3749,10 @@ term unionEliminationsWithDefaultsTests =
                     Term{
                       cases = CaseStatement{
                         typeName = testTypeNumberName,
-                        default = given(Term{
+                        default = given Term{
                             literal = Literal{
                               integer = IntegerValue{
-                                int32 = -1:int32}}}),
+                                int32 = -1:int32}}},
                         cases = [
                           CaseAlternative{
                             name = Name{"int"},
@@ -3787,9 +3788,9 @@ term unionEliminationsWithDefaultsTests =
                     Term{
                       cases = CaseStatement{
                         typeName = testTypeUnionMonomorphicName,
-                        default = given(Term{
+                        default = given Term{
                             literal = Literal{
-                              string = "fallback"}}),
+                              string = "fallback"}},
                         cases = [
                           CaseAlternative{
                             name = Name{"bool"},
@@ -5164,7 +5165,7 @@ term nestedWrappedTermsTests =
                       wrap = WrappedTerm{
                         typeName = testTypePolymorphicWrapperName,
                         body = Term{
-                          list = [Term{optional = given(Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}})}]}}}),
+                          list = [Term{optional = given Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}]}}}),
             expected = λ_. `type`
                   Type{
                     application = ApplicationType{
@@ -5196,7 +5197,7 @@ term nestedWrappedTermsTests =
                         body = Term{
                           list = [
                             Term{
-                              map = {
+                              map = map{
                                 Term{literal = Literal{string = "key"}} = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}}]}}}),
             expected = λ_. `type`
                   Type{
@@ -5235,12 +5236,12 @@ term multipleWrappingLevelsTests =
                     testContext
                     testGraph
                     Term{
-                      optional = given(Term{
+                      optional = given Term{
                           wrap = WrappedTerm{
                             typeName = testTypeStringAliasName,
                             body = Term{
                               literal = Literal{
-                                string = "wrapped"}}}})}),
+                                string = "wrapped"}}}}}),
             expected = λ_. `type`
                   Type{
                     optional = Type{
@@ -5951,7 +5952,7 @@ term multiParameterPolymorphicUnwrappersTests =
                                 parameter = Name{"st"},
                                 domain = none,
                                 body = Term{
-                                  optional = given(Term{
+                                  optional = given Term{
                                       application = Application{
                                         function = Term{
                                           project = Projection{
@@ -5962,7 +5963,7 @@ term multiParameterPolymorphicUnwrappersTests =
                                             function = Term{
                                               unwrap = testTypeSymmetricTripleName},
                                             argument = Term{
-                                              variable = Name{"st"}}}}}})}}}}}}}),
+                                              variable = Name{"st"}}}}}}}}}}}}}),
             expected = λ_. `type`
                   Type{
                     forall = ForallType{

@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## String representations of hydra.core.error.packaging types
 module hydra.core.print.error.packaging
 
@@ -9,181 +10,165 @@ import hydra.core.packaging
 import hydra.core.print.util
 
 ## Print a conflicting module name error as a string
-term conflictingModuleNameError =
-  λe. concat
-      [
-        "module names conflict when mapped to target language path: ",
-        ModuleName[] (ConflictingModuleNameError[first] e),
-        " vs ",
-        ModuleName[] (ConflictingModuleNameError[second] e)]
+term conflictingModuleNameError = λe. concat
+    [
+      "module names conflict when mapped to target language path: ",
+      ModuleName/ (ConflictingModuleNameError/first e),
+      " vs ",
+      ModuleName/ (ConflictingModuleNameError/second e)]
 
 ## Print a conflicting variant name error as a string
-term conflictingVariantNameError =
-  λe. concat
-      [
-        "in module ",
-        ModuleName[] (ConflictingVariantNameError[moduleName] e),
-        ": variant ",
-        Name[] (ConflictingVariantNameError[variantName] e),
-        " of type ",
-        Name[] (ConflictingVariantNameError[typeName] e),
-        " produces constructor name ",
-        Name[] (ConflictingVariantNameError[conflictingName] e),
-        " which conflicts with another type definition"]
+term conflictingVariantNameError = λe. concat
+    [
+      "in module ",
+      ModuleName/ (ConflictingVariantNameError/moduleName e),
+      ": variant ",
+      Name/ (ConflictingVariantNameError/variantName e),
+      " of type ",
+      Name/ (ConflictingVariantNameError/typeName e),
+      " produces constructor name ",
+      Name/ (ConflictingVariantNameError/conflictingName e),
+      " which conflicts with another type definition"]
 
 ## Print a definition-not-in-module-namespace error as a string
-term definitionNotInModuleNameError =
-  λe. concat
-      [
-        "definition ",
-        Name[] (DefinitionNotInModuleNameError[name] e),
-        " is not in module name ",
-        ModuleName[] (DefinitionNotInModuleNameError[moduleName] e)]
+term definitionNotInModuleNameError = λe. concat
+    [
+      "definition ",
+      Name/ (DefinitionNotInModuleNameError/name e),
+      " is not in module name ",
+      ModuleName/ (DefinitionNotInModuleNameError/moduleName e)]
 
 ## Print a definitions-out-of-order error as a string
-term definitionsOutOfOrderError =
-  λe. concat
-      [
-        "in module ",
-        ModuleName[] (DefinitionsOutOfOrderError[moduleName] e),
-        ": definitions out of order: ",
-        Name[] (DefinitionsOutOfOrderError[precedingName] e),
-        " precedes ",
-        Name[] (DefinitionsOutOfOrderError[followingName] e)]
+term definitionsOutOfOrderError = λe. concat
+    [
+      "in module ",
+      ModuleName/ (DefinitionsOutOfOrderError/moduleName e),
+      ": definitions out of order: ",
+      Name/ (DefinitionsOutOfOrderError/precedingName e),
+      " precedes ",
+      Name/ (DefinitionsOutOfOrderError/followingName e)]
 
 ## Print a duplicate definition name error as a string
-term duplicateDefinitionNameError =
-  λe. concat
-      [
-        "in module ",
-        ModuleName[] (DuplicateDefinitionNameError[moduleName] e),
-        ": duplicate definition name ",
-        Name[] (DuplicateDefinitionNameError[name] e)]
+term duplicateDefinitionNameError = λe. concat
+    [
+      "in module ",
+      ModuleName/ (DuplicateDefinitionNameError/moduleName e),
+      ": duplicate definition name ",
+      Name/ (DuplicateDefinitionNameError/name e)]
 
 ## Print a duplicate module name error as a string
-term duplicateModuleNameError =
-  λe. concat ["duplicate module name ", ModuleName[] (DuplicateModuleNameError[moduleName] e)]
+term duplicateModuleNameError = λe. concat
+    ["duplicate module name ", ModuleName/ (DuplicateModuleNameError/moduleName e)]
 
 ## Print an invalid definition name error as a string
-term invalidDefinitionNameError =
-  λe. concat
-      [
-        "in module ",
-        ModuleName[] (InvalidDefinitionNameError[moduleName] e),
-        ": definition ",
-        Name[] (InvalidDefinitionNameError[name] e),
-        " does not match expected ",
-        caseConvention (InvalidDefinitionNameError[expectedConvention] e)]
+term invalidDefinitionNameError = λe. concat
+    [
+      "in module ",
+      ModuleName/ (InvalidDefinitionNameError/moduleName e),
+      ": definition ",
+      Name/ (InvalidDefinitionNameError/name e),
+      " does not match expected ",
+      caseConvention (InvalidDefinitionNameError/expectedConvention e)]
 
 ## Print an invalid module error as a string
-term invalidModuleError =
-  λe. concat2
-      "invalid module: "
-      (case InvalidModuleError e {
-        conflictingVariantName = conflictingVariantNameError,
-        definitionNotInModuleName = definitionNotInModuleNameError,
-        definitionsOutOfOrder = definitionsOutOfOrderError,
-        duplicateDefinitionName = duplicateDefinitionNameError,
-        invalidDefinitionName = invalidDefinitionNameError,
-        invalidModuleNameConvention = invalidModuleNameConventionError,
-        missingDocumentation = missingDocumentationError,
-        parameterNameMismatch = parameterNameMismatchError,
-        unnamedPrimitiveParameter = unnamedPrimitiveParameterError})
+term invalidModuleError = λe. concat2
+    "invalid module: "
+    (case InvalidModuleError e {
+      conflictingVariantName = conflictingVariantNameError,
+      definitionNotInModuleName = definitionNotInModuleNameError,
+      definitionsOutOfOrder = definitionsOutOfOrderError,
+      duplicateDefinitionName = duplicateDefinitionNameError,
+      invalidDefinitionName = invalidDefinitionNameError,
+      invalidModuleNameConvention = invalidModuleNameConventionError,
+      missingDocumentation = missingDocumentationError,
+      parameterNameMismatch = parameterNameMismatchError,
+      unnamedPrimitiveParameter = unnamedPrimitiveParameterError})
 
 ## Print an invalid module name convention error as a string
-term invalidModuleNameConventionError =
-  λe. concat
-      [
-        "module name ",
-        ModuleName[] (InvalidModuleNameConventionError[moduleName] e),
-        " does not match the dotted-camelCase naming convention"]
+term invalidModuleNameConventionError = λe. concat
+    [
+      "module name ",
+      ModuleName/ (InvalidModuleNameConventionError/moduleName e),
+      " does not match the dotted-camelCase naming convention"]
 
 ## Print an invalid package error as a string
-term invalidPackageError =
-  λe. concat2
-      "invalid package: "
-      (case InvalidPackageError e {
-        conflictingModuleName = conflictingModuleNameError,
-        duplicateModuleName = duplicateModuleNameError,
-        invalidModule = invalidModuleError,
-        invalidPackageName = invalidPackageNameError,
-        moduleInMultiplePackages = moduleInMultiplePackagesError,
-        nestedModuleName = nestedModuleNameError,
-        undeclaredDependency = undeclaredDependencyError})
+term invalidPackageError = λe. concat2
+    "invalid package: "
+    (case InvalidPackageError e {
+      conflictingModuleName = conflictingModuleNameError,
+      duplicateModuleName = duplicateModuleNameError,
+      invalidModule = invalidModuleError,
+      invalidPackageName = invalidPackageNameError,
+      moduleInMultiplePackages = moduleInMultiplePackagesError,
+      nestedModuleName = nestedModuleNameError,
+      undeclaredDependency = undeclaredDependencyError})
 
 ## Print an invalid package name error as a string
-term invalidPackageNameError =
-  λe. concat
-      [
-        "package name ",
-        PackageName[] (InvalidPackageNameError[packageName] e),
-        " does not match the hyphen-separated lowercase naming convention"]
+term invalidPackageNameError = λe. concat
+    [
+      "package name ",
+      PackageName/ (InvalidPackageNameError/packageName e),
+      " does not match the hyphen-separated lowercase naming convention"]
 
 ## Print a missing documentation error as a string
-term missingDocumentationError =
-  λe. concat
-      [
-        "in module ",
-        ModuleName[] (MissingDocumentationError[moduleName] e),
-        ": definition ",
-        Name[] (MissingDocumentationError[name] e),
-        " lacks a description annotation"]
+term missingDocumentationError = λe. concat
+    [
+      "in module ",
+      ModuleName/ (MissingDocumentationError/moduleName e),
+      ": definition ",
+      Name/ (MissingDocumentationError/name e),
+      " lacks a description annotation"]
 
 ## Print a module-in-multiple-packages error as a string
-term moduleInMultiplePackagesError =
-  λe. concat
-      [
-        "module name ",
-        ModuleName[] (ModuleInMultiplePackagesError[moduleName] e),
-        " is declared by more than one package: ",
-        PackageName[] (ModuleInMultiplePackagesError[firstPackage] e),
-        " vs ",
-        PackageName[] (ModuleInMultiplePackagesError[secondPackage] e)]
+term moduleInMultiplePackagesError = λe. concat
+    [
+      "module name ",
+      ModuleName/ (ModuleInMultiplePackagesError/moduleName e),
+      " is declared by more than one package: ",
+      PackageName/ (ModuleInMultiplePackagesError/firstPackage e),
+      " vs ",
+      PackageName/ (ModuleInMultiplePackagesError/secondPackage e)]
 
 ## Print a nested module name error as a string
-term nestedModuleNameError =
-  λe. concat
-      [
-        "module name ",
-        ModuleName[] (NestedModuleNameError[outer] e),
-        " is a strict dotted-prefix of module name ",
-        ModuleName[] (NestedModuleNameError[inner] e)]
+term nestedModuleNameError = λe. concat
+    [
+      "module name ",
+      ModuleName/ (NestedModuleNameError/outer e),
+      " is a strict dotted-prefix of module name ",
+      ModuleName/ (NestedModuleNameError/inner e)]
 
 ## Print a parameter name mismatch error as a string
-term parameterNameMismatchError =
-  λe. concat
-      [
-        "in module ",
-        ModuleName[] (ParameterNameMismatchError[moduleName] e),
-        ": the signature of ",
-        Name[] (ParameterNameMismatchError[name] e),
-        " names parameter ",
-        printInt32 (ParameterNameMismatchError[position] e),
-        " ",
-        Name[] (ParameterNameMismatchError[signatureName] e),
-        ", but its lambda binds ",
-        Name[] (ParameterNameMismatchError[binderName] e)]
+term parameterNameMismatchError = λe. concat
+    [
+      "in module ",
+      ModuleName/ (ParameterNameMismatchError/moduleName e),
+      ": the signature of ",
+      Name/ (ParameterNameMismatchError/name e),
+      " names parameter ",
+      printInt32 (ParameterNameMismatchError/position e),
+      " ",
+      Name/ (ParameterNameMismatchError/signatureName e),
+      ", but its lambda binds ",
+      Name/ (ParameterNameMismatchError/binderName e)]
 
 ## Print an undeclared dependency error as a string
-term undeclaredDependencyError =
-  λe. concat
-      [
-        "module ",
-        ModuleName[] (UndeclaredDependencyError[moduleName] e),
-        " references ",
-        Name[] (UndeclaredDependencyError[referencedName] e),
-        ", whose owning module ",
-        ModuleName[] (UndeclaredDependencyError[owningModuleName] e),
-        " is not among its declared dependencies; add it to moduleDependencies"]
+term undeclaredDependencyError = λe. concat
+    [
+      "module ",
+      ModuleName/ (UndeclaredDependencyError/moduleName e),
+      " references ",
+      Name/ (UndeclaredDependencyError/referencedName e),
+      ", whose owning module ",
+      ModuleName/ (UndeclaredDependencyError/owningModuleName e),
+      " is not among its declared dependencies; add it to moduleDependencies"]
 
 ## Print an unnamed primitive parameter error as a string
-term unnamedPrimitiveParameterError =
-  λe. concat
-      [
-        "in module ",
-        ModuleName[] (UnnamedPrimitiveParameterError[moduleName] e),
-        ": parameter ",
-        printInt32 (UnnamedPrimitiveParameterError[position] e),
-        " of primitive ",
-        Name[] (UnnamedPrimitiveParameterError[name] e),
-        " has no name; primitive signatures must name every parameter"]
+term unnamedPrimitiveParameterError = λe. concat
+    [
+      "in module ",
+      ModuleName/ (UnnamedPrimitiveParameterError/moduleName e),
+      ": parameter ",
+      printInt32 (UnnamedPrimitiveParameterError/position e),
+      " of primitive ",
+      Name/ (UnnamedPrimitiveParameterError/name e),
+      " has no name; primitive signatures must name every parameter"]

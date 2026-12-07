@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## A utility which instantiates a nonrecursive type with default values
 module hydra.core.templates
 
@@ -12,93 +13,115 @@ import hydra.core.lib.strings
 import hydra.core.model
 
 ## Decode a list of type-encoding bindings into a map of named types
-term graphToSchema =
-  λcx, graph, els.
-    let toPair := λel.
-        let name := Binding[name] el
-        in eithers.bind (model.type graph (Binding[term] el)) (λt. right((name, t)))
-    in eithers.bind (eithers.mapList toPair els) (λpairs. right(maps.fromList pairs))
+term graphToSchema = λcx, graph, els.
+  let toPair := λel.
+      let name := Binding/name el
+      in eithers.bind
+        (model.type graph (Binding/term el))
+        (λt. right (name, t))
+  in eithers.bind (eithers.mapList toPair els) (λpairs. right (maps.fromList pairs))
 
 ## Given a graph schema and a nonrecursive type, instantiate it with default values. If the minimal flag is set, the smallest possible term is produced; otherwise, exactly one subterm is produced for constructors which do not otherwise require one, e.g. in lists and optionals. The name parameter provides the element name for nominal type construction.
-term instantiateTemplate =
-  λcx, minimal, schema, tname, t.
-    let inst := λtn. instantiateTemplate cx minimal schema tn in
-    let noPoly := left(Error{
-        extraction = ExtractionError{
-          unexpectedShape = UnexpectedShapeError{
-            expected = "non-polymorphic type",
-            actual = "polymorphic or function type"}}}) in
-    let forFloat := λft. case FloatType ft {
-          float32 _ = FloatValue{float32 = 0.0:float32},
-          float64 _ = FloatValue{float64 = 0.0:float64}} in
-    let forInteger := λit. case IntegerType it {
-          bigint _ = IntegerValue{bigint = 0:bigint},
-          int8 _ = IntegerValue{int8 = 0:int8},
-          int16 _ = IntegerValue{int16 = 0:int16},
-          int32 _ = IntegerValue{int32 = 0:int32},
-          int64 _ = IntegerValue{int64 = 0:int64},
-          uint8 _ = IntegerValue{uint8 = 0:uint8},
-          uint16 _ = IntegerValue{uint16 = 0:uint16},
-          uint32 _ = IntegerValue{uint32 = 0:uint32},
-          uint64 _ = IntegerValue{uint64 = 0:uint64}} in
-    let forLiteral := λlt. case LiteralType lt {
-          binary _ = Literal{string = ""},
-          boolean _ = Literal{boolean = false},
-          decimal _ = Literal{decimal = 0},
-          integer it = Literal{integer = forInteger it},
-          float ft = Literal{float = forFloat ft},
-          string _ = Literal{string = ""}} in
-    case Type t {
-      annotated at = inst tname (AnnotatedType[body] at),
-      application _ = noPoly,
-      function _ = noPoly,
-      forall _ = noPoly,
-      list et = ifElse
-          minimal
-          right(Term{list = []})
-          (eithers.bind (inst tname et) (λe. right(Term{list = [e]}))),
-      literal lt = right(Term{literal = forLiteral lt}),
-      map mt = let kt := MapType[keys] mt in
-        let vt := MapType[values] mt in
-        ifElse
-          minimal
-          right(Term{map = maps.empty})
-          (eithers.bind
-            (inst tname kt)
-            (λke. eithers.bind
-                (inst tname vt)
-                (λve. right(Term{map = maps.singleton ke ve})))),
-      optional ot = ifElse
-          minimal
-          right(Term{optional = none})
-          (eithers.bind
-            (inst tname ot)
-            (λe. right(Term{optional = given(e)}))),
-      record rt = let toField := λft. eithers.bind
-              (inst tname (FieldType[type] ft))
-              (λe. right(Field{
-                  name = FieldType[name] ft,
-                  term = e}))
-        in eithers.bind
-          (eithers.mapList toField rt)
-          (λdfields. right(Term{
-              record = Record{
-                typeName = tname,
-                fields = dfields}})),
-      set et = ifElse
-          minimal
-          right(Term{set = sets.empty})
-          (eithers.bind (inst tname et) (λe. right(Term{set = sets.fromList [e]}))),
-      variable vname = match
-          (maps.lookup vname schema)
-          left(Error{
-            resolution = ResolutionError{
-              unexpectedShape = UnexpectedShapeError{
-                expected = "bound type variable",
-                actual = concat2
-                    "unbound variable "
-                    (Name[] vname)}}})
-          (inst vname),
-      wrap wt = eithers.bind
-          (inst tname wt)
-          (λe. right(Term{wrap = WrappedTerm{typeName = tname, body = e}}))}
+term instantiateTemplate = λcx, minimal, schema, tname, t.
+  let inst := λtn. instantiateTemplate cx minimal schema tn in
+  let noPoly := left Error{
+      extraction = ExtractionError{
+        unexpectedShape = UnexpectedShapeError{
+          expected = "non-polymorphic type",
+          actual = "polymorphic or function type"}}} in
+  let forFloat := λft. case FloatType ft {
+        float32 _ = FloatValue{
+          float32 = 0.0:float32},
+        float64 _ = FloatValue{
+          float64 = 0.0:float64}} in
+  let forInteger := λit. case IntegerType it {
+        bigint _ = IntegerValue{
+          bigint = 0:bigint},
+        int8 _ = IntegerValue{
+          int8 = 0:int8},
+        int16 _ = IntegerValue{
+          int16 = 0:int16},
+        int32 _ = IntegerValue{
+          int32 = 0:int32},
+        int64 _ = IntegerValue{
+          int64 = 0:int64},
+        uint8 _ = IntegerValue{
+          uint8 = 0:uint8},
+        uint16 _ = IntegerValue{
+          uint16 = 0:uint16},
+        uint32 _ = IntegerValue{
+          uint32 = 0:uint32},
+        uint64 _ = IntegerValue{
+          uint64 = 0:uint64}} in
+  let forLiteral := λlt. case LiteralType lt {
+        binary _ = Literal{string = ""},
+        boolean _ = Literal{
+          boolean = false},
+        decimal _ = Literal{decimal = 0},
+        integer it = Literal{
+          integer = forInteger it},
+        float ft = Literal{
+          float = forFloat ft},
+        string _ = Literal{string = ""}} in
+  case Type t {
+    annotated at = inst tname (AnnotatedType/body at),
+    application _ = noPoly,
+    function _ = noPoly,
+    forall _ = noPoly,
+    list et = ifElse
+        minimal
+        (right Term{list = []})
+        (eithers.bind
+          (inst tname et)
+          (λe. right Term{list = [e]})),
+    literal lt = right Term{literal = forLiteral lt},
+    map mt = let kt := MapType/keys mt in
+      let vt := MapType/values mt in
+      ifElse
+        minimal
+        (right Term{map = maps.empty})
+        (eithers.bind
+          (inst tname kt)
+          (λke. eithers.bind
+              (inst tname vt)
+              (λve. right Term{
+                  map = maps.singleton ke ve}))),
+    optional ot = ifElse
+        minimal
+        (right Term{optional = none})
+        (eithers.bind
+          (inst tname ot)
+          (λe. right Term{optional = given e})),
+    record rt = let toField := λft. eithers.bind
+            (inst tname (FieldType/type ft))
+            (λe. right Field{
+                name = FieldType/name ft,
+                term = e})
+      in eithers.bind
+        (eithers.mapList toField rt)
+        (λdfields. right Term{
+            record = Record{
+              typeName = tname,
+              fields = dfields}}),
+    set et = ifElse
+        minimal
+        (right Term{set = sets.empty})
+        (eithers.bind
+          (inst tname et)
+          (λe. right Term{set = sets.fromList [e]})),
+    variable vname = match
+        (maps.lookup vname schema)
+        (left Error{
+          resolution = ResolutionError{
+            unexpectedShape = UnexpectedShapeError{
+              expected = "bound type variable",
+              actual = concat2
+                  "unbound variable "
+                  (Name/ vname)}}})
+        (inst vname),
+    wrap wt = eithers.bind
+        (inst tname wt)
+        (λe. right Term{
+            wrap = WrappedTerm{
+              typeName = tname,
+              body = e}})}

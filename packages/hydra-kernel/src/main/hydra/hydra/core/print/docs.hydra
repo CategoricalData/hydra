@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## String representations of hydra.core.docs types
 module hydra.core.print.docs
 
@@ -9,8 +10,7 @@ import hydra.core.packaging
 import hydra.core.parse.docs
 
 ## Render a DefinitionReference as its fully-qualified name
-term definitionReference =
-  λref. case DefinitionReference ref {primitive n = Name[] n, term n = Name[] n, type n = Name[] n}
+term definitionReference = λref. case DefinitionReference ref {primitive n = Name/ n, term n = Name/ n, type n = Name/ n}
 
 ## Render a single DocSegment back to its source string form
 term docSegment = λseg. docSegmentWith entityReference seg
@@ -25,15 +25,14 @@ term docSegments = λsegs. strings.concat (`map` docSegment segs)
 term docSegmentsWith = λrender, segs. strings.concat (`map` (docSegmentWith render) segs)
 
 ## Render a {@type hydra.core.packaging.EntityReference} as its doc-escape tag string (without the surrounding braces)
-term entityReference =
-  λref. case EntityReference ref {
-      definition d = strings.concat2
-          (case DefinitionReference d {primitive _ = "primitive", term _ = "term", type _ = "type"})
-          (strings.concat2 " " (definitionReference d)),
-      module m = strings.concat2 "module " (ModuleName[] m),
-      package p = strings.concat2 "package " (PackageName[] p),
-      termExpr s = strings.concat2 "term-expr " s,
-      typeExpr s = strings.concat2 "type-expr " s}
+term entityReference = λref. case EntityReference ref {
+    definition d = strings.concat2
+        (case DefinitionReference d {primitive _ = "primitive", term _ = "term", type _ = "type"})
+        (strings.concat2 " " (definitionReference d)),
+    module m = strings.concat2 "module " (ModuleName/ m),
+    package p = strings.concat2 "package " (PackageName/ p),
+    termExpr s = strings.concat2 "term-expr " s,
+    typeExpr s = strings.concat2 "type-expr " s}
 
 ## Parse a documentation string and re-render it, converting doc-escape tags through their canonical form
 term renderDocString = λs. renderDocStringWith entityReference s

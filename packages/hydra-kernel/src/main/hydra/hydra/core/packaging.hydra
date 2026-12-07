@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## A model for Hydra module names, modules, and packages
 module hydra.core.packaging
 
@@ -47,19 +48,19 @@ type DependencyScope = union{
 type EntityMetadata = record{
 
   ## An optional, concise one-line human-readable summary of the entity.
-  description: optional<string>,
+  description: optional string,
 
   ## Zero or more long-form prose paragraphs: cross-cutting semantic conventions, caveats, and references that would otherwise be repeated across the entity's constituents.
-  comments: list<string>,
+  comments: list string,
 
   ## Typed cross-references to related entities, for navigation and documentation.
-  seeAlso: list<EntityReference>,
+  seeAlso: list EntityReference,
 
   ## Optional version-lifecycle milestones for the entity.
-  lifecycle: optional<LifecycleInfo>,
+  lifecycle: optional LifecycleInfo,
 
   ## Named normative provisions (requirements and recommendations) concerning this entity. Empty when the entity states none.
-  provisions: list<Provision>}
+  provisions: list Provision}
 
 ## A typed reference to a Hydra entity: a package, a module, a definition (by name), or an inline type or term expression in Hydra textual syntax.
 type EntityReference = union{
@@ -83,10 +84,10 @@ type EntityReference = union{
 type LifecycleInfo = record{
 
   ## The version in which the entity was introduced, if known.
-  availableSince: optional<Version>,
+  availableSince: optional Version,
 
   ## The version in which the entity was deprecated, if applicable.
-  deprecatedSince: optional<Version>}
+  deprecatedSince: optional Version}
 
 ## A logical collection of elements sharing a common module name, having dependencies on zero or more other modules
 type Module = record{
@@ -95,13 +96,13 @@ type Module = record{
   name: ModuleName,
 
   ## Optional documentation and lifecycle metadata for the module
-  metadata: optional<EntityMetadata>,
+  metadata: optional EntityMetadata,
 
   ## Any modules which this module directly depends on
-  dependencies: list<ModuleDependency>,
+  dependencies: list ModuleDependency,
 
   ## The definitions in this module
-  definitions: list<Definition>}
+  definitions: list Definition}
 
 ## A dependency on another module, identified by its name and (optionally) the package which provides it. When the package is omitted, the resolver searches all packages in scope; a duplicate module name across packages is a resolution error which can be disambiguated by naming the intended package explicitly.
 type ModuleDependency = record{
@@ -110,10 +111,10 @@ type ModuleDependency = record{
   module: ModuleName,
 
   ## The package providing the depended-on module, if disambiguation is required
-  package: optional<PackageName>}
+  package: optional PackageName}
 
 ## The unique name of a module; a prefix for the names of elements defined in the module.
-type ModuleName = wrap(string)
+type ModuleName = wrap string
 
 ## A package, which is a named collection of modules with metadata and dependencies
 type Package = record{
@@ -122,13 +123,13 @@ type Package = record{
   name: PackageName,
 
   ## Optional documentation and lifecycle metadata for the package
-  metadata: optional<EntityMetadata>,
+  metadata: optional EntityMetadata,
 
   ## The packages which this package depends on
-  dependencies: list<PackageDependency>,
+  dependencies: list PackageDependency,
 
   ## The modules in this package
-  modules: list<Module>}
+  modules: list Module}
 
 ## A dependency on another package, identified by name and constrained by an optional version specifier
 type PackageDependency = record{
@@ -140,10 +141,10 @@ type PackageDependency = record{
   version: VersionSpecifier,
 
   ## The scope in which the dependency is required, if specified. Normally absent for Hydra inter-package dependencies; specified for third-party dependencies whose build scope (compile/runtime/test/tool) is significant.
-  scope: optional<DependencyScope>}
+  scope: optional DependencyScope}
 
 ## The unique name of a package, e.g. "hydra-kernel" or "hydra-python". For dependencies on third-party artifacts in ecosystems with a group/namespace component (notably Maven), the group and artifact are carried in a single name separated by a colon, e.g. "org.eclipse.rdf4j:rdf4j-rio-ntriples"; the consuming host splits on the colon to recover the group when emitting build configuration. Hydra package names contain no colon.
-type PackageName = wrap(string)
+type PackageName = wrap string
 
 ## A primitive definition: the universal, host-independent declarative metadata for a primitive, including name, signature, documentation and lifecycle metadata, totality and purity flags, and an optional default implementation expressed as a Hydra term.
 type PrimitiveDefinition = record{
@@ -152,7 +153,7 @@ type PrimitiveDefinition = record{
   name: Name,
 
   ## Optional documentation and lifecycle metadata for the primitive.
-  metadata: optional<EntityMetadata>,
+  metadata: optional EntityMetadata,
 
   ## The signature of the primitive. Always explicit, never inferred.
   signature: TermSignature,
@@ -164,7 +165,7 @@ type PrimitiveDefinition = record{
   isTotal: boolean,
 
   ## An optional cross-compilable reference implementation of the primitive, expressed as a Hydra term. Used by interpreters lacking a native implementation and as a proof-friendly reference. Distinct from the per-host Primitive.implementation.
-  defaultImplementation: optional<Term>}
+  defaultImplementation: optional Term}
 
 ## A named normative statement concerning an entity: a single falsifiable condition a conforming implementation is measured against. Tests reference provisions by name.
 type Provision = record{
@@ -194,10 +195,10 @@ type TermDefinition = record{
   name: Name,
 
   ## Optional documentation and lifecycle metadata for the term definition
-  metadata: optional<EntityMetadata>,
+  metadata: optional EntityMetadata,
 
   ## The optional signature of the term. When absent, the signature has yet to be inferred.
-  signature: optional<TermSignature>,
+  signature: optional TermSignature,
 
   ## The term being defined
   body: Term}
@@ -209,22 +210,22 @@ type TypeDefinition = record{
   name: Name,
 
   ## Optional documentation and lifecycle metadata for the type definition
-  metadata: optional<EntityMetadata>,
+  metadata: optional EntityMetadata,
 
   ## The type scheme being defined
   body: TypeScheme}
 
 ## A version string, e.g. "0.15" or "1.0.0".
-type Version = wrap(string)
+type Version = wrap string
 
 ## A version range with an optional inclusive lower bound and an optional exclusive upper bound.
 type VersionRange = record{
 
   ## The inclusive lower bound, if any (the minimum acceptable version).
-  lowerInclusive: optional<Version>,
+  lowerInclusive: optional Version,
 
   ## The exclusive upper bound, if any (versions strictly below this are acceptable).
-  upperExclusive: optional<Version>}
+  upperExclusive: optional Version}
 
 ## A specifier constraining acceptable versions of a dependency. Build systems render each variant into their own syntax (e.g. a range becomes ">=3.7,<4.0" for PyPI or "[3.7,4.0)" for Maven). Further variants such as `caret` may be added without breaking consumers of the existing forms.
 type VersionSpecifier = union{

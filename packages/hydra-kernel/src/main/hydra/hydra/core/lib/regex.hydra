@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Primitives in the hydra.core.lib.regex module.
 ##
 ## @comment Pattern syntax and semantics are Hydra-defined and translingual: they are specified once, in Hydra's regular-expression specification, and the same pattern means the same thing on every host.
@@ -20,7 +21,7 @@ import hydra.core.typing
 ##
 ## @param pat: the regex pattern to search for
 ## @param s: the string to search within
-primitive find (pat: string, s: string) : optional<string>
+primitive find : (pat: string) → (s: string) → optional string
 
 ## Find all non-overlapping regex matches within a string.
 ##
@@ -33,7 +34,7 @@ primitive find (pat: string, s: string) : optional<string>
 ##
 ## @param pat: the regex pattern to search for
 ## @param s: the string to search within
-primitive findAll (pat: string, s: string) : list<string>
+primitive findAll : (pat: string) → (s: string) → list string
 
 ## Test whether a regex matches an entire string.
 ##
@@ -48,7 +49,7 @@ primitive findAll (pat: string, s: string) : list<string>
 ##
 ## @param pat: the regex pattern to test
 ## @param s: the string to test against
-primitive matches (pat: string, s: string) : boolean
+primitive matches : (pat: string) → (s: string) → boolean
 
 ## Replace the first regex match in a string with a replacement string.
 ##
@@ -63,7 +64,7 @@ primitive matches (pat: string, s: string) : boolean
 ## @param pat: the regex pattern to match
 ## @param repl: the replacement string
 ## @param s: the string to operate on
-primitive replace (pat: string, repl: string, s: string) : string
+primitive replace : (pat: string) → (repl: string) → (s: string) → string
 
 ## Replace all non-overlapping regex matches in a string with a replacement string.
 ##
@@ -78,7 +79,7 @@ primitive replace (pat: string, repl: string, s: string) : string
 ## @param pat: the regex pattern to match
 ## @param repl: the replacement string
 ## @param s: the string to operate on
-primitive replaceAll (pat: string, repl: string, s: string) : string
+primitive replaceAll : (pat: string) → (repl: string) → (s: string) → string
 
 ## Split a string by occurrences of a regex pattern.
 ##
@@ -92,4 +93,4 @@ primitive replaceAll (pat: string, repl: string, s: string) : string
 ##
 ## @param pat: the regex pattern to split on
 ## @param s: the string to split
-primitive split (pat: string, s: string) : list<string>
+primitive split : (pat: string) → (s: string) → list string

@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Type definitions for the test suite
 module hydra.core.test.testTypes
 

@@ -1,3 +1,5 @@
+># hydra-syntax: 2
+#^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
 >## Primitives in the hydra.core.lib.files module.
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
@@ -62,36 +64,37 @@
 #  ^ source.hydra comment.block.documentation.hydra
 #   ^^^^^^ source.hydra comment.block.documentation.hydra keyword.other.documentation.directive.hydra
 #         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->impure primitive appendFile (path: FilePath, contents: binary) : effect<either<FileError, unit>>
+>impure primitive appendFile : (path: FilePath) → (contents: binary) → effect (either FileError unit)
 #^^^^^^ source.hydra storage.modifier.impure.hydra
 #      ^ source.hydra
 #       ^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #                ^ source.hydra
 #                 ^^^^^^^^^^ source.hydra entity.name.function.hydra
-#                           ^^ source.hydra
-#                             ^^^^ source.hydra variable.other.member.hydra
-#                                 ^ source.hydra punctuation.separator.type.hydra
-#                                  ^ source.hydra
-#                                   ^^^^^^^^ source.hydra entity.name.type.hydra
-#                                           ^ source.hydra
-#                                            ^ source.hydra
-#                                             ^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                     ^ source.hydra punctuation.separator.type.hydra
-#                                                      ^ source.hydra
-#                                                       ^^^^^^ source.hydra support.type.hydra
-#                                                             ^^ source.hydra
-#                                                               ^ source.hydra punctuation.separator.type.hydra
-#                                                                ^ source.hydra
-#                                                                 ^^^^^^ source.hydra support.type.hydra
-#                                                                       ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                                                                        ^^^^^^ source.hydra support.type.hydra
-#                                                                              ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                                                                               ^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                                                                        ^ source.hydra punctuation.separator.type.hydra
-#                                                                                         ^ source.hydra
-#                                                                                          ^^^^ source.hydra support.type.hydra
-#                                                                                              ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                                                                               ^ source.hydra punctuation.definition.typeargs.end.hydra
+#                           ^ source.hydra
+#                            ^ source.hydra punctuation.separator.type.hydra
+#                             ^^ source.hydra
+#                               ^^^^ source.hydra variable.other.member.hydra
+#                                   ^ source.hydra punctuation.separator.type.hydra
+#                                    ^ source.hydra
+#                                     ^^^^^^^^ source.hydra entity.name.type.hydra
+#                                             ^^ source.hydra
+#                                               ^ source.hydra keyword.control.arrow.hydra
+#                                                ^^ source.hydra
+#                                                  ^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                          ^ source.hydra punctuation.separator.type.hydra
+#                                                           ^ source.hydra
+#                                                            ^^^^^^ source.hydra support.type.hydra
+#                                                                  ^^ source.hydra
+#                                                                    ^ source.hydra keyword.control.arrow.hydra
+#                                                                     ^ source.hydra
+#                                                                      ^^^^^^ source.hydra support.type.hydra
+#                                                                            ^^ source.hydra
+#                                                                              ^^^^^^ source.hydra support.type.hydra
+#                                                                                    ^ source.hydra
+#                                                                                     ^^^^^^^^^ source.hydra entity.name.type.hydra
+#                                                                                              ^ source.hydra
+#                                                                                               ^^^^ source.hydra support.type.hydra
+#                                                                                                   ^^ source.hydra
 >
 >## Copy a file, or a directory tree, to a destination path.
 #^^ source.hydra comment.block.documentation.hydra
@@ -141,42 +144,44 @@
 #  ^ source.hydra comment.block.documentation.hydra
 #   ^^^^^^ source.hydra comment.block.documentation.hydra keyword.other.documentation.directive.hydra
 #         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->impure primitive copy (recursive: boolean, source: FilePath, destination: FilePath) : effect<either<FileError, unit>>
+>impure primitive copy : (recursive: boolean) → (source: FilePath) → (destination: FilePath) → effect (either FileError unit)
 #^^^^^^ source.hydra storage.modifier.impure.hydra
 #      ^ source.hydra
 #       ^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #                ^ source.hydra
 #                 ^^^^ source.hydra entity.name.function.hydra
-#                     ^^ source.hydra
-#                       ^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                ^ source.hydra punctuation.separator.type.hydra
-#                                 ^ source.hydra
-#                                  ^^^^^^^ source.hydra support.type.hydra
-#                                         ^ source.hydra
-#                                          ^ source.hydra
-#                                           ^^^^^^ source.hydra variable.other.member.hydra
-#                                                 ^ source.hydra punctuation.separator.type.hydra
-#                                                  ^ source.hydra
-#                                                   ^^^^^^^^ source.hydra entity.name.type.hydra
-#                                                           ^ source.hydra
-#                                                            ^ source.hydra
-#                                                             ^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                                        ^ source.hydra punctuation.separator.type.hydra
-#                                                                         ^ source.hydra
-#                                                                          ^^^^^^^^ source.hydra entity.name.type.hydra
-#                                                                                  ^^ source.hydra
-#                                                                                    ^ source.hydra punctuation.separator.type.hydra
-#                                                                                     ^ source.hydra
-#                                                                                      ^^^^^^ source.hydra support.type.hydra
-#                                                                                            ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                                                                                             ^^^^^^ source.hydra support.type.hydra
-#                                                                                                   ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                                                                                                    ^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                                                                                             ^ source.hydra punctuation.separator.type.hydra
-#                                                                                                              ^ source.hydra
-#                                                                                                               ^^^^ source.hydra support.type.hydra
-#                                                                                                                   ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                                                                                                    ^ source.hydra punctuation.definition.typeargs.end.hydra
+#                     ^ source.hydra
+#                      ^ source.hydra punctuation.separator.type.hydra
+#                       ^^ source.hydra
+#                         ^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                  ^ source.hydra punctuation.separator.type.hydra
+#                                   ^ source.hydra
+#                                    ^^^^^^^ source.hydra support.type.hydra
+#                                           ^^ source.hydra
+#                                             ^ source.hydra keyword.control.arrow.hydra
+#                                              ^^ source.hydra
+#                                                ^^^^^^ source.hydra variable.other.member.hydra
+#                                                      ^ source.hydra punctuation.separator.type.hydra
+#                                                       ^ source.hydra
+#                                                        ^^^^^^^^ source.hydra entity.name.type.hydra
+#                                                                ^^ source.hydra
+#                                                                  ^ source.hydra keyword.control.arrow.hydra
+#                                                                   ^^ source.hydra
+#                                                                     ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                                                ^ source.hydra punctuation.separator.type.hydra
+#                                                                                 ^ source.hydra
+#                                                                                  ^^^^^^^^ source.hydra entity.name.type.hydra
+#                                                                                          ^^ source.hydra
+#                                                                                            ^ source.hydra keyword.control.arrow.hydra
+#                                                                                             ^ source.hydra
+#                                                                                              ^^^^^^ source.hydra support.type.hydra
+#                                                                                                    ^^ source.hydra
+#                                                                                                      ^^^^^^ source.hydra support.type.hydra
+#                                                                                                            ^ source.hydra
+#                                                                                                             ^^^^^^^^^ source.hydra entity.name.type.hydra
+#                                                                                                                      ^ source.hydra
+#                                                                                                                       ^^^^ source.hydra support.type.hydra
+#                                                                                                                           ^^ source.hydra
 >
 >## Create a directory.
 #^^ source.hydra comment.block.documentation.hydra
@@ -211,36 +216,37 @@
 #  ^ source.hydra comment.block.documentation.hydra
 #   ^^^^^^ source.hydra comment.block.documentation.hydra keyword.other.documentation.directive.hydra
 #         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->impure primitive createDirectory (recursive: boolean, path: FilePath) : effect<either<FileError, unit>>
+>impure primitive createDirectory : (recursive: boolean) → (path: FilePath) → effect (either FileError unit)
 #^^^^^^ source.hydra storage.modifier.impure.hydra
 #      ^ source.hydra
 #       ^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #                ^ source.hydra
 #                 ^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
-#                                ^^ source.hydra
-#                                  ^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                           ^ source.hydra punctuation.separator.type.hydra
-#                                            ^ source.hydra
-#                                             ^^^^^^^ source.hydra support.type.hydra
-#                                                    ^ source.hydra
-#                                                     ^ source.hydra
-#                                                      ^^^^ source.hydra variable.other.member.hydra
-#                                                          ^ source.hydra punctuation.separator.type.hydra
-#                                                           ^ source.hydra
-#                                                            ^^^^^^^^ source.hydra entity.name.type.hydra
-#                                                                    ^^ source.hydra
-#                                                                      ^ source.hydra punctuation.separator.type.hydra
-#                                                                       ^ source.hydra
-#                                                                        ^^^^^^ source.hydra support.type.hydra
-#                                                                              ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                                                                               ^^^^^^ source.hydra support.type.hydra
-#                                                                                     ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                                                                                      ^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                                                                               ^ source.hydra punctuation.separator.type.hydra
-#                                                                                                ^ source.hydra
-#                                                                                                 ^^^^ source.hydra support.type.hydra
-#                                                                                                     ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                                                                                      ^ source.hydra punctuation.definition.typeargs.end.hydra
+#                                ^ source.hydra
+#                                 ^ source.hydra punctuation.separator.type.hydra
+#                                  ^^ source.hydra
+#                                    ^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                             ^ source.hydra punctuation.separator.type.hydra
+#                                              ^ source.hydra
+#                                               ^^^^^^^ source.hydra support.type.hydra
+#                                                      ^^ source.hydra
+#                                                        ^ source.hydra keyword.control.arrow.hydra
+#                                                         ^^ source.hydra
+#                                                           ^^^^ source.hydra variable.other.member.hydra
+#                                                               ^ source.hydra punctuation.separator.type.hydra
+#                                                                ^ source.hydra
+#                                                                 ^^^^^^^^ source.hydra entity.name.type.hydra
+#                                                                         ^^ source.hydra
+#                                                                           ^ source.hydra keyword.control.arrow.hydra
+#                                                                            ^ source.hydra
+#                                                                             ^^^^^^ source.hydra support.type.hydra
+#                                                                                   ^^ source.hydra
+#                                                                                     ^^^^^^ source.hydra support.type.hydra
+#                                                                                           ^ source.hydra
+#                                                                                            ^^^^^^^^^ source.hydra entity.name.type.hydra
+#                                                                                                     ^ source.hydra
+#                                                                                                      ^^^^ source.hydra support.type.hydra
+#                                                                                                          ^^ source.hydra
 >
 >## Create a symbolic link.
 #^^ source.hydra comment.block.documentation.hydra
@@ -287,36 +293,37 @@
 #  ^ source.hydra comment.block.documentation.hydra
 #   ^^^^^^ source.hydra comment.block.documentation.hydra keyword.other.documentation.directive.hydra
 #         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->impure primitive createSymlink (target: FilePath, link: FilePath) : effect<either<FileError, unit>>
+>impure primitive createSymlink : (target: FilePath) → (link: FilePath) → effect (either FileError unit)
 #^^^^^^ source.hydra storage.modifier.impure.hydra
 #      ^ source.hydra
 #       ^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #                ^ source.hydra
 #                 ^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
-#                              ^^ source.hydra
-#                                ^^^^^^ source.hydra variable.other.member.hydra
-#                                      ^ source.hydra punctuation.separator.type.hydra
-#                                       ^ source.hydra
-#                                        ^^^^^^^^ source.hydra entity.name.type.hydra
-#                                                ^ source.hydra
-#                                                 ^ source.hydra
-#                                                  ^^^^ source.hydra variable.other.member.hydra
-#                                                      ^ source.hydra punctuation.separator.type.hydra
-#                                                       ^ source.hydra
-#                                                        ^^^^^^^^ source.hydra entity.name.type.hydra
-#                                                                ^^ source.hydra
-#                                                                  ^ source.hydra punctuation.separator.type.hydra
-#                                                                   ^ source.hydra
-#                                                                    ^^^^^^ source.hydra support.type.hydra
-#                                                                          ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                                                                           ^^^^^^ source.hydra support.type.hydra
-#                                                                                 ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                                                                                  ^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                                                                           ^ source.hydra punctuation.separator.type.hydra
-#                                                                                            ^ source.hydra
-#                                                                                             ^^^^ source.hydra support.type.hydra
-#                                                                                                 ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                                                                                  ^ source.hydra punctuation.definition.typeargs.end.hydra
+#                              ^ source.hydra
+#                               ^ source.hydra punctuation.separator.type.hydra
+#                                ^^ source.hydra
+#                                  ^^^^^^ source.hydra variable.other.member.hydra
+#                                        ^ source.hydra punctuation.separator.type.hydra
+#                                         ^ source.hydra
+#                                          ^^^^^^^^ source.hydra entity.name.type.hydra
+#                                                  ^^ source.hydra
+#                                                    ^ source.hydra keyword.control.arrow.hydra
+#                                                     ^^ source.hydra
+#                                                       ^^^^ source.hydra variable.other.member.hydra
+#                                                           ^ source.hydra punctuation.separator.type.hydra
+#                                                            ^ source.hydra
+#                                                             ^^^^^^^^ source.hydra entity.name.type.hydra
+#                                                                     ^^ source.hydra
+#                                                                       ^ source.hydra keyword.control.arrow.hydra
+#                                                                        ^ source.hydra
+#                                                                         ^^^^^^ source.hydra support.type.hydra
+#                                                                               ^^ source.hydra
+#                                                                                 ^^^^^^ source.hydra support.type.hydra
+#                                                                                       ^ source.hydra
+#                                                                                        ^^^^^^^^^ source.hydra entity.name.type.hydra
+#                                                                                                 ^ source.hydra
+#                                                                                                  ^^^^ source.hydra support.type.hydra
+#                                                                                                      ^^ source.hydra
 >
 >## Test whether a path exists.
 #^^ source.hydra comment.block.documentation.hydra
@@ -348,30 +355,30 @@
 #  ^ source.hydra comment.block.documentation.hydra
 #   ^^^^^^ source.hydra comment.block.documentation.hydra keyword.other.documentation.directive.hydra
 #         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->impure primitive exists (path: FilePath) : effect<either<FileError, boolean>>
+>impure primitive exists : (path: FilePath) → effect (either FileError boolean)
 #^^^^^^ source.hydra storage.modifier.impure.hydra
 #      ^ source.hydra
 #       ^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #                ^ source.hydra
 #                 ^^^^^^ source.hydra entity.name.function.hydra
-#                       ^^ source.hydra
-#                         ^^^^ source.hydra variable.other.member.hydra
-#                             ^ source.hydra punctuation.separator.type.hydra
-#                              ^ source.hydra
-#                               ^^^^^^^^ source.hydra entity.name.type.hydra
-#                                       ^^ source.hydra
-#                                         ^ source.hydra punctuation.separator.type.hydra
-#                                          ^ source.hydra
-#                                           ^^^^^^ source.hydra support.type.hydra
-#                                                 ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                                                  ^^^^^^ source.hydra support.type.hydra
-#                                                        ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                                                         ^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                                                  ^ source.hydra punctuation.separator.type.hydra
-#                                                                   ^ source.hydra
-#                                                                    ^^^^^^^ source.hydra support.type.hydra
-#                                                                           ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                                                            ^ source.hydra punctuation.definition.typeargs.end.hydra
+#                       ^ source.hydra
+#                        ^ source.hydra punctuation.separator.type.hydra
+#                         ^^ source.hydra
+#                           ^^^^ source.hydra variable.other.member.hydra
+#                               ^ source.hydra punctuation.separator.type.hydra
+#                                ^ source.hydra
+#                                 ^^^^^^^^ source.hydra entity.name.type.hydra
+#                                         ^^ source.hydra
+#                                           ^ source.hydra keyword.control.arrow.hydra
+#                                            ^ source.hydra
+#                                             ^^^^^^ source.hydra support.type.hydra
+#                                                   ^^ source.hydra
+#                                                     ^^^^^^ source.hydra support.type.hydra
+#                                                           ^ source.hydra
+#                                                            ^^^^^^^^^ source.hydra entity.name.type.hydra
+#                                                                     ^ source.hydra
+#                                                                      ^^^^^^^ source.hydra support.type.hydra
+#                                                                             ^^ source.hydra
 >
 >## List the immediate entries of a directory.
 #^^ source.hydra comment.block.documentation.hydra
@@ -398,33 +405,32 @@
 #  ^ source.hydra comment.block.documentation.hydra
 #   ^^^^^^ source.hydra comment.block.documentation.hydra keyword.other.documentation.directive.hydra
 #         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->impure primitive listDirectory (path: FilePath) : effect<either<FileError, list<FilePath>>>
+>impure primitive listDirectory : (path: FilePath) → effect (either FileError (list FilePath))
 #^^^^^^ source.hydra storage.modifier.impure.hydra
 #      ^ source.hydra
 #       ^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #                ^ source.hydra
 #                 ^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
-#                              ^^ source.hydra
-#                                ^^^^ source.hydra variable.other.member.hydra
-#                                    ^ source.hydra punctuation.separator.type.hydra
-#                                     ^ source.hydra
-#                                      ^^^^^^^^ source.hydra entity.name.type.hydra
-#                                              ^^ source.hydra
-#                                                ^ source.hydra punctuation.separator.type.hydra
-#                                                 ^ source.hydra
-#                                                  ^^^^^^ source.hydra support.type.hydra
-#                                                        ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                                                         ^^^^^^ source.hydra support.type.hydra
-#                                                               ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                                                                ^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                                                         ^ source.hydra punctuation.separator.type.hydra
-#                                                                          ^ source.hydra
-#                                                                           ^^^^ source.hydra support.type.hydra
-#                                                                               ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                                                                                ^^^^^^^^ source.hydra entity.name.type.hydra
-#                                                                                        ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                                                                         ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                                                                          ^ source.hydra punctuation.definition.typeargs.end.hydra
+#                              ^ source.hydra
+#                               ^ source.hydra punctuation.separator.type.hydra
+#                                ^^ source.hydra
+#                                  ^^^^ source.hydra variable.other.member.hydra
+#                                      ^ source.hydra punctuation.separator.type.hydra
+#                                       ^ source.hydra
+#                                        ^^^^^^^^ source.hydra entity.name.type.hydra
+#                                                ^^ source.hydra
+#                                                  ^ source.hydra keyword.control.arrow.hydra
+#                                                   ^ source.hydra
+#                                                    ^^^^^^ source.hydra support.type.hydra
+#                                                          ^^ source.hydra
+#                                                            ^^^^^^ source.hydra support.type.hydra
+#                                                                  ^ source.hydra
+#                                                                   ^^^^^^^^^ source.hydra entity.name.type.hydra
+#                                                                            ^^ source.hydra
+#                                                                              ^^^^ source.hydra support.type.hydra
+#                                                                                  ^ source.hydra
+#                                                                                   ^^^^^^^^ source.hydra entity.name.type.hydra
+#                                                                                           ^^^ source.hydra
 >
 >## Read the complete contents of a file as raw bytes.
 #^^ source.hydra comment.block.documentation.hydra
@@ -451,30 +457,30 @@
 #  ^ source.hydra comment.block.documentation.hydra
 #   ^^^^^^ source.hydra comment.block.documentation.hydra keyword.other.documentation.directive.hydra
 #         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->impure primitive readFile (path: FilePath) : effect<either<FileError, binary>>
+>impure primitive readFile : (path: FilePath) → effect (either FileError binary)
 #^^^^^^ source.hydra storage.modifier.impure.hydra
 #      ^ source.hydra
 #       ^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #                ^ source.hydra
 #                 ^^^^^^^^ source.hydra entity.name.function.hydra
-#                         ^^ source.hydra
-#                           ^^^^ source.hydra variable.other.member.hydra
-#                               ^ source.hydra punctuation.separator.type.hydra
-#                                ^ source.hydra
-#                                 ^^^^^^^^ source.hydra entity.name.type.hydra
-#                                         ^^ source.hydra
-#                                           ^ source.hydra punctuation.separator.type.hydra
-#                                            ^ source.hydra
-#                                             ^^^^^^ source.hydra support.type.hydra
-#                                                   ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                                                    ^^^^^^ source.hydra support.type.hydra
-#                                                          ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                                                           ^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                                                    ^ source.hydra punctuation.separator.type.hydra
-#                                                                     ^ source.hydra
-#                                                                      ^^^^^^ source.hydra support.type.hydra
-#                                                                            ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                                                             ^ source.hydra punctuation.definition.typeargs.end.hydra
+#                         ^ source.hydra
+#                          ^ source.hydra punctuation.separator.type.hydra
+#                           ^^ source.hydra
+#                             ^^^^ source.hydra variable.other.member.hydra
+#                                 ^ source.hydra punctuation.separator.type.hydra
+#                                  ^ source.hydra
+#                                   ^^^^^^^^ source.hydra entity.name.type.hydra
+#                                           ^^ source.hydra
+#                                             ^ source.hydra keyword.control.arrow.hydra
+#                                              ^ source.hydra
+#                                               ^^^^^^ source.hydra support.type.hydra
+#                                                     ^^ source.hydra
+#                                                       ^^^^^^ source.hydra support.type.hydra
+#                                                             ^ source.hydra
+#                                                              ^^^^^^^^^ source.hydra entity.name.type.hydra
+#                                                                       ^ source.hydra
+#                                                                        ^^^^^^ source.hydra support.type.hydra
+#                                                                              ^^ source.hydra
 >
 >## Read the target of a symbolic link.
 #^^ source.hydra comment.block.documentation.hydra
@@ -506,30 +512,30 @@
 #  ^ source.hydra comment.block.documentation.hydra
 #   ^^^^^^ source.hydra comment.block.documentation.hydra keyword.other.documentation.directive.hydra
 #         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->impure primitive readSymlink (path: FilePath) : effect<either<FileError, FilePath>>
+>impure primitive readSymlink : (path: FilePath) → effect (either FileError FilePath)
 #^^^^^^ source.hydra storage.modifier.impure.hydra
 #      ^ source.hydra
 #       ^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #                ^ source.hydra
 #                 ^^^^^^^^^^^ source.hydra entity.name.function.hydra
-#                            ^^ source.hydra
-#                              ^^^^ source.hydra variable.other.member.hydra
-#                                  ^ source.hydra punctuation.separator.type.hydra
-#                                   ^ source.hydra
-#                                    ^^^^^^^^ source.hydra entity.name.type.hydra
-#                                            ^^ source.hydra
-#                                              ^ source.hydra punctuation.separator.type.hydra
-#                                               ^ source.hydra
-#                                                ^^^^^^ source.hydra support.type.hydra
-#                                                      ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                                                       ^^^^^^ source.hydra support.type.hydra
-#                                                             ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                                                              ^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                                                       ^ source.hydra punctuation.separator.type.hydra
-#                                                                        ^ source.hydra
-#                                                                         ^^^^^^^^ source.hydra entity.name.type.hydra
-#                                                                                 ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                                                                  ^ source.hydra punctuation.definition.typeargs.end.hydra
+#                            ^ source.hydra
+#                             ^ source.hydra punctuation.separator.type.hydra
+#                              ^^ source.hydra
+#                                ^^^^ source.hydra variable.other.member.hydra
+#                                    ^ source.hydra punctuation.separator.type.hydra
+#                                     ^ source.hydra
+#                                      ^^^^^^^^ source.hydra entity.name.type.hydra
+#                                              ^^ source.hydra
+#                                                ^ source.hydra keyword.control.arrow.hydra
+#                                                 ^ source.hydra
+#                                                  ^^^^^^ source.hydra support.type.hydra
+#                                                        ^^ source.hydra
+#                                                          ^^^^^^ source.hydra support.type.hydra
+#                                                                ^ source.hydra
+#                                                                 ^^^^^^^^^ source.hydra entity.name.type.hydra
+#                                                                          ^ source.hydra
+#                                                                           ^^^^^^^^ source.hydra entity.name.type.hydra
+#                                                                                   ^^ source.hydra
 >
 >## Remove a directory.
 #^^ source.hydra comment.block.documentation.hydra
@@ -574,36 +580,37 @@
 #  ^ source.hydra comment.block.documentation.hydra
 #   ^^^^^^ source.hydra comment.block.documentation.hydra keyword.other.documentation.directive.hydra
 #         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->impure primitive removeDirectory (recursive: boolean, path: FilePath) : effect<either<FileError, unit>>
+>impure primitive removeDirectory : (recursive: boolean) → (path: FilePath) → effect (either FileError unit)
 #^^^^^^ source.hydra storage.modifier.impure.hydra
 #      ^ source.hydra
 #       ^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #                ^ source.hydra
 #                 ^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
-#                                ^^ source.hydra
-#                                  ^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                           ^ source.hydra punctuation.separator.type.hydra
-#                                            ^ source.hydra
-#                                             ^^^^^^^ source.hydra support.type.hydra
-#                                                    ^ source.hydra
-#                                                     ^ source.hydra
-#                                                      ^^^^ source.hydra variable.other.member.hydra
-#                                                          ^ source.hydra punctuation.separator.type.hydra
-#                                                           ^ source.hydra
-#                                                            ^^^^^^^^ source.hydra entity.name.type.hydra
-#                                                                    ^^ source.hydra
-#                                                                      ^ source.hydra punctuation.separator.type.hydra
-#                                                                       ^ source.hydra
-#                                                                        ^^^^^^ source.hydra support.type.hydra
-#                                                                              ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                                                                               ^^^^^^ source.hydra support.type.hydra
-#                                                                                     ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                                                                                      ^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                                                                               ^ source.hydra punctuation.separator.type.hydra
-#                                                                                                ^ source.hydra
-#                                                                                                 ^^^^ source.hydra support.type.hydra
-#                                                                                                     ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                                                                                      ^ source.hydra punctuation.definition.typeargs.end.hydra
+#                                ^ source.hydra
+#                                 ^ source.hydra punctuation.separator.type.hydra
+#                                  ^^ source.hydra
+#                                    ^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                             ^ source.hydra punctuation.separator.type.hydra
+#                                              ^ source.hydra
+#                                               ^^^^^^^ source.hydra support.type.hydra
+#                                                      ^^ source.hydra
+#                                                        ^ source.hydra keyword.control.arrow.hydra
+#                                                         ^^ source.hydra
+#                                                           ^^^^ source.hydra variable.other.member.hydra
+#                                                               ^ source.hydra punctuation.separator.type.hydra
+#                                                                ^ source.hydra
+#                                                                 ^^^^^^^^ source.hydra entity.name.type.hydra
+#                                                                         ^^ source.hydra
+#                                                                           ^ source.hydra keyword.control.arrow.hydra
+#                                                                            ^ source.hydra
+#                                                                             ^^^^^^ source.hydra support.type.hydra
+#                                                                                   ^^ source.hydra
+#                                                                                     ^^^^^^ source.hydra support.type.hydra
+#                                                                                           ^ source.hydra
+#                                                                                            ^^^^^^^^^ source.hydra entity.name.type.hydra
+#                                                                                                     ^ source.hydra
+#                                                                                                      ^^^^ source.hydra support.type.hydra
+#                                                                                                          ^^ source.hydra
 >
 >## Remove a file.
 #^^ source.hydra comment.block.documentation.hydra
@@ -630,30 +637,30 @@
 #  ^ source.hydra comment.block.documentation.hydra
 #   ^^^^^^ source.hydra comment.block.documentation.hydra keyword.other.documentation.directive.hydra
 #         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->impure primitive removeFile (path: FilePath) : effect<either<FileError, unit>>
+>impure primitive removeFile : (path: FilePath) → effect (either FileError unit)
 #^^^^^^ source.hydra storage.modifier.impure.hydra
 #      ^ source.hydra
 #       ^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #                ^ source.hydra
 #                 ^^^^^^^^^^ source.hydra entity.name.function.hydra
-#                           ^^ source.hydra
-#                             ^^^^ source.hydra variable.other.member.hydra
-#                                 ^ source.hydra punctuation.separator.type.hydra
-#                                  ^ source.hydra
-#                                   ^^^^^^^^ source.hydra entity.name.type.hydra
-#                                           ^^ source.hydra
-#                                             ^ source.hydra punctuation.separator.type.hydra
-#                                              ^ source.hydra
-#                                               ^^^^^^ source.hydra support.type.hydra
-#                                                     ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                                                      ^^^^^^ source.hydra support.type.hydra
-#                                                            ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                                                             ^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                                                      ^ source.hydra punctuation.separator.type.hydra
-#                                                                       ^ source.hydra
-#                                                                        ^^^^ source.hydra support.type.hydra
-#                                                                            ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                                                             ^ source.hydra punctuation.definition.typeargs.end.hydra
+#                           ^ source.hydra
+#                            ^ source.hydra punctuation.separator.type.hydra
+#                             ^^ source.hydra
+#                               ^^^^ source.hydra variable.other.member.hydra
+#                                   ^ source.hydra punctuation.separator.type.hydra
+#                                    ^ source.hydra
+#                                     ^^^^^^^^ source.hydra entity.name.type.hydra
+#                                             ^^ source.hydra
+#                                               ^ source.hydra keyword.control.arrow.hydra
+#                                                ^ source.hydra
+#                                                 ^^^^^^ source.hydra support.type.hydra
+#                                                       ^^ source.hydra
+#                                                         ^^^^^^ source.hydra support.type.hydra
+#                                                               ^ source.hydra
+#                                                                ^^^^^^^^^ source.hydra entity.name.type.hydra
+#                                                                         ^ source.hydra
+#                                                                          ^^^^ source.hydra support.type.hydra
+#                                                                              ^^ source.hydra
 >
 >## Rename or move a file or directory.
 #^^ source.hydra comment.block.documentation.hydra
@@ -685,36 +692,37 @@
 #  ^ source.hydra comment.block.documentation.hydra
 #   ^^^^^^ source.hydra comment.block.documentation.hydra keyword.other.documentation.directive.hydra
 #         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->impure primitive rename (source: FilePath, destination: FilePath) : effect<either<FileError, unit>>
+>impure primitive rename : (source: FilePath) → (destination: FilePath) → effect (either FileError unit)
 #^^^^^^ source.hydra storage.modifier.impure.hydra
 #      ^ source.hydra
 #       ^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #                ^ source.hydra
 #                 ^^^^^^ source.hydra entity.name.function.hydra
-#                       ^^ source.hydra
-#                         ^^^^^^ source.hydra variable.other.member.hydra
-#                               ^ source.hydra punctuation.separator.type.hydra
-#                                ^ source.hydra
-#                                 ^^^^^^^^ source.hydra entity.name.type.hydra
-#                                         ^ source.hydra
-#                                          ^ source.hydra
-#                                           ^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                      ^ source.hydra punctuation.separator.type.hydra
-#                                                       ^ source.hydra
-#                                                        ^^^^^^^^ source.hydra entity.name.type.hydra
-#                                                                ^^ source.hydra
-#                                                                  ^ source.hydra punctuation.separator.type.hydra
-#                                                                   ^ source.hydra
-#                                                                    ^^^^^^ source.hydra support.type.hydra
-#                                                                          ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                                                                           ^^^^^^ source.hydra support.type.hydra
-#                                                                                 ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                                                                                  ^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                                                                           ^ source.hydra punctuation.separator.type.hydra
-#                                                                                            ^ source.hydra
-#                                                                                             ^^^^ source.hydra support.type.hydra
-#                                                                                                 ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                                                                                  ^ source.hydra punctuation.definition.typeargs.end.hydra
+#                       ^ source.hydra
+#                        ^ source.hydra punctuation.separator.type.hydra
+#                         ^^ source.hydra
+#                           ^^^^^^ source.hydra variable.other.member.hydra
+#                                 ^ source.hydra punctuation.separator.type.hydra
+#                                  ^ source.hydra
+#                                   ^^^^^^^^ source.hydra entity.name.type.hydra
+#                                           ^^ source.hydra
+#                                             ^ source.hydra keyword.control.arrow.hydra
+#                                              ^^ source.hydra
+#                                                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                           ^ source.hydra punctuation.separator.type.hydra
+#                                                            ^ source.hydra
+#                                                             ^^^^^^^^ source.hydra entity.name.type.hydra
+#                                                                     ^^ source.hydra
+#                                                                       ^ source.hydra keyword.control.arrow.hydra
+#                                                                        ^ source.hydra
+#                                                                         ^^^^^^ source.hydra support.type.hydra
+#                                                                               ^^ source.hydra
+#                                                                                 ^^^^^^ source.hydra support.type.hydra
+#                                                                                       ^ source.hydra
+#                                                                                        ^^^^^^^^^ source.hydra entity.name.type.hydra
+#                                                                                                 ^ source.hydra
+#                                                                                                  ^^^^ source.hydra support.type.hydra
+#                                                                                                      ^^ source.hydra
 >
 >## Retrieve metadata about a file or directory.
 #^^ source.hydra comment.block.documentation.hydra
@@ -756,36 +764,37 @@
 #  ^ source.hydra comment.block.documentation.hydra
 #   ^^^^^^ source.hydra comment.block.documentation.hydra keyword.other.documentation.directive.hydra
 #         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->impure primitive status (followLinks: boolean, path: FilePath) : effect<either<FileError, FileStatus>>
+>impure primitive status : (followLinks: boolean) → (path: FilePath) → effect (either FileError FileStatus)
 #^^^^^^ source.hydra storage.modifier.impure.hydra
 #      ^ source.hydra
 #       ^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #                ^ source.hydra
 #                 ^^^^^^ source.hydra entity.name.function.hydra
-#                       ^^ source.hydra
-#                         ^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                    ^ source.hydra punctuation.separator.type.hydra
-#                                     ^ source.hydra
-#                                      ^^^^^^^ source.hydra support.type.hydra
-#                                             ^ source.hydra
-#                                              ^ source.hydra
-#                                               ^^^^ source.hydra variable.other.member.hydra
-#                                                   ^ source.hydra punctuation.separator.type.hydra
-#                                                    ^ source.hydra
-#                                                     ^^^^^^^^ source.hydra entity.name.type.hydra
-#                                                             ^^ source.hydra
-#                                                               ^ source.hydra punctuation.separator.type.hydra
-#                                                                ^ source.hydra
-#                                                                 ^^^^^^ source.hydra support.type.hydra
-#                                                                       ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                                                                        ^^^^^^ source.hydra support.type.hydra
-#                                                                              ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                                                                               ^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                                                                        ^ source.hydra punctuation.separator.type.hydra
-#                                                                                         ^ source.hydra
-#                                                                                          ^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                                                                                    ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                                                                                     ^ source.hydra punctuation.definition.typeargs.end.hydra
+#                       ^ source.hydra
+#                        ^ source.hydra punctuation.separator.type.hydra
+#                         ^^ source.hydra
+#                           ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                      ^ source.hydra punctuation.separator.type.hydra
+#                                       ^ source.hydra
+#                                        ^^^^^^^ source.hydra support.type.hydra
+#                                               ^^ source.hydra
+#                                                 ^ source.hydra keyword.control.arrow.hydra
+#                                                  ^^ source.hydra
+#                                                    ^^^^ source.hydra variable.other.member.hydra
+#                                                        ^ source.hydra punctuation.separator.type.hydra
+#                                                         ^ source.hydra
+#                                                          ^^^^^^^^ source.hydra entity.name.type.hydra
+#                                                                  ^^ source.hydra
+#                                                                    ^ source.hydra keyword.control.arrow.hydra
+#                                                                     ^ source.hydra
+#                                                                      ^^^^^^ source.hydra support.type.hydra
+#                                                                            ^^ source.hydra
+#                                                                              ^^^^^^ source.hydra support.type.hydra
+#                                                                                    ^ source.hydra
+#                                                                                     ^^^^^^^^^ source.hydra entity.name.type.hydra
+#                                                                                              ^ source.hydra
+#                                                                                               ^^^^^^^^^^ source.hydra entity.name.type.hydra
+#                                                                                                         ^^ source.hydra
 >
 >## Write raw bytes as the complete contents of a file.
 #^^ source.hydra comment.block.documentation.hydra
@@ -817,33 +826,34 @@
 #  ^ source.hydra comment.block.documentation.hydra
 #   ^^^^^^ source.hydra comment.block.documentation.hydra keyword.other.documentation.directive.hydra
 #         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->impure primitive writeFile (path: FilePath, contents: binary) : effect<either<FileError, unit>>
+>impure primitive writeFile : (path: FilePath) → (contents: binary) → effect (either FileError unit)
 #^^^^^^ source.hydra storage.modifier.impure.hydra
 #      ^ source.hydra
 #       ^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #                ^ source.hydra
 #                 ^^^^^^^^^ source.hydra entity.name.function.hydra
-#                          ^^ source.hydra
-#                            ^^^^ source.hydra variable.other.member.hydra
-#                                ^ source.hydra punctuation.separator.type.hydra
-#                                 ^ source.hydra
-#                                  ^^^^^^^^ source.hydra entity.name.type.hydra
-#                                          ^ source.hydra
-#                                           ^ source.hydra
-#                                            ^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                    ^ source.hydra punctuation.separator.type.hydra
-#                                                     ^ source.hydra
-#                                                      ^^^^^^ source.hydra support.type.hydra
-#                                                            ^^ source.hydra
-#                                                              ^ source.hydra punctuation.separator.type.hydra
-#                                                               ^ source.hydra
-#                                                                ^^^^^^ source.hydra support.type.hydra
-#                                                                      ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                                                                       ^^^^^^ source.hydra support.type.hydra
-#                                                                             ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                                                                              ^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                                                                       ^ source.hydra punctuation.separator.type.hydra
-#                                                                                        ^ source.hydra
-#                                                                                         ^^^^ source.hydra support.type.hydra
-#                                                                                             ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                                                                              ^ source.hydra punctuation.definition.typeargs.end.hydra
+#                          ^ source.hydra
+#                           ^ source.hydra punctuation.separator.type.hydra
+#                            ^^ source.hydra
+#                              ^^^^ source.hydra variable.other.member.hydra
+#                                  ^ source.hydra punctuation.separator.type.hydra
+#                                   ^ source.hydra
+#                                    ^^^^^^^^ source.hydra entity.name.type.hydra
+#                                            ^^ source.hydra
+#                                              ^ source.hydra keyword.control.arrow.hydra
+#                                               ^^ source.hydra
+#                                                 ^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                         ^ source.hydra punctuation.separator.type.hydra
+#                                                          ^ source.hydra
+#                                                           ^^^^^^ source.hydra support.type.hydra
+#                                                                 ^^ source.hydra
+#                                                                   ^ source.hydra keyword.control.arrow.hydra
+#                                                                    ^ source.hydra
+#                                                                     ^^^^^^ source.hydra support.type.hydra
+#                                                                           ^^ source.hydra
+#                                                                             ^^^^^^ source.hydra support.type.hydra
+#                                                                                   ^ source.hydra
+#                                                                                    ^^^^^^^^^ source.hydra entity.name.type.hydra
+#                                                                                             ^ source.hydra
+#                                                                                              ^^^^ source.hydra support.type.hydra
+#                                                                                                  ^^ source.hydra

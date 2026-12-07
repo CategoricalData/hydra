@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Test cases for hydra.core.lib.text primitives
 module hydra.core.test.lib.text
 
@@ -43,9 +44,9 @@ term allTests =
                                     binary = "":binary}}}}),
                     expected = λ_. `term`
                           Term{
-                            either = right(Term{
+                            either = right Term{
                                 literal = Literal{
-                                  string = ""}})}}},
+                                  string = ""}}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.text.decodeUtf8.decodesValidUtf8"}]},
@@ -69,9 +70,9 @@ term allTests =
                                     binary = "aGVsbG8=":binary}}}}),
                     expected = λ_. `term`
                           Term{
-                            either = right(Term{
+                            either = right Term{
                                 literal = Literal{
-                                  string = "hello"}})}}},
+                                  string = "hello"}}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.text.decodeUtf8.decodesValidUtf8"}]},
@@ -95,9 +96,9 @@ term allTests =
                                     binary = "w6l2w6luZW1lbnQ=":binary}}}}),
                     expected = λ_. `term`
                           Term{
-                            either = right(Term{
+                            either = right Term{
                                 literal = Literal{
-                                  string = "événement"}})}}},
+                                  string = "événement"}}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.text.decodeUtf8.decodesValidUtf8"}]}]},

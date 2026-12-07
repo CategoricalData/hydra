@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Test cases for variable analysis and manipulation
 module hydra.core.test.variables
 
@@ -30,10 +31,10 @@ term allTests =
                         "{",
                         strings.join
                           ", "
-                          (lists.map (λn. Name[] n) (sets.toList (eagerFreeVariablesInTerm Term{literal = Literal{string = "foo"}}))),
+                          (lists.map (λn. Name/ n) (sets.toList (eagerFreeVariablesInTerm Term{literal = Literal{string = "foo"}}))),
                         "}"],
                 expected = λ_. strings.concat
-                      ["{", strings.join ", " (lists.map (λn. Name[] n) (sets.toList {})), "}"]}},
+                      ["{", strings.join ", " (lists.map (λn. Name/ n) (sets.toList set{})), "}"]}},
             description = none,
             tags = [],
             provisions = []},
@@ -47,13 +48,13 @@ term allTests =
                         strings.join
                           ", "
                           (lists.map
-                            (λn. Name[] n)
+                            (λn. Name/ n)
                             (sets.toList
                               (eagerFreeVariablesInTerm
                                 Term{lambda = Lambda{parameter = Name{"y"}, domain = none, body = Term{variable = Name{"dep"}}}}))),
                         "}"],
                 expected = λ_. strings.concat
-                      ["{", strings.join ", " (lists.map (λn. Name[] n) (sets.toList {})), "}"]}},
+                      ["{", strings.join ", " (lists.map (λn. Name/ n) (sets.toList set{})), "}"]}},
             description = none,
             tags = [],
             provisions = []},
@@ -67,7 +68,7 @@ term allTests =
                         strings.join
                           ", "
                           (lists.map
-                            (λn. Name[] n)
+                            (λn. Name/ n)
                             (sets.toList
                               (eagerFreeVariablesInTerm
                                 Term{
@@ -80,7 +81,7 @@ term allTests =
                                         body = Term{variable = Name{"dep"}}}}}}))),
                         "}"],
                 expected = λ_. strings.concat
-                      ["{", strings.join ", " (lists.map (λn. Name[] n) (sets.toList {Name{"bind"}})), "}"]}},
+                      ["{", strings.join ", " (lists.map (λn. Name/ n) (sets.toList set{Name{"bind"}})), "}"]}},
             description = none,
             tags = [],
             provisions = []},
@@ -94,7 +95,7 @@ term allTests =
                         strings.join
                           ", "
                           (lists.map
-                            (λn. Name[] n)
+                            (λn. Name/ n)
                             (sets.toList
                               (eagerFreeVariablesInTerm
                                 Term{
@@ -107,7 +108,7 @@ term allTests =
                                     argument = Term{list = []}}}))),
                         "}"],
                 expected = λ_. strings.concat
-                      ["{", strings.join ", " (lists.map (λn. Name[] n) (sets.toList {Name{"dep"}})), "}"]}},
+                      ["{", strings.join ", " (lists.map (λn. Name/ n) (sets.toList set{Name{"dep"}})), "}"]}},
             description = none,
             tags = [],
             provisions = []},
@@ -121,7 +122,7 @@ term allTests =
                         strings.join
                           ", "
                           (lists.map
-                            (λn. Name[] n)
+                            (λn. Name/ n)
                             (sets.toList
                               (eagerFreeVariablesInTerm
                                 Term{
@@ -142,7 +143,7 @@ term allTests =
                                     argument = Term{literal = Literal{string = "arg1"}}}}))),
                         "}"],
                 expected = λ_. strings.concat
-                      ["{", strings.join ", " (lists.map (λn. Name[] n) (sets.toList {Name{"dep"}})), "}"]}},
+                      ["{", strings.join ", " (lists.map (λn. Name/ n) (sets.toList set{Name{"dep"}})), "}"]}},
             description = none,
             tags = [],
             provisions = []},
@@ -156,7 +157,7 @@ term allTests =
                         strings.join
                           ", "
                           (lists.map
-                            (λn. Name[] n)
+                            (λn. Name/ n)
                             (sets.toList
                               (eagerFreeVariablesInTerm
                                 Term{
@@ -181,7 +182,7 @@ term allTests =
                                     argument = Term{literal = Literal{string = "arg1"}}}}))),
                         "}"],
                 expected = λ_. strings.concat
-                      ["{", strings.join ", " (lists.map (λn. Name[] n) (sets.toList {})), "}"]}},
+                      ["{", strings.join ", " (lists.map (λn. Name/ n) (sets.toList set{})), "}"]}},
             description = none,
             tags = [],
             provisions = []},
@@ -195,7 +196,7 @@ term allTests =
                         strings.join
                           ", "
                           (lists.map
-                            (λn. Name[] n)
+                            (λn. Name/ n)
                             (sets.toList
                               (eagerFreeVariablesInTerm
                                 Term{
@@ -213,7 +214,7 @@ term allTests =
                                     argument = Term{list = []}}}))),
                         "}"],
                 expected = λ_. strings.concat
-                      ["{", strings.join ", " (lists.map (λn. Name[] n) (sets.toList {})), "}"]}},
+                      ["{", strings.join ", " (lists.map (λn. Name/ n) (sets.toList set{})), "}"]}},
             description = none,
             tags = [],
             provisions = []},
@@ -227,7 +228,7 @@ term allTests =
                         strings.join
                           ", "
                           (lists.map
-                            (λn. Name[] n)
+                            (λn. Name/ n)
                             (sets.toList
                               (eagerFreeVariablesInTerm
                                 Term{
@@ -240,7 +241,7 @@ term allTests =
                                     argument = Term{variable = Name{"argDep"}}}}))),
                         "}"],
                 expected = λ_. strings.concat
-                      ["{", strings.join ", " (lists.map (λn. Name[] n) (sets.toList {Name{"argDep"}})), "}"]}},
+                      ["{", strings.join ", " (lists.map (λn. Name/ n) (sets.toList set{Name{"argDep"}})), "}"]}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -258,10 +259,10 @@ term allTests =
                         "{",
                         strings.join
                           ", "
-                          (lists.map (λn. Name[] n) (sets.toList (freeVariablesInTerm Term{literal = Literal{string = "foo"}}))),
+                          (lists.map (λn. Name/ n) (sets.toList (freeVariablesInTerm Term{literal = Literal{string = "foo"}}))),
                         "}"],
                 expected = λ_. strings.concat
-                      ["{", strings.join ", " (lists.map (λn. Name[] n) (sets.toList {})), "}"]}},
+                      ["{", strings.join ", " (lists.map (λn. Name/ n) (sets.toList set{})), "}"]}},
             description = none,
             tags = [],
             provisions = []},
@@ -270,12 +271,9 @@ term allTests =
             case = TestCase{
               universal = UniversalTestCase{
                 actual = λ_. strings.concat
-                      [
-                        "{",
-                        strings.join ", " (lists.map (λn. Name[] n) (sets.toList (freeVariablesInTerm Term{variable = Name{"x"}}))),
-                        "}"],
+                      ["{", strings.join ", " (lists.map (λn. Name/ n) (sets.toList (freeVariablesInTerm Term{variable = Name{"x"}}))), "}"],
                 expected = λ_. strings.concat
-                      ["{", strings.join ", " (lists.map (λn. Name[] n) (sets.toList {Name{"x"}})), "}"]}},
+                      ["{", strings.join ", " (lists.map (λn. Name/ n) (sets.toList set{Name{"x"}})), "}"]}},
             description = none,
             tags = [],
             provisions = []},
@@ -289,12 +287,12 @@ term allTests =
                         strings.join
                           ", "
                           (lists.map
-                            (λn. Name[] n)
+                            (λn. Name/ n)
                             (sets.toList
                               (freeVariablesInTerm Term{lambda = Lambda{parameter = Name{"y"}, domain = none, body = Term{variable = Name{"y"}}}}))),
                         "}"],
                 expected = λ_. strings.concat
-                      ["{", strings.join ", " (lists.map (λn. Name[] n) (sets.toList {})), "}"]}},
+                      ["{", strings.join ", " (lists.map (λn. Name/ n) (sets.toList set{})), "}"]}},
             description = none,
             tags = [],
             provisions = []},
@@ -308,12 +306,12 @@ term allTests =
                         strings.join
                           ", "
                           (lists.map
-                            (λn. Name[] n)
+                            (λn. Name/ n)
                             (sets.toList
                               (freeVariablesInTerm Term{lambda = Lambda{parameter = Name{"y"}, domain = none, body = Term{variable = Name{"x"}}}}))),
                         "}"],
                 expected = λ_. strings.concat
-                      ["{", strings.join ", " (lists.map (λn. Name[] n) (sets.toList {Name{"x"}})), "}"]}},
+                      ["{", strings.join ", " (lists.map (λn. Name/ n) (sets.toList set{Name{"x"}})), "}"]}},
             description = none,
             tags = [],
             provisions = []},
@@ -327,7 +325,7 @@ term allTests =
                         strings.join
                           ", "
                           (lists.map
-                            (λn. Name[] n)
+                            (λn. Name/ n)
                             (sets.toList
                               (freeVariablesInTerm
                                 Term{
@@ -343,7 +341,7 @@ term allTests =
                                         argument = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}}]}))),
                         "}"],
                 expected = λ_. strings.concat
-                      ["{", strings.join ", " (lists.map (λn. Name[] n) (sets.toList {Name{"x"}})), "}"]}},
+                      ["{", strings.join ", " (lists.map (λn. Name/ n) (sets.toList set{Name{"x"}})), "}"]}},
             description = none,
             tags = [],
             provisions = []},
@@ -357,7 +355,7 @@ term allTests =
                         strings.join
                           ", "
                           (lists.map
-                            (λn. Name[] n)
+                            (λn. Name/ n)
                             (sets.toList
                               (freeVariablesInTerm
                                 Term{
@@ -373,7 +371,7 @@ term allTests =
                                         argument = Term{variable = Name{"y"}}}}]}))),
                         "}"],
                 expected = λ_. strings.concat
-                      ["{", strings.join ", " (lists.map (λn. Name[] n) (sets.toList {Name{"x"}, Name{"y"}})), "}"]}},
+                      ["{", strings.join ", " (lists.map (λn. Name/ n) (sets.toList set{Name{"x"}, Name{"y"}})), "}"]}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -436,7 +434,10 @@ term allTests =
                               Binding{
                                 name = Name{"foo"},
                                 term = Term{literal = Literal{string = "foo"}},
-                                typeScheme = given(TypeScheme{variables = [], body = Type{literal = LiteralType{`string`}}, constraints = {=}})}],
+                                typeScheme = given TypeScheme{
+                                    variables = [],
+                                    body = Type{literal = LiteralType{`string`}},
+                                    constraints = map{}}}],
                             body = Term{
                               literal = Literal{
                                 integer = IntegerValue{
@@ -448,7 +449,10 @@ term allTests =
                             Binding{
                               name = Name{"foo"},
                               term = Term{literal = Literal{string = "foo"}},
-                              typeScheme = given(TypeScheme{variables = [], body = Type{literal = LiteralType{`string`}}, constraints = {=}})}],
+                              typeScheme = given TypeScheme{
+                                  variables = [],
+                                  body = Type{literal = LiteralType{`string`}},
+                                  constraints = map{}}}],
                           body = Term{
                             literal = Literal{
                               integer = IntegerValue{
@@ -468,7 +472,10 @@ term allTests =
                               Binding{
                                 name = Name{"foo"},
                                 term = Term{literal = Literal{string = "foo"}},
-                                typeScheme = given(TypeScheme{variables = [], body = Type{literal = LiteralType{`string`}}, constraints = {=}})}],
+                                typeScheme = given TypeScheme{
+                                    variables = [],
+                                    body = Type{literal = LiteralType{`string`}},
+                                    constraints = map{}}}],
                             body = Term{
                               literal = Literal{
                                 integer = IntegerValue{
@@ -480,7 +487,10 @@ term allTests =
                             Binding{
                               name = Name{"foo"},
                               term = Term{literal = Literal{string = "foo"}},
-                              typeScheme = given(TypeScheme{variables = [], body = Type{literal = LiteralType{`string`}}, constraints = {=}})}],
+                              typeScheme = given TypeScheme{
+                                  variables = [],
+                                  body = Type{literal = LiteralType{`string`}},
+                                  constraints = map{}}}],
                           body = Term{
                             literal = Literal{
                               integer = IntegerValue{
@@ -500,7 +510,7 @@ term allTests =
                               Binding{
                                 name = Name{"foo"},
                                 term = Term{variable = Name{"bar"}},
-                                typeScheme = given(TypeScheme{variables = [], body = Type{variable = Name{"a"}}, constraints = {=}})}],
+                                typeScheme = given TypeScheme{variables = [], body = Type{variable = Name{"a"}}, constraints = map{}}}],
                             body = Term{
                               literal = Literal{
                                 integer = IntegerValue{
@@ -512,7 +522,7 @@ term allTests =
                             Binding{
                               name = Name{"foo"},
                               term = Term{variable = Name{"bar"}},
-                              typeScheme = given(TypeScheme{variables = [], body = Type{variable = Name{"a"}}, constraints = {=}})}],
+                              typeScheme = given TypeScheme{variables = [], body = Type{variable = Name{"a"}}, constraints = map{}}}],
                           body = Term{
                             literal = Literal{
                               integer = IntegerValue{
@@ -532,18 +542,21 @@ term allTests =
                               Binding{
                                 name = Name{"foo"},
                                 term = Term{literal = Literal{string = "foo"}},
-                                typeScheme = given(TypeScheme{variables = [], body = Type{literal = LiteralType{`string`}}, constraints = {=}})}],
+                                typeScheme = given TypeScheme{
+                                    variables = [],
+                                    body = Type{literal = LiteralType{`string`}},
+                                    constraints = map{}}}],
                             body = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = given(Type{
+                                domain = given Type{
                                     function = FunctionType{
                                       domain = Type{
                                         variable = Name{"a"}},
                                       codomain = Type{
                                         literal = LiteralType{
                                           integer = IntegerType{
-                                            `int32`}}}}}),
+                                            `int32`}}}}},
                                 body = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
@@ -555,18 +568,21 @@ term allTests =
                             Binding{
                               name = Name{"foo"},
                               term = Term{literal = Literal{string = "foo"}},
-                              typeScheme = given(TypeScheme{variables = [], body = Type{literal = LiteralType{`string`}}, constraints = {=}})}],
+                              typeScheme = given TypeScheme{
+                                  variables = [],
+                                  body = Type{literal = LiteralType{`string`}},
+                                  constraints = map{}}}],
                           body = Term{
                             lambda = Lambda{
                               parameter = Name{"x"},
-                              domain = given(Type{
+                              domain = given Type{
                                   function = FunctionType{
                                     domain = Type{
                                       variable = Name{"a"}},
                                     codomain = Type{
                                       literal = LiteralType{
                                         integer = IntegerType{
-                                          `int32`}}}}}),
+                                          `int32`}}}}},
                               body = Term{
                                 literal = Literal{
                                   integer = IntegerValue{
@@ -586,18 +602,18 @@ term allTests =
                               Binding{
                                 name = Name{"foo"},
                                 term = Term{variable = Name{"bar"}},
-                                typeScheme = given(TypeScheme{variables = [], body = Type{variable = Name{"a"}}, constraints = {=}})}],
+                                typeScheme = given TypeScheme{variables = [], body = Type{variable = Name{"a"}}, constraints = map{}}}],
                             body = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = given(Type{
+                                domain = given Type{
                                     function = FunctionType{
                                       domain = Type{
                                         variable = Name{"a"}},
                                       codomain = Type{
                                         literal = LiteralType{
                                           integer = IntegerType{
-                                            `int32`}}}}}),
+                                            `int32`}}}}},
                                 body = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
@@ -609,18 +625,18 @@ term allTests =
                             Binding{
                               name = Name{"foo"},
                               term = Term{variable = Name{"bar"}},
-                              typeScheme = given(TypeScheme{variables = [], body = Type{variable = Name{"a"}}, constraints = {=}})}],
+                              typeScheme = given TypeScheme{variables = [], body = Type{variable = Name{"a"}}, constraints = map{}}}],
                           body = Term{
                             lambda = Lambda{
                               parameter = Name{"x"},
-                              domain = given(Type{
+                              domain = given Type{
                                   function = FunctionType{
                                     domain = Type{
                                       variable = Name{"a"}},
                                     codomain = Type{
                                       literal = LiteralType{
                                         integer = IntegerType{
-                                          `int32`}}}}}),
+                                          `int32`}}}}},
                               body = Term{
                                 literal = Literal{
                                   integer = IntegerValue{
@@ -640,13 +656,13 @@ term allTests =
                               Binding{
                                 name = Name{"id"},
                                 term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
-                                typeScheme = given(TypeScheme{
+                                typeScheme = given TypeScheme{
                                     variables = [Name{"a"}],
                                     body = Type{
                                       function = FunctionType{
                                         domain = Type{variable = Name{"a"}},
                                         codomain = Type{variable = Name{"a"}}}},
-                                    constraints = {=}})}],
+                                    constraints = map{}}}],
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -662,13 +678,13 @@ term allTests =
                             Binding{
                               name = Name{"id"},
                               term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
-                              typeScheme = given(TypeScheme{
+                              typeScheme = given TypeScheme{
                                   variables = [Name{"t0"}],
                                   body = Type{
                                     function = FunctionType{
                                       domain = Type{variable = Name{"t0"}},
                                       codomain = Type{variable = Name{"t0"}}}},
-                                  constraints = {=}})}],
+                                  constraints = map{}}}],
                           body = Term{
                             application = Application{
                               function = Term{
@@ -700,7 +716,7 @@ term allTests =
                                         parameter = Name{"y"},
                                         domain = none,
                                         body = Term{variable = Name{"x"}}}}}},
-                                typeScheme = given(TypeScheme{
+                                typeScheme = given TypeScheme{
                                     variables = [Name{"a"}, Name{"b"}],
                                     body = Type{
                                       function = FunctionType{
@@ -711,7 +727,7 @@ term allTests =
                                               variable = Name{"b"}},
                                             codomain = Type{
                                               variable = Name{"a"}}}}}},
-                                    constraints = {=}})}],
+                                    constraints = map{}}}],
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -740,7 +756,7 @@ term allTests =
                                       parameter = Name{"y"},
                                       domain = none,
                                       body = Term{variable = Name{"x"}}}}}},
-                              typeScheme = given(TypeScheme{
+                              typeScheme = given TypeScheme{
                                   variables = [Name{"t0"}, Name{"t1"}],
                                   body = Type{
                                     function = FunctionType{
@@ -751,7 +767,7 @@ term allTests =
                                             variable = Name{"t1"}},
                                           codomain = Type{
                                             variable = Name{"t0"}}}}}},
-                                  constraints = {=}})}],
+                                  constraints = map{}}}],
                           body = Term{
                             application = Application{
                               function = Term{
@@ -780,24 +796,24 @@ term allTests =
                               Binding{
                                 name = Name{"id"},
                                 term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
-                                typeScheme = given(TypeScheme{
+                                typeScheme = given TypeScheme{
                                     variables = [Name{"a"}],
                                     body = Type{
                                       function = FunctionType{
                                         domain = Type{variable = Name{"a"}},
                                         codomain = Type{variable = Name{"a"}}}},
-                                    constraints = {=}})}],
+                                    constraints = map{}}}],
                             body = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = given(Type{
+                                domain = given Type{
                                     function = FunctionType{
                                       domain = Type{
                                         variable = Name{"a"}},
                                       codomain = Type{
                                         literal = LiteralType{
                                           integer = IntegerType{
-                                            `int32`}}}}}),
+                                            `int32`}}}}},
                                 body = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
@@ -809,24 +825,24 @@ term allTests =
                             Binding{
                               name = Name{"id"},
                               term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
-                              typeScheme = given(TypeScheme{
+                              typeScheme = given TypeScheme{
                                   variables = [Name{"t0"}],
                                   body = Type{
                                     function = FunctionType{
                                       domain = Type{variable = Name{"t0"}},
                                       codomain = Type{variable = Name{"t0"}}}},
-                                  constraints = {=}})}],
+                                  constraints = map{}}}],
                           body = Term{
                             lambda = Lambda{
                               parameter = Name{"x"},
-                              domain = given(Type{
+                              domain = given Type{
                                   function = FunctionType{
                                     domain = Type{
                                       variable = Name{"a"}},
                                     codomain = Type{
                                       literal = LiteralType{
                                         integer = IntegerType{
-                                          `int32`}}}}}),
+                                          `int32`}}}}},
                               body = Term{
                                 literal = Literal{
                                   integer = IntegerValue{
@@ -846,26 +862,26 @@ term allTests =
                               Binding{
                                 name = Name{"id"},
                                 term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
-                                typeScheme = given(TypeScheme{
+                                typeScheme = given TypeScheme{
                                     variables = [Name{"a"}],
                                     body = Type{
                                       function = FunctionType{
                                         domain = Type{variable = Name{"a"}},
                                         codomain = Type{variable = Name{"a"}}}},
-                                    constraints = {=}})}],
+                                    constraints = map{}}}],
                             body = Term{
                               let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"id2"},
                                     term = Term{lambda = Lambda{parameter = Name{"y"}, domain = none, body = Term{variable = Name{"y"}}}},
-                                    typeScheme = given(TypeScheme{
+                                    typeScheme = given TypeScheme{
                                         variables = [Name{"b"}],
                                         body = Type{
                                           function = FunctionType{
                                             domain = Type{variable = Name{"b"}},
                                             codomain = Type{variable = Name{"b"}}}},
-                                        constraints = {=}})}],
+                                        constraints = map{}}}],
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -885,26 +901,26 @@ term allTests =
                             Binding{
                               name = Name{"id"},
                               term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
-                              typeScheme = given(TypeScheme{
+                              typeScheme = given TypeScheme{
                                   variables = [Name{"t0"}],
                                   body = Type{
                                     function = FunctionType{
                                       domain = Type{variable = Name{"t0"}},
                                       codomain = Type{variable = Name{"t0"}}}},
-                                  constraints = {=}})}],
+                                  constraints = map{}}}],
                           body = Term{
                             let = Let{
                               bindings = [
                                 Binding{
                                   name = Name{"id2"},
                                   term = Term{lambda = Lambda{parameter = Name{"y"}, domain = none, body = Term{variable = Name{"y"}}}},
-                                  typeScheme = given(TypeScheme{
+                                  typeScheme = given TypeScheme{
                                       variables = [Name{"t0"}],
                                       body = Type{
                                         function = FunctionType{
                                           domain = Type{variable = Name{"t0"}},
                                           codomain = Type{variable = Name{"t0"}}}},
-                                      constraints = {=}})}],
+                                      constraints = map{}}}],
                               body = Term{
                                 application = Application{
                                   function = Term{
@@ -932,26 +948,26 @@ term allTests =
                               Binding{
                                 name = Name{"id"},
                                 term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
-                                typeScheme = given(TypeScheme{
+                                typeScheme = given TypeScheme{
                                     variables = [Name{"a"}],
                                     body = Type{
                                       function = FunctionType{
                                         domain = Type{variable = Name{"a"}},
                                         codomain = Type{variable = Name{"a"}}}},
-                                    constraints = {=}})}],
+                                    constraints = map{}}}],
                             body = Term{
                               let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"id2"},
                                     term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
-                                    typeScheme = given(TypeScheme{
+                                    typeScheme = given TypeScheme{
                                         variables = [Name{"a"}],
                                         body = Type{
                                           function = FunctionType{
                                             domain = Type{variable = Name{"a"}},
                                             codomain = Type{variable = Name{"a"}}}},
-                                        constraints = {=}})}],
+                                        constraints = map{}}}],
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -967,26 +983,26 @@ term allTests =
                             Binding{
                               name = Name{"id"},
                               term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
-                              typeScheme = given(TypeScheme{
+                              typeScheme = given TypeScheme{
                                   variables = [Name{"t0"}],
                                   body = Type{
                                     function = FunctionType{
                                       domain = Type{variable = Name{"t0"}},
                                       codomain = Type{variable = Name{"t0"}}}},
-                                  constraints = {=}})}],
+                                  constraints = map{}}}],
                           body = Term{
                             let = Let{
                               bindings = [
                                 Binding{
                                   name = Name{"id2"},
                                   term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
-                                  typeScheme = given(TypeScheme{
+                                  typeScheme = given TypeScheme{
                                       variables = [Name{"t0"}],
                                       body = Type{
                                         function = FunctionType{
                                           domain = Type{variable = Name{"t0"}},
                                           codomain = Type{variable = Name{"t0"}}}},
-                                      constraints = {=}})}],
+                                      constraints = map{}}}],
                               body = Term{
                                 application = Application{
                                   function = Term{
@@ -1017,32 +1033,32 @@ term allTests =
                                         term = Term{
                                           lambda = Lambda{
                                             parameter = Name{"x"},
-                                            domain = given(Type{variable = Name{"a"}}),
+                                            domain = given Type{variable = Name{"a"}},
                                             body = Term{variable = Name{"x"}}}},
-                                        typeScheme = given(TypeScheme{
+                                        typeScheme = given TypeScheme{
                                             variables = [Name{"a"}],
                                             body = Type{
                                               function = FunctionType{
                                                 domain = Type{variable = Name{"a"}},
                                                 codomain = Type{variable = Name{"a"}}}},
-                                            constraints = {=}})}],
+                                            constraints = map{}}}],
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"y"},
-                                        domain = given(Type{variable = Name{"a"}}),
+                                        domain = given Type{variable = Name{"a"}},
                                         body = Term{
                                           application = Application{
                                             function = Term{
                                               variable = Name{"id2"}},
                                             argument = Term{
                                               variable = Name{"y"}}}}}}}},
-                                typeScheme = given(TypeScheme{
+                                typeScheme = given TypeScheme{
                                     variables = [Name{"a"}],
                                     body = Type{
                                       function = FunctionType{
                                         domain = Type{variable = Name{"a"}},
                                         codomain = Type{variable = Name{"a"}}}},
-                                    constraints = {=}})}],
+                                    constraints = map{}}}],
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -1065,32 +1081,32 @@ term allTests =
                                       term = Term{
                                         lambda = Lambda{
                                           parameter = Name{"x"},
-                                          domain = given(Type{variable = Name{"t1"}}),
+                                          domain = given Type{variable = Name{"t1"}},
                                           body = Term{variable = Name{"x"}}}},
-                                      typeScheme = given(TypeScheme{
+                                      typeScheme = given TypeScheme{
                                           variables = [Name{"t1"}],
                                           body = Type{
                                             function = FunctionType{
                                               domain = Type{variable = Name{"t1"}},
                                               codomain = Type{variable = Name{"t1"}}}},
-                                          constraints = {=}})}],
+                                          constraints = map{}}}],
                                   body = Term{
                                     lambda = Lambda{
                                       parameter = Name{"y"},
-                                      domain = given(Type{variable = Name{"t0"}}),
+                                      domain = given Type{variable = Name{"t0"}},
                                       body = Term{
                                         application = Application{
                                           function = Term{
                                             variable = Name{"id2"}},
                                           argument = Term{
                                             variable = Name{"y"}}}}}}}},
-                              typeScheme = given(TypeScheme{
+                              typeScheme = given TypeScheme{
                                   variables = [Name{"t0"}],
                                   body = Type{
                                     function = FunctionType{
                                       domain = Type{variable = Name{"t0"}},
                                       codomain = Type{variable = Name{"t0"}}}},
-                                  constraints = {=}})}],
+                                  constraints = map{}}}],
                           body = Term{
                             application = Application{
                               function = Term{
@@ -1121,32 +1137,32 @@ term allTests =
                                         term = Term{
                                           lambda = Lambda{
                                             parameter = Name{"x"},
-                                            domain = given(Type{variable = Name{"b"}}),
+                                            domain = given Type{variable = Name{"b"}},
                                             body = Term{variable = Name{"x"}}}},
-                                        typeScheme = given(TypeScheme{
+                                        typeScheme = given TypeScheme{
                                             variables = [Name{"b"}],
                                             body = Type{
                                               function = FunctionType{
                                                 domain = Type{variable = Name{"b"}},
                                                 codomain = Type{variable = Name{"b"}}}},
-                                            constraints = {=}})}],
+                                            constraints = map{}}}],
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"y"},
-                                        domain = given(Type{variable = Name{"a"}}),
+                                        domain = given Type{variable = Name{"a"}},
                                         body = Term{
                                           application = Application{
                                             function = Term{
                                               variable = Name{"id2"}},
                                             argument = Term{
                                               variable = Name{"y"}}}}}}}},
-                                typeScheme = given(TypeScheme{
+                                typeScheme = given TypeScheme{
                                     variables = [Name{"a"}],
                                     body = Type{
                                       function = FunctionType{
                                         domain = Type{variable = Name{"a"}},
                                         codomain = Type{variable = Name{"a"}}}},
-                                    constraints = {=}})}],
+                                    constraints = map{}}}],
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -1169,32 +1185,32 @@ term allTests =
                                       term = Term{
                                         lambda = Lambda{
                                           parameter = Name{"x"},
-                                          domain = given(Type{variable = Name{"t1"}}),
+                                          domain = given Type{variable = Name{"t1"}},
                                           body = Term{variable = Name{"x"}}}},
-                                      typeScheme = given(TypeScheme{
+                                      typeScheme = given TypeScheme{
                                           variables = [Name{"t1"}],
                                           body = Type{
                                             function = FunctionType{
                                               domain = Type{variable = Name{"t1"}},
                                               codomain = Type{variable = Name{"t1"}}}},
-                                          constraints = {=}})}],
+                                          constraints = map{}}}],
                                   body = Term{
                                     lambda = Lambda{
                                       parameter = Name{"y"},
-                                      domain = given(Type{variable = Name{"t0"}}),
+                                      domain = given Type{variable = Name{"t0"}},
                                       body = Term{
                                         application = Application{
                                           function = Term{
                                             variable = Name{"id2"}},
                                           argument = Term{
                                             variable = Name{"y"}}}}}}}},
-                              typeScheme = given(TypeScheme{
+                              typeScheme = given TypeScheme{
                                   variables = [Name{"t0"}],
                                   body = Type{
                                     function = FunctionType{
                                       domain = Type{variable = Name{"t0"}},
                                       codomain = Type{variable = Name{"t0"}}}},
-                                  constraints = {=}})}],
+                                  constraints = map{}}}],
                           body = Term{
                             application = Application{
                               function = Term{
@@ -1220,11 +1236,11 @@ term allTests =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = given(Type{variable = Name{"a"}}),
+                                    domain = given Type{variable = Name{"a"}},
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"y"},
-                                        domain = given(Type{variable = Name{"b"}}),
+                                        domain = given Type{variable = Name{"b"}},
                                         body = Term{
                                           let = Let{
                                             bindings = [
@@ -1233,9 +1249,9 @@ term allTests =
                                                 term = Term{
                                                   lambda = Lambda{
                                                     parameter = Name{"z"},
-                                                    domain = given(Type{variable = Name{"c"}}),
+                                                    domain = given Type{variable = Name{"c"}},
                                                     body = Term{pair = (Term{variable = Name{"z"}}, Term{variable = Name{"y"}})}}},
-                                                typeScheme = given(TypeScheme{
+                                                typeScheme = given TypeScheme{
                                                     variables = [Name{"c"}],
                                                     body = Type{
                                                       function = FunctionType{
@@ -1246,14 +1262,14 @@ term allTests =
                                                               variable = Name{"c"}},
                                                             second = Type{
                                                               variable = Name{"b"}}}}}},
-                                                    constraints = {=}})}],
+                                                    constraints = map{}}}],
                                             body = Term{
                                               application = Application{
                                                 function = Term{
                                                   variable = Name{"fun2"}},
                                                 argument = Term{
                                                   variable = Name{"x"}}}}}}}}}},
-                                typeScheme = given(TypeScheme{
+                                typeScheme = given TypeScheme{
                                     variables = [Name{"a"}, Name{"b"}],
                                     body = Type{
                                       function = FunctionType{
@@ -1268,7 +1284,7 @@ term allTests =
                                                   variable = Name{"a"}},
                                                 second = Type{
                                                   variable = Name{"b"}}}}}}}},
-                                    constraints = {=}})}],
+                                    constraints = map{}}}],
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -1291,11 +1307,11 @@ term allTests =
                               term = Term{
                                 lambda = Lambda{
                                   parameter = Name{"x"},
-                                  domain = given(Type{variable = Name{"t0"}}),
+                                  domain = given Type{variable = Name{"t0"}},
                                   body = Term{
                                     lambda = Lambda{
                                       parameter = Name{"y"},
-                                      domain = given(Type{variable = Name{"t1"}}),
+                                      domain = given Type{variable = Name{"t1"}},
                                       body = Term{
                                         let = Let{
                                           bindings = [
@@ -1304,9 +1320,9 @@ term allTests =
                                               term = Term{
                                                 lambda = Lambda{
                                                   parameter = Name{"z"},
-                                                  domain = given(Type{variable = Name{"t2"}}),
+                                                  domain = given Type{variable = Name{"t2"}},
                                                   body = Term{pair = (Term{variable = Name{"z"}}, Term{variable = Name{"y"}})}}},
-                                              typeScheme = given(TypeScheme{
+                                              typeScheme = given TypeScheme{
                                                   variables = [Name{"t2"}],
                                                   body = Type{
                                                     function = FunctionType{
@@ -1317,14 +1333,14 @@ term allTests =
                                                             variable = Name{"t2"}},
                                                           second = Type{
                                                             variable = Name{"t1"}}}}}},
-                                                  constraints = {=}})}],
+                                                  constraints = map{}}}],
                                           body = Term{
                                             application = Application{
                                               function = Term{
                                                 variable = Name{"fun2"}},
                                               argument = Term{
                                                 variable = Name{"x"}}}}}}}}}},
-                              typeScheme = given(TypeScheme{
+                              typeScheme = given TypeScheme{
                                   variables = [Name{"t0"}, Name{"t1"}],
                                   body = Type{
                                     function = FunctionType{
@@ -1339,7 +1355,7 @@ term allTests =
                                                 variable = Name{"t0"}},
                                               second = Type{
                                                 variable = Name{"t1"}}}}}}}},
-                                  constraints = {=}})}],
+                                  constraints = map{}}}],
                           body = Term{
                             application = Application{
                               function = Term{
@@ -2089,24 +2105,24 @@ term allTests =
                             parameter = Name{"x"},
                             domain = none,
                             body = Term{
-                              optional = given(Term{
+                              optional = given Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
                                     domain = none,
                                     body = Term{
-                                      variable = Name{"x"}}}})}}}),
+                                      variable = Name{"x"}}}}}}}),
                 expected = λ_. `term`
                       Term{
                         lambda = Lambda{
                           parameter = Name{"x"},
                           domain = none,
                           body = Term{
-                            optional = given(Term{
+                            optional = given Term{
                                 lambda = Lambda{
                                   parameter = Name{"x2"},
                                   domain = none,
                                   body = Term{
-                                    variable = Name{"x2"}}}})}}}}},
+                                    variable = Name{"x2"}}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -2121,7 +2137,7 @@ term allTests =
                             parameter = Name{"x"},
                             domain = none,
                             body = Term{
-                              set = {
+                              set = set{
                                 Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}}}}}}),
                 expected = λ_. `term`
                       Term{
@@ -2129,7 +2145,7 @@ term allTests =
                           parameter = Name{"x"},
                           domain = none,
                           body = Term{
-                            set = {
+                            set = set{
                               Term{lambda = Lambda{parameter = Name{"x2"}, domain = none, body = Term{variable = Name{"x2"}}}}}}}}}},
             description = none,
             tags = [],
@@ -2308,7 +2324,7 @@ term allTests =
                                   map = mapKeys
                                       (λn. Term{
                                           variable = n})
-                                      {=}}}}}}),
+                                      map{}}}}}}),
                 expected = λ_. `term`
                       Term{
                         lambda = Lambda{
@@ -2326,7 +2342,7 @@ term allTests =
                                 map = mapKeys
                                     (λn. Term{
                                         variable = n})
-                                    {=}}}}}}}},
+                                    map{}}}}}}}},
             description = none,
             tags = [],
             provisions = []},

@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Hydra's inference test suite
 module hydra.core.test.inference.all
 

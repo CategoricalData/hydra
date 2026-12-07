@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Test cases for term reduction/evaluation mechanics
 module hydra.core.test.reduction
 
@@ -506,10 +507,10 @@ term allTests =
                                   int32 = 4:int32}}}}}),
                 expected = λ_. `term`
                       Term{
-                        optional = given(Term{
+                        optional = given Term{
                             literal = Literal{
                               integer = IntegerValue{
-                                int32 = 5:int32}}})}}},
+                                int32 = 5:int32}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -540,10 +541,10 @@ term allTests =
                                   int32 = 5:int32}}}}}),
                 expected = λ_. `term`
                       Term{
-                        optional = given(Term{
+                        optional = given Term{
                             literal = Literal{
                               integer = IntegerValue{
-                                int32 = 2:int32}}})}}},
+                                int32 = 2:int32}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -739,10 +740,10 @@ term allTests =
                                 Term{literal = Literal{integer = IntegerValue{int32 = 30:int32}}}]}}}),
                 expected = λ_. `term`
                       Term{
-                        optional = given(Term{
+                        optional = given Term{
                             literal = Literal{
                               integer = IntegerValue{
-                                int32 = 10:int32}}})}}},
+                                int32 = 10:int32}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -765,9 +766,9 @@ term allTests =
                               list = [Term{literal = Literal{string = "first"}}, Term{literal = Literal{string = "second"}}]}}}),
                 expected = λ_. `term`
                       Term{
-                        optional = given(Term{
+                        optional = given Term{
                             literal = Literal{
-                              string = "first"}})}}},
+                              string = "first"}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -793,10 +794,10 @@ term allTests =
                                 Term{literal = Literal{integer = IntegerValue{int32 = 30:int32}}}]}}}),
                 expected = λ_. `term`
                       Term{
-                        optional = given(Term{
+                        optional = given Term{
                             literal = Literal{
                               integer = IntegerValue{
-                                int32 = 30:int32}}})}}},
+                                int32 = 30:int32}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1300,16 +1301,16 @@ term allTests =
                         testGraph
                         true
                         Term{
-                          optional = given(Term{
+                          optional = given Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  int32 = 42:int32}}})}),
+                                  int32 = 42:int32}}}}),
                 expected = λ_. `term`
                       Term{
-                        optional = given(Term{
+                        optional = given Term{
                             literal = Literal{
                               integer = IntegerValue{
-                                int32 = 42:int32}}})}}},
+                                int32 = 42:int32}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1325,7 +1326,7 @@ term allTests =
                         testGraph
                         true
                         Term{
-                          optional = given(Term{
+                          optional = given Term{
                               application = Application{
                                 function = Term{
                                   lambda = Lambda{
@@ -1336,13 +1337,13 @@ term allTests =
                                 argument = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      int32 = 42:int32}}}}})}),
+                                      int32 = 42:int32}}}}}}),
                 expected = λ_. `term`
                       Term{
-                        optional = given(Term{
+                        optional = given Term{
                             literal = Literal{
                               integer = IntegerValue{
-                                int32 = 42:int32}}})}}},
+                                int32 = 42:int32}}}}}},
             description = none,
             tags = [],
             provisions = []}]},

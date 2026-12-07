@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Annotation and type stripping and normalization
 module hydra.core.strip
 
@@ -6,113 +7,115 @@ import hydra.core.model
 import hydra.core.rewriting
 
 ## Strip type annotations from the top levels of a term
-term deannotateAndDetypeTerm =
-  λt. case Term t {
-      annotated at = deannotateAndDetypeTerm (AnnotatedTerm[body] at),
-      typeApplication tt = deannotateAndDetypeTerm (TypeApplicationTerm[body] tt),
-      typeLambda ta = deannotateAndDetypeTerm (TypeLambda[body] ta),
-      _ = t}
+term deannotateAndDetypeTerm = λt. case Term t {
+    annotated at = deannotateAndDetypeTerm (AnnotatedTerm/body at),
+    typeApplication tt = deannotateAndDetypeTerm (TypeApplicationTerm/body tt),
+    typeLambda ta = deannotateAndDetypeTerm (TypeLambda/body ta),
+    _ = t}
 
 ## Strip all annotations (including System F type annotations) from the top levels of a term
-term deannotateTerm = λt. case Term t {annotated at = deannotateTerm (AnnotatedTerm[body] at), _ = t}
+term deannotateTerm = λt. case Term t {annotated at = deannotateTerm (AnnotatedTerm/body at), _ = t}
 
 ## Strip all annotations from a term
-term deannotateType = λt. case Type t {annotated `arg_` = deannotateType (AnnotatedType[body] `arg_`), _ = t}
+term deannotateType = λt. case Type t {annotated `arg_` = deannotateType (AnnotatedType/body `arg_`), _ = t}
 
 ## Strip any top-level type lambdas from a type, extracting the (possibly nested) type body
-term deannotateTypeParameters =
-  λt. case Type (deannotateType t) {forall lt = deannotateTypeParameters (ForallType[body] lt), _ = t}
+term deannotateTypeParameters = λt. case Type (deannotateType t) {forall lt = deannotateTypeParameters (ForallType/body lt), _ = t}
 
 ## Recursively strip all annotations from a type
-term deannotateTypeRecursive =
-  λtyp.
-    let strip := λrecurse, typ.
-        let rewritten := recurse typ
-        in case Type rewritten {annotated at = AnnotatedType[body] at, _ = rewritten}
-    in rewriteType strip typ
+term deannotateTypeRecursive = λtyp.
+  let strip := λrecurse, typ.
+      let rewritten := recurse typ
+      in case Type rewritten {
+        annotated at = AnnotatedType/body at,
+        _ = rewritten}
+  in rewriteType strip typ
 
 ## Recursively strip all annotations from a type scheme
-term deannotateTypeSchemeRecursive =
-  λts.
-    let vars := TypeScheme[variables] ts in
-    let typ := TypeScheme[body] ts in
-    let constraints := TypeScheme[constraints] ts in
-    TypeScheme{variables = vars, body = deannotateTypeRecursive typ, constraints = constraints}
+term deannotateTypeSchemeRecursive = λts.
+  let vars := TypeScheme/variables ts in
+  let typ := TypeScheme/body ts in
+  let constraints := TypeScheme/constraints ts in
+  TypeScheme{
+    variables = vars,
+    body = deannotateTypeRecursive typ,
+    constraints = constraints}
 
 ## Strip System F type annotations from the top levels of a term, but leave application-specific annotations intact
-term detypeTerm =
-  λt. case Term t {
-      annotated at = let subj := AnnotatedTerm[body] at in
-        let ann := AnnotatedTerm[annotation] at in
-        Term{annotated = AnnotatedTerm{body = detypeTerm subj, annotation = ann}},
-      typeApplication tt = deannotateAndDetypeTerm (TypeApplicationTerm[body] tt),
-      typeLambda ta = deannotateAndDetypeTerm (TypeLambda[body] ta),
-      _ = t}
+term detypeTerm = λt. case Term t {
+    annotated at = let subj := AnnotatedTerm/body at in
+      let ann := AnnotatedTerm/annotation at in
+      Term{annotated = AnnotatedTerm{body = detypeTerm subj, annotation = ann}},
+    typeApplication tt = deannotateAndDetypeTerm (TypeApplicationTerm/body tt),
+    typeLambda ta = deannotateAndDetypeTerm (TypeLambda/body ta),
+    _ = t}
 
 ## Recursively remove term annotations, including within subterms
-term removeTermAnnotations =
-  λ`term`.
-    let remove := λrecurse, `term`.
-        let rewritten := recurse `term`
-        in case Term rewritten {annotated at = AnnotatedTerm[body] at, _ = rewritten}
-    in rewriteTerm remove `term`
+term removeTermAnnotations = λ`term`.
+  let remove := λrecurse, `term`.
+      let rewritten := recurse `term`
+      in case Term rewritten {
+        annotated at = AnnotatedTerm/body at,
+        _ = rewritten}
+  in rewriteTerm remove `term`
 
 ## Recursively remove type annotations, including within subtypes
-term removeTypeAnnotations =
-  λtyp.
-    let remove := λrecurse, typ.
-        let rewritten := recurse typ
-        in case Type rewritten {annotated at = AnnotatedType[body] at, _ = rewritten}
-    in rewriteType remove typ
+term removeTypeAnnotations = λtyp.
+  let remove := λrecurse, typ.
+      let rewritten := recurse typ
+      in case Type rewritten {
+        annotated at = AnnotatedType/body at,
+        _ = rewritten}
+  in rewriteType remove typ
 
 ## Strip type annotations (TypeLambda, TypeApplication, binding type schemes) from terms while preserving lambda domain types and other annotations
-term removeTypeAnnotationsFromTerm =
-  λ`term`.
-    let strip := λrecurse, `term`.
-        let rewritten := recurse `term` in
-        let stripBinding := λb. Binding{
-              name = Binding[name] b,
-              term = Binding[term] b,
-              typeScheme = none} in
-        case Term rewritten {
-          let lt = Term{
-            let = Let{
-              bindings = `map` stripBinding (Let[bindings] lt),
-              body = Let[body] lt}},
-          typeApplication tt = TypeApplicationTerm[body] tt,
-          typeLambda ta = TypeLambda[body] ta,
-          _ = rewritten}
-    in rewriteTerm strip `term`
+term removeTypeAnnotationsFromTerm = λ`term`.
+  let strip := λrecurse, `term`.
+      let rewritten := recurse `term` in
+      let stripBinding := λb. Binding{
+            name = Binding/name b,
+            term = Binding/term b,
+            typeScheme = none} in
+      case Term rewritten {
+        let lt = Term{
+          let = Let{
+            bindings = `map` stripBinding (Let/bindings lt),
+            body = Let/body lt}},
+        typeApplication tt = TypeApplicationTerm/body tt,
+        typeLambda ta = TypeLambda/body ta,
+        _ = rewritten}
+  in rewriteTerm strip `term`
 
 ## Strip type annotations from terms while preserving other annotations
-term removeTypesFromTerm =
-  λ`term`.
-    let strip := λrecurse, `term`.
-        let rewritten := recurse `term` in
-        let stripBinding := λb. Binding{
-              name = Binding[name] b,
-              term = Binding[term] b,
-              typeScheme = none} in
-        case Term rewritten {
-          lambda l = Term{
-            lambda = Lambda{
-              parameter = Lambda[parameter] l,
-              domain = none,
-              body = Lambda[body] l}},
-          let lt = Term{
-            let = Let{
-              bindings = `map` stripBinding (Let[bindings] lt),
-              body = Let[body] lt}},
-          typeApplication tt = TypeApplicationTerm[body] tt,
-          typeLambda ta = TypeLambda[body] ta,
-          _ = rewritten}
-    in rewriteTerm strip `term`
+term removeTypesFromTerm = λ`term`.
+  let strip := λrecurse, `term`.
+      let rewritten := recurse `term` in
+      let stripBinding := λb. Binding{
+            name = Binding/name b,
+            term = Binding/term b,
+            typeScheme = none} in
+      case Term rewritten {
+        lambda l = Term{
+          lambda = Lambda{
+            parameter = Lambda/parameter l,
+            domain = none,
+            body = Lambda/body l}},
+        let lt = Term{
+          let = Let{
+            bindings = `map` stripBinding (Let/bindings lt),
+            body = Let/body lt}},
+        typeApplication tt = TypeApplicationTerm/body tt,
+        typeLambda ta = TypeLambda/body ta,
+        _ = rewritten}
+  in rewriteTerm strip `term`
 
 ## Strip outer type lambda wrappers from a term, preserving type application wrappers and annotations
-term stripTypeLambdas =
-  λt. case Term t {
-      annotated at = let subj := AnnotatedTerm[body] at in
-        let ann := AnnotatedTerm[annotation] at in
-        Term{annotated = AnnotatedTerm{body = stripTypeLambdas subj, annotation = ann}},
-      typeLambda ta = stripTypeLambdas (TypeLambda[body] ta),
-      _ = t}
+term stripTypeLambdas = λt. case Term t {
+    annotated at = let subj := AnnotatedTerm/body at in
+      let ann := AnnotatedTerm/annotation at in
+      Term{
+        annotated = AnnotatedTerm{
+          body = stripTypeLambdas subj,
+          annotation = ann}},
+    typeLambda ta = stripTypeLambdas (TypeLambda/body ta),
+    _ = t}

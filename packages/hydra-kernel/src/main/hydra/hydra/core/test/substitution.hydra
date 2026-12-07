@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Test cases for type and term substitution operations
 module hydra.core.test.substitution
 
@@ -401,7 +402,7 @@ term allTests =
             case = TestCase{
               universal = UniversalTestCase{
                 actual = λ_. `type`
-                      (TypeScheme[body]
+                      (TypeScheme/body
                         (substInTypeScheme
                           TypeSubst{maps.fromList
                             [(Name{"a"}, Type{literal = LiteralType{integer = IntegerType{`int32`}}})]}
@@ -429,7 +430,7 @@ term allTests =
             case = TestCase{
               universal = UniversalTestCase{
                 actual = λ_. `type`
-                      (TypeScheme[body]
+                      (TypeScheme/body
                         (substInTypeScheme
                           TypeSubst{maps.fromList
                             [(Name{"b"}, Type{literal = LiteralType{`string`}})]}
@@ -458,7 +459,7 @@ term allTests =
             case = TestCase{
               universal = UniversalTestCase{
                 actual = λ_. `type`
-                      (TypeScheme[body]
+                      (TypeScheme/body
                         (substInTypeScheme
                           TypeSubst{maps.fromList
                             [
@@ -489,7 +490,7 @@ term allTests =
             case = TestCase{
               universal = UniversalTestCase{
                 actual = λ_. `type`
-                      (TypeScheme[body]
+                      (TypeScheme/body
                         (substInTypeScheme
                           TypeSubst{maps.fromList
                             [
@@ -519,7 +520,7 @@ term allTests =
             case = TestCase{
               universal = UniversalTestCase{
                 actual = λ_. `type`
-                      (TypeScheme[body]
+                      (TypeScheme/body
                         (substInTypeScheme
                           TypeSubst{maps.fromList
                             [(Name{"a"}, Type{literal = LiteralType{integer = IntegerType{`int32`}}})]}
@@ -2378,7 +2379,7 @@ term allTests =
                 actual = λ_. strings.join
                       ","
                       (lists.map
-                        Name[]
+                        Name/
                         (maps.keys
                           (substInClassConstraints
                             (maps.fromList
@@ -2476,7 +2477,7 @@ term allTests =
                 actual = λ_. strings.join
                       ","
                       (lists.map
-                        Name[]
+                        Name/
                         (maps.keys
                           (substInClassConstraints
                             (maps.fromList
@@ -2568,7 +2569,7 @@ term allTests =
                 actual = λ_. strings.join
                       ","
                       (lists.map
-                        Name[]
+                        Name/
                         (maps.keys
                           (substInClassConstraints
                             (maps.fromList
@@ -2666,7 +2667,7 @@ term allTests =
                 actual = λ_. strings.join
                       ","
                       (lists.map
-                        Name[]
+                        Name/
                         (maps.keys
                           (substInClassConstraints
                             (maps.fromList
@@ -2758,7 +2759,7 @@ term allTests =
                 actual = λ_. strings.join
                       ","
                       (lists.map
-                        Name[]
+                        Name/
                         (maps.keys
                           (substInClassConstraints
                             (maps.fromList
@@ -2865,7 +2866,7 @@ term allTests =
                 actual = λ_. strings.join
                       ","
                       (lists.map
-                        Name[]
+                        Name/
                         (maps.keys
                           (substInClassConstraints
                             (maps.fromList

@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## A model for unit testing
 module hydra.core.testing
 
@@ -7,13 +8,13 @@ import hydra.core.model
 type EffectfulTestCase = record{
 
   ## A thunk producing the effect to be interpreted by the test runner. The thunk defers construction of the effect until the runner forces it.
-  actual: unit → effect<string>,
+  actual: unit → effect string,
 
   ## A thunk producing the expected result string.
   expected: unit → string}
 
 ## A tag for test cases
-type Tag = wrap(string)
+type Tag = wrap string
 
 ## A test case with an actual and expected string for comparison
 type TestCase = union{
@@ -34,13 +35,13 @@ type TestCaseWithMetadata = record{
   case: TestCase,
 
   ## An optional longer description of the test case
-  description: optional<string>,
+  description: optional string,
 
   ## Zero or more tags for the test case
-  tags: list<Tag>,
+  tags: list Tag,
 
   ## The fully-qualified names of zero or more provisions (hydra.core.packaging.Provision) which this test case confirms. A provision is authoritative with zero, one, or many confirming tests.
-  provisions: list<Name>}
+  provisions: list Name}
 
 ## A collection of test cases with a name and optional description
 type TestGroup = record{
@@ -49,13 +50,13 @@ type TestGroup = record{
   name: string,
 
   ## An optional longer description of the test group
-  description: optional<string>,
+  description: optional string,
 
   ## Zero or more subgroups
-  subgroups: list<TestGroup>,
+  subgroups: list TestGroup,
 
   ## Zero or more test cases
-  cases: list<TestCaseWithMetadata>}
+  cases: list TestCaseWithMetadata}
 
 ## A universal test case: the actual and expected values are thunks producing strings.
 type UniversalTestCase = record{

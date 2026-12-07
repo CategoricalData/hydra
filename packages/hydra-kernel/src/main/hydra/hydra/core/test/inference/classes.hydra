@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Inference tests for type class constraints (ordering and equality)
 module hydra.core.test.inference.classes
 
@@ -67,7 +68,7 @@ term testGroupForMonomorphicConstraints =
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -111,7 +112,7 @@ term testGroupForMonomorphicConstraints =
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -154,7 +155,7 @@ term testGroupForMonomorphicConstraints =
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -190,7 +191,7 @@ term testGroupForMonomorphicConstraints =
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -228,7 +229,7 @@ term testGroupForMonomorphicConstraints =
                         body = Type{
                           literal = LiteralType{
                             `boolean`}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -267,7 +268,7 @@ term testGroupForMonomorphicConstraints =
                         body = Type{
                           literal = LiteralType{
                             `boolean`}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -298,7 +299,7 @@ term testGroupForMonomorphicConstraints =
                         variables = [],
                         body = Type{
                           variable = Name{"hydra.core.util.Comparison"}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -334,7 +335,7 @@ term testGroupForMonomorphicConstraints =
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]}],
@@ -380,8 +381,8 @@ term testGroupForPrimitiveReferences =
                                   variable = Name{"t0"}},
                                 values = Type{
                                   variable = Name{"t1"}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -415,8 +416,8 @@ term testGroupForPrimitiveReferences =
                                 codomain = Type{
                                   optional = Type{
                                     variable = Name{"t1"}}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -457,8 +458,8 @@ term testGroupForPrimitiveReferences =
                                           variable = Name{"t0"}},
                                         values = Type{
                                           variable = Name{"t1"}}}}}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -499,8 +500,8 @@ term testGroupForPrimitiveReferences =
                                       variable = Name{"t2"}},
                                     values = Type{
                                       variable = Name{"t1"}}}}}}}},
-                        constraints = {
-                          Name{"t2"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                        constraints = map{
+                          Name{"t2"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -525,8 +526,8 @@ term testGroupForPrimitiveReferences =
                               variable = Name{"t0"}},
                             values = Type{
                               variable = Name{"t1"}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -558,8 +559,8 @@ term testGroupForPrimitiveReferences =
                             codomain = Type{
                               set = Type{
                                 variable = Name{"t0"}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -590,8 +591,8 @@ term testGroupForPrimitiveReferences =
                                 codomain = Type{
                                   literal = LiteralType{
                                     `boolean`}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -622,8 +623,8 @@ term testGroupForPrimitiveReferences =
                                 codomain = Type{
                                   set = Type{
                                     variable = Name{"t0"}}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -658,9 +659,9 @@ term testGroupForPrimitiveReferences =
                                 codomain = Type{
                                   set = Type{
                                     variable = Name{"t1"}}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}},
-                          Name{"t1"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}},
+                          Name{"t1"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -695,8 +696,8 @@ term testGroupForPrimitiveReferences =
                                 codomain = Type{
                                   literal = LiteralType{
                                     `boolean`}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"equality"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"equality"}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -725,8 +726,8 @@ term testGroupForPrimitiveReferences =
                                   variable = Name{"t0"}},
                                 codomain = Type{
                                   variable = Name{"hydra.core.util.Comparison"}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -760,8 +761,8 @@ term testGroupForPrimitiveReferences =
                                   variable = Name{"t0"}},
                                 codomain = Type{
                                   variable = Name{"t0"}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -790,8 +791,8 @@ term testGroupForPrimitiveReferences =
                                   variable = Name{"t0"}},
                                 codomain = Type{
                                   variable = Name{"t0"}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -820,8 +821,8 @@ term testGroupForPrimitiveReferences =
                                   variable = Name{"t0"}},
                                 codomain = Type{
                                   variable = Name{"t0"}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -846,8 +847,8 @@ term testGroupForPrimitiveReferences =
                               variable = Name{"t0"}},
                             codomain = Type{
                               variable = Name{"t0"}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -879,8 +880,8 @@ term testGroupForPrimitiveReferences =
                             codomain = Type{
                               list = Type{
                                 variable = Name{"t0"}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -907,8 +908,8 @@ term testGroupForPrimitiveReferences =
                             codomain = Type{
                               list = Type{
                                 variable = Name{"t0"}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"equality"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"equality"}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -939,8 +940,8 @@ term testGroupForPrimitiveReferences =
                                 codomain = Type{
                                   literal = LiteralType{
                                     `boolean`}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"equality"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"equality"}}}}}}}},
             description = none,
             tags = [],
             provisions = []}]}],
@@ -994,8 +995,8 @@ term testGroupForPartialApplication =
                                 codomain = Type{
                                   optional = Type{
                                     variable = Name{"t1"}}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1044,8 +1045,8 @@ term testGroupForPartialApplication =
                                       variable = Name{"t0"}},
                                     values = Type{
                                       variable = Name{"t1"}}}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -1089,8 +1090,8 @@ term testGroupForPartialApplication =
                                 codomain = Type{
                                   literal = LiteralType{
                                     `boolean`}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -1141,8 +1142,8 @@ term testGroupForPartialApplication =
                                 codomain = Type{
                                   literal = LiteralType{
                                     `boolean`}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"equality"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"equality"}}}}}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -1190,7 +1191,7 @@ term testGroupForPartialApplication =
                                     `string`}},
                                 values = Type{
                                   variable = Name{"t0"}}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]}],
@@ -1260,8 +1261,8 @@ term testGroupForLetBindings =
                                 codomain = Type{
                                   optional = Type{
                                     variable = Name{"t1"}}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1316,8 +1317,8 @@ term testGroupForLetBindings =
                                 codomain = Type{
                                   literal = LiteralType{
                                     `boolean`}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1354,8 +1355,8 @@ term testGroupForLetBindings =
                                   variable = Name{"t0"}},
                                 values = Type{
                                   variable = Name{"t1"}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -1412,9 +1413,9 @@ term testGroupForLetBindings =
                                   variable = Name{"t0"}},
                                 values = Type{
                                   variable = Name{"t1"}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}},
-                          Name{"t1"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}},
+                          Name{"t1"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1456,8 +1457,8 @@ term testGroupForLetBindings =
                             codomain = Type{
                               set = Type{
                                 variable = Name{"t0"}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -1515,7 +1516,7 @@ term testGroupForLetBindings =
                                 values = Type{
                                   literal = LiteralType{
                                     `string`}}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]}],
@@ -1577,8 +1578,8 @@ term testGroupForComposition =
                                   variable = Name{"t0"}},
                                 values = Type{
                                   variable = Name{"t0"}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1633,8 +1634,8 @@ term testGroupForComposition =
                                 codomain = Type{
                                   set = Type{
                                     variable = Name{"t1"}}}}}}},
-                        constraints = {
-                          Name{"t1"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                        constraints = map{
+                          Name{"t1"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -1686,9 +1687,9 @@ term testGroupForComposition =
                                 values = Type{
                                   list = Type{
                                     variable = Name{"t1"}}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}},
-                          Name{"t1"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}},
+                          Name{"t1"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -1766,9 +1767,9 @@ term testGroupForComposition =
                                           variable = Name{"t1"}},
                                         values = Type{
                                           variable = Name{"t3"}}}}}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}},
-                          Name{"t1"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}},
+                          Name{"t1"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
             tags = [],
             provisions = []}]}],
@@ -1827,9 +1828,9 @@ term testGroupForNestedContainers =
                                 values = Type{
                                   set = Type{
                                     variable = Name{"t1"}}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}},
-                          Name{"t1"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}},
+                          Name{"t1"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -1875,8 +1876,8 @@ term testGroupForNestedContainers =
                               set = Type{
                                 set = Type{
                                   variable = Name{"t0"}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -1937,8 +1938,8 @@ term testGroupForNestedContainers =
                                 values = Type{
                                   set = Type{
                                     variable = Name{"t0"}}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
             tags = [],
             provisions = []}]}],
@@ -1969,7 +1970,7 @@ term testGroupForCollectionTerms =
                             parameter = Name{"x"},
                             domain = none,
                             body = Term{
-                              set = {
+                              set = set{
                                 Term{variable = Name{"x"}}}}}}),
                 expected = λ_. typeScheme
                       TypeScheme{
@@ -1981,8 +1982,8 @@ term testGroupForCollectionTerms =
                             codomain = Type{
                               set = Type{
                                 variable = Name{"t0"}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -2005,7 +2006,7 @@ term testGroupForCollectionTerms =
                                 parameter = Name{"y"},
                                 domain = none,
                                 body = Term{
-                                  set = {
+                                  set = set{
                                     Term{variable = Name{"x"}},
                                     Term{variable = Name{"y"}}}}}}}}),
                 expected = λ_. typeScheme
@@ -2022,8 +2023,8 @@ term testGroupForCollectionTerms =
                                 codomain = Type{
                                   set = Type{
                                     variable = Name{"t0"}}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -2038,7 +2039,7 @@ term testGroupForCollectionTerms =
                         testContext
                         testGraph
                         Term{
-                          set = {
+                          set = set{
                             Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                             Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}}),
                 expected = λ_. typeScheme
@@ -2049,7 +2050,7 @@ term testGroupForCollectionTerms =
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -2077,7 +2078,7 @@ term testGroupForCollectionTerms =
                                 parameter = Name{"v"},
                                 domain = none,
                                 body = Term{
-                                  map = {
+                                  map = map{
                                     Term{variable = Name{"k"}} = Term{variable = Name{"v"}}}}}}}}),
                 expected = λ_. typeScheme
                       TypeScheme{
@@ -2096,8 +2097,8 @@ term testGroupForCollectionTerms =
                                       variable = Name{"t0"}},
                                     values = Type{
                                       variable = Name{"t1"}}}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -2112,7 +2113,7 @@ term testGroupForCollectionTerms =
                         testContext
                         testGraph
                         Term{
-                          map = {
+                          map = map{
                             Term{literal = Literal{string = "a"}} = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}),
                 expected = λ_. typeScheme
                       TypeScheme{
@@ -2126,7 +2127,7 @@ term testGroupForCollectionTerms =
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -2150,7 +2151,7 @@ term testGroupForCollectionTerms =
                             parameter = Name{"x"},
                             domain = none,
                             body = Term{
-                              set = {
+                              set = set{
                                 Term{
                                   application = Application{
                                     function = Term{variable = Name{"hydra.core.lib.math.negate"}},
@@ -2166,9 +2167,9 @@ term testGroupForCollectionTerms =
                             codomain = Type{
                               set = Type{
                                 variable = Name{"t0"}}}}},
-                        constraints = {
+                        constraints = map{
                           Name{"t0"} = TypeVariableConstraints{
-                            classes = {
+                            classes = set{
                               TypeClassConstraint{simple = Name{"numeric"}},
                               TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
@@ -2189,7 +2190,7 @@ term testGroupForCollectionTerms =
                             parameter = Name{"k"},
                             domain = none,
                             body = Term{
-                              map = {
+                              map = map{
                                 Term{variable = Name{"k"}} = Term{
                                   application = Application{
                                     function = Term{variable = Name{"hydra.core.lib.lists.sort"}},
@@ -2208,8 +2209,8 @@ term testGroupForCollectionTerms =
                                 values = Type{
                                   list = Type{
                                     variable = Name{"t0"}}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -2233,7 +2234,7 @@ term testGroupForCollectionTerms =
                             parameter = Name{"xs"},
                             domain = none,
                             body = Term{
-                              map = {
+                              map = map{
                                 Term{
                                   application = Application{
                                     function = Term{variable = Name{"hydra.core.lib.lists.length"}},
@@ -2258,8 +2259,8 @@ term testGroupForCollectionTerms =
                                 values = Type{
                                   set = Type{
                                     variable = Name{"t0"}}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -2287,8 +2288,8 @@ term testGroupForCollectionTerms =
                               codomain = Type{
                                 list = Type{
                                   variable = Name{"t0"}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -2323,8 +2324,8 @@ term testGroupForCollectionTerms =
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -2343,7 +2344,7 @@ term testGroupForCollectionTerms =
                             parameter = Name{"xs"},
                             domain = none,
                             body = Term{
-                              set = {
+                              set = set{
                                 Term{
                                   application = Application{
                                     function = Term{variable = Name{"hydra.core.lib.sets.fromList"}},
@@ -2360,8 +2361,8 @@ term testGroupForCollectionTerms =
                               set = Type{
                                 set = Type{
                                   variable = Name{"t0"}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
             description = none,
             tags = [],
             provisions = []}]}],
@@ -2711,7 +2712,7 @@ term testGroupForComparability =
                                   literal = LiteralType{
                                     integer = IntegerType{
                                       `int32`}}}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -2747,7 +2748,7 @@ term testGroupForComparability =
                                 literal = LiteralType{
                                   float = FloatType{
                                     `float32`}}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -2780,7 +2781,7 @@ term testGroupForComparability =
                               second = Type{
                                 literal = LiteralType{
                                   `string`}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]}],

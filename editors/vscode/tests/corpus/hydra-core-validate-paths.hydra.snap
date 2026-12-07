@@ -1,3 +1,5 @@
+># hydra-syntax: 2
+#^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
 >## The TermGraph : TypeGraph conformance relation: path erasure (a subterm position maps to the subtype position of its type) plus node typing, partial on the computation fragment.
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
@@ -34,160 +36,121 @@
 >## Erase a subterm path to the subtype path of its type, if wholly within the data fragment
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term eraseSubtermPath =
+>term eraseSubtermPath = λpath.
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
 #                     ^ source.hydra
 #                      ^ source.hydra keyword.operator.equals.hydra
->  λpath.
+#                       ^ source.hydra
+#                        ^ source.hydra storage.type.function.lambda.hydra
+#                         ^^^^ source.hydra variable.parameter.hydra
+#                             ^ source.hydra punctuation.separator.binder.hydra
+>  let steps := SubtermPath/ path in
 #^^ source.hydra
-#  ^ source.hydra storage.type.function.lambda.hydra
-#   ^^^^ source.hydra variable.parameter.hydra
-#       ^ source.hydra punctuation.separator.binder.hydra
->    let steps := SubtermPath[] path in
-#^^^^ source.hydra
-#    ^^^ source.hydra keyword.control.hydra
-#       ^ source.hydra
-#        ^^^^^ source.hydra variable.other.hydra
-#             ^ source.hydra
-#              ^^ source.hydra keyword.operator.assignment.hydra
-#                ^ source.hydra
-#                 ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                            ^ source.hydra punctuation.definition.projection.begin.hydra
-#                             ^ source.hydra punctuation.definition.projection.end.hydra
-#                              ^ source.hydra
-#                               ^^^^ source.hydra variable.other.hydra
-#                                   ^ source.hydra
-#                                    ^^ source.hydra keyword.control.hydra
->    let go := λacc, step. optionals.match
-#^^^^ source.hydra
-#    ^^^ source.hydra keyword.control.hydra
-#       ^ source.hydra
-#        ^^ source.hydra variable.other.hydra
-#          ^ source.hydra
-#           ^^ source.hydra keyword.operator.assignment.hydra
-#             ^ source.hydra
-#              ^ source.hydra storage.type.function.lambda.hydra
-#               ^^^ source.hydra variable.parameter.hydra
-#                  ^ source.hydra punctuation.separator.binder.hydra
-#                   ^ source.hydra
-#                    ^^^^ source.hydra variable.parameter.hydra
-#                        ^ source.hydra punctuation.separator.binder.hydra
-#                         ^ source.hydra
-#                          ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->          acc
-#^^^^^^^^^^ source.hydra
-#          ^^^ source.hydra variable.other.hydra
->          none
-#^^^^^^^^^^ source.hydra
-#          ^^^^ source.hydra keyword.control.hydra
->          (λstateP.
-#^^^^^^^^^^^ source.hydra
-#           ^ source.hydra storage.type.function.lambda.hydra
-#            ^^^^^^ source.hydra variable.parameter.hydra
-#                  ^ source.hydra punctuation.separator.binder.hydra
->            let out := first stateP in
-#^^^^^^^^^^^^ source.hydra
-#            ^^^ source.hydra keyword.control.hydra
-#               ^ source.hydra
-#                ^^^ source.hydra variable.other.hydra
-#                   ^ source.hydra
-#                    ^^ source.hydra keyword.operator.assignment.hydra
-#                      ^ source.hydra
-#                       ^^^^^ source.hydra variable.other.hydra
-#                            ^ source.hydra
-#                             ^^^^^^ source.hydra variable.other.hydra
-#                                   ^ source.hydra
-#                                    ^^ source.hydra keyword.control.hydra
->            let pendingEntry := second stateP in
-#^^^^^^^^^^^^ source.hydra
-#            ^^^ source.hydra keyword.control.hydra
-#               ^ source.hydra
-#                ^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                            ^ source.hydra
-#                             ^^ source.hydra keyword.operator.assignment.hydra
-#                               ^ source.hydra
-#                                ^^^^^^ source.hydra variable.other.hydra
-#                                      ^ source.hydra
-#                                       ^^^^^^ source.hydra variable.other.hydra
-#                                             ^ source.hydra
-#                                              ^^ source.hydra keyword.control.hydra
->            ifElse
-#^^^^^^^^^^^^ source.hydra
-#            ^^^^^^ source.hydra variable.other.hydra
->              pendingEntry
-#^^^^^^^^^^^^^^ source.hydra
-#              ^^^^^^^^^^^^ source.hydra variable.other.hydra
->              (case SubtermStep step {
-#^^^^^^^^^^^^^^^ source.hydra
-#               ^^^^ source.hydra keyword.control.hydra
-#                   ^ source.hydra
-#                    ^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                               ^ source.hydra
-#                                ^^^^ source.hydra variable.other.hydra
-#                                    ^^^ source.hydra
->                pairFirst _ = given((concat2 out [SubtypeStep{mapKeys}], false)),
-#^^^^^^^^^^^^^^^^ source.hydra
-#                ^^^^^^^^^ source.hydra variable.other.member.hydra
-#                         ^ source.hydra
-#                          ^ source.hydra variable.parameter.hydra
+#  ^^^ source.hydra keyword.control.hydra
+#     ^ source.hydra
+#      ^^^^^ source.hydra variable.other.hydra
+#           ^ source.hydra
+#            ^^ source.hydra keyword.operator.assignment.hydra
+#              ^ source.hydra
+#               ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                          ^ source.hydra punctuation.definition.projection.hydra
 #                           ^ source.hydra
-#                            ^ source.hydra keyword.operator.equals.hydra
-#                             ^ source.hydra
-#                              ^^^^^ source.hydra keyword.control.hydra
-#                                   ^^ source.hydra
-#                                     ^^^^^^^ source.hydra variable.other.hydra
-#                                            ^ source.hydra
-#                                             ^^^ source.hydra variable.other.hydra
-#                                                ^^ source.hydra
-#                                                  ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                             ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                                              ^^^^^^^ source.hydra variable.other.member.hydra
-#                                                                     ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                      ^^^ source.hydra
-#                                                                         ^^^^^ source.hydra constant.language.boolean.hydra
-#                                                                              ^^^^ source.hydra
->                pairSecond _ = given((concat2 out [SubtypeStep{mapValues}], false)),
-#^^^^^^^^^^^^^^^^ source.hydra
-#                ^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                          ^ source.hydra
-#                           ^ source.hydra variable.parameter.hydra
-#                            ^ source.hydra
-#                             ^ source.hydra keyword.operator.equals.hydra
-#                              ^ source.hydra
-#                               ^^^^^ source.hydra keyword.control.hydra
-#                                    ^^ source.hydra
-#                                      ^^^^^^^ source.hydra variable.other.hydra
-#                                             ^ source.hydra
-#                                              ^^^ source.hydra variable.other.hydra
-#                                                 ^^ source.hydra
-#                                                   ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                              ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                                               ^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                                        ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                         ^^^ source.hydra
-#                                                                            ^^^^^ source.hydra constant.language.boolean.hydra
-#                                                                                 ^^^^ source.hydra
->                _ = none})
-#^^^^^^^^^^^^^^^^ source.hydra
-#                ^ source.hydra keyword.other.wildcard.hydra
+#                            ^^^^ source.hydra variable.other.hydra
+#                                ^ source.hydra
+#                                 ^^ source.hydra keyword.control.hydra
+>  let go := λacc, step. optionals.match
+#^^ source.hydra
+#  ^^^ source.hydra keyword.control.hydra
+#     ^ source.hydra
+#      ^^ source.hydra variable.other.hydra
+#        ^ source.hydra
+#         ^^ source.hydra keyword.operator.assignment.hydra
+#           ^ source.hydra
+#            ^ source.hydra storage.type.function.lambda.hydra
+#             ^^^ source.hydra variable.parameter.hydra
+#                ^ source.hydra punctuation.separator.binder.hydra
 #                 ^ source.hydra
-#                  ^ source.hydra keyword.operator.equals.hydra
-#                   ^ source.hydra
-#                    ^^^^ source.hydra keyword.control.hydra
-#                        ^^^ source.hydra
->              (case SubtermStep step {
-#^^^^^^^^^^^^^^^ source.hydra
-#               ^^^^ source.hydra keyword.control.hydra
-#                   ^ source.hydra
-#                    ^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                               ^ source.hydra
-#                                ^^^^ source.hydra variable.other.hydra
-#                                    ^^^ source.hydra
->                mapEntry _ = given((out, true)),
-#^^^^^^^^^^^^^^^^ source.hydra
-#                ^^^^^^^^ source.hydra variable.other.member.hydra
+#                  ^^^^ source.hydra variable.parameter.hydra
+#                      ^ source.hydra punctuation.separator.binder.hydra
+#                       ^ source.hydra
+#                        ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+>        acc
+#^^^^^^^^ source.hydra
+#        ^^^ source.hydra variable.other.hydra
+>        none
+#^^^^^^^^ source.hydra
+#        ^^^^ source.hydra keyword.control.hydra
+>        (λstateP.
+#^^^^^^^^^ source.hydra
+#         ^ source.hydra storage.type.function.lambda.hydra
+#          ^^^^^^ source.hydra variable.parameter.hydra
+#                ^ source.hydra punctuation.separator.binder.hydra
+>          let out := first stateP in
+#^^^^^^^^^^ source.hydra
+#          ^^^ source.hydra keyword.control.hydra
+#             ^ source.hydra
+#              ^^^ source.hydra variable.other.hydra
+#                 ^ source.hydra
+#                  ^^ source.hydra keyword.operator.assignment.hydra
+#                    ^ source.hydra
+#                     ^^^^^ source.hydra variable.other.hydra
+#                          ^ source.hydra
+#                           ^^^^^^ source.hydra variable.other.hydra
+#                                 ^ source.hydra
+#                                  ^^ source.hydra keyword.control.hydra
+>          let pendingEntry := second stateP in
+#^^^^^^^^^^ source.hydra
+#          ^^^ source.hydra keyword.control.hydra
+#             ^ source.hydra
+#              ^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                          ^ source.hydra
+#                           ^^ source.hydra keyword.operator.assignment.hydra
+#                             ^ source.hydra
+#                              ^^^^^^ source.hydra variable.other.hydra
+#                                    ^ source.hydra
+#                                     ^^^^^^ source.hydra variable.other.hydra
+#                                           ^ source.hydra
+#                                            ^^ source.hydra keyword.control.hydra
+>          ifElse
+#^^^^^^^^^^ source.hydra
+#          ^^^^^^ source.hydra variable.other.hydra
+>            pendingEntry
+#^^^^^^^^^^^^ source.hydra
+#            ^^^^^^^^^^^^ source.hydra variable.other.hydra
+>            (case SubtermStep step {
+#^^^^^^^^^^^^^ source.hydra
+#             ^^^^ source.hydra keyword.control.hydra
+#                 ^ source.hydra
+#                  ^^^^^^^^^^^ source.hydra entity.name.type.hydra
+#                             ^ source.hydra
+#                              ^^^^ source.hydra variable.other.hydra
+#                                  ^^^ source.hydra
+>              pairFirst _ = given (concat2 out [SubtypeStep{mapKeys}], false),
+#^^^^^^^^^^^^^^ source.hydra
+#              ^^^^^^^^^ source.hydra variable.other.member.hydra
+#                       ^ source.hydra
+#                        ^ source.hydra variable.parameter.hydra
+#                         ^ source.hydra
+#                          ^ source.hydra keyword.operator.equals.hydra
+#                           ^ source.hydra
+#                            ^^^^^ source.hydra keyword.control.hydra
+#                                 ^^ source.hydra
+#                                   ^^^^^^^ source.hydra variable.other.hydra
+#                                          ^ source.hydra
+#                                           ^^^ source.hydra variable.other.hydra
+#                                              ^^ source.hydra
+#                                                ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                           ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                                            ^^^^^^^ source.hydra variable.other.member.hydra
+#                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                    ^^^ source.hydra
+#                                                                       ^^^^^ source.hydra constant.language.boolean.hydra
+#                                                                            ^^^ source.hydra
+>              pairSecond _ = given (concat2 out [SubtypeStep{mapValues}], false),
+#^^^^^^^^^^^^^^ source.hydra
+#              ^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                        ^ source.hydra
 #                         ^ source.hydra variable.parameter.hydra
 #                          ^ source.hydra
@@ -195,151 +158,177 @@
 #                            ^ source.hydra
 #                             ^^^^^ source.hydra keyword.control.hydra
 #                                  ^^ source.hydra
-#                                    ^^^ source.hydra variable.other.hydra
-#                                       ^^ source.hydra
-#                                         ^^^^ source.hydra constant.language.boolean.hydra
-#                                             ^^^^ source.hydra
->                _ = optionals.map (λst. (concat2 out [st], false)) (eraseSubtermStep step)})) in
-#^^^^^^^^^^^^^^^^ source.hydra
-#                ^ source.hydra keyword.other.wildcard.hydra
+#                                    ^^^^^^^ source.hydra variable.other.hydra
+#                                           ^ source.hydra
+#                                            ^^^ source.hydra variable.other.hydra
+#                                               ^^ source.hydra
+#                                                 ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                            ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                                             ^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                       ^^^ source.hydra
+#                                                                          ^^^^^ source.hydra constant.language.boolean.hydra
+#                                                                               ^^^ source.hydra
+>              _ = none})
+#^^^^^^^^^^^^^^ source.hydra
+#              ^ source.hydra keyword.other.wildcard.hydra
+#               ^ source.hydra
+#                ^ source.hydra keyword.operator.equals.hydra
 #                 ^ source.hydra
-#                  ^ source.hydra keyword.operator.equals.hydra
-#                   ^ source.hydra
-#                    ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                 ^^ source.hydra
-#                                   ^ source.hydra storage.type.function.lambda.hydra
-#                                    ^^ source.hydra variable.parameter.hydra
-#                                      ^ source.hydra punctuation.separator.binder.hydra
-#                                       ^^ source.hydra
-#                                         ^^^^^^^ source.hydra variable.other.hydra
-#                                                ^ source.hydra
-#                                                 ^^^ source.hydra variable.other.hydra
-#                                                    ^^ source.hydra
-#                                                      ^^ source.hydra variable.other.hydra
-#                                                        ^^^ source.hydra
-#                                                           ^^^^^ source.hydra constant.language.boolean.hydra
-#                                                                ^^^^ source.hydra
-#                                                                    ^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                                    ^ source.hydra
-#                                                                                     ^^^^ source.hydra variable.other.hydra
-#                                                                                         ^^^^^ source.hydra
-#                                                                                              ^^ source.hydra keyword.control.hydra
->    let result := foldl go given(([], false)) steps in
-#^^^^ source.hydra
-#    ^^^ source.hydra keyword.control.hydra
-#       ^ source.hydra
-#        ^^^^^^ source.hydra variable.other.hydra
-#              ^ source.hydra
-#               ^^ source.hydra keyword.operator.assignment.hydra
+#                  ^^^^ source.hydra keyword.control.hydra
+#                      ^^^ source.hydra
+>            (case SubtermStep step {
+#^^^^^^^^^^^^^ source.hydra
+#             ^^^^ source.hydra keyword.control.hydra
 #                 ^ source.hydra
-#                  ^^^^^ source.hydra variable.other.hydra
-#                       ^ source.hydra
-#                        ^^ source.hydra variable.other.hydra
+#                  ^^^^^^^^^^^ source.hydra entity.name.type.hydra
+#                             ^ source.hydra
+#                              ^^^^ source.hydra variable.other.hydra
+#                                  ^^^ source.hydra
+>              mapEntry _ = given (out, true),
+#^^^^^^^^^^^^^^ source.hydra
+#              ^^^^^^^^ source.hydra variable.other.member.hydra
+#                      ^ source.hydra
+#                       ^ source.hydra variable.parameter.hydra
+#                        ^ source.hydra
+#                         ^ source.hydra keyword.operator.equals.hydra
 #                          ^ source.hydra
 #                           ^^^^^ source.hydra keyword.control.hydra
-#                                ^^^^^^ source.hydra
-#                                      ^^^^^ source.hydra constant.language.boolean.hydra
+#                                ^^ source.hydra
+#                                  ^^^ source.hydra variable.other.hydra
+#                                     ^^ source.hydra
+#                                       ^^^^ source.hydra constant.language.boolean.hydra
 #                                           ^^^ source.hydra
-#                                              ^^^^^ source.hydra variable.other.hydra
-#                                                   ^ source.hydra
-#                                                    ^^ source.hydra keyword.control.hydra
->    optionals.bind result (λstateP. ifElse (second stateP) none given(SubtypePath{first stateP}))
-#^^^^ source.hydra
-#    ^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                  ^ source.hydra
-#                   ^^^^^^ source.hydra variable.other.hydra
-#                         ^^ source.hydra
-#                           ^ source.hydra storage.type.function.lambda.hydra
-#                            ^^^^^^ source.hydra variable.parameter.hydra
-#                                  ^ source.hydra punctuation.separator.binder.hydra
+>              _ = optionals.map
+#^^^^^^^^^^^^^^ source.hydra
+#              ^ source.hydra keyword.other.wildcard.hydra
+#               ^ source.hydra
+#                ^ source.hydra keyword.operator.equals.hydra
+#                 ^ source.hydra
+#                  ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+>                  (λst. (concat2 out [st], false))
+#^^^^^^^^^^^^^^^^^^^ source.hydra
+#                   ^ source.hydra storage.type.function.lambda.hydra
+#                    ^^ source.hydra variable.parameter.hydra
+#                      ^ source.hydra punctuation.separator.binder.hydra
+#                       ^^ source.hydra
+#                         ^^^^^^^ source.hydra variable.other.hydra
+#                                ^ source.hydra
+#                                 ^^^ source.hydra variable.other.hydra
+#                                    ^^ source.hydra
+#                                      ^^ source.hydra variable.other.hydra
+#                                        ^^^ source.hydra
+#                                           ^^^^^ source.hydra constant.language.boolean.hydra
+#                                                ^^^ source.hydra
+>                  (eraseSubtermStep step)})) in
+#^^^^^^^^^^^^^^^^^^^ source.hydra
+#                   ^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
 #                                   ^ source.hydra
-#                                    ^^^^^^ source.hydra variable.other.hydra
-#                                          ^^ source.hydra
-#                                            ^^^^^^ source.hydra variable.other.hydra
+#                                    ^^^^ source.hydra variable.other.hydra
+#                                        ^^^^^ source.hydra
+#                                             ^^ source.hydra keyword.control.hydra
+>  let result := foldl go (given ([], false)) steps in
+#^^ source.hydra
+#  ^^^ source.hydra keyword.control.hydra
+#     ^ source.hydra
+#      ^^^^^^ source.hydra variable.other.hydra
+#            ^ source.hydra
+#             ^^ source.hydra keyword.operator.assignment.hydra
+#               ^ source.hydra
+#                ^^^^^ source.hydra variable.other.hydra
+#                     ^ source.hydra
+#                      ^^ source.hydra variable.other.hydra
+#                        ^^ source.hydra
+#                          ^^^^^ source.hydra keyword.control.hydra
+#                               ^^^^^^ source.hydra
+#                                     ^^^^^ source.hydra constant.language.boolean.hydra
+#                                          ^^^ source.hydra
+#                                             ^^^^^ source.hydra variable.other.hydra
 #                                                  ^ source.hydra
-#                                                   ^^^^^^ source.hydra variable.other.hydra
-#                                                         ^^ source.hydra
-#                                                           ^^^^ source.hydra keyword.control.hydra
-#                                                               ^ source.hydra
-#                                                                ^^^^^ source.hydra keyword.control.hydra
-#                                                                     ^ source.hydra
-#                                                                      ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                                                 ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                                                                  ^^^^^ source.hydra variable.other.hydra
-#                                                                                       ^ source.hydra
-#                                                                                        ^^^^^^ source.hydra variable.other.hydra
-#                                                                                              ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                               ^^^ source.hydra
+#                                                   ^^ source.hydra keyword.control.hydra
+>  optionals.bind
+#^^ source.hydra
+#  ^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+>    result
+#^^^^ source.hydra
+#    ^^^^^^ source.hydra variable.other.hydra
+>    (λstateP. ifElse (second stateP) none (given SubtypePath{first stateP}))
+#^^^^^ source.hydra
+#     ^ source.hydra storage.type.function.lambda.hydra
+#      ^^^^^^ source.hydra variable.parameter.hydra
+#            ^ source.hydra punctuation.separator.binder.hydra
+#             ^ source.hydra
+#              ^^^^^^ source.hydra variable.other.hydra
+#                    ^^ source.hydra
+#                      ^^^^^^ source.hydra variable.other.hydra
+#                            ^ source.hydra
+#                             ^^^^^^ source.hydra variable.other.hydra
+#                                   ^^ source.hydra
+#                                     ^^^^ source.hydra keyword.control.hydra
+#                                         ^^ source.hydra
+#                                           ^^^^^ source.hydra keyword.control.hydra
+#                                                ^ source.hydra
+#                                                 ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                            ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                                             ^^^^^ source.hydra variable.other.hydra
+#                                                                  ^ source.hydra
+#                                                                   ^^^^^^ source.hydra variable.other.hydra
+#                                                                         ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                          ^^^ source.hydra
 >
 >## The subtype-side analog of a subterm step on the data fragment, or nothing on the computation fragment
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term eraseSubtermStep =
+>term eraseSubtermStep = λstep. case SubtermStep step {
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
 #                     ^ source.hydra
 #                      ^ source.hydra keyword.operator.equals.hydra
->  λstep. case SubtermStep step {
-#^^ source.hydra
-#  ^ source.hydra storage.type.function.lambda.hydra
-#   ^^^^ source.hydra variable.parameter.hydra
-#       ^ source.hydra punctuation.separator.binder.hydra
-#        ^ source.hydra
-#         ^^^^ source.hydra keyword.control.hydra
-#             ^ source.hydra
-#              ^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                         ^ source.hydra
-#                          ^^^^ source.hydra variable.other.hydra
-#                              ^^^ source.hydra
->      listElement _ = given(SubtypeStep{listElement}),
-#^^^^^^ source.hydra
-#      ^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                 ^ source.hydra
-#                  ^ source.hydra variable.parameter.hydra
-#                   ^ source.hydra
-#                    ^ source.hydra keyword.operator.equals.hydra
-#                     ^ source.hydra
-#                      ^^^^^ source.hydra keyword.control.hydra
-#                           ^ source.hydra
-#                            ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                       ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                        ^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                   ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                    ^^^ source.hydra
->      setElement _ = given(SubtypeStep{setElement}),
-#^^^^^^ source.hydra
-#      ^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                ^ source.hydra
-#                 ^ source.hydra variable.parameter.hydra
-#                  ^ source.hydra
-#                   ^ source.hydra keyword.operator.equals.hydra
-#                    ^ source.hydra
-#                     ^^^^^ source.hydra keyword.control.hydra
-#                          ^ source.hydra
-#                           ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                      ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                       ^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                 ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                  ^^^ source.hydra
->      optionalGiven _ = given(SubtypeStep{optionalElement}),
-#^^^^^^ source.hydra
-#      ^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                   ^ source.hydra
-#                    ^ source.hydra variable.parameter.hydra
-#                     ^ source.hydra
-#                      ^ source.hydra keyword.operator.equals.hydra
 #                       ^ source.hydra
-#                        ^^^^^ source.hydra keyword.control.hydra
-#                             ^ source.hydra
-#                              ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                         ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                          ^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                         ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                          ^^^ source.hydra
->      injectField n = given(SubtypeStep{unionField = n}),
-#^^^^^^ source.hydra
-#      ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                        ^ source.hydra storage.type.function.lambda.hydra
+#                         ^^^^ source.hydra variable.parameter.hydra
+#                             ^ source.hydra punctuation.separator.binder.hydra
+#                              ^ source.hydra
+#                               ^^^^ source.hydra keyword.control.hydra
+#                                   ^ source.hydra
+#                                    ^^^^^^^^^^^ source.hydra entity.name.type.hydra
+#                                               ^ source.hydra
+#                                                ^^^^ source.hydra variable.other.hydra
+#                                                    ^^^ source.hydra
+>    listElement _ = given SubtypeStep{listElement},
+#^^^^ source.hydra
+#    ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#               ^ source.hydra
+#                ^ source.hydra variable.parameter.hydra
+#                 ^ source.hydra
+#                  ^ source.hydra keyword.operator.equals.hydra
+#                   ^ source.hydra
+#                    ^^^^^ source.hydra keyword.control.hydra
+#                         ^ source.hydra
+#                          ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                     ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                      ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                 ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                  ^^ source.hydra
+>    setElement _ = given SubtypeStep{setElement},
+#^^^^ source.hydra
+#    ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#              ^ source.hydra
+#               ^ source.hydra variable.parameter.hydra
+#                ^ source.hydra
+#                 ^ source.hydra keyword.operator.equals.hydra
+#                  ^ source.hydra
+#                   ^^^^^ source.hydra keyword.control.hydra
+#                        ^ source.hydra
+#                         ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                    ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                     ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                               ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                ^^ source.hydra
+>    optionalGiven _ = given SubtypeStep{optionalElement},
+#^^^^ source.hydra
+#    ^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                 ^ source.hydra
 #                  ^ source.hydra variable.parameter.hydra
 #                   ^ source.hydra
@@ -349,37 +338,52 @@
 #                           ^ source.hydra
 #                            ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                       ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                        ^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                  ^ source.hydra
-#                                                   ^ source.hydra keyword.operator.equals.hydra
-#                                                    ^ source.hydra
-#                                                     ^ source.hydra variable.other.hydra
-#                                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                       ^^^ source.hydra
->      recordField n = given(SubtypeStep{recordField = n}),
-#^^^^^^ source.hydra
-#      ^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                 ^ source.hydra
-#                  ^ source.hydra variable.parameter.hydra
-#                   ^ source.hydra
-#                    ^ source.hydra keyword.operator.equals.hydra
-#                     ^ source.hydra
-#                      ^^^^^ source.hydra keyword.control.hydra
-#                           ^ source.hydra
-#                            ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                       ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                        ^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                   ^ source.hydra
-#                                                    ^ source.hydra keyword.operator.equals.hydra
-#                                                     ^ source.hydra
-#                                                      ^ source.hydra variable.other.hydra
+#                                        ^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                        ^^^ source.hydra
->      _ = none}
-#^^^^^^ source.hydra
-#      ^ source.hydra keyword.other.wildcard.hydra
+#                                                        ^^ source.hydra
+>    injectField n = given SubtypeStep{unionField = n},
+#^^^^ source.hydra
+#    ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#               ^ source.hydra
+#                ^ source.hydra variable.parameter.hydra
+#                 ^ source.hydra
+#                  ^ source.hydra keyword.operator.equals.hydra
+#                   ^ source.hydra
+#                    ^^^^^ source.hydra keyword.control.hydra
+#                         ^ source.hydra
+#                          ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                     ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                      ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                ^ source.hydra
+#                                                 ^ source.hydra keyword.operator.equals.hydra
+#                                                  ^ source.hydra
+#                                                   ^ source.hydra variable.other.hydra
+#                                                    ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                     ^^ source.hydra
+>    recordField n = given SubtypeStep{recordField = n},
+#^^^^ source.hydra
+#    ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#               ^ source.hydra
+#                ^ source.hydra variable.parameter.hydra
+#                 ^ source.hydra
+#                  ^ source.hydra keyword.operator.equals.hydra
+#                   ^ source.hydra
+#                    ^^^^^ source.hydra keyword.control.hydra
+#                         ^ source.hydra
+#                          ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                     ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                      ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                 ^ source.hydra
+#                                                  ^ source.hydra keyword.operator.equals.hydra
+#                                                   ^ source.hydra
+#                                                    ^ source.hydra variable.other.hydra
+#                                                     ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                      ^^ source.hydra
+>    _ = none}
+#^^^^ source.hydra
+#    ^ source.hydra keyword.other.wildcard.hydra
+#     ^ source.hydra
+#      ^ source.hydra keyword.operator.equals.hydra
 #       ^ source.hydra
-#        ^ source.hydra keyword.operator.equals.hydra
-#         ^ source.hydra
-#          ^^^^ source.hydra keyword.control.hydra
-#              ^^ source.hydra
+#        ^^^^ source.hydra keyword.control.hydra
+#            ^^ source.hydra

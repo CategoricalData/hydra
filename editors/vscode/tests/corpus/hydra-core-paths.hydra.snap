@@ -1,3 +1,5 @@
+># hydra-syntax: 2
+#^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
 >## Subterm and subtype access, and the term/type graph view of a graph
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
@@ -211,7 +213,7 @@
 >## A sequence of subterm steps forming a path through a term, root first
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->type SubtermPath = wrap(list<SubtermStep>)
+>type SubtermPath = wrap (list SubtermStep)
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -219,11 +221,10 @@
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
 #                   ^^^^ source.hydra support.type.hydra
-#                       ^ source.hydra
-#                        ^^^^ source.hydra support.type.hydra
-#                            ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                             ^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                        ^ source.hydra punctuation.definition.typeargs.end.hydra
+#                       ^^ source.hydra
+#                         ^^^^ source.hydra support.type.hydra
+#                             ^ source.hydra
+#                              ^^^^^^^^^^^ source.hydra entity.name.type.hydra
 #                                         ^^ source.hydra
 >
 >## A function which maps from a term to a particular immediate subterm
@@ -543,7 +544,7 @@
 >## A sequence of subtype steps forming a path through a type, root first
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->type SubtypePath = wrap(list<SubtypeStep>)
+>type SubtypePath = wrap (list SubtypeStep)
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -551,11 +552,10 @@
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
 #                   ^^^^ source.hydra support.type.hydra
-#                       ^ source.hydra
-#                        ^^^^ source.hydra support.type.hydra
-#                            ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                             ^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                        ^ source.hydra punctuation.definition.typeargs.end.hydra
+#                       ^^ source.hydra
+#                         ^^^^ source.hydra support.type.hydra
+#                             ^ source.hydra
+#                              ^^^^^^^^^^^ source.hydra entity.name.type.hydra
 #                                         ^^ source.hydra
 >
 >## A function which maps from a type to a particular immediate subtype
@@ -987,19 +987,17 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  roots: map<Name, TermNode>}
+>  roots: map Name TermNode}
 #^^ source.hydra
 #  ^^^^^ source.hydra variable.other.member.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^ source.hydra support.type.hydra
-#            ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#            ^ source.hydra
 #             ^^^^ source.hydra entity.name.type.hydra
-#                 ^ source.hydra punctuation.separator.type.hydra
-#                  ^ source.hydra
-#                   ^^^^^^^^ source.hydra entity.name.type.hydra
-#                           ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                            ^^ source.hydra
+#                 ^ source.hydra
+#                  ^^^^^^^^ source.hydra entity.name.type.hydra
+#                          ^^ source.hydra
 >
 >## An outgoing link of a term node: an inline subterm, a variable occurrence, or a non-term attribute
 #^^ source.hydra comment.block.documentation.hydra
@@ -1091,16 +1089,15 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  links: list<TermLink>}
+>  links: list TermLink}
 #^^ source.hydra
 #  ^^^^^ source.hydra variable.other.member.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^^ source.hydra support.type.hydra
-#             ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#             ^ source.hydra
 #              ^^^^^^^^ source.hydra entity.name.type.hydra
-#                      ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                       ^^ source.hydra
+#                      ^^ source.hydra
 >
 >## The id of a term-graph node: a root binding name plus a subterm path from that root. A root node's id has an empty path. A letBinding step appears only for an actual nested let inside a binding's term, never as a leading pseudo-step.
 #^^ source.hydra comment.block.documentation.hydra
@@ -1291,19 +1288,17 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  roots: map<Name, TypeNode>}
+>  roots: map Name TypeNode}
 #^^ source.hydra
 #  ^^^^^ source.hydra variable.other.member.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^ source.hydra support.type.hydra
-#            ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#            ^ source.hydra
 #             ^^^^ source.hydra entity.name.type.hydra
-#                 ^ source.hydra punctuation.separator.type.hydra
-#                  ^ source.hydra
-#                   ^^^^^^^^ source.hydra entity.name.type.hydra
-#                           ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                            ^^ source.hydra
+#                 ^ source.hydra
+#                  ^^^^^^^^ source.hydra entity.name.type.hydra
+#                          ^^ source.hydra
 >
 >## An outgoing link of a type node: an inline subtype, a type reference, or a non-type attribute
 #^^ source.hydra comment.block.documentation.hydra
@@ -1383,16 +1378,15 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  links: list<TypeLink>}
+>  links: list TypeLink}
 #^^ source.hydra
 #  ^^^^^ source.hydra variable.other.member.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^^ source.hydra support.type.hydra
-#             ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#             ^ source.hydra
 #              ^^^^^^^^ source.hydra entity.name.type.hydra
-#                      ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                       ^^ source.hydra
+#                      ^^ source.hydra
 >
 >## The id of a type-graph node: a root type name plus a subtype path from that root. A root node's id has an empty path. There is no enclosing-let analog for schemas.
 #^^ source.hydra comment.block.documentation.hydra

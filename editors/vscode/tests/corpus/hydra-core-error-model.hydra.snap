@@ -1,3 +1,5 @@
+># hydra-syntax: 2
+#^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
 >## Error types for core type and term validation
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
@@ -432,16 +434,15 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  fieldNames: list<Name>}
+>  fieldNames: list Name}
 #^^ source.hydra
 #  ^^^^^^^^^^ source.hydra variable.other.member.hydra
 #            ^ source.hydra punctuation.separator.type.hydra
 #             ^ source.hydra
 #              ^^^^ source.hydra support.type.hydra
-#                  ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                  ^ source.hydra
 #                   ^^^^ source.hydra entity.name.type.hydra
-#                       ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                        ^^ source.hydra
+#                       ^^ source.hydra
 >
 >## A forall type parameter name that violates type variable naming conventions (optional)
 #^^ source.hydra comment.block.documentation.hydra
@@ -1285,16 +1286,15 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  variantNames: list<Name>}
+>  variantNames: list Name}
 #^^ source.hydra
 #  ^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #              ^ source.hydra punctuation.separator.type.hydra
 #               ^ source.hydra
 #                ^^^^ source.hydra support.type.hydra
-#                    ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                    ^ source.hydra
 #                     ^^^^ source.hydra entity.name.type.hydra
-#                         ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                          ^^ source.hydra
+#                         ^^ source.hydra
 >
 >## A record term omitting a field declared by its record type
 #^^ source.hydra comment.block.documentation.hydra
@@ -1337,16 +1337,15 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  fieldNames: list<Name>}
+>  fieldNames: list Name}
 #^^ source.hydra
 #  ^^^^^^^^^^ source.hydra variable.other.member.hydra
 #            ^ source.hydra punctuation.separator.type.hydra
 #             ^ source.hydra
 #              ^^^^ source.hydra support.type.hydra
-#                  ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                  ^ source.hydra
 #                   ^^^^ source.hydra entity.name.type.hydra
-#                       ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                        ^^ source.hydra
+#                       ^^ source.hydra
 >
 >## A term annotation directly wrapping another term annotation; annotations should be merged (optional)
 #^^ source.hydra comment.block.documentation.hydra

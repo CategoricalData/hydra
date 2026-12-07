@@ -1,3 +1,5 @@
+># hydra-syntax: 2
+#^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
 >## Effectful test cases for hydra.core.lib.files primitives
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
@@ -4051,7 +4053,7 @@
 #                                           ^^^ source.hydra string.quoted.double.hydra
 #                                              ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                               ^ source.hydra
->                                  (λs. printInt64 (FileStatus[size] s))
+>                                  (λs. printInt64 (FileStatus/size s))
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                  ^ source.hydra
 #                                   ^ source.hydra storage.type.function.lambda.hydra
@@ -4062,13 +4064,12 @@
 #                                                 ^ source.hydra
 #                                                  ^ source.hydra
 #                                                   ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                             ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                                             ^ source.hydra punctuation.definition.projection.hydra
 #                                                              ^^^^ source.hydra variable.other.member.hydra
-#                                                                  ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                                   ^ source.hydra
-#                                                                    ^ source.hydra variable.other.hydra
+#                                                                  ^ source.hydra
+#                                                                   ^ source.hydra variable.other.hydra
+#                                                                    ^ source.hydra
 #                                                                     ^ source.hydra
-#                                                                      ^ source.hydra
 >                                  r)
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                  ^ source.hydra variable.other.hydra
@@ -4230,7 +4231,7 @@
 #                                           ^^^ source.hydra string.quoted.double.hydra
 #                                              ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                               ^ source.hydra
->                                  (λs. case FileType (FileStatus[fileType] s) {
+>                                  (λs. case FileType (FileStatus/fileType s) {
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                  ^ source.hydra
 #                                   ^ source.hydra storage.type.function.lambda.hydra
@@ -4243,14 +4244,13 @@
 #                                                    ^ source.hydra
 #                                                     ^ source.hydra
 #                                                      ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                                ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                                                ^ source.hydra punctuation.definition.projection.hydra
 #                                                                 ^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                                         ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                                          ^ source.hydra
-#                                                                           ^ source.hydra variable.other.hydra
+#                                                                         ^ source.hydra
+#                                                                          ^ source.hydra variable.other.hydra
+#                                                                           ^ source.hydra
 #                                                                            ^ source.hydra
 #                                                                             ^ source.hydra
-#                                                                              ^ source.hydra
 >                                      block `_x` = "block",
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                      ^^^^^ source.hydra variable.other.hydra
@@ -4811,7 +4811,7 @@
 #                                               ^^^ source.hydra string.quoted.double.hydra
 #                                                  ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                   ^ source.hydra
->                                      (λs. case FileType (FileStatus[fileType] s) {
+>                                      (λs. case FileType (FileStatus/fileType s) {
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                      ^ source.hydra
 #                                       ^ source.hydra storage.type.function.lambda.hydra
@@ -4824,14 +4824,13 @@
 #                                                        ^ source.hydra
 #                                                         ^ source.hydra
 #                                                          ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                                    ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                                                    ^ source.hydra punctuation.definition.projection.hydra
 #                                                                     ^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                                             ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                                              ^ source.hydra
-#                                                                               ^ source.hydra variable.other.hydra
+#                                                                             ^ source.hydra
+#                                                                              ^ source.hydra variable.other.hydra
+#                                                                               ^ source.hydra
 #                                                                                ^ source.hydra
 #                                                                                 ^ source.hydra
-#                                                                                  ^ source.hydra
 >                                          block `_x` = "block",
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                          ^^^^^ source.hydra variable.other.hydra
@@ -5168,7 +5167,7 @@
 #                                               ^^^ source.hydra string.quoted.double.hydra
 #                                                  ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                   ^ source.hydra
->                                      (λs. case FileType (FileStatus[fileType] s) {
+>                                      (λs. case FileType (FileStatus/fileType s) {
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                      ^ source.hydra
 #                                       ^ source.hydra storage.type.function.lambda.hydra
@@ -5181,14 +5180,13 @@
 #                                                        ^ source.hydra
 #                                                         ^ source.hydra
 #                                                          ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                                    ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                                                    ^ source.hydra punctuation.definition.projection.hydra
 #                                                                     ^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                                             ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                                              ^ source.hydra
-#                                                                               ^ source.hydra variable.other.hydra
+#                                                                             ^ source.hydra
+#                                                                              ^ source.hydra variable.other.hydra
+#                                                                               ^ source.hydra
 #                                                                                ^ source.hydra
 #                                                                                 ^ source.hydra
-#                                                                                  ^ source.hydra
 >                                          block `_x` = "block",
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                          ^^^^^ source.hydra variable.other.hydra
@@ -5485,7 +5483,7 @@
 #                                               ^^^ source.hydra string.quoted.double.hydra
 #                                                  ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                   ^ source.hydra
->                                      (λs. case FileType (FileStatus[fileType] s) {
+>                                      (λs. case FileType (FileStatus/fileType s) {
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                      ^ source.hydra
 #                                       ^ source.hydra storage.type.function.lambda.hydra
@@ -5498,14 +5496,13 @@
 #                                                        ^ source.hydra
 #                                                         ^ source.hydra
 #                                                          ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                                    ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                                                    ^ source.hydra punctuation.definition.projection.hydra
 #                                                                     ^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                                             ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                                              ^ source.hydra
-#                                                                               ^ source.hydra variable.other.hydra
+#                                                                             ^ source.hydra
+#                                                                              ^ source.hydra variable.other.hydra
+#                                                                               ^ source.hydra
 #                                                                                ^ source.hydra
 #                                                                                 ^ source.hydra
-#                                                                                  ^ source.hydra
 >                                          block `_x` = "block",
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                          ^^^^^ source.hydra variable.other.hydra
@@ -5812,7 +5809,7 @@
 #                                           ^^^ source.hydra string.quoted.double.hydra
 #                                              ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                               ^ source.hydra
->                                  (λs. case FileType (FileStatus[fileType] s) {
+>                                  (λs. case FileType (FileStatus/fileType s) {
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                  ^ source.hydra
 #                                   ^ source.hydra storage.type.function.lambda.hydra
@@ -5825,14 +5822,13 @@
 #                                                    ^ source.hydra
 #                                                     ^ source.hydra
 #                                                      ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                                ^ source.hydra punctuation.definition.projection.begin.hydra
+#                                                                ^ source.hydra punctuation.definition.projection.hydra
 #                                                                 ^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                                         ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                                          ^ source.hydra
-#                                                                           ^ source.hydra variable.other.hydra
+#                                                                         ^ source.hydra
+#                                                                          ^ source.hydra variable.other.hydra
+#                                                                           ^ source.hydra
 #                                                                            ^ source.hydra
 #                                                                             ^ source.hydra
-#                                                                              ^ source.hydra
 >                                      block `_x` = "block",
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                      ^^^^^ source.hydra variable.other.hydra
@@ -6489,7 +6485,7 @@
 #                                           ^^^ source.hydra string.quoted.double.hydra
 #                                              ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                               ^ source.hydra
->                                  (λt. FilePath[] t)
+>                                  (λt. FilePath/ t)
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                  ^ source.hydra
 #                                   ^ source.hydra storage.type.function.lambda.hydra
@@ -6497,11 +6493,10 @@
 #                                     ^ source.hydra punctuation.separator.binder.hydra
 #                                      ^ source.hydra
 #                                       ^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                               ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                 ^ source.hydra
-#                                                  ^ source.hydra variable.other.hydra
-#                                                   ^ source.hydra
+#                                               ^ source.hydra punctuation.definition.projection.hydra
+#                                                ^ source.hydra
+#                                                 ^ source.hydra variable.other.hydra
+#                                                  ^ source.hydra
 >                                  r)
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                  ^ source.hydra variable.other.hydra
@@ -6735,7 +6730,7 @@
 #                                               ^^^ source.hydra string.quoted.double.hydra
 #                                                  ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                   ^ source.hydra
->                                      (λt. FilePath[] t)
+>                                      (λt. FilePath/ t)
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                      ^ source.hydra
 #                                       ^ source.hydra storage.type.function.lambda.hydra
@@ -6743,11 +6738,10 @@
 #                                         ^ source.hydra punctuation.separator.binder.hydra
 #                                          ^ source.hydra
 #                                           ^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                   ^ source.hydra punctuation.definition.projection.begin.hydra
-#                                                    ^ source.hydra punctuation.definition.projection.end.hydra
-#                                                     ^ source.hydra
-#                                                      ^ source.hydra variable.other.hydra
-#                                                       ^ source.hydra
+#                                                   ^ source.hydra punctuation.definition.projection.hydra
+#                                                    ^ source.hydra
+#                                                     ^ source.hydra variable.other.hydra
+#                                                      ^ source.hydra
 >                                      r)
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                      ^ source.hydra variable.other.hydra

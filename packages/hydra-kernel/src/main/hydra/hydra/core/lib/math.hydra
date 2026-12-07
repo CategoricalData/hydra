@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Primitives in the hydra.core.lib.math module.
 ##
 ## @comment The core arithmetic operations -- add, sub, mul, negate -- are polymorphic over the numeric class: fixed-width integer types wrap in two's complement, bigint is arbitrary-precision, and floating-point types follow IEEE 754.
@@ -21,7 +22,7 @@ import hydra.core.typing
 ## @requirement boundaryAndSpecialValues: abs at the signed-integer minimum value wraps to itself (not representable as its positive magnitude); abs of signed zero preserves sign to +0; abs(NaN) is NaN; abs(-Infinity) is +Infinity.
 ##
 ## @param x: the value whose magnitude is computed
-primitive abs ∀x. (numeric x) ⇒ (x: x) : x
+primitive abs : ∀x. (x: x) → x where numeric x
 
 ## The arc cosine of a floating-point number.
 ##
@@ -33,7 +34,7 @@ primitive abs ∀x. (numeric x) ⇒ (x: x) : x
 ## @requirement outOfDomainIsNanSpecialValuesPropagate: acos of an argument outside [-1, +1] (including +-Infinity) is NaN; acos(NaN) is NaN.
 ##
 ## @param x: the cosine value whose arc cosine is computed
-primitive acos (x: float64) : float64
+primitive acos : (x: float64) → float64
 
 ## The hyperbolic arc cosine of a floating-point number.
 ##
@@ -45,7 +46,7 @@ primitive acos (x: float64) : float64
 ## @requirement outOfDomainIsNanAsymmetricAtInfinity: acosh of an argument less than 1 (including -Infinity) is NaN; acosh(+Infinity) is +Infinity; acosh(NaN) is NaN.
 ##
 ## @param x: the value whose inverse hyperbolic cosine is computed
-primitive acosh (x: float64) : float64
+primitive acosh : (x: float64) → float64
 
 ## Numeric addition.
 ##
@@ -59,7 +60,7 @@ primitive acosh (x: float64) : float64
 ##
 ## @param x: the first addend
 ## @param y: the second addend
-primitive add ∀x. (numeric x) ⇒ (x: x, y: x) : x
+primitive add : ∀x. (x: x) → (y: x) → x where numeric x
 
 ## Floating-point addition.
 ##
@@ -72,7 +73,7 @@ primitive add ∀x. (numeric x) ⇒ (x: x, y: x) : x
 ##
 ## @param x: the first addend
 ## @param y: the second addend
-primitive addFloat64 (x: float64, y: float64) : float64
+primitive addFloat64 : (x: float64) → (y: float64) → float64
 
 ## The arc sine of a floating-point number.
 ##
@@ -84,7 +85,7 @@ primitive addFloat64 (x: float64, y: float64) : float64
 ## @requirement outOfDomainIsNanSpecialValuesPropagate: asin of an argument outside [-1, +1] (including +-Infinity) is NaN; asin(NaN) is NaN.
 ##
 ## @param x: the sine value whose arc sine is computed
-primitive asin (x: float64) : float64
+primitive asin : (x: float64) → float64
 
 ## The hyperbolic arc sine of a floating-point number.
 ##
@@ -95,7 +96,7 @@ primitive asin (x: float64) : float64
 ## @requirement oddSymmetryAtInfinityNanPropagates: asinh(+-Infinity) is +-Infinity respectively (odd symmetry preserved at the boundary); asinh(NaN) is NaN.
 ##
 ## @param x: the value whose inverse hyperbolic sine is computed
-primitive asinh (x: float64) : float64
+primitive asinh : (x: float64) → float64
 
 ## The arc tangent of a floating-point number.
 ##
@@ -106,7 +107,7 @@ primitive asinh (x: float64) : float64
 ## @requirement saturatesAtInfinityNanPropagates: atan of +-Infinity saturates to +-pi/2 respectively (rather than NaN); atan(NaN) is NaN.
 ##
 ## @param x: the tangent value whose arc tangent is computed
-primitive atan (x: float64) : float64
+primitive atan : (x: float64) → float64
 
 ## The two-argument arc tangent (atan2).
 ##
@@ -119,7 +120,7 @@ primitive atan (x: float64) : float64
 ##
 ## @param y: the ordinate (y-coordinate)
 ## @param x: the abscissa (x-coordinate)
-primitive atan2 (y: float64, x: float64) : float64
+primitive atan2 : (y: float64) → (x: float64) → float64
 
 ## The hyperbolic arc tangent of a floating-point number.
 ##
@@ -130,7 +131,7 @@ primitive atan2 (y: float64, x: float64) : float64
 ## @requirement boundaryIsInfiniteOutOfDomainIsNan: atanh at the boundary (+-1) is +-Infinity respectively; atanh of an argument outside [-1, +1] (including +-Infinity) is NaN; atanh(NaN) is NaN.
 ##
 ## @param x: the value whose inverse hyperbolic tangent is computed
-primitive atanh (x: float64) : float64
+primitive atanh : (x: float64) → float64
 
 ## The smallest integer greater than or equal to the argument, as a float.
 ##
@@ -142,7 +143,7 @@ primitive atanh (x: float64) : float64
 ## @requirement ieeeSpecialValuesPassThrough: ceiling of +-Infinity or NaN passes the value through unchanged.
 ##
 ## @param x: the value to round up toward positive infinity
-primitive ceiling (x: float64) : float64
+primitive ceiling : (x: float64) → float64
 
 ## The cosine of a floating-point number.
 ##
@@ -153,7 +154,7 @@ primitive ceiling (x: float64) : float64
 ## @requirement undefinedAtInfinityNanPropagates: cos of +-Infinity is NaN; cos(NaN) is NaN.
 ##
 ## @param x: the angle in radians
-primitive cos (x: float64) : float64
+primitive cos : (x: float64) → float64
 
 ## The hyperbolic cosine of a floating-point number.
 ##
@@ -164,7 +165,7 @@ primitive cos (x: float64) : float64
 ## @requirement evenSymmetryAtInfinityNanPropagates: cosh(+-Infinity) is +Infinity (even symmetry -- both signs saturate to the same value); cosh(NaN) is NaN.
 ##
 ## @param x: the value whose hyperbolic cosine is computed
-primitive cosh (x: float64) : float64
+primitive cosh : (x: float64) → float64
 
 ## Integral division, or none if dividing by zero.
 ##
@@ -180,7 +181,7 @@ primitive cosh (x: float64) : float64
 ##
 ## @param x: the dividend
 ## @param y: the divisor
-primitive div ∀x. (integral x) ⇒ (x: x, y: x) : optional<x>
+primitive div : ∀x. (x: x) → (y: x) → optional x where integral x
 
 ## Floating-point division.
 ##
@@ -195,7 +196,7 @@ primitive div ∀x. (integral x) ⇒ (x: x, y: x) : optional<x>
 ##
 ## @param x: the dividend
 ## @param y: the divisor
-primitive divide ∀x. (fractional x) ⇒ (x: x, y: x) : x
+primitive divide : ∀x. (x: x) → (y: x) → x where fractional x
 
 ## Euler's constant (the base of the natural logarithm).
 ##
@@ -203,7 +204,7 @@ primitive divide ∀x. (fractional x) ⇒ (x: x, y: x) : x
 ## @comment Corresponds to Haskell's exp 1 :: Double.
 ## @availableSince 0.15
 ## @requirement isEulersConstant: e is the float64 value nearest to Euler's number, equal to exp(1).
-primitive e () : float64
+primitive e : float64
 
 ## Test whether a value is even.
 ##
@@ -215,7 +216,7 @@ primitive e () : float64
 ## @requirement testsDivisibilityByTwo: even returns true exactly when the argument is divisible by 2, for every integral type, including at the signed-integer minimum value and for negative values (parity is preserved under two's-complement wraparound).
 ##
 ## @param x: the value to test for evenness
-primitive even ∀x. (integral x) ⇒ (x: x) : boolean
+primitive even : ∀x. (x: x) → boolean where integral x
 
 ## The exponential function.
 ##
@@ -226,7 +227,7 @@ primitive even ∀x. (integral x) ⇒ (x: x) : boolean
 ## @requirement saturatesAtInfinityNanPropagates: exp(-Infinity) underflows to +0; exp(+Infinity) is +Infinity; exp(NaN) is NaN.
 ##
 ## @param x: the exponent
-primitive exp (x: float64) : float64
+primitive exp : (x: float64) → float64
 
 ## The largest integer less than or equal to the argument, as a float.
 ##
@@ -238,7 +239,7 @@ primitive exp (x: float64) : float64
 ## @requirement ieeeSpecialValuesPassThrough: floor of +-Infinity or NaN passes the value through unchanged.
 ##
 ## @param x: the value to round down toward negative infinity
-primitive floor (x: float64) : float64
+primitive floor : (x: float64) → float64
 
 ## The natural logarithm.
 ##
@@ -249,7 +250,7 @@ primitive floor (x: float64) : float64
 ## @requirement boundaryIsNegativeInfinityNegativeIsNan: log of zero (either sign) is -Infinity; log of a negative argument is NaN; log(+Infinity) is +Infinity; log(NaN) is NaN.
 ##
 ## @param x: the value whose natural logarithm is computed
-primitive log (x: float64) : float64
+primitive log : (x: float64) → float64
 
 ## Logarithm of the second argument in the base of the first.
 ##
@@ -262,7 +263,7 @@ primitive log (x: float64) : float64
 ##
 ## @param b: the logarithm base
 ## @param x: the value whose logarithm is computed
-primitive logBase (b: float64, x: float64) : float64
+primitive logBase : (b: float64) → (x: float64) → float64
 
 ## Integral modulus, or none if dividing by zero.
 ##
@@ -277,7 +278,7 @@ primitive logBase (b: float64, x: float64) : float64
 ##
 ## @param x: the dividend
 ## @param y: the divisor
-primitive mod ∀x. (integral x) ⇒ (x: x, y: x) : optional<x>
+primitive mod : ∀x. (x: x) → (y: x) → optional x where integral x
 
 ## Numeric multiplication.
 ##
@@ -291,7 +292,7 @@ primitive mod ∀x. (integral x) ⇒ (x: x, y: x) : optional<x>
 ##
 ## @param x: the first factor
 ## @param y: the second factor
-primitive mul ∀x. (numeric x) ⇒ (x: x, y: x) : x
+primitive mul : ∀x. (x: x) → (y: x) → x where numeric x
 
 ## Floating-point multiplication.
 ##
@@ -304,7 +305,7 @@ primitive mul ∀x. (numeric x) ⇒ (x: x, y: x) : x
 ##
 ## @param x: the first factor
 ## @param y: the second factor
-primitive mulFloat64 (x: float64, y: float64) : float64
+primitive mulFloat64 : (x: float64) → (y: float64) → float64
 
 ## Numeric negation.
 ##
@@ -317,7 +318,7 @@ primitive mulFloat64 (x: float64, y: float64) : float64
 ## @requirement boundaryAndIeeeSpecialValues: negate at a signed fixed-width integer type's minimum value wraps to itself (not representable as its positive magnitude); negate on bigint beyond int64 range remains exact; negate on float64/float32 flips the sign of zero and of infinity, and preserves NaN.
 ##
 ## @param x: the value to negate
-primitive negate ∀x. (numeric x) ⇒ (x: x) : x
+primitive negate : ∀x. (x: x) → x where numeric x
 
 ## Negate a floating-point number.
 ##
@@ -328,7 +329,7 @@ primitive negate ∀x. (numeric x) ⇒ (x: x) : x
 ## @requirement negatesFloat64Values: negateFloat64 flips the sign of its float64 argument, including zero.
 ##
 ## @param x: the value to negate
-primitive negateFloat64 (x: float64) : float64
+primitive negateFloat64 : (x: float64) → float64
 
 ## Test whether a value is odd.
 ##
@@ -339,7 +340,7 @@ primitive negateFloat64 (x: float64) : float64
 ## @requirement testsNonDivisibilityByTwo: odd returns true exactly when the argument is not divisible by 2, for every integral type, including at the signed-integer minimum value and for negative values.
 ##
 ## @param x: the value to test for oddness
-primitive odd ∀x. (integral x) ⇒ (x: x) : boolean = λx. not (even x)
+primitive odd : ∀x. (x: x) → boolean where integral x = λx. not (even x)
 
 ## The mathematical constant pi.
 ##
@@ -347,7 +348,7 @@ primitive odd ∀x. (integral x) ⇒ (x: x) : boolean = λx. not (even x)
 ## @comment Corresponds to Haskell's pi :: Double.
 ## @availableSince 0.15
 ## @requirement isPiConstant: pi is the float64 value nearest to the mathematical constant pi.
-primitive pi () : float64
+primitive pi : float64
 
 ## Raise the first argument to the power of the second.
 ##
@@ -360,7 +361,7 @@ primitive pi () : float64
 ##
 ## @param x: the base
 ## @param y: the exponent
-primitive pow (x: float64, y: float64) : float64
+primitive pow : (x: float64) → (y: float64) → float64
 
 ## Construct the half-open integer range from the first argument up to (but excluding) the second.
 ##
@@ -372,7 +373,7 @@ primitive pow (x: float64, y: float64) : float64
 ##
 ## @param a: the inclusive lower bound of the range
 ## @param b: the exclusive upper bound of the range
-primitive range (a: int32, b: int32) : list<int32>
+primitive range : (a: int32) → (b: int32) → list int32
 
 ## Integral remainder, or none if dividing by zero.
 ##
@@ -388,7 +389,7 @@ primitive range (a: int32, b: int32) : list<int32>
 ##
 ## @param x: the dividend
 ## @param y: the divisor
-primitive rem ∀x. (integral x) ⇒ (x: x, y: x) : optional<x>
+primitive rem : ∀x. (x: x) → (y: x) → optional x where integral x
 
 ## Round a floating-point number to the nearest integer-valued float.
 ##
@@ -400,7 +401,7 @@ primitive rem ∀x. (integral x) ⇒ (x: x, y: x) : optional<x>
 ## @requirement ieeeSpecialValuesPassThrough: round of +-Infinity or NaN passes the value through unchanged.
 ##
 ## @param x: the value to round to the nearest integer
-primitive round (x: float64) : float64
+primitive round : (x: float64) → float64
 
 ## Round a float32 to the given number of decimal places.
 ##
@@ -413,7 +414,7 @@ primitive round (x: float64) : float64
 ##
 ## @param n: the number of decimal places to round to
 ## @param x: the float32 value to round
-primitive roundFloat32 (n: int32, x: float32) : float32
+primitive roundFloat32 : (n: int32) → (x: float32) → float32
 
 ## Round a float64 to the given number of decimal places.
 ##
@@ -426,7 +427,7 @@ primitive roundFloat32 (n: int32, x: float32) : float32
 ##
 ## @param n: the number of decimal places to round to
 ## @param x: the float64 value to round
-primitive roundFloat64 (n: int32, x: float64) : float64
+primitive roundFloat64 : (n: int32) → (x: float64) → float64
 
 ## Numeric sign.
 ##
@@ -439,7 +440,7 @@ primitive roundFloat64 (n: int32, x: float64) : float64
 ## @requirement preservesSignedZeroAndNan: signum of signed zero returns that same signed zero (not collapsed to a single zero), and signum(NaN) is NaN -- a naive positive/negative/else-zero branch implementation gets both of these cases wrong and must not be used.
 ##
 ## @param x: the value whose sign is computed
-primitive signum ∀x. (numeric x) ⇒ (x: x) : x
+primitive signum : ∀x. (x: x) → x where numeric x
 
 ## The sine of a floating-point number.
 ##
@@ -450,7 +451,7 @@ primitive signum ∀x. (numeric x) ⇒ (x: x) : x
 ## @requirement undefinedAtInfinityNanPropagates: sin of +-Infinity is NaN (not a finite oscillation); sin(NaN) is NaN.
 ##
 ## @param x: the angle in radians
-primitive sin (x: float64) : float64
+primitive sin : (x: float64) → float64
 
 ## The hyperbolic sine of a floating-point number.
 ##
@@ -461,7 +462,7 @@ primitive sin (x: float64) : float64
 ## @requirement oddSymmetryAtInfinityNanPropagates: sinh(+-Infinity) is +-Infinity respectively; sinh(NaN) is NaN.
 ##
 ## @param x: the value whose hyperbolic sine is computed
-primitive sinh (x: float64) : float64
+primitive sinh : (x: float64) → float64
 
 ## The non-negative square root of a floating-point number.
 ##
@@ -473,7 +474,7 @@ primitive sinh (x: float64) : float64
 ## @requirement preservesSignOfZeroNegativeIsNan: sqrt(-0) is -0 (sign preserved, distinct from sqrt(+0) = +0); sqrt of a negative argument (including -Infinity) is NaN; sqrt(+Infinity) is +Infinity; sqrt(NaN) is NaN.
 ##
 ## @param x: the value whose square root is computed
-primitive sqrt (x: float64) : float64
+primitive sqrt : (x: float64) → float64
 
 ## Numeric subtraction.
 ##
@@ -487,7 +488,7 @@ primitive sqrt (x: float64) : float64
 ##
 ## @param x: the minuend
 ## @param y: the subtrahend
-primitive sub ∀x. (numeric x) ⇒ (x: x, y: x) : x
+primitive sub : ∀x. (x: x) → (y: x) → x where numeric x
 
 ## Floating-point subtraction.
 ##
@@ -500,7 +501,7 @@ primitive sub ∀x. (numeric x) ⇒ (x: x, y: x) : x
 ##
 ## @param x: the minuend
 ## @param y: the subtrahend
-primitive subFloat64 (x: float64, y: float64) : float64
+primitive subFloat64 : (x: float64) → (y: float64) → float64
 
 ## The tangent of a floating-point number.
 ##
@@ -511,7 +512,7 @@ primitive subFloat64 (x: float64, y: float64) : float64
 ## @requirement undefinedAtInfinityNanPropagates: tan of +-Infinity is NaN; tan(NaN) is NaN.
 ##
 ## @param x: the angle in radians
-primitive tan (x: float64) : float64
+primitive tan : (x: float64) → float64
 
 ## The hyperbolic tangent of a floating-point number.
 ##
@@ -522,7 +523,7 @@ primitive tan (x: float64) : float64
 ## @requirement saturatesAtInfinityNanPropagates: tanh(+-Infinity) saturates to +-1 respectively; tanh(NaN) is NaN.
 ##
 ## @param x: the value whose hyperbolic tangent is computed
-primitive tanh (x: float64) : float64
+primitive tanh : (x: float64) → float64
 
 ## Truncate a floating-point number toward zero, as a float.
 ##
@@ -534,4 +535,4 @@ primitive tanh (x: float64) : float64
 ## @requirement ieeeSpecialValuesPassThrough: truncate of +-Infinity or NaN passes the value through unchanged.
 ##
 ## @param x: the value to truncate toward zero
-primitive truncate (x: float64) : float64
+primitive truncate : (x: float64) → float64

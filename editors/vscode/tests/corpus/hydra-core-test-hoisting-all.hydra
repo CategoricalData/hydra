@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Hydra's hoisting test suite
 module hydra.core.test.hoisting.all
 

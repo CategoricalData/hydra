@@ -1,3 +1,5 @@
+># hydra-syntax: 2
+#^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
 >## Primitives in the hydra.core.lib.text module.
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
@@ -63,25 +65,25 @@
 #  ^ source.hydra comment.block.documentation.hydra
 #   ^^^^^^ source.hydra comment.block.documentation.hydra keyword.other.documentation.directive.hydra
 #         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->primitive decodeUtf8 (bytes: binary) : either<string, string>
+>primitive decodeUtf8 : (bytes: binary) → either string string
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
 #          ^^^^^^^^^^ source.hydra entity.name.function.hydra
-#                    ^^ source.hydra
-#                      ^^^^^ source.hydra variable.other.member.hydra
-#                           ^ source.hydra punctuation.separator.type.hydra
-#                            ^ source.hydra
-#                             ^^^^^^ source.hydra support.type.hydra
-#                                   ^^ source.hydra
-#                                     ^ source.hydra punctuation.separator.type.hydra
-#                                      ^ source.hydra
-#                                       ^^^^^^ source.hydra support.type.hydra
-#                                             ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                                              ^^^^^^ source.hydra support.type.hydra
-#                                                    ^ source.hydra punctuation.separator.type.hydra
-#                                                     ^ source.hydra
-#                                                      ^^^^^^ source.hydra support.type.hydra
-#                                                            ^ source.hydra punctuation.definition.typeargs.end.hydra
+#                    ^ source.hydra
+#                     ^ source.hydra punctuation.separator.type.hydra
+#                      ^^ source.hydra
+#                        ^^^^^ source.hydra variable.other.member.hydra
+#                             ^ source.hydra punctuation.separator.type.hydra
+#                              ^ source.hydra
+#                               ^^^^^^ source.hydra support.type.hydra
+#                                     ^^ source.hydra
+#                                       ^ source.hydra keyword.control.arrow.hydra
+#                                        ^ source.hydra
+#                                         ^^^^^^ source.hydra support.type.hydra
+#                                               ^ source.hydra
+#                                                ^^^^^^ source.hydra support.type.hydra
+#                                                      ^ source.hydra
+#                                                       ^^^^^^ source.hydra support.type.hydra
 >
 >## Encode text as a sequence of UTF-8 bytes.
 #^^ source.hydra comment.block.documentation.hydra
@@ -111,16 +113,18 @@
 #  ^ source.hydra comment.block.documentation.hydra
 #   ^^^^^^ source.hydra comment.block.documentation.hydra keyword.other.documentation.directive.hydra
 #         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->primitive encodeUtf8 (text: string) : binary
+>primitive encodeUtf8 : (text: string) → binary
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
 #          ^^^^^^^^^^ source.hydra entity.name.function.hydra
-#                    ^^ source.hydra
-#                      ^^^^ source.hydra variable.other.member.hydra
-#                          ^ source.hydra punctuation.separator.type.hydra
-#                           ^ source.hydra
-#                            ^^^^^^ source.hydra support.type.hydra
-#                                  ^^ source.hydra
-#                                    ^ source.hydra punctuation.separator.type.hydra
-#                                     ^ source.hydra
-#                                      ^^^^^^ source.hydra support.type.hydra
+#                    ^ source.hydra
+#                     ^ source.hydra punctuation.separator.type.hydra
+#                      ^^ source.hydra
+#                        ^^^^ source.hydra variable.other.member.hydra
+#                            ^ source.hydra punctuation.separator.type.hydra
+#                             ^ source.hydra
+#                              ^^^^^^ source.hydra support.type.hydra
+#                                    ^^ source.hydra
+#                                      ^ source.hydra keyword.control.arrow.hydra
+#                                       ^ source.hydra
+#                                        ^^^^^^ source.hydra support.type.hydra

@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Test cases for hydra.core.lib.optionals primitives
 module hydra.core.test.lib.optionals
 
@@ -27,10 +28,10 @@ term allTests =
               universal = UniversalTestCase{
                 actual = λ_. (λmx. `optional` (λn. printInt32 n) mx)
                       (optionals.apply
-                        given(λx. add 3:int32 x)
-                        given(5:int32)),
+                        (given (λx. add 3:int32 x))
+                        (given 5:int32)),
                 expected = λ_. (λmx. `optional` (λn. printInt32 n) mx)
-                      given(8:int32)}},
+                      (given 8:int32)}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.optionals.apply.appliesFunctionWhenBothGiven"}]},
@@ -39,7 +40,7 @@ term allTests =
             case = TestCase{
               universal = UniversalTestCase{
                 actual = λ_. (λmx. `optional` (λn. printInt32 n) mx)
-                      (optionals.apply none given(5:int32)),
+                      (optionals.apply none (given 5:int32)),
                 expected = λ_. (λmx. `optional` (λn. printInt32 n) mx)
                       none}},
             description = none,
@@ -51,7 +52,7 @@ term allTests =
               universal = UniversalTestCase{
                 actual = λ_. (λmx. `optional` (λn. printInt32 n) mx)
                       (optionals.apply
-                        given(λx. add 3:int32 x)
+                        (given (λx. add 3:int32 x))
                         none),
                 expected = λ_. (λmx. `optional` (λn. printInt32 n) mx)
                       none}},
@@ -69,10 +70,10 @@ term allTests =
               universal = UniversalTestCase{
                 actual = λ_. (λmx. `optional` (λn. printInt32 n) mx)
                       (optionals.bind
-                        given(5:int32)
-                        (λx. given(mul x 2:int32))),
+                        (given 5:int32)
+                        (λx. given (mul x 2:int32))),
                 expected = λ_. (λmx. `optional` (λn. printInt32 n) mx)
-                      given(10:int32)}},
+                      (given 10:int32)}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.optionals.bind.chainsOnGivenPropagatesNone"}]},
@@ -83,7 +84,7 @@ term allTests =
                 actual = λ_. (λmx. `optional` (λn. printInt32 n) mx)
                       (optionals.bind
                         none
-                        (λx. given(mul x 2:int32))),
+                        (λx. given (mul x 2:int32))),
                 expected = λ_. (λmx. `optional` (λn. printInt32 n) mx)
                       none}},
             description = none,
@@ -102,15 +103,15 @@ term allTests =
                       (optionals.compose
                         (λx. ifElse
                             (lte x 5:int32)
-                            given(add x 1:int32)
+                            (given (add x 1:int32))
                             none)
                         (λy. ifElse
                             (gte y 5:int32)
-                            given(mul y 2:int32)
+                            (given (mul y 2:int32))
                             none)
                         5:int32),
                 expected = λ_. (λmx. `optional` (λn. printInt32 n) mx)
-                      given(12:int32)}},
+                      (given 12:int32)}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.optionals.compose.kleisliComposesShortCircuitingOnNone"}]},
@@ -122,11 +123,11 @@ term allTests =
                       (optionals.compose
                         (λx. ifElse
                             (lte x 5:int32)
-                            given(add x 1:int32)
+                            (given (add x 1:int32))
                             none)
                         (λy. ifElse
                             (gte y 5:int32)
-                            given(mul y 2:int32)
+                            (given (mul y 2:int32))
                             none)
                         10:int32),
                 expected = λ_. (λmx. `optional` (λn. printInt32 n) mx)
@@ -142,11 +143,11 @@ term allTests =
                       (optionals.compose
                         (λx. ifElse
                             (lte x 5:int32)
-                            given(add x 1:int32)
+                            (given (add x 1:int32))
                             none)
                         (λy. ifElse
                             (gte y 5:int32)
-                            given(mul y 2:int32)
+                            (given (mul y 2:int32))
                             none)
                         3:int32),
                 expected = λ_. (λmx. `optional` (λn. printInt32 n) mx)
@@ -166,7 +167,7 @@ term allTests =
                 actual = λ_. (λmx. `optional` (λn. printInt32 n) mx)
                       (optionals.given 42:int32),
                 expected = λ_. (λmx. `optional` (λn. printInt32 n) mx)
-                      given(42:int32)}},
+                      (given 42:int32)}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.optionals.given.wrapsValueAsPresent"}]},
@@ -177,7 +178,7 @@ term allTests =
                 actual = λ_. (λmx. `optional` (λs. printString s) mx)
                       (optionals.given "hello"),
                 expected = λ_. (λmx. `optional` (λs. printString s) mx)
-                      given("hello")}},
+                      (given "hello")}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.optionals.given.wrapsValueAsPresent"}]}]},
@@ -192,7 +193,7 @@ term allTests =
               universal = UniversalTestCase{
                 actual = λ_. (λxs. `list` (λn. printInt32 n) xs)
                       (optionals.givens
-                        [given(1:int32), none, given(3:int32)]),
+                        [given 1:int32, none, given 3:int32]),
                 expected = λ_. (λxs. `list` (λn. printInt32 n) xs)
                       [1:int32, 3:int32]}},
             description = none,
@@ -203,7 +204,7 @@ term allTests =
             case = TestCase{
               universal = UniversalTestCase{
                 actual = λ_. (λxs. `list` (λn. printInt32 n) xs)
-                      (optionals.givens [given(5:int32)]),
+                      (optionals.givens [given 5:int32]),
                 expected = λ_. (λxs. `list` (λn. printInt32 n) xs)
                       [5:int32]}},
             description = none,
@@ -241,7 +242,7 @@ term allTests =
             case = TestCase{
               universal = UniversalTestCase{
                 actual = λ_. (λb. printBoolean b)
-                      (optionals.isGiven given(42:int32)),
+                      (optionals.isGiven (given 42:int32)),
                 expected = λ_. (λb. printBoolean b) true}},
             description = none,
             tags = [],
@@ -266,7 +267,7 @@ term allTests =
             case = TestCase{
               universal = UniversalTestCase{
                 actual = λ_. (λb. printBoolean b)
-                      (optionals.isNone given(42:int32)),
+                      (optionals.isNone (given 42:int32)),
                 expected = λ_. (λb. printBoolean b) false}},
             description = none,
             tags = [],
@@ -293,9 +294,9 @@ term allTests =
                 actual = λ_. (λmx. `optional` (λn. printInt32 n) mx)
                       (optionals.map
                         (λx. mul x 2:int32)
-                        given(5:int32)),
+                        (given 5:int32)),
                 expected = λ_. (λmx. `optional` (λn. printInt32 n) mx)
-                      given(10:int32)}},
+                      (given 10:int32)}},
             description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.optionals.map.mapsGivenLeavesNoneUnchanged"}]},
@@ -323,7 +324,7 @@ term allTests =
                       (optionals.mapOptional
                         (λx. ifElse
                             (gt x 2:int32)
-                            given(mul x 2:int32)
+                            (given (mul x 2:int32))
                             none)
                         [1:int32, 2:int32, 3:int32, 4:int32, 5:int32]),
                 expected = λ_. (λxs. `list` (λn. printInt32 n) xs)
@@ -339,7 +340,7 @@ term allTests =
                       (optionals.mapOptional
                         (λx. ifElse
                             (gt x 2:int32)
-                            given(mul x 2:int32)
+                            (given (mul x 2:int32))
                             none)
                         [1:int32, 2:int32]),
                 expected = λ_. (λxs. `list` (λn. printInt32 n) xs)
@@ -355,7 +356,7 @@ term allTests =
                       (optionals.mapOptional
                         (λx. ifElse
                             (gt x 2:int32)
-                            given(mul x 2:int32)
+                            (given (mul x 2:int32))
                             none)
                         []),
                 expected = λ_. (λxs. `list` (λn. printInt32 n) xs)
@@ -374,7 +375,7 @@ term allTests =
               universal = UniversalTestCase{
                 actual = λ_. (λn. printInt32 n)
                       (optionals.match
-                        given(5:int32)
+                        (given 5:int32)
                         0:int32
                         (λx. mul x 2:int32)),
                 expected = λ_. (λn. printInt32 n) 10:int32}},
@@ -404,7 +405,7 @@ term allTests =
             case = TestCase{
               universal = UniversalTestCase{
                 actual = λ_. (λxs. `list` (λn. printInt32 n) xs)
-                      (optionals.toList given(42:int32)),
+                      (optionals.toList (given 42:int32)),
                 expected = λ_. (λxs. `list` (λn. printInt32 n) xs)
                       [42:int32]}},
             description = none,
@@ -433,7 +434,7 @@ term allTests =
                 actual = λ_. (λn. printInt32 n)
                       (optionals.withDefault
                         0:int32
-                        given(7:int32)),
+                        (given 7:int32)),
                 expected = λ_. (λn. printInt32 n) 7:int32}},
             description = none,
             tags = [],

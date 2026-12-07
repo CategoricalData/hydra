@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Subterm and subtype access, and the term/type graph view of a graph
 module hydra.core.paths
 
@@ -52,7 +53,7 @@ type SubtermLink = record{
   child: TermNode}
 
 ## A sequence of subterm steps forming a path through a term, root first
-type SubtermPath = wrap(list<SubtermStep>)
+type SubtermPath = wrap (list SubtermStep)
 
 ## A function which maps from a term to a particular immediate subterm
 type SubtermStep = union{
@@ -133,7 +134,7 @@ type SubtypeLink = record{
   child: TypeNode}
 
 ## A sequence of subtype steps forming a path through a type, root first
-type SubtypePath = wrap(list<SubtypeStep>)
+type SubtypePath = wrap (list SubtypeStep)
 
 ## A function which maps from a type to a particular immediate subtype
 type SubtypeStep = union{
@@ -241,7 +242,7 @@ type TermAttributeLink = union{
 type TermGraph = record{
 
   ## The root nodes, keyed by binding name
-  roots: map<Name, TermNode>}
+  roots: map Name TermNode}
 
 ## An outgoing link of a term node: an inline subterm, a variable occurrence, or a non-term attribute
 type TermLink = union{
@@ -265,7 +266,7 @@ type TermNode = record{
   type: Type,
 
   ## The outgoing links of the node
-  links: list<TermLink>}
+  links: list TermLink}
 
 ## The id of a term-graph node: a root binding name plus a subterm path from that root. A root node's id has an empty path. A letBinding step appears only for an actual nested let inside a binding's term, never as a leading pseudo-step.
 type TermNodeId = record{
@@ -313,7 +314,7 @@ type TypeAttributeLink = union{
 type TypeGraph = record{
 
   ## The root nodes, keyed by type name
-  roots: map<Name, TypeNode>}
+  roots: map Name TypeNode}
 
 ## An outgoing link of a type node: an inline subtype, a type reference, or a non-type attribute
 type TypeLink = union{
@@ -334,7 +335,7 @@ type TypeNode = record{
   type: Type,
 
   ## The outgoing links of the node
-  links: list<TypeLink>}
+  links: list TypeLink}
 
 ## The id of a type-graph node: a root type name plus a subtype path from that root. A root node's id has an empty path. There is no enclosing-let analog for schemas.
 type TypeNodeId = record{

@@ -1,3 +1,5 @@
+># hydra-syntax: 2
+#^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
 >## A model for file-system paths and metadata. Several types here are drawn from the POSIX <sys/stat.h> specification; see https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/sys_stat.h.html
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
@@ -14,7 +16,7 @@
 >## A file extension (without the dot), e.g. "json" or "py"
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->type FileExtension = wrap(string)
+>type FileExtension = wrap string
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -24,12 +26,11 @@
 #                     ^^^^ source.hydra support.type.hydra
 #                         ^ source.hydra
 #                          ^^^^^^ source.hydra support.type.hydra
-#                                ^^ source.hydra
 >
 >## A host file-system path; a POSIX "pathname" (XBD section 3.254), i.e. a string used to identify a file. Named FilePath rather than Pathname so that the kernel type is self-describing and distinct from Hydra's other notions of paths
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->type FilePath = wrap(string)
+>type FilePath = wrap string
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^ source.hydra entity.name.type.hydra
@@ -39,7 +40,6 @@
 #                ^^^^ source.hydra support.type.hydra
 #                    ^ source.hydra
 #                     ^^^^^^ source.hydra support.type.hydra
-#                           ^^ source.hydra
 >
 >## Metadata about a file, based on the POSIX struct stat. Only the portable, cross-platform subset of struct stat is modeled here; the following Unix-specific fields are omitted for now: st_dev (device ID), st_ino (inode number), st_mode permission bits (only the file type bits are kept, as fileType), st_nlink (hard link count), st_uid (owner user ID), st_gid (owner group ID), st_rdev (device ID for special files), st_blksize (preferred I/O block size), and st_blocks (number of blocks allocated). See <sys/stat.h> (https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/sys_stat.h.html)
 #^^ source.hydra comment.block.documentation.hydra
@@ -94,31 +94,29 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  accessTime: optional<Timespec>,
+>  accessTime: optional Timespec,
 #^^ source.hydra
 #  ^^^^^^^^^^ source.hydra variable.other.member.hydra
 #            ^ source.hydra punctuation.separator.type.hydra
 #             ^ source.hydra
 #              ^^^^^^^^ source.hydra support.type.hydra
-#                      ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                      ^ source.hydra
 #                       ^^^^^^^^ source.hydra entity.name.type.hydra
-#                               ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                ^^ source.hydra
+#                               ^^ source.hydra
 >
 >  ## st_ctim / the time of last file status change, if available. Optional, as this POSIX-specific notion does not map onto all platforms
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  statusChangeTime: optional<Timespec>}
+>  statusChangeTime: optional Timespec}
 #^^ source.hydra
 #  ^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                  ^ source.hydra punctuation.separator.type.hydra
 #                   ^ source.hydra
 #                    ^^^^^^^^ source.hydra support.type.hydra
-#                            ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                            ^ source.hydra
 #                             ^^^^^^^^ source.hydra entity.name.type.hydra
-#                                     ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                                      ^^ source.hydra
+#                                     ^^ source.hydra
 >
 >## An enumeration of POSIX file types, following the file type macros of <sys/stat.h>
 #^^ source.hydra comment.block.documentation.hydra

@@ -1,3 +1,5 @@
+># hydra-syntax: 2
+#^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
 >## Test cases for hydra.core.lib.lists primitives
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
@@ -19402,7 +19404,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^ source.hydra entity.name.type.nominal.hydra
 #                              ^ source.hydra punctuation.definition.fields.begin.hydra
->                            optional = given(Term{
+>                            optional = given Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                    ^ source.hydra
@@ -19428,7 +19430,7 @@
 #                                           ^ source.hydra
 #                                            ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                        ^ source.hydra punctuation.definition.fields.begin.hydra
->                                    int32 = 4:int32}}})}}},
+>                                    int32 = 4:int32}}}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                    ^^^^^ source.hydra variable.other.member.hydra
 #                                         ^ source.hydra
@@ -19440,11 +19442,10 @@
 #                                                   ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                     ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                      ^ source.hydra
+#                                                      ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                       ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                        ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                         ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                          ^^ source.hydra
+#                                                         ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -19882,7 +19883,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^ source.hydra entity.name.type.nominal.hydra
 #                              ^ source.hydra punctuation.definition.fields.begin.hydra
->                            optional = given(Term{
+>                            optional = given Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                    ^ source.hydra
@@ -19908,7 +19909,7 @@
 #                                           ^ source.hydra
 #                                            ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                        ^ source.hydra punctuation.definition.fields.begin.hydra
->                                    int32 = 1:int32}}})}}},
+>                                    int32 = 1:int32}}}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                    ^^^^^ source.hydra variable.other.member.hydra
 #                                         ^ source.hydra
@@ -19920,11 +19921,10 @@
 #                                                   ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                     ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                      ^ source.hydra
+#                                                      ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                       ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                        ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                         ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                          ^^ source.hydra
+#                                                         ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -20306,7 +20306,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^ source.hydra entity.name.type.nominal.hydra
 #                              ^ source.hydra punctuation.definition.fields.begin.hydra
->                            optional = given(Term{
+>                            optional = given Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                    ^ source.hydra
@@ -20332,7 +20332,7 @@
 #                                           ^ source.hydra
 #                                            ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                        ^ source.hydra punctuation.definition.fields.begin.hydra
->                                    int32 = 42:int32}}})}}},
+>                                    int32 = 42:int32}}}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                    ^^^^^ source.hydra variable.other.member.hydra
 #                                         ^ source.hydra
@@ -20344,11 +20344,10 @@
 #                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                     ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                       ^ source.hydra
+#                                                       ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                        ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                         ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                          ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                           ^^ source.hydra
+#                                                          ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -39626,7 +39625,7 @@
 #                                      ^ source.hydra
 #                                       ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                           ^ source.hydra punctuation.definition.fields.begin.hydra
->                              optional = given(Term{
+>                              optional = given Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                      ^ source.hydra
@@ -39652,7 +39651,7 @@
 #                                             ^ source.hydra
 #                                              ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                          ^ source.hydra punctuation.definition.fields.begin.hydra
->                                      int32 = 3:int32}}})}}}),
+>                                      int32 = 3:int32}}}}}}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                      ^^^^^ source.hydra variable.other.member.hydra
 #                                           ^ source.hydra
@@ -39664,12 +39663,11 @@
 #                                                     ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                      ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                        ^ source.hydra
+#                                                        ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                         ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                          ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                           ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                            ^ source.hydra
-#                                                             ^^ source.hydra
+#                                                           ^ source.hydra
+#                                                            ^^ source.hydra
 >                expected = λ_. `term`
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -39694,7 +39692,7 @@
 #                             ^ source.hydra keyword.operator.equals.hydra
 #                              ^ source.hydra
 #                               ^ source.hydra
->                          Term{optional = given(Term{literal = Literal{integer = IntegerValue{int32 = 33:int32}}})},
+>                          Term{optional = given Term{literal = Literal{integer = IntegerValue{int32 = 33:int32}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^ source.hydra entity.name.type.nominal.hydra
 #                              ^ source.hydra punctuation.definition.fields.begin.hydra
@@ -39728,10 +39726,9 @@
 #                                                                                                              ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                               ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                                ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                                 ^ source.hydra
-#                                                                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                                   ^^ source.hydra
->                          Term{optional = given(Term{literal = Literal{integer = IntegerValue{int32 = 34:int32}}})}]}}},
+#                                                                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                                                  ^^ source.hydra
+>                          Term{optional = given Term{literal = Literal{integer = IntegerValue{int32 = 34:int32}}}}]}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^ source.hydra entity.name.type.nominal.hydra
 #                              ^ source.hydra punctuation.definition.fields.begin.hydra
@@ -39765,13 +39762,12 @@
 #                                                                                                              ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                               ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                                ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                                 ^ source.hydra
-#                                                                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                                   ^ source.hydra
+#                                                                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                                                  ^ source.hydra
+#                                                                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                                     ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                                       ^^ source.hydra
+#                                                                                                                      ^^ source.hydra
 >            description = none,
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -40414,7 +40410,7 @@
 #                                      ^ source.hydra
 #                                       ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                           ^ source.hydra punctuation.definition.fields.begin.hydra
->                              optional = given(Term{
+>                              optional = given Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                      ^ source.hydra
@@ -40440,7 +40436,7 @@
 #                                             ^ source.hydra
 #                                              ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                          ^ source.hydra punctuation.definition.fields.begin.hydra
->                                      int32 = 0:int32}}})}}}),
+>                                      int32 = 0:int32}}}}}}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                      ^^^^^ source.hydra variable.other.member.hydra
 #                                           ^ source.hydra
@@ -40452,12 +40448,11 @@
 #                                                     ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                      ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                        ^ source.hydra
+#                                                        ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                         ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                          ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                           ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                            ^ source.hydra
-#                                                             ^^ source.hydra
+#                                                           ^ source.hydra
+#                                                            ^^ source.hydra
 >                expected = λ_. `term` Term{list = []}}},
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -41857,13 +41852,14 @@
 #                                      ^ source.hydra
 #                                       ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                           ^ source.hydra punctuation.definition.fields.begin.hydra
->                              set = {
+>                              set = set{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^^^ source.hydra variable.other.member.hydra
 #                                 ^ source.hydra
 #                                  ^ source.hydra keyword.operator.equals.hydra
 #                                   ^ source.hydra
-#                                    ^ source.hydra
+#                                    ^^^ source.hydra entity.name.type.nominal.hydra
+#                                       ^ source.hydra punctuation.definition.fields.begin.hydra
 >                                Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                ^^^^ source.hydra entity.name.type.nominal.hydra
@@ -41917,7 +41913,7 @@
 #                                                                                             ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                              ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                               ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                ^ source.hydra
+#                                                                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
@@ -41951,13 +41947,14 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^ source.hydra entity.name.type.nominal.hydra
 #                              ^ source.hydra punctuation.definition.fields.begin.hydra
->                            set = {
+>                            set = set{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^ source.hydra variable.other.member.hydra
 #                               ^ source.hydra
 #                                ^ source.hydra keyword.operator.equals.hydra
 #                                 ^ source.hydra
-#                                  ^ source.hydra
+#                                  ^^^ source.hydra entity.name.type.nominal.hydra
+#                                     ^ source.hydra punctuation.definition.fields.begin.hydra
 >                              Term{literal = Literal{integer = IntegerValue{int32 = 12:int32}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^^^^ source.hydra entity.name.type.nominal.hydra
@@ -42011,20 +42008,21 @@
 #                                                                                            ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                             ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                              ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                               ^ source.hydra
+#                                                                                               ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                 ^^ source.hydra
 >                          Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^ source.hydra entity.name.type.nominal.hydra
 #                              ^ source.hydra punctuation.definition.fields.begin.hydra
->                            set = {
+>                            set = set{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^ source.hydra variable.other.member.hydra
 #                               ^ source.hydra
 #                                ^ source.hydra keyword.operator.equals.hydra
 #                                 ^ source.hydra
-#                                  ^ source.hydra
+#                                  ^^^ source.hydra entity.name.type.nominal.hydra
+#                                     ^ source.hydra punctuation.definition.fields.begin.hydra
 >                              Term{literal = Literal{integer = IntegerValue{int32 = 12:int32}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^^^^ source.hydra entity.name.type.nominal.hydra
@@ -42078,20 +42076,21 @@
 #                                                                                            ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                             ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                              ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                               ^ source.hydra
+#                                                                                               ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                 ^^ source.hydra
 >                          Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^ source.hydra entity.name.type.nominal.hydra
 #                              ^ source.hydra punctuation.definition.fields.begin.hydra
->                            set = {
+>                            set = set{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^ source.hydra variable.other.member.hydra
 #                               ^ source.hydra
 #                                ^ source.hydra keyword.operator.equals.hydra
 #                                 ^ source.hydra
-#                                  ^ source.hydra
+#                                  ^^^ source.hydra entity.name.type.nominal.hydra
+#                                     ^ source.hydra punctuation.definition.fields.begin.hydra
 >                              Term{literal = Literal{integer = IntegerValue{int32 = 13:int32}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^^^^ source.hydra entity.name.type.nominal.hydra
@@ -42145,20 +42144,21 @@
 #                                                                                            ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                             ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                              ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                               ^ source.hydra
+#                                                                                               ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                 ^^ source.hydra
 >                          Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^ source.hydra entity.name.type.nominal.hydra
 #                              ^ source.hydra punctuation.definition.fields.begin.hydra
->                            set = {
+>                            set = set{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^ source.hydra variable.other.member.hydra
 #                               ^ source.hydra
 #                                ^ source.hydra keyword.operator.equals.hydra
 #                                 ^ source.hydra
-#                                  ^ source.hydra
+#                                  ^^^ source.hydra entity.name.type.nominal.hydra
+#                                     ^ source.hydra punctuation.definition.fields.begin.hydra
 >                              Term{literal = Literal{integer = IntegerValue{int32 = 22:int32}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^^^^ source.hydra entity.name.type.nominal.hydra
@@ -42212,7 +42212,7 @@
 #                                                                                            ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                             ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                              ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                               ^ source.hydra
+#                                                                                               ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                 ^ source.hydra
 #                                                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
@@ -42861,13 +42861,14 @@
 #                                      ^ source.hydra
 #                                       ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                           ^ source.hydra punctuation.definition.fields.begin.hydra
->                              set = {
+>                              set = set{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^^^ source.hydra variable.other.member.hydra
 #                                 ^ source.hydra
 #                                  ^ source.hydra keyword.operator.equals.hydra
 #                                   ^ source.hydra
-#                                    ^ source.hydra
+#                                    ^^^ source.hydra entity.name.type.nominal.hydra
+#                                       ^ source.hydra punctuation.definition.fields.begin.hydra
 >                                Term{literal = Literal{integer = IntegerValue{int32 = 0:int32}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                ^^^^ source.hydra entity.name.type.nominal.hydra
@@ -42921,7 +42922,7 @@
 #                                                                                             ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                              ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                               ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                ^ source.hydra
+#                                                                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
@@ -43595,20 +43596,21 @@
 #                                      ^ source.hydra
 #                                       ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                           ^ source.hydra punctuation.definition.fields.begin.hydra
->                              set = {}}}}),
+>                              set = set{}}}}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^^^ source.hydra variable.other.member.hydra
 #                                 ^ source.hydra
 #                                  ^ source.hydra keyword.operator.equals.hydra
 #                                   ^ source.hydra
-#                                    ^ source.hydra
-#                                     ^ source.hydra
-#                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                       ^ source.hydra punctuation.definition.fields.end.hydra
+#                                    ^^^ source.hydra entity.name.type.nominal.hydra
+#                                       ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                        ^ source.hydra punctuation.definition.fields.end.hydra
-#                                         ^ source.hydra
-#                                          ^^ source.hydra
->                expected = λ_. `term` Term{list = [Term{set = {}}]}}},
+#                                         ^ source.hydra punctuation.definition.fields.end.hydra
+#                                          ^ source.hydra punctuation.definition.fields.end.hydra
+#                                           ^ source.hydra punctuation.definition.fields.end.hydra
+#                                            ^ source.hydra
+#                                             ^^ source.hydra
+>                expected = λ_. `term` Term{list = [Term{set = set{}}]}}},
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^ source.hydra variable.other.member.hydra
 #                        ^ source.hydra
@@ -43635,14 +43637,15 @@
 #                                                           ^ source.hydra
 #                                                            ^ source.hydra keyword.operator.equals.hydra
 #                                                             ^ source.hydra
-#                                                              ^ source.hydra
-#                                                               ^ source.hydra
-#                                                                ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                 ^ source.hydra
+#                                                              ^^^ source.hydra entity.name.type.nominal.hydra
+#                                                                 ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                     ^^ source.hydra
+#                                                                    ^ source.hydra
+#                                                                     ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                        ^^ source.hydra
 >            description = none,
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -44024,7 +44027,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^ source.hydra entity.name.type.nominal.hydra
 #                              ^ source.hydra punctuation.definition.fields.begin.hydra
->                            optional = given(Term{
+>                            optional = given Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                    ^ source.hydra
@@ -44050,7 +44053,7 @@
 #                                           ^ source.hydra
 #                                            ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                        ^ source.hydra punctuation.definition.fields.begin.hydra
->                                    int32 = 20:int32}}})}}},
+>                                    int32 = 20:int32}}}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                    ^^^^^ source.hydra variable.other.member.hydra
 #                                         ^ source.hydra
@@ -44062,11 +44065,10 @@
 #                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                     ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                       ^ source.hydra
+#                                                       ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                        ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                         ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                          ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                           ^^ source.hydra
+#                                                          ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -44385,7 +44387,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^ source.hydra entity.name.type.nominal.hydra
 #                              ^ source.hydra punctuation.definition.fields.begin.hydra
->                            optional = given(Term{
+>                            optional = given Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                    ^ source.hydra
@@ -44411,7 +44413,7 @@
 #                                           ^ source.hydra
 #                                            ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                        ^ source.hydra punctuation.definition.fields.begin.hydra
->                                    int32 = 10:int32}}})}}},
+>                                    int32 = 10:int32}}}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                    ^^^^^ source.hydra variable.other.member.hydra
 #                                         ^ source.hydra
@@ -44423,11 +44425,10 @@
 #                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                     ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                       ^ source.hydra
+#                                                       ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                        ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                         ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                          ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                           ^^ source.hydra
+#                                                          ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -44746,7 +44747,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^ source.hydra entity.name.type.nominal.hydra
 #                              ^ source.hydra punctuation.definition.fields.begin.hydra
->                            optional = given(Term{
+>                            optional = given Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                    ^ source.hydra
@@ -44772,7 +44773,7 @@
 #                                           ^ source.hydra
 #                                            ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                        ^ source.hydra punctuation.definition.fields.begin.hydra
->                                    int32 = 30:int32}}})}}},
+>                                    int32 = 30:int32}}}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                    ^^^^^ source.hydra variable.other.member.hydra
 #                                         ^ source.hydra
@@ -44784,11 +44785,10 @@
 #                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                     ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                       ^ source.hydra
+#                                                       ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                        ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                         ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                          ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                           ^^ source.hydra
+#                                                          ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -46070,7 +46070,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^ source.hydra entity.name.type.nominal.hydra
 #                              ^ source.hydra punctuation.definition.fields.begin.hydra
->                            optional = given(Term{
+>                            optional = given Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                    ^ source.hydra
@@ -46096,7 +46096,7 @@
 #                                           ^ source.hydra
 #                                            ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                        ^ source.hydra punctuation.definition.fields.begin.hydra
->                                    int32 = 1:int32}}})}}},
+>                                    int32 = 1:int32}}}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                    ^^^^^ source.hydra variable.other.member.hydra
 #                                         ^ source.hydra
@@ -46108,11 +46108,10 @@
 #                                                   ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                     ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                      ^ source.hydra
+#                                                      ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                       ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                        ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                         ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                          ^^ source.hydra
+#                                                         ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -46320,7 +46319,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^ source.hydra entity.name.type.nominal.hydra
 #                              ^ source.hydra punctuation.definition.fields.begin.hydra
->                            optional = given(Term{
+>                            optional = given Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                    ^ source.hydra
@@ -46346,7 +46345,7 @@
 #                                           ^ source.hydra
 #                                            ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                        ^ source.hydra punctuation.definition.fields.begin.hydra
->                                    int32 = 42:int32}}})}}},
+>                                    int32 = 42:int32}}}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                    ^^^^^ source.hydra variable.other.member.hydra
 #                                         ^ source.hydra
@@ -46358,11 +46357,10 @@
 #                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                     ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                       ^ source.hydra
+#                                                       ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                        ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                         ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                          ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                           ^^ source.hydra
+#                                                          ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -46581,7 +46579,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^ source.hydra entity.name.type.nominal.hydra
 #                              ^ source.hydra punctuation.definition.fields.begin.hydra
->                            optional = given(Term{
+>                            optional = given Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                    ^ source.hydra
@@ -46599,7 +46597,7 @@
 #                                         ^ source.hydra
 #                                          ^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                 ^ source.hydra punctuation.definition.fields.begin.hydra
->                                  string = "hello"}})}}},
+>                                  string = "hello"}}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                  ^^^^^^ source.hydra variable.other.member.hydra
 #                                        ^ source.hydra
@@ -46610,11 +46608,10 @@
 #                                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                  ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                   ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                    ^ source.hydra
+#                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                     ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                        ^^ source.hydra
+#                                                       ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -47380,7 +47377,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^ source.hydra entity.name.type.nominal.hydra
 #                              ^ source.hydra punctuation.definition.fields.begin.hydra
->                            optional = given(Term{
+>                            optional = given Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                    ^ source.hydra
@@ -47424,7 +47421,7 @@
 #                                                                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                  ^^ source.hydra
->                                  Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]})}}},
+>                                  Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                  ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                      ^ source.hydra punctuation.definition.fields.begin.hydra
@@ -47452,11 +47449,10 @@
 #                                                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                  ^ source.hydra
 #                                                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                    ^ source.hydra
+#                                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                     ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                        ^^ source.hydra
+#                                                                                                       ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -47664,7 +47660,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^ source.hydra entity.name.type.nominal.hydra
 #                              ^ source.hydra punctuation.definition.fields.begin.hydra
->                            optional = given(Term{
+>                            optional = given Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                    ^ source.hydra
@@ -47674,7 +47670,7 @@
 #                                            ^ source.hydra
 #                                             ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                 ^ source.hydra punctuation.definition.fields.begin.hydra
->                                list = []})}}},
+>                                list = []}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                ^^^^ source.hydra variable.other.member.hydra
 #                                    ^ source.hydra
@@ -47683,11 +47679,10 @@
 #                                       ^ source.hydra
 #                                        ^ source.hydra
 #                                         ^ source.hydra punctuation.definition.fields.end.hydra
-#                                          ^ source.hydra
+#                                          ^ source.hydra punctuation.definition.fields.end.hydra
 #                                           ^ source.hydra punctuation.definition.fields.end.hydra
 #                                            ^ source.hydra punctuation.definition.fields.end.hydra
-#                                             ^ source.hydra punctuation.definition.fields.end.hydra
-#                                              ^^ source.hydra
+#                                             ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -47930,7 +47925,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^ source.hydra entity.name.type.nominal.hydra
 #                              ^ source.hydra punctuation.definition.fields.begin.hydra
->                            optional = given(Term{
+>                            optional = given Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                    ^ source.hydra
@@ -47940,7 +47935,7 @@
 #                                            ^ source.hydra
 #                                             ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                 ^ source.hydra punctuation.definition.fields.begin.hydra
->                                list = [Term{literal = Literal{string = "a"}}, Term{literal = Literal{string = "b"}}]})}}},
+>                                list = [Term{literal = Literal{string = "a"}}, Term{literal = Literal{string = "b"}}]}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                ^^^^ source.hydra variable.other.member.hydra
 #                                    ^ source.hydra
@@ -47984,11 +47979,10 @@
 #                                                                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                                    ^ source.hydra
 #                                                                                                                     ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                                      ^ source.hydra
+#                                                                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                                        ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                                         ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                                          ^^ source.hydra
+#                                                                                                                         ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -48563,7 +48557,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^ source.hydra entity.name.type.nominal.hydra
 #                              ^ source.hydra punctuation.definition.fields.begin.hydra
->                            optional = given(Term{
+>                            optional = given Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                    ^ source.hydra
@@ -48589,7 +48583,7 @@
 #                                           ^ source.hydra
 #                                            ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                        ^ source.hydra punctuation.definition.fields.begin.hydra
->                                    int32 = 3:int32}}})}}},
+>                                    int32 = 3:int32}}}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                    ^^^^^ source.hydra variable.other.member.hydra
 #                                         ^ source.hydra
@@ -48601,11 +48595,10 @@
 #                                                   ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                     ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                      ^ source.hydra
+#                                                      ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                       ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                        ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                         ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                          ^^ source.hydra
+#                                                         ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -48813,7 +48806,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^ source.hydra entity.name.type.nominal.hydra
 #                              ^ source.hydra punctuation.definition.fields.begin.hydra
->                            optional = given(Term{
+>                            optional = given Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                    ^ source.hydra
@@ -48839,7 +48832,7 @@
 #                                           ^ source.hydra
 #                                            ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                        ^ source.hydra punctuation.definition.fields.begin.hydra
->                                    int32 = 42:int32}}})}}},
+>                                    int32 = 42:int32}}}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                    ^^^^^ source.hydra variable.other.member.hydra
 #                                         ^ source.hydra
@@ -48851,11 +48844,10 @@
 #                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                     ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                       ^ source.hydra
+#                                                       ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                        ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                         ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                          ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                           ^^ source.hydra
+#                                                          ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -49074,7 +49066,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^ source.hydra entity.name.type.nominal.hydra
 #                              ^ source.hydra punctuation.definition.fields.begin.hydra
->                            optional = given(Term{
+>                            optional = given Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                    ^ source.hydra
@@ -49092,7 +49084,7 @@
 #                                         ^ source.hydra
 #                                          ^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                 ^ source.hydra punctuation.definition.fields.begin.hydra
->                                  string = "world"}})}}},
+>                                  string = "world"}}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                  ^^^^^^ source.hydra variable.other.member.hydra
 #                                        ^ source.hydra
@@ -49103,11 +49095,10 @@
 #                                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                  ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                   ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                    ^ source.hydra
+#                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                     ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                        ^^ source.hydra
+#                                                       ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -49682,7 +49673,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^ source.hydra entity.name.type.nominal.hydra
 #                              ^ source.hydra punctuation.definition.fields.begin.hydra
->                            optional = given(Term{
+>                            optional = given Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                    ^ source.hydra
@@ -49726,7 +49717,7 @@
 #                                                                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                  ^^ source.hydra
->                                  Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]})}}},
+>                                  Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                  ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                      ^ source.hydra punctuation.definition.fields.begin.hydra
@@ -49754,11 +49745,10 @@
 #                                                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                  ^ source.hydra
 #                                                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                    ^ source.hydra
+#                                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                     ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                        ^^ source.hydra
+#                                                                                                       ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -49966,7 +49956,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^ source.hydra entity.name.type.nominal.hydra
 #                              ^ source.hydra punctuation.definition.fields.begin.hydra
->                            optional = given(Term{
+>                            optional = given Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                    ^ source.hydra
@@ -49976,7 +49966,7 @@
 #                                            ^ source.hydra
 #                                             ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                 ^ source.hydra punctuation.definition.fields.begin.hydra
->                                list = []})}}},
+>                                list = []}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                ^^^^ source.hydra variable.other.member.hydra
 #                                    ^ source.hydra
@@ -49985,11 +49975,10 @@
 #                                       ^ source.hydra
 #                                        ^ source.hydra
 #                                         ^ source.hydra punctuation.definition.fields.end.hydra
-#                                          ^ source.hydra
+#                                          ^ source.hydra punctuation.definition.fields.end.hydra
 #                                           ^ source.hydra punctuation.definition.fields.end.hydra
 #                                            ^ source.hydra punctuation.definition.fields.end.hydra
-#                                             ^ source.hydra punctuation.definition.fields.end.hydra
-#                                              ^^ source.hydra
+#                                             ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -50232,7 +50221,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^ source.hydra entity.name.type.nominal.hydra
 #                              ^ source.hydra punctuation.definition.fields.begin.hydra
->                            optional = given(Term{
+>                            optional = given Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                    ^ source.hydra
@@ -50242,7 +50231,7 @@
 #                                            ^ source.hydra
 #                                             ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                 ^ source.hydra punctuation.definition.fields.begin.hydra
->                                list = [Term{literal = Literal{string = "b"}}, Term{literal = Literal{string = "c"}}]})}}},
+>                                list = [Term{literal = Literal{string = "b"}}, Term{literal = Literal{string = "c"}}]}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                ^^^^ source.hydra variable.other.member.hydra
 #                                    ^ source.hydra
@@ -50286,11 +50275,10 @@
 #                                                                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                                    ^ source.hydra
 #                                                                                                                     ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                                      ^ source.hydra
+#                                                                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                                        ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                                         ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                                          ^^ source.hydra
+#                                                                                                                         ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -71560,7 +71548,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^ source.hydra entity.name.type.nominal.hydra
 #                              ^ source.hydra punctuation.definition.fields.begin.hydra
->                            optional = given(Term{
+>                            optional = given Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                    ^ source.hydra
@@ -71642,7 +71630,7 @@
 #                                                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                        ^^ source.hydra
->                                        Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]})})}}},
+>                                        Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]})}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                        ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                            ^ source.hydra punctuation.definition.fields.begin.hydra
@@ -71672,11 +71660,10 @@
 #                                                                                                         ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                          ^ source.hydra
 #                                                                                                           ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                            ^ source.hydra
+#                                                                                                            ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                             ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                              ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                               ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                                ^^ source.hydra
+#                                                                                                               ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -71884,7 +71871,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^ source.hydra entity.name.type.nominal.hydra
 #                              ^ source.hydra punctuation.definition.fields.begin.hydra
->                            optional = given(Term{
+>                            optional = given Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                    ^ source.hydra
@@ -71894,7 +71881,7 @@
 #                                            ^ source.hydra
 #                                             ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                 ^ source.hydra punctuation.definition.fields.begin.hydra
->                                pair = (Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}, Term{list = []})})}}},
+>                                pair = (Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}, Term{list = []})}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                ^^^^ source.hydra variable.other.member.hydra
 #                                    ^ source.hydra
@@ -71937,11 +71924,10 @@
 #                                                                                                                         ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                                          ^ source.hydra
 #                                                                                                                           ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                                            ^ source.hydra
+#                                                                                                                            ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                                             ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                                              ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                                               ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                                                ^^ source.hydra
+#                                                                                                                               ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra

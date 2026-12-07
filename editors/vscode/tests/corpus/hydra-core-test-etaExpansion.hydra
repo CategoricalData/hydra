@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Test cases for eta expansion of terms
 module hydra.core.test.etaExpansion
 
@@ -645,13 +646,13 @@ term allTests =
                                             parameter = Name{"x"},
                                             domain = none,
                                             body = Term{variable = Name{"x"}}}}}},
-                                    typeScheme = given(TypeScheme{
+                                    typeScheme = given TypeScheme{
                                         variables = [Name{"a"}],
                                         body = Type{
                                           function = FunctionType{
                                             domain = Type{variable = Name{"a"}},
                                             codomain = Type{variable = Name{"a"}}}},
-                                        constraints = {=}})}],
+                                        constraints = map{}}}],
                                 body = Term{
                                   variable = Name{"id"}}}}),
                     expected = λ_. `term`
@@ -668,13 +669,13 @@ term allTests =
                                           parameter = Name{"x"},
                                           domain = none,
                                           body = Term{variable = Name{"x"}}}}}},
-                                  typeScheme = given(TypeScheme{
+                                  typeScheme = given TypeScheme{
                                       variables = [Name{"a"}],
                                       body = Type{
                                         function = FunctionType{
                                           domain = Type{variable = Name{"a"}},
                                           codomain = Type{variable = Name{"a"}}}},
-                                      constraints = {=}})}],
+                                      constraints = map{}}}],
                               body = Term{
                                 variable = Name{"id"}}}}}},
                 description = none,
@@ -699,7 +700,7 @@ term allTests =
                                       application = Application{
                                         function = Term{variable = Name{"hydra.core.lib.strings.splitOn"}},
                                         argument = Term{literal = Literal{string = "foo"}}}},
-                                    typeScheme = given(TypeScheme{
+                                    typeScheme = given TypeScheme{
                                         variables = [],
                                         body = Type{
                                           function = FunctionType{
@@ -710,7 +711,7 @@ term allTests =
                                               list = Type{
                                                 literal = LiteralType{
                                                   `string`}}}}},
-                                        constraints = {=}})}],
+                                        constraints = map{}}}],
                                 body = Term{
                                   variable = Name{"partial"}}}}),
                     expected = λ_. `term`
@@ -733,7 +734,7 @@ term allTests =
                                                 literal = Literal{
                                                   string = "foo"}}}},
                                           argument = Term{variable = Name{"v1"}}}}}},
-                                  typeScheme = given(TypeScheme{
+                                  typeScheme = given TypeScheme{
                                       variables = [],
                                       body = Type{
                                         function = FunctionType{
@@ -744,7 +745,7 @@ term allTests =
                                             list = Type{
                                               literal = LiteralType{
                                                 `string`}}}}},
-                                      constraints = {=}})}],
+                                      constraints = map{}}}],
                               body = Term{
                                 variable = Name{"partial"}}}}}},
                 description = none,
@@ -766,7 +767,7 @@ term allTests =
                                   Binding{
                                     name = Name{"getter"},
                                     term = Term{project = Projection{typeName = testTypePersonName, fieldName = Name{"firstName"}}},
-                                    typeScheme = given(TypeScheme{
+                                    typeScheme = given TypeScheme{
                                         variables = [],
                                         body = Type{
                                           function = FunctionType{
@@ -774,7 +775,7 @@ term allTests =
                                             codomain = Type{
                                               literal = LiteralType{
                                                 `string`}}}},
-                                        constraints = {=}})}],
+                                        constraints = map{}}}],
                                 body = Term{
                                   variable = Name{"getter"}}}}),
                     expected = λ_. `term`
@@ -794,7 +795,7 @@ term allTests =
                                               typeName = testTypePersonName,
                                               fieldName = Name{"firstName"}}},
                                           argument = Term{variable = Name{"v1"}}}}}},
-                                  typeScheme = given(TypeScheme{
+                                  typeScheme = given TypeScheme{
                                       variables = [],
                                       body = Type{
                                         function = FunctionType{
@@ -802,7 +803,7 @@ term allTests =
                                           codomain = Type{
                                             literal = LiteralType{
                                               `string`}}}},
-                                      constraints = {=}})}],
+                                      constraints = map{}}}],
                               body = Term{
                                 variable = Name{"getter"}}}}}},
                 description = none,
@@ -836,13 +837,13 @@ term allTests =
                                             parameter = Name{"x"},
                                             domain = none,
                                             body = Term{variable = Name{"x"}}}}}},
-                                    typeScheme = given(TypeScheme{
+                                    typeScheme = given TypeScheme{
                                         variables = [Name{"a"}],
                                         body = Type{
                                           function = FunctionType{
                                             domain = Type{variable = Name{"a"}},
                                             codomain = Type{variable = Name{"a"}}}},
-                                        constraints = {=}})}],
+                                        constraints = map{}}}],
                                 body = Term{
                                   typeApplication = TypeApplicationTerm{
                                     body = Term{
@@ -864,13 +865,13 @@ term allTests =
                                           parameter = Name{"x"},
                                           domain = none,
                                           body = Term{variable = Name{"x"}}}}}},
-                                  typeScheme = given(TypeScheme{
+                                  typeScheme = given TypeScheme{
                                       variables = [Name{"a"}],
                                       body = Type{
                                         function = FunctionType{
                                           domain = Type{variable = Name{"a"}},
                                           codomain = Type{variable = Name{"a"}}}},
-                                      constraints = {=}})}],
+                                      constraints = map{}}}],
                               body = Term{
                                 typeApplication = TypeApplicationTerm{
                                   body = Term{
@@ -904,13 +905,13 @@ term allTests =
                                             parameter = Name{"x"},
                                             domain = none,
                                             body = Term{variable = Name{"x"}}}}}},
-                                    typeScheme = given(TypeScheme{
+                                    typeScheme = given TypeScheme{
                                         variables = [Name{"a"}],
                                         body = Type{
                                           function = FunctionType{
                                             domain = Type{variable = Name{"a"}},
                                             codomain = Type{variable = Name{"a"}}}},
-                                        constraints = {=}})}],
+                                        constraints = map{}}}],
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -947,13 +948,13 @@ term allTests =
                                           parameter = Name{"x"},
                                           domain = none,
                                           body = Term{variable = Name{"x"}}}}}},
-                                  typeScheme = given(TypeScheme{
+                                  typeScheme = given TypeScheme{
                                       variables = [Name{"a"}],
                                       body = Type{
                                         function = FunctionType{
                                           domain = Type{variable = Name{"a"}},
                                           codomain = Type{variable = Name{"a"}}}},
-                                      constraints = {=}})}],
+                                      constraints = map{}}}],
                               body = Term{
                                 application = Application{
                                   function = Term{
@@ -1002,13 +1003,13 @@ term allTests =
                                             parameter = Name{"x"},
                                             domain = none,
                                             body = Term{variable = Name{"x"}}}}}},
-                                    typeScheme = given(TypeScheme{
+                                    typeScheme = given TypeScheme{
                                         variables = [Name{"a"}],
                                         body = Type{
                                           function = FunctionType{
                                             domain = Type{variable = Name{"a"}},
                                             codomain = Type{variable = Name{"a"}}}},
-                                        constraints = {=}})}],
+                                        constraints = map{}}}],
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -1045,13 +1046,13 @@ term allTests =
                                           parameter = Name{"x"},
                                           domain = none,
                                           body = Term{variable = Name{"x"}}}}}},
-                                  typeScheme = given(TypeScheme{
+                                  typeScheme = given TypeScheme{
                                       variables = [Name{"a"}],
                                       body = Type{
                                         function = FunctionType{
                                           domain = Type{variable = Name{"a"}},
                                           codomain = Type{variable = Name{"a"}}}},
-                                      constraints = {=}})}],
+                                      constraints = map{}}}],
                               body = Term{
                                 application = Application{
                                   function = Term{
@@ -1108,13 +1109,13 @@ term allTests =
                                             parameter = Name{"x"},
                                             domain = none,
                                             body = Term{variable = Name{"x"}}}}}},
-                                    typeScheme = given(TypeScheme{
+                                    typeScheme = given TypeScheme{
                                         variables = [Name{"a"}],
                                         body = Type{
                                           function = FunctionType{
                                             domain = Type{variable = Name{"a"}},
                                             codomain = Type{variable = Name{"a"}}}},
-                                        constraints = {=}})}],
+                                        constraints = map{}}}],
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -1151,13 +1152,13 @@ term allTests =
                                           parameter = Name{"x"},
                                           domain = none,
                                           body = Term{variable = Name{"x"}}}}}},
-                                  typeScheme = given(TypeScheme{
+                                  typeScheme = given TypeScheme{
                                       variables = [Name{"a"}],
                                       body = Type{
                                         function = FunctionType{
                                           domain = Type{variable = Name{"a"}},
                                           codomain = Type{variable = Name{"a"}}}},
-                                      constraints = {=}})}],
+                                      constraints = map{}}}],
                               body = Term{
                                 application = Application{
                                   function = Term{
@@ -1206,13 +1207,13 @@ term allTests =
                                             parameter = Name{"x"},
                                             domain = none,
                                             body = Term{variable = Name{"x"}}}}}},
-                                    typeScheme = given(TypeScheme{
+                                    typeScheme = given TypeScheme{
                                         variables = [Name{"a"}],
                                         body = Type{
                                           function = FunctionType{
                                             domain = Type{variable = Name{"a"}},
                                             codomain = Type{variable = Name{"a"}}}},
-                                        constraints = {=}})}],
+                                        constraints = map{}}}],
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -1254,13 +1255,13 @@ term allTests =
                                           parameter = Name{"x"},
                                           domain = none,
                                           body = Term{variable = Name{"x"}}}}}},
-                                  typeScheme = given(TypeScheme{
+                                  typeScheme = given TypeScheme{
                                       variables = [Name{"a"}],
                                       body = Type{
                                         function = FunctionType{
                                           domain = Type{variable = Name{"a"}},
                                           codomain = Type{variable = Name{"a"}}}},
-                                      constraints = {=}})}],
+                                      constraints = map{}}}],
                               body = Term{
                                 lambda = Lambda{
                                   parameter = Name{"v1"},
@@ -1322,13 +1323,13 @@ term allTests =
                                             parameter = Name{"x"},
                                             domain = none,
                                             body = Term{variable = Name{"x"}}}}}},
-                                    typeScheme = given(TypeScheme{
+                                    typeScheme = given TypeScheme{
                                         variables = [Name{"a"}],
                                         body = Type{
                                           function = FunctionType{
                                             domain = Type{variable = Name{"a"}},
                                             codomain = Type{variable = Name{"a"}}}},
-                                        constraints = {=}})}],
+                                        constraints = map{}}}],
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -1375,13 +1376,13 @@ term allTests =
                                           parameter = Name{"x"},
                                           domain = none,
                                           body = Term{variable = Name{"x"}}}}}},
-                                  typeScheme = given(TypeScheme{
+                                  typeScheme = given TypeScheme{
                                       variables = [Name{"a"}],
                                       body = Type{
                                         function = FunctionType{
                                           domain = Type{variable = Name{"a"}},
                                           codomain = Type{variable = Name{"a"}}}},
-                                      constraints = {=}})}],
+                                      constraints = map{}}}],
                               body = Term{
                                 application = Application{
                                   function = Term{
@@ -1756,7 +1757,7 @@ term allTests =
                                                       variable = Name{"hydra.core.lib.strings.concat"}},
                                                     argument = Term{
                                                       list = [Term{variable = Name{"arg1"}}, Term{variable = Name{"arg2"}}, Term{variable = Name{"arg3"}}]}}}}}}}}},
-                                    typeScheme = given(TypeScheme{
+                                    typeScheme = given TypeScheme{
                                         variables = [],
                                         body = Type{
                                           function = FunctionType{
@@ -1776,7 +1777,7 @@ term allTests =
                                                     codomain = Type{
                                                       literal = LiteralType{
                                                         `string`}}}}}}}},
-                                        constraints = {=}})}],
+                                        constraints = map{}}}],
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -1808,7 +1809,7 @@ term allTests =
                                                     variable = Name{"hydra.core.lib.strings.concat"}},
                                                   argument = Term{
                                                     list = [Term{variable = Name{"arg1"}}, Term{variable = Name{"arg2"}}, Term{variable = Name{"arg3"}}]}}}}}}}}},
-                                  typeScheme = given(TypeScheme{
+                                  typeScheme = given TypeScheme{
                                       variables = [],
                                       body = Type{
                                         function = FunctionType{
@@ -1828,7 +1829,7 @@ term allTests =
                                                   codomain = Type{
                                                     literal = LiteralType{
                                                       `string`}}}}}}}},
-                                      constraints = {=}})}],
+                                      constraints = map{}}}],
                               body = Term{
                                 lambda = Lambda{
                                   parameter = Name{"v1"},
@@ -1888,7 +1889,7 @@ term allTests =
                                                       variable = Name{"hydra.core.lib.strings.concat"}},
                                                     argument = Term{
                                                       list = [Term{variable = Name{"arg1"}}, Term{variable = Name{"arg2"}}, Term{variable = Name{"arg3"}}]}}}}}}}}},
-                                    typeScheme = given(TypeScheme{
+                                    typeScheme = given TypeScheme{
                                         variables = [],
                                         body = Type{
                                           function = FunctionType{
@@ -1908,7 +1909,7 @@ term allTests =
                                                     codomain = Type{
                                                       literal = LiteralType{
                                                         `string`}}}}}}}},
-                                        constraints = {=}})}],
+                                        constraints = map{}}}],
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -1963,7 +1964,7 @@ term allTests =
                                                     variable = Name{"hydra.core.lib.strings.concat"}},
                                                   argument = Term{
                                                     list = [Term{variable = Name{"arg1"}}, Term{variable = Name{"arg2"}}, Term{variable = Name{"arg3"}}]}}}}}}}}},
-                                  typeScheme = given(TypeScheme{
+                                  typeScheme = given TypeScheme{
                                       variables = [],
                                       body = Type{
                                         function = FunctionType{
@@ -1983,7 +1984,7 @@ term allTests =
                                                   codomain = Type{
                                                     literal = LiteralType{
                                                       `string`}}}}}}}},
-                                      constraints = {=}})}],
+                                      constraints = map{}}}],
                               body = Term{
                                 application = Application{
                                   function = Term{
@@ -2071,7 +2072,7 @@ term allTests =
                                                               variable = Name{"hydra.core.lib.strings.concat"}},
                                                             argument = Term{
                                                               list = [Term{variable = Name{"arg1"}}, Term{variable = Name{"arg2"}}, Term{variable = Name{"arg3"}}]}}}}}}}}},
-                                            typeScheme = given(TypeScheme{
+                                            typeScheme = given TypeScheme{
                                                 variables = [],
                                                 body = Type{
                                                   function = FunctionType{
@@ -2091,14 +2092,14 @@ term allTests =
                                                             codomain = Type{
                                                               literal = LiteralType{
                                                                 `string`}}}}}}}},
-                                                constraints = {=}})}],
+                                                constraints = map{}}}],
                                         body = Term{
                                           application = Application{
                                             function = Term{variable = Name{"helper"}},
                                             argument = Term{
                                               literal = Literal{
                                                 string = "foo"}}}}}},
-                                    typeScheme = given(TypeScheme{
+                                    typeScheme = given TypeScheme{
                                         variables = [],
                                         body = Type{
                                           function = FunctionType{
@@ -2113,7 +2114,7 @@ term allTests =
                                                 codomain = Type{
                                                   literal = LiteralType{
                                                     `string`}}}}}},
-                                        constraints = {=}})}],
+                                        constraints = map{}}}],
                                 body = Term{`unit`}}}),
                     expected = λ_. `term`
                           Term{
@@ -2144,7 +2145,7 @@ term allTests =
                                                             variable = Name{"hydra.core.lib.strings.concat"}},
                                                           argument = Term{
                                                             list = [Term{variable = Name{"arg1"}}, Term{variable = Name{"arg2"}}, Term{variable = Name{"arg3"}}]}}}}}}}}},
-                                          typeScheme = given(TypeScheme{
+                                          typeScheme = given TypeScheme{
                                               variables = [],
                                               body = Type{
                                                 function = FunctionType{
@@ -2164,7 +2165,7 @@ term allTests =
                                                           codomain = Type{
                                                             literal = LiteralType{
                                                               `string`}}}}}}}},
-                                              constraints = {=}})}],
+                                              constraints = map{}}}],
                                       body = Term{
                                         lambda = Lambda{
                                           parameter = Name{"v1"},
@@ -2188,7 +2189,7 @@ term allTests =
                                                         variable = Name{"v1"}}}},
                                                   argument = Term{
                                                     variable = Name{"v2"}}}}}}}}}},
-                                  typeScheme = given(TypeScheme{
+                                  typeScheme = given TypeScheme{
                                       variables = [],
                                       body = Type{
                                         function = FunctionType{
@@ -2203,7 +2204,7 @@ term allTests =
                                               codomain = Type{
                                                 literal = LiteralType{
                                                   `string`}}}}}},
-                                      constraints = {=}})}],
+                                      constraints = map{}}}],
                               body = Term{
                                 `unit`}}}}},
                 description = none,
@@ -2232,9 +2233,9 @@ term allTests =
                             Term{
                               cases = CaseStatement{
                                 typeName = testTypeUnionMonomorphicName,
-                                default = given(Term{
+                                default = given Term{
                                     literal = Literal{
-                                      string = "other"}}),
+                                      string = "other"}},
                                 cases = [
                                   CaseAlternative{
                                     name = Name{"string"},
@@ -2253,9 +2254,9 @@ term allTests =
                                   function = Term{
                                     cases = CaseStatement{
                                       typeName = testTypeUnionMonomorphicName,
-                                      default = given(Term{
+                                      default = given Term{
                                           literal = Literal{
-                                            string = "other"}}),
+                                            string = "other"}},
                                       cases = [
                                         CaseAlternative{
                                           name = Name{"string"},
@@ -2284,16 +2285,16 @@ term allTests =
                                 function = Term{
                                   cases = CaseStatement{
                                     typeName = testTypeUnionMonomorphicName,
-                                    default = given(Term{
+                                    default = given Term{
                                         literal = Literal{
-                                          string = "other"}}),
+                                          string = "other"}},
                                     cases = [
                                       CaseAlternative{
                                         name = Name{"string"},
                                         handler = Term{
                                           lambda = Lambda{
                                             parameter = Name{"s"},
-                                            domain = given(Type{literal = LiteralType{`string`}}),
+                                            domain = given Type{literal = LiteralType{`string`}},
                                             body = Term{variable = Name{"s"}}}}}]}},
                                 argument = Term{
                                   inject = Injection{
@@ -2309,16 +2310,16 @@ term allTests =
                               function = Term{
                                 cases = CaseStatement{
                                   typeName = testTypeUnionMonomorphicName,
-                                  default = given(Term{
+                                  default = given Term{
                                       literal = Literal{
-                                        string = "other"}}),
+                                        string = "other"}},
                                   cases = [
                                     CaseAlternative{
                                       name = Name{"string"},
                                       handler = Term{
                                         lambda = Lambda{
                                           parameter = Name{"s"},
-                                          domain = given(Type{literal = LiteralType{`string`}}),
+                                          domain = given Type{literal = LiteralType{`string`}},
                                           body = Term{variable = Name{"s"}}}}}]}},
                               argument = Term{
                                 inject = Injection{
@@ -2344,23 +2345,23 @@ term allTests =
                             Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = given(Type{
-                                    variable = testTypeUnionMonomorphicName}),
+                                domain = given Type{
+                                    variable = testTypeUnionMonomorphicName},
                                 body = Term{
                                   application = Application{
                                     function = Term{
                                       cases = CaseStatement{
                                         typeName = testTypeUnionMonomorphicName,
-                                        default = given(Term{
+                                        default = given Term{
                                             literal = Literal{
-                                              string = "other"}}),
+                                              string = "other"}},
                                         cases = [
                                           CaseAlternative{
                                             name = Name{"string"},
                                             handler = Term{
                                               lambda = Lambda{
                                                 parameter = Name{"s"},
-                                                domain = given(Type{literal = LiteralType{`string`}}),
+                                                domain = given Type{literal = LiteralType{`string`}},
                                                 body = Term{variable = Name{"s"}}}}}]}},
                                     argument = Term{
                                       variable = Name{"x"}}}}}}),
@@ -2368,23 +2369,23 @@ term allTests =
                           Term{
                             lambda = Lambda{
                               parameter = Name{"x"},
-                              domain = given(Type{
-                                  variable = testTypeUnionMonomorphicName}),
+                              domain = given Type{
+                                  variable = testTypeUnionMonomorphicName},
                               body = Term{
                                 application = Application{
                                   function = Term{
                                     cases = CaseStatement{
                                       typeName = testTypeUnionMonomorphicName,
-                                      default = given(Term{
+                                      default = given Term{
                                           literal = Literal{
-                                            string = "other"}}),
+                                            string = "other"}},
                                       cases = [
                                         CaseAlternative{
                                           name = Name{"string"},
                                           handler = Term{
                                             lambda = Lambda{
                                               parameter = Name{"s"},
-                                              domain = given(Type{literal = LiteralType{`string`}}),
+                                              domain = given Type{literal = LiteralType{`string`}},
                                               body = Term{variable = Name{"s"}}}}}]}},
                                   argument = Term{
                                     variable = Name{"x"}}}}}}}},
@@ -2414,7 +2415,7 @@ term allTests =
                                     term = Term{
                                       cases = CaseStatement{
                                         typeName = testTypeUnionMonomorphicName,
-                                        default = given(Term{literal = Literal{string = "other"}}),
+                                        default = given Term{literal = Literal{string = "other"}},
                                         cases = [
                                           CaseAlternative{
                                             name = Name{"string"},
@@ -2423,7 +2424,7 @@ term allTests =
                                                 parameter = Name{"s"},
                                                 domain = none,
                                                 body = Term{variable = Name{"s"}}}}}]}},
-                                    typeScheme = given(TypeScheme{
+                                    typeScheme = given TypeScheme{
                                         variables = [],
                                         body = Type{
                                           function = FunctionType{
@@ -2432,7 +2433,7 @@ term allTests =
                                             codomain = Type{
                                               literal = LiteralType{
                                                 `string`}}}},
-                                        constraints = {=}})}],
+                                        constraints = map{}}}],
                                 body = Term{
                                   literal = Literal{
                                     string = "ignored"}}}}),
@@ -2451,9 +2452,9 @@ term allTests =
                                           function = Term{
                                             cases = CaseStatement{
                                               typeName = testTypeUnionMonomorphicName,
-                                              default = given(Term{
+                                              default = given Term{
                                                   literal = Literal{
-                                                    string = "other"}}),
+                                                    string = "other"}},
                                               cases = [
                                                 CaseAlternative{
                                                   name = Name{"string"},
@@ -2463,7 +2464,7 @@ term allTests =
                                                       domain = none,
                                                       body = Term{variable = Name{"s"}}}}}]}},
                                           argument = Term{variable = Name{"v1"}}}}}},
-                                  typeScheme = given(TypeScheme{
+                                  typeScheme = given TypeScheme{
                                       variables = [],
                                       body = Type{
                                         function = FunctionType{
@@ -2472,7 +2473,7 @@ term allTests =
                                           codomain = Type{
                                             literal = LiteralType{
                                               `string`}}}},
-                                      constraints = {=}})}],
+                                      constraints = map{}}}],
                               body = Term{
                                 literal = Literal{
                                   string = "ignored"}}}}}},
@@ -2499,16 +2500,16 @@ term allTests =
                                         function = Term{
                                           cases = CaseStatement{
                                             typeName = testTypeUnionMonomorphicName,
-                                            default = given(Term{
+                                            default = given Term{
                                                 literal = Literal{
-                                                  string = "other"}}),
+                                                  string = "other"}},
                                             cases = [
                                               CaseAlternative{
                                                 name = Name{"string"},
                                                 handler = Term{
                                                   lambda = Lambda{
                                                     parameter = Name{"s"},
-                                                    domain = given(Type{literal = LiteralType{`string`}}),
+                                                    domain = given Type{literal = LiteralType{`string`}},
                                                     body = Term{variable = Name{"s"}}}}}]}},
                                         argument = Term{
                                           inject = Injection{
@@ -2518,7 +2519,10 @@ term allTests =
                                               term = Term{
                                                 literal = Literal{
                                                   string = "foo"}}}}}}},
-                                    typeScheme = given(TypeScheme{variables = [], body = Type{literal = LiteralType{`string`}}, constraints = {=}})}],
+                                    typeScheme = given TypeScheme{
+                                        variables = [],
+                                        body = Type{literal = LiteralType{`string`}},
+                                        constraints = map{}}}],
                                 body = Term{
                                   literal = Literal{
                                     string = "ignored"}}}}),
@@ -2533,16 +2537,16 @@ term allTests =
                                       function = Term{
                                         cases = CaseStatement{
                                           typeName = testTypeUnionMonomorphicName,
-                                          default = given(Term{
+                                          default = given Term{
                                               literal = Literal{
-                                                string = "other"}}),
+                                                string = "other"}},
                                           cases = [
                                             CaseAlternative{
                                               name = Name{"string"},
                                               handler = Term{
                                                 lambda = Lambda{
                                                   parameter = Name{"s"},
-                                                  domain = given(Type{literal = LiteralType{`string`}}),
+                                                  domain = given Type{literal = LiteralType{`string`}},
                                                   body = Term{variable = Name{"s"}}}}}]}},
                                       argument = Term{
                                         inject = Injection{
@@ -2552,7 +2556,10 @@ term allTests =
                                             term = Term{
                                               literal = Literal{
                                                 string = "foo"}}}}}}},
-                                  typeScheme = given(TypeScheme{variables = [], body = Type{literal = LiteralType{`string`}}, constraints = {=}})}],
+                                  typeScheme = given TypeScheme{
+                                      variables = [],
+                                      body = Type{literal = LiteralType{`string`}},
+                                      constraints = map{}}}],
                               body = Term{
                                 literal = Literal{
                                   string = "ignored"}}}}}},
@@ -2577,25 +2584,25 @@ term allTests =
                                     term = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
-                                        domain = given(Type{variable = testTypeUnionMonomorphicName}),
+                                        domain = given Type{variable = testTypeUnionMonomorphicName},
                                         body = Term{
                                           application = Application{
                                             function = Term{
                                               cases = CaseStatement{
                                                 typeName = testTypeUnionMonomorphicName,
-                                                default = given(Term{
+                                                default = given Term{
                                                     literal = Literal{
-                                                      string = "other"}}),
+                                                      string = "other"}},
                                                 cases = [
                                                   CaseAlternative{
                                                     name = Name{"string"},
                                                     handler = Term{
                                                       lambda = Lambda{
                                                         parameter = Name{"s"},
-                                                        domain = given(Type{literal = LiteralType{`string`}}),
+                                                        domain = given Type{literal = LiteralType{`string`}},
                                                         body = Term{variable = Name{"s"}}}}}]}},
                                             argument = Term{variable = Name{"x"}}}}}},
-                                    typeScheme = given(TypeScheme{
+                                    typeScheme = given TypeScheme{
                                         variables = [],
                                         body = Type{
                                           function = FunctionType{
@@ -2605,7 +2612,7 @@ term allTests =
                                             codomain = Type{
                                               literal = LiteralType{
                                                 `string`}}}},
-                                        constraints = {=}})}],
+                                        constraints = map{}}}],
                                 body = Term{
                                   literal = Literal{
                                     string = "ignored"}}}}),
@@ -2618,25 +2625,25 @@ term allTests =
                                   term = Term{
                                     lambda = Lambda{
                                       parameter = Name{"x"},
-                                      domain = given(Type{variable = testTypeUnionMonomorphicName}),
+                                      domain = given Type{variable = testTypeUnionMonomorphicName},
                                       body = Term{
                                         application = Application{
                                           function = Term{
                                             cases = CaseStatement{
                                               typeName = testTypeUnionMonomorphicName,
-                                              default = given(Term{
+                                              default = given Term{
                                                   literal = Literal{
-                                                    string = "other"}}),
+                                                    string = "other"}},
                                               cases = [
                                                 CaseAlternative{
                                                   name = Name{"string"},
                                                   handler = Term{
                                                     lambda = Lambda{
                                                       parameter = Name{"s"},
-                                                      domain = given(Type{literal = LiteralType{`string`}}),
+                                                      domain = given Type{literal = LiteralType{`string`}},
                                                       body = Term{variable = Name{"s"}}}}}]}},
                                           argument = Term{variable = Name{"x"}}}}}},
-                                  typeScheme = given(TypeScheme{
+                                  typeScheme = given TypeScheme{
                                       variables = [],
                                       body = Type{
                                         function = FunctionType{
@@ -2646,7 +2653,7 @@ term allTests =
                                           codomain = Type{
                                             literal = LiteralType{
                                               `string`}}}},
-                                      constraints = {=}})}],
+                                      constraints = map{}}}],
                               body = Term{
                                 literal = Literal{
                                   string = "ignored"}}}}}},
@@ -2678,19 +2685,19 @@ term allTests =
                                         body = Term{
                                           cases = CaseStatement{
                                             typeName = testTypeUnionPolymorphicRecursiveName,
-                                            default = given(Term{
+                                            default = given Term{
                                                 literal = Literal{
-                                                  string = "other"}}),
+                                                  string = "other"}},
                                             cases = [
                                               CaseAlternative{
                                                 name = Name{"value"},
                                                 handler = Term{
                                                   lambda = Lambda{
                                                     parameter = Name{"i"},
-                                                    domain = given(Type{
+                                                    domain = given Type{
                                                         literal = LiteralType{
                                                           integer = IntegerType{
-                                                            `int32`}}}),
+                                                            `int32`}}},
                                                     body = Term{
                                                       application = Application{
                                                         function = Term{
@@ -2701,7 +2708,7 @@ term allTests =
                                           literal = LiteralType{
                                             integer = IntegerType{
                                               `int32`}}}}},
-                                    typeScheme = given(TypeScheme{
+                                    typeScheme = given TypeScheme{
                                         variables = [],
                                         body = Type{
                                           function = FunctionType{
@@ -2716,7 +2723,7 @@ term allTests =
                                             codomain = Type{
                                               literal = LiteralType{
                                                 `string`}}}},
-                                        constraints = {=}})}],
+                                        constraints = map{}}}],
                                 body = Term{
                                   variable = Name{"test"}}}}),
                     expected = λ_. `term`
@@ -2736,19 +2743,19 @@ term allTests =
                                               body = Term{
                                                 cases = CaseStatement{
                                                   typeName = testTypeUnionPolymorphicRecursiveName,
-                                                  default = given(Term{
+                                                  default = given Term{
                                                       literal = Literal{
-                                                        string = "other"}}),
+                                                        string = "other"}},
                                                   cases = [
                                                     CaseAlternative{
                                                       name = Name{"value"},
                                                       handler = Term{
                                                         lambda = Lambda{
                                                           parameter = Name{"i"},
-                                                          domain = given(Type{
+                                                          domain = given Type{
                                                               literal = LiteralType{
                                                                 integer = IntegerType{
-                                                                  `int32`}}}),
+                                                                  `int32`}}},
                                                           body = Term{
                                                             application = Application{
                                                               function = Term{
@@ -2760,7 +2767,7 @@ term allTests =
                                                   integer = IntegerType{
                                                     `int32`}}}}},
                                           argument = Term{variable = Name{"v1"}}}}}},
-                                  typeScheme = given(TypeScheme{
+                                  typeScheme = given TypeScheme{
                                       variables = [],
                                       body = Type{
                                         function = FunctionType{
@@ -2775,7 +2782,7 @@ term allTests =
                                           codomain = Type{
                                             literal = LiteralType{
                                               `string`}}}},
-                                      constraints = {=}})}],
+                                      constraints = map{}}}],
                               body = Term{
                                 variable = Name{"test"}}}}}},
                 description = none,
@@ -2803,19 +2810,19 @@ term allTests =
                                             body = Term{
                                               cases = CaseStatement{
                                                 typeName = testTypeUnionPolymorphicRecursiveName,
-                                                default = given(Term{
+                                                default = given Term{
                                                     literal = Literal{
-                                                      string = "other"}}),
+                                                      string = "other"}},
                                                 cases = [
                                                   CaseAlternative{
                                                     name = Name{"value"},
                                                     handler = Term{
                                                       lambda = Lambda{
                                                         parameter = Name{"i"},
-                                                        domain = given(Type{
+                                                        domain = given Type{
                                                             literal = LiteralType{
                                                               integer = IntegerType{
-                                                                `int32`}}}),
+                                                                `int32`}}},
                                                         body = Term{
                                                           application = Application{
                                                             function = Term{
@@ -2841,7 +2848,10 @@ term allTests =
                                               literal = LiteralType{
                                                 integer = IntegerType{
                                                   `int32`}}}}}}},
-                                    typeScheme = given(TypeScheme{variables = [], body = Type{literal = LiteralType{`string`}}, constraints = {=}})}],
+                                    typeScheme = given TypeScheme{
+                                        variables = [],
+                                        body = Type{literal = LiteralType{`string`}},
+                                        constraints = map{}}}],
                                 body = Term{
                                   variable = Name{"test"}}}}),
                     expected = λ_. `term`
@@ -2857,19 +2867,19 @@ term allTests =
                                           body = Term{
                                             cases = CaseStatement{
                                               typeName = testTypeUnionPolymorphicRecursiveName,
-                                              default = given(Term{
+                                              default = given Term{
                                                   literal = Literal{
-                                                    string = "other"}}),
+                                                    string = "other"}},
                                               cases = [
                                                 CaseAlternative{
                                                   name = Name{"value"},
                                                   handler = Term{
                                                     lambda = Lambda{
                                                       parameter = Name{"i"},
-                                                      domain = given(Type{
+                                                      domain = given Type{
                                                           literal = LiteralType{
                                                             integer = IntegerType{
-                                                              `int32`}}}),
+                                                              `int32`}}},
                                                       body = Term{
                                                         application = Application{
                                                           function = Term{
@@ -2895,7 +2905,10 @@ term allTests =
                                             literal = LiteralType{
                                               integer = IntegerType{
                                                 `int32`}}}}}}},
-                                  typeScheme = given(TypeScheme{variables = [], body = Type{literal = LiteralType{`string`}}, constraints = {=}})}],
+                                  typeScheme = given TypeScheme{
+                                      variables = [],
+                                      body = Type{literal = LiteralType{`string`}},
+                                      constraints = map{}}}],
                               body = Term{
                                 variable = Name{"test"}}}}}},
                 description = none,
@@ -2919,14 +2932,14 @@ term allTests =
                                     term = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
-                                        domain = given(Type{
+                                        domain = given Type{
                                             application = ApplicationType{
                                               function = Type{
                                                 variable = testTypeUnionPolymorphicRecursiveName},
                                               argument = Type{
                                                 literal = LiteralType{
                                                   integer = IntegerType{
-                                                    `int32`}}}}}),
+                                                    `int32`}}}}},
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -2934,19 +2947,19 @@ term allTests =
                                                 body = Term{
                                                   cases = CaseStatement{
                                                     typeName = testTypeUnionPolymorphicRecursiveName,
-                                                    default = given(Term{
+                                                    default = given Term{
                                                         literal = Literal{
-                                                          string = "other"}}),
+                                                          string = "other"}},
                                                     cases = [
                                                       CaseAlternative{
                                                         name = Name{"value"},
                                                         handler = Term{
                                                           lambda = Lambda{
                                                             parameter = Name{"i"},
-                                                            domain = given(Type{
+                                                            domain = given Type{
                                                                 literal = LiteralType{
                                                                   integer = IntegerType{
-                                                                    `int32`}}}),
+                                                                    `int32`}}},
                                                             body = Term{
                                                               application = Application{
                                                                 function = Term{
@@ -2958,7 +2971,7 @@ term allTests =
                                                     integer = IntegerType{
                                                       `int32`}}}}},
                                             argument = Term{variable = Name{"x"}}}}}},
-                                    typeScheme = given(TypeScheme{
+                                    typeScheme = given TypeScheme{
                                         variables = [],
                                         body = Type{
                                           function = FunctionType{
@@ -2973,7 +2986,7 @@ term allTests =
                                             codomain = Type{
                                               literal = LiteralType{
                                                 `string`}}}},
-                                        constraints = {=}})}],
+                                        constraints = map{}}}],
                                 body = Term{
                                   variable = Name{"test"}}}}),
                     expected = λ_. `term`
@@ -2985,14 +2998,14 @@ term allTests =
                                   term = Term{
                                     lambda = Lambda{
                                       parameter = Name{"x"},
-                                      domain = given(Type{
+                                      domain = given Type{
                                           application = ApplicationType{
                                             function = Type{
                                               variable = testTypeUnionPolymorphicRecursiveName},
                                             argument = Type{
                                               literal = LiteralType{
                                                 integer = IntegerType{
-                                                  `int32`}}}}}),
+                                                  `int32`}}}}},
                                       body = Term{
                                         application = Application{
                                           function = Term{
@@ -3000,19 +3013,19 @@ term allTests =
                                               body = Term{
                                                 cases = CaseStatement{
                                                   typeName = testTypeUnionPolymorphicRecursiveName,
-                                                  default = given(Term{
+                                                  default = given Term{
                                                       literal = Literal{
-                                                        string = "other"}}),
+                                                        string = "other"}},
                                                   cases = [
                                                     CaseAlternative{
                                                       name = Name{"value"},
                                                       handler = Term{
                                                         lambda = Lambda{
                                                           parameter = Name{"i"},
-                                                          domain = given(Type{
+                                                          domain = given Type{
                                                               literal = LiteralType{
                                                                 integer = IntegerType{
-                                                                  `int32`}}}),
+                                                                  `int32`}}},
                                                           body = Term{
                                                             application = Application{
                                                               function = Term{
@@ -3024,7 +3037,7 @@ term allTests =
                                                   integer = IntegerType{
                                                     `int32`}}}}},
                                           argument = Term{variable = Name{"x"}}}}}},
-                                  typeScheme = given(TypeScheme{
+                                  typeScheme = given TypeScheme{
                                       variables = [],
                                       body = Type{
                                         function = FunctionType{
@@ -3039,7 +3052,7 @@ term allTests =
                                           codomain = Type{
                                             literal = LiteralType{
                                               `string`}}}},
-                                      constraints = {=}})}],
+                                      constraints = map{}}}],
                               body = Term{
                                 variable = Name{"test"}}}}}},
                 description = none,
@@ -3069,12 +3082,12 @@ term allTests =
                                             body = Term{
                                               lambda = Lambda{
                                                 parameter = Name{"x"},
-                                                domain = given(Type{
+                                                domain = given Type{
                                                     application = ApplicationType{
                                                       function = Type{
                                                         variable = testTypeUnionPolymorphicRecursiveName},
                                                       argument = Type{
-                                                        variable = Name{"t1"}}}}),
+                                                        variable = Name{"t1"}}}},
                                                 body = Term{
                                                   application = Application{
                                                     function = Term{
@@ -3082,22 +3095,22 @@ term allTests =
                                                         body = Term{
                                                           cases = CaseStatement{
                                                             typeName = testTypeUnionPolymorphicRecursiveName,
-                                                            default = given(Term{
+                                                            default = given Term{
                                                                 literal = Literal{
-                                                                  string = "other"}}),
+                                                                  string = "other"}},
                                                             cases = [
                                                               CaseAlternative{
                                                                 name = Name{"value"},
                                                                 handler = Term{
                                                                   lambda = Lambda{
                                                                     parameter = Name{"ignored"},
-                                                                    domain = given(Type{variable = Name{"t1"}}),
+                                                                    domain = given Type{variable = Name{"t1"}},
                                                                     body = Term{literal = Literal{string = "foo"}}}}}]}},
                                                         type = Type{
                                                           variable = Name{"t1"}}}},
                                                     argument = Term{
                                                       variable = Name{"x"}}}}}}}},
-                                        typeScheme = given(TypeScheme{
+                                        typeScheme = given TypeScheme{
                                             variables = [Name{"t1"}],
                                             body = Type{
                                               function = FunctionType{
@@ -3110,7 +3123,7 @@ term allTests =
                                                 codomain = Type{
                                                   literal = LiteralType{
                                                     `string`}}}},
-                                            constraints = {=}})}],
+                                            constraints = map{}}}],
                                     body = Term{
                                       typeApplication = TypeApplicationTerm{
                                         body = Term{
@@ -3132,12 +3145,12 @@ term allTests =
                                           body = Term{
                                             lambda = Lambda{
                                               parameter = Name{"x"},
-                                              domain = given(Type{
+                                              domain = given Type{
                                                   application = ApplicationType{
                                                     function = Type{
                                                       variable = testTypeUnionPolymorphicRecursiveName},
                                                     argument = Type{
-                                                      variable = Name{"t1"}}}}),
+                                                      variable = Name{"t1"}}}},
                                               body = Term{
                                                 application = Application{
                                                   function = Term{
@@ -3145,22 +3158,22 @@ term allTests =
                                                       body = Term{
                                                         cases = CaseStatement{
                                                           typeName = testTypeUnionPolymorphicRecursiveName,
-                                                          default = given(Term{
+                                                          default = given Term{
                                                               literal = Literal{
-                                                                string = "other"}}),
+                                                                string = "other"}},
                                                           cases = [
                                                             CaseAlternative{
                                                               name = Name{"value"},
                                                               handler = Term{
                                                                 lambda = Lambda{
                                                                   parameter = Name{"ignored"},
-                                                                  domain = given(Type{variable = Name{"t1"}}),
+                                                                  domain = given Type{variable = Name{"t1"}},
                                                                   body = Term{literal = Literal{string = "foo"}}}}}]}},
                                                       type = Type{
                                                         variable = Name{"t1"}}}},
                                                   argument = Term{
                                                     variable = Name{"x"}}}}}}}},
-                                      typeScheme = given(TypeScheme{
+                                      typeScheme = given TypeScheme{
                                           variables = [Name{"t1"}],
                                           body = Type{
                                             function = FunctionType{
@@ -3173,7 +3186,7 @@ term allTests =
                                               codomain = Type{
                                                 literal = LiteralType{
                                                   `string`}}}},
-                                          constraints = {=}})}],
+                                          constraints = map{}}}],
                                   body = Term{
                                     typeApplication = TypeApplicationTerm{
                                       body = Term{
@@ -3204,7 +3217,7 @@ term allTests =
                                   Binding{
                                     name = Name{"handler"},
                                     term = Term{variable = Name{"hydra.core.lib.strings.toLower"}},
-                                    typeScheme = given(TypeScheme{
+                                    typeScheme = given TypeScheme{
                                         variables = [],
                                         body = Type{
                                           function = FunctionType{
@@ -3214,7 +3227,7 @@ term allTests =
                                             codomain = Type{
                                               literal = LiteralType{
                                                 `string`}}}},
-                                        constraints = {=}})}],
+                                        constraints = map{}}}],
                                 body = Term{
                                   cases = CaseStatement{
                                     typeName = testTypeUnionMonomorphicName,
@@ -3242,7 +3255,7 @@ term allTests =
                                 Binding{
                                   name = Name{"handler"},
                                   term = Term{variable = Name{"hydra.core.lib.strings.toLower"}},
-                                  typeScheme = given(TypeScheme{
+                                  typeScheme = given TypeScheme{
                                       variables = [],
                                       body = Type{
                                         function = FunctionType{
@@ -3252,7 +3265,7 @@ term allTests =
                                           codomain = Type{
                                             literal = LiteralType{
                                               `string`}}}},
-                                      constraints = {=}})}],
+                                      constraints = map{}}}],
                               body = Term{
                                 lambda = Lambda{
                                   parameter = Name{"v1"},
@@ -3432,12 +3445,12 @@ term allTests =
                             body = Term{
                               lambda = Lambda{
                                 parameter = Name{"dir"},
-                                domain = given(Type{
-                                    variable = Name{"hydra.core.coders.CoderDirection"}}),
+                                domain = given Type{
+                                    variable = Name{"hydra.core.coders.CoderDirection"}},
                                 body = Term{
                                   lambda = Lambda{
                                     parameter = Name{"coder"},
-                                    domain = given(Type{
+                                    domain = given Type{
                                         application = ApplicationType{
                                           function = Type{
                                             application = ApplicationType{
@@ -3446,17 +3459,17 @@ term allTests =
                                               argument = Type{
                                                 variable = Name{"t0"}}}},
                                           argument = Type{
-                                            variable = Name{"t0"}}}}),
+                                            variable = Name{"t0"}}}},
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"cx"},
-                                        domain = given(Type{
-                                            variable = Name{"hydra.core.typing.InferenceContext"}}),
+                                        domain = given Type{
+                                            variable = Name{"hydra.core.typing.InferenceContext"}},
                                         body = Term{
                                           lambda = Lambda{
                                             parameter = Name{"v1"},
-                                            domain = given(Type{
-                                                variable = Name{"t0"}}),
+                                            domain = given Type{
+                                                variable = Name{"t0"}},
                                             body = Term{
                                               application = Application{
                                                 function = Term{
@@ -3469,7 +3482,7 @@ term allTests =
                                                         handler = Term{
                                                           lambda = Lambda{
                                                             parameter = Name{"_"},
-                                                            domain = given(Type{`unit`}),
+                                                            domain = given Type{`unit`},
                                                             body = Term{
                                                               application = Application{
                                                                 function = Term{
@@ -3499,7 +3512,7 @@ term allTests =
                                                         handler = Term{
                                                           lambda = Lambda{
                                                             parameter = Name{"_"},
-                                                            domain = given(Type{`unit`}),
+                                                            domain = given Type{`unit`},
                                                             body = Term{
                                                               application = Application{
                                                                 function = Term{
@@ -3533,12 +3546,12 @@ term allTests =
                           body = Term{
                             lambda = Lambda{
                               parameter = Name{"dir"},
-                              domain = given(Type{
-                                  variable = Name{"hydra.core.coders.CoderDirection"}}),
+                              domain = given Type{
+                                  variable = Name{"hydra.core.coders.CoderDirection"}},
                               body = Term{
                                 lambda = Lambda{
                                   parameter = Name{"coder"},
-                                  domain = given(Type{
+                                  domain = given Type{
                                       application = ApplicationType{
                                         function = Type{
                                           application = ApplicationType{
@@ -3547,17 +3560,17 @@ term allTests =
                                             argument = Type{
                                               variable = Name{"t0"}}}},
                                         argument = Type{
-                                          variable = Name{"t0"}}}}),
+                                          variable = Name{"t0"}}}},
                                   body = Term{
                                     lambda = Lambda{
                                       parameter = Name{"cx"},
-                                      domain = given(Type{
-                                          variable = Name{"hydra.core.typing.InferenceContext"}}),
+                                      domain = given Type{
+                                          variable = Name{"hydra.core.typing.InferenceContext"}},
                                       body = Term{
                                         lambda = Lambda{
                                           parameter = Name{"v1"},
-                                          domain = given(Type{
-                                              variable = Name{"t0"}}),
+                                          domain = given Type{
+                                              variable = Name{"t0"}},
                                           body = Term{
                                             application = Application{
                                               function = Term{
@@ -3570,7 +3583,7 @@ term allTests =
                                                       handler = Term{
                                                         lambda = Lambda{
                                                           parameter = Name{"_"},
-                                                          domain = given(Type{`unit`}),
+                                                          domain = given Type{`unit`},
                                                           body = Term{
                                                             application = Application{
                                                               function = Term{
@@ -3600,7 +3613,7 @@ term allTests =
                                                       handler = Term{
                                                         lambda = Lambda{
                                                           parameter = Name{"_"},
-                                                          domain = given(Type{`unit`}),
+                                                          domain = given Type{`unit`},
                                                           body = Term{
                                                             application = Application{
                                                               function = Term{

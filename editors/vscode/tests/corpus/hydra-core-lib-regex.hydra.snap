@@ -1,3 +1,5 @@
+># hydra-syntax: 2
+#^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
 >## Primitives in the hydra.core.lib.regex module.
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
@@ -71,28 +73,30 @@
 #  ^ source.hydra comment.block.documentation.hydra
 #   ^^^^^^ source.hydra comment.block.documentation.hydra keyword.other.documentation.directive.hydra
 #         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->primitive find (pat: string, s: string) : optional<string>
+>primitive find : (pat: string) → (s: string) → optional string
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
 #          ^^^^ source.hydra entity.name.function.hydra
-#              ^^ source.hydra
-#                ^^^ source.hydra variable.other.member.hydra
-#                   ^ source.hydra punctuation.separator.type.hydra
-#                    ^ source.hydra
-#                     ^^^^^^ source.hydra support.type.hydra
-#                           ^ source.hydra
-#                            ^ source.hydra
-#                             ^ source.hydra variable.other.member.hydra
-#                              ^ source.hydra punctuation.separator.type.hydra
-#                               ^ source.hydra
-#                                ^^^^^^ source.hydra support.type.hydra
-#                                      ^^ source.hydra
-#                                        ^ source.hydra punctuation.separator.type.hydra
-#                                         ^ source.hydra
-#                                          ^^^^^^^^ source.hydra support.type.hydra
-#                                                  ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                                                   ^^^^^^ source.hydra support.type.hydra
-#                                                         ^ source.hydra punctuation.definition.typeargs.end.hydra
+#              ^ source.hydra
+#               ^ source.hydra punctuation.separator.type.hydra
+#                ^^ source.hydra
+#                  ^^^ source.hydra variable.other.member.hydra
+#                     ^ source.hydra punctuation.separator.type.hydra
+#                      ^ source.hydra
+#                       ^^^^^^ source.hydra support.type.hydra
+#                             ^^ source.hydra
+#                               ^ source.hydra keyword.control.arrow.hydra
+#                                ^^ source.hydra
+#                                  ^ source.hydra variable.other.member.hydra
+#                                   ^ source.hydra punctuation.separator.type.hydra
+#                                    ^ source.hydra
+#                                     ^^^^^^ source.hydra support.type.hydra
+#                                           ^^ source.hydra
+#                                             ^ source.hydra keyword.control.arrow.hydra
+#                                              ^ source.hydra
+#                                               ^^^^^^^^ source.hydra support.type.hydra
+#                                                       ^ source.hydra
+#                                                        ^^^^^^ source.hydra support.type.hydra
 >
 >## Find all non-overlapping regex matches within a string.
 #^^ source.hydra comment.block.documentation.hydra
@@ -135,28 +139,30 @@
 #  ^ source.hydra comment.block.documentation.hydra
 #   ^^^^^^ source.hydra comment.block.documentation.hydra keyword.other.documentation.directive.hydra
 #         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->primitive findAll (pat: string, s: string) : list<string>
+>primitive findAll : (pat: string) → (s: string) → list string
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
 #          ^^^^^^^ source.hydra entity.name.function.hydra
-#                 ^^ source.hydra
-#                   ^^^ source.hydra variable.other.member.hydra
-#                      ^ source.hydra punctuation.separator.type.hydra
-#                       ^ source.hydra
-#                        ^^^^^^ source.hydra support.type.hydra
-#                              ^ source.hydra
-#                               ^ source.hydra
-#                                ^ source.hydra variable.other.member.hydra
-#                                 ^ source.hydra punctuation.separator.type.hydra
-#                                  ^ source.hydra
-#                                   ^^^^^^ source.hydra support.type.hydra
-#                                         ^^ source.hydra
-#                                           ^ source.hydra punctuation.separator.type.hydra
-#                                            ^ source.hydra
-#                                             ^^^^ source.hydra support.type.hydra
-#                                                 ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                                                  ^^^^^^ source.hydra support.type.hydra
-#                                                        ^ source.hydra punctuation.definition.typeargs.end.hydra
+#                 ^ source.hydra
+#                  ^ source.hydra punctuation.separator.type.hydra
+#                   ^^ source.hydra
+#                     ^^^ source.hydra variable.other.member.hydra
+#                        ^ source.hydra punctuation.separator.type.hydra
+#                         ^ source.hydra
+#                          ^^^^^^ source.hydra support.type.hydra
+#                                ^^ source.hydra
+#                                  ^ source.hydra keyword.control.arrow.hydra
+#                                   ^^ source.hydra
+#                                     ^ source.hydra variable.other.member.hydra
+#                                      ^ source.hydra punctuation.separator.type.hydra
+#                                       ^ source.hydra
+#                                        ^^^^^^ source.hydra support.type.hydra
+#                                              ^^ source.hydra
+#                                                ^ source.hydra keyword.control.arrow.hydra
+#                                                 ^ source.hydra
+#                                                  ^^^^ source.hydra support.type.hydra
+#                                                      ^ source.hydra
+#                                                       ^^^^^^ source.hydra support.type.hydra
 >
 >## Test whether a regex matches an entire string.
 #^^ source.hydra comment.block.documentation.hydra
@@ -209,25 +215,28 @@
 #  ^ source.hydra comment.block.documentation.hydra
 #   ^^^^^^ source.hydra comment.block.documentation.hydra keyword.other.documentation.directive.hydra
 #         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->primitive matches (pat: string, s: string) : boolean
+>primitive matches : (pat: string) → (s: string) → boolean
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
 #          ^^^^^^^ source.hydra entity.name.function.hydra
-#                 ^^ source.hydra
-#                   ^^^ source.hydra variable.other.member.hydra
-#                      ^ source.hydra punctuation.separator.type.hydra
-#                       ^ source.hydra
-#                        ^^^^^^ source.hydra support.type.hydra
-#                              ^ source.hydra
-#                               ^ source.hydra
-#                                ^ source.hydra variable.other.member.hydra
-#                                 ^ source.hydra punctuation.separator.type.hydra
-#                                  ^ source.hydra
-#                                   ^^^^^^ source.hydra support.type.hydra
-#                                         ^^ source.hydra
-#                                           ^ source.hydra punctuation.separator.type.hydra
-#                                            ^ source.hydra
-#                                             ^^^^^^^ source.hydra support.type.hydra
+#                 ^ source.hydra
+#                  ^ source.hydra punctuation.separator.type.hydra
+#                   ^^ source.hydra
+#                     ^^^ source.hydra variable.other.member.hydra
+#                        ^ source.hydra punctuation.separator.type.hydra
+#                         ^ source.hydra
+#                          ^^^^^^ source.hydra support.type.hydra
+#                                ^^ source.hydra
+#                                  ^ source.hydra keyword.control.arrow.hydra
+#                                   ^^ source.hydra
+#                                     ^ source.hydra variable.other.member.hydra
+#                                      ^ source.hydra punctuation.separator.type.hydra
+#                                       ^ source.hydra
+#                                        ^^^^^^ source.hydra support.type.hydra
+#                                              ^^ source.hydra
+#                                                ^ source.hydra keyword.control.arrow.hydra
+#                                                 ^ source.hydra
+#                                                  ^^^^^^^ source.hydra support.type.hydra
 >
 >## Replace the first regex match in a string with a replacement string.
 #^^ source.hydra comment.block.documentation.hydra
@@ -278,31 +287,35 @@
 #  ^ source.hydra comment.block.documentation.hydra
 #   ^^^^^^ source.hydra comment.block.documentation.hydra keyword.other.documentation.directive.hydra
 #         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->primitive replace (pat: string, repl: string, s: string) : string
+>primitive replace : (pat: string) → (repl: string) → (s: string) → string
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
 #          ^^^^^^^ source.hydra entity.name.function.hydra
-#                 ^^ source.hydra
-#                   ^^^ source.hydra variable.other.member.hydra
-#                      ^ source.hydra punctuation.separator.type.hydra
-#                       ^ source.hydra
-#                        ^^^^^^ source.hydra support.type.hydra
-#                              ^ source.hydra
-#                               ^ source.hydra
-#                                ^^^^ source.hydra variable.other.member.hydra
-#                                    ^ source.hydra punctuation.separator.type.hydra
-#                                     ^ source.hydra
-#                                      ^^^^^^ source.hydra support.type.hydra
-#                                            ^ source.hydra
-#                                             ^ source.hydra
-#                                              ^ source.hydra variable.other.member.hydra
-#                                               ^ source.hydra punctuation.separator.type.hydra
-#                                                ^ source.hydra
-#                                                 ^^^^^^ source.hydra support.type.hydra
-#                                                       ^^ source.hydra
-#                                                         ^ source.hydra punctuation.separator.type.hydra
-#                                                          ^ source.hydra
-#                                                           ^^^^^^ source.hydra support.type.hydra
+#                 ^ source.hydra
+#                  ^ source.hydra punctuation.separator.type.hydra
+#                   ^^ source.hydra
+#                     ^^^ source.hydra variable.other.member.hydra
+#                        ^ source.hydra punctuation.separator.type.hydra
+#                         ^ source.hydra
+#                          ^^^^^^ source.hydra support.type.hydra
+#                                ^^ source.hydra
+#                                  ^ source.hydra keyword.control.arrow.hydra
+#                                   ^^ source.hydra
+#                                     ^^^^ source.hydra variable.other.member.hydra
+#                                         ^ source.hydra punctuation.separator.type.hydra
+#                                          ^ source.hydra
+#                                           ^^^^^^ source.hydra support.type.hydra
+#                                                 ^^ source.hydra
+#                                                   ^ source.hydra keyword.control.arrow.hydra
+#                                                    ^^ source.hydra
+#                                                      ^ source.hydra variable.other.member.hydra
+#                                                       ^ source.hydra punctuation.separator.type.hydra
+#                                                        ^ source.hydra
+#                                                         ^^^^^^ source.hydra support.type.hydra
+#                                                               ^^ source.hydra
+#                                                                 ^ source.hydra keyword.control.arrow.hydra
+#                                                                  ^ source.hydra
+#                                                                   ^^^^^^ source.hydra support.type.hydra
 >
 >## Replace all non-overlapping regex matches in a string with a replacement string.
 #^^ source.hydra comment.block.documentation.hydra
@@ -353,31 +366,35 @@
 #  ^ source.hydra comment.block.documentation.hydra
 #   ^^^^^^ source.hydra comment.block.documentation.hydra keyword.other.documentation.directive.hydra
 #         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->primitive replaceAll (pat: string, repl: string, s: string) : string
+>primitive replaceAll : (pat: string) → (repl: string) → (s: string) → string
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
 #          ^^^^^^^^^^ source.hydra entity.name.function.hydra
-#                    ^^ source.hydra
-#                      ^^^ source.hydra variable.other.member.hydra
-#                         ^ source.hydra punctuation.separator.type.hydra
-#                          ^ source.hydra
-#                           ^^^^^^ source.hydra support.type.hydra
-#                                 ^ source.hydra
-#                                  ^ source.hydra
-#                                   ^^^^ source.hydra variable.other.member.hydra
-#                                       ^ source.hydra punctuation.separator.type.hydra
-#                                        ^ source.hydra
-#                                         ^^^^^^ source.hydra support.type.hydra
-#                                               ^ source.hydra
-#                                                ^ source.hydra
-#                                                 ^ source.hydra variable.other.member.hydra
-#                                                  ^ source.hydra punctuation.separator.type.hydra
-#                                                   ^ source.hydra
-#                                                    ^^^^^^ source.hydra support.type.hydra
-#                                                          ^^ source.hydra
-#                                                            ^ source.hydra punctuation.separator.type.hydra
-#                                                             ^ source.hydra
-#                                                              ^^^^^^ source.hydra support.type.hydra
+#                    ^ source.hydra
+#                     ^ source.hydra punctuation.separator.type.hydra
+#                      ^^ source.hydra
+#                        ^^^ source.hydra variable.other.member.hydra
+#                           ^ source.hydra punctuation.separator.type.hydra
+#                            ^ source.hydra
+#                             ^^^^^^ source.hydra support.type.hydra
+#                                   ^^ source.hydra
+#                                     ^ source.hydra keyword.control.arrow.hydra
+#                                      ^^ source.hydra
+#                                        ^^^^ source.hydra variable.other.member.hydra
+#                                            ^ source.hydra punctuation.separator.type.hydra
+#                                             ^ source.hydra
+#                                              ^^^^^^ source.hydra support.type.hydra
+#                                                    ^^ source.hydra
+#                                                      ^ source.hydra keyword.control.arrow.hydra
+#                                                       ^^ source.hydra
+#                                                         ^ source.hydra variable.other.member.hydra
+#                                                          ^ source.hydra punctuation.separator.type.hydra
+#                                                           ^ source.hydra
+#                                                            ^^^^^^ source.hydra support.type.hydra
+#                                                                  ^^ source.hydra
+#                                                                    ^ source.hydra keyword.control.arrow.hydra
+#                                                                     ^ source.hydra
+#                                                                      ^^^^^^ source.hydra support.type.hydra
 >
 >## Split a string by occurrences of a regex pattern.
 #^^ source.hydra comment.block.documentation.hydra
@@ -423,25 +440,27 @@
 #  ^ source.hydra comment.block.documentation.hydra
 #   ^^^^^^ source.hydra comment.block.documentation.hydra keyword.other.documentation.directive.hydra
 #         ^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->primitive split (pat: string, s: string) : list<string>
+>primitive split : (pat: string) → (s: string) → list string
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
 #          ^^^^^ source.hydra entity.name.function.hydra
-#               ^^ source.hydra
-#                 ^^^ source.hydra variable.other.member.hydra
-#                    ^ source.hydra punctuation.separator.type.hydra
-#                     ^ source.hydra
-#                      ^^^^^^ source.hydra support.type.hydra
-#                            ^ source.hydra
-#                             ^ source.hydra
-#                              ^ source.hydra variable.other.member.hydra
-#                               ^ source.hydra punctuation.separator.type.hydra
-#                                ^ source.hydra
-#                                 ^^^^^^ source.hydra support.type.hydra
-#                                       ^^ source.hydra
-#                                         ^ source.hydra punctuation.separator.type.hydra
-#                                          ^ source.hydra
-#                                           ^^^^ source.hydra support.type.hydra
-#                                               ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                                                ^^^^^^ source.hydra support.type.hydra
-#                                                      ^ source.hydra punctuation.definition.typeargs.end.hydra
+#               ^ source.hydra
+#                ^ source.hydra punctuation.separator.type.hydra
+#                 ^^ source.hydra
+#                   ^^^ source.hydra variable.other.member.hydra
+#                      ^ source.hydra punctuation.separator.type.hydra
+#                       ^ source.hydra
+#                        ^^^^^^ source.hydra support.type.hydra
+#                              ^^ source.hydra
+#                                ^ source.hydra keyword.control.arrow.hydra
+#                                 ^^ source.hydra
+#                                   ^ source.hydra variable.other.member.hydra
+#                                    ^ source.hydra punctuation.separator.type.hydra
+#                                     ^ source.hydra
+#                                      ^^^^^^ source.hydra support.type.hydra
+#                                            ^^ source.hydra
+#                                              ^ source.hydra keyword.control.arrow.hydra
+#                                               ^ source.hydra
+#                                                ^^^^ source.hydra support.type.hydra
+#                                                    ^ source.hydra
+#                                                     ^^^^^^ source.hydra support.type.hydra

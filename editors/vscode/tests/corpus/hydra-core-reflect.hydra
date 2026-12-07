@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Reflection functions for working with term, type, and literal type variants, as well as numeric precision.
 module hydra.core.reflect
 
@@ -7,8 +8,7 @@ import hydra.core.util
 import hydra.core.variants
 
 ## Find the precision of a given floating-point type
-term floatTypePrecision =
-  λft. case FloatType ft {float32 _ = Precision{bits = 32:int32}, float64 _ = Precision{bits = 64:int32}}
+term floatTypePrecision = λft. case FloatType ft {float32 _ = Precision{bits = 32:int32}, float64 _ = Precision{bits = 64:int32}}
 
 ## All floating-point types in a canonical order
 term floatTypes = [FloatType{`float32`}, FloatType{`float64`}]
@@ -17,30 +17,28 @@ term floatTypes = [FloatType{`float32`}, FloatType{`float64`}]
 term floatValueType = λfv. case FloatValue fv {float32 _ = FloatType{`float32`}, float64 _ = FloatType{`float64`}}
 
 ## Find whether a given integer type is signed (true) or unsigned (false)
-term integerTypeIsSigned =
-  λit. case IntegerType it {
-      bigint _ = true,
-      int8 _ = true,
-      int16 _ = true,
-      int32 _ = true,
-      int64 _ = true,
-      uint8 _ = false,
-      uint16 _ = false,
-      uint32 _ = false,
-      uint64 _ = false}
+term integerTypeIsSigned = λit. case IntegerType it {
+    bigint _ = true,
+    int8 _ = true,
+    int16 _ = true,
+    int32 _ = true,
+    int64 _ = true,
+    uint8 _ = false,
+    uint16 _ = false,
+    uint32 _ = false,
+    uint64 _ = false}
 
 ## Find the precision of a given integer type
-term integerTypePrecision =
-  λit. case IntegerType it {
-      bigint _ = Precision{arbitrary},
-      int8 _ = Precision{bits = 8:int32},
-      int16 _ = Precision{bits = 16:int32},
-      int32 _ = Precision{bits = 32:int32},
-      int64 _ = Precision{bits = 64:int32},
-      uint8 _ = Precision{bits = 8:int32},
-      uint16 _ = Precision{bits = 16:int32},
-      uint32 _ = Precision{bits = 32:int32},
-      uint64 _ = Precision{bits = 64:int32}}
+term integerTypePrecision = λit. case IntegerType it {
+    bigint _ = Precision{arbitrary},
+    int8 _ = Precision{bits = 8:int32},
+    int16 _ = Precision{bits = 16:int32},
+    int32 _ = Precision{bits = 32:int32},
+    int64 _ = Precision{bits = 64:int32},
+    uint8 _ = Precision{bits = 8:int32},
+    uint16 _ = Precision{bits = 16:int32},
+    uint32 _ = Precision{bits = 32:int32},
+    uint64 _ = Precision{bits = 64:int32}}
 
 ## All integer types, in a canonical order
 term integerTypes =
@@ -56,37 +54,35 @@ term integerTypes =
     IntegerType{`uint64`}]
 
 ## Find the integer type for a given integer value
-term integerValueType =
-  λiv. case IntegerValue iv {
-      bigint _ = IntegerType{`bigint`},
-      int8 _ = IntegerType{`int8`},
-      int16 _ = IntegerType{`int16`},
-      int32 _ = IntegerType{`int32`},
-      int64 _ = IntegerType{`int64`},
-      uint8 _ = IntegerType{`uint8`},
-      uint16 _ = IntegerType{`uint16`},
-      uint32 _ = IntegerType{`uint32`},
-      uint64 _ = IntegerType{`uint64`}}
+term integerValueType = λiv. case IntegerValue iv {
+    bigint _ = IntegerType{`bigint`},
+    int8 _ = IntegerType{`int8`},
+    int16 _ = IntegerType{`int16`},
+    int32 _ = IntegerType{`int32`},
+    int64 _ = IntegerType{`int64`},
+    uint8 _ = IntegerType{`uint8`},
+    uint16 _ = IntegerType{`uint16`},
+    uint32 _ = IntegerType{`uint32`},
+    uint64 _ = IntegerType{`uint64`}}
 
 ## Find the literal type for a given literal value
-term literalType =
-  λlit. case Literal lit {
-      binary _ = LiteralType{`binary`},
-      boolean _ = LiteralType{`boolean`},
-      decimal _ = LiteralType{`decimal`},
-      float `arg_` = (λ`injected_`. LiteralType{float = `injected_`}) (floatValueType `arg_`),
-      integer `arg_` = (λ`injected_`. LiteralType{integer = `injected_`}) (integerValueType `arg_`),
-      string _ = LiteralType{`string`}}
+term literalType = λlit. case Literal lit {
+    binary _ = LiteralType{`binary`},
+    boolean _ = LiteralType{`boolean`},
+    decimal _ = LiteralType{`decimal`},
+    float `arg_` = (λ`injected_`. LiteralType{float = `injected_`}) (floatValueType `arg_`),
+    integer `arg_` = (λ`injected_`. LiteralType{integer = `injected_`})
+        (integerValueType `arg_`),
+    string _ = LiteralType{`string`}}
 
 ## Find the literal type inject (constructor) for a given literal value
-term literalTypeVariant =
-  λlt. case LiteralType lt {
-      binary _ = LiteralVariant{`binary`},
-      boolean _ = LiteralVariant{`boolean`},
-      decimal _ = LiteralVariant{`decimal`},
-      float _ = LiteralVariant{float},
-      integer _ = LiteralVariant{integer},
-      string _ = LiteralVariant{`string`}}
+term literalTypeVariant = λlt. case LiteralType lt {
+    binary _ = LiteralVariant{`binary`},
+    boolean _ = LiteralVariant{`boolean`},
+    decimal _ = LiteralVariant{`decimal`},
+    float _ = LiteralVariant{float},
+    integer _ = LiteralVariant{integer},
+    string _ = LiteralVariant{`string`}}
 
 ## All literal types, in a canonical order
 term literalTypes =
@@ -111,29 +107,28 @@ term literalVariants =
     LiteralVariant{`string`}]
 
 ## Find the term inject (constructor) for a given term
-term termVariant =
-  λt. case Term t {
-      annotated _ = TermVariant{annotated},
-      application _ = TermVariant{application},
-      cases _ = TermVariant{`cases`},
-      either _ = TermVariant{`either`},
-      lambda _ = TermVariant{lambda},
-      let _ = TermVariant{`let`},
-      list _ = TermVariant{`list`},
-      literal _ = TermVariant{literal},
-      map _ = TermVariant{`map`},
-      optional _ = TermVariant{`optional`},
-      pair _ = TermVariant{pair},
-      project _ = TermVariant{`project`},
-      record _ = TermVariant{`record`},
-      set _ = TermVariant{`set`},
-      typeApplication _ = TermVariant{typeApplication},
-      typeLambda _ = TermVariant{typeLambda},
-      inject _ = TermVariant{`inject`},
-      unit _ = TermVariant{`unit`},
-      unwrap _ = TermVariant{`unwrap`},
-      variable _ = TermVariant{variable},
-      wrap _ = TermVariant{`wrap`}}
+term termVariant = λt. case Term t {
+    annotated _ = TermVariant{annotated},
+    application _ = TermVariant{application},
+    cases _ = TermVariant{`cases`},
+    either _ = TermVariant{`either`},
+    lambda _ = TermVariant{lambda},
+    let _ = TermVariant{`let`},
+    list _ = TermVariant{`list`},
+    literal _ = TermVariant{literal},
+    map _ = TermVariant{`map`},
+    optional _ = TermVariant{`optional`},
+    pair _ = TermVariant{pair},
+    project _ = TermVariant{`project`},
+    record _ = TermVariant{`record`},
+    set _ = TermVariant{`set`},
+    typeApplication _ = TermVariant{typeApplication},
+    typeLambda _ = TermVariant{typeLambda},
+    inject _ = TermVariant{`inject`},
+    unit _ = TermVariant{`unit`},
+    unwrap _ = TermVariant{`unwrap`},
+    variable _ = TermVariant{variable},
+    wrap _ = TermVariant{`wrap`}}
 
 ## All term (expression) variants, in a canonical order
 term termVariants =
@@ -161,26 +156,25 @@ term termVariants =
     TermVariant{`wrap`}]
 
 ## Find the type inject (constructor) for a given type
-term typeVariant =
-  λtyp. case Type typ {
-      annotated _ = TypeVariant{annotated},
-      application _ = TypeVariant{application},
-      effect _ = TypeVariant{`effect`},
-      either _ = TypeVariant{`either`},
-      forall _ = TypeVariant{`forall`},
-      function _ = TypeVariant{function},
-      list _ = TypeVariant{`list`},
-      literal _ = TypeVariant{literal},
-      map _ = TypeVariant{`map`},
-      optional _ = TypeVariant{`optional`},
-      pair _ = TypeVariant{pair},
-      record _ = TypeVariant{`record`},
-      set _ = TypeVariant{`set`},
-      union _ = TypeVariant{`union`},
-      unit _ = TypeVariant{`unit`},
-      variable _ = TypeVariant{variable},
-      void _ = TypeVariant{`void`},
-      wrap _ = TypeVariant{`wrap`}}
+term typeVariant = λtyp. case Type typ {
+    annotated _ = TypeVariant{annotated},
+    application _ = TypeVariant{application},
+    effect _ = TypeVariant{`effect`},
+    either _ = TypeVariant{`either`},
+    forall _ = TypeVariant{`forall`},
+    function _ = TypeVariant{function},
+    list _ = TypeVariant{`list`},
+    literal _ = TypeVariant{literal},
+    map _ = TypeVariant{`map`},
+    optional _ = TypeVariant{`optional`},
+    pair _ = TypeVariant{pair},
+    record _ = TypeVariant{`record`},
+    set _ = TypeVariant{`set`},
+    union _ = TypeVariant{`union`},
+    unit _ = TypeVariant{`unit`},
+    variable _ = TypeVariant{variable},
+    void _ = TypeVariant{`void`},
+    wrap _ = TypeVariant{`wrap`}}
 
 ## All type variants, in a canonical order
 term typeVariants =

@@ -1,8 +1,9 @@
+# hydra-syntax: 2
 ## A model for Hydra's translingual regular-expression syntax: the abstract syntax tree (AST) into which hydra.core.parse.regex parses a pattern and from which hydra.core.print.regex (and the per-dialect hydra.core.print.<dialect>.regex renderers) emit target syntax. Covers the minimal core defined in docs/specification/regex.md (literals, character classes, ., quantifiers, alternation, anchors, grouping). See issue #567.
 module hydra.core.regex
 
 ## A non-empty list of alternative sequences, joined by the | operator. Matches if any alternative matches.
-type Alternation = list<RegexSequence>
+type Alternation = list RegexSequence
 
 ## A single, unquantified regex element: the smallest unit to which a quantifier may apply.
 type Atom = union{
@@ -32,7 +33,7 @@ type CharacterClass = record{
   negated: boolean,
 
   ## The class members: individual characters and/or character ranges. Must be non-empty; the empty class [] and negated-empty class [^] are excluded from the core (they are not in the POSIX/PCRE/ECMA intersection). hydra.core.parse.regex rejects an empty class.
-  items: list<ClassItem>}
+  items: list ClassItem}
 
 ## An inclusive range of characters within a character class, e.g. a-z.
 type CharacterRange = record{
@@ -98,4 +99,4 @@ type Range = record{
 type Regex = Alternation
 
 ## A (possibly empty) sequence of quantified atoms, matched in order. An empty sequence matches the empty string. (Named RegexSequence rather than Sequence to avoid the generated coder binding colliding with the host's built-in sequence.)
-type RegexSequence = list<Quantified>
+type RegexSequence = list Quantified

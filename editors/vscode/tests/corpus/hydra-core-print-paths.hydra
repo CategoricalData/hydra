@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Serialization (printing and parsing) of subterm and subtype steps and paths.
 module hydra.core.print.paths
 
@@ -11,210 +12,208 @@ import hydra.core.model
 import hydra.core.paths
 
 ## Parse a printed subterm path (steps joined by '/') back into a SubtermPath
-term parseSubtermPath =
-  λs. optionals.map
-      (λx. wrap(SubtermPath){x})
-      (lists.foldl
-        (λmacc, tok. optionals.bind macc (λacc. optionals.map (λst. lists.concat2 acc [st]) (parseSubtermStep tok)))
-        given([])
-        (strings.splitOn "/" s))
+term parseSubtermPath = λs. optionals.map
+    (λx. wrap(SubtermPath){x})
+    (lists.foldl
+      (λmacc, tok. optionals.bind
+          macc
+          (λacc. optionals.map (λst. lists.concat2 acc [st]) (parseSubtermStep tok)))
+      (given [])
+      (strings.splitOn "/" s))
 
 ## Parse a printed subterm step token back into a SubtermStep
-term parseSubtermStep =
-  λtok.
-    let segs := strings.splitOn ":" tok in
-    let tag := optionals.withDefault tok (lists.at 0:int32 segs) in
-    let mpayload := lists.at 1:int32 segs in
-    let name := optionals.map (λx. wrap(Name){x}) mpayload in
-    let idx := optionals.bind mpayload parseInt32 in
-    ifElse
-      (equal tag "annotatedAnnotation")
-      given(SubtermStep{annotatedAnnotation})
-      (ifElse
-        (equal tag "annotatedBody")
-        given(SubtermStep{annotatedBody})
-        (ifElse
-          (equal tag "applicationArgument")
-          given(SubtermStep{applicationArgument})
-          (ifElse
-            (equal tag "applicationFunction")
-            given(SubtermStep{applicationFunction})
-            (ifElse
-              (equal tag "casesCase")
-              (optionals.map (λx. SubtermStep{casesCase = x}) name)
-              (ifElse
-                (equal tag "casesDefault")
-                given(SubtermStep{casesDefault})
-                (ifElse
-                  (equal tag "eitherLeft")
-                  given(SubtermStep{eitherLeft})
-                  (ifElse
-                    (equal tag "eitherRight")
-                    given(SubtermStep{eitherRight})
-                    (ifElse
-                      (equal tag "injectField")
-                      (optionals.map (λx. SubtermStep{injectField = x}) name)
-                      (ifElse
-                        (equal tag "lambdaBody")
-                        given(SubtermStep{lambdaBody})
-                        (ifElse
-                          (equal tag "letBinding")
-                          (optionals.map (λx. SubtermStep{letBinding = x}) name)
-                          (ifElse
-                            (equal tag "letBody")
-                            given(SubtermStep{letBody})
-                            (ifElse
-                              (equal tag "listElement")
-                              (optionals.map (λx. SubtermStep{listElement = x}) idx)
-                              (ifElse
-                                (equal tag "mapEntry")
-                                (optionals.map (λx. SubtermStep{mapEntry = x}) idx)
-                                (ifElse
-                                  (equal tag "optionalGiven")
-                                  given(SubtermStep{optionalGiven})
-                                  (ifElse
-                                    (equal tag "pairFirst")
-                                    given(SubtermStep{pairFirst})
-                                    (ifElse
-                                      (equal tag "pairSecond")
-                                      given(SubtermStep{pairSecond})
-                                      (ifElse
-                                        (equal tag "recordField")
-                                        (optionals.map (λx. SubtermStep{recordField = x}) name)
-                                        (ifElse
-                                          (equal tag "setElement")
-                                          (optionals.map (λx. SubtermStep{setElement = x}) idx)
-                                          (ifElse
-                                            (equal tag "typeApplicationBody")
-                                            given(SubtermStep{typeApplicationBody})
-                                            (ifElse
-                                              (equal tag "typeLambdaBody")
-                                              given(SubtermStep{typeLambdaBody})
-                                              (ifElse (equal tag "wrapBody") given(SubtermStep{wrapBody}) none)))))))))))))))))))))
-
-## Parse a printed subtype path (steps joined by '/') back into a SubtypePath
-term parseSubtypePath =
-  λs. optionals.map
-      (λx. wrap(SubtypePath){x})
-      (lists.foldl
-        (λmacc, tok. optionals.bind macc (λacc. optionals.map (λst. lists.concat2 acc [st]) (parseSubtypeStep tok)))
-        given([])
-        (strings.splitOn "/" s))
-
-## Parse a printed subtype step token back into a SubtypeStep
-term parseSubtypeStep =
-  λtok.
-    let segs := strings.splitOn ":" tok in
-    let tag := optionals.withDefault tok (lists.at 0:int32 segs) in
-    let mpayload := lists.at 1:int32 segs in
-    let name := optionals.map (λx. wrap(Name){x}) mpayload in
-    ifElse
+term parseSubtermStep = λtok.
+  let segs := strings.splitOn ":" tok in
+  let tag := optionals.withDefault tok (lists.at 0:int32 segs) in
+  let mpayload := lists.at 1:int32 segs in
+  let name := optionals.map (λx. wrap(Name){x}) mpayload in
+  let idx := optionals.bind mpayload parseInt32 in
+  ifElse
+    (equal tag "annotatedAnnotation")
+    (given SubtermStep{annotatedAnnotation})
+    (ifElse
       (equal tag "annotatedBody")
-      given(SubtypeStep{annotatedBody})
+      (given SubtermStep{annotatedBody})
       (ifElse
         (equal tag "applicationArgument")
-        given(SubtypeStep{applicationArgument})
+        (given SubtermStep{applicationArgument})
         (ifElse
           (equal tag "applicationFunction")
-          given(SubtypeStep{applicationFunction})
+          (given SubtermStep{applicationFunction})
           (ifElse
-            (equal tag "effectValue")
-            given(SubtypeStep{effectValue})
+            (equal tag "casesCase")
+            (optionals.map (λx. SubtermStep{casesCase = x}) name)
             (ifElse
-              (equal tag "eitherLeft")
-              given(SubtypeStep{eitherLeft})
+              (equal tag "casesDefault")
+              (given SubtermStep{casesDefault})
               (ifElse
-                (equal tag "eitherRight")
-                given(SubtypeStep{eitherRight})
+                (equal tag "eitherLeft")
+                (given SubtermStep{eitherLeft})
                 (ifElse
-                  (equal tag "forallBody")
-                  given(SubtypeStep{forallBody})
+                  (equal tag "eitherRight")
+                  (given SubtermStep{eitherRight})
                   (ifElse
-                    (equal tag "functionCodomain")
-                    given(SubtypeStep{functionCodomain})
+                    (equal tag "injectField")
+                    (optionals.map (λx. SubtermStep{injectField = x}) name)
                     (ifElse
-                      (equal tag "functionDomain")
-                      given(SubtypeStep{functionDomain})
+                      (equal tag "lambdaBody")
+                      (given SubtermStep{lambdaBody})
                       (ifElse
-                        (equal tag "listElement")
-                        given(SubtypeStep{listElement})
+                        (equal tag "letBinding")
+                        (optionals.map (λx. SubtermStep{letBinding = x}) name)
                         (ifElse
-                          (equal tag "mapKeys")
-                          given(SubtypeStep{mapKeys})
+                          (equal tag "letBody")
+                          (given SubtermStep{letBody})
                           (ifElse
-                            (equal tag "mapValues")
-                            given(SubtypeStep{mapValues})
+                            (equal tag "listElement")
+                            (optionals.map (λx. SubtermStep{listElement = x}) idx)
                             (ifElse
-                              (equal tag "optionalElement")
-                              given(SubtypeStep{optionalElement})
+                              (equal tag "mapEntry")
+                              (optionals.map (λx. SubtermStep{mapEntry = x}) idx)
                               (ifElse
-                                (equal tag "pairFirst")
-                                given(SubtypeStep{pairFirst})
+                                (equal tag "optionalGiven")
+                                (given SubtermStep{optionalGiven})
                                 (ifElse
-                                  (equal tag "pairSecond")
-                                  given(SubtypeStep{pairSecond})
+                                  (equal tag "pairFirst")
+                                  (given SubtermStep{pairFirst})
                                   (ifElse
-                                    (equal tag "recordField")
-                                    (optionals.map (λx. SubtypeStep{recordField = x}) name)
+                                    (equal tag "pairSecond")
+                                    (given SubtermStep{pairSecond})
                                     (ifElse
-                                      (equal tag "setElement")
-                                      given(SubtypeStep{setElement})
+                                      (equal tag "recordField")
+                                      (optionals.map (λx. SubtermStep{recordField = x}) name)
                                       (ifElse
-                                        (equal tag "unionField")
-                                        (optionals.map (λx. SubtypeStep{unionField = x}) name)
-                                        (ifElse (equal tag "wrapBody") given(SubtypeStep{wrapBody}) none))))))))))))))))))
+                                        (equal tag "setElement")
+                                        (optionals.map (λx. SubtermStep{setElement = x}) idx)
+                                        (ifElse
+                                          (equal tag "typeApplicationBody")
+                                          (given SubtermStep{typeApplicationBody})
+                                          (ifElse
+                                            (equal tag "typeLambdaBody")
+                                            (given SubtermStep{typeLambdaBody})
+                                            (ifElse (equal tag "wrapBody") (given SubtermStep{wrapBody}) none)))))))))))))))))))))
+
+## Parse a printed subtype path (steps joined by '/') back into a SubtypePath
+term parseSubtypePath = λs. optionals.map
+    (λx. wrap(SubtypePath){x})
+    (lists.foldl
+      (λmacc, tok. optionals.bind
+          macc
+          (λacc. optionals.map (λst. lists.concat2 acc [st]) (parseSubtypeStep tok)))
+      (given [])
+      (strings.splitOn "/" s))
+
+## Parse a printed subtype step token back into a SubtypeStep
+term parseSubtypeStep = λtok.
+  let segs := strings.splitOn ":" tok in
+  let tag := optionals.withDefault tok (lists.at 0:int32 segs) in
+  let mpayload := lists.at 1:int32 segs in
+  let name := optionals.map (λx. wrap(Name){x}) mpayload in
+  ifElse
+    (equal tag "annotatedBody")
+    (given SubtypeStep{annotatedBody})
+    (ifElse
+      (equal tag "applicationArgument")
+      (given SubtypeStep{applicationArgument})
+      (ifElse
+        (equal tag "applicationFunction")
+        (given SubtypeStep{applicationFunction})
+        (ifElse
+          (equal tag "effectValue")
+          (given SubtypeStep{effectValue})
+          (ifElse
+            (equal tag "eitherLeft")
+            (given SubtypeStep{eitherLeft})
+            (ifElse
+              (equal tag "eitherRight")
+              (given SubtypeStep{eitherRight})
+              (ifElse
+                (equal tag "forallBody")
+                (given SubtypeStep{forallBody})
+                (ifElse
+                  (equal tag "functionCodomain")
+                  (given SubtypeStep{functionCodomain})
+                  (ifElse
+                    (equal tag "functionDomain")
+                    (given SubtypeStep{functionDomain})
+                    (ifElse
+                      (equal tag "listElement")
+                      (given SubtypeStep{listElement})
+                      (ifElse
+                        (equal tag "mapKeys")
+                        (given SubtypeStep{mapKeys})
+                        (ifElse
+                          (equal tag "mapValues")
+                          (given SubtypeStep{mapValues})
+                          (ifElse
+                            (equal tag "optionalElement")
+                            (given SubtypeStep{optionalElement})
+                            (ifElse
+                              (equal tag "pairFirst")
+                              (given SubtypeStep{pairFirst})
+                              (ifElse
+                                (equal tag "pairSecond")
+                                (given SubtypeStep{pairSecond})
+                                (ifElse
+                                  (equal tag "recordField")
+                                  (optionals.map (λx. SubtypeStep{recordField = x}) name)
+                                  (ifElse
+                                    (equal tag "setElement")
+                                    (given SubtypeStep{setElement})
+                                    (ifElse
+                                      (equal tag "unionField")
+                                      (optionals.map (λx. SubtypeStep{unionField = x}) name)
+                                      (ifElse (equal tag "wrapBody") (given SubtypeStep{wrapBody}) none))))))))))))))))))
 
 ## Print a subterm path as its steps joined by '/'
-term subtermPath = λpath. strings.join "/" (lists.map subtermStep (SubtermPath[] path))
+term subtermPath = λpath. strings.join "/" (lists.map subtermStep (SubtermPath/ path))
 
 ## Print a subterm step in its round-trippable notation
-term subtermStep =
-  λstep. case SubtermStep step {
-      annotatedAnnotation _ = "annotatedAnnotation",
-      annotatedBody _ = "annotatedBody",
-      applicationArgument _ = "applicationArgument",
-      applicationFunction _ = "applicationFunction",
-      casesCase name = strings.concat2 "casesCase:" (Name[] name),
-      casesDefault _ = "casesDefault",
-      eitherLeft _ = "eitherLeft",
-      eitherRight _ = "eitherRight",
-      injectField name = strings.concat2 "injectField:" (Name[] name),
-      lambdaBody _ = "lambdaBody",
-      letBinding name = strings.concat2 "letBinding:" (Name[] name),
-      letBody _ = "letBody",
-      listElement i = strings.concat2 "listElement:" (printInt32 i),
-      mapEntry i = strings.concat2 "mapEntry:" (printInt32 i),
-      optionalGiven _ = "optionalGiven",
-      pairFirst _ = "pairFirst",
-      pairSecond _ = "pairSecond",
-      recordField name = strings.concat2 "recordField:" (Name[] name),
-      setElement i = strings.concat2 "setElement:" (printInt32 i),
-      typeApplicationBody _ = "typeApplicationBody",
-      typeLambdaBody _ = "typeLambdaBody",
-      wrapBody _ = "wrapBody"}
+term subtermStep = λstep. case SubtermStep step {
+    annotatedAnnotation _ = "annotatedAnnotation",
+    annotatedBody _ = "annotatedBody",
+    applicationArgument _ = "applicationArgument",
+    applicationFunction _ = "applicationFunction",
+    casesCase name = strings.concat2 "casesCase:" (Name/ name),
+    casesDefault _ = "casesDefault",
+    eitherLeft _ = "eitherLeft",
+    eitherRight _ = "eitherRight",
+    injectField name = strings.concat2 "injectField:" (Name/ name),
+    lambdaBody _ = "lambdaBody",
+    letBinding name = strings.concat2 "letBinding:" (Name/ name),
+    letBody _ = "letBody",
+    listElement i = strings.concat2 "listElement:" (printInt32 i),
+    mapEntry i = strings.concat2 "mapEntry:" (printInt32 i),
+    optionalGiven _ = "optionalGiven",
+    pairFirst _ = "pairFirst",
+    pairSecond _ = "pairSecond",
+    recordField name = strings.concat2 "recordField:" (Name/ name),
+    setElement i = strings.concat2 "setElement:" (printInt32 i),
+    typeApplicationBody _ = "typeApplicationBody",
+    typeLambdaBody _ = "typeLambdaBody",
+    wrapBody _ = "wrapBody"}
 
 ## Print a subtype path as its steps joined by '/'
-term subtypePath = λpath. strings.join "/" (lists.map subtypeStep (SubtypePath[] path))
+term subtypePath = λpath. strings.join "/" (lists.map subtypeStep (SubtypePath/ path))
 
 ## Print a subtype step in its round-trippable notation
-term subtypeStep =
-  λstep. case SubtypeStep step {
-      annotatedBody _ = "annotatedBody",
-      applicationArgument _ = "applicationArgument",
-      applicationFunction _ = "applicationFunction",
-      effectValue _ = "effectValue",
-      eitherLeft _ = "eitherLeft",
-      eitherRight _ = "eitherRight",
-      forallBody _ = "forallBody",
-      functionCodomain _ = "functionCodomain",
-      functionDomain _ = "functionDomain",
-      listElement _ = "listElement",
-      mapKeys _ = "mapKeys",
-      mapValues _ = "mapValues",
-      optionalElement _ = "optionalElement",
-      pairFirst _ = "pairFirst",
-      pairSecond _ = "pairSecond",
-      recordField name = strings.concat2 "recordField:" (Name[] name),
-      setElement _ = "setElement",
-      unionField name = strings.concat2 "unionField:" (Name[] name),
-      wrapBody _ = "wrapBody"}
+term subtypeStep = λstep. case SubtypeStep step {
+    annotatedBody _ = "annotatedBody",
+    applicationArgument _ = "applicationArgument",
+    applicationFunction _ = "applicationFunction",
+    effectValue _ = "effectValue",
+    eitherLeft _ = "eitherLeft",
+    eitherRight _ = "eitherRight",
+    forallBody _ = "forallBody",
+    functionCodomain _ = "functionCodomain",
+    functionDomain _ = "functionDomain",
+    listElement _ = "listElement",
+    mapKeys _ = "mapKeys",
+    mapValues _ = "mapValues",
+    optionalElement _ = "optionalElement",
+    pairFirst _ = "pairFirst",
+    pairSecond _ = "pairSecond",
+    recordField name = strings.concat2 "recordField:" (Name/ name),
+    setElement _ = "setElement",
+    unionField name = strings.concat2 "unionField:" (Name/ name),
+    wrapBody _ = "wrapBody"}

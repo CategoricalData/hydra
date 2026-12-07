@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Top-level error types for the Hydra kernel
 module hydra.core.errors
 
@@ -7,7 +8,7 @@ import hydra.core.model
 import hydra.core.paths
 
 ## An error that occurred during decoding of a term
-type DecodingError = wrap(string)
+type DecodingError = wrap string
 
 ## An empty list was encountered where a non-empty list was required
 type EmptyListError = unit
@@ -130,7 +131,7 @@ type NoSuchPrimitiveError = record{
 type NotEnoughCasesError = unit
 
 ## Any other error
-type OtherError = wrap(string)
+type OtherError = wrap string
 
 ## A generic inference error: message + subterm path
 type OtherInferenceError = record{
@@ -142,7 +143,7 @@ type OtherInferenceError = record{
   message: string}
 
 ## A generic resolution error: message
-type OtherResolutionError = wrap(string)
+type OtherResolutionError = wrap string
 
 ## An error that occurred while resolving a name, primitive, or record/union shape in a graph
 type ResolutionError = union{

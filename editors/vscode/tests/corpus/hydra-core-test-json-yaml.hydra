@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Round-trip test cases for the JSON<->YAML bridge, focused on decimal precision
 module hydra.core.test.json.yaml
 

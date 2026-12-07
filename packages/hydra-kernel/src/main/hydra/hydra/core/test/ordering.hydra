@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Test cases for Ord instance comparisons on complex Hydra types
 module hydra.core.test.ordering
 

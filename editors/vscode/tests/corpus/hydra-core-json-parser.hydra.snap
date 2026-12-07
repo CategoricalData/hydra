@@ -1,3 +1,5 @@
+># hydra-syntax: 2
+#^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
 >## JSON parser using Hydra parser combinators
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
@@ -876,20 +878,54 @@
 >## Compute the numeric value of a hex digit character code (0-15), or none if not a hex digit
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term jsonHexDigitValue =
+>term jsonHexDigitValue = λc. ifElse
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra keyword.operator.equals.hydra
->  λc. ifElse
-#^^ source.hydra
-#  ^ source.hydra storage.type.function.lambda.hydra
-#   ^ source.hydra variable.parameter.hydra
-#    ^ source.hydra punctuation.separator.binder.hydra
-#     ^ source.hydra
-#      ^^^^^^ source.hydra variable.other.hydra
->      (and (gte c 48:int32) (lte c 57:int32))
+#                        ^ source.hydra
+#                         ^ source.hydra storage.type.function.lambda.hydra
+#                          ^ source.hydra variable.parameter.hydra
+#                           ^ source.hydra punctuation.separator.binder.hydra
+#                            ^ source.hydra
+#                             ^^^^^^ source.hydra variable.other.hydra
+>    (and (gte c 48:int32) (lte c 57:int32))
+#^^^^^ source.hydra
+#     ^^^ source.hydra variable.other.hydra
+#        ^^ source.hydra
+#          ^^^ source.hydra variable.other.hydra
+#             ^ source.hydra
+#              ^ source.hydra variable.other.hydra
+#               ^ source.hydra
+#                ^^ source.hydra constant.numeric.integer.hydra
+#                  ^ source.hydra punctuation.separator.type.hydra
+#                   ^^^^^ source.hydra support.type.literal.integer.hydra
+#                        ^^^ source.hydra
+#                           ^^^ source.hydra variable.other.hydra
+#                              ^ source.hydra
+#                               ^ source.hydra variable.other.hydra
+#                                ^ source.hydra
+#                                 ^^ source.hydra constant.numeric.integer.hydra
+#                                   ^ source.hydra punctuation.separator.type.hydra
+#                                    ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                         ^^^ source.hydra
+>    (given (sub c 48:int32))
+#^^^^^ source.hydra
+#     ^^^^^ source.hydra keyword.control.hydra
+#          ^^ source.hydra
+#            ^^^ source.hydra variable.other.hydra
+#               ^ source.hydra
+#                ^ source.hydra variable.other.hydra
+#                 ^ source.hydra
+#                  ^^ source.hydra constant.numeric.integer.hydra
+#                    ^ source.hydra punctuation.separator.type.hydra
+#                     ^^^^^ source.hydra support.type.literal.integer.hydra
+#                          ^^^ source.hydra
+>    (ifElse
+#^^^^^ source.hydra
+#     ^^^^^^ source.hydra variable.other.hydra
+>      (and (gte c 97:int32) (lte c 102:int32))
 #^^^^^^^ source.hydra
 #       ^^^ source.hydra variable.other.hydra
 #          ^^ source.hydra
@@ -905,49 +941,14 @@
 #                                ^ source.hydra
 #                                 ^ source.hydra variable.other.hydra
 #                                  ^ source.hydra
-#                                   ^^ source.hydra constant.numeric.integer.hydra
-#                                     ^ source.hydra punctuation.separator.type.hydra
-#                                      ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                           ^^^ source.hydra
->      given(sub c 48:int32)
-#^^^^^^ source.hydra
-#      ^^^^^ source.hydra keyword.control.hydra
-#           ^ source.hydra
-#            ^^^ source.hydra variable.other.hydra
-#               ^ source.hydra
-#                ^ source.hydra variable.other.hydra
-#                 ^ source.hydra
-#                  ^^ source.hydra constant.numeric.integer.hydra
-#                    ^ source.hydra punctuation.separator.type.hydra
-#                     ^^^^^ source.hydra support.type.literal.integer.hydra
-#                          ^^ source.hydra
->      (ifElse
+#                                   ^^^ source.hydra constant.numeric.integer.hydra
+#                                      ^ source.hydra punctuation.separator.type.hydra
+#                                       ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                            ^^^ source.hydra
+>      (given (add 10:int32 (sub c 97:int32)))
 #^^^^^^^ source.hydra
-#       ^^^^^^ source.hydra variable.other.hydra
->        (and (gte c 97:int32) (lte c 102:int32))
-#^^^^^^^^^ source.hydra
-#         ^^^ source.hydra variable.other.hydra
+#       ^^^^^ source.hydra keyword.control.hydra
 #            ^^ source.hydra
-#              ^^^ source.hydra variable.other.hydra
-#                 ^ source.hydra
-#                  ^ source.hydra variable.other.hydra
-#                   ^ source.hydra
-#                    ^^ source.hydra constant.numeric.integer.hydra
-#                      ^ source.hydra punctuation.separator.type.hydra
-#                       ^^^^^ source.hydra support.type.literal.integer.hydra
-#                            ^^^ source.hydra
-#                               ^^^ source.hydra variable.other.hydra
-#                                  ^ source.hydra
-#                                   ^ source.hydra variable.other.hydra
-#                                    ^ source.hydra
-#                                     ^^^ source.hydra constant.numeric.integer.hydra
-#                                        ^ source.hydra punctuation.separator.type.hydra
-#                                         ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                              ^^^ source.hydra
->        given(add 10:int32 (sub c 97:int32))
-#^^^^^^^^ source.hydra
-#        ^^^^^ source.hydra keyword.control.hydra
-#             ^ source.hydra
 #              ^^^ source.hydra variable.other.hydra
 #                 ^ source.hydra
 #                  ^^ source.hydra constant.numeric.integer.hydra
@@ -961,31 +962,31 @@
 #                                  ^^ source.hydra constant.numeric.integer.hydra
 #                                    ^ source.hydra punctuation.separator.type.hydra
 #                                     ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                          ^^^ source.hydra
->        (ifElse (and (gte c 65:int32) (lte c 70:int32)) given(add 10:int32 (sub c 65:int32)) none))
-#^^^^^^^^^ source.hydra
-#         ^^^^^^ source.hydra variable.other.hydra
-#               ^^ source.hydra
-#                 ^^^ source.hydra variable.other.hydra
-#                    ^^ source.hydra
-#                      ^^^ source.hydra variable.other.hydra
+#                                          ^^^^ source.hydra
+>      (ifElse (and (gte c 65:int32) (lte c 70:int32)) (given (add 10:int32 (sub c 65:int32))) none))
+#^^^^^^^ source.hydra
+#       ^^^^^^ source.hydra variable.other.hydra
+#             ^^ source.hydra
+#               ^^^ source.hydra variable.other.hydra
+#                  ^^ source.hydra
+#                    ^^^ source.hydra variable.other.hydra
+#                       ^ source.hydra
+#                        ^ source.hydra variable.other.hydra
 #                         ^ source.hydra
-#                          ^ source.hydra variable.other.hydra
-#                           ^ source.hydra
-#                            ^^ source.hydra constant.numeric.integer.hydra
-#                              ^ source.hydra punctuation.separator.type.hydra
-#                               ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                    ^^^ source.hydra
-#                                       ^^^ source.hydra variable.other.hydra
+#                          ^^ source.hydra constant.numeric.integer.hydra
+#                            ^ source.hydra punctuation.separator.type.hydra
+#                             ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                  ^^^ source.hydra
+#                                     ^^^ source.hydra variable.other.hydra
+#                                        ^ source.hydra
+#                                         ^ source.hydra variable.other.hydra
 #                                          ^ source.hydra
-#                                           ^ source.hydra variable.other.hydra
-#                                            ^ source.hydra
-#                                             ^^ source.hydra constant.numeric.integer.hydra
-#                                               ^ source.hydra punctuation.separator.type.hydra
-#                                                ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                     ^^^ source.hydra
-#                                                        ^^^^^ source.hydra keyword.control.hydra
-#                                                             ^ source.hydra
+#                                           ^^ source.hydra constant.numeric.integer.hydra
+#                                             ^ source.hydra punctuation.separator.type.hydra
+#                                              ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                   ^^^^ source.hydra
+#                                                       ^^^^^ source.hydra keyword.control.hydra
+#                                                            ^^ source.hydra
 #                                                              ^^^ source.hydra variable.other.hydra
 #                                                                 ^ source.hydra
 #                                                                  ^^ source.hydra constant.numeric.integer.hydra
@@ -999,9 +1000,9 @@
 #                                                                                  ^^ source.hydra constant.numeric.integer.hydra
 #                                                                                    ^ source.hydra punctuation.separator.type.hydra
 #                                                                                     ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                                                          ^^^ source.hydra
-#                                                                                             ^^^^ source.hydra keyword.control.hydra
-#                                                                                                 ^^^ source.hydra
+#                                                                                          ^^^^ source.hydra
+#                                                                                              ^^^^ source.hydra keyword.control.hydra
+#                                                                                                  ^^^ source.hydra
 >
 >## Parse the integer part of a JSON number (optional minus, then digits)
 #^^ source.hydra comment.block.documentation.hydra
@@ -1567,64 +1568,63 @@
 >## Parse a JSON document from a string
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term parseJson =
+>term parseJson = λinput. parsers.runParser
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^ source.hydra entity.name.function.hydra
 #              ^ source.hydra
 #               ^ source.hydra keyword.operator.equals.hydra
->  λinput. parsers.runParser
-#^^ source.hydra
-#  ^ source.hydra storage.type.function.lambda.hydra
-#   ^^^^^ source.hydra variable.parameter.hydra
-#        ^ source.hydra punctuation.separator.binder.hydra
-#         ^ source.hydra
-#          ^^^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->      (parsers.bind
-#^^^^^^^ source.hydra
-#       ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->        whitespace
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^ source.hydra variable.other.hydra
->        (λ_. parsers.bind
-#^^^^^^^^^ source.hydra
-#         ^ source.hydra storage.type.function.lambda.hydra
-#          ^ source.hydra variable.parameter.hydra
-#           ^ source.hydra punctuation.separator.binder.hydra
-#            ^ source.hydra
-#             ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->            jsonValue
-#^^^^^^^^^^^^ source.hydra
-#            ^^^^^^^^^ source.hydra variable.other.hydra
->            (λv. parsers.bind whitespace (λ_. parsers.bind parsers.eof (λ_. parsers.pure v)))))
-#^^^^^^^^^^^^^ source.hydra
-#             ^ source.hydra storage.type.function.lambda.hydra
-#              ^ source.hydra variable.parameter.hydra
-#               ^ source.hydra punctuation.separator.binder.hydra
 #                ^ source.hydra
-#                 ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                             ^ source.hydra
-#                              ^^^^^^^^^^ source.hydra variable.other.hydra
-#                                        ^^ source.hydra
-#                                          ^ source.hydra storage.type.function.lambda.hydra
-#                                           ^ source.hydra variable.parameter.hydra
-#                                            ^ source.hydra punctuation.separator.binder.hydra
-#                                             ^ source.hydra
-#                                              ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                                          ^ source.hydra
-#                                                           ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                                                      ^^ source.hydra
-#                                                                        ^ source.hydra storage.type.function.lambda.hydra
-#                                                                         ^ source.hydra variable.parameter.hydra
-#                                                                          ^ source.hydra punctuation.separator.binder.hydra
-#                                                                           ^ source.hydra
-#                                                                            ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                                                                        ^ source.hydra
-#                                                                                         ^ source.hydra variable.other.hydra
-#                                                                                          ^^^^^^ source.hydra
->      input
+#                 ^ source.hydra storage.type.function.lambda.hydra
+#                  ^^^^^ source.hydra variable.parameter.hydra
+#                       ^ source.hydra punctuation.separator.binder.hydra
+#                        ^ source.hydra
+#                         ^^^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+>    (parsers.bind
+#^^^^^ source.hydra
+#     ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+>      whitespace
 #^^^^^^ source.hydra
-#      ^^^^^ source.hydra variable.other.hydra
+#      ^^^^^^^^^^ source.hydra variable.other.hydra
+>      (λ_. parsers.bind
+#^^^^^^^ source.hydra
+#       ^ source.hydra storage.type.function.lambda.hydra
+#        ^ source.hydra variable.parameter.hydra
+#         ^ source.hydra punctuation.separator.binder.hydra
+#          ^ source.hydra
+#           ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+>          jsonValue
+#^^^^^^^^^^ source.hydra
+#          ^^^^^^^^^ source.hydra variable.other.hydra
+>          (λv. parsers.bind whitespace (λ_. parsers.bind parsers.eof (λ_. parsers.pure v)))))
+#^^^^^^^^^^^ source.hydra
+#           ^ source.hydra storage.type.function.lambda.hydra
+#            ^ source.hydra variable.parameter.hydra
+#             ^ source.hydra punctuation.separator.binder.hydra
+#              ^ source.hydra
+#               ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                           ^ source.hydra
+#                            ^^^^^^^^^^ source.hydra variable.other.hydra
+#                                      ^^ source.hydra
+#                                        ^ source.hydra storage.type.function.lambda.hydra
+#                                         ^ source.hydra variable.parameter.hydra
+#                                          ^ source.hydra punctuation.separator.binder.hydra
+#                                           ^ source.hydra
+#                                            ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                                        ^ source.hydra
+#                                                         ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                                                    ^^ source.hydra
+#                                                                      ^ source.hydra storage.type.function.lambda.hydra
+#                                                                       ^ source.hydra variable.parameter.hydra
+#                                                                        ^ source.hydra punctuation.separator.binder.hydra
+#                                                                         ^ source.hydra
+#                                                                          ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                                                                      ^ source.hydra
+#                                                                                       ^ source.hydra variable.other.hydra
+#                                                                                        ^^^^^^ source.hydra
+>    input
+#^^^^ source.hydra
+#    ^^^^^ source.hydra variable.other.hydra
 >
 >## Parse a token followed by optional whitespace
 #^^ source.hydra comment.block.documentation.hydra

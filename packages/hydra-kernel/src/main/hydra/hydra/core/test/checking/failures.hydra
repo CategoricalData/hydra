@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Type checking failure test cases
 module hydra.core.test.checking.failures
 

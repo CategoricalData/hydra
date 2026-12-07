@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Extraction and validation for hydra.core.util types
 module hydra.core.extract.util
 
@@ -10,20 +11,19 @@ import hydra.core.model
 import hydra.core.util
 
 ## Extract a comparison from a term
-term comparison =
-  λcx, graph, `term`. bind
-      (unitVariant Name{"hydra.core.util.Comparison"} graph `term`)
-      (λfname. ifElse
-          (equal (Name[] fname) "equalTo")
-          right(Comparison{equalTo})
+term comparison = λcx, graph, `term`. bind
+    (unitVariant Name{"hydra.core.util.Comparison"} graph `term`)
+    (λfname. ifElse
+        (equal (Name/ fname) "equalTo")
+        (right Comparison{equalTo})
+        (ifElse
+          (equal (Name/ fname) "lessThan")
+          (right Comparison{lessThan})
           (ifElse
-            (equal (Name[] fname) "lessThan")
-            right(Comparison{lessThan})
-            (ifElse
-              (equal (Name[] fname) "greaterThan")
-              right(Comparison{greaterThan})
-              left(Error{
-                extraction = ExtractionError{
-                  unexpectedShape = UnexpectedShapeError{
-                    expected = "comparison",
-                    actual = Name[] fname}}}))))
+            (equal (Name/ fname) "greaterThan")
+            (right Comparison{greaterThan})
+            (left Error{
+              extraction = ExtractionError{
+                unexpectedShape = UnexpectedShapeError{
+                  expected = "comparison",
+                  actual = Name/ fname}}}))))

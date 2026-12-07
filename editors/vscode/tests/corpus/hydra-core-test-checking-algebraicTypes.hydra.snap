@@ -1,3 +1,5 @@
+># hydra-syntax: 2
+#^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
 >## Algebraic type checking test cases: unit, pairs, eithers, optionals
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
@@ -5914,7 +5916,7 @@
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^ source.hydra entity.name.type.nominal.hydra
 #                        ^ source.hydra punctuation.definition.fields.begin.hydra
->                      either = left(Term{
+>                      either = left Term{
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^^^^^^ source.hydra variable.other.member.hydra
 #                            ^ source.hydra
@@ -5940,7 +5942,7 @@
 #                                     ^ source.hydra
 #                                      ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                  ^ source.hydra punctuation.definition.fields.begin.hydra
->                              int32 = 42:int32}}})}),
+>                              int32 = 42:int32}}}}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^^^^^ source.hydra variable.other.member.hydra
 #                                   ^ source.hydra
@@ -5952,10 +5954,9 @@
 #                                              ^ source.hydra punctuation.definition.fields.end.hydra
 #                                               ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                 ^ source.hydra
-#                                                  ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                   ^ source.hydra
-#                                                    ^^ source.hydra
+#                                                 ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                  ^ source.hydra
+#                                                   ^^ source.hydra
 >            expected = λ_. `type`
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -6191,7 +6192,7 @@
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^ source.hydra entity.name.type.nominal.hydra
 #                        ^ source.hydra punctuation.definition.fields.begin.hydra
->                      either = left(Term{
+>                      either = left Term{
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^^^^^^ source.hydra variable.other.member.hydra
 #                            ^ source.hydra
@@ -6209,7 +6210,7 @@
 #                                   ^ source.hydra
 #                                    ^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                           ^ source.hydra punctuation.definition.fields.begin.hydra
->                            string = "error"}})}),
+>                            string = "error"}}}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^ source.hydra variable.other.member.hydra
 #                                  ^ source.hydra
@@ -6220,10 +6221,9 @@
 #                                           ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                            ^ source.hydra punctuation.definition.fields.end.hydra
 #                                             ^ source.hydra punctuation.definition.fields.end.hydra
-#                                              ^ source.hydra
-#                                               ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                ^ source.hydra
-#                                                 ^^ source.hydra
+#                                              ^ source.hydra punctuation.definition.fields.end.hydra
+#                                               ^ source.hydra
+#                                                ^^ source.hydra
 >            expected = λ_. `type`
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -6450,7 +6450,7 @@
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^ source.hydra entity.name.type.nominal.hydra
 #                        ^ source.hydra punctuation.definition.fields.begin.hydra
->                      either = left(Term{
+>                      either = left Term{
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^^^^^^ source.hydra variable.other.member.hydra
 #                            ^ source.hydra
@@ -6468,7 +6468,7 @@
 #                                   ^ source.hydra
 #                                    ^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                           ^ source.hydra punctuation.definition.fields.begin.hydra
->                            boolean = false}})}),
+>                            boolean = false}}}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^^ source.hydra variable.other.member.hydra
 #                                   ^ source.hydra
@@ -6477,10 +6477,9 @@
 #                                      ^^^^^ source.hydra constant.language.boolean.hydra
 #                                           ^ source.hydra punctuation.definition.fields.end.hydra
 #                                            ^ source.hydra punctuation.definition.fields.end.hydra
-#                                             ^ source.hydra
-#                                              ^ source.hydra punctuation.definition.fields.end.hydra
-#                                               ^ source.hydra
-#                                                ^^ source.hydra
+#                                             ^ source.hydra punctuation.definition.fields.end.hydra
+#                                              ^ source.hydra
+#                                               ^^ source.hydra
 >            expected = λ_. `type`
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -6753,7 +6752,7 @@
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^ source.hydra entity.name.type.nominal.hydra
 #                        ^ source.hydra punctuation.definition.fields.begin.hydra
->                      either = right(Term{
+>                      either = right Term{
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^^^^^^ source.hydra variable.other.member.hydra
 #                            ^ source.hydra
@@ -6779,7 +6778,7 @@
 #                                     ^ source.hydra
 #                                      ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                  ^ source.hydra punctuation.definition.fields.begin.hydra
->                              int32 = 42:int32}}})}),
+>                              int32 = 42:int32}}}}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^^^^^ source.hydra variable.other.member.hydra
 #                                   ^ source.hydra
@@ -6791,10 +6790,9 @@
 #                                              ^ source.hydra punctuation.definition.fields.end.hydra
 #                                               ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                 ^ source.hydra
-#                                                  ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                   ^ source.hydra
-#                                                    ^^ source.hydra
+#                                                 ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                  ^ source.hydra
+#                                                   ^^ source.hydra
 >            expected = λ_. `type`
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -7030,7 +7028,7 @@
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^ source.hydra entity.name.type.nominal.hydra
 #                        ^ source.hydra punctuation.definition.fields.begin.hydra
->                      either = right(Term{
+>                      either = right Term{
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^^^^^^ source.hydra variable.other.member.hydra
 #                            ^ source.hydra
@@ -7048,7 +7046,7 @@
 #                                   ^ source.hydra
 #                                    ^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                           ^ source.hydra punctuation.definition.fields.begin.hydra
->                            string = "success"}})}),
+>                            string = "success"}}}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^ source.hydra variable.other.member.hydra
 #                                  ^ source.hydra
@@ -7059,10 +7057,9 @@
 #                                             ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                              ^ source.hydra punctuation.definition.fields.end.hydra
 #                                               ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                ^ source.hydra
-#                                                 ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                  ^ source.hydra
-#                                                   ^^ source.hydra
+#                                                ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                 ^ source.hydra
+#                                                  ^^ source.hydra
 >            expected = λ_. `type`
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -7289,7 +7286,7 @@
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^ source.hydra entity.name.type.nominal.hydra
 #                        ^ source.hydra punctuation.definition.fields.begin.hydra
->                      either = right(Term{
+>                      either = right Term{
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^^^^^^ source.hydra variable.other.member.hydra
 #                            ^ source.hydra
@@ -7307,7 +7304,7 @@
 #                                   ^ source.hydra
 #                                    ^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                           ^ source.hydra punctuation.definition.fields.begin.hydra
->                            boolean = true}})}),
+>                            boolean = true}}}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^^ source.hydra variable.other.member.hydra
 #                                   ^ source.hydra
@@ -7316,10 +7313,9 @@
 #                                      ^^^^ source.hydra constant.language.boolean.hydra
 #                                          ^ source.hydra punctuation.definition.fields.end.hydra
 #                                           ^ source.hydra punctuation.definition.fields.end.hydra
-#                                            ^ source.hydra
-#                                             ^ source.hydra punctuation.definition.fields.end.hydra
-#                                              ^ source.hydra
-#                                               ^^ source.hydra
+#                                            ^ source.hydra punctuation.definition.fields.end.hydra
+#                                             ^ source.hydra
+#                                              ^^ source.hydra
 >            expected = λ_. `type`
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -7629,7 +7625,7 @@
 #                              ^ source.hydra
 #                               ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                   ^ source.hydra punctuation.definition.fields.begin.hydra
->                          either = left(Term{
+>                          either = left Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^^^ source.hydra variable.other.member.hydra
 #                                ^ source.hydra
@@ -7639,7 +7635,7 @@
 #                                       ^ source.hydra
 #                                        ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                            ^ source.hydra punctuation.definition.fields.begin.hydra
->                              variable = Name{"x"}})}}}),
+>                              variable = Name{"x"}}}}}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                      ^ source.hydra
@@ -7652,12 +7648,11 @@
 #                                                ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                 ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                  ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                   ^ source.hydra
+#                                                   ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                     ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                       ^ source.hydra
-#                                                        ^^ source.hydra
+#                                                      ^ source.hydra
+#                                                       ^^ source.hydra
 >            expected = λ_. `type`
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -7990,7 +7985,7 @@
 #                              ^ source.hydra
 #                               ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                   ^ source.hydra punctuation.definition.fields.begin.hydra
->                          either = right(Term{
+>                          either = right Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^^^ source.hydra variable.other.member.hydra
 #                                ^ source.hydra
@@ -8000,7 +7995,7 @@
 #                                        ^ source.hydra
 #                                         ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                             ^ source.hydra punctuation.definition.fields.begin.hydra
->                              variable = Name{"x"}})}}}),
+>                              variable = Name{"x"}}}}}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                      ^ source.hydra
@@ -8013,12 +8008,11 @@
 #                                                ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                 ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                  ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                   ^ source.hydra
+#                                                   ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                     ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                       ^ source.hydra
-#                                                        ^^ source.hydra
+#                                                      ^ source.hydra
+#                                                       ^^ source.hydra
 >            expected = λ_. `type`
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -8482,7 +8476,7 @@
 #                                              ^ source.hydra
 #                                               ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                   ^ source.hydra punctuation.definition.fields.begin.hydra
->                                      either = left(Term{
+>                                      either = left Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                      ^^^^^^ source.hydra variable.other.member.hydra
 #                                            ^ source.hydra
@@ -8492,7 +8486,7 @@
 #                                                   ^ source.hydra
 #                                                    ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                        ^ source.hydra punctuation.definition.fields.begin.hydra
->                                          variable = Name{"x"}})}}},
+>                                          variable = Name{"x"}}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                          ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                  ^ source.hydra
@@ -8505,11 +8499,10 @@
 #                                                            ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                             ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                              ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                               ^ source.hydra
+#                                                               ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                   ^^ source.hydra
+#                                                                  ^^ source.hydra
 >                                argument = Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -8518,7 +8511,7 @@
 #                                          ^ source.hydra
 #                                           ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                               ^ source.hydra punctuation.definition.fields.begin.hydra
->                                  either = right(Term{
+>                                  either = right Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                  ^^^^^^ source.hydra variable.other.member.hydra
 #                                        ^ source.hydra
@@ -8528,7 +8521,7 @@
 #                                                ^ source.hydra
 #                                                 ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                     ^ source.hydra punctuation.definition.fields.begin.hydra
->                                      variable = Name{"x"}})}}}}}}}),
+>                                      variable = Name{"x"}}}}}}}}}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                      ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                              ^ source.hydra
@@ -8541,16 +8534,15 @@
 #                                                        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                         ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                          ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                           ^ source.hydra
+#                                                           ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                            ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                             ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                              ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                               ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                   ^ source.hydra
-#                                                                    ^^ source.hydra
+#                                                                  ^ source.hydra
+#                                                                   ^^ source.hydra
 >            expected = λ_. `type`
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -8910,7 +8902,7 @@
 #                           ^ source.hydra keyword.operator.equals.hydra
 #                            ^ source.hydra
 #                             ^ source.hydra
->                        Term{either = left(Term{literal = Literal{string = "error"}})},
+>                        Term{either = left Term{literal = Literal{string = "error"}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                        ^^^^ source.hydra entity.name.type.nominal.hydra
 #                            ^ source.hydra punctuation.definition.fields.begin.hydra
@@ -8937,10 +8929,9 @@
 #                                                                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                    ^ source.hydra
-#                                                                                     ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                      ^^ source.hydra
->                        Term{either = right(Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}})}]}),
+#                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                     ^^ source.hydra
+>                        Term{either = right Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}]}),
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                        ^^^^ source.hydra entity.name.type.nominal.hydra
 #                            ^ source.hydra punctuation.definition.fields.begin.hydra
@@ -8974,12 +8965,11 @@
 #                                                                                                          ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                           ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                            ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                             ^ source.hydra
-#                                                                                                              ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                               ^ source.hydra
-#                                                                                                                ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                                 ^ source.hydra
-#                                                                                                                  ^^ source.hydra
+#                                                                                                             ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                                              ^ source.hydra
+#                                                                                                               ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                                                ^ source.hydra
+#                                                                                                                 ^^ source.hydra
 >            expected = λ_. `type`
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -9227,7 +9217,7 @@
 #                                               ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                 ^^ source.hydra
->                            term = Term{either = right(Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}})},
+>                            term = Term{either = right Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^ source.hydra variable.other.member.hydra
 #                                ^ source.hydra
@@ -9265,9 +9255,8 @@
 #                                                                                                                     ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                                        ^ source.hydra
-#                                                                                                                         ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                                          ^^ source.hydra
+#                                                                                                                        ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                                                         ^^ source.hydra
 >                            typeScheme = none}],
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -9584,7 +9573,7 @@
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^ source.hydra entity.name.type.nominal.hydra
 #                        ^ source.hydra punctuation.definition.fields.begin.hydra
->                      either = left(Term{
+>                      either = left Term{
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^^^^^^ source.hydra variable.other.member.hydra
 #                            ^ source.hydra
@@ -9594,7 +9583,7 @@
 #                                   ^ source.hydra
 #                                    ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                        ^ source.hydra punctuation.definition.fields.begin.hydra
->                          either = left(Term{
+>                          either = left Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^^^ source.hydra variable.other.member.hydra
 #                                ^ source.hydra
@@ -9620,7 +9609,7 @@
 #                                         ^ source.hydra
 #                                          ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                      ^ source.hydra punctuation.definition.fields.begin.hydra
->                                  int32 = 1:int32}}})})}),
+>                                  int32 = 1:int32}}}}}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                  ^^^^^ source.hydra variable.other.member.hydra
 #                                       ^ source.hydra
@@ -9632,12 +9621,10 @@
 #                                                 ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                  ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                   ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                    ^ source.hydra
+#                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                     ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                      ^ source.hydra
-#                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                        ^ source.hydra
-#                                                         ^^ source.hydra
+#                                                       ^^ source.hydra
 >            expected = λ_. `type`
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -9944,7 +9931,7 @@
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^ source.hydra entity.name.type.nominal.hydra
 #                        ^ source.hydra punctuation.definition.fields.begin.hydra
->                      either = left(Term{
+>                      either = left Term{
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^^^^^^ source.hydra variable.other.member.hydra
 #                            ^ source.hydra
@@ -9954,7 +9941,7 @@
 #                                   ^ source.hydra
 #                                    ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                        ^ source.hydra punctuation.definition.fields.begin.hydra
->                          either = right(Term{
+>                          either = right Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^^^ source.hydra variable.other.member.hydra
 #                                ^ source.hydra
@@ -9972,7 +9959,7 @@
 #                                       ^ source.hydra
 #                                        ^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                               ^ source.hydra punctuation.definition.fields.begin.hydra
->                                string = "nested"}})})}),
+>                                string = "nested"}}}}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                ^^^^^^ source.hydra variable.other.member.hydra
 #                                      ^ source.hydra
@@ -9983,12 +9970,10 @@
 #                                                ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                 ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                  ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                   ^ source.hydra
+#                                                   ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                     ^ source.hydra
-#                                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                       ^ source.hydra
-#                                                        ^^ source.hydra
+#                                                      ^^ source.hydra
 >            expected = λ_. `type`
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -10286,7 +10271,7 @@
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^ source.hydra entity.name.type.nominal.hydra
 #                        ^ source.hydra punctuation.definition.fields.begin.hydra
->                      either = right(Term{
+>                      either = right Term{
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^^^^^^ source.hydra variable.other.member.hydra
 #                            ^ source.hydra
@@ -10304,7 +10289,7 @@
 #                                   ^ source.hydra
 #                                    ^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                           ^ source.hydra punctuation.definition.fields.begin.hydra
->                            boolean = true}})}),
+>                            boolean = true}}}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^^ source.hydra variable.other.member.hydra
 #                                   ^ source.hydra
@@ -10313,10 +10298,9 @@
 #                                      ^^^^ source.hydra constant.language.boolean.hydra
 #                                          ^ source.hydra punctuation.definition.fields.end.hydra
 #                                           ^ source.hydra punctuation.definition.fields.end.hydra
-#                                            ^ source.hydra
-#                                             ^ source.hydra punctuation.definition.fields.end.hydra
-#                                              ^ source.hydra
-#                                               ^^ source.hydra
+#                                            ^ source.hydra punctuation.definition.fields.end.hydra
+#                                             ^ source.hydra
+#                                              ^^ source.hydra
 >            expected = λ_. `type`
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -10543,7 +10527,7 @@
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^ source.hydra entity.name.type.nominal.hydra
 #                        ^ source.hydra punctuation.definition.fields.begin.hydra
->                      either = left(Term{
+>                      either = left Term{
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^^^^^^ source.hydra variable.other.member.hydra
 #                            ^ source.hydra
@@ -10587,7 +10571,7 @@
 #                                                                                          ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                           ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                            ^^ source.hydra
->                            Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]})}),
+>                            Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]}}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                ^ source.hydra punctuation.definition.fields.begin.hydra
@@ -10615,10 +10599,9 @@
 #                                                                                           ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                            ^ source.hydra
 #                                                                                             ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                              ^ source.hydra
-#                                                                                               ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                ^ source.hydra
-#                                                                                                 ^^ source.hydra
+#                                                                                              ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                               ^ source.hydra
+#                                                                                                ^^ source.hydra
 >            expected = λ_. `type`
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -10870,7 +10853,7 @@
 #                           ^ source.hydra keyword.operator.equals.hydra
 #                            ^ source.hydra
 #                             ^ source.hydra
->                        Term{either = left(Term{literal = Literal{string = "a"}})},
+>                        Term{either = left Term{literal = Literal{string = "a"}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                        ^^^^ source.hydra entity.name.type.nominal.hydra
 #                            ^ source.hydra punctuation.definition.fields.begin.hydra
@@ -10897,10 +10880,9 @@
 #                                                                             ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                                              ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                               ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                ^ source.hydra
-#                                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                  ^^ source.hydra
->                        Term{either = right(Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}})},
+#                                                                                ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                 ^^ source.hydra
+>                        Term{either = right Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                        ^^^^ source.hydra entity.name.type.nominal.hydra
 #                            ^ source.hydra punctuation.definition.fields.begin.hydra
@@ -10934,10 +10916,9 @@
 #                                                                                                         ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                          ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                           ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                            ^ source.hydra
-#                                                                                                             ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                              ^^ source.hydra
->                        Term{either = left(Term{literal = Literal{string = "b"}})}]}),
+#                                                                                                            ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                                             ^^ source.hydra
+>                        Term{either = left Term{literal = Literal{string = "b"}}}]}),
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                        ^^^^ source.hydra entity.name.type.nominal.hydra
 #                            ^ source.hydra punctuation.definition.fields.begin.hydra
@@ -10964,12 +10945,11 @@
 #                                                                             ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                                              ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                               ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                ^ source.hydra
-#                                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                  ^ source.hydra
-#                                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                    ^ source.hydra
-#                                                                                     ^^ source.hydra
+#                                                                                ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                 ^ source.hydra
+#                                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                   ^ source.hydra
+#                                                                                    ^^ source.hydra
 >            expected = λ_. `type`
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -11231,7 +11211,7 @@
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^ source.hydra entity.name.type.nominal.hydra
 #                        ^ source.hydra punctuation.definition.fields.begin.hydra
->                      either = left(Term{
+>                      either = left Term{
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^^^^^^ source.hydra variable.other.member.hydra
 #                            ^ source.hydra
@@ -11342,7 +11322,7 @@
 #                                                                                                            ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                             ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                              ^^ source.hydra
->                              Field{name = Name{"age"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 30:int32}}}}]}})}),
+>                              Field{name = Name{"age"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 30:int32}}}}]}}}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                   ^ source.hydra punctuation.definition.fields.begin.hydra
@@ -11390,10 +11370,9 @@
 #                                                                                                                                 ^ source.hydra
 #                                                                                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                                                    ^ source.hydra
-#                                                                                                                                     ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                                                      ^ source.hydra
-#                                                                                                                                       ^^ source.hydra
+#                                                                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                                                                     ^ source.hydra
+#                                                                                                                                      ^^ source.hydra
 >            expected = λ_. `type`
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -11613,7 +11592,7 @@
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^ source.hydra entity.name.type.nominal.hydra
 #                        ^ source.hydra punctuation.definition.fields.begin.hydra
->                      either = right(Term{
+>                      either = right Term{
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^^^^^^ source.hydra variable.other.member.hydra
 #                            ^ source.hydra
@@ -11724,7 +11703,7 @@
 #                                                                                                            ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                             ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                              ^^ source.hydra
->                              Field{name = Name{"age"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 25:int32}}}}]}})}),
+>                              Field{name = Name{"age"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 25:int32}}}}]}}}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                   ^ source.hydra punctuation.definition.fields.begin.hydra
@@ -11772,10 +11751,9 @@
 #                                                                                                                                 ^ source.hydra
 #                                                                                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                                                    ^ source.hydra
-#                                                                                                                                     ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                                                      ^ source.hydra
-#                                                                                                                                       ^^ source.hydra
+#                                                                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                                                                     ^ source.hydra
+#                                                                                                                                      ^^ source.hydra
 >            expected = λ_. `type`
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -12308,7 +12286,7 @@
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^ source.hydra entity.name.type.nominal.hydra
 #                        ^ source.hydra punctuation.definition.fields.begin.hydra
->                      optional = given(Term{
+>                      optional = given Term{
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^^^^^^^^ source.hydra variable.other.member.hydra
 #                              ^ source.hydra
@@ -12334,7 +12312,7 @@
 #                                     ^ source.hydra
 #                                      ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                  ^ source.hydra punctuation.definition.fields.begin.hydra
->                              int32 = 42:int32}}})}),
+>                              int32 = 42:int32}}}}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^^^^^ source.hydra variable.other.member.hydra
 #                                   ^ source.hydra
@@ -12346,10 +12324,9 @@
 #                                              ^ source.hydra punctuation.definition.fields.end.hydra
 #                                               ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                 ^ source.hydra
-#                                                  ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                   ^ source.hydra
-#                                                    ^^ source.hydra
+#                                                 ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                  ^ source.hydra
+#                                                   ^^ source.hydra
 >            expected = λ_. `type`
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -12523,7 +12500,7 @@
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^ source.hydra entity.name.type.nominal.hydra
 #                        ^ source.hydra punctuation.definition.fields.begin.hydra
->                      optional = given(Term{
+>                      optional = given Term{
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^^^^^^^^ source.hydra variable.other.member.hydra
 #                              ^ source.hydra
@@ -12541,7 +12518,7 @@
 #                                   ^ source.hydra
 #                                    ^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                           ^ source.hydra punctuation.definition.fields.begin.hydra
->                            string = "hello"}})}),
+>                            string = "hello"}}}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^ source.hydra variable.other.member.hydra
 #                                  ^ source.hydra
@@ -12552,10 +12529,9 @@
 #                                           ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                            ^ source.hydra punctuation.definition.fields.end.hydra
 #                                             ^ source.hydra punctuation.definition.fields.end.hydra
-#                                              ^ source.hydra
-#                                               ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                ^ source.hydra
-#                                                 ^^ source.hydra
+#                                              ^ source.hydra punctuation.definition.fields.end.hydra
+#                                               ^ source.hydra
+#                                                ^^ source.hydra
 >            expected = λ_. `type`
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -12720,7 +12696,7 @@
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^ source.hydra entity.name.type.nominal.hydra
 #                        ^ source.hydra punctuation.definition.fields.begin.hydra
->                      optional = given(Term{
+>                      optional = given Term{
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^^^^^^^^ source.hydra variable.other.member.hydra
 #                              ^ source.hydra
@@ -12738,7 +12714,7 @@
 #                                   ^ source.hydra
 #                                    ^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                           ^ source.hydra punctuation.definition.fields.begin.hydra
->                            boolean = true}})}),
+>                            boolean = true}}}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^^ source.hydra variable.other.member.hydra
 #                                   ^ source.hydra
@@ -12747,10 +12723,9 @@
 #                                      ^^^^ source.hydra constant.language.boolean.hydra
 #                                          ^ source.hydra punctuation.definition.fields.end.hydra
 #                                           ^ source.hydra punctuation.definition.fields.end.hydra
-#                                            ^ source.hydra
-#                                             ^ source.hydra punctuation.definition.fields.end.hydra
-#                                              ^ source.hydra
-#                                               ^^ source.hydra
+#                                            ^ source.hydra punctuation.definition.fields.end.hydra
+#                                             ^ source.hydra
+#                                              ^^ source.hydra
 >            expected = λ_. `type`
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -12998,7 +12973,7 @@
 #                              ^ source.hydra
 #                               ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                   ^ source.hydra punctuation.definition.fields.begin.hydra
->                          optional = given(Term{
+>                          optional = given Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                  ^ source.hydra
@@ -13008,7 +12983,7 @@
 #                                          ^ source.hydra
 #                                           ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                               ^ source.hydra punctuation.definition.fields.begin.hydra
->                              variable = Name{"x"}})}}}),
+>                              variable = Name{"x"}}}}}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                      ^ source.hydra
@@ -13021,12 +12996,11 @@
 #                                                ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                 ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                  ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                   ^ source.hydra
+#                                                   ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                     ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                       ^ source.hydra
-#                                                        ^^ source.hydra
+#                                                      ^ source.hydra
+#                                                       ^^ source.hydra
 >            expected = λ_. `type`
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -13741,7 +13715,7 @@
 #                                              ^ source.hydra
 #                                               ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                   ^ source.hydra punctuation.definition.fields.begin.hydra
->                                      optional = given(Term{
+>                                      optional = given Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                      ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                              ^ source.hydra
@@ -13751,7 +13725,7 @@
 #                                                      ^ source.hydra
 #                                                       ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                           ^ source.hydra punctuation.definition.fields.begin.hydra
->                                          variable = Name{"x"}})}}},
+>                                          variable = Name{"x"}}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                          ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                  ^ source.hydra
@@ -13764,11 +13738,10 @@
 #                                                            ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                             ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                              ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                               ^ source.hydra
+#                                                               ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                   ^^ source.hydra
+#                                                                  ^^ source.hydra
 >                                argument = Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -14201,7 +14174,7 @@
 #                                  ^ source.hydra
 #                                   ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                       ^ source.hydra punctuation.definition.fields.begin.hydra
->                              optional = given(Term{
+>                              optional = given Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                              ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                      ^ source.hydra
@@ -14273,7 +14246,7 @@
 #                                                                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                                   ^^ source.hydra
->                                      Field{name = Name{"tail"}, term = Term{optional = none}}]}})}}]}}),
+>                                      Field{name = Name{"tail"}, term = Term{optional = none}}]}}}}]}}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                      ^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                           ^ source.hydra punctuation.definition.fields.begin.hydra
@@ -14305,14 +14278,13 @@
 #                                                                                              ^ source.hydra
 #                                                                                               ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                 ^ source.hydra
+#                                                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                    ^ source.hydra
+#                                                                                                   ^ source.hydra
+#                                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                     ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                       ^ source.hydra
-#                                                                                                        ^^ source.hydra
+#                                                                                                      ^ source.hydra
+#                                                                                                       ^^ source.hydra
 >            expected = λ_. `type`
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -14535,7 +14507,7 @@
 #                                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                     ^^ source.hydra
->                            term = Term{optional = given(Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}})},
+>                            term = Term{optional = given Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^ source.hydra variable.other.member.hydra
 #                                ^ source.hydra
@@ -14573,9 +14545,8 @@
 #                                                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                                        ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                                         ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                                          ^ source.hydra
-#                                                                                                                           ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                                            ^^ source.hydra
+#                                                                                                                          ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                                                           ^^ source.hydra
 >                            typeScheme = none}],
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -14830,7 +14801,7 @@
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^ source.hydra entity.name.type.nominal.hydra
 #                        ^ source.hydra punctuation.definition.fields.begin.hydra
->                      optional = given(Term{
+>                      optional = given Term{
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^^^^^^^^ source.hydra variable.other.member.hydra
 #                              ^ source.hydra
@@ -14840,7 +14811,7 @@
 #                                      ^ source.hydra
 #                                       ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                           ^ source.hydra punctuation.definition.fields.begin.hydra
->                          optional = given(Term{
+>                          optional = given Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                  ^ source.hydra
@@ -14858,7 +14829,7 @@
 #                                       ^ source.hydra
 #                                        ^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                               ^ source.hydra punctuation.definition.fields.begin.hydra
->                                string = "nested"}})})}),
+>                                string = "nested"}}}}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                ^^^^^^ source.hydra variable.other.member.hydra
 #                                      ^ source.hydra
@@ -14869,12 +14840,10 @@
 #                                                ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                 ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                  ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                   ^ source.hydra
+#                                                   ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                     ^ source.hydra
-#                                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                       ^ source.hydra
-#                                                        ^^ source.hydra
+#                                                      ^^ source.hydra
 >            expected = λ_. `type`
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -15048,7 +15017,7 @@
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^ source.hydra entity.name.type.nominal.hydra
 #                        ^ source.hydra punctuation.definition.fields.begin.hydra
->                      optional = given(Term{
+>                      optional = given Term{
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^^^^^^^^ source.hydra variable.other.member.hydra
 #                              ^ source.hydra
@@ -15119,7 +15088,7 @@
 #                                                                                          ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                           ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                            ^^ source.hydra
->                            Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]})}),
+>                            Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                ^ source.hydra punctuation.definition.fields.begin.hydra
@@ -15147,10 +15116,9 @@
 #                                                                                           ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                            ^ source.hydra
 #                                                                                             ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                              ^ source.hydra
-#                                                                                               ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                ^ source.hydra
-#                                                                                                 ^^ source.hydra
+#                                                                                              ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                               ^ source.hydra
+#                                                                                                ^^ source.hydra
 >            expected = λ_. `type`
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -15340,7 +15308,7 @@
 #                           ^ source.hydra keyword.operator.equals.hydra
 #                            ^ source.hydra
 #                             ^ source.hydra
->                        Term{optional = given(Term{literal = Literal{string = "a"}})},
+>                        Term{optional = given Term{literal = Literal{string = "a"}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                        ^^^^ source.hydra entity.name.type.nominal.hydra
 #                            ^ source.hydra punctuation.definition.fields.begin.hydra
@@ -15367,9 +15335,8 @@
 #                                                                                ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                   ^ source.hydra
-#                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                     ^^ source.hydra
+#                                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                    ^^ source.hydra
 >                        Term{optional = none},
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                        ^^^^ source.hydra entity.name.type.nominal.hydra
@@ -15381,7 +15348,7 @@
 #                                        ^^^^ source.hydra keyword.control.hydra
 #                                            ^ source.hydra punctuation.definition.fields.end.hydra
 #                                             ^^ source.hydra
->                        Term{optional = given(Term{literal = Literal{string = "b"}})}]}),
+>                        Term{optional = given Term{literal = Literal{string = "b"}}}]}),
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                        ^^^^ source.hydra entity.name.type.nominal.hydra
 #                            ^ source.hydra punctuation.definition.fields.begin.hydra
@@ -15408,12 +15375,11 @@
 #                                                                                ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                   ^ source.hydra
-#                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                     ^ source.hydra
-#                                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                       ^ source.hydra
-#                                                                                        ^^ source.hydra
+#                                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                    ^ source.hydra
+#                                                                                     ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                      ^ source.hydra
+#                                                                                       ^^ source.hydra
 >            expected = λ_. `type`
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -15633,7 +15599,7 @@
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^ source.hydra entity.name.type.nominal.hydra
 #                        ^ source.hydra punctuation.definition.fields.begin.hydra
->                      optional = given(Term{
+>                      optional = given Term{
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^^^^^^^^ source.hydra variable.other.member.hydra
 #                              ^ source.hydra
@@ -15643,14 +15609,15 @@
 #                                      ^ source.hydra
 #                                       ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                           ^ source.hydra punctuation.definition.fields.begin.hydra
->                          map = {
+>                          map = map{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^ source.hydra variable.other.member.hydra
 #                             ^ source.hydra
 #                              ^ source.hydra keyword.operator.equals.hydra
 #                               ^ source.hydra
-#                                ^ source.hydra
->                            Term{literal = Literal{string = "key"}} = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}})}),
+#                                ^^^ source.hydra entity.name.type.nominal.hydra
+#                                   ^ source.hydra punctuation.definition.fields.begin.hydra
+>                            Term{literal = Literal{string = "key"}} = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}}}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                ^ source.hydra punctuation.definition.fields.begin.hydra
@@ -15696,12 +15663,11 @@
 #                                                                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                                                     ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                                                       ^ source.hydra
+#                                                                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                                                        ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                                                         ^ source.hydra
-#                                                                                                                                          ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                                                           ^ source.hydra
-#                                                                                                                                            ^^ source.hydra
+#                                                                                                                                         ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                                                                          ^ source.hydra
+#                                                                                                                                           ^^ source.hydra
 >            expected = λ_. `type`
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^^^^ source.hydra variable.other.member.hydra

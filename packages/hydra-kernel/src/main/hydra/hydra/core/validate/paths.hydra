@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## The TermGraph : TypeGraph conformance relation: path erasure (a subterm position maps to the subtype position of its type) plus node typing, partial on the computation fragment.
 module hydra.core.validate.paths
 
@@ -8,33 +9,35 @@ import hydra.core.lib.pairs
 import hydra.core.paths
 
 ## Erase a subterm path to the subtype path of its type, if wholly within the data fragment
-term eraseSubtermPath =
-  λpath.
-    let steps := SubtermPath[] path in
-    let go := λacc, step. optionals.match
-          acc
-          none
-          (λstateP.
-            let out := first stateP in
-            let pendingEntry := second stateP in
-            ifElse
-              pendingEntry
-              (case SubtermStep step {
-                pairFirst _ = given((concat2 out [SubtypeStep{mapKeys}], false)),
-                pairSecond _ = given((concat2 out [SubtypeStep{mapValues}], false)),
-                _ = none})
-              (case SubtermStep step {
-                mapEntry _ = given((out, true)),
-                _ = optionals.map (λst. (concat2 out [st], false)) (eraseSubtermStep step)})) in
-    let result := foldl go given(([], false)) steps in
-    optionals.bind result (λstateP. ifElse (second stateP) none given(SubtypePath{first stateP}))
+term eraseSubtermPath = λpath.
+  let steps := SubtermPath/ path in
+  let go := λacc, step. optionals.match
+        acc
+        none
+        (λstateP.
+          let out := first stateP in
+          let pendingEntry := second stateP in
+          ifElse
+            pendingEntry
+            (case SubtermStep step {
+              pairFirst _ = given (concat2 out [SubtypeStep{mapKeys}], false),
+              pairSecond _ = given (concat2 out [SubtypeStep{mapValues}], false),
+              _ = none})
+            (case SubtermStep step {
+              mapEntry _ = given (out, true),
+              _ = optionals.map
+                  (λst. (concat2 out [st], false))
+                  (eraseSubtermStep step)})) in
+  let result := foldl go (given ([], false)) steps in
+  optionals.bind
+    result
+    (λstateP. ifElse (second stateP) none (given SubtypePath{first stateP}))
 
 ## The subtype-side analog of a subterm step on the data fragment, or nothing on the computation fragment
-term eraseSubtermStep =
-  λstep. case SubtermStep step {
-      listElement _ = given(SubtypeStep{listElement}),
-      setElement _ = given(SubtypeStep{setElement}),
-      optionalGiven _ = given(SubtypeStep{optionalElement}),
-      injectField n = given(SubtypeStep{unionField = n}),
-      recordField n = given(SubtypeStep{recordField = n}),
-      _ = none}
+term eraseSubtermStep = λstep. case SubtermStep step {
+    listElement _ = given SubtypeStep{listElement},
+    setElement _ = given SubtypeStep{setElement},
+    optionalGiven _ = given SubtypeStep{optionalElement},
+    injectField n = given SubtypeStep{unionField = n},
+    recordField n = given SubtypeStep{recordField = n},
+    _ = none}

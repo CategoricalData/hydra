@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Test cases for string formatting and case conversion
 module hydra.core.test.formatting
 

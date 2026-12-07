@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Framework types for configurable validation: profiles classify checks as errors or warnings, and results accumulate findings up to caller-specified bounds.
 module hydra.core.validation
 
@@ -7,10 +8,10 @@ import hydra.core.model
 type ValidationProfile = record{
 
   ## The set of fully qualified rule names whose findings are treated as errors. Each name has the form 'hydra.core.error.<package>.<UnionType>.<variant>', e.g. 'hydra.core.error.model.InvalidTermError.duplicateBinding'.
-  errorRules: set<Name>,
+  errorRules: set Name,
 
   ## The set of fully qualified rule names whose findings are treated as warnings. Same name format as errorRules.
-  warningRules: set<Name>,
+  warningRules: set Name,
 
   ## Hard upper bound on collected errors. Validation terminates as soon as the errors list reaches this length. A value of 1 reproduces the legacy 'first error wins' behaviour.
   maxErrors: int32,
@@ -19,10 +20,10 @@ type ValidationProfile = record{
   maxWarnings: int32}
 
 ## The outcome of a validation pass: an ordered list of error findings and an ordered list of warning findings, each parameterized by the finding payload type. The pass is considered successful when 'errors' is empty; warnings are informational and do not affect that judgement.
-type ValidationResult = forall e. record{
+type ValidationResult e = record{
 
   ## Findings classified as errors, in traversal order, bounded by the profile's maxErrors.
-  errors: list<e>,
+  errors: list e,
 
   ## Findings classified as warnings, in traversal order, bounded by the profile's maxWarnings.
-  warnings: list<e>}
+  warnings: list e}

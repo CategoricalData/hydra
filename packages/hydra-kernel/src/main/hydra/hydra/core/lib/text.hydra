@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Primitives in the hydra.core.lib.text module.
 ##
 ## @comment Text encoding.
@@ -18,7 +19,7 @@ import hydra.core.typing
 ## @requirement leftOnInvalidUtf8: decodeUtf8 returns left(message) when the byte sequence is not valid UTF-8, such as a lone continuation byte.
 ##
 ## @param bytes: the byte sequence to decode as UTF-8
-primitive decodeUtf8 (bytes: binary) : either<string, string>
+primitive decodeUtf8 : (bytes: binary) → either string string
 
 ## Encode text as a sequence of UTF-8 bytes.
 ##
@@ -28,4 +29,4 @@ primitive decodeUtf8 (bytes: binary) : either<string, string>
 ## @requirement encodesExactUtf8Bytes: encodeUtf8 returns the exact UTF-8 byte sequence for the given text, for the empty string, ASCII-only text, and multi-byte (non-ASCII) text.
 ##
 ## @param text: the text to encode as UTF-8
-primitive encodeUtf8 (text: string) : binary
+primitive encodeUtf8 : (text: string) → binary

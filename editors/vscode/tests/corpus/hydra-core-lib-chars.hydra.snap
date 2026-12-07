@@ -1,3 +1,5 @@
+># hydra-syntax: 2
+#^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
 >## Primitives in the hydra.core.lib.chars module.
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
@@ -62,19 +64,21 @@
 #  ^ source.hydra comment.block.documentation.hydra
 #   ^^^^^^ source.hydra comment.block.documentation.hydra keyword.other.documentation.directive.hydra
 #         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->primitive isAlpha (char: int32) : boolean
+>primitive isAlpha : (char: int32) → boolean
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
 #          ^^^^^^^ source.hydra entity.name.function.hydra
-#                 ^^ source.hydra
-#                   ^^^^ source.hydra variable.other.member.hydra
-#                       ^ source.hydra punctuation.separator.type.hydra
-#                        ^ source.hydra
-#                         ^^^^^ source.hydra support.type.hydra
-#                              ^^ source.hydra
-#                                ^ source.hydra punctuation.separator.type.hydra
-#                                 ^ source.hydra
-#                                  ^^^^^^^ source.hydra support.type.hydra
+#                 ^ source.hydra
+#                  ^ source.hydra punctuation.separator.type.hydra
+#                   ^^ source.hydra
+#                     ^^^^ source.hydra variable.other.member.hydra
+#                         ^ source.hydra punctuation.separator.type.hydra
+#                          ^ source.hydra
+#                           ^^^^^ source.hydra support.type.hydra
+#                                ^^ source.hydra
+#                                  ^ source.hydra keyword.control.arrow.hydra
+#                                   ^ source.hydra
+#                                    ^^^^^^^ source.hydra support.type.hydra
 >
 >## Check whether a character is alphanumeric.
 #^^ source.hydra comment.block.documentation.hydra
@@ -115,19 +119,21 @@
 #  ^ source.hydra comment.block.documentation.hydra
 #   ^^^^^^ source.hydra comment.block.documentation.hydra keyword.other.documentation.directive.hydra
 #         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->primitive isAlphaNum (char: int32) : boolean
+>primitive isAlphaNum : (char: int32) → boolean
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
 #          ^^^^^^^^^^ source.hydra entity.name.function.hydra
-#                    ^^ source.hydra
-#                      ^^^^ source.hydra variable.other.member.hydra
-#                          ^ source.hydra punctuation.separator.type.hydra
-#                           ^ source.hydra
-#                            ^^^^^ source.hydra support.type.hydra
-#                                 ^^ source.hydra
-#                                   ^ source.hydra punctuation.separator.type.hydra
-#                                    ^ source.hydra
-#                                     ^^^^^^^ source.hydra support.type.hydra
+#                    ^ source.hydra
+#                     ^ source.hydra punctuation.separator.type.hydra
+#                      ^^ source.hydra
+#                        ^^^^ source.hydra variable.other.member.hydra
+#                            ^ source.hydra punctuation.separator.type.hydra
+#                             ^ source.hydra
+#                              ^^^^^ source.hydra support.type.hydra
+#                                   ^^ source.hydra
+#                                     ^ source.hydra keyword.control.arrow.hydra
+#                                      ^ source.hydra
+#                                       ^^^^^^^ source.hydra support.type.hydra
 >
 >## Check whether a character is an ASCII decimal digit.
 #^^ source.hydra comment.block.documentation.hydra
@@ -155,19 +161,21 @@
 #  ^ source.hydra comment.block.documentation.hydra
 #   ^^^^^^ source.hydra comment.block.documentation.hydra keyword.other.documentation.directive.hydra
 #         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->primitive isDigit (char: int32) : boolean
+>primitive isDigit : (char: int32) → boolean
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
 #          ^^^^^^^ source.hydra entity.name.function.hydra
-#                 ^^ source.hydra
-#                   ^^^^ source.hydra variable.other.member.hydra
-#                       ^ source.hydra punctuation.separator.type.hydra
-#                        ^ source.hydra
-#                         ^^^^^ source.hydra support.type.hydra
-#                              ^^ source.hydra
-#                                ^ source.hydra punctuation.separator.type.hydra
-#                                 ^ source.hydra
-#                                  ^^^^^^^ source.hydra support.type.hydra
+#                 ^ source.hydra
+#                  ^ source.hydra punctuation.separator.type.hydra
+#                   ^^ source.hydra
+#                     ^^^^ source.hydra variable.other.member.hydra
+#                         ^ source.hydra punctuation.separator.type.hydra
+#                          ^ source.hydra
+#                           ^^^^^ source.hydra support.type.hydra
+#                                ^^ source.hydra
+#                                  ^ source.hydra keyword.control.arrow.hydra
+#                                   ^ source.hydra
+#                                    ^^^^^^^ source.hydra support.type.hydra
 >
 >## Check whether a character is lowercase.
 #^^ source.hydra comment.block.documentation.hydra
@@ -208,19 +216,21 @@
 #  ^ source.hydra comment.block.documentation.hydra
 #   ^^^^^^ source.hydra comment.block.documentation.hydra keyword.other.documentation.directive.hydra
 #         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->primitive isLower (char: int32) : boolean
+>primitive isLower : (char: int32) → boolean
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
 #          ^^^^^^^ source.hydra entity.name.function.hydra
-#                 ^^ source.hydra
-#                   ^^^^ source.hydra variable.other.member.hydra
-#                       ^ source.hydra punctuation.separator.type.hydra
-#                        ^ source.hydra
-#                         ^^^^^ source.hydra support.type.hydra
-#                              ^^ source.hydra
-#                                ^ source.hydra punctuation.separator.type.hydra
-#                                 ^ source.hydra
-#                                  ^^^^^^^ source.hydra support.type.hydra
+#                 ^ source.hydra
+#                  ^ source.hydra punctuation.separator.type.hydra
+#                   ^^ source.hydra
+#                     ^^^^ source.hydra variable.other.member.hydra
+#                         ^ source.hydra punctuation.separator.type.hydra
+#                          ^ source.hydra
+#                           ^^^^^ source.hydra support.type.hydra
+#                                ^^ source.hydra
+#                                  ^ source.hydra keyword.control.arrow.hydra
+#                                   ^ source.hydra
+#                                    ^^^^^^^ source.hydra support.type.hydra
 >
 >## Check whether a character is a whitespace character.
 #^^ source.hydra comment.block.documentation.hydra
@@ -258,19 +268,21 @@
 #  ^ source.hydra comment.block.documentation.hydra
 #   ^^^^^^ source.hydra comment.block.documentation.hydra keyword.other.documentation.directive.hydra
 #         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->primitive isSpace (char: int32) : boolean
+>primitive isSpace : (char: int32) → boolean
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
 #          ^^^^^^^ source.hydra entity.name.function.hydra
-#                 ^^ source.hydra
-#                   ^^^^ source.hydra variable.other.member.hydra
-#                       ^ source.hydra punctuation.separator.type.hydra
-#                        ^ source.hydra
-#                         ^^^^^ source.hydra support.type.hydra
-#                              ^^ source.hydra
-#                                ^ source.hydra punctuation.separator.type.hydra
-#                                 ^ source.hydra
-#                                  ^^^^^^^ source.hydra support.type.hydra
+#                 ^ source.hydra
+#                  ^ source.hydra punctuation.separator.type.hydra
+#                   ^^ source.hydra
+#                     ^^^^ source.hydra variable.other.member.hydra
+#                         ^ source.hydra punctuation.separator.type.hydra
+#                          ^ source.hydra
+#                           ^^^^^ source.hydra support.type.hydra
+#                                ^^ source.hydra
+#                                  ^ source.hydra keyword.control.arrow.hydra
+#                                   ^ source.hydra
+#                                    ^^^^^^^ source.hydra support.type.hydra
 >
 >## Check whether a character is uppercase.
 #^^ source.hydra comment.block.documentation.hydra
@@ -311,19 +323,21 @@
 #  ^ source.hydra comment.block.documentation.hydra
 #   ^^^^^^ source.hydra comment.block.documentation.hydra keyword.other.documentation.directive.hydra
 #         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->primitive isUpper (char: int32) : boolean
+>primitive isUpper : (char: int32) → boolean
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
 #          ^^^^^^^ source.hydra entity.name.function.hydra
-#                 ^^ source.hydra
-#                   ^^^^ source.hydra variable.other.member.hydra
-#                       ^ source.hydra punctuation.separator.type.hydra
-#                        ^ source.hydra
-#                         ^^^^^ source.hydra support.type.hydra
-#                              ^^ source.hydra
-#                                ^ source.hydra punctuation.separator.type.hydra
-#                                 ^ source.hydra
-#                                  ^^^^^^^ source.hydra support.type.hydra
+#                 ^ source.hydra
+#                  ^ source.hydra punctuation.separator.type.hydra
+#                   ^^ source.hydra
+#                     ^^^^ source.hydra variable.other.member.hydra
+#                         ^ source.hydra punctuation.separator.type.hydra
+#                          ^ source.hydra
+#                           ^^^^^ source.hydra support.type.hydra
+#                                ^^ source.hydra
+#                                  ^ source.hydra keyword.control.arrow.hydra
+#                                   ^ source.hydra
+#                                    ^^^^^^^ source.hydra support.type.hydra
 >
 >## Convert a character to lowercase.
 #^^ source.hydra comment.block.documentation.hydra
@@ -364,19 +378,21 @@
 #  ^ source.hydra comment.block.documentation.hydra
 #   ^^^^^^ source.hydra comment.block.documentation.hydra keyword.other.documentation.directive.hydra
 #         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->primitive toLower (char: int32) : int32
+>primitive toLower : (char: int32) → int32
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
 #          ^^^^^^^ source.hydra entity.name.function.hydra
-#                 ^^ source.hydra
-#                   ^^^^ source.hydra variable.other.member.hydra
-#                       ^ source.hydra punctuation.separator.type.hydra
-#                        ^ source.hydra
-#                         ^^^^^ source.hydra support.type.hydra
-#                              ^^ source.hydra
-#                                ^ source.hydra punctuation.separator.type.hydra
-#                                 ^ source.hydra
-#                                  ^^^^^ source.hydra support.type.hydra
+#                 ^ source.hydra
+#                  ^ source.hydra punctuation.separator.type.hydra
+#                   ^^ source.hydra
+#                     ^^^^ source.hydra variable.other.member.hydra
+#                         ^ source.hydra punctuation.separator.type.hydra
+#                          ^ source.hydra
+#                           ^^^^^ source.hydra support.type.hydra
+#                                ^^ source.hydra
+#                                  ^ source.hydra keyword.control.arrow.hydra
+#                                   ^ source.hydra
+#                                    ^^^^^ source.hydra support.type.hydra
 >
 >## Convert a character to uppercase.
 #^^ source.hydra comment.block.documentation.hydra
@@ -417,16 +433,18 @@
 #  ^ source.hydra comment.block.documentation.hydra
 #   ^^^^^^ source.hydra comment.block.documentation.hydra keyword.other.documentation.directive.hydra
 #         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->primitive toUpper (char: int32) : int32
+>primitive toUpper : (char: int32) → int32
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
 #          ^^^^^^^ source.hydra entity.name.function.hydra
-#                 ^^ source.hydra
-#                   ^^^^ source.hydra variable.other.member.hydra
-#                       ^ source.hydra punctuation.separator.type.hydra
-#                        ^ source.hydra
-#                         ^^^^^ source.hydra support.type.hydra
-#                              ^^ source.hydra
-#                                ^ source.hydra punctuation.separator.type.hydra
-#                                 ^ source.hydra
-#                                  ^^^^^ source.hydra support.type.hydra
+#                 ^ source.hydra
+#                  ^ source.hydra punctuation.separator.type.hydra
+#                   ^^ source.hydra
+#                     ^^^^ source.hydra variable.other.member.hydra
+#                         ^ source.hydra punctuation.separator.type.hydra
+#                          ^ source.hydra
+#                           ^^^^^ source.hydra support.type.hydra
+#                                ^^ source.hydra
+#                                  ^ source.hydra keyword.control.arrow.hydra
+#                                   ^ source.hydra
+#                                    ^^^^^ source.hydra support.type.hydra

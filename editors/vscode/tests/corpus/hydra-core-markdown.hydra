@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## A Markdown document model, used as the target representation for generated documentation
 module hydra.core.markdown
 
@@ -26,7 +27,7 @@ type Block = union{
 type CodeBlock = record{
 
   ## The optional language tag used for syntax highlighting, e.g. "haskell"
-  language: optional<string>,
+  language: optional string,
 
   ## The literal text content of the code block
   content: string}
@@ -38,7 +39,7 @@ type Document = record{
   title: string,
 
   ## The block-level content of the document, following the title
-  content: list<Block>}
+  content: list Block}
 
 ## A section heading
 type Heading = record{
@@ -47,10 +48,10 @@ type Heading = record{
   level: int32,
 
   ## The inline content of the heading
-  content: list<Inline>,
+  content: list Inline,
 
   ## An optional explicit anchor identifier for linking directly to this heading. Headings can usually derive an anchor from their rendered text, but an explicit anchor is provided for cases (e.g. renderer-specific slug rules) where that derivation is ambiguous or undesired.
-  anchor: optional<string>}
+  anchor: optional string}
 
 ## An inline Markdown element
 type Inline = union{
@@ -59,13 +60,13 @@ type Inline = union{
   code: string,
 
   ## Emphasized (italicized) text
-  emphasis: list<Inline>,
+  emphasis: list Inline,
 
   ## A hyperlink
   link: Link,
 
   ## Strongly emphasized (bolded) text
-  strong: list<Inline>,
+  strong: list Inline,
 
   ## A raw text fragment
   text: string}
@@ -74,7 +75,7 @@ type Inline = union{
 type Link = record{
 
   ## The visible link text
-  text: list<Inline>,
+  text: list Inline,
 
   ## The link target, either a URL or a relative path
   target: string}
@@ -86,19 +87,19 @@ type List = record{
   ordered: boolean,
 
   ## The items of the list
-  items: list<ListItem>}
+  items: list ListItem}
 
 ## A single item of a list
-type ListItem = wrap(list<Block>)
+type ListItem = wrap (list Block)
 
 ## A paragraph of inline content
 type Paragraph = record{
 
   ## The inline content of the paragraph
-  content: list<Inline>,
+  content: list Inline,
 
   ## An optional explicit anchor identifier for linking directly to this paragraph. Needed for elements such as rendered provisions, which are bold-led prose within a paragraph rather than a heading, so they carry no heading-derived anchor of their own.
-  anchor: optional<string>}
+  anchor: optional string}
 
 ## A heading followed by its own block content, nested to form a document outline
 type Section = record{
@@ -107,10 +108,10 @@ type Section = record{
   heading: Heading,
 
   ## The block-level content of the section, following the heading
-  content: list<Block>,
+  content: list Block,
 
   ## An optional explicit anchor identifier for linking directly to this section, distinct from the heading's own anchor (a section's anchor identifies the section as a whole; a heading's identifies the heading line specifically).
-  anchor: optional<string>}
+  anchor: optional string}
 
 ## A table, consisting of a header row and any number of data rows
 type Table = record{
@@ -119,10 +120,10 @@ type Table = record{
   header: TableRow,
 
   ## The data rows of the table
-  rows: list<TableRow>}
+  rows: list TableRow}
 
 ## A single cell of a table row
-type TableCell = wrap(list<Inline>)
+type TableCell = wrap (list Inline)
 
 ## A single row of a table
-type TableRow = wrap(list<TableCell>)
+type TableRow = wrap (list TableCell)

@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Hydra's validation test suite
 module hydra.core.test.validate.all
 

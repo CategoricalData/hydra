@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Parser combinator types for text parsing
 module hydra.core.parsing
 
@@ -20,10 +21,10 @@ type ParseInput = record{
   tokenEnd: int32,
 
   ## The remaining unparsed input, as codepoints. Represented as a list rather than a string, so that consuming one character is a constant-time operation
-  codepoints: list<int32>}
+  codepoints: list int32}
 
 ## The result of a parse operation
-type ParseResult = forall a. union{
+type ParseResult a = union{
 
   ## A successful parse, with a value and the remaining unparsed input
   success: ParseSuccess a,
@@ -32,7 +33,7 @@ type ParseResult = forall a. union{
   failure: ParseError}
 
 ## A successful parse result
-type ParseSuccess = forall a. record{
+type ParseSuccess a = record{
 
   ## The parsed value
   value: a,
@@ -41,7 +42,7 @@ type ParseSuccess = forall a. record{
   remainder: ParseInput}
 
 ## A parser which consumes characters from a codepoint list and produces a value. The input is a list, rather than a string, so that consuming one character is a constant-time operation rather than a linear-time string copy.
-type Parser = forall a. wrap(ParseInput → ParseResult a)
+type Parser a = wrap (ParseInput → ParseResult a)
 
 ## A position in source text, as an editor reports it: zero-based line and zero-based column. The column counts UTF-16 code units, matching the Language Server Protocol's Position.
 type SourcePosition = record{

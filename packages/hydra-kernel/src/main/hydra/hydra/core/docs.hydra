@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## A model for Hydra documentation strings, including inline annotations and entity references
 module hydra.core.docs
 

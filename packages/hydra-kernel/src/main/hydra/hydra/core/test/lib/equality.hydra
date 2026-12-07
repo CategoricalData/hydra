@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Test cases for hydra.core.lib.equality primitives
 module hydra.core.test.lib.equality
 
@@ -201,10 +202,10 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.equal"}},
                                 argument = Term{
-                                  map = {
+                                  map = map{
                                     Term{literal = Literal{string = "k1"}} = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}}},
                             argument = Term{
-                              map = {
+                              map = map{
                                 Term{literal = Literal{string = "k1"}} = Term{literal = Literal{integer = IntegerValue{int32 = 99:int32}}}}}}}),
                 expected = λ_. `term`
                       Term{
@@ -231,10 +232,10 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.equal"}},
                                 argument = Term{
-                                  map = {
+                                  map = map{
                                     Term{literal = Literal{string = "k1"}} = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}}},
                             argument = Term{
-                              map = {
+                              map = map{
                                 Term{literal = Literal{string = "k1"}} = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}}}),
                 expected = λ_. `term`
                       Term{
@@ -261,10 +262,10 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.equal"}},
                                 argument = Term{
-                                  map = {
+                                  map = map{
                                     Term{literal = Literal{string = "k"}} = Term{literal = Literal{decimal = 1.1}}}}}},
                             argument = Term{
-                              map = {
+                              map = map{
                                 Term{literal = Literal{string = "k"}} = Term{literal = Literal{decimal = 1.10}}}}}}),
                 expected = λ_. `term`
                       Term{
@@ -291,10 +292,10 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.equal"}},
                                 argument = Term{
-                                  map = {
+                                  map = map{
                                     Term{literal = Literal{string = "k"}} = Term{literal = Literal{decimal = 1.1}}}}}},
                             argument = Term{
-                              map = {
+                              map = map{
                                 Term{literal = Literal{string = "k"}} = Term{literal = Literal{decimal = 1.1}}}}}}),
                 expected = λ_. `term`
                       Term{
@@ -707,12 +708,12 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.equal"}},
                                 argument = Term{
-                                  set = {
+                                  set = set{
                                     Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}}}}},
                             argument = Term{
-                              set = {
+                              set = set{
                                 Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                 Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                 Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}}}}}),
@@ -741,12 +742,12 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.equal"}},
                                 argument = Term{
-                                  set = {
+                                  set = set{
                                     Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}}}}},
                             argument = Term{
-                              set = {
+                              set = set{
                                 Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                 Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                 Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}}}}}),
@@ -775,12 +776,12 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.equal"}},
                                 argument = Term{
-                                  set = {
+                                  set = set{
                                     Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}}}}},
                             argument = Term{
-                              set = {
+                              set = set{
                                 Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                 Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                 Term{literal = Literal{integer = IntegerValue{int32 = 4:int32}}}}}}}),
@@ -809,12 +810,12 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.equal"}},
                                 argument = Term{
-                                  set = {
+                                  set = set{
                                     Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}}}}},
                             argument = Term{
-                              set = {
+                              set = set{
                                 Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                 Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}}}}),
                 expected = λ_. `term`
@@ -847,11 +848,11 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.equal"}},
                                 argument = Term{
-                                  map = {
+                                  map = map{
                                     Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 20:int32}}}}}}},
                             argument = Term{
-                              map = {
+                              map = map{
                                 Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}},
                                 Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 20:int32}}}}}}}),
                 expected = λ_. `term`
@@ -879,11 +880,11 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.equal"}},
                                 argument = Term{
-                                  map = {
+                                  map = map{
                                     Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 20:int32}}}}}}},
                             argument = Term{
-                              map = {
+                              map = map{
                                 Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}},
                                 Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 20:int32}}}}}}}),
                 expected = λ_. `term`
@@ -911,10 +912,10 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.equal"}},
                                 argument = Term{
-                                  map = {
+                                  map = map{
                                     Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}}}}}},
                             argument = Term{
-                              map = {
+                              map = map{
                                 Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}},
                                 Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 20:int32}}}}}}}),
                 expected = λ_. `term`
@@ -942,11 +943,11 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.equal"}},
                                 argument = Term{
-                                  map = {
+                                  map = map{
                                     Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 20:int32}}}}}}},
                             argument = Term{
-                              map = {
+                              map = map{
                                 Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}},
                                 Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 21:int32}}}}}}}),
                 expected = λ_. `term`
@@ -974,14 +975,14 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.equal"}},
                                 argument = Term{
-                                  map = {
+                                  map = map{
                                     Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{
-                                      map = {
+                                      map = map{
                                         Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 20:int32}}}}}}}}},
                             argument = Term{
-                              map = {
+                              map = map{
                                 Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{
-                                  map = {
+                                  map = map{
                                     Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 20:int32}}}}}}}}}),
                 expected = λ_. `term`
                       Term{
@@ -1008,14 +1009,14 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.equal"}},
                                 argument = Term{
-                                  map = {
+                                  map = map{
                                     Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{
-                                      map = {
+                                      map = map{
                                         Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 20:int32}}}}}}}}},
                             argument = Term{
-                              map = {
+                              map = map{
                                 Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{
-                                  map = {
+                                  map = map{
                                     Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 21:int32}}}}}}}}}),
                 expected = λ_. `term`
                       Term{
@@ -1308,12 +1309,12 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.notEqual"}},
                                 argument = Term{
-                                  set = {
+                                  set = set{
                                     Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}}}}},
                             argument = Term{
-                              set = {
+                              set = set{
                                 Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                 Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                 Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}}}}}),
@@ -1342,12 +1343,12 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.notEqual"}},
                                 argument = Term{
-                                  set = {
+                                  set = set{
                                     Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}}}}},
                             argument = Term{
-                              set = {
+                              set = set{
                                 Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                 Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                 Term{literal = Literal{integer = IntegerValue{int32 = 4:int32}}}}}}}),
@@ -1376,11 +1377,11 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.notEqual"}},
                                 argument = Term{
-                                  map = {
+                                  map = map{
                                     Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 20:int32}}}}}}},
                             argument = Term{
-                              map = {
+                              map = map{
                                 Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}},
                                 Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 20:int32}}}}}}}),
                 expected = λ_. `term`
@@ -1408,10 +1409,10 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.equality.notEqual"}},
                                 argument = Term{
-                                  map = {
+                                  map = map{
                                     Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}}}}}},
                             argument = Term{
-                              map = {
+                              map = map{
                                 Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}},
                                 Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 20:int32}}}}}}}),
                 expected = λ_. `term`

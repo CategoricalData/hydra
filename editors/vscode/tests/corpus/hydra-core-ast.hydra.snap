@@ -1,3 +1,5 @@
+># hydra-syntax: 2
+#^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
 >## A model which provides a common syntax tree for Hydra serializers
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
@@ -64,16 +66,15 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  indent: optional<string>,
+>  indent: optional string,
 #^^ source.hydra
 #  ^^^^^^ source.hydra variable.other.member.hydra
 #        ^ source.hydra punctuation.separator.type.hydra
 #         ^ source.hydra
 #          ^^^^^^^^ source.hydra support.type.hydra
-#                  ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                  ^ source.hydra
 #                   ^^^^^^ source.hydra support.type.hydra
-#                         ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                          ^^ source.hydra
+#                         ^^ source.hydra
 >
 >  ## Whether to place a newline before the content
 #^^ source.hydra
@@ -482,7 +483,7 @@
 >## Operator precedence
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->type Precedence = wrap(int32)
+>type Precedence = wrap int32
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -492,7 +493,6 @@
 #                  ^^^^ source.hydra support.type.hydra
 #                      ^ source.hydra
 #                       ^^^^^ source.hydra support.type.hydra
-#                            ^^ source.hydra
 >
 >## A sequence of expressions joined by a separator operator. Unlike OpExpr, parenthesize ignores SeqExpr boundaries.
 #^^ source.hydra comment.block.documentation.hydra
@@ -523,21 +523,20 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  elements: list<Expr>}
+>  elements: list Expr}
 #^^ source.hydra
 #  ^^^^^^^^ source.hydra variable.other.member.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^ source.hydra support.type.hydra
-#                ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                ^ source.hydra
 #                 ^^^^ source.hydra entity.name.type.hydra
-#                     ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                      ^^ source.hydra
+#                     ^^ source.hydra
 >
 >## Any symbol
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->type Symbol = wrap(string)
+>type Symbol = wrap string
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^ source.hydra entity.name.type.hydra
@@ -547,7 +546,6 @@
 #              ^^^^ source.hydra support.type.hydra
 #                  ^ source.hydra
 #                   ^^^^^^ source.hydra support.type.hydra
-#                         ^^ source.hydra
 >
 >## One of several classes of whitespace
 #^^ source.hydra comment.block.documentation.hydra

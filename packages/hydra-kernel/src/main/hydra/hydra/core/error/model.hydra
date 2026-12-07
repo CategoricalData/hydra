@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Error types for core type and term validation
 module hydra.core.error.model
 
@@ -105,7 +106,7 @@ type ExtraRecordFieldsError = record{
   typeName: Name,
 
   ## The names of the undeclared fields supplied by the record term
-  fieldNames: list<Name>}
+  fieldNames: list Name}
 
 ## A forall type parameter name that violates type variable naming conventions (optional)
 type InvalidForallParameterNameError = record{
@@ -315,7 +316,7 @@ type MissingCaseBranchesError = record{
   typeName: Name,
 
   ## The names of the uncovered variants
-  variantNames: list<Name>}
+  variantNames: list Name}
 
 ## A record term omitting a field declared by its record type
 type MissingRecordFieldsError = record{
@@ -327,7 +328,7 @@ type MissingRecordFieldsError = record{
   typeName: Name,
 
   ## The names of the missing fields
-  fieldNames: list<Name>}
+  fieldNames: list Name}
 
 ## A term annotation directly wrapping another term annotation; annotations should be merged (optional)
 type NestedTermAnnotationError = record{

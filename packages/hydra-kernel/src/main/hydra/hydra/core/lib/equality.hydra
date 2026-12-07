@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Primitives in the hydra.core.lib.equality module.
 ##
 ## @comment Equality of values.
@@ -24,7 +25,7 @@ import hydra.core.typing
 ##
 ## @param x: the first value to compare
 ## @param y: the second value to compare
-primitive equal ∀x. (equality x) ⇒ (x: x, y: x) : boolean
+primitive equal : ∀x. (x: x) → (y: x) → boolean where equality x
 
 ## Check whether two values are unequal.
 ##
@@ -37,4 +38,4 @@ primitive equal ∀x. (equality x) ⇒ (x: x, y: x) : boolean
 ##
 ## @param x: the first value to compare
 ## @param y: the second value to compare
-primitive notEqual ∀x. (equality x) ⇒ (x: x, y: x) : boolean = λx, y. not (equal x y)
+primitive notEqual : ∀x. (x: x) → (y: x) → boolean where equality x = λx, y. not (equal x y)

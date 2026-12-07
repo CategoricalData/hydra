@@ -1,3 +1,5 @@
+># hydra-syntax: 2
+#^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
 >## Test cases for qualified-name construction
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
@@ -141,7 +143,7 @@
 #                     ^ source.hydra
 #                      ^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                       ^ source.hydra punctuation.definition.fields.begin.hydra
->            actual = λ_. Name[]
+>            actual = λ_. Name/
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^^ source.hydra variable.other.member.hydra
 #                  ^ source.hydra
@@ -152,8 +154,7 @@
 #                       ^ source.hydra punctuation.separator.binder.hydra
 #                        ^ source.hydra
 #                         ^^^^ source.hydra entity.name.type.nominal.hydra
-#                             ^ source.hydra punctuation.definition.projection.begin.hydra
-#                              ^ source.hydra punctuation.definition.projection.end.hydra
+#                             ^ source.hydra punctuation.definition.projection.hydra
 >                  (composeProvisionName
 #^^^^^^^^^^^^^^^^^^ source.hydra
 #                  ^ source.hydra
@@ -246,7 +247,7 @@
 #                     ^ source.hydra
 #                      ^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                       ^ source.hydra punctuation.definition.fields.begin.hydra
->            actual = λ_. Name[]
+>            actual = λ_. Name/
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^^ source.hydra variable.other.member.hydra
 #                  ^ source.hydra
@@ -257,8 +258,7 @@
 #                       ^ source.hydra punctuation.separator.binder.hydra
 #                        ^ source.hydra
 #                         ^^^^ source.hydra entity.name.type.nominal.hydra
-#                             ^ source.hydra punctuation.definition.projection.begin.hydra
-#                              ^ source.hydra punctuation.definition.projection.end.hydra
+#                             ^ source.hydra punctuation.definition.projection.hydra
 >                  (composeProvisionName
 #^^^^^^^^^^^^^^^^^^ source.hydra
 #                  ^ source.hydra
@@ -351,7 +351,7 @@
 #                     ^ source.hydra
 #                      ^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                       ^ source.hydra punctuation.definition.fields.begin.hydra
->            actual = λ_. Name[]
+>            actual = λ_. Name/
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^^ source.hydra variable.other.member.hydra
 #                  ^ source.hydra
@@ -362,8 +362,7 @@
 #                       ^ source.hydra punctuation.separator.binder.hydra
 #                        ^ source.hydra
 #                         ^^^^ source.hydra entity.name.type.nominal.hydra
-#                             ^ source.hydra punctuation.definition.projection.begin.hydra
-#                              ^ source.hydra punctuation.definition.projection.end.hydra
+#                             ^ source.hydra punctuation.definition.projection.hydra
 >                  (composeProvisionName
 #^^^^^^^^^^^^^^^^^^ source.hydra
 #                  ^ source.hydra
@@ -456,7 +455,7 @@
 #                     ^ source.hydra
 #                      ^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                       ^ source.hydra punctuation.definition.fields.begin.hydra
->            actual = λ_. Name[]
+>            actual = λ_. Name/
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^^ source.hydra variable.other.member.hydra
 #                  ^ source.hydra
@@ -467,8 +466,7 @@
 #                       ^ source.hydra punctuation.separator.binder.hydra
 #                        ^ source.hydra
 #                         ^^^^ source.hydra entity.name.type.nominal.hydra
-#                             ^ source.hydra punctuation.definition.projection.begin.hydra
-#                              ^ source.hydra punctuation.definition.projection.end.hydra
+#                             ^ source.hydra punctuation.definition.projection.hydra
 >                  (composeProvisionName
 #^^^^^^^^^^^^^^^^^^ source.hydra
 #                  ^ source.hydra

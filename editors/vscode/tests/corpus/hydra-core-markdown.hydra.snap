@@ -1,3 +1,5 @@
+># hydra-syntax: 2
+#^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
 >## A Markdown document model, used as the target representation for generated documentation
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
@@ -108,16 +110,15 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  language: optional<string>,
+>  language: optional string,
 #^^ source.hydra
 #  ^^^^^^^^ source.hydra variable.other.member.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^ source.hydra support.type.hydra
-#                    ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                    ^ source.hydra
 #                     ^^^^^^ source.hydra support.type.hydra
-#                           ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                            ^^ source.hydra
+#                           ^^ source.hydra
 >
 >  ## The literal text content of the code block
 #^^ source.hydra
@@ -160,16 +161,15 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  content: list<Block>}
+>  content: list Block}
 #^^ source.hydra
 #  ^^^^^^^ source.hydra variable.other.member.hydra
 #         ^ source.hydra punctuation.separator.type.hydra
 #          ^ source.hydra
 #           ^^^^ source.hydra support.type.hydra
-#               ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#               ^ source.hydra
 #                ^^^^^ source.hydra entity.name.type.hydra
-#                     ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                      ^^ source.hydra
+#                     ^^ source.hydra
 >
 >## A section heading
 #^^ source.hydra comment.block.documentation.hydra
@@ -200,31 +200,29 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  content: list<Inline>,
+>  content: list Inline,
 #^^ source.hydra
 #  ^^^^^^^ source.hydra variable.other.member.hydra
 #         ^ source.hydra punctuation.separator.type.hydra
 #          ^ source.hydra
 #           ^^^^ source.hydra support.type.hydra
-#               ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#               ^ source.hydra
 #                ^^^^^^ source.hydra entity.name.type.hydra
-#                      ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                       ^^ source.hydra
+#                      ^^ source.hydra
 >
 >  ## An optional explicit anchor identifier for linking directly to this heading. Headings can usually derive an anchor from their rendered text, but an explicit anchor is provided for cases (e.g. renderer-specific slug rules) where that derivation is ambiguous or undesired.
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  anchor: optional<string>}
+>  anchor: optional string}
 #^^ source.hydra
 #  ^^^^^^ source.hydra variable.other.member.hydra
 #        ^ source.hydra punctuation.separator.type.hydra
 #         ^ source.hydra
 #          ^^^^^^^^ source.hydra support.type.hydra
-#                  ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                  ^ source.hydra
 #                   ^^^^^^ source.hydra support.type.hydra
-#                         ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                          ^^ source.hydra
+#                         ^^ source.hydra
 >
 >## An inline Markdown element
 #^^ source.hydra comment.block.documentation.hydra
@@ -255,16 +253,15 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  emphasis: list<Inline>,
+>  emphasis: list Inline,
 #^^ source.hydra
 #  ^^^^^^^^ source.hydra variable.other.member.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^ source.hydra support.type.hydra
-#                ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                ^ source.hydra
 #                 ^^^^^^ source.hydra entity.name.type.hydra
-#                       ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                        ^^ source.hydra
+#                       ^^ source.hydra
 >
 >  ## A hyperlink
 #^^ source.hydra
@@ -282,16 +279,15 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  strong: list<Inline>,
+>  strong: list Inline,
 #^^ source.hydra
 #  ^^^^^^ source.hydra variable.other.member.hydra
 #        ^ source.hydra punctuation.separator.type.hydra
 #         ^ source.hydra
 #          ^^^^ source.hydra support.type.hydra
-#              ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#              ^ source.hydra
 #               ^^^^^^ source.hydra entity.name.type.hydra
-#                     ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                      ^^ source.hydra
+#                     ^^ source.hydra
 >
 >  ## A raw text fragment
 #^^ source.hydra
@@ -322,16 +318,15 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  text: list<Inline>,
+>  text: list Inline,
 #^^ source.hydra
 #  ^^^^ source.hydra variable.other.member.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra support.type.hydra
-#            ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#            ^ source.hydra
 #             ^^^^^^ source.hydra entity.name.type.hydra
-#                   ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                    ^^ source.hydra
+#                   ^^ source.hydra
 >
 >  ## The link target, either a URL or a relative path
 #^^ source.hydra
@@ -374,21 +369,20 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  items: list<ListItem>}
+>  items: list ListItem}
 #^^ source.hydra
 #  ^^^^^ source.hydra variable.other.member.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^^ source.hydra support.type.hydra
-#             ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#             ^ source.hydra
 #              ^^^^^^^^ source.hydra entity.name.type.hydra
-#                      ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                       ^^ source.hydra
+#                      ^^ source.hydra
 >
 >## A single item of a list
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->type ListItem = wrap(list<Block>)
+>type ListItem = wrap (list Block)
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^ source.hydra entity.name.type.hydra
@@ -396,11 +390,10 @@
 #              ^ source.hydra keyword.operator.equals.hydra
 #               ^ source.hydra
 #                ^^^^ source.hydra support.type.hydra
-#                    ^ source.hydra
-#                     ^^^^ source.hydra support.type.hydra
-#                         ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                          ^^^^^ source.hydra entity.name.type.hydra
-#                               ^ source.hydra punctuation.definition.typeargs.end.hydra
+#                    ^^ source.hydra
+#                      ^^^^ source.hydra support.type.hydra
+#                          ^ source.hydra
+#                           ^^^^^ source.hydra entity.name.type.hydra
 #                                ^^ source.hydra
 >
 >## A paragraph of inline content
@@ -420,31 +413,29 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  content: list<Inline>,
+>  content: list Inline,
 #^^ source.hydra
 #  ^^^^^^^ source.hydra variable.other.member.hydra
 #         ^ source.hydra punctuation.separator.type.hydra
 #          ^ source.hydra
 #           ^^^^ source.hydra support.type.hydra
-#               ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#               ^ source.hydra
 #                ^^^^^^ source.hydra entity.name.type.hydra
-#                      ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                       ^^ source.hydra
+#                      ^^ source.hydra
 >
 >  ## An optional explicit anchor identifier for linking directly to this paragraph. Needed for elements such as rendered provisions, which are bold-led prose within a paragraph rather than a heading, so they carry no heading-derived anchor of their own.
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  anchor: optional<string>}
+>  anchor: optional string}
 #^^ source.hydra
 #  ^^^^^^ source.hydra variable.other.member.hydra
 #        ^ source.hydra punctuation.separator.type.hydra
 #         ^ source.hydra
 #          ^^^^^^^^ source.hydra support.type.hydra
-#                  ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                  ^ source.hydra
 #                   ^^^^^^ source.hydra support.type.hydra
-#                         ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                          ^^ source.hydra
+#                         ^^ source.hydra
 >
 >## A heading followed by its own block content, nested to form a document outline
 #^^ source.hydra comment.block.documentation.hydra
@@ -475,31 +466,29 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  content: list<Block>,
+>  content: list Block,
 #^^ source.hydra
 #  ^^^^^^^ source.hydra variable.other.member.hydra
 #         ^ source.hydra punctuation.separator.type.hydra
 #          ^ source.hydra
 #           ^^^^ source.hydra support.type.hydra
-#               ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#               ^ source.hydra
 #                ^^^^^ source.hydra entity.name.type.hydra
-#                     ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                      ^^ source.hydra
+#                     ^^ source.hydra
 >
 >  ## An optional explicit anchor identifier for linking directly to this section, distinct from the heading's own anchor (a section's anchor identifies the section as a whole; a heading's identifies the heading line specifically).
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  anchor: optional<string>}
+>  anchor: optional string}
 #^^ source.hydra
 #  ^^^^^^ source.hydra variable.other.member.hydra
 #        ^ source.hydra punctuation.separator.type.hydra
 #         ^ source.hydra
 #          ^^^^^^^^ source.hydra support.type.hydra
-#                  ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                  ^ source.hydra
 #                   ^^^^^^ source.hydra support.type.hydra
-#                         ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                          ^^ source.hydra
+#                         ^^ source.hydra
 >
 >## A table, consisting of a header row and any number of data rows
 #^^ source.hydra comment.block.documentation.hydra
@@ -530,21 +519,20 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  rows: list<TableRow>}
+>  rows: list TableRow}
 #^^ source.hydra
 #  ^^^^ source.hydra variable.other.member.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra support.type.hydra
-#            ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#            ^ source.hydra
 #             ^^^^^^^^ source.hydra entity.name.type.hydra
-#                     ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                      ^^ source.hydra
+#                     ^^ source.hydra
 >
 >## A single cell of a table row
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->type TableCell = wrap(list<Inline>)
+>type TableCell = wrap (list Inline)
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -552,17 +540,16 @@
 #               ^ source.hydra keyword.operator.equals.hydra
 #                ^ source.hydra
 #                 ^^^^ source.hydra support.type.hydra
-#                     ^ source.hydra
-#                      ^^^^ source.hydra support.type.hydra
-#                          ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                           ^^^^^^ source.hydra entity.name.type.hydra
-#                                 ^ source.hydra punctuation.definition.typeargs.end.hydra
+#                     ^^ source.hydra
+#                       ^^^^ source.hydra support.type.hydra
+#                           ^ source.hydra
+#                            ^^^^^^ source.hydra entity.name.type.hydra
 #                                  ^^ source.hydra
 >
 >## A single row of a table
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->type TableRow = wrap(list<TableCell>)
+>type TableRow = wrap (list TableCell)
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^ source.hydra entity.name.type.hydra
@@ -570,9 +557,8 @@
 #              ^ source.hydra keyword.operator.equals.hydra
 #               ^ source.hydra
 #                ^^^^ source.hydra support.type.hydra
-#                    ^ source.hydra
-#                     ^^^^ source.hydra support.type.hydra
-#                         ^ source.hydra punctuation.definition.typeargs.begin.hydra
-#                          ^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                   ^ source.hydra punctuation.definition.typeargs.end.hydra
+#                    ^^ source.hydra
+#                      ^^^^ source.hydra support.type.hydra
+#                          ^ source.hydra
+#                           ^^^^^^^^^ source.hydra entity.name.type.hydra
 #                                    ^^ source.hydra

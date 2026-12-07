@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Test cases for automatic differentiation
 module hydra.core.test.differentiation
 

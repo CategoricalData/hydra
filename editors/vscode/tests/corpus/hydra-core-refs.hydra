@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Typed references to derived encode/decode/show functions, and structural coder builders
 module hydra.core.refs
 
@@ -11,7 +12,7 @@ import hydra.core.names
 import hydra.core.typed
 
 ## Look up the decoder function for a type given its TypedName token
-term decodeRef = λtn. Term{variable = derivedBindingName ["decode"] true (TypedName[] tn)}
+term decodeRef = λtn. Term{variable = derivedBindingName ["decode"] true (TypedName/ tn)}
 
 ## Build an encoder for a list, given an encoder for its element type
 term encodeList = λelemEncoder, xs. Term{list = lists.map elemEncoder xs}
@@ -26,10 +27,10 @@ term encodeOptional = λelemEncoder, x. Term{optional = optionals.map elemEncode
 term encodePair = λfirstEncoder, secondEncoder, p. Term{pair = pairs.bimap firstEncoder secondEncoder p}
 
 ## Look up the encoder function for a type given its TypedName token
-term encodeRef = λtn. Term{variable = derivedBindingName ["encode"] true (TypedName[] tn)}
+term encodeRef = λtn. Term{variable = derivedBindingName ["encode"] true (TypedName/ tn)}
 
 ## Build an encoder for a set, given an encoder for its element type
 term encodeSet = λelemEncoder, xs. Term{set = sets.map elemEncoder xs}
 
 ## Look up the string-shower function for a type given its TypedName token
-term showRef = λtn. Term{variable = derivedBindingName ["show"] true (TypedName[] tn)}
+term showRef = λtn. Term{variable = derivedBindingName ["show"] true (TypedName/ tn)}

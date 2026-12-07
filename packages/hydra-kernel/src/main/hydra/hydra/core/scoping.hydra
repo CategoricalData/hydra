@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Graph context extension and type scheme conversion
 module hydra.core.scoping
 
@@ -14,166 +15,185 @@ import hydra.core.model
 import hydra.core.typing
 
 ## Extend a graph by descending into a lambda body
-term extendGraphForLambda =
-  λg, lam.
-    let var := Lambda[parameter] lam
-    in Graph{
-      boundTerms = Graph[boundTerms] g,
-      boundTypes = optionals.match
-          (Lambda[domain] lam)
-          (Graph[boundTypes] g)
-          (λdom. maps.insert var (fTypeToTypeScheme dom) (Graph[boundTypes] g)),
-      classConstraints = Graph[classConstraints] g,
-      lambdaVariables = sets.insert var (Graph[lambdaVariables] g),
-      metadata = maps.delete var (Graph[metadata] g),
-      primitives = Graph[primitives] g,
-      schemaTypes = Graph[schemaTypes] g,
-      typeVariables = Graph[typeVariables] g}
+term extendGraphForLambda = λg, lam.
+  let var := Lambda/parameter lam
+  in Graph{
+    boundTerms = Graph/boundTerms g,
+    boundTypes = optionals.match
+        (Lambda/domain lam)
+        (Graph/boundTypes g)
+        (λdom. maps.insert
+            var
+            (fTypeToTypeScheme dom)
+            (Graph/boundTypes g)),
+    classConstraints = Graph/classConstraints g,
+    lambdaVariables = sets.insert var (Graph/lambdaVariables g),
+    metadata = maps.delete var (Graph/metadata g),
+    primitives = Graph/primitives g,
+    schemaTypes = Graph/schemaTypes g,
+    typeVariables = Graph/typeVariables g}
 
 ## Extend a graph by descending into a let body
-term extendGraphForLet =
-  λforBinding, g, letrec.
-    let bindings := Let[bindings] letrec in
-    let g2 := extendGraphWithBindings bindings g in
-    Graph{
-      boundTerms = maps.union
-          (maps.fromList
-            (lists.map (λb. (Binding[name] b, Binding[term] b)) bindings))
-          (Graph[boundTerms] g),
-      boundTypes = maps.union
-          (maps.fromList
-            (optionals.givens
-              (lists.map
-                (λb. optionals.map (λts. (Binding[name] b, ts)) (Binding[typeScheme] b))
-                bindings)))
-          (Graph[boundTypes] g),
-      classConstraints = Graph[classConstraints] g,
-      lambdaVariables = lists.foldl
-          (λs, b. sets.delete (Binding[name] b) s)
-          (Graph[lambdaVariables] g)
-          bindings,
-      metadata = Graph[metadata]
-          (lists.foldl
-            (λgAcc, b.
-              let m := Graph[metadata] gAcc in
-              let newMeta := optionals.match
-                  (forBinding gAcc b)
-                  (maps.delete (Binding[name] b) m)
-                  (λt. maps.insert (Binding[name] b) t m) in
-              Graph{
-                boundTerms = Graph[boundTerms] gAcc,
-                boundTypes = Graph[boundTypes] gAcc,
-                classConstraints = Graph[classConstraints] gAcc,
-                lambdaVariables = Graph[lambdaVariables] gAcc,
-                metadata = newMeta,
-                primitives = Graph[primitives] gAcc,
-                schemaTypes = Graph[schemaTypes] gAcc,
-                typeVariables = Graph[typeVariables] gAcc})
-            g2
-            bindings),
-      primitives = Graph[primitives] g,
-      schemaTypes = Graph[schemaTypes] g,
-      typeVariables = Graph[typeVariables] g}
+term extendGraphForLet = λforBinding, g, letrec.
+  let bindings := Let/bindings letrec in
+  let g2 := extendGraphWithBindings bindings g in
+  Graph{
+    boundTerms = maps.union
+        (maps.fromList
+          (lists.map
+            (λb. (Binding/name b, Binding/term b))
+            bindings))
+        (Graph/boundTerms g),
+    boundTypes = maps.union
+        (maps.fromList
+          (optionals.givens
+            (lists.map
+              (λb. optionals.map
+                  (λts. (Binding/name b, ts))
+                  (Binding/typeScheme b))
+              bindings)))
+        (Graph/boundTypes g),
+    classConstraints = Graph/classConstraints g,
+    lambdaVariables = lists.foldl
+        (λs, b. sets.delete (Binding/name b) s)
+        (Graph/lambdaVariables g)
+        bindings,
+    metadata = Graph/metadata
+        (lists.foldl
+          (λgAcc, b.
+            let m := Graph/metadata gAcc in
+            let newMeta := optionals.match
+                (forBinding gAcc b)
+                (maps.delete (Binding/name b) m)
+                (λt. maps.insert (Binding/name b) t m) in
+            Graph{
+              boundTerms = Graph/boundTerms gAcc,
+              boundTypes = Graph/boundTypes gAcc,
+              classConstraints = Graph/classConstraints gAcc,
+              lambdaVariables = Graph/lambdaVariables gAcc,
+              metadata = newMeta,
+              primitives = Graph/primitives gAcc,
+              schemaTypes = Graph/schemaTypes gAcc,
+              typeVariables = Graph/typeVariables gAcc})
+          g2
+          bindings),
+    primitives = Graph/primitives g,
+    schemaTypes = Graph/schemaTypes g,
+    typeVariables = Graph/typeVariables g}
 
 ## Extend a graph by descending into a type lambda body
-term extendGraphForTypeLambda =
-  λg, tlam.
-    let name := TypeLambda[parameter] tlam
-    in Graph{
-      boundTerms = Graph[boundTerms] g,
-      boundTypes = Graph[boundTypes] g,
-      classConstraints = Graph[classConstraints] g,
-      lambdaVariables = Graph[lambdaVariables] g,
-      metadata = Graph[metadata] g,
-      primitives = Graph[primitives] g,
-      schemaTypes = Graph[schemaTypes] g,
-      typeVariables = sets.insert name (Graph[typeVariables] g)}
+term extendGraphForTypeLambda = λg, tlam.
+  let name := TypeLambda/parameter tlam
+  in Graph{
+    boundTerms = Graph/boundTerms g,
+    boundTypes = Graph/boundTypes g,
+    classConstraints = Graph/classConstraints g,
+    lambdaVariables = Graph/lambdaVariables g,
+    metadata = Graph/metadata g,
+    primitives = Graph/primitives g,
+    schemaTypes = Graph/schemaTypes g,
+    typeVariables = sets.insert name (Graph/typeVariables g)}
 
 ## Add bindings to an existing graph
-term extendGraphWithBindings =
-  λbindings, g.
-    let newTerms := maps.fromList (lists.map (λb. (Binding[name] b, Binding[term] b)) bindings) in
-    let newTypes := maps.fromList
-        (optionals.givens
-          (lists.map
-            (λb. optionals.map (λts. (Binding[name] b, ts)) (Binding[typeScheme] b))
-            bindings)) in
-    Graph{
-      boundTerms = maps.union newTerms (Graph[boundTerms] g),
-      boundTypes = maps.union newTypes (Graph[boundTypes] g),
-      classConstraints = Graph[classConstraints] g,
-      lambdaVariables = Graph[lambdaVariables] g,
-      metadata = Graph[metadata] g,
-      primitives = Graph[primitives] g,
-      schemaTypes = Graph[schemaTypes] g,
-      typeVariables = Graph[typeVariables] g}
+term extendGraphWithBindings = λbindings, g.
+  let newTerms := maps.fromList
+      (lists.map (λb. (Binding/name b, Binding/term b)) bindings) in
+  let newTypes := maps.fromList
+      (optionals.givens
+        (lists.map
+          (λb. optionals.map
+              (λts. (Binding/name b, ts))
+              (Binding/typeScheme b))
+          bindings)) in
+  Graph{
+    boundTerms = maps.union newTerms (Graph/boundTerms g),
+    boundTypes = maps.union newTypes (Graph/boundTypes g),
+    classConstraints = Graph/classConstraints g,
+    lambdaVariables = Graph/lambdaVariables g,
+    metadata = Graph/metadata g,
+    primitives = Graph/primitives g,
+    schemaTypes = Graph/schemaTypes g,
+    typeVariables = Graph/typeVariables g}
 
 ## Convert a forall type to a type scheme
-term fTypeToTypeScheme =
-  λtyp.
-    let stripAnnotations := λt. case Type t {annotated at = stripAnnotations (AnnotatedType[body] at), _ = t} in
-    let gatherForall := λvars, typ. case Type (stripAnnotations typ) {
-          forall ft = gatherForall
-              (lists.cons (ForallType[parameter] ft) vars)
-              (ForallType[body] ft),
-          _ = TypeScheme{
-            variables = lists.reverse vars,
-            body = typ,
-            constraints = maps.empty}} in
-    gatherForall [] typ
+term fTypeToTypeScheme = λtyp.
+  let stripAnnotations := λt. case Type t {
+        annotated at = stripAnnotations (AnnotatedType/body at),
+        _ = t} in
+  let gatherForall := λvars, typ. case Type (stripAnnotations typ) {
+        forall ft = gatherForall
+            (lists.cons (ForallType/parameter ft) vars)
+            (ForallType/body ft),
+        _ = TypeScheme{
+          variables = lists.reverse vars,
+          body = typ,
+          constraints = maps.empty}} in
+  gatherForall [] typ
 
 ## Convert a TermSignature to a TypeScheme, erasing parameter names, descriptions, and laziness flags.
-term termSignatureToTypeScheme =
-  λsig.
-    let typeParams := TermSignature[typeParameters] sig in
-    let params := TermSignature[parameters] sig in
-    let result := TermSignature[result] sig in
-    let variables := lists.map (λtp. TypeParameter[name] tp) typeParams in
-    let body := lists.foldl
-        (λacc, p. Type{function = FunctionType{domain = Parameter[type] p, codomain = acc}})
-        (Result[type] result)
-        (lists.reverse params) in
-    let constraints := maps.fromList
-        (lists.map
-          (λtp. (TypeParameter[name] tp, TypeVariableConstraints{classes = sets.fromList (TypeParameter[constraints] tp)}))
-          typeParams) in
-    TypeScheme{variables = variables, body = body, constraints = constraints}
+term termSignatureToTypeScheme = λsig.
+  let typeParams := TermSignature/typeParameters sig in
+  let params := TermSignature/parameters sig in
+  let result := TermSignature/result sig in
+  let variables := lists.map (λtp. TypeParameter/name tp) typeParams in
+  let body := lists.foldl
+      (λacc, p. Type{
+          function = FunctionType{
+            domain = Parameter/type p,
+            codomain = acc}})
+      (Result/type result)
+      (lists.reverse params) in
+  let constraints := maps.fromList
+      (lists.map
+        (λtp. (TypeParameter/name tp, TypeVariableConstraints{classes = sets.fromList (TypeParameter/constraints tp)}))
+        typeParams) in
+  TypeScheme{variables = variables, body = body, constraints = constraints}
 
 ## Convert a type scheme to a forall type
-term typeSchemeToFType =
-  λts.
-    let vars := TypeScheme[variables] ts in
-    let body := TypeScheme[body] ts in
-    lists.foldl (λt, v. Type{forall = ForallType{parameter = v, body = t}}) body (lists.reverse vars)
+term typeSchemeToFType = λts.
+  let vars := TypeScheme/variables ts in
+  let body := TypeScheme/body ts in
+  lists.foldl
+    (λt, v. Type{forall = ForallType{parameter = v, body = t}})
+    body
+    (lists.reverse vars)
 
 ## Convert a TypeScheme to a TermSignature. Type variables and class constraints are preserved exactly. Value-parameter names are synthesized as arg0, arg1, ...; they have no descriptions or annotations, and isLazy defaults to false.
-term typeSchemeToTermSignature =
-  λts.
-    let variables := TypeScheme[variables] ts in
-    let body := TypeScheme[body] ts in
-    let constraintsMap := TypeScheme[constraints] ts in
-    let typeParams := lists.map
-        (λv. TypeParameter{
-            name = v,
-            constraints = optionals.match
-                (maps.lookup v constraintsMap)
-                []
-                (λtvm. sets.toList (TypeVariableConstraints[classes] tvm))})
-        variables in
-    let peel := λacc, t. case Type t {
-          function ft = peel (lists.cons (FunctionType[domain] ft) acc) (FunctionType[codomain] ft),
-          _ = (lists.reverse acc, t)} in
-    let peeled := peel [] body in
-    let paramTypes := first peeled in
-    let resultType := second peeled in
-    let params := lists.zipWith
-        (λi, ty. Parameter{
-            name = given(Name{strings.concat2 "arg" (printInt32 i)}),
-            description = none,
-            type = ty,
-            isLazy = false,
-            annotations = none})
-        (range 0:int32 (lists.length paramTypes))
-        paramTypes in
-    let result := Result{description = none, type = resultType, annotations = none} in
-    TermSignature{typeParameters = typeParams, parameters = params, result = result}
+term typeSchemeToTermSignature = λts.
+  let variables := TypeScheme/variables ts in
+  let body := TypeScheme/body ts in
+  let constraintsMap := TypeScheme/constraints ts in
+  let typeParams := lists.map
+      (λv. TypeParameter{
+          name = v,
+          constraints = optionals.match
+              (maps.lookup v constraintsMap)
+              []
+              (λtvm. sets.toList
+                  (TypeVariableConstraints/classes tvm))})
+      variables in
+  let peel := λacc, t. case Type t {
+        function ft = peel
+            (lists.cons (FunctionType/domain ft) acc)
+            (FunctionType/codomain ft),
+        _ = (lists.reverse acc, t)} in
+  let peeled := peel [] body in
+  let paramTypes := first peeled in
+  let resultType := second peeled in
+  let params := lists.zipWith
+      (λi, ty. Parameter{
+          name = given Name{strings.concat2 "arg" (printInt32 i)},
+          description = none,
+          type = ty,
+          isLazy = false,
+          annotations = none})
+      (range 0:int32 (lists.length paramTypes))
+      paramTypes in
+  let result := Result{
+    description = none,
+    type = resultType,
+    annotations = none} in
+  TermSignature{
+    typeParameters = typeParams,
+    parameters = params,
+    result = result}

@@ -1,3 +1,5 @@
+># hydra-syntax: 2
+#^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
 >## Top-level error types for the Hydra kernel
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
@@ -26,7 +28,7 @@
 >## An error that occurred during decoding of a term
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->type DecodingError = wrap(string)
+>type DecodingError = wrap string
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -36,7 +38,6 @@
 #                     ^^^^ source.hydra support.type.hydra
 #                         ^ source.hydra
 #                          ^^^^^^ source.hydra support.type.hydra
-#                                ^^ source.hydra
 >
 >## An empty list was encountered where a non-empty list was required
 #^^ source.hydra comment.block.documentation.hydra
@@ -529,7 +530,7 @@
 >## Any other error
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->type OtherError = wrap(string)
+>type OtherError = wrap string
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -539,7 +540,6 @@
 #                  ^^^^ source.hydra support.type.hydra
 #                      ^ source.hydra
 #                       ^^^^^^ source.hydra support.type.hydra
-#                             ^^ source.hydra
 >
 >## A generic inference error: message + subterm path
 #^^ source.hydra comment.block.documentation.hydra
@@ -581,7 +581,7 @@
 >## A generic resolution error: message
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->type OtherResolutionError = wrap(string)
+>type OtherResolutionError = wrap string
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -591,7 +591,6 @@
 #                            ^^^^ source.hydra support.type.hydra
 #                                ^ source.hydra
 #                                 ^^^^^^ source.hydra support.type.hydra
-#                                       ^^ source.hydra
 >
 >## An error that occurred while resolving a name, primitive, or record/union shape in a graph
 #^^ source.hydra comment.block.documentation.hydra

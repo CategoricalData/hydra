@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## A model which provides a common syntax tree for Hydra serializers
 module hydra.core.ast
 
@@ -12,7 +13,7 @@ type Associativity = union{
 type BlockStyle = record{
 
   ## An optional indentation string
-  indent: optional<string>,
+  indent: optional string,
 
   ## Whether to place a newline before the content
   newlineBeforeContent: boolean,
@@ -114,7 +115,7 @@ type Padding = record{
   right: Ws}
 
 ## Operator precedence
-type Precedence = wrap(int32)
+type Precedence = wrap int32
 
 ## A sequence of expressions joined by a separator operator. Unlike OpExpr, parenthesize ignores SeqExpr boundaries.
 type SeqExpr = record{
@@ -123,10 +124,10 @@ type SeqExpr = record{
   op: Op,
 
   ## The expressions to join
-  elements: list<Expr>}
+  elements: list Expr}
 
 ## Any symbol
-type Symbol = wrap(string)
+type Symbol = wrap string
 
 ## One of several classes of whitespace
 type Ws = union{

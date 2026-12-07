@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Primitives in the hydra.core.lib.functions module.
 ##
 ## @comment Function combinators: the identity/compose/const/flip basis. These primitives manipulate functions themselves, independently of any particular data type.
@@ -16,7 +17,7 @@ import hydra.core.typing
 ## @availableSince 0.17.6
 ##
 ## @param v: a value of the void type; unreachable in any well-typed program
-primitive absurd ∀t1. (v: void) : t1
+primitive absurd : ∀t1. (v: void) → t1
 
 ## Compose two functions.
 ##
@@ -29,7 +30,7 @@ primitive absurd ∀t1. (v: void) : t1
 ## @param g: the outer function, applied to the result of f
 ## @param f: the inner function, applied to x first
 ## @param x: the argument to which f is applied
-primitive compose ∀t1, t2, t3. (g: (t2 → t3), f: (t1 → t2), x: t1) : t3 = λg, f, x. g (f x)
+primitive compose : ∀t1, t2, t3. (g: (t2 → t3)) → (f: (t1 → t2)) → (x: t1) → t3 = λg, f, x. g (f x)
 
 ## Return the first argument, ignoring the second.
 ##
@@ -41,7 +42,7 @@ primitive compose ∀t1, t2, t3. (g: (t2 → t3), f: (t1 → t2), x: t1) : t3 = 
 ##
 ## @param x: the value to return
 ## @param y: the ignored second argument
-primitive const ∀t1, t2. (x: t1, y: t2) : t1 = λx, y. x
+primitive const : ∀t1, t2. (x: t1) → (y: t2) → t1 = λx, y. x
 
 ## Swap the argument order of a binary function.
 ##
@@ -53,7 +54,7 @@ primitive const ∀t1, t2. (x: t1, y: t2) : t1 = λx, y. x
 ## @param f: the binary function whose argument order is swapped
 ## @param x: the argument passed as f's second argument
 ## @param y: the argument passed as f's first argument
-primitive flip ∀t1, t2, t3. (f: (t1 → t2 → t3), x: t2, y: t1) : t3 = λf, x, y. f y x
+primitive flip : ∀t1, t2, t3. (f: (t1 → t2 → t3)) → (x: t2) → (y: t1) → t3 = λf, x, y. f y x
 
 ## Return the argument unchanged.
 ##
@@ -65,4 +66,4 @@ primitive flip ∀t1, t2, t3. (f: (t1 → t2 → t3), x: t2, y: t1) : t3 = λf, 
 ## @requirement returnsArgumentUnchanged: identity returns its argument completely unchanged, for any value.
 ##
 ## @param x: the value to return unchanged
-primitive identity ∀t1. (x: t1) : t1 = λx. x
+primitive identity : ∀t1. (x: t1) → t1 = λx. x

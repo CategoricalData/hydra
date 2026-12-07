@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Inference tests for examples from the Hydra kernel
 module hydra.core.test.inference.kernelExamples
 
@@ -137,7 +138,7 @@ term testGroupForNestedLet =
                                 codomain = Type{
                                   literal = LiteralType{
                                     `string`}}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -290,7 +291,7 @@ term testGroupForNestedLet =
                                 second = Type{
                                   literal = LiteralType{
                                     `string`}}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -335,8 +336,8 @@ term testGroupForNestedLet =
                                                     function = Term{
                                                       cases = CaseStatement{
                                                         typeName = Name{"hydra.core.model.Type"},
-                                                        default = given(Term{
-                                                            pair = (Term{variable = Name{"subst"}}, Term{variable = Name{"t"}})}),
+                                                        default = given Term{
+                                                            pair = (Term{variable = Name{"subst"}}, Term{variable = Name{"t"}})},
                                                         cases = [
                                                           CaseAlternative{
                                                             name = Name{"forall"},
@@ -459,7 +460,7 @@ term testGroupForNestedLet =
                                       variable = Name{"hydra.core.model.Name"}}}},
                                 second = Type{
                                   variable = Name{"hydra.core.model.Type"}}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]}],

@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Extraction and validation for hydra.core.model types
 module hydra.core.extract.model
 
@@ -22,724 +23,681 @@ import hydra.core.strip
 term bigint = λgraph, t. eithers.bind (literal graph t) (λl. eithers.bind (integerLiteral l) (λi. bigintValue i))
 
 ## Extract a bigint value from an IntegerValue
-term bigintValue =
-  λv. case IntegerValue v {
-      bigint i = right(i),
-      _ = left(Error{
-          extraction = ExtractionError{
-            unexpectedShape = UnexpectedShapeError{
-              expected = "bigint",
-              actual = model.integer v}}})}
+term bigintValue = λv. case IntegerValue v {
+    bigint i = right i,
+    _ = left Error{
+        extraction = ExtractionError{
+          unexpectedShape = UnexpectedShapeError{
+            expected = "bigint",
+            actual = model.integer v}}}}
 
 ## Extract a binary data value from a term
 term binary = λgraph, t. eithers.bind (literal graph t) (λl. binaryLiteral l)
 
 ## Extract a binary literal from a Literal value
-term binaryLiteral =
-  λv. case Literal v {
-      binary b = right(b),
-      _ = left(Error{
-          extraction = ExtractionError{
-            unexpectedShape = UnexpectedShapeError{
-              expected = "binary",
-              actual = model.literal v}}})}
+term binaryLiteral = λv. case Literal v {
+    binary b = right b,
+    _ = left Error{
+        extraction = ExtractionError{
+          unexpectedShape = UnexpectedShapeError{
+            expected = "binary",
+            actual = model.literal v}}}}
 
 ## Extract a boolean value from a term
 term boolean = λgraph, t. eithers.bind (literal graph t) (λl. booleanLiteral l)
 
 ## Extract a boolean literal from a Literal value
-term booleanLiteral =
-  λv. case Literal v {
-      boolean b = right(b),
-      _ = left(Error{
-          extraction = ExtractionError{
-            unexpectedShape = UnexpectedShapeError{
-              expected = "boolean",
-              actual = model.literal v}}})}
+term booleanLiteral = λv. case Literal v {
+    boolean b = right b,
+    _ = left Error{
+        extraction = ExtractionError{
+          unexpectedShape = UnexpectedShapeError{
+            expected = "boolean",
+            actual = model.literal v}}}}
 
 ## Extract case statement from a term
-term cases =
-  λname, graph, term0. eithers.bind
-      (stripAndDereferenceTerm graph term0)
-      (λ`term`. case Term `term` {
-          cases cs = ifElse
-              (equal (Name[] (CaseStatement[typeName] cs)) (Name[] name))
-              right(cs)
-              left(Error{
-                extraction = ExtractionError{
-                  unexpectedShape = UnexpectedShapeError{
-                    expected = strings.concat2
-                        "case statement for type "
-                        (Name[] name),
-                    actual = model.term `term`}}}),
-          _ = left(Error{
+term cases = λname, graph, term0. eithers.bind
+    (stripAndDereferenceTerm graph term0)
+    (λ`term`. case Term `term` {
+        cases cs = ifElse
+            (equal (Name/ (CaseStatement/typeName cs)) (Name/ name))
+            (right cs)
+            (left Error{
               extraction = ExtractionError{
                 unexpectedShape = UnexpectedShapeError{
-                  expected = "case statement",
-                  actual = model.term `term`}}})})
+                  expected = strings.concat2
+                      "case statement for type "
+                      (Name/ name),
+                  actual = model.term `term`}}}),
+        _ = left Error{
+            extraction = ExtractionError{
+              unexpectedShape = UnexpectedShapeError{
+                expected = "case statement",
+                actual = model.term `term`}}}})
 
 ## Extract an arbitrary-precision decimal value from a term
 term decimal = λgraph, t. eithers.bind (literal graph t) (λl. decimalLiteral l)
 
 ## Extract a decimal literal from a Literal value
-term decimalLiteral =
-  λv. case Literal v {
-      decimal d = right(d),
-      _ = left(Error{
-          extraction = ExtractionError{
-            unexpectedShape = UnexpectedShapeError{
-              expected = "decimal",
-              actual = model.literal v}}})}
-
-## Decode an Either value using the provided left and right decoders
-term decodeEither =
-  λleftDecoder, rightDecoder, g, `term`. eithers.bind
-      (stripWithDecodingError g `term`)
-      (λstripped. case Term stripped {
-          either e = eithers.either
-              (λlv. eithers.map (λx. left(x)) (leftDecoder g lv))
-              (λrv. eithers.map (λx. right(x)) (rightDecoder g rv))
-              e,
-          _ = left(DecodingError{"expected either value"})})
-
-## Decode a list of elements using the provided element decoder
-term decodeList =
-  λelemDecoder, g, `term`. eithers.bind
-      (stripWithDecodingError g `term`)
-      (λstripped. case Term stripped {
-          list els = eithers.mapList (elemDecoder g) els,
-          _ = left(DecodingError{"expected list"})})
-
-## Decode a Map using the provided key and value decoders
-term decodeMap =
-  λkeyDecoder, valDecoder, g, `term`. eithers.bind
-      (stripWithDecodingError g `term`)
-      (λstripped. case Term stripped {
-          map m = eithers.map
-              maps.fromList
-              (eithers.mapList
-                (λkv. eithers.bind
-                    (keyDecoder g (first kv))
-                    (λk. eithers.map
-                        (λv. (k, v))
-                        (valDecoder g (second kv))))
-                (maps.toList m)),
-          _ = left(DecodingError{"expected map"})})
-
-## Decode an optional value using the provided element decoder
-term decodeMaybe =
-  λelemDecoder, g, `term`. eithers.bind
-      (stripWithDecodingError g `term`)
-      (λstripped. case Term stripped {
-          optional opt = eithers.mapOptional (elemDecoder g) opt,
-          _ = left(DecodingError{"expected optional value"})})
-
-## Decode a Pair using the provided first and second decoders
-term decodePair =
-  λfirstDecoder, secondDecoder, g, `term`. eithers.bind
-      (stripWithDecodingError g `term`)
-      (λstripped. case Term stripped {
-          pair p = eithers.bind
-              (firstDecoder g (first p))
-              (λf. eithers.map
-                  (λs. (f, s))
-                  (secondDecoder g (second p))),
-          _ = left(DecodingError{"expected pair"})})
-
-## Decode a Set using the provided element decoder
-term decodeSet =
-  λelemDecoder, g, `term`. eithers.bind
-      (stripWithDecodingError g `term`)
-      (λstripped. case Term stripped {
-          set s = eithers.map
-              sets.fromList
-              (eithers.mapList (elemDecoder g) (sets.toList s)),
-          _ = left(DecodingError{"expected set"})})
-
-## Decode a unit value
-term decodeUnit =
-  λg, `term`. eithers.bind
-      (stripWithDecodingError g `term`)
-      (λstripped. case Term stripped {unit _ = right(unit), _ = left(DecodingError{"expected a unit value"})})
-
-## Extract an either value from a term, applying functions to the left and right values
-term eitherTerm =
-  λleftFun, rightFun, graph, term0. eithers.bind
-      (stripAndDereferenceTerm graph term0)
-      (λ`term`. case Term `term` {
-          either et = eithers.either
-              (λl. eithers.map (λx. left(x)) (leftFun l))
-              (λr. eithers.map (λx. right(x)) (rightFun r))
-              et,
-          _ = left(Error{
-              extraction = ExtractionError{
-                unexpectedShape = UnexpectedShapeError{
-                  expected = "either value",
-                  actual = model.term `term`}}})})
-
-## Extract the left and right types from an either type
-term eitherType =
-  λtyp.
-    let stripped := deannotateType typ
-    in case Type stripped {
-      either et = right(et),
-      _ = left(Error{
-          extraction = ExtractionError{
-            unexpectedShape = UnexpectedShapeError{
-              expected = "either type",
-              actual = model.type typ}}})}
-
-## Extract a field value from a list of fields
-term field =
-  λfname, mapping, graph, fields.
-    let matchingFields := lists.filter
-        (λf. equal (Name[] (Field[name] f)) (Name[] fname))
-        fields in
-    let noMatchErr := left(Error{
+term decimalLiteral = λv. case Literal v {
+    decimal d = right d,
+    _ = left Error{
         extraction = ExtractionError{
           unexpectedShape = UnexpectedShapeError{
-            expected = strings.concat2 "field " (Name[] fname),
-            actual = "no matching field"}}}) in
-    ifElse
-      (lists.isEmpty matchingFields)
-      noMatchErr
-      (ifElse
-        (equal (lists.length matchingFields) 1:int32)
-        (match
-          (lists.head matchingFields)
-          noMatchErr
-          (λmf. eithers.bind
-              (stripAndDereferenceTerm graph (Field[term] mf))
-              (λstripped. mapping stripped)))
-        left(Error{
-          extraction = ExtractionError{
-            unexpectedShape = UnexpectedShapeError{
-              expected = "single field",
-              actual = strings.concat2
-                  "multiple fields named "
-                  (Name[] fname)}}}))
+            expected = "decimal",
+            actual = model.literal v}}}}
+
+## Decode an Either value using the provided left and right decoders
+term decodeEither = λleftDecoder, rightDecoder, g, `term`. eithers.bind
+    (stripWithDecodingError g `term`)
+    (λstripped. case Term stripped {
+        either e = eithers.either
+            (λlv. eithers.map
+                (λx. left x)
+                (leftDecoder g lv))
+            (λrv. eithers.map
+                (λx. right x)
+                (rightDecoder g rv))
+            e,
+        _ = left DecodingError{"expected either value"}})
+
+## Decode a list of elements using the provided element decoder
+term decodeList = λelemDecoder, g, `term`. eithers.bind
+    (stripWithDecodingError g `term`)
+    (λstripped. case Term stripped {
+        list els = eithers.mapList (elemDecoder g) els,
+        _ = left DecodingError{"expected list"}})
+
+## Decode a Map using the provided key and value decoders
+term decodeMap = λkeyDecoder, valDecoder, g, `term`. eithers.bind
+    (stripWithDecodingError g `term`)
+    (λstripped. case Term stripped {
+        map m = eithers.map
+            maps.fromList
+            (eithers.mapList
+              (λkv. eithers.bind
+                  (keyDecoder g (first kv))
+                  (λk. eithers.map
+                      (λv. (k, v))
+                      (valDecoder g (second kv))))
+              (maps.toList m)),
+        _ = left DecodingError{"expected map"}})
+
+## Decode an optional value using the provided element decoder
+term decodeMaybe = λelemDecoder, g, `term`. eithers.bind
+    (stripWithDecodingError g `term`)
+    (λstripped. case Term stripped {
+        optional opt = eithers.mapOptional (elemDecoder g) opt,
+        _ = left DecodingError{"expected optional value"}})
+
+## Decode a Pair using the provided first and second decoders
+term decodePair = λfirstDecoder, secondDecoder, g, `term`. eithers.bind
+    (stripWithDecodingError g `term`)
+    (λstripped. case Term stripped {
+        pair p = eithers.bind
+            (firstDecoder g (first p))
+            (λf. eithers.map
+                (λs. (f, s))
+                (secondDecoder g (second p))),
+        _ = left DecodingError{"expected pair"}})
+
+## Decode a Set using the provided element decoder
+term decodeSet = λelemDecoder, g, `term`. eithers.bind
+    (stripWithDecodingError g `term`)
+    (λstripped. case Term stripped {
+        set s = eithers.map
+            sets.fromList
+            (eithers.mapList (elemDecoder g) (sets.toList s)),
+        _ = left DecodingError{"expected set"}})
+
+## Decode a unit value
+term decodeUnit = λg, `term`. eithers.bind
+    (stripWithDecodingError g `term`)
+    (λstripped. case Term stripped {unit _ = right unit, _ = left DecodingError{"expected a unit value"}})
+
+## Extract an either value from a term, applying functions to the left and right values
+term eitherTerm = λleftFun, rightFun, graph, term0. eithers.bind
+    (stripAndDereferenceTerm graph term0)
+    (λ`term`. case Term `term` {
+        either et = eithers.either
+            (λl. eithers.map (λx. left x) (leftFun l))
+            (λr. eithers.map (λx. right x) (rightFun r))
+            et,
+        _ = left Error{
+            extraction = ExtractionError{
+              unexpectedShape = UnexpectedShapeError{
+                expected = "either value",
+                actual = model.term `term`}}}})
+
+## Extract the left and right types from an either type
+term eitherType = λtyp.
+  let stripped := deannotateType typ
+  in case Type stripped {
+    either et = right et,
+    _ = left Error{
+        extraction = ExtractionError{
+          unexpectedShape = UnexpectedShapeError{
+            expected = "either type",
+            actual = model.type typ}}}}
+
+## Extract a field value from a list of fields
+term field = λfname, mapping, graph, fields.
+  let matchingFields := lists.filter
+      (λf. equal (Name/ (Field/name f)) (Name/ fname))
+      fields in
+  let noMatchErr := left Error{
+      extraction = ExtractionError{
+        unexpectedShape = UnexpectedShapeError{
+          expected = strings.concat2 "field " (Name/ fname),
+          actual = "no matching field"}}} in
+  ifElse
+    (lists.isEmpty matchingFields)
+    noMatchErr
+    (ifElse
+      (equal (lists.length matchingFields) 1:int32)
+      (match
+        (lists.head matchingFields)
+        noMatchErr
+        (λmf. eithers.bind
+            (stripAndDereferenceTerm graph (Field/term mf))
+            (λstripped. mapping stripped)))
+      (left Error{
+        extraction = ExtractionError{
+          unexpectedShape = UnexpectedShapeError{
+            expected = "single field",
+            actual = strings.concat2
+                "multiple fields named "
+                (Name/ fname)}}}))
 
 ## Extract a 32-bit floating-point value from a term
 term float32 = λgraph, t. eithers.bind (literal graph t) (λl. eithers.bind (floatLiteral l) (λf. float32Value f))
 
 ## Extract a float32 value from a FloatValue
-term float32Value =
-  λv. case FloatValue v {
-      float32 f = right(f),
-      _ = left(Error{
-          extraction = ExtractionError{
-            unexpectedShape = UnexpectedShapeError{
-              expected = "float32",
-              actual = model.float v}}})}
+term float32Value = λv. case FloatValue v {
+    float32 f = right f,
+    _ = left Error{
+        extraction = ExtractionError{
+          unexpectedShape = UnexpectedShapeError{
+            expected = "float32",
+            actual = model.float v}}}}
 
 ## Extract a 64-bit floating-point value from a term
 term float64 = λgraph, t. eithers.bind (literal graph t) (λl. eithers.bind (floatLiteral l) (λf. float64Value f))
 
 ## Extract a float64 value from a FloatValue
-term float64Value =
-  λv. case FloatValue v {
-      float64 f = right(f),
-      _ = left(Error{
-          extraction = ExtractionError{
-            unexpectedShape = UnexpectedShapeError{
-              expected = "float64",
-              actual = model.float v}}})}
+term float64Value = λv. case FloatValue v {
+    float64 f = right f,
+    _ = left Error{
+        extraction = ExtractionError{
+          unexpectedShape = UnexpectedShapeError{
+            expected = "float64",
+            actual = model.float v}}}}
 
 ## Extract a floating-point literal from a Literal value
-term floatLiteral =
-  λlit. case Literal lit {
-      float v = right(v),
-      _ = left(Error{
-          extraction = ExtractionError{
-            unexpectedShape = UnexpectedShapeError{
-              expected = "floating-point value",
-              actual = model.literal lit}}})}
+term floatLiteral = λlit. case Literal lit {
+    float v = right v,
+    _ = left Error{
+        extraction = ExtractionError{
+          unexpectedShape = UnexpectedShapeError{
+            expected = "floating-point value",
+            actual = model.literal lit}}}}
 
 ## Extract a float value from a term
 term floatValue = λgraph, t. eithers.bind (literal graph t) (λl. floatLiteral l)
 
 ## Extract a function type from a type
-term functionType =
-  λtyp.
-    let stripped := deannotateType typ
-    in case Type stripped {
-      function ft = right(ft),
-      _ = left(Error{
-          extraction = ExtractionError{
-            unexpectedShape = UnexpectedShapeError{
-              expected = "function type",
-              actual = model.type typ}}})}
+term functionType = λtyp.
+  let stripped := deannotateType typ
+  in case Type stripped {
+    function ft = right ft,
+    _ = left Error{
+        extraction = ExtractionError{
+          unexpectedShape = UnexpectedShapeError{
+            expected = "function type",
+            actual = model.type typ}}}}
 
 ## Extract a field from a union term
-term injection =
-  λexpected, graph, term0. eithers.bind
-      (stripAndDereferenceTerm graph term0)
-      (λ`term`. case Term `term` {
-          inject injection = ifElse
-              (equal
-                (Name[] (Injection[typeName] injection))
-                (Name[] expected))
-              right(Injection[field] injection)
-              left(Error{
-                extraction = ExtractionError{
-                  unexpectedShape = UnexpectedShapeError{
-                    expected = strings.concat2
-                        "injection of type "
-                        (Name[] expected),
-                    actual = Name[] (Injection[typeName] injection)}}}),
-          _ = left(Error{
+term injection = λexpected, graph, term0. eithers.bind
+    (stripAndDereferenceTerm graph term0)
+    (λ`term`. case Term `term` {
+        inject injection = ifElse
+            (equal
+              (Name/ (Injection/typeName injection))
+              (Name/ expected))
+            (right (Injection/field injection))
+            (left Error{
               extraction = ExtractionError{
                 unexpectedShape = UnexpectedShapeError{
-                  expected = "injection",
-                  actual = model.term `term`}}})})
+                  expected = strings.concat2
+                      "injection of type "
+                      (Name/ expected),
+                  actual = Name/ (Injection/typeName injection)}}}),
+        _ = left Error{
+            extraction = ExtractionError{
+              unexpectedShape = UnexpectedShapeError{
+                expected = "injection",
+                actual = model.term `term`}}}})
 
 ## Extract a 16-bit signed integer value from a term
 term int16 = λgraph, t. eithers.bind (literal graph t) (λl. eithers.bind (integerLiteral l) (λi. int16Value i))
 
 ## Extract an int16 value from an IntegerValue
-term int16Value =
-  λv. case IntegerValue v {
-      int16 i = right(i),
-      _ = left(Error{
-          extraction = ExtractionError{
-            unexpectedShape = UnexpectedShapeError{
-              expected = "int16",
-              actual = model.integer v}}})}
+term int16Value = λv. case IntegerValue v {
+    int16 i = right i,
+    _ = left Error{
+        extraction = ExtractionError{
+          unexpectedShape = UnexpectedShapeError{
+            expected = "int16",
+            actual = model.integer v}}}}
 
 ## Extract a 32-bit signed integer value from a term
 term int32 = λgraph, t. eithers.bind (literal graph t) (λl. eithers.bind (integerLiteral l) (λi. int32Value i))
 
 ## Extract an int32 value from an IntegerValue
-term int32Value =
-  λv. case IntegerValue v {
-      int32 i = right(i),
-      _ = left(Error{
-          extraction = ExtractionError{
-            unexpectedShape = UnexpectedShapeError{
-              expected = "int32",
-              actual = model.integer v}}})}
+term int32Value = λv. case IntegerValue v {
+    int32 i = right i,
+    _ = left Error{
+        extraction = ExtractionError{
+          unexpectedShape = UnexpectedShapeError{
+            expected = "int32",
+            actual = model.integer v}}}}
 
 ## Extract a 64-bit signed integer value from a term
 term int64 = λgraph, t. eithers.bind (literal graph t) (λl. eithers.bind (integerLiteral l) (λi. int64Value i))
 
 ## Extract an int64 value from an IntegerValue
-term int64Value =
-  λv. case IntegerValue v {
-      int64 i = right(i),
-      _ = left(Error{
-          extraction = ExtractionError{
-            unexpectedShape = UnexpectedShapeError{
-              expected = "int64",
-              actual = model.integer v}}})}
+term int64Value = λv. case IntegerValue v {
+    int64 i = right i,
+    _ = left Error{
+        extraction = ExtractionError{
+          unexpectedShape = UnexpectedShapeError{
+            expected = "int64",
+            actual = model.integer v}}}}
 
 ## Extract an 8-bit signed integer value from a term
 term int8 = λgraph, t. eithers.bind (literal graph t) (λl. eithers.bind (integerLiteral l) (λi. int8Value i))
 
 ## Extract an int8 value from an IntegerValue
-term int8Value =
-  λv. case IntegerValue v {
-      int8 i = right(i),
-      _ = left(Error{
-          extraction = ExtractionError{
-            unexpectedShape = UnexpectedShapeError{
-              expected = "int8",
-              actual = model.integer v}}})}
+term int8Value = λv. case IntegerValue v {
+    int8 i = right i,
+    _ = left Error{
+        extraction = ExtractionError{
+          unexpectedShape = UnexpectedShapeError{
+            expected = "int8",
+            actual = model.integer v}}}}
 
 ## Extract an integer literal from a Literal value
-term integerLiteral =
-  λlit. case Literal lit {
-      integer v = right(v),
-      _ = left(Error{
-          extraction = ExtractionError{
-            unexpectedShape = UnexpectedShapeError{
-              expected = "integer value",
-              actual = model.literal lit}}})}
+term integerLiteral = λlit. case Literal lit {
+    integer v = right v,
+    _ = left Error{
+        extraction = ExtractionError{
+          unexpectedShape = UnexpectedShapeError{
+            expected = "integer value",
+            actual = model.literal lit}}}}
 
 ## Extract an integer value from a term
 term integerValue = λgraph, t. eithers.bind (literal graph t) (λl. integerLiteral l)
 
 ## Extract a lambda from a term
-term lambda =
-  λgraph, term0. eithers.bind
-      (stripAndDereferenceTerm graph term0)
-      (λ`term`. case Term `term` {
-          lambda l = right(l),
-          _ = left(Error{
-              extraction = ExtractionError{
-                unexpectedShape = UnexpectedShapeError{
-                  expected = "lambda",
-                  actual = model.term `term`}}})})
+term lambda = λgraph, term0. eithers.bind
+    (stripAndDereferenceTerm graph term0)
+    (λ`term`. case Term `term` {
+        lambda l = right l,
+        _ = left Error{
+            extraction = ExtractionError{
+              unexpectedShape = UnexpectedShapeError{
+                expected = "lambda",
+                actual = model.term `term`}}}})
 
 ## Extract the body of a lambda term
-term lambdaBody = λgraph, `term`. eithers.map Lambda[body] (lambda graph `term`)
+term lambdaBody = λgraph, `term`. eithers.map Lambda/body (lambda graph `term`)
 
 ## Extract a let expression from a term
-term let =
-  λgraph, term0. eithers.bind
-      (stripAndDereferenceTerm graph term0)
-      (λ`term`. case Term `term` {
-          let lt = right(lt),
-          _ = left(Error{
-              extraction = ExtractionError{
-                unexpectedShape = UnexpectedShapeError{
-                  expected = "let term",
-                  actual = model.term `term`}}})})
+term let = λgraph, term0. eithers.bind
+    (stripAndDereferenceTerm graph term0)
+    (λ`term`. case Term `term` {
+        let lt = right lt,
+        _ = left Error{
+            extraction = ExtractionError{
+              unexpectedShape = UnexpectedShapeError{
+                expected = "let term",
+                actual = model.term `term`}}}})
 
 ## Extract a binding with the given name from a let term
-term letBinding =
-  λn, graph, `term`.
-    let name := wrap(Name){n}
-    in eithers.bind
-      (`let` graph `term`)
-      (λletExpr.
-        let matchingBindings := lists.filter
-            (λb. equal (Name[] (Binding[name] b)) (Name[] name))
-            (Let[bindings] letExpr) in
-        let noBindingErr := left(Error{
+term letBinding = λn, graph, `term`.
+  let name := wrap(Name){n}
+  in eithers.bind
+    (`let` graph `term`)
+    (λletExpr.
+      let matchingBindings := lists.filter
+          (λb. equal (Name/ (Binding/name b)) (Name/ name))
+          (Let/bindings letExpr) in
+      let noBindingErr := left Error{
+          extraction = ExtractionError{
+            noSuchBinding = NoSuchBindingError{
+              name = name}}} in
+      ifElse
+        (lists.isEmpty matchingBindings)
+        noBindingErr
+        (ifElse
+          (equal (lists.length matchingBindings) 1:int32)
+          (match
+            (lists.head matchingBindings)
+            noBindingErr
+            (λb. right (Binding/term b)))
+          (left Error{
             extraction = ExtractionError{
-              noSuchBinding = NoSuchBindingError{
-                name = name}}}) in
-        ifElse
-          (lists.isEmpty matchingBindings)
-          noBindingErr
-          (ifElse
-            (equal (lists.length matchingBindings) 1:int32)
-            (match (lists.head matchingBindings) noBindingErr (λb. right(Binding[term] b)))
-            left(Error{
-              extraction = ExtractionError{
-                multipleBindings = MultipleBindingsError{
-                  name = name}}})))
+              multipleBindings = MultipleBindingsError{
+                name = name}}})))
 
 ## Extract a list of terms from a term
-term list =
-  λgraph, `term`. eithers.bind
-      (stripAndDereferenceTerm graph `term`)
-      (λstripped. case Term stripped {
-          list l = right(l),
-          _ = left(Error{
-              extraction = ExtractionError{
-                unexpectedShape = UnexpectedShapeError{
-                  expected = "list",
-                  actual = model.term stripped}}})})
+term list = λgraph, `term`. eithers.bind
+    (stripAndDereferenceTerm graph `term`)
+    (λstripped. case Term stripped {
+        list l = right l,
+        _ = left Error{
+            extraction = ExtractionError{
+              unexpectedShape = UnexpectedShapeError{
+                expected = "list",
+                actual = model.term stripped}}}})
 
 ## Extract a list of values from a term, mapping a function over each element
 term listOf = λf, graph, `term`. eithers.bind (`list` graph `term`) (λels. eithers.mapList f els)
 
 ## Extract the element type from a list type
-term listType =
-  λtyp.
-    let stripped := deannotateType typ
-    in case Type stripped {
-      list t = right(t),
-      _ = left(Error{
-          extraction = ExtractionError{
-            unexpectedShape = UnexpectedShapeError{
-              expected = "list type",
-              actual = model.type typ}}})}
-
-## Extract a literal value from a term
-term literal =
-  λgraph, term0. eithers.bind
-      (stripAndDereferenceTerm graph term0)
-      (λ`term`. case Term `term` {
-          literal lit = right(lit),
-          _ = left(Error{
-              extraction = ExtractionError{
-                unexpectedShape = UnexpectedShapeError{
-                  expected = "literal",
-                  actual = model.term `term`}}})})
-
-## Extract a map of key-value pairs from a term, mapping functions over each key and value
-term map =
-  λfk, fv, graph, term0.
-    let pair := λkvPair.
-        let kterm := first kvPair in
-        let vterm := second kvPair in
-        eithers.bind
-          (fk kterm)
-          (λkval. eithers.bind (fv vterm) (λvval. right((kval, vval))))
-    in eithers.bind
-      (stripAndDereferenceTerm graph term0)
-      (λ`term`. case Term `term` {
-          map m = eithers.map maps.fromList (eithers.mapList pair (maps.toList m)),
-          _ = left(Error{
-              extraction = ExtractionError{
-                unexpectedShape = UnexpectedShapeError{
-                  expected = "map",
-                  actual = model.term `term`}}})})
-
-## Extract the key and value types from a map type
-term mapType =
-  λtyp.
-    let stripped := deannotateType typ
-    in case Type stripped {
-      map mt = right(mt),
-      _ = left(Error{
-          extraction = ExtractionError{
-            unexpectedShape = UnexpectedShapeError{
-              expected = "map type",
-              actual = model.type typ}}})}
-
-## Ensure a function has the expected number of arguments
-term nArgs =
-  λname, n, args. ifElse
-      (equal (lists.length args) n)
-      right(unit)
-      left(Error{
+term listType = λtyp.
+  let stripped := deannotateType typ
+  in case Type stripped {
+    list t = right t,
+    _ = left Error{
         extraction = ExtractionError{
           unexpectedShape = UnexpectedShapeError{
-            expected = strings.concat
-                [printInt32 n, " arguments to primitive ", printString (Name[] name)],
-            actual = printInt32 (lists.length args)}}})
+            expected = "list type",
+            actual = model.type typ}}}}
 
-## Extract an optional value from a term, applying a function to the value if present
-term optionalTerm =
-  λf, graph, term0. eithers.bind
-      (stripAndDereferenceTerm graph term0)
-      (λ`term`. case Term `term` {
-          optional mt = match mt right(none) (λt. eithers.map `given` (f t)),
-          _ = left(Error{
-              extraction = ExtractionError{
-                unexpectedShape = UnexpectedShapeError{
-                  expected = "optional value",
-                  actual = model.term `term`}}})})
-
-## Extract the base type from an optional type
-term optionalType =
-  λtyp.
-    let stripped := deannotateType typ
-    in case Type stripped {
-      optional t = right(t),
-      _ = left(Error{
-          extraction = ExtractionError{
-            unexpectedShape = UnexpectedShapeError{
-              expected = "optional type",
-              actual = model.type typ}}})}
-
-## Extract a pair of values from a term, applying functions to each component
-term pair =
-  λkf, vf, graph, term0. eithers.bind
-      (stripAndDereferenceTerm graph term0)
-      (λ`term`. case Term `term` {
-          pair p = eithers.bind
-              (kf (first p))
-              (λkVal. eithers.bind (vf (second p)) (λvVal. right((kVal, vVal)))),
-          _ = left(Error{
-              extraction = ExtractionError{
-                unexpectedShape = UnexpectedShapeError{
-                  expected = "pair",
-                  actual = model.term `term`}}})})
-
-## Extract a record's fields from a term
-term record =
-  λexpected, graph, term0. eithers.bind
-      (termRecord graph term0)
-      (λ`record`. ifElse
-          (equal (Record[typeName] `record`) expected)
-          right(Record[fields] `record`)
-          left(Error{
+## Extract a literal value from a term
+term literal = λgraph, term0. eithers.bind
+    (stripAndDereferenceTerm graph term0)
+    (λ`term`. case Term `term` {
+        literal lit = right lit,
+        _ = left Error{
             extraction = ExtractionError{
               unexpectedShape = UnexpectedShapeError{
-                expected = strings.concat2
-                    "record of type "
-                    (Name[] expected),
-                actual = Name[] (Record[typeName] `record`)}}}))
+                expected = "literal",
+                actual = model.term `term`}}}})
 
-## Extract the field types from a record type
-term recordType =
-  λename, typ.
-    let stripped := deannotateType typ
-    in case Type stripped {
-      record fields = right(fields),
-      _ = left(Error{
+## Extract a map of key-value pairs from a term, mapping functions over each key and value
+term map = λfk, fv, graph, term0.
+  let pair := λkvPair.
+      let kterm := first kvPair in
+      let vterm := second kvPair in
+      eithers.bind
+        (fk kterm)
+        (λkval. eithers.bind (fv vterm) (λvval. right (kval, vval)))
+  in eithers.bind
+    (stripAndDereferenceTerm graph term0)
+    (λ`term`. case Term `term` {
+        map m = eithers.map maps.fromList (eithers.mapList pair (maps.toList m)),
+        _ = left Error{
+            extraction = ExtractionError{
+              unexpectedShape = UnexpectedShapeError{
+                expected = "map",
+                actual = model.term `term`}}}})
+
+## Extract the key and value types from a map type
+term mapType = λtyp.
+  let stripped := deannotateType typ
+  in case Type stripped {
+    map mt = right mt,
+    _ = left Error{
+        extraction = ExtractionError{
+          unexpectedShape = UnexpectedShapeError{
+            expected = "map type",
+            actual = model.type typ}}}}
+
+## Ensure a function has the expected number of arguments
+term nArgs = λname, n, args. ifElse
+    (equal (lists.length args) n)
+    (right unit)
+    (left Error{
+      extraction = ExtractionError{
+        unexpectedShape = UnexpectedShapeError{
+          expected = strings.concat
+              [printInt32 n, " arguments to primitive ", printString (Name/ name)],
+          actual = printInt32 (lists.length args)}}})
+
+## Extract an optional value from a term, applying a function to the value if present
+term optionalTerm = λf, graph, term0. eithers.bind
+    (stripAndDereferenceTerm graph term0)
+    (λ`term`. case Term `term` {
+        optional mt = match mt (right none) (λt. eithers.map `given` (f t)),
+        _ = left Error{
+            extraction = ExtractionError{
+              unexpectedShape = UnexpectedShapeError{
+                expected = "optional value",
+                actual = model.term `term`}}}})
+
+## Extract the base type from an optional type
+term optionalType = λtyp.
+  let stripped := deannotateType typ
+  in case Type stripped {
+    optional t = right t,
+    _ = left Error{
+        extraction = ExtractionError{
+          unexpectedShape = UnexpectedShapeError{
+            expected = "optional type",
+            actual = model.type typ}}}}
+
+## Extract a pair of values from a term, applying functions to each component
+term pair = λkf, vf, graph, term0. eithers.bind
+    (stripAndDereferenceTerm graph term0)
+    (λ`term`. case Term `term` {
+        pair p = eithers.bind
+            (kf (first p))
+            (λkVal. eithers.bind
+                (vf (second p))
+                (λvVal. right (kVal, vVal))),
+        _ = left Error{
+            extraction = ExtractionError{
+              unexpectedShape = UnexpectedShapeError{
+                expected = "pair",
+                actual = model.term `term`}}}})
+
+## Extract a record's fields from a term
+term record = λexpected, graph, term0. eithers.bind
+    (termRecord graph term0)
+    (λ`record`. ifElse
+        (equal (Record/typeName `record`) expected)
+        (right (Record/fields `record`))
+        (left Error{
           extraction = ExtractionError{
             unexpectedShape = UnexpectedShapeError{
-              expected = "record type",
-              actual = model.type typ}}})}
+              expected = strings.concat2
+                  "record of type "
+                  (Name/ expected),
+              actual = Name/ (Record/typeName `record`)}}}))
+
+## Extract the field types from a record type
+term recordType = λename, typ.
+  let stripped := deannotateType typ
+  in case Type stripped {
+    record fields = right fields,
+    _ = left Error{
+        extraction = ExtractionError{
+          unexpectedShape = UnexpectedShapeError{
+            expected = "record type",
+            actual = model.type typ}}}}
 
 ## Require a field from a record's field map and decode it
-term requireField =
-  λfieldName, decoder, fieldMap, g. match
-      (maps.lookup wrap(Name){fieldName} fieldMap)
-      left(DecodingError{strings.concat ["missing field ", fieldName, " in record"]})
-      (λfieldTerm. decoder g fieldTerm)
+term requireField = λfieldName, decoder, fieldMap, g. match
+    (maps.lookup wrap(Name){fieldName} fieldMap)
+    (left DecodingError{strings.concat
+      ["missing field ", fieldName, " in record"]})
+    (λfieldTerm. decoder g fieldTerm)
 
 ## Extract a set of terms from a term
-term set =
-  λgraph, `term`. eithers.bind
-      (stripAndDereferenceTerm graph `term`)
-      (λstripped. case Term stripped {
-          set s = right(s),
-          _ = left(Error{
-              extraction = ExtractionError{
-                unexpectedShape = UnexpectedShapeError{
-                  expected = "set",
-                  actual = model.term stripped}}})})
+term set = λgraph, `term`. eithers.bind
+    (stripAndDereferenceTerm graph `term`)
+    (λstripped. case Term stripped {
+        set s = right s,
+        _ = left Error{
+            extraction = ExtractionError{
+              unexpectedShape = UnexpectedShapeError{
+                expected = "set",
+                actual = model.term stripped}}}})
 
 ## Extract a set of values from a term, mapping a function over each element
 term setOf = λf, graph, `term`. eithers.bind (`set` graph `term`) (λels. eithers.mapSet f els)
 
 ## Extract the element type from a set type
-term setType =
-  λtyp.
-    let stripped := deannotateType typ
-    in case Type stripped {
-      set t = right(t),
-      _ = left(Error{
-          extraction = ExtractionError{
-            unexpectedShape = UnexpectedShapeError{
-              expected = "set type",
-              actual = model.type typ}}})}
+term setType = λtyp.
+  let stripped := deannotateType typ
+  in case Type stripped {
+    set t = right t,
+    _ = left Error{
+        extraction = ExtractionError{
+          unexpectedShape = UnexpectedShapeError{
+            expected = "set type",
+            actual = model.type typ}}}}
 
 ## Extract a string value from a term
 term string = λgraph, t. eithers.bind (literal graph t) (λl. stringLiteral l)
 
 ## Extract a string literal from a Literal value
-term stringLiteral =
-  λv. case Literal v {
-      string s = right(s),
-      _ = left(Error{
-          extraction = ExtractionError{
-            unexpectedShape = UnexpectedShapeError{
-              expected = "string",
-              actual = model.literal v}}})}
+term stringLiteral = λv. case Literal v {
+    string s = right s,
+    _ = left Error{
+        extraction = ExtractionError{
+          unexpectedShape = UnexpectedShapeError{
+            expected = "string",
+            actual = model.literal v}}}}
 
 ## Strip annotations and dereference variables, returning Either DecodingError Term
-term stripWithDecodingError =
-  λg, `term`. eithers.bimap (λ`_e`. DecodingError{error `_e`}) (λx. x) (stripAndDereferenceTermEither g `term`)
+term stripWithDecodingError = λg, `term`. eithers.bimap
+    (λ`_e`. DecodingError{error `_e`})
+    (λx. x)
+    (stripAndDereferenceTermEither g `term`)
 
 ## Extract a record from a term
-term termRecord =
-  λgraph, term0. eithers.bind
-      (stripAndDereferenceTerm graph term0)
-      (λ`term`. case Term `term` {
-          record `record` = right(`record`),
-          _ = left(Error{
-              extraction = ExtractionError{
-                unexpectedShape = UnexpectedShapeError{
-                  expected = "record",
-                  actual = model.term `term`}}})})
+term termRecord = λgraph, term0. eithers.bind
+    (stripAndDereferenceTerm graph term0)
+    (λ`term`. case Term `term` {
+        record `record` = right `record`,
+        _ = left Error{
+            extraction = ExtractionError{
+              unexpectedShape = UnexpectedShapeError{
+                expected = "record",
+                actual = model.term `term`}}}})
 
 ## Convert a Record's fields to a Map from Name to Term
-term toFieldMap =
-  λ`record`. maps.fromList (lists.map (λf. (Field[name] f, Field[term] f)) (Record[fields] `record`))
+term toFieldMap = λ`record`. maps.fromList (lists.map (λf. (Field/name f, Field/term f)) (Record/fields `record`))
 
 ## Extract a 16-bit unsigned integer value from a term
 term uint16 = λgraph, t. eithers.bind (literal graph t) (λl. eithers.bind (integerLiteral l) (λi. uint16Value i))
 
 ## Extract a uint16 value from an IntegerValue
-term uint16Value =
-  λv. case IntegerValue v {
-      uint16 i = right(i),
-      _ = left(Error{
-          extraction = ExtractionError{
-            unexpectedShape = UnexpectedShapeError{
-              expected = "uint16",
-              actual = model.integer v}}})}
+term uint16Value = λv. case IntegerValue v {
+    uint16 i = right i,
+    _ = left Error{
+        extraction = ExtractionError{
+          unexpectedShape = UnexpectedShapeError{
+            expected = "uint16",
+            actual = model.integer v}}}}
 
 ## Extract a 32-bit unsigned integer value from a term
 term uint32 = λgraph, t. eithers.bind (literal graph t) (λl. eithers.bind (integerLiteral l) (λi. uint32Value i))
 
 ## Extract a uint32 value from an IntegerValue
-term uint32Value =
-  λv. case IntegerValue v {
-      uint32 i = right(i),
-      _ = left(Error{
-          extraction = ExtractionError{
-            unexpectedShape = UnexpectedShapeError{
-              expected = "uint32",
-              actual = model.integer v}}})}
+term uint32Value = λv. case IntegerValue v {
+    uint32 i = right i,
+    _ = left Error{
+        extraction = ExtractionError{
+          unexpectedShape = UnexpectedShapeError{
+            expected = "uint32",
+            actual = model.integer v}}}}
 
 ## Extract a 64-bit unsigned integer value from a term
 term uint64 = λgraph, t. eithers.bind (literal graph t) (λl. eithers.bind (integerLiteral l) (λi. uint64Value i))
 
 ## Extract a uint64 value from an IntegerValue
-term uint64Value =
-  λv. case IntegerValue v {
-      uint64 i = right(i),
-      _ = left(Error{
-          extraction = ExtractionError{
-            unexpectedShape = UnexpectedShapeError{
-              expected = "uint64",
-              actual = model.integer v}}})}
+term uint64Value = λv. case IntegerValue v {
+    uint64 i = right i,
+    _ = left Error{
+        extraction = ExtractionError{
+          unexpectedShape = UnexpectedShapeError{
+            expected = "uint64",
+            actual = model.integer v}}}}
 
 ## Extract an 8-bit unsigned integer value from a term
 term uint8 = λgraph, t. eithers.bind (literal graph t) (λl. eithers.bind (integerLiteral l) (λi. uint8Value i))
 
 ## Extract a uint8 value from an IntegerValue
-term uint8Value =
-  λv. case IntegerValue v {
-      uint8 i = right(i),
-      _ = left(Error{
-          extraction = ExtractionError{
-            unexpectedShape = UnexpectedShapeError{
-              expected = "uint8",
-              actual = model.integer v}}})}
+term uint8Value = λv. case IntegerValue v {
+    uint8 i = right i,
+    _ = left Error{
+        extraction = ExtractionError{
+          unexpectedShape = UnexpectedShapeError{
+            expected = "uint8",
+            actual = model.integer v}}}}
 
 ## Extract the field types from a union type
-term unionType =
-  λename, typ.
-    let stripped := deannotateType typ
-    in case Type stripped {
-      union fields = right(fields),
-      _ = left(Error{
-          extraction = ExtractionError{
-            unexpectedShape = UnexpectedShapeError{
-              expected = "union type",
-              actual = model.type typ}}})}
+term unionType = λename, typ.
+  let stripped := deannotateType typ
+  in case Type stripped {
+    union fields = right fields,
+    _ = left Error{
+        extraction = ExtractionError{
+          unexpectedShape = UnexpectedShapeError{
+            expected = "union type",
+            actual = model.type typ}}}}
 
 ## Extract a unit value from a term
-term unit =
-  λ`term`. case Term `term` {
-      unit _ = right(unit),
-      _ = left(Error{
-          extraction = ExtractionError{
-            unexpectedShape = UnexpectedShapeError{
-              expected = "unit",
-              actual = model.term `term`}}})}
+term unit = λ`term`. case Term `term` {
+    unit _ = right unit,
+    _ = left Error{
+        extraction = ExtractionError{
+          unexpectedShape = UnexpectedShapeError{
+            expected = "unit",
+            actual = model.term `term`}}}}
 
 ## Extract a unit variant (a variant with an empty record value) from a union term
-term unitVariant =
-  λtname, graph, `term`. eithers.bind
-      (injection tname graph `term`)
-      (λfield. eithers.bind (`unit` (Field[term] field)) (λignored. right(Field[name] field)))
+term unitVariant = λtname, graph, `term`. eithers.bind
+    (injection tname graph `term`)
+    (λfield. eithers.bind
+        (`unit` (Field/term field))
+        (λignored. right (Field/name field)))
 
 ## Extract the wrapped value from a wrapped term
-term wrap =
-  λexpected, graph, term0. eithers.bind
-      (stripAndDereferenceTerm graph term0)
-      (λ`term`. case Term `term` {
-          wrap wrappedTerm = ifElse
-              (equal
-                (Name[] (WrappedTerm[typeName] wrappedTerm))
-                (Name[] expected))
-              right(WrappedTerm[body] wrappedTerm)
-              left(Error{
-                extraction = ExtractionError{
-                  unexpectedShape = UnexpectedShapeError{
-                    expected = strings.concat2
-                        "wrapper of type "
-                        (Name[] expected),
-                    actual = Name[]
-                        (WrappedTerm[typeName] wrappedTerm)}}}),
-          _ = left(Error{
+term wrap = λexpected, graph, term0. eithers.bind
+    (stripAndDereferenceTerm graph term0)
+    (λ`term`. case Term `term` {
+        wrap wrappedTerm = ifElse
+            (equal
+              (Name/ (WrappedTerm/typeName wrappedTerm))
+              (Name/ expected))
+            (right (WrappedTerm/body wrappedTerm))
+            (left Error{
               extraction = ExtractionError{
                 unexpectedShape = UnexpectedShapeError{
                   expected = strings.concat2
-                      (strings.concat2
-                        "wrap("
-                        (Name[] expected))
-                      ")",
-                  actual = model.term `term`}}})})
+                      "wrapper of type "
+                      (Name/ expected),
+                  actual = Name/ (WrappedTerm/typeName wrappedTerm)}}}),
+        _ = left Error{
+            extraction = ExtractionError{
+              unexpectedShape = UnexpectedShapeError{
+                expected = strings.concat2
+                    (strings.concat2 "wrap(" (Name/ expected))
+                    ")",
+                actual = model.term `term`}}}})
 
 ## Extract the wrapped type from a wrapper type
-term wrappedType =
-  λename, typ.
-    let stripped := deannotateType typ
-    in case Type stripped {
-      wrap innerType = right(innerType),
-      _ = left(Error{
-          extraction = ExtractionError{
-            unexpectedShape = UnexpectedShapeError{
-              expected = "wrapped type",
-              actual = model.type typ}}})}
+term wrappedType = λename, typ.
+  let stripped := deannotateType typ
+  in case Type stripped {
+    wrap innerType = right innerType,
+    _ = left Error{
+        extraction = ExtractionError{
+          unexpectedShape = UnexpectedShapeError{
+            expected = "wrapped type",
+            actual = model.type typ}}}}

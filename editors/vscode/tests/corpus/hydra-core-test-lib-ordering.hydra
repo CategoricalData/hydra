@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Test cases for hydra.core.lib.ordering primitives
 module hydra.core.test.lib.ordering
 
@@ -840,12 +841,12 @@ term allTests =
                                     function = Term{
                                       variable = Name{"hydra.core.lib.ordering.compare"}},
                                     argument = Term{
-                                      set = {
+                                      set = set{
                                         Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                         Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                         Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}}}}},
                                 argument = Term{
-                                  set = {
+                                  set = set{
                                     Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}}}}}),
@@ -878,12 +879,12 @@ term allTests =
                                     function = Term{
                                       variable = Name{"hydra.core.lib.ordering.compare"}},
                                     argument = Term{
-                                      set = {
+                                      set = set{
                                         Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                         Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                         Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}}}}},
                                 argument = Term{
-                                  set = {
+                                  set = set{
                                     Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}}}}}),
@@ -916,11 +917,11 @@ term allTests =
                                     function = Term{
                                       variable = Name{"hydra.core.lib.ordering.compare"}},
                                     argument = Term{
-                                      set = {
+                                      set = set{
                                         Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                         Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}}}},
                                 argument = Term{
-                                  set = {
+                                  set = set{
                                     Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}}}}}),
                     expected = λ_. `term`
@@ -952,11 +953,11 @@ term allTests =
                                     function = Term{
                                       variable = Name{"hydra.core.lib.ordering.compare"}},
                                     argument = Term{
-                                      set = {
+                                      set = set{
                                         Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                         Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}}}}},
                                 argument = Term{
-                                  set = {
+                                  set = set{
                                     Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}}}}),
                     expected = λ_. `term`
@@ -993,11 +994,11 @@ term allTests =
                                     function = Term{
                                       variable = Name{"hydra.core.lib.ordering.compare"}},
                                     argument = Term{
-                                      map = {
+                                      map = map{
                                         Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}},
                                         Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 20:int32}}}}}}},
                                 argument = Term{
-                                  map = {
+                                  map = map{
                                     Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 20:int32}}}}}}}),
                     expected = λ_. `term`
@@ -1029,11 +1030,11 @@ term allTests =
                                     function = Term{
                                       variable = Name{"hydra.core.lib.ordering.compare"}},
                                     argument = Term{
-                                      map = {
+                                      map = map{
                                         Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}},
                                         Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 20:int32}}}}}}},
                                 argument = Term{
-                                  map = {
+                                  map = map{
                                     Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 20:int32}}}}}}}),
                     expected = λ_. `term`
@@ -1065,10 +1066,10 @@ term allTests =
                                     function = Term{
                                       variable = Name{"hydra.core.lib.ordering.compare"}},
                                     argument = Term{
-                                      map = {
+                                      map = map{
                                         Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}}}}}},
                                 argument = Term{
-                                  map = {
+                                  map = map{
                                     Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}}}}}}),
                     expected = λ_. `term`
                           Term{
@@ -1099,10 +1100,10 @@ term allTests =
                                     function = Term{
                                       variable = Name{"hydra.core.lib.ordering.compare"}},
                                     argument = Term{
-                                      map = {
+                                      map = map{
                                         Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}}}}}},
                                 argument = Term{
-                                  map = {
+                                  map = map{
                                     Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}} = Term{literal = Literal{integer = IntegerValue{int32 = 20:int32}}}}}}}),
                     expected = λ_. `term`
                           Term{
@@ -3578,7 +3579,7 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.sets.toList"}},
                                 argument = Term{
-                                  set = {
+                                  set = set{
                                     Term{
                                       inject = Injection{
                                         typeName = Name{"Number"},
@@ -3625,7 +3626,7 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.maps.keys"}},
                                 argument = Term{
-                                  map = {
+                                  map = map{
                                     Term{
                                       inject = Injection{
                                         typeName = Name{"Number"},
@@ -3686,7 +3687,8 @@ term allTests =
                                             annotation = Term{
                                               map = mapKeys
                                                   (λn. Term{variable = n})
-                                                  {Name{"note"} = Term{literal = Literal{string = "hello"}}}}}}]}}},
+                                                  map{
+                                                    Name{"note"} = Term{literal = Literal{string = "hello"}}}}}}]}}},
                                 argument = Term{
                                   list = [Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}]}}}),
                     expected = λ_. `term`
@@ -3721,7 +3723,8 @@ term allTests =
                                             annotation = Term{
                                               map = mapKeys
                                                   (λn. Term{variable = n})
-                                                  {Name{"note"} = Term{literal = Literal{string = "hello"}}}}}}]}}},
+                                                  map{
+                                                    Name{"note"} = Term{literal = Literal{string = "hello"}}}}}}]}}},
                                 argument = Term{
                                   list = [Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}]}}}),
                     expected = λ_. `term`
@@ -3765,7 +3768,7 @@ term allTests =
                                             integer = IntegerValue{
                                               int32 = 2:int32}}}}},
                                     argument = Term{
-                                      map = {
+                                      map = map{
                                         Term{
                                           list = [
                                             Term{
@@ -3774,7 +3777,8 @@ term allTests =
                                                 annotation = Term{
                                                   map = mapKeys
                                                       (λn. Term{variable = n})
-                                                      {Name{"note"} = Term{literal = Literal{string = "hello"}}}}}}]} = Term{literal = Literal{integer = IntegerValue{int32 = 0:int32}}}}}}}}}),
+                                                      map{
+                                                        Name{"note"} = Term{literal = Literal{string = "hello"}}}}}}]} = Term{literal = Literal{integer = IntegerValue{int32 = 0:int32}}}}}}}}}),
                     expected = λ_. `term`
                           Term{
                             literal = Literal{
@@ -3799,7 +3803,7 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.maps.keys"}},
                                 argument = Term{
-                                  map = {
+                                  map = map{
                                     Term{
                                       list = [
                                         Term{
@@ -3808,7 +3812,8 @@ term allTests =
                                             annotation = Term{
                                               map = mapKeys
                                                   (λn. Term{variable = n})
-                                                  {Name{"note"} = Term{literal = Literal{string = "hello"}}}}}}]} = Term{literal = Literal{integer = IntegerValue{int32 = 0:int32}}}}}}}),
+                                                  map{
+                                                    Name{"note"} = Term{literal = Literal{string = "hello"}}}}}}]} = Term{literal = Literal{integer = IntegerValue{int32 = 0:int32}}}}}}}),
                     expected = λ_. `term`
                           Term{
                             list = [Term{list = [Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}]}]}}},
@@ -3831,7 +3836,7 @@ term allTests =
                                 function = Term{
                                   variable = Name{"hydra.core.lib.sets.toList"}},
                                 argument = Term{
-                                  set = {
+                                  set = set{
                                     Term{
                                       list = [
                                         Term{
@@ -3840,7 +3845,8 @@ term allTests =
                                             annotation = Term{
                                               map = mapKeys
                                                   (λn. Term{variable = n})
-                                                  {Name{"note"} = Term{literal = Literal{string = "hello"}}}}}}]}}}}}),
+                                                  map{
+                                                    Name{"note"} = Term{literal = Literal{string = "hello"}}}}}}]}}}}}),
                     expected = λ_. `term`
                           Term{
                             list = [Term{list = [Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}]}]}}},

@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Test cases for JSON parsing
 module hydra.core.test.json.parser
 
@@ -28,13 +29,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -50,13 +51,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -72,13 +73,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -94,13 +95,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -116,13 +117,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -138,13 +139,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -160,13 +161,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -182,13 +183,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -204,13 +205,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -226,13 +227,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -248,13 +249,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -270,13 +271,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -292,13 +293,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -314,13 +315,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -336,13 +337,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -358,13 +359,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -380,13 +381,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -402,13 +403,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -424,13 +425,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -446,13 +447,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -468,13 +469,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -490,13 +491,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -512,13 +513,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -534,13 +535,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -561,13 +562,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -583,13 +584,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -605,13 +606,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -627,13 +628,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -654,13 +655,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -676,13 +677,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -698,13 +699,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -720,13 +721,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -742,13 +743,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -764,13 +765,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -786,13 +787,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -808,13 +809,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -832,13 +833,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -854,13 +855,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -876,13 +877,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -898,13 +899,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -920,13 +921,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -942,13 +943,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -964,13 +965,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -986,13 +987,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1008,13 +1009,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1030,13 +1031,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1052,13 +1053,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1074,13 +1075,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1096,13 +1097,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1118,13 +1119,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1140,13 +1141,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1162,13 +1163,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1184,13 +1185,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1206,13 +1207,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1228,13 +1229,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1250,13 +1251,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1272,13 +1273,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1295,13 +1296,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1318,13 +1319,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1346,13 +1347,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1368,13 +1369,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1390,13 +1391,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1412,13 +1413,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1434,13 +1435,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1456,13 +1457,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1478,13 +1479,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1500,13 +1501,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1524,13 +1525,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1546,13 +1547,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1573,13 +1574,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1595,13 +1596,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1619,13 +1620,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1641,13 +1642,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1665,13 +1666,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1687,13 +1688,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1711,13 +1712,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1733,13 +1734,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1760,13 +1761,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1782,13 +1783,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1806,13 +1807,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1828,13 +1829,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1852,13 +1853,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1874,13 +1875,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1898,13 +1899,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1920,13 +1921,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1947,13 +1948,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1969,13 +1970,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -1991,13 +1992,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -2013,13 +2014,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -2035,13 +2036,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -2057,13 +2058,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -2079,13 +2080,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -2101,13 +2102,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -2132,13 +2133,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("
@@ -2154,13 +2155,13 @@ term allTests =
                       success ps = concat2
                           "success("
                           (concat2
-                            (printJson (ParseSuccess[value] ps))
+                            (printJson (ParseSuccess/value ps))
                             (concat2
                               ", "
                               (concat2
                                 (fromList
-                                  (ParseInput[codepoints]
-                                    (ParseSuccess[remainder] ps)))
+                                  (ParseInput/codepoints
+                                    (ParseSuccess/remainder ps)))
                                 ")"))),
                       failure pe = concat2
                           "failure("

@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## JSON parser using Hydra parser combinators
 module hydra.core.json.parser
 
@@ -104,14 +105,13 @@ term jsonHexDigit =
     (λc. match (jsonHexDigitValue c) (parsers.fail "expected a hex digit") (λv. parsers.pure v))
 
 ## Compute the numeric value of a hex digit character code (0-15), or none if not a hex digit
-term jsonHexDigitValue =
-  λc. ifElse
-      (and (gte c 48:int32) (lte c 57:int32))
-      given(sub c 48:int32)
-      (ifElse
-        (and (gte c 97:int32) (lte c 102:int32))
-        given(add 10:int32 (sub c 97:int32))
-        (ifElse (and (gte c 65:int32) (lte c 70:int32)) given(add 10:int32 (sub c 65:int32)) none))
+term jsonHexDigitValue = λc. ifElse
+    (and (gte c 48:int32) (lte c 57:int32))
+    (given (sub c 48:int32))
+    (ifElse
+      (and (gte c 97:int32) (lte c 102:int32))
+      (given (add 10:int32 (sub c 97:int32)))
+      (ifElse (and (gte c 65:int32) (lte c 70:int32)) (given (add 10:int32 (sub c 65:int32))) none))
 
 ## Parse the integer part of a JSON number (optional minus, then digits)
 term jsonIntegerPart =
@@ -180,14 +180,13 @@ term jsonStringChar =
 term jsonValue = parsers.choice [jsonNull, jsonBool, jsonNumber, jsonString, jsonArray, jsonObject]
 
 ## Parse a JSON document from a string
-term parseJson =
-  λinput. parsers.runParser
-      (parsers.bind
-        whitespace
-        (λ_. parsers.bind
-            jsonValue
-            (λv. parsers.bind whitespace (λ_. parsers.bind parsers.eof (λ_. parsers.pure v)))))
-      input
+term parseJson = λinput. parsers.runParser
+    (parsers.bind
+      whitespace
+      (λ_. parsers.bind
+          jsonValue
+          (λv. parsers.bind whitespace (λ_. parsers.bind parsers.eof (λ_. parsers.pure v)))))
+    input
 
 ## Parse a token followed by optional whitespace
 term token = λp. parsers.bind p (λx. parsers.bind whitespace (λ_. parsers.pure x))

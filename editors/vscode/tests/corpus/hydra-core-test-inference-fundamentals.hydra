@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Inference tests for fundamental language features
 module hydra.core.test.inference.fundamentals
 
@@ -59,7 +60,7 @@ term testGroupForLambdas =
                               variable = Name{"t0"}},
                             codomain = Type{
                               variable = Name{"t0"}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -92,7 +93,7 @@ term testGroupForLambdas =
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int16`}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -142,8 +143,8 @@ term testGroupForLambdas =
                                   variable = Name{"t0"}},
                                 codomain = Type{
                                   variable = Name{"t0"}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -190,8 +191,8 @@ term testGroupForLambdas =
                                     variable = Name{"t0"}},
                                   codomain = Type{
                                     variable = Name{"t0"}}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -247,7 +248,7 @@ term testGroupForLambdas =
                                   literal = LiteralType{
                                     integer = IntegerType{
                                       `int32`}}}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]}],
@@ -305,7 +306,7 @@ term testGroupForLet =
                                   literal = LiteralType{
                                     float = FloatType{
                                       `float32`}}}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -338,7 +339,7 @@ term testGroupForLet =
                           literal = LiteralType{
                             integer = IntegerType{
                               `int32`}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -370,7 +371,7 @@ term testGroupForLet =
                               variable = Name{"t0"}},
                             codomain = Type{
                               variable = Name{"t0"}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -405,7 +406,7 @@ term testGroupForLet =
                           literal = LiteralType{
                             integer = IntegerType{
                               `int32`}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -435,7 +436,7 @@ term testGroupForLet =
                           literal = LiteralType{
                             integer = IntegerType{
                               `int32`}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -475,7 +476,7 @@ term testGroupForLet =
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -518,7 +519,7 @@ term testGroupForLet =
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -562,7 +563,7 @@ term testGroupForLet =
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -645,7 +646,7 @@ term testGroupForLet =
                                   list = Type{
                                     list = Type{
                                       variable = Name{"t0"}}}}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -683,7 +684,7 @@ term testGroupForLet =
                           literal = LiteralType{
                             integer = IntegerType{
                               `int32`}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -723,7 +724,7 @@ term testGroupForLet =
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -774,7 +775,7 @@ term testGroupForLet =
                                   literal = LiteralType{
                                     float = FloatType{
                                       `float32`}}}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -898,8 +899,8 @@ term testGroupForLet =
                                     codomain = Type{
                                       literal = LiteralType{
                                         `boolean`}}}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -943,7 +944,7 @@ term testGroupForLet =
                               variable = Name{"t0"}},
                             codomain = Type{
                               variable = Name{"t0"}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -982,7 +983,7 @@ term testGroupForLet =
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1023,7 +1024,7 @@ term testGroupForLet =
                             codomain = Type{
                               list = Type{
                                 variable = Name{"t0"}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1066,7 +1067,7 @@ term testGroupForLet =
                             second = Type{
                               literal = LiteralType{
                                 `string`}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1115,7 +1116,7 @@ term testGroupForLet =
                               list = Type{
                                 literal = LiteralType{
                                   `string`}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1167,7 +1168,7 @@ term testGroupForLet =
                             second = Type{
                               literal = LiteralType{
                                 `string`}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1219,7 +1220,7 @@ term testGroupForLet =
                             second = Type{
                               literal = LiteralType{
                                 `string`}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -1283,7 +1284,7 @@ term testGroupForLet =
                                       `int32`}}},
                                 codomain = Type{
                                   variable = Name{"t0"}}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1313,7 +1314,7 @@ term testGroupForLet =
                               variable = Name{"t0"}},
                             second = Type{
                               variable = Name{"t1"}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1390,8 +1391,8 @@ term testGroupForLet =
                         variables = [Name{"t0"}],
                         body = Type{
                           variable = Name{"t0"}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1434,7 +1435,7 @@ term testGroupForLet =
                           literal = LiteralType{
                             integer = IntegerType{
                               `int32`}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1475,7 +1476,7 @@ term testGroupForLet =
                                   variable = Name{"t1"}},
                                 codomain = Type{
                                   variable = Name{"t1"}}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1525,7 +1526,7 @@ term testGroupForLet =
                                       variable = Name{"t2"}},
                                     codomain = Type{
                                       variable = Name{"t2"}}}}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -1579,7 +1580,7 @@ term testGroupForLet =
                             second = Type{
                               literal = LiteralType{
                                 `string`}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1638,7 +1639,7 @@ term testGroupForLet =
                             second = Type{
                               literal = LiteralType{
                                 `string`}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1697,7 +1698,7 @@ term testGroupForLet =
                             second = Type{
                               literal = LiteralType{
                                 `string`}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -1803,7 +1804,7 @@ term testGroupForLet =
                                   list = Type{
                                     list = Type{
                                       variable = Name{"t0"}}}}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1886,7 +1887,7 @@ term testGroupForLet =
                                       variable = Name{"t1"}},
                                     codomain = Type{
                                       variable = Name{"t0"}}}}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -1952,7 +1953,7 @@ term testGroupForLet =
                                       variable = Name{"t0"}}}},
                                 codomain = Type{
                                   variable = Name{"t0"}}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -2038,7 +2039,7 @@ term testGroupForLet =
                                           variable = Name{"t0"}}}},
                                     codomain = Type{
                                       variable = Name{"t0"}}}}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -2068,7 +2069,7 @@ term testGroupForLet =
                               variable = Name{"t0"}},
                             second = Type{
                               variable = Name{"t1"}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -2140,7 +2141,7 @@ term testGroupForLet =
                                       variable = Name{"t0"}},
                                     second = Type{
                                       variable = Name{"t1"}}}}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -2230,7 +2231,7 @@ term testGroupForLet =
                                       variable = Name{"t0"}},
                                     second = Type{
                                       variable = Name{"t1"}}}}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -2348,7 +2349,7 @@ term testGroupForLet =
                                           variable = Name{"t2"}},
                                         second = Type{
                                           variable = Name{"t1"}}}}}}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -2455,7 +2456,7 @@ term testGroupForLet =
                                           literal = LiteralType{
                                             integer = IntegerType{
                                               `int32`}}}}}}}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -2576,7 +2577,7 @@ term testGroupForLet =
                                           literal = LiteralType{
                                             integer = IntegerType{
                                               `int32`}}}}}}}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -2683,7 +2684,7 @@ term testGroupForLet =
                                           literal = LiteralType{
                                             integer = IntegerType{
                                               `int32`}}}}}}}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]}],
@@ -2716,7 +2717,7 @@ term testGroupForLiterals =
                       literal = LiteralType{
                         integer = IntegerType{
                           `int32`}}},
-                    constraints = {=}}}},
+                    constraints = map{}}}},
         description = none,
         tags = [],
         provisions = []},
@@ -2739,7 +2740,7 @@ term testGroupForLiterals =
                     body = Type{
                       literal = LiteralType{
                         `string`}},
-                    constraints = {=}}}},
+                    constraints = map{}}}},
         description = none,
         tags = [],
         provisions = []},
@@ -2762,7 +2763,7 @@ term testGroupForLiterals =
                     body = Type{
                       literal = LiteralType{
                         `boolean`}},
-                    constraints = {=}}}},
+                    constraints = map{}}}},
         description = none,
         tags = [],
         provisions = []},
@@ -2787,7 +2788,7 @@ term testGroupForLiterals =
                       literal = LiteralType{
                         float = FloatType{
                           `float64`}}},
-                    constraints = {=}}}},
+                    constraints = map{}}}},
         description = none,
         tags = [],
         provisions = []}]}
@@ -2822,7 +2823,7 @@ term testGroupForPathologicalTerms =
                         variables = [Name{"t0"}],
                         body = Type{
                           variable = Name{"t0"}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -2866,7 +2867,7 @@ term testGroupForPathologicalTerms =
                               variable = Name{"t0"}},
                             codomain = Type{
                               variable = Name{"t0"}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -2910,7 +2911,7 @@ term testGroupForPathologicalTerms =
                               variable = Name{"t0"}},
                             codomain = Type{
                               variable = Name{"t0"}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -2949,7 +2950,7 @@ term testGroupForPathologicalTerms =
                               variable = Name{"t0"}},
                             codomain = Type{
                               variable = Name{"t1"}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -2997,7 +2998,7 @@ term testGroupForPathologicalTerms =
                                   variable = Name{"t0"}}}},
                             codomain = Type{
                               variable = Name{"t0"}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -3065,7 +3066,7 @@ term testGroupForPathologicalTerms =
                           literal = LiteralType{
                             integer = IntegerType{
                               `int32`}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -3111,7 +3112,7 @@ term testGroupForPathologicalTerms =
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -3156,7 +3157,7 @@ term testGroupForPathologicalTerms =
                             codomain = Type{
                               list = Type{
                                 variable = Name{"t0"}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -3214,7 +3215,7 @@ term testGroupForPathologicalTerms =
                             codomain = Type{
                               list = Type{
                                 variable = Name{"t0"}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -3278,7 +3279,7 @@ term testGroupForPathologicalTerms =
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]}],
@@ -3311,7 +3312,7 @@ term testGroupForPolymorphism =
                         body = Type{
                           list = Type{
                             variable = Name{"t0"}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -3332,7 +3333,7 @@ term testGroupForPolymorphism =
                         body = Type{
                           optional = Type{
                             variable = Name{"t0"}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -3347,10 +3348,10 @@ term testGroupForPolymorphism =
                         testContext
                         testGraph
                         Term{
-                          optional = given(Term{
+                          optional = given Term{
                               literal = Literal{
                                 integer = IntegerValue{
-                                  int32 = 42:int32}}})}),
+                                  int32 = 42:int32}}}}),
                 expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
@@ -3359,7 +3360,7 @@ term testGroupForPolymorphism =
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -3393,7 +3394,7 @@ term testGroupForPolymorphism =
                               variable = Name{"t0"}},
                             codomain = Type{
                               variable = Name{"t0"}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -3426,7 +3427,7 @@ term testGroupForPolymorphism =
                                   variable = Name{"t0"}},
                                 second = Type{
                                   variable = Name{"t0"}}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -3456,7 +3457,7 @@ term testGroupForPolymorphism =
                             codomain = Type{
                               list = Type{
                                 variable = Name{"t0"}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -3484,7 +3485,7 @@ term testGroupForPolymorphism =
                                 variable = Name{"t0"}},
                               codomain = Type{
                                 variable = Name{"t0"}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -3528,7 +3529,7 @@ term testGroupForPolymorphism =
                                         variable = Name{"t1"}},
                                       second = Type{
                                         variable = Name{"t0"}}}}}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -3564,7 +3565,7 @@ term testGroupForPolymorphism =
                         body = Type{
                           literal = LiteralType{
                             `string`}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -3597,7 +3598,7 @@ term testGroupForPolymorphism =
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -3631,8 +3632,8 @@ term testGroupForPolymorphism =
                                   variable = Name{"t0"}},
                                 codomain = Type{
                                   variable = Name{"t0"}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -3669,8 +3670,8 @@ term testGroupForPolymorphism =
                                   variable = Name{"t0"}},
                                 codomain = Type{
                                   variable = Name{"t0"}}}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -3707,8 +3708,8 @@ term testGroupForPolymorphism =
                               variable = Name{"t0"}},
                             codomain = Type{
                               variable = Name{"t0"}}}},
-                        constraints = {
-                          Name{"t0"} = TypeVariableConstraints{classes = {TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
+                        constraints = map{
+                          Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -3764,7 +3765,7 @@ term testGroupForPolymorphism =
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -3800,7 +3801,7 @@ term testGroupForPolymorphism =
                         body = Type{
                           literal = LiteralType{
                             `string`}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -3851,7 +3852,7 @@ term testGroupForPolymorphism =
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -3875,17 +3876,17 @@ term testGroupForPolymorphism =
                             function = Term{
                               variable = Name{"hydra.core.lib.eithers.isLeft"}},
                             argument = Term{
-                              either = left(Term{
+                              either = left Term{
                                   literal = Literal{
                                     integer = IntegerValue{
-                                      int32 = 42:int32}}})}}}),
+                                      int32 = 42:int32}}}}}}),
                 expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
                           literal = LiteralType{
                             `boolean`}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -3904,16 +3905,16 @@ term testGroupForPolymorphism =
                             function = Term{
                               variable = Name{"hydra.core.lib.eithers.isLeft"}},
                             argument = Term{
-                              either = right(Term{
+                              either = right Term{
                                   literal = Literal{
-                                    string = "x"}})}}}),
+                                    string = "x"}}}}}),
                 expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
                         body = Type{
                           literal = LiteralType{
                             `boolean`}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -3933,18 +3934,18 @@ term testGroupForPolymorphism =
                               application = Application{
                                 function = Term{variable = Name{"hydra.core.lib.eithers.isLeft"}},
                                 argument = Term{
-                                  either = left(Term{
+                                  either = left Term{
                                       literal = Literal{
                                         integer = IntegerValue{
-                                          int32 = 42:int32}}})}}},
+                                          int32 = 42:int32}}}}}},
                             Term{
                               application = Application{
                                 function = Term{variable = Name{"hydra.core.lib.eithers.isLeft"}},
                                 argument = Term{
-                                  either = left(Term{
+                                  either = left Term{
                                       literal = Literal{
                                         integer = IntegerValue{
-                                          int32 = 137:int32}}})}}}]}),
+                                          int32 = 137:int32}}}}}}]}),
                 expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
@@ -3952,7 +3953,7 @@ term testGroupForPolymorphism =
                           list = Type{
                             literal = LiteralType{
                               `boolean`}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -3982,7 +3983,7 @@ term testGroupForPolymorphism =
                             codomain = Type{
                               literal = LiteralType{
                                 `boolean`}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]}],
@@ -4022,7 +4023,7 @@ term testGroupForPrimitives =
                           effect = Type{
                             literal = LiteralType{
                               `string`}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -4071,7 +4072,7 @@ term testGroupForPrimitives =
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -4120,7 +4121,7 @@ term testGroupForPrimitives =
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -4177,7 +4178,7 @@ term testGroupForPrimitives =
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -4239,7 +4240,7 @@ term testGroupForPrimitives =
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -4276,7 +4277,7 @@ term testGroupForPrimitives =
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -4321,7 +4322,7 @@ term testGroupForPrimitives =
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -4356,9 +4357,9 @@ term testGroupForPrimitives =
                                             argument = Term{
                                               variable = Name{"s"}}}}}}}}}},
                             argument = Term{
-                              optional = given(Term{
+                              optional = given Term{
                                   literal = Literal{
-                                    string = "hello"}})}}}),
+                                    string = "hello"}}}}}),
                 expected = λ_. typeScheme
                       TypeScheme{
                         variables = [],
@@ -4368,7 +4369,7 @@ term testGroupForPrimitives =
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -4408,7 +4409,7 @@ term testGroupForPrimitives =
                               right = Type{
                                 literal = LiteralType{
                                   `binary`}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -4447,7 +4448,7 @@ term testGroupForPrimitives =
                                 variable = Name{"hydra.core.error.file.FileError"}},
                               right = Type{
                                 `unit`}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -4507,7 +4508,7 @@ term testGroupForPrimitives =
                               right = Type{
                                 literal = LiteralType{
                                   `binary`}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -4540,7 +4541,7 @@ term testGroupForPrimitives =
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]},
@@ -4580,7 +4581,7 @@ term testGroupForPrimitives =
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -4617,7 +4618,7 @@ term testGroupForPrimitives =
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -4645,7 +4646,7 @@ term testGroupForPrimitives =
                             codomain = Type{
                               list = Type{
                                 variable = Name{"t0"}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -4681,7 +4682,7 @@ term testGroupForPrimitives =
                             codomain = Type{
                               list = Type{
                                 variable = Name{"t0"}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -4722,7 +4723,7 @@ term testGroupForPrimitives =
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -4762,7 +4763,7 @@ term testGroupForPrimitives =
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -4812,7 +4813,7 @@ term testGroupForPrimitives =
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []},
@@ -4853,7 +4854,7 @@ term testGroupForPrimitives =
                               literal = LiteralType{
                                 integer = IntegerType{
                                   `int32`}}}}},
-                        constraints = {=}}}},
+                        constraints = map{}}}},
             description = none,
             tags = [],
             provisions = []}]}],

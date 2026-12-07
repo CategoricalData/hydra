@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Hydra's core data model, consisting of the fundamental hydra.core.model.Term type and all of its dependencies.
 module hydra.core.model
 
@@ -47,7 +48,7 @@ type Binding = record{
   term: Term,
 
   ## The optional type scheme of the bound term
-  typeScheme: optional<TypeScheme>}
+  typeScheme: optional TypeScheme}
 
 ## A single alternative of a case statement (union elimination): the variant being matched, together with the term that handles it.
 type CaseAlternative = record{
@@ -65,10 +66,10 @@ type CaseStatement = record{
   typeName: Name,
 
   ## An optional default case, used if none of the explicit cases match
-  default: optional<Term>,
+  default: optional Term,
 
   ## A list of case alternatives, one per union variant being handled
-  cases: list<CaseAlternative>}
+  cases: list CaseAlternative}
 
 ## A type which provides a choice between a 'left' type and a 'right' type
 type EitherType = record{
@@ -209,7 +210,7 @@ type Lambda = record{
   parameter: Name,
 
   ## An optional domain type for the lambda
-  domain: optional<Type>,
+  domain: optional Type,
 
   ## The body of the lambda
   body: Term}
@@ -218,7 +219,7 @@ type Lambda = record{
 type Let = record{
 
   ## The list of variable bindings
-  bindings: list<Binding>,
+  bindings: list Binding,
 
   ## The body term in which the variables are bound
   body: Term}
@@ -275,7 +276,7 @@ type MapType = record{
   values: Type}
 
 ## A unique identifier in some context; a string-valued key
-type Name = wrap(string)
+type Name = wrap string
 
 ## A type which pairs a 'first' type and a 'second' type
 type PairType = record{
@@ -302,7 +303,7 @@ type Record = record{
   typeName: Name,
 
   ## The fields of the record, as a list of name/term pairs
-  fields: list<Field>}
+  fields: list Field}
 
 ## A data term
 type Term = union{
@@ -317,7 +318,7 @@ type Term = union{
   cases: CaseStatement,
 
   ## An either value
-  either: either<Term, Term>,
+  either: either Term Term,
 
   ## An injection; an instance of a union type
   inject: Injection,
@@ -329,16 +330,16 @@ type Term = union{
   let: Let,
 
   ## A list
-  list: list<Term>,
+  list: list Term,
 
   ## A literal value
   literal: Literal,
 
   ## A map of keys to values
-  map: map<Term, Term>,
+  map: map Term Term,
 
   ## An optional value
-  optional: optional<Term>,
+  optional: optional Term,
 
   ## A pair (2-tuple)
   pair: (Term, Term),
@@ -350,7 +351,7 @@ type Term = union{
   record: Record,
 
   ## A set of values
-  set: set<Term>,
+  set: set Term,
 
   ## A System F type application term
   typeApplication: TypeApplicationTerm,
@@ -407,13 +408,13 @@ type Type = union{
   pair: PairType,
 
   ## A record type
-  record: list<FieldType>,
+  record: list FieldType,
 
   ## A set type
   set: Type,
 
   ## A union type with field names
-  union: list<FieldType>,
+  union: list FieldType,
 
   ## The unit type — the nullary conjunction; one inhabitant. Dual to `void`.
   unit: unit,
@@ -455,19 +456,19 @@ type TypeLambda = record{
 type TypeScheme = record{
 
   ## The free type variables
-  variables: list<Name>,
+  variables: list Name,
 
   ## The type expression
   body: Type,
 
   ## Constraints on type variables, including typeclass constraints. The map keys are type variable names; an empty map means no constraints.
-  constraints: map<Name, TypeVariableConstraints>}
+  constraints: map Name TypeVariableConstraints}
 
 ## Constraints associated with a type variable, including typeclass constraints
 type TypeVariableConstraints = record{
 
   ## The typeclass constraints on this type variable
-  classes: set<TypeClassConstraint>}
+  classes: set TypeClassConstraint}
 
 ## A term wrapped in a type name
 type WrappedTerm = record{

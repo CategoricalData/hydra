@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Primitives in the hydra.core.lib.sets module.
 ##
 ## @comment Ordered sets: finite collections of distinct elements.
@@ -22,7 +23,7 @@ import hydra.core.typing
 ##
 ## @param x: the element to remove
 ## @param s: the set to remove the element from
-primitive delete ∀x. (ordering x) ⇒ (x: x, s: set<x>) : set<x>
+primitive delete : ∀x. (x: x) → (s: set x) → set x where ordering x
 
 ## Compute the difference of two sets: elements in the first that are not in the second.
 ##
@@ -35,7 +36,7 @@ primitive delete ∀x. (ordering x) ⇒ (x: x, s: set<x>) : set<x>
 ##
 ## @param s1: the set to subtract from
 ## @param s2: the set of elements to remove
-primitive difference ∀x. (ordering x) ⇒ (s1: set<x>, s2: set<x>) : set<x> = λs1, s2. lists.foldl (λacc, el. ifElse (member el s2) acc (insert el acc)) empty (toList s1)
+primitive difference : ∀x. (s1: set x) → (s2: set x) → set x where ordering x = λs1, s2. lists.foldl (λacc, el. ifElse (member el s2) acc (insert el acc)) empty (toList s1)
 
 ## The empty set.
 ##
@@ -44,7 +45,7 @@ primitive difference ∀x. (ordering x) ⇒ (s1: set<x>, s2: set<x>) : set<x> = 
 ## @comment Total. Corresponds to Haskell's Data.Set.empty :: Set a.
 ## @availableSince 0.15
 ## @requirement hasNoElements: empty is the set containing no elements, for any element type.
-primitive empty ∀x. (ordering x) ⇒ () : set<x>
+primitive empty : ∀x. set x where ordering x
 
 ## Filter a set by a predicate.
 ##
@@ -55,7 +56,7 @@ primitive empty ∀x. (ordering x) ⇒ () : set<x>
 ##
 ## @param predicate: the predicate to test each element
 ## @param s: the set to filter
-primitive filter ∀x. (ordering x) ⇒ (predicate: (x → boolean), s: set<x>) : set<x> = λp, s. fromList (lists.filter p (toList s))
+primitive filter : ∀x. (predicate: (x → boolean)) → (s: set x) → set x where ordering x = λp, s. fromList (lists.filter p (toList s))
 
 ## Construct a set from a list of elements (duplicates removed).
 ##
@@ -67,7 +68,7 @@ primitive filter ∀x. (ordering x) ⇒ (predicate: (x → boolean), s: set<x>) 
 ## @requirement emptyListYieldsEmptySet: fromList of the empty list is the empty set.
 ##
 ## @param xs: the list of elements to build the set from
-primitive fromList ∀x. (ordering x) ⇒ (xs: list<x>) : set<x>
+primitive fromList : ∀x. (xs: list x) → set x where ordering x
 
 ## Add an element to a set.
 ##
@@ -80,7 +81,7 @@ primitive fromList ∀x. (ordering x) ⇒ (xs: list<x>) : set<x>
 ##
 ## @param x: the element to add
 ## @param s: the set to add the element to
-primitive insert ∀x. (ordering x) ⇒ (x: x, s: set<x>) : set<x>
+primitive insert : ∀x. (x: x) → (s: set x) → set x where ordering x
 
 ## Compute the intersection of two sets: elements present in both.
 ##
@@ -93,7 +94,7 @@ primitive insert ∀x. (ordering x) ⇒ (x: x, s: set<x>) : set<x>
 ##
 ## @param s1: the first set
 ## @param s2: the second set
-primitive intersection ∀x. (ordering x) ⇒ (s1: set<x>, s2: set<x>) : set<x> = λs1, s2. lists.foldl (λacc, el. ifElse (member el s2) (insert el acc) acc) empty (toList s1)
+primitive intersection : ∀x. (s1: set x) → (s2: set x) → set x where ordering x = λs1, s2. lists.foldl (λacc, el. ifElse (member el s2) (insert el acc) acc) empty (toList s1)
 
 ## Test whether a set is empty.
 ##
@@ -104,7 +105,7 @@ primitive intersection ∀x. (ordering x) ⇒ (s1: set<x>, s2: set<x>) : set<x> 
 ## @requirement testsZeroSize: isEmpty returns true exactly when the set has no elements.
 ##
 ## @param s: the set to test for emptiness
-primitive isEmpty ∀x. (ordering x) ⇒ (s: set<x>) : boolean
+primitive isEmpty : ∀x. (s: set x) → boolean where ordering x
 
 ## Map a function over a set.
 ##
@@ -117,7 +118,7 @@ primitive isEmpty ∀x. (ordering x) ⇒ (s: set<x>) : boolean
 ##
 ## @param f: the function to apply to each element
 ## @param s: the set to map over
-primitive map ∀x, y. (ordering x, ordering y) ⇒ (f: (x → y), s: set<x>) : set<y> = λf, s. fromList (lists.map f (toList s))
+primitive map : ∀x, y. (f: (x → y)) → (s: set x) → set y where ordering x, ordering y = λf, s. fromList (lists.map f (toList s))
 
 ## Test whether an element is in a set.
 ##
@@ -130,7 +131,7 @@ primitive map ∀x, y. (ordering x, ordering y) ⇒ (f: (x → y), s: set<x>) : 
 ##
 ## @param x: the element to test for membership
 ## @param s: the set to test against
-primitive member ∀x. (ordering x) ⇒ (x: x, s: set<x>) : boolean
+primitive member : ∀x. (x: x) → (s: set x) → boolean where ordering x
 
 ## Construct a set containing a single element.
 ##
@@ -141,7 +142,7 @@ primitive member ∀x. (ordering x) ⇒ (x: x, s: set<x>) : boolean
 ## @requirement wrapsOneElement: singleton x returns the set containing exactly the element x.
 ##
 ## @param x: the single element of the set
-primitive singleton ∀x. (ordering x) ⇒ (x: x) : set<x>
+primitive singleton : ∀x. (x: x) → set x where ordering x
 
 ## Return the number of elements in a set.
 ##
@@ -152,7 +153,7 @@ primitive singleton ∀x. (ordering x) ⇒ (x: x) : set<x>
 ## @requirement countsElements: size returns the number of elements in the set, including zero for the empty set.
 ##
 ## @param s: the set whose size is returned
-primitive size ∀x. (ordering x) ⇒ (s: set<x>) : int32
+primitive size : ∀x. (s: set x) → int32 where ordering x
 
 ## Convert a set to a list (in ascending order).
 ##
@@ -164,7 +165,7 @@ primitive size ∀x. (ordering x) ⇒ (s: set<x>) : int32
 ## @requirement emptySetYieldsEmptyList: toList of the empty set is the empty list.
 ##
 ## @param s: the set to convert to a list
-primitive toList ∀x. (ordering x) ⇒ (s: set<x>) : list<x>
+primitive toList : ∀x. (s: set x) → list x where ordering x
 
 ## Compute the union of two sets: elements in either.
 ##
@@ -177,7 +178,7 @@ primitive toList ∀x. (ordering x) ⇒ (s: set<x>) : list<x>
 ##
 ## @param s1: the first set
 ## @param s2: the second set
-primitive union ∀x. (ordering x) ⇒ (s1: set<x>, s2: set<x>) : set<x> = λs1, s2. lists.foldl (λacc, el. insert el acc) s2 (toList s1)
+primitive union : ∀x. (s1: set x) → (s2: set x) → set x where ordering x = λs1, s2. lists.foldl (λacc, el. insert el acc) s2 (toList s1)
 
 ## Compute the union of a list of sets.
 ##
@@ -189,4 +190,4 @@ primitive union ∀x. (ordering x) ⇒ (s1: set<x>, s2: set<x>) : set<x> = λs1,
 ## @requirement emptyListOfSetsYieldsEmptySet: unions of an empty list of sets is the empty set.
 ##
 ## @param ss: the list of sets to union together
-primitive unions ∀x. (ordering x) ⇒ (ss: list<set<x>>) : set<x> = λss. lists.foldl (λacc, s. `union` acc s) empty ss
+primitive unions : ∀x. (ss: list (set x)) → set x where ordering x = λss. lists.foldl (λacc, s. `union` acc s) empty ss

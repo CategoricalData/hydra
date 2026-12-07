@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## A JSON syntax model. See the BNF at https://www.json.org
 module hydra.core.json.model
 
@@ -14,13 +15,13 @@ type JsonWriterOptions = record{
   maxLineWidth: int32,
 
   ## The nesting depth at or beyond which objects and arrays are always rendered inline, regardless of estimated width. Depth 0 is the top-level value, so maxIndentDepth = 0 renders the entire value on one line. None means no depth-based limit. Ignored when compact is true.
-  maxIndentDepth: optional<int32>}
+  maxIndentDepth: optional int32}
 
 ## A JSON value
 type Value = union{
 
   ## A JSON array
-  array: list<Value>,
+  array: list Value,
 
   ## A boolean value
   boolean: boolean,
@@ -32,7 +33,7 @@ type Value = union{
   number: decimal,
 
   ## A JSON object as an ordered list of key/value pairs. The ordering preserves the declaration order of the record from which the object was encoded, rather than alphabetizing keys. As a consequence, equality of Value objects is order-sensitive: two objects with the same pairs in a different order are equal as JSON, but not as Hydra Values.
-  object: list<(string, Value)>,
+  object: list (string, Value),
 
   ## A string value
   string: string}

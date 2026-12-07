@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Test cases for hydra.core.lib.strings primitives
 module hydra.core.test.lib.strings
 
@@ -479,10 +480,10 @@ term allTests =
                                     string = "hello"}}}}),
                     expected = λ_. `term`
                           Term{
-                            optional = given(Term{
+                            optional = given Term{
                                 literal = Literal{
                                   integer = IntegerValue{
-                                    int32 = 104:int32}}})}}},
+                                    int32 = 104:int32}}}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.charAt.returnsCodePointAtIndex"}]},
@@ -512,10 +513,10 @@ term allTests =
                                     string = "hello"}}}}),
                     expected = λ_. `term`
                           Term{
-                            optional = given(Term{
+                            optional = given Term{
                                 literal = Literal{
                                   integer = IntegerValue{
-                                    int32 = 108:int32}}})}}},
+                                    int32 = 108:int32}}}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.charAt.returnsCodePointAtIndex"}]},
@@ -545,10 +546,10 @@ term allTests =
                                     string = "hello"}}}}),
                     expected = λ_. `term`
                           Term{
-                            optional = given(Term{
+                            optional = given Term{
                                 literal = Literal{
                                   integer = IntegerValue{
-                                    int32 = 111:int32}}})}}},
+                                    int32 = 111:int32}}}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.charAt.returnsCodePointAtIndex"}]},
@@ -578,10 +579,10 @@ term allTests =
                                     string = "a"}}}}),
                     expected = λ_. `term`
                           Term{
-                            optional = given(Term{
+                            optional = given Term{
                                 literal = Literal{
                                   integer = IntegerValue{
-                                    int32 = 97:int32}}})}}},
+                                    int32 = 97:int32}}}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.charAt.returnsCodePointAtIndex"}]},
@@ -611,10 +612,10 @@ term allTests =
                                     string = "ñ"}}}}),
                     expected = λ_. `term`
                           Term{
-                            optional = given(Term{
+                            optional = given Term{
                                 literal = Literal{
                                   integer = IntegerValue{
-                                    int32 = 241:int32}}})}}},
+                                    int32 = 241:int32}}}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.charAt.returnsCodePointAtIndex"}]},
@@ -644,10 +645,10 @@ term allTests =
                                     string = "世"}}}}),
                     expected = λ_. `term`
                           Term{
-                            optional = given(Term{
+                            optional = given Term{
                                 literal = Literal{
                                   integer = IntegerValue{
-                                    int32 = 19990:int32}}})}}},
+                                    int32 = 19990:int32}}}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.charAt.returnsCodePointAtIndex"}]},
@@ -677,10 +678,10 @@ term allTests =
                                     string = "é"}}}}),
                     expected = λ_. `term`
                           Term{
-                            optional = given(Term{
+                            optional = given Term{
                                 literal = Literal{
                                   integer = IntegerValue{
-                                    int32 = 769:int32}}})}}},
+                                    int32 = 769:int32}}}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.charAt.returnsCodePointAtIndex"}]},
@@ -710,10 +711,10 @@ term allTests =
                                     string = "🌍a"}}}}),
                     expected = λ_. `term`
                           Term{
-                            optional = given(Term{
+                            optional = given Term{
                                 literal = Literal{
                                   integer = IntegerValue{
-                                    int32 = 127757:int32}}})}}},
+                                    int32 = 127757:int32}}}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.charAt.returnsCodePointAtIndex"}]},
@@ -743,10 +744,10 @@ term allTests =
                                     string = "🌍a"}}}}),
                     expected = λ_. `term`
                           Term{
-                            optional = given(Term{
+                            optional = given Term{
                                 literal = Literal{
                                   integer = IntegerValue{
-                                    int32 = 97:int32}}})}}},
+                                    int32 = 97:int32}}}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.charAt.returnsCodePointAtIndex"}]}]},

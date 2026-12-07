@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Graph to type environment conversions
 module hydra.core.environment
 
@@ -21,15 +22,16 @@ import hydra.core.strip
 import hydra.core.variables
 
 ## Convert a definition to a typed term
-term definitionAsTypeApplicationTerm =
-  λel. optionals.match
-      (Binding[typeScheme] el)
-      left(Error{
-        extraction = ExtractionError{
-          unexpectedShape = UnexpectedShapeError{
-            expected = "typed binding",
-            actual = "untyped binding"}}})
-      (λts. right(TypeApplicationTerm{body = Binding[term] el, type = TypeScheme[body] ts}))
+term definitionAsTypeApplicationTerm = λel. optionals.match
+    (Binding/typeScheme el)
+    (left Error{
+      extraction = ExtractionError{
+        unexpectedShape = UnexpectedShapeError{
+          expected = "typed binding",
+          actual = "untyped binding"}}})
+    (λts. right TypeApplicationTerm{
+        body = Binding/term el,
+        type = TypeScheme/body ts})
 
 ## Convert bindings and a body to a let expression
 term graphAsLet = λbindings, body. Let{bindings = bindings, body = body}
@@ -38,129 +40,147 @@ term graphAsLet = λbindings, body. Let{bindings = bindings, body = body}
 term graphAsTerm = λbindings, body. Term{let = graphAsLet bindings body}
 
 ## Decode a list of type-encoding bindings into a map of named types
-term graphAsTypes =
-  λgraph, els.
-    let toPair := λel. eithers.map
-          (λtyp. (Binding[name] el, typ))
-          (decode.model.type graph (Binding[term] el))
-    in eithers.map maps.fromList (eithers.mapList toPair els)
+term graphAsTypes = λgraph, els.
+  let toPair := λel. eithers.map
+        (λtyp. (Binding/name el, typ))
+        (decode.model.type graph (Binding/term el))
+  in eithers.map maps.fromList (eithers.mapList toPair els)
 
 ## Partition a list of definitions into type definitions and term definitions
-term partitionDefinitions =
-  λdefs.
-    let getType := λdef. case Definition def {type td = given(td), term _ = none, primitive _ = none} in
-    let getTerm := λdef. case Definition def {type _ = none, term td = given(td), primitive _ = none} in
-    (optionals.givens (lists.map getType defs), optionals.givens (lists.map getTerm defs))
+term partitionDefinitions = λdefs.
+  let getType := λdef. case Definition def {type td = given td, term _ = none, primitive _ = none} in
+  let getTerm := λdef. case Definition def {type _ = none, term td = given td, primitive _ = none} in
+  (optionals.givens (lists.map getType defs), optionals.givens (lists.map getTerm defs))
 
 ## Reorder definitions: types first (with hydra.core.model.Name first among types), then topologically sorted terms
-term reorderDefs =
-  λdefs.
-    let partitioned := partitionDefinitions defs in
-    let typeDefsRaw := first partitioned in
-    let nameFirst := lists.filter (λtd. equal (TypeDefinition[name] td) Name{"hydra.core.model.Name"}) typeDefsRaw in
-    let nameRest := lists.filter
-        (λtd. not (equal (TypeDefinition[name] td) Name{"hydra.core.model.Name"}))
-        typeDefsRaw in
-    let typeDefs := lists.concat
-        [lists.map (λtd. Definition{type = td}) nameFirst, lists.map (λtd. Definition{type = td}) nameRest] in
-    let termDefsWrapped := lists.map (λtd. Definition{term = td}) (second partitioned) in
-    let sortedTermDefs := lists.concat
-        (topologicalSortNodes
-          (λd. case Definition d {term td = TermDefinition[name] td})
-          (λd. case Definition d {term td = sets.toList (eagerFreeVariablesInTerm (TermDefinition[body] td)), _ = []})
-          termDefsWrapped) in
-    lists.concat [typeDefs, sortedTermDefs]
+term reorderDefs = λdefs.
+  let partitioned := partitionDefinitions defs in
+  let typeDefsRaw := first partitioned in
+  let nameFirst := lists.filter
+      (λtd. equal (TypeDefinition/name td) Name{"hydra.core.model.Name"})
+      typeDefsRaw in
+  let nameRest := lists.filter
+      (λtd. not (equal (TypeDefinition/name td) Name{"hydra.core.model.Name"}))
+      typeDefsRaw in
+  let typeDefs := lists.concat
+      [lists.map (λtd. Definition{type = td}) nameFirst, lists.map (λtd. Definition{type = td}) nameRest] in
+  let termDefsWrapped := lists.map (λtd. Definition{term = td}) (second partitioned) in
+  let sortedTermDefs := lists.concat
+      (topologicalSortNodes
+        (λd. case Definition d {term td = TermDefinition/name td})
+        (λd. case Definition d {
+            term td = sets.toList
+                (eagerFreeVariablesInTerm (TermDefinition/body td)),
+            _ = []})
+        termDefsWrapped) in
+  lists.concat [typeDefs, sortedTermDefs]
 
 ## Convert a schema graph to a typing environment (Either version)
-term schemaGraphToTypingEnvironment =
-  λg.
-    let toTypeScheme := λvars, typ. case Type (deannotateType typ) {
-          forall ft = toTypeScheme
-              (lists.cons (ForallType[parameter] ft) vars)
-              (ForallType[body] ft),
-          _ = TypeScheme{
-            variables = lists.reverse vars,
-            body = typ,
-            constraints = maps.empty}} in
-    let decodeType := λ`term`. eithers.bimap
-          (λ`_e`. Error{decoding = `_e`})
-          (λ`_a`. `_a`)
-          (decode.model.type g `term`) in
-    let decodeTypeScheme := λ`term`. eithers.bimap
-          (λ`_e`. Error{decoding = `_e`})
-          (λ`_a`. `_a`)
-          (decode.model.typeScheme g `term`) in
-    let toPair := λel.
-        let forTerm := λ`term`. case Term `term` {
-              record r = ifElse
-                  (equal
-                    (Record[typeName] r)
-                    Name{"hydra.core.model.TypeScheme"})
-                  (eithers.map
-                    optionals.given
-                    (decodeTypeScheme (Binding[term] el)))
-                  right(none),
-              inject i = ifElse
-                  (equal
-                    (Injection[typeName] i)
-                    Name{"hydra.core.model.Type"})
-                  (eithers.map
-                    (λdecoded. given(toTypeScheme [] decoded))
-                    (decodeType (Binding[term] el)))
-                  right(none),
-              _ = right(none)}
-        in eithers.bind
-          (optionals.match
-            (Binding[typeScheme] el)
-            (eithers.map (λtyp. given(fTypeToTypeScheme typ)) (decodeType (Binding[term] el)))
-            (λts. ifElse
+term schemaGraphToTypingEnvironment = λg.
+  let toTypeScheme := λvars, typ. case Type (deannotateType typ) {
+        forall ft = toTypeScheme
+            (lists.cons
+              (ForallType/parameter ft)
+              vars)
+            (ForallType/body ft),
+        _ = TypeScheme{
+          variables = lists.reverse vars,
+          body = typ,
+          constraints = maps.empty}} in
+  let decodeType := λ`term`. eithers.bimap
+        (λ`_e`. Error{decoding = `_e`})
+        (λ`_a`. `_a`)
+        (decode.model.type g `term`) in
+  let decodeTypeScheme := λ`term`. eithers.bimap
+        (λ`_e`. Error{decoding = `_e`})
+        (λ`_a`. `_a`)
+        (decode.model.typeScheme g `term`) in
+  let toPair := λel.
+      let forTerm := λ`term`. case Term `term` {
+            record r = ifElse
+                (equal
+                  (Record/typeName r)
+                  Name{"hydra.core.model.TypeScheme"})
+                (eithers.map
+                  optionals.given
+                  (decodeTypeScheme (Binding/term el)))
+                (right none),
+            inject i = ifElse
+                (equal
+                  (Injection/typeName i)
+                  Name{"hydra.core.model.Type"})
+                (eithers.map
+                  (λdecoded. given (toTypeScheme [] decoded))
+                  (decodeType (Binding/term el)))
+                (right none),
+            _ = right none}
+      in eithers.bind
+        (optionals.match
+          (Binding/typeScheme el)
+          (eithers.map
+            (λtyp. given (fTypeToTypeScheme typ))
+            (decodeType (Binding/term el)))
+          (λts. ifElse
+              (equal
+                ts
+                TypeScheme{
+                  variables = [],
+                  body = Type{
+                    variable = Name{"hydra.core.model.TypeScheme"}},
+                  constraints = maps.empty})
+              (eithers.map
+                optionals.given
+                (decodeTypeScheme (Binding/term el)))
+              (ifElse
                 (equal
                   ts
                   TypeScheme{
                     variables = [],
-                    body = Type{variable = Name{"hydra.core.model.TypeScheme"}},
+                    body = Type{
+                      variable = Name{"hydra.core.model.Type"}},
                     constraints = maps.empty})
-                (eithers.map optionals.given (decodeTypeScheme (Binding[term] el)))
-                (ifElse
-                  (equal
-                    ts
-                    TypeScheme{
-                      variables = [],
-                      body = Type{variable = Name{"hydra.core.model.Type"}},
-                      constraints = maps.empty})
-                  (eithers.map (λdecoded. given(toTypeScheme [] decoded)) (decodeType (Binding[term] el)))
-                  (forTerm (deannotateTerm (Binding[term] el))))))
-          (λmts. right(optionals.map (λts. (Binding[name] el, ts)) mts)) in
-    eithers.map (λmpairs. maps.fromList (optionals.givens mpairs)) (eithers.mapList toPair (graphToBindings g))
+                (eithers.map
+                  (λdecoded. given (toTypeScheme [] decoded))
+                  (decodeType (Binding/term el)))
+                (forTerm (deannotateTerm (Binding/term el))))))
+        (λmts. right (optionals.map
+            (λts. (Binding/name el, ts))
+            mts)) in
+  eithers.map
+    (λmpairs. maps.fromList (optionals.givens mpairs))
+    (eithers.mapList toPair (graphToBindings g))
 
 ## Extract the bindings from a let term, or return an empty list for other terms
-term termAsBindings = λ`term`. case Term (deannotateTerm `term`) {let lt = Let[bindings] lt, _ = []}
+term termAsBindings = λ`term`. case Term (deannotateTerm `term`) {let lt = Let/bindings lt, _ = []}
 
 ## Encode a map of named types to a list of bindings
-term typesToDefinitions =
-  λtypeMap.
-    let toElement := λpair.
-        let name := first pair
-        in Binding{name = name, term = encode.model.type (second pair), typeScheme = none}
-    in lists.map toElement (maps.toList typeMap)
+term typesToDefinitions = λtypeMap.
+  let toElement := λpair.
+      let name := first pair
+      in Binding{
+        name = name,
+        term = encode.model.type (second pair),
+        typeScheme = none}
+  in lists.map toElement (maps.toList typeMap)
 
 ## Execute a computation in the context of a lambda body, extending the type context with the lambda parameter
-term withLambdaContext =
-  λgetContext, setContext, env, lam, body.
-    let newContext := extendGraphForLambda (getContext env) lam
-    in body (setContext newContext env)
+term withLambdaContext = λgetContext, setContext, env, lam, body.
+  let newContext := extendGraphForLambda
+      (getContext env)
+      lam
+  in body (setContext newContext env)
 
 ## Execute a computation in the context of a let body, extending the type context with the let bindings
-term withLetContext =
-  λgetContext, setContext, forBinding, env, letrec, body.
-    let newContext := extendGraphForLet
-        forBinding
-        (getContext env)
-        letrec
-    in body (setContext newContext env)
+term withLetContext = λgetContext, setContext, forBinding, env, letrec, body.
+  let newContext := extendGraphForLet
+      forBinding
+      (getContext env)
+      letrec
+  in body (setContext newContext env)
 
 ## Execute a computation in the context of a type lambda body, extending the type context with the type parameter
-term withTypeLambdaContext =
-  λgetContext, setContext, env, tlam, body.
-    let newContext := extendGraphForTypeLambda (getContext env) tlam
-    in body (setContext newContext env)
+term withTypeLambdaContext = λgetContext, setContext, env, tlam, body.
+  let newContext := extendGraphForTypeLambda
+      (getContext env)
+      tlam
+  in body (setContext newContext env)

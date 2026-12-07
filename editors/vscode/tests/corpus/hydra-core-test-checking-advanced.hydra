@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Advanced type checking test cases: annotated terms and flows
 module hydra.core.test.checking.advanced
 
@@ -50,7 +51,7 @@ term topLevelAnnotationsTests =
                           map = mapKeys
                               (λn. Term{
                                   variable = n})
-                              {=}}}}),
+                              map{}}}}),
             expected = λ_. `type`
                   Type{
                     literal = LiteralType{
@@ -79,7 +80,7 @@ term topLevelAnnotationsTests =
                           map = mapKeys
                               (λn. Term{
                                   variable = n})
-                              {=}}}}),
+                              map{}}}}),
             expected = λ_. `type`
                   Type{
                     list = Type{
@@ -113,7 +114,7 @@ term topLevelAnnotationsTests =
                           map = mapKeys
                               (λn. Term{
                                   variable = n})
-                              {=}}}}),
+                              map{}}}}),
             expected = λ_. `type`
                   Type{
                     variable = testTypePersonName}}},
@@ -144,7 +145,7 @@ term topLevelAnnotationsTests =
                           map = mapKeys
                               (λn. Term{
                                   variable = n})
-                              {=}}}}),
+                              map{}}}}),
             expected = λ_. `type`
                   Type{
                     forall = ForallType{
@@ -189,12 +190,12 @@ term nestedAnnotationsTests =
                               map = mapKeys
                                   (λn. Term{
                                       variable = n})
-                                  {=}}}},
+                                  map{}}}},
                         annotation = Term{
                           map = mapKeys
                               (λn. Term{
                                   variable = n})
-                              {=}}}}),
+                              map{}}}}),
             expected = λ_. `type`
                   Type{
                     literal = LiteralType{
@@ -220,11 +221,11 @@ term nestedAnnotationsTests =
                           Term{
                             annotated = AnnotatedTerm{
                               body = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
-                              annotation = Term{map = mapKeys (λn. Term{variable = n}) {=}}}},
+                              annotation = Term{map = mapKeys (λn. Term{variable = n}) map{}}}},
                           Term{
                             annotated = AnnotatedTerm{
                               body = Term{literal = Literal{string = "hello"}},
-                              annotation = Term{map = mapKeys (λn. Term{variable = n}) {=}}}})}),
+                              annotation = Term{map = mapKeys (λn. Term{variable = n}) map{}}}})}),
             expected = λ_. `type`
                   Type{
                     pair = PairType{
@@ -264,7 +265,7 @@ term nestedAnnotationsTests =
                               map = mapKeys
                                   (λn. Term{
                                       variable = n})
-                                  {=}}}},
+                                  map{}}}},
                         argument = Term{
                           annotated = AnnotatedTerm{
                             body = Term{
@@ -275,7 +276,7 @@ term nestedAnnotationsTests =
                               map = mapKeys
                                   (λn. Term{
                                       variable = n})
-                                  {=}}}}}}),
+                                  map{}}}}}}),
             expected = λ_. `type`
                   Type{
                     literal = LiteralType{
@@ -314,14 +315,14 @@ term annotationsInComplexContextsTests =
                                   literal = Literal{
                                     integer = IntegerValue{
                                       int32 = 5:int32}}},
-                                annotation = Term{map = mapKeys (λn. Term{variable = n}) {=}}}},
+                                annotation = Term{map = mapKeys (λn. Term{variable = n}) map{}}}},
                             typeScheme = none},
                           Binding{
                             name = Name{"y"},
                             term = Term{
                               annotated = AnnotatedTerm{
                                 body = Term{literal = Literal{string = "world"}},
-                                annotation = Term{map = mapKeys (λn. Term{variable = n}) {=}}}},
+                                annotation = Term{map = mapKeys (λn. Term{variable = n}) map{}}}},
                             typeScheme = none}],
                         body = Term{
                           annotated = AnnotatedTerm{
@@ -331,7 +332,7 @@ term annotationsInComplexContextsTests =
                               map = mapKeys
                                   (λn. Term{
                                       variable = n})
-                                  {=}}}}}}),
+                                  map{}}}}}}),
             expected = λ_. `type`
                   Type{
                     pair = PairType{
@@ -366,13 +367,13 @@ term annotationsInComplexContextsTests =
                             term = Term{
                               annotated = AnnotatedTerm{
                                 body = Term{literal = Literal{string = "Alice"}},
-                                annotation = Term{map = mapKeys (λn. Term{variable = n}) {=}}}}},
+                                annotation = Term{map = mapKeys (λn. Term{variable = n}) map{}}}}},
                           Field{
                             name = Name{"lastName"},
                             term = Term{
                               annotated = AnnotatedTerm{
                                 body = Term{literal = Literal{string = "Smith"}},
-                                annotation = Term{map = mapKeys (λn. Term{variable = n}) {=}}}}},
+                                annotation = Term{map = mapKeys (λn. Term{variable = n}) map{}}}}},
                           Field{
                             name = Name{"age"},
                             term = Term{
@@ -381,7 +382,7 @@ term annotationsInComplexContextsTests =
                                   literal = Literal{
                                     integer = IntegerValue{
                                       int32 = 30:int32}}},
-                                annotation = Term{map = mapKeys (λn. Term{variable = n}) {=}}}}}]}}),
+                                annotation = Term{map = mapKeys (λn. Term{variable = n}) map{}}}}}]}}),
             expected = λ_. `type`
                   Type{
                     variable = testTypePersonName}}},
@@ -408,7 +409,7 @@ term annotationsInComplexContextsTests =
                             term = Term{
                               annotated = AnnotatedTerm{
                                 body = Term{variable = Name{"hydra.core.lib.math.add"}},
-                                annotation = Term{map = mapKeys (λn. Term{variable = n}) {=}}}},
+                                annotation = Term{map = mapKeys (λn. Term{variable = n}) map{}}}},
                             typeScheme = none}],
                         body = Term{
                           application = Application{
@@ -426,7 +427,7 @@ term annotationsInComplexContextsTests =
                                       map = mapKeys
                                           (λn. Term{
                                               variable = n})
-                                          {=}}}}}},
+                                          map{}}}}}},
                             argument = Term{
                               annotated = AnnotatedTerm{
                                 body = Term{
@@ -437,7 +438,7 @@ term annotationsInComplexContextsTests =
                                   map = mapKeys
                                       (λn. Term{
                                           variable = n})
-                                      {=}}}}}}}}),
+                                      map{}}}}}}}}),
             expected = λ_. `type`
                   Type{
                     literal = LiteralType{

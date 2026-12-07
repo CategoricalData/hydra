@@ -1,3 +1,4 @@
+# hydra-syntax: 2
 ## Test cases for hydra.core.lib.regex primitives
 module hydra.core.test.lib.regex
 
@@ -488,9 +489,9 @@ term allTests =
                                     string = "abc123def"}}}}),
                     expected = λ_. `term`
                           Term{
-                            optional = given(Term{
+                            optional = given Term{
                                 literal = Literal{
-                                  string = "123"}})}}},
+                                  string = "123"}}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.find.returnsLeftmostLongestMatch"}]},
@@ -519,9 +520,9 @@ term allTests =
                                     string = "123abc456def"}}}}),
                     expected = λ_. `term`
                           Term{
-                            optional = given(Term{
+                            optional = given Term{
                                 literal = Literal{
-                                  string = "abc"}})}}},
+                                  string = "abc"}}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.find.returnsLeftmostLongestMatch"}]},
@@ -550,9 +551,9 @@ term allTests =
                                     string = "hello"}}}}),
                     expected = λ_. `term`
                           Term{
-                            optional = given(Term{
+                            optional = given Term{
                                 literal = Literal{
-                                  string = "hello"}})}}},
+                                  string = "hello"}}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.find.returnsLeftmostLongestMatch"}]}]},
@@ -1327,9 +1328,9 @@ term allTests =
                                     string = "\n"}}}}),
                     expected = λ_. `term`
                           Term{
-                            optional = given(Term{
+                            optional = given Term{
                                 literal = Literal{
-                                  string = "\n"}})}}},
+                                  string = "\n"}}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.find.returnsLeftmostLongestMatch"}]},
@@ -1423,9 +1424,9 @@ term allTests =
                                     string = "ab"}}}}),
                     expected = λ_. `term`
                           Term{
-                            optional = given(Term{
+                            optional = given Term{
                                 literal = Literal{
-                                  string = "ab"}})}}},
+                                  string = "ab"}}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.find.returnsLeftmostLongestMatch"}]},
@@ -1454,9 +1455,9 @@ term allTests =
                                     string = "ab"}}}}),
                     expected = λ_. `term`
                           Term{
-                            optional = given(Term{
+                            optional = given Term{
                                 literal = Literal{
-                                  string = "ab"}})}}},
+                                  string = "ab"}}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.find.returnsLeftmostLongestMatch"}]},
@@ -1515,9 +1516,9 @@ term allTests =
                                     string = "aaa"}}}}),
                     expected = λ_. `term`
                           Term{
-                            optional = given(Term{
+                            optional = given Term{
                                 literal = Literal{
-                                  string = "aaa"}})}}},
+                                  string = "aaa"}}}}},
                 description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.find.returnsLeftmostLongestMatch"}]}]},

@@ -1,3 +1,5 @@
+># hydra-syntax: 2
+#^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
 >## Test cases for hydra.core.lib.sets primitives
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
@@ -176,7 +178,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                                ^^ source.hydra
->                expected = λ_. (λs. `set` (λn. printInt32 n) s) {}}},
+>                expected = λ_. (λs. `set` (λn. printInt32 n) s)
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^ source.hydra variable.other.member.hydra
 #                        ^ source.hydra
@@ -207,12 +209,14 @@
 #                                                            ^ source.hydra
 #                                                             ^ source.hydra variable.other.hydra
 #                                                              ^ source.hydra
-#                                                               ^ source.hydra
-#                                                                ^ source.hydra
-#                                                                 ^ source.hydra
-#                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                    ^^ source.hydra
+>                      set{}}},
+#^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                      ^^^ source.hydra entity.name.type.nominal.hydra
+#                         ^ source.hydra punctuation.definition.fields.begin.hydra
+#                          ^ source.hydra punctuation.definition.fields.end.hydra
+#                           ^ source.hydra punctuation.definition.fields.end.hydra
+#                            ^ source.hydra punctuation.definition.fields.end.hydra
+#                             ^^ source.hydra
 >            description = none,
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -388,16 +392,17 @@
 #                                                            ^ source.hydra
 #                                                             ^ source.hydra variable.other.hydra
 #                                                              ^ source.hydra
->                      {42:int32}}},
+>                      set{42:int32}}},
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                      ^ source.hydra
-#                       ^^ source.hydra constant.numeric.integer.hydra
-#                         ^ source.hydra punctuation.separator.type.hydra
-#                          ^^^^^ source.hydra support.type.literal.integer.hydra
-#                               ^ source.hydra
-#                                ^ source.hydra punctuation.definition.fields.end.hydra
-#                                 ^ source.hydra punctuation.definition.fields.end.hydra
-#                                  ^^ source.hydra
+#                      ^^^ source.hydra entity.name.type.nominal.hydra
+#                         ^ source.hydra punctuation.definition.fields.begin.hydra
+#                          ^^ source.hydra constant.numeric.integer.hydra
+#                            ^ source.hydra punctuation.separator.type.hydra
+#                             ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                  ^ source.hydra punctuation.definition.fields.end.hydra
+#                                   ^ source.hydra punctuation.definition.fields.end.hydra
+#                                    ^ source.hydra punctuation.definition.fields.end.hydra
+#                                     ^^ source.hydra
 >            description = none,
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -613,24 +618,25 @@
 #                                                                ^ source.hydra
 #                                                                 ^ source.hydra variable.other.hydra
 #                                                                  ^ source.hydra
->                          {1:int32, 2:int32, 3:int32}}},
+>                          set{1:int32, 2:int32, 3:int32}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                          ^ source.hydra
-#                           ^ source.hydra constant.numeric.integer.hydra
-#                            ^ source.hydra punctuation.separator.type.hydra
-#                             ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                  ^^ source.hydra
-#                                    ^ source.hydra constant.numeric.integer.hydra
-#                                     ^ source.hydra punctuation.separator.type.hydra
-#                                      ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                           ^^ source.hydra
-#                                             ^ source.hydra constant.numeric.integer.hydra
-#                                              ^ source.hydra punctuation.separator.type.hydra
-#                                               ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                    ^ source.hydra
-#                                                     ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                       ^^ source.hydra
+#                          ^^^ source.hydra entity.name.type.nominal.hydra
+#                             ^ source.hydra punctuation.definition.fields.begin.hydra
+#                              ^ source.hydra constant.numeric.integer.hydra
+#                               ^ source.hydra punctuation.separator.type.hydra
+#                                ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                     ^^ source.hydra
+#                                       ^ source.hydra constant.numeric.integer.hydra
+#                                        ^ source.hydra punctuation.separator.type.hydra
+#                                         ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                              ^^ source.hydra
+#                                                ^ source.hydra constant.numeric.integer.hydra
+#                                                 ^ source.hydra punctuation.separator.type.hydra
+#                                                  ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                       ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                        ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                         ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                          ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -781,24 +787,25 @@
 #                                                                ^ source.hydra
 #                                                                 ^ source.hydra variable.other.hydra
 #                                                                  ^ source.hydra
->                          {1:int32, 2:int32, 3:int32}}},
+>                          set{1:int32, 2:int32, 3:int32}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                          ^ source.hydra
-#                           ^ source.hydra constant.numeric.integer.hydra
-#                            ^ source.hydra punctuation.separator.type.hydra
-#                             ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                  ^^ source.hydra
-#                                    ^ source.hydra constant.numeric.integer.hydra
-#                                     ^ source.hydra punctuation.separator.type.hydra
-#                                      ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                           ^^ source.hydra
-#                                             ^ source.hydra constant.numeric.integer.hydra
-#                                              ^ source.hydra punctuation.separator.type.hydra
-#                                               ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                    ^ source.hydra
-#                                                     ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                       ^^ source.hydra
+#                          ^^^ source.hydra entity.name.type.nominal.hydra
+#                             ^ source.hydra punctuation.definition.fields.begin.hydra
+#                              ^ source.hydra constant.numeric.integer.hydra
+#                               ^ source.hydra punctuation.separator.type.hydra
+#                                ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                     ^^ source.hydra
+#                                       ^ source.hydra constant.numeric.integer.hydra
+#                                        ^ source.hydra punctuation.separator.type.hydra
+#                                         ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                              ^^ source.hydra
+#                                                ^ source.hydra constant.numeric.integer.hydra
+#                                                 ^ source.hydra punctuation.separator.type.hydra
+#                                                  ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                       ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                        ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                         ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                          ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -942,7 +949,7 @@
 #                                          ^ source.hydra
 #                                           ^ source.hydra
 #                                            ^^ source.hydra
->                    expected = λ_. (λs. `set` (λn. printInt32 n) s) {}}},
+>                    expected = λ_. (λs. `set` (λn. printInt32 n) s)
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^ source.hydra variable.other.member.hydra
 #                            ^ source.hydra
@@ -973,12 +980,14 @@
 #                                                                ^ source.hydra
 #                                                                 ^ source.hydra variable.other.hydra
 #                                                                  ^ source.hydra
-#                                                                   ^ source.hydra
-#                                                                    ^ source.hydra
-#                                                                     ^ source.hydra
-#                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                        ^^ source.hydra
+>                          set{}}},
+#^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                          ^^^ source.hydra entity.name.type.nominal.hydra
+#                             ^ source.hydra punctuation.definition.fields.begin.hydra
+#                              ^ source.hydra punctuation.definition.fields.end.hydra
+#                               ^ source.hydra punctuation.definition.fields.end.hydra
+#                                ^ source.hydra punctuation.definition.fields.end.hydra
+#                                 ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -1153,26 +1162,28 @@
 #                                                                ^ source.hydra
 #                                                                 ^^ source.hydra variable.other.hydra
 #                                                                   ^ source.hydra
->                          (sets.toList {1:int32, 2:int32, 3:int32}),
+>                          (sets.toList
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^ source.hydra
 #                           ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                      ^ source.hydra
-#                                       ^ source.hydra
-#                                        ^ source.hydra constant.numeric.integer.hydra
-#                                         ^ source.hydra punctuation.separator.type.hydra
-#                                          ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                               ^^ source.hydra
-#                                                 ^ source.hydra constant.numeric.integer.hydra
-#                                                  ^ source.hydra punctuation.separator.type.hydra
-#                                                   ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                        ^^ source.hydra
-#                                                          ^ source.hydra constant.numeric.integer.hydra
-#                                                           ^ source.hydra punctuation.separator.type.hydra
-#                                                            ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                                 ^ source.hydra
-#                                                                  ^ source.hydra
-#                                                                   ^^ source.hydra
+>                            set{1:int32, 2:int32, 3:int32}),
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                            ^^^ source.hydra entity.name.type.nominal.hydra
+#                               ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                ^ source.hydra constant.numeric.integer.hydra
+#                                 ^ source.hydra punctuation.separator.type.hydra
+#                                  ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                       ^^ source.hydra
+#                                         ^ source.hydra constant.numeric.integer.hydra
+#                                          ^ source.hydra punctuation.separator.type.hydra
+#                                           ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                ^^ source.hydra
+#                                                  ^ source.hydra constant.numeric.integer.hydra
+#                                                   ^ source.hydra punctuation.separator.type.hydra
+#                                                    ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                         ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                          ^ source.hydra
+#                                                           ^^ source.hydra
 >                    expected = λ_. (λxs. `list` (λn. printInt32 n) xs)
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -1316,26 +1327,28 @@
 #                                                                ^ source.hydra
 #                                                                 ^^ source.hydra variable.other.hydra
 #                                                                   ^ source.hydra
->                          (sets.toList {1:int32, 2:int32, 3:int32}),
+>                          (sets.toList
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^ source.hydra
 #                           ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                      ^ source.hydra
-#                                       ^ source.hydra
-#                                        ^ source.hydra constant.numeric.integer.hydra
-#                                         ^ source.hydra punctuation.separator.type.hydra
-#                                          ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                               ^^ source.hydra
-#                                                 ^ source.hydra constant.numeric.integer.hydra
-#                                                  ^ source.hydra punctuation.separator.type.hydra
-#                                                   ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                        ^^ source.hydra
-#                                                          ^ source.hydra constant.numeric.integer.hydra
-#                                                           ^ source.hydra punctuation.separator.type.hydra
-#                                                            ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                                 ^ source.hydra
-#                                                                  ^ source.hydra
-#                                                                   ^^ source.hydra
+>                            set{1:int32, 2:int32, 3:int32}),
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                            ^^^ source.hydra entity.name.type.nominal.hydra
+#                               ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                ^ source.hydra constant.numeric.integer.hydra
+#                                 ^ source.hydra punctuation.separator.type.hydra
+#                                  ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                       ^^ source.hydra
+#                                         ^ source.hydra constant.numeric.integer.hydra
+#                                          ^ source.hydra punctuation.separator.type.hydra
+#                                           ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                ^^ source.hydra
+#                                                  ^ source.hydra constant.numeric.integer.hydra
+#                                                   ^ source.hydra punctuation.separator.type.hydra
+#                                                    ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                         ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                          ^ source.hydra
+#                                                           ^^ source.hydra
 >                    expected = λ_. (λxs. `list` (λn. printInt32 n) xs)
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -1519,15 +1532,16 @@
 #                                                                ^ source.hydra
 #                                                                 ^^ source.hydra variable.other.hydra
 #                                                                   ^ source.hydra
->                          (sets.toList {}),
+>                          (sets.toList set{}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^ source.hydra
 #                           ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                                      ^ source.hydra
-#                                       ^ source.hydra
-#                                        ^ source.hydra
-#                                         ^ source.hydra
-#                                          ^^ source.hydra
+#                                       ^^^ source.hydra entity.name.type.nominal.hydra
+#                                          ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                           ^ source.hydra punctuation.definition.fields.end.hydra
+#                                            ^ source.hydra
+#                                             ^^ source.hydra
 >                    expected = λ_. (λxs. `list` (λn. printInt32 n) xs)
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -1749,23 +1763,24 @@
 #                            ^ source.hydra constant.numeric.integer.hydra
 #                             ^ source.hydra punctuation.separator.type.hydra
 #                              ^^^^^ source.hydra support.type.literal.integer.hydra
->                            {1:int32, 2:int32, 3:int32}),
+>                            set{1:int32, 2:int32, 3:int32}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                            ^ source.hydra
-#                             ^ source.hydra constant.numeric.integer.hydra
-#                              ^ source.hydra punctuation.separator.type.hydra
-#                               ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                    ^^ source.hydra
-#                                      ^ source.hydra constant.numeric.integer.hydra
-#                                       ^ source.hydra punctuation.separator.type.hydra
-#                                        ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                             ^^ source.hydra
-#                                               ^ source.hydra constant.numeric.integer.hydra
-#                                                ^ source.hydra punctuation.separator.type.hydra
-#                                                 ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                      ^ source.hydra
-#                                                       ^ source.hydra
-#                                                        ^^ source.hydra
+#                            ^^^ source.hydra entity.name.type.nominal.hydra
+#                               ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                ^ source.hydra constant.numeric.integer.hydra
+#                                 ^ source.hydra punctuation.separator.type.hydra
+#                                  ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                       ^^ source.hydra
+#                                         ^ source.hydra constant.numeric.integer.hydra
+#                                          ^ source.hydra punctuation.separator.type.hydra
+#                                           ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                ^^ source.hydra
+#                                                  ^ source.hydra constant.numeric.integer.hydra
+#                                                   ^ source.hydra punctuation.separator.type.hydra
+#                                                    ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                         ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                          ^ source.hydra
+#                                                           ^^ source.hydra
 >                    expected = λ_. (λs. `set` (λn. printInt32 n) s)
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -1797,9 +1812,10 @@
 #                                                                ^ source.hydra
 #                                                                 ^ source.hydra variable.other.hydra
 #                                                                  ^ source.hydra
->                          {
+>                          set{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                          ^ source.hydra
+#                          ^^^ source.hydra entity.name.type.nominal.hydra
+#                             ^ source.hydra punctuation.definition.fields.begin.hydra
 >                            1:int32,
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^ source.hydra constant.numeric.integer.hydra
@@ -1823,7 +1839,7 @@
 #                            ^ source.hydra constant.numeric.integer.hydra
 #                             ^ source.hydra punctuation.separator.type.hydra
 #                              ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                   ^ source.hydra
+#                                   ^ source.hydra punctuation.definition.fields.end.hydra
 #                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                     ^ source.hydra punctuation.definition.fields.end.hydra
 #                                      ^^ source.hydra
@@ -1921,7 +1937,7 @@
 #                                                              ^ source.hydra
 #                                                               ^ source.hydra variable.other.hydra
 #                                                                ^ source.hydra
->                          (sets.insert 1:int32 {}),
+>                          (sets.insert 1:int32 set{}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^ source.hydra
 #                           ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -1930,10 +1946,11 @@
 #                                        ^ source.hydra punctuation.separator.type.hydra
 #                                         ^^^^^ source.hydra support.type.literal.integer.hydra
 #                                              ^ source.hydra
-#                                               ^ source.hydra
-#                                                ^ source.hydra
-#                                                 ^ source.hydra
-#                                                  ^^ source.hydra
+#                                               ^^^ source.hydra entity.name.type.nominal.hydra
+#                                                  ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                                   ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                    ^ source.hydra
+#                                                     ^^ source.hydra
 >                    expected = λ_. (λs. `set` (λn. printInt32 n) s)
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -1965,16 +1982,17 @@
 #                                                                ^ source.hydra
 #                                                                 ^ source.hydra variable.other.hydra
 #                                                                  ^ source.hydra
->                          {1:int32}}},
+>                          set{1:int32}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                          ^ source.hydra
-#                           ^ source.hydra constant.numeric.integer.hydra
-#                            ^ source.hydra punctuation.separator.type.hydra
-#                             ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                  ^ source.hydra
-#                                   ^ source.hydra punctuation.definition.fields.end.hydra
-#                                    ^ source.hydra punctuation.definition.fields.end.hydra
-#                                     ^^ source.hydra
+#                          ^^^ source.hydra entity.name.type.nominal.hydra
+#                             ^ source.hydra punctuation.definition.fields.begin.hydra
+#                              ^ source.hydra constant.numeric.integer.hydra
+#                               ^ source.hydra punctuation.separator.type.hydra
+#                                ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                     ^ source.hydra punctuation.definition.fields.end.hydra
+#                                      ^ source.hydra punctuation.definition.fields.end.hydra
+#                                       ^ source.hydra punctuation.definition.fields.end.hydra
+#                                        ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -2118,23 +2136,24 @@
 #                            ^ source.hydra constant.numeric.integer.hydra
 #                             ^ source.hydra punctuation.separator.type.hydra
 #                              ^^^^^ source.hydra support.type.literal.integer.hydra
->                            {1:int32, 2:int32, 3:int32}),
+>                            set{1:int32, 2:int32, 3:int32}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                            ^ source.hydra
-#                             ^ source.hydra constant.numeric.integer.hydra
-#                              ^ source.hydra punctuation.separator.type.hydra
-#                               ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                    ^^ source.hydra
-#                                      ^ source.hydra constant.numeric.integer.hydra
-#                                       ^ source.hydra punctuation.separator.type.hydra
-#                                        ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                             ^^ source.hydra
-#                                               ^ source.hydra constant.numeric.integer.hydra
-#                                                ^ source.hydra punctuation.separator.type.hydra
-#                                                 ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                      ^ source.hydra
-#                                                       ^ source.hydra
-#                                                        ^^ source.hydra
+#                            ^^^ source.hydra entity.name.type.nominal.hydra
+#                               ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                ^ source.hydra constant.numeric.integer.hydra
+#                                 ^ source.hydra punctuation.separator.type.hydra
+#                                  ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                       ^^ source.hydra
+#                                         ^ source.hydra constant.numeric.integer.hydra
+#                                          ^ source.hydra punctuation.separator.type.hydra
+#                                           ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                ^^ source.hydra
+#                                                  ^ source.hydra constant.numeric.integer.hydra
+#                                                   ^ source.hydra punctuation.separator.type.hydra
+#                                                    ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                         ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                          ^ source.hydra
+#                                                           ^^ source.hydra
 >                    expected = λ_. (λs. `set` (λn. printInt32 n) s)
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -2166,24 +2185,25 @@
 #                                                                ^ source.hydra
 #                                                                 ^ source.hydra variable.other.hydra
 #                                                                  ^ source.hydra
->                          {1:int32, 2:int32, 3:int32}}},
+>                          set{1:int32, 2:int32, 3:int32}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                          ^ source.hydra
-#                           ^ source.hydra constant.numeric.integer.hydra
-#                            ^ source.hydra punctuation.separator.type.hydra
-#                             ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                  ^^ source.hydra
-#                                    ^ source.hydra constant.numeric.integer.hydra
-#                                     ^ source.hydra punctuation.separator.type.hydra
-#                                      ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                           ^^ source.hydra
-#                                             ^ source.hydra constant.numeric.integer.hydra
-#                                              ^ source.hydra punctuation.separator.type.hydra
-#                                               ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                    ^ source.hydra
-#                                                     ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                       ^^ source.hydra
+#                          ^^^ source.hydra entity.name.type.nominal.hydra
+#                             ^ source.hydra punctuation.definition.fields.begin.hydra
+#                              ^ source.hydra constant.numeric.integer.hydra
+#                               ^ source.hydra punctuation.separator.type.hydra
+#                                ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                     ^^ source.hydra
+#                                       ^ source.hydra constant.numeric.integer.hydra
+#                                        ^ source.hydra punctuation.separator.type.hydra
+#                                         ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                              ^^ source.hydra
+#                                                ^ source.hydra constant.numeric.integer.hydra
+#                                                 ^ source.hydra punctuation.separator.type.hydra
+#                                                  ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                       ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                        ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                         ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                          ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -2367,23 +2387,24 @@
 #                            ^ source.hydra constant.numeric.integer.hydra
 #                             ^ source.hydra punctuation.separator.type.hydra
 #                              ^^^^^ source.hydra support.type.literal.integer.hydra
->                            {1:int32, 2:int32, 3:int32}),
+>                            set{1:int32, 2:int32, 3:int32}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                            ^ source.hydra
-#                             ^ source.hydra constant.numeric.integer.hydra
-#                              ^ source.hydra punctuation.separator.type.hydra
-#                               ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                    ^^ source.hydra
-#                                      ^ source.hydra constant.numeric.integer.hydra
-#                                       ^ source.hydra punctuation.separator.type.hydra
-#                                        ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                             ^^ source.hydra
-#                                               ^ source.hydra constant.numeric.integer.hydra
-#                                                ^ source.hydra punctuation.separator.type.hydra
-#                                                 ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                      ^ source.hydra
-#                                                       ^ source.hydra
-#                                                        ^^ source.hydra
+#                            ^^^ source.hydra entity.name.type.nominal.hydra
+#                               ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                ^ source.hydra constant.numeric.integer.hydra
+#                                 ^ source.hydra punctuation.separator.type.hydra
+#                                  ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                       ^^ source.hydra
+#                                         ^ source.hydra constant.numeric.integer.hydra
+#                                          ^ source.hydra punctuation.separator.type.hydra
+#                                           ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                ^^ source.hydra
+#                                                  ^ source.hydra constant.numeric.integer.hydra
+#                                                   ^ source.hydra punctuation.separator.type.hydra
+#                                                    ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                         ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                          ^ source.hydra
+#                                                           ^^ source.hydra
 >                    expected = λ_. (λs. `set` (λn. printInt32 n) s)
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -2415,20 +2436,21 @@
 #                                                                ^ source.hydra
 #                                                                 ^ source.hydra variable.other.hydra
 #                                                                  ^ source.hydra
->                          {1:int32, 3:int32}}},
+>                          set{1:int32, 3:int32}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                          ^ source.hydra
-#                           ^ source.hydra constant.numeric.integer.hydra
-#                            ^ source.hydra punctuation.separator.type.hydra
-#                             ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                  ^^ source.hydra
-#                                    ^ source.hydra constant.numeric.integer.hydra
-#                                     ^ source.hydra punctuation.separator.type.hydra
-#                                      ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                           ^ source.hydra
-#                                            ^ source.hydra punctuation.definition.fields.end.hydra
-#                                             ^ source.hydra punctuation.definition.fields.end.hydra
-#                                              ^^ source.hydra
+#                          ^^^ source.hydra entity.name.type.nominal.hydra
+#                             ^ source.hydra punctuation.definition.fields.begin.hydra
+#                              ^ source.hydra constant.numeric.integer.hydra
+#                               ^ source.hydra punctuation.separator.type.hydra
+#                                ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                     ^^ source.hydra
+#                                       ^ source.hydra constant.numeric.integer.hydra
+#                                        ^ source.hydra punctuation.separator.type.hydra
+#                                         ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                              ^ source.hydra punctuation.definition.fields.end.hydra
+#                                               ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                 ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -2572,23 +2594,24 @@
 #                            ^ source.hydra constant.numeric.integer.hydra
 #                             ^ source.hydra punctuation.separator.type.hydra
 #                              ^^^^^ source.hydra support.type.literal.integer.hydra
->                            {1:int32, 2:int32, 3:int32}),
+>                            set{1:int32, 2:int32, 3:int32}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                            ^ source.hydra
-#                             ^ source.hydra constant.numeric.integer.hydra
-#                              ^ source.hydra punctuation.separator.type.hydra
-#                               ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                    ^^ source.hydra
-#                                      ^ source.hydra constant.numeric.integer.hydra
-#                                       ^ source.hydra punctuation.separator.type.hydra
-#                                        ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                             ^^ source.hydra
-#                                               ^ source.hydra constant.numeric.integer.hydra
-#                                                ^ source.hydra punctuation.separator.type.hydra
-#                                                 ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                      ^ source.hydra
-#                                                       ^ source.hydra
-#                                                        ^^ source.hydra
+#                            ^^^ source.hydra entity.name.type.nominal.hydra
+#                               ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                ^ source.hydra constant.numeric.integer.hydra
+#                                 ^ source.hydra punctuation.separator.type.hydra
+#                                  ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                       ^^ source.hydra
+#                                         ^ source.hydra constant.numeric.integer.hydra
+#                                          ^ source.hydra punctuation.separator.type.hydra
+#                                           ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                ^^ source.hydra
+#                                                  ^ source.hydra constant.numeric.integer.hydra
+#                                                   ^ source.hydra punctuation.separator.type.hydra
+#                                                    ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                         ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                          ^ source.hydra
+#                                                           ^^ source.hydra
 >                    expected = λ_. (λs. `set` (λn. printInt32 n) s)
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -2620,24 +2643,25 @@
 #                                                                ^ source.hydra
 #                                                                 ^ source.hydra variable.other.hydra
 #                                                                  ^ source.hydra
->                          {1:int32, 2:int32, 3:int32}}},
+>                          set{1:int32, 2:int32, 3:int32}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                          ^ source.hydra
-#                           ^ source.hydra constant.numeric.integer.hydra
-#                            ^ source.hydra punctuation.separator.type.hydra
-#                             ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                  ^^ source.hydra
-#                                    ^ source.hydra constant.numeric.integer.hydra
-#                                     ^ source.hydra punctuation.separator.type.hydra
-#                                      ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                           ^^ source.hydra
-#                                             ^ source.hydra constant.numeric.integer.hydra
-#                                              ^ source.hydra punctuation.separator.type.hydra
-#                                               ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                    ^ source.hydra
-#                                                     ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                       ^^ source.hydra
+#                          ^^^ source.hydra entity.name.type.nominal.hydra
+#                             ^ source.hydra punctuation.definition.fields.begin.hydra
+#                              ^ source.hydra constant.numeric.integer.hydra
+#                               ^ source.hydra punctuation.separator.type.hydra
+#                                ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                     ^^ source.hydra
+#                                       ^ source.hydra constant.numeric.integer.hydra
+#                                        ^ source.hydra punctuation.separator.type.hydra
+#                                         ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                              ^^ source.hydra
+#                                                ^ source.hydra constant.numeric.integer.hydra
+#                                                 ^ source.hydra punctuation.separator.type.hydra
+#                                                  ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                       ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                        ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                         ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                          ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -2732,7 +2756,7 @@
 #                                                              ^ source.hydra
 #                                                               ^ source.hydra variable.other.hydra
 #                                                                ^ source.hydra
->                          (sets.delete 1:int32 {}),
+>                          (sets.delete 1:int32 set{}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^ source.hydra
 #                           ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -2741,11 +2765,12 @@
 #                                        ^ source.hydra punctuation.separator.type.hydra
 #                                         ^^^^^ source.hydra support.type.literal.integer.hydra
 #                                              ^ source.hydra
-#                                               ^ source.hydra
-#                                                ^ source.hydra
-#                                                 ^ source.hydra
-#                                                  ^^ source.hydra
->                    expected = λ_. (λs. `set` (λn. printInt32 n) s) {}}},
+#                                               ^^^ source.hydra entity.name.type.nominal.hydra
+#                                                  ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                                   ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                    ^ source.hydra
+#                                                     ^^ source.hydra
+>                    expected = λ_. (λs. `set` (λn. printInt32 n) s)
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^ source.hydra variable.other.member.hydra
 #                            ^ source.hydra
@@ -2776,12 +2801,14 @@
 #                                                                ^ source.hydra
 #                                                                 ^ source.hydra variable.other.hydra
 #                                                                  ^ source.hydra
-#                                                                   ^ source.hydra
-#                                                                    ^ source.hydra
-#                                                                     ^ source.hydra
-#                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                        ^^ source.hydra
+>                          set{}}},
+#^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                          ^^^ source.hydra entity.name.type.nominal.hydra
+#                             ^ source.hydra punctuation.definition.fields.begin.hydra
+#                              ^ source.hydra punctuation.definition.fields.end.hydra
+#                               ^ source.hydra punctuation.definition.fields.end.hydra
+#                                ^ source.hydra punctuation.definition.fields.end.hydra
+#                                 ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -2953,23 +2980,24 @@
 #                            ^ source.hydra constant.numeric.integer.hydra
 #                             ^ source.hydra punctuation.separator.type.hydra
 #                              ^^^^^ source.hydra support.type.literal.integer.hydra
->                            {1:int32, 2:int32, 3:int32}),
+>                            set{1:int32, 2:int32, 3:int32}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                            ^ source.hydra
-#                             ^ source.hydra constant.numeric.integer.hydra
-#                              ^ source.hydra punctuation.separator.type.hydra
-#                               ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                    ^^ source.hydra
-#                                      ^ source.hydra constant.numeric.integer.hydra
-#                                       ^ source.hydra punctuation.separator.type.hydra
-#                                        ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                             ^^ source.hydra
-#                                               ^ source.hydra constant.numeric.integer.hydra
-#                                                ^ source.hydra punctuation.separator.type.hydra
-#                                                 ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                      ^ source.hydra
-#                                                       ^ source.hydra
-#                                                        ^^ source.hydra
+#                            ^^^ source.hydra entity.name.type.nominal.hydra
+#                               ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                ^ source.hydra constant.numeric.integer.hydra
+#                                 ^ source.hydra punctuation.separator.type.hydra
+#                                  ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                       ^^ source.hydra
+#                                         ^ source.hydra constant.numeric.integer.hydra
+#                                          ^ source.hydra punctuation.separator.type.hydra
+#                                           ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                ^^ source.hydra
+#                                                  ^ source.hydra constant.numeric.integer.hydra
+#                                                   ^ source.hydra punctuation.separator.type.hydra
+#                                                    ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                         ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                          ^ source.hydra
+#                                                           ^^ source.hydra
 >                    expected = λ_. (λb. printBoolean b) true}},
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -3125,23 +3153,24 @@
 #                            ^ source.hydra constant.numeric.integer.hydra
 #                             ^ source.hydra punctuation.separator.type.hydra
 #                              ^^^^^ source.hydra support.type.literal.integer.hydra
->                            {1:int32, 2:int32, 3:int32}),
+>                            set{1:int32, 2:int32, 3:int32}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                            ^ source.hydra
-#                             ^ source.hydra constant.numeric.integer.hydra
-#                              ^ source.hydra punctuation.separator.type.hydra
-#                               ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                    ^^ source.hydra
-#                                      ^ source.hydra constant.numeric.integer.hydra
-#                                       ^ source.hydra punctuation.separator.type.hydra
-#                                        ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                             ^^ source.hydra
-#                                               ^ source.hydra constant.numeric.integer.hydra
-#                                                ^ source.hydra punctuation.separator.type.hydra
-#                                                 ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                      ^ source.hydra
-#                                                       ^ source.hydra
-#                                                        ^^ source.hydra
+#                            ^^^ source.hydra entity.name.type.nominal.hydra
+#                               ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                ^ source.hydra constant.numeric.integer.hydra
+#                                 ^ source.hydra punctuation.separator.type.hydra
+#                                  ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                       ^^ source.hydra
+#                                         ^ source.hydra constant.numeric.integer.hydra
+#                                          ^ source.hydra punctuation.separator.type.hydra
+#                                           ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                ^^ source.hydra
+#                                                  ^ source.hydra constant.numeric.integer.hydra
+#                                                   ^ source.hydra punctuation.separator.type.hydra
+#                                                    ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                         ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                          ^ source.hydra
+#                                                           ^^ source.hydra
 >                    expected = λ_. (λb. printBoolean b) false}},
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -3248,7 +3277,7 @@
 #                                                  ^ source.hydra
 #                                                   ^ source.hydra variable.other.hydra
 #                                                    ^ source.hydra
->                          (sets.member 1:int32 {}),
+>                          (sets.member 1:int32 set{}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^ source.hydra
 #                           ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -3257,10 +3286,11 @@
 #                                        ^ source.hydra punctuation.separator.type.hydra
 #                                         ^^^^^ source.hydra support.type.literal.integer.hydra
 #                                              ^ source.hydra
-#                                               ^ source.hydra
-#                                                ^ source.hydra
-#                                                 ^ source.hydra
-#                                                  ^^ source.hydra
+#                                               ^^^ source.hydra entity.name.type.nominal.hydra
+#                                                  ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                                   ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                    ^ source.hydra
+#                                                     ^^ source.hydra
 >                    expected = λ_. (λb. printBoolean b) false}},
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -3418,26 +3448,27 @@
 #                                            ^ source.hydra
 #                                             ^ source.hydra variable.other.hydra
 #                                              ^ source.hydra
->                      (sets.size {1:int32, 2:int32, 3:int32}),
+>                      (sets.size set{1:int32, 2:int32, 3:int32}),
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
 #                       ^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                                ^ source.hydra
-#                                 ^ source.hydra
-#                                  ^ source.hydra constant.numeric.integer.hydra
-#                                   ^ source.hydra punctuation.separator.type.hydra
-#                                    ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                         ^^ source.hydra
-#                                           ^ source.hydra constant.numeric.integer.hydra
-#                                            ^ source.hydra punctuation.separator.type.hydra
-#                                             ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                  ^^ source.hydra
-#                                                    ^ source.hydra constant.numeric.integer.hydra
-#                                                     ^ source.hydra punctuation.separator.type.hydra
-#                                                      ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                           ^ source.hydra
-#                                                            ^ source.hydra
-#                                                             ^^ source.hydra
+#                                 ^^^ source.hydra entity.name.type.nominal.hydra
+#                                    ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                     ^ source.hydra constant.numeric.integer.hydra
+#                                      ^ source.hydra punctuation.separator.type.hydra
+#                                       ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                            ^^ source.hydra
+#                                              ^ source.hydra constant.numeric.integer.hydra
+#                                               ^ source.hydra punctuation.separator.type.hydra
+#                                                ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                     ^^ source.hydra
+#                                                       ^ source.hydra constant.numeric.integer.hydra
+#                                                        ^ source.hydra punctuation.separator.type.hydra
+#                                                         ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                              ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                               ^ source.hydra
+#                                                                ^^ source.hydra
 >                expected = λ_. (λn. printInt32 n) 3:int32}},
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -3546,18 +3577,19 @@
 #                                            ^ source.hydra
 #                                             ^ source.hydra variable.other.hydra
 #                                              ^ source.hydra
->                      (sets.size {42:int32}),
+>                      (sets.size set{42:int32}),
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
 #                       ^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                                ^ source.hydra
-#                                 ^ source.hydra
-#                                  ^^ source.hydra constant.numeric.integer.hydra
-#                                    ^ source.hydra punctuation.separator.type.hydra
-#                                     ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                          ^ source.hydra
-#                                           ^ source.hydra
-#                                            ^^ source.hydra
+#                                 ^^^ source.hydra entity.name.type.nominal.hydra
+#                                    ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                     ^^ source.hydra constant.numeric.integer.hydra
+#                                       ^ source.hydra punctuation.separator.type.hydra
+#                                        ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                             ^ source.hydra punctuation.definition.fields.end.hydra
+#                                              ^ source.hydra
+#                                               ^^ source.hydra
 >                expected = λ_. (λn. printInt32 n) 1:int32}},
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -3647,7 +3679,7 @@
 #                         ^ source.hydra
 #                          ^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                           ^ source.hydra punctuation.definition.fields.begin.hydra
->                actual = λ_. (λn. printInt32 n) (sets.size {}),
+>                actual = λ_. (λn. printInt32 n) (sets.size set{}),
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^ source.hydra variable.other.member.hydra
 #                      ^ source.hydra
@@ -3670,10 +3702,11 @@
 #                                                ^ source.hydra
 #                                                 ^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                                                          ^ source.hydra
-#                                                           ^ source.hydra
-#                                                            ^ source.hydra
-#                                                             ^ source.hydra
-#                                                              ^^ source.hydra
+#                                                           ^^^ source.hydra entity.name.type.nominal.hydra
+#                                                              ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                                               ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                ^ source.hydra
+#                                                                 ^^ source.hydra
 >                expected = λ_. (λn. printInt32 n) 0:int32}},
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -3803,7 +3836,7 @@
 #                         ^ source.hydra
 #                          ^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                           ^ source.hydra punctuation.definition.fields.begin.hydra
->                actual = λ_. (λb. printBoolean b) (sets.isEmpty {}),
+>                actual = λ_. (λb. printBoolean b)
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^ source.hydra variable.other.member.hydra
 #                      ^ source.hydra
@@ -3822,14 +3855,16 @@
 #                                              ^ source.hydra
 #                                               ^ source.hydra variable.other.hydra
 #                                                ^ source.hydra
-#                                                 ^ source.hydra
-#                                                  ^ source.hydra
-#                                                   ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                                               ^ source.hydra
-#                                                                ^ source.hydra
-#                                                                 ^ source.hydra
-#                                                                  ^ source.hydra
-#                                                                   ^^ source.hydra
+>                      (sets.isEmpty set{}),
+#^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                      ^ source.hydra
+#                       ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                   ^ source.hydra
+#                                    ^^^ source.hydra entity.name.type.nominal.hydra
+#                                       ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                        ^ source.hydra punctuation.definition.fields.end.hydra
+#                                         ^ source.hydra
+#                                          ^^ source.hydra
 >                expected = λ_. (λb. printBoolean b) true}},
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -3936,22 +3971,23 @@
 #                                              ^ source.hydra
 #                                               ^ source.hydra variable.other.hydra
 #                                                ^ source.hydra
->                      (sets.isEmpty {1:int32, 2:int32}),
+>                      (sets.isEmpty set{1:int32, 2:int32}),
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
 #                       ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                                   ^ source.hydra
-#                                    ^ source.hydra
-#                                     ^ source.hydra constant.numeric.integer.hydra
-#                                      ^ source.hydra punctuation.separator.type.hydra
-#                                       ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                            ^^ source.hydra
-#                                              ^ source.hydra constant.numeric.integer.hydra
-#                                               ^ source.hydra punctuation.separator.type.hydra
-#                                                ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                     ^ source.hydra
-#                                                      ^ source.hydra
-#                                                       ^^ source.hydra
+#                                    ^^^ source.hydra entity.name.type.nominal.hydra
+#                                       ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                        ^ source.hydra constant.numeric.integer.hydra
+#                                         ^ source.hydra punctuation.separator.type.hydra
+#                                          ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                               ^^ source.hydra
+#                                                 ^ source.hydra constant.numeric.integer.hydra
+#                                                  ^ source.hydra punctuation.separator.type.hydra
+#                                                   ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                        ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                         ^ source.hydra
+#                                                          ^^ source.hydra
 >                expected = λ_. (λb. printBoolean b) false}},
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -4143,30 +4179,32 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^ source.hydra
 #                           ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                            {1:int32, 2:int32}
+>                            set{1:int32, 2:int32}
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                            ^ source.hydra
-#                             ^ source.hydra constant.numeric.integer.hydra
-#                              ^ source.hydra punctuation.separator.type.hydra
-#                               ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                    ^^ source.hydra
-#                                      ^ source.hydra constant.numeric.integer.hydra
-#                                       ^ source.hydra punctuation.separator.type.hydra
-#                                        ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                             ^ source.hydra
->                            {2:int32, 3:int32}),
+#                            ^^^ source.hydra entity.name.type.nominal.hydra
+#                               ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                ^ source.hydra constant.numeric.integer.hydra
+#                                 ^ source.hydra punctuation.separator.type.hydra
+#                                  ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                       ^^ source.hydra
+#                                         ^ source.hydra constant.numeric.integer.hydra
+#                                          ^ source.hydra punctuation.separator.type.hydra
+#                                           ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                ^ source.hydra punctuation.definition.fields.end.hydra
+>                            set{2:int32, 3:int32}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                            ^ source.hydra
-#                             ^ source.hydra constant.numeric.integer.hydra
-#                              ^ source.hydra punctuation.separator.type.hydra
-#                               ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                    ^^ source.hydra
-#                                      ^ source.hydra constant.numeric.integer.hydra
-#                                       ^ source.hydra punctuation.separator.type.hydra
-#                                        ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                             ^ source.hydra
-#                                              ^ source.hydra
-#                                               ^^ source.hydra
+#                            ^^^ source.hydra entity.name.type.nominal.hydra
+#                               ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                ^ source.hydra constant.numeric.integer.hydra
+#                                 ^ source.hydra punctuation.separator.type.hydra
+#                                  ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                       ^^ source.hydra
+#                                         ^ source.hydra constant.numeric.integer.hydra
+#                                          ^ source.hydra punctuation.separator.type.hydra
+#                                           ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                 ^ source.hydra
+#                                                  ^^ source.hydra
 >                    expected = λ_. (λs. `set` (λn. printInt32 n) s)
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -4198,24 +4236,25 @@
 #                                                                ^ source.hydra
 #                                                                 ^ source.hydra variable.other.hydra
 #                                                                  ^ source.hydra
->                          {1:int32, 2:int32, 3:int32}}},
+>                          set{1:int32, 2:int32, 3:int32}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                          ^ source.hydra
-#                           ^ source.hydra constant.numeric.integer.hydra
-#                            ^ source.hydra punctuation.separator.type.hydra
-#                             ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                  ^^ source.hydra
-#                                    ^ source.hydra constant.numeric.integer.hydra
-#                                     ^ source.hydra punctuation.separator.type.hydra
-#                                      ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                           ^^ source.hydra
-#                                             ^ source.hydra constant.numeric.integer.hydra
-#                                              ^ source.hydra punctuation.separator.type.hydra
-#                                               ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                    ^ source.hydra
-#                                                     ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                       ^^ source.hydra
+#                          ^^^ source.hydra entity.name.type.nominal.hydra
+#                             ^ source.hydra punctuation.definition.fields.begin.hydra
+#                              ^ source.hydra constant.numeric.integer.hydra
+#                               ^ source.hydra punctuation.separator.type.hydra
+#                                ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                     ^^ source.hydra
+#                                       ^ source.hydra constant.numeric.integer.hydra
+#                                        ^ source.hydra punctuation.separator.type.hydra
+#                                         ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                              ^^ source.hydra
+#                                                ^ source.hydra constant.numeric.integer.hydra
+#                                                 ^ source.hydra punctuation.separator.type.hydra
+#                                                  ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                       ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                        ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                         ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                          ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -4350,25 +4389,27 @@
 #                                                              ^ source.hydra
 #                                                               ^ source.hydra variable.other.hydra
 #                                                                ^ source.hydra
->                          (sets.union {1:int32, 2:int32} {}),
+>                          (sets.union set{1:int32, 2:int32} set{}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^ source.hydra
 #                           ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                                     ^ source.hydra
-#                                      ^ source.hydra
-#                                       ^ source.hydra constant.numeric.integer.hydra
-#                                        ^ source.hydra punctuation.separator.type.hydra
-#                                         ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                              ^^ source.hydra
-#                                                ^ source.hydra constant.numeric.integer.hydra
-#                                                 ^ source.hydra punctuation.separator.type.hydra
-#                                                  ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                       ^ source.hydra
-#                                                        ^ source.hydra
-#                                                         ^ source.hydra
-#                                                          ^ source.hydra
+#                                      ^^^ source.hydra entity.name.type.nominal.hydra
+#                                         ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                          ^ source.hydra constant.numeric.integer.hydra
+#                                           ^ source.hydra punctuation.separator.type.hydra
+#                                            ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                 ^^ source.hydra
+#                                                   ^ source.hydra constant.numeric.integer.hydra
+#                                                    ^ source.hydra punctuation.separator.type.hydra
+#                                                     ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                          ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                           ^ source.hydra
-#                                                            ^^ source.hydra
+#                                                            ^^^ source.hydra entity.name.type.nominal.hydra
+#                                                               ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                                                ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                 ^ source.hydra
+#                                                                  ^^ source.hydra
 >                    expected = λ_. (λs. `set` (λn. printInt32 n) s)
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -4400,20 +4441,21 @@
 #                                                                ^ source.hydra
 #                                                                 ^ source.hydra variable.other.hydra
 #                                                                  ^ source.hydra
->                          {1:int32, 2:int32}}},
+>                          set{1:int32, 2:int32}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                          ^ source.hydra
-#                           ^ source.hydra constant.numeric.integer.hydra
-#                            ^ source.hydra punctuation.separator.type.hydra
-#                             ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                  ^^ source.hydra
-#                                    ^ source.hydra constant.numeric.integer.hydra
-#                                     ^ source.hydra punctuation.separator.type.hydra
-#                                      ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                           ^ source.hydra
-#                                            ^ source.hydra punctuation.definition.fields.end.hydra
-#                                             ^ source.hydra punctuation.definition.fields.end.hydra
-#                                              ^^ source.hydra
+#                          ^^^ source.hydra entity.name.type.nominal.hydra
+#                             ^ source.hydra punctuation.definition.fields.begin.hydra
+#                              ^ source.hydra constant.numeric.integer.hydra
+#                               ^ source.hydra punctuation.separator.type.hydra
+#                                ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                     ^^ source.hydra
+#                                       ^ source.hydra constant.numeric.integer.hydra
+#                                        ^ source.hydra punctuation.separator.type.hydra
+#                                         ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                              ^ source.hydra punctuation.definition.fields.end.hydra
+#                                               ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                 ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -4508,25 +4550,27 @@
 #                                                              ^ source.hydra
 #                                                               ^ source.hydra variable.other.hydra
 #                                                                ^ source.hydra
->                          (sets.union {} {1:int32, 2:int32}),
+>                          (sets.union set{} set{1:int32, 2:int32}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^ source.hydra
 #                           ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                                     ^ source.hydra
-#                                      ^ source.hydra
-#                                       ^ source.hydra
-#                                        ^ source.hydra
-#                                         ^ source.hydra
-#                                          ^ source.hydra constant.numeric.integer.hydra
-#                                           ^ source.hydra punctuation.separator.type.hydra
-#                                            ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                 ^^ source.hydra
-#                                                   ^ source.hydra constant.numeric.integer.hydra
-#                                                    ^ source.hydra punctuation.separator.type.hydra
-#                                                     ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                          ^ source.hydra
-#                                                           ^ source.hydra
-#                                                            ^^ source.hydra
+#                                      ^^^ source.hydra entity.name.type.nominal.hydra
+#                                         ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                          ^ source.hydra punctuation.definition.fields.end.hydra
+#                                           ^ source.hydra
+#                                            ^^^ source.hydra entity.name.type.nominal.hydra
+#                                               ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                                ^ source.hydra constant.numeric.integer.hydra
+#                                                 ^ source.hydra punctuation.separator.type.hydra
+#                                                  ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                       ^^ source.hydra
+#                                                         ^ source.hydra constant.numeric.integer.hydra
+#                                                          ^ source.hydra punctuation.separator.type.hydra
+#                                                           ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                                ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                 ^ source.hydra
+#                                                                  ^^ source.hydra
 >                    expected = λ_. (λs. `set` (λn. printInt32 n) s)
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -4558,20 +4602,21 @@
 #                                                                ^ source.hydra
 #                                                                 ^ source.hydra variable.other.hydra
 #                                                                  ^ source.hydra
->                          {1:int32, 2:int32}}},
+>                          set{1:int32, 2:int32}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                          ^ source.hydra
-#                           ^ source.hydra constant.numeric.integer.hydra
-#                            ^ source.hydra punctuation.separator.type.hydra
-#                             ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                  ^^ source.hydra
-#                                    ^ source.hydra constant.numeric.integer.hydra
-#                                     ^ source.hydra punctuation.separator.type.hydra
-#                                      ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                           ^ source.hydra
-#                                            ^ source.hydra punctuation.definition.fields.end.hydra
-#                                             ^ source.hydra punctuation.definition.fields.end.hydra
-#                                              ^^ source.hydra
+#                          ^^^ source.hydra entity.name.type.nominal.hydra
+#                             ^ source.hydra punctuation.definition.fields.begin.hydra
+#                              ^ source.hydra constant.numeric.integer.hydra
+#                               ^ source.hydra punctuation.separator.type.hydra
+#                                ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                     ^^ source.hydra
+#                                       ^ source.hydra constant.numeric.integer.hydra
+#                                        ^ source.hydra punctuation.separator.type.hydra
+#                                         ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                              ^ source.hydra punctuation.definition.fields.end.hydra
+#                                               ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                 ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -4750,41 +4795,44 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^ source.hydra
 #                           ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                            [{1:int32, 2:int32}, {2:int32, 3:int32}, {3:int32, 4:int32}]),
+>                            [set{1:int32, 2:int32}, set{2:int32, 3:int32}, set{3:int32, 4:int32}]),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^ source.hydra
-#                             ^ source.hydra
-#                              ^ source.hydra constant.numeric.integer.hydra
-#                               ^ source.hydra punctuation.separator.type.hydra
-#                                ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                     ^^ source.hydra
-#                                       ^ source.hydra constant.numeric.integer.hydra
-#                                        ^ source.hydra punctuation.separator.type.hydra
-#                                         ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                              ^ source.hydra
-#                                               ^^ source.hydra
-#                                                 ^ source.hydra
-#                                                  ^ source.hydra constant.numeric.integer.hydra
-#                                                   ^ source.hydra punctuation.separator.type.hydra
-#                                                    ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                         ^^ source.hydra
-#                                                           ^ source.hydra constant.numeric.integer.hydra
-#                                                            ^ source.hydra punctuation.separator.type.hydra
-#                                                             ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                                  ^ source.hydra
-#                                                                   ^^ source.hydra
-#                                                                     ^ source.hydra
-#                                                                      ^ source.hydra constant.numeric.integer.hydra
-#                                                                       ^ source.hydra punctuation.separator.type.hydra
-#                                                                        ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                                             ^^ source.hydra
+#                             ^^^ source.hydra entity.name.type.nominal.hydra
+#                                ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                 ^ source.hydra constant.numeric.integer.hydra
+#                                  ^ source.hydra punctuation.separator.type.hydra
+#                                   ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                        ^^ source.hydra
+#                                          ^ source.hydra constant.numeric.integer.hydra
+#                                           ^ source.hydra punctuation.separator.type.hydra
+#                                            ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                 ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                  ^^ source.hydra
+#                                                    ^^^ source.hydra entity.name.type.nominal.hydra
+#                                                       ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                                        ^ source.hydra constant.numeric.integer.hydra
+#                                                         ^ source.hydra punctuation.separator.type.hydra
+#                                                          ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                               ^^ source.hydra
+#                                                                 ^ source.hydra constant.numeric.integer.hydra
+#                                                                  ^ source.hydra punctuation.separator.type.hydra
+#                                                                   ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                                        ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                         ^^ source.hydra
+#                                                                           ^^^ source.hydra entity.name.type.nominal.hydra
+#                                                                              ^ source.hydra punctuation.definition.fields.begin.hydra
 #                                                                               ^ source.hydra constant.numeric.integer.hydra
 #                                                                                ^ source.hydra punctuation.separator.type.hydra
 #                                                                                 ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                                                      ^ source.hydra
-#                                                                                       ^ source.hydra
-#                                                                                        ^ source.hydra
-#                                                                                         ^^ source.hydra
+#                                                                                      ^^ source.hydra
+#                                                                                        ^ source.hydra constant.numeric.integer.hydra
+#                                                                                         ^ source.hydra punctuation.separator.type.hydra
+#                                                                                          ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                                                               ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                                ^ source.hydra
+#                                                                                                 ^ source.hydra
+#                                                                                                  ^^ source.hydra
 >                    expected = λ_. (λs. `set` (λn. printInt32 n) s)
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -4816,9 +4864,10 @@
 #                                                                ^ source.hydra
 #                                                                 ^ source.hydra variable.other.hydra
 #                                                                  ^ source.hydra
->                          {
+>                          set{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                          ^ source.hydra
+#                          ^^^ source.hydra entity.name.type.nominal.hydra
+#                             ^ source.hydra punctuation.definition.fields.begin.hydra
 >                            1:int32,
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^ source.hydra constant.numeric.integer.hydra
@@ -4842,7 +4891,7 @@
 #                            ^ source.hydra constant.numeric.integer.hydra
 #                             ^ source.hydra punctuation.separator.type.hydra
 #                              ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                   ^ source.hydra
+#                                   ^ source.hydra punctuation.definition.fields.end.hydra
 #                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                     ^ source.hydra punctuation.definition.fields.end.hydra
 #                                      ^^ source.hydra
@@ -4944,30 +4993,33 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^ source.hydra
 #                           ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                            [{1:int32, 2:int32}, {}, {3:int32}]),
+>                            [set{1:int32, 2:int32}, set{}, set{3:int32}]),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^ source.hydra
-#                             ^ source.hydra
-#                              ^ source.hydra constant.numeric.integer.hydra
-#                               ^ source.hydra punctuation.separator.type.hydra
-#                                ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                     ^^ source.hydra
-#                                       ^ source.hydra constant.numeric.integer.hydra
-#                                        ^ source.hydra punctuation.separator.type.hydra
-#                                         ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                              ^ source.hydra
-#                                               ^^ source.hydra
-#                                                 ^ source.hydra
-#                                                  ^ source.hydra
-#                                                   ^^ source.hydra
-#                                                     ^ source.hydra
-#                                                      ^ source.hydra constant.numeric.integer.hydra
-#                                                       ^ source.hydra punctuation.separator.type.hydra
-#                                                        ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                             ^ source.hydra
-#                                                              ^ source.hydra
-#                                                               ^ source.hydra
-#                                                                ^^ source.hydra
+#                             ^^^ source.hydra entity.name.type.nominal.hydra
+#                                ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                 ^ source.hydra constant.numeric.integer.hydra
+#                                  ^ source.hydra punctuation.separator.type.hydra
+#                                   ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                        ^^ source.hydra
+#                                          ^ source.hydra constant.numeric.integer.hydra
+#                                           ^ source.hydra punctuation.separator.type.hydra
+#                                            ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                 ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                  ^^ source.hydra
+#                                                    ^^^ source.hydra entity.name.type.nominal.hydra
+#                                                       ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                                        ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                         ^^ source.hydra
+#                                                           ^^^ source.hydra entity.name.type.nominal.hydra
+#                                                              ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                                               ^ source.hydra constant.numeric.integer.hydra
+#                                                                ^ source.hydra punctuation.separator.type.hydra
+#                                                                 ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                       ^ source.hydra
+#                                                                        ^ source.hydra
+#                                                                         ^^ source.hydra
 >                    expected = λ_. (λs. `set` (λn. printInt32 n) s)
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -4999,24 +5051,25 @@
 #                                                                ^ source.hydra
 #                                                                 ^ source.hydra variable.other.hydra
 #                                                                  ^ source.hydra
->                          {1:int32, 2:int32, 3:int32}}},
+>                          set{1:int32, 2:int32, 3:int32}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                          ^ source.hydra
-#                           ^ source.hydra constant.numeric.integer.hydra
-#                            ^ source.hydra punctuation.separator.type.hydra
-#                             ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                  ^^ source.hydra
-#                                    ^ source.hydra constant.numeric.integer.hydra
-#                                     ^ source.hydra punctuation.separator.type.hydra
-#                                      ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                           ^^ source.hydra
-#                                             ^ source.hydra constant.numeric.integer.hydra
-#                                              ^ source.hydra punctuation.separator.type.hydra
-#                                               ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                    ^ source.hydra
-#                                                     ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                       ^^ source.hydra
+#                          ^^^ source.hydra entity.name.type.nominal.hydra
+#                             ^ source.hydra punctuation.definition.fields.begin.hydra
+#                              ^ source.hydra constant.numeric.integer.hydra
+#                               ^ source.hydra punctuation.separator.type.hydra
+#                                ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                     ^^ source.hydra
+#                                       ^ source.hydra constant.numeric.integer.hydra
+#                                        ^ source.hydra punctuation.separator.type.hydra
+#                                         ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                              ^^ source.hydra
+#                                                ^ source.hydra constant.numeric.integer.hydra
+#                                                 ^ source.hydra punctuation.separator.type.hydra
+#                                                  ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                       ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                        ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                         ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                          ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -5115,25 +5168,26 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^ source.hydra
 #                           ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                            [{1:int32, 2:int32, 3:int32}]),
+>                            [set{1:int32, 2:int32, 3:int32}]),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^ source.hydra
-#                             ^ source.hydra
-#                              ^ source.hydra constant.numeric.integer.hydra
-#                               ^ source.hydra punctuation.separator.type.hydra
-#                                ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                     ^^ source.hydra
-#                                       ^ source.hydra constant.numeric.integer.hydra
-#                                        ^ source.hydra punctuation.separator.type.hydra
-#                                         ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                              ^^ source.hydra
-#                                                ^ source.hydra constant.numeric.integer.hydra
-#                                                 ^ source.hydra punctuation.separator.type.hydra
-#                                                  ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                       ^ source.hydra
-#                                                        ^ source.hydra
-#                                                         ^ source.hydra
-#                                                          ^^ source.hydra
+#                             ^^^ source.hydra entity.name.type.nominal.hydra
+#                                ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                 ^ source.hydra constant.numeric.integer.hydra
+#                                  ^ source.hydra punctuation.separator.type.hydra
+#                                   ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                        ^^ source.hydra
+#                                          ^ source.hydra constant.numeric.integer.hydra
+#                                           ^ source.hydra punctuation.separator.type.hydra
+#                                            ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                 ^^ source.hydra
+#                                                   ^ source.hydra constant.numeric.integer.hydra
+#                                                    ^ source.hydra punctuation.separator.type.hydra
+#                                                     ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                          ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                           ^ source.hydra
+#                                                            ^ source.hydra
+#                                                             ^^ source.hydra
 >                    expected = λ_. (λs. `set` (λn. printInt32 n) s)
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -5165,24 +5219,25 @@
 #                                                                ^ source.hydra
 #                                                                 ^ source.hydra variable.other.hydra
 #                                                                  ^ source.hydra
->                          {1:int32, 2:int32, 3:int32}}},
+>                          set{1:int32, 2:int32, 3:int32}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                          ^ source.hydra
-#                           ^ source.hydra constant.numeric.integer.hydra
-#                            ^ source.hydra punctuation.separator.type.hydra
-#                             ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                  ^^ source.hydra
-#                                    ^ source.hydra constant.numeric.integer.hydra
-#                                     ^ source.hydra punctuation.separator.type.hydra
-#                                      ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                           ^^ source.hydra
-#                                             ^ source.hydra constant.numeric.integer.hydra
-#                                              ^ source.hydra punctuation.separator.type.hydra
-#                                               ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                    ^ source.hydra
-#                                                     ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                       ^^ source.hydra
+#                          ^^^ source.hydra entity.name.type.nominal.hydra
+#                             ^ source.hydra punctuation.definition.fields.begin.hydra
+#                              ^ source.hydra constant.numeric.integer.hydra
+#                               ^ source.hydra punctuation.separator.type.hydra
+#                                ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                     ^^ source.hydra
+#                                       ^ source.hydra constant.numeric.integer.hydra
+#                                        ^ source.hydra punctuation.separator.type.hydra
+#                                         ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                              ^^ source.hydra
+#                                                ^ source.hydra constant.numeric.integer.hydra
+#                                                 ^ source.hydra punctuation.separator.type.hydra
+#                                                  ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                       ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                        ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                         ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                          ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -5326,7 +5381,7 @@
 #                                        ^ source.hydra
 #                                         ^ source.hydra
 #                                          ^^ source.hydra
->                    expected = λ_. (λs. `set` (λn. printInt32 n) s) {}}},
+>                    expected = λ_. (λs. `set` (λn. printInt32 n) s)
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^ source.hydra variable.other.member.hydra
 #                            ^ source.hydra
@@ -5357,12 +5412,14 @@
 #                                                                ^ source.hydra
 #                                                                 ^ source.hydra variable.other.hydra
 #                                                                  ^ source.hydra
-#                                                                   ^ source.hydra
-#                                                                    ^ source.hydra
-#                                                                     ^ source.hydra
-#                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                        ^^ source.hydra
+>                          set{}}},
+#^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                          ^^^ source.hydra entity.name.type.nominal.hydra
+#                             ^ source.hydra punctuation.definition.fields.begin.hydra
+#                              ^ source.hydra punctuation.definition.fields.end.hydra
+#                               ^ source.hydra punctuation.definition.fields.end.hydra
+#                                ^ source.hydra punctuation.definition.fields.end.hydra
+#                                 ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -5541,38 +5598,40 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^ source.hydra
 #                           ^^^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                            {1:int32, 2:int32, 3:int32}
+>                            set{1:int32, 2:int32, 3:int32}
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                            ^ source.hydra
-#                             ^ source.hydra constant.numeric.integer.hydra
-#                              ^ source.hydra punctuation.separator.type.hydra
-#                               ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                    ^^ source.hydra
-#                                      ^ source.hydra constant.numeric.integer.hydra
-#                                       ^ source.hydra punctuation.separator.type.hydra
-#                                        ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                             ^^ source.hydra
-#                                               ^ source.hydra constant.numeric.integer.hydra
-#                                                ^ source.hydra punctuation.separator.type.hydra
-#                                                 ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                      ^ source.hydra
->                            {2:int32, 3:int32, 4:int32}),
+#                            ^^^ source.hydra entity.name.type.nominal.hydra
+#                               ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                ^ source.hydra constant.numeric.integer.hydra
+#                                 ^ source.hydra punctuation.separator.type.hydra
+#                                  ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                       ^^ source.hydra
+#                                         ^ source.hydra constant.numeric.integer.hydra
+#                                          ^ source.hydra punctuation.separator.type.hydra
+#                                           ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                ^^ source.hydra
+#                                                  ^ source.hydra constant.numeric.integer.hydra
+#                                                   ^ source.hydra punctuation.separator.type.hydra
+#                                                    ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                         ^ source.hydra punctuation.definition.fields.end.hydra
+>                            set{2:int32, 3:int32, 4:int32}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                            ^ source.hydra
-#                             ^ source.hydra constant.numeric.integer.hydra
-#                              ^ source.hydra punctuation.separator.type.hydra
-#                               ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                    ^^ source.hydra
-#                                      ^ source.hydra constant.numeric.integer.hydra
-#                                       ^ source.hydra punctuation.separator.type.hydra
-#                                        ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                             ^^ source.hydra
-#                                               ^ source.hydra constant.numeric.integer.hydra
-#                                                ^ source.hydra punctuation.separator.type.hydra
-#                                                 ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                      ^ source.hydra
-#                                                       ^ source.hydra
-#                                                        ^^ source.hydra
+#                            ^^^ source.hydra entity.name.type.nominal.hydra
+#                               ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                ^ source.hydra constant.numeric.integer.hydra
+#                                 ^ source.hydra punctuation.separator.type.hydra
+#                                  ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                       ^^ source.hydra
+#                                         ^ source.hydra constant.numeric.integer.hydra
+#                                          ^ source.hydra punctuation.separator.type.hydra
+#                                           ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                ^^ source.hydra
+#                                                  ^ source.hydra constant.numeric.integer.hydra
+#                                                   ^ source.hydra punctuation.separator.type.hydra
+#                                                    ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                         ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                          ^ source.hydra
+#                                                           ^^ source.hydra
 >                    expected = λ_. (λs. `set` (λn. printInt32 n) s)
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -5604,20 +5663,21 @@
 #                                                                ^ source.hydra
 #                                                                 ^ source.hydra variable.other.hydra
 #                                                                  ^ source.hydra
->                          {2:int32, 3:int32}}},
+>                          set{2:int32, 3:int32}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                          ^ source.hydra
-#                           ^ source.hydra constant.numeric.integer.hydra
-#                            ^ source.hydra punctuation.separator.type.hydra
-#                             ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                  ^^ source.hydra
-#                                    ^ source.hydra constant.numeric.integer.hydra
-#                                     ^ source.hydra punctuation.separator.type.hydra
-#                                      ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                           ^ source.hydra
-#                                            ^ source.hydra punctuation.definition.fields.end.hydra
-#                                             ^ source.hydra punctuation.definition.fields.end.hydra
-#                                              ^^ source.hydra
+#                          ^^^ source.hydra entity.name.type.nominal.hydra
+#                             ^ source.hydra punctuation.definition.fields.begin.hydra
+#                              ^ source.hydra constant.numeric.integer.hydra
+#                               ^ source.hydra punctuation.separator.type.hydra
+#                                ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                     ^^ source.hydra
+#                                       ^ source.hydra constant.numeric.integer.hydra
+#                                        ^ source.hydra punctuation.separator.type.hydra
+#                                         ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                              ^ source.hydra punctuation.definition.fields.end.hydra
+#                                               ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                 ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -5756,31 +5816,33 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^ source.hydra
 #                           ^^^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                            {1:int32, 2:int32}
+>                            set{1:int32, 2:int32}
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                            ^ source.hydra
-#                             ^ source.hydra constant.numeric.integer.hydra
-#                              ^ source.hydra punctuation.separator.type.hydra
-#                               ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                    ^^ source.hydra
-#                                      ^ source.hydra constant.numeric.integer.hydra
-#                                       ^ source.hydra punctuation.separator.type.hydra
-#                                        ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                             ^ source.hydra
->                            {3:int32, 4:int32}),
+#                            ^^^ source.hydra entity.name.type.nominal.hydra
+#                               ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                ^ source.hydra constant.numeric.integer.hydra
+#                                 ^ source.hydra punctuation.separator.type.hydra
+#                                  ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                       ^^ source.hydra
+#                                         ^ source.hydra constant.numeric.integer.hydra
+#                                          ^ source.hydra punctuation.separator.type.hydra
+#                                           ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                ^ source.hydra punctuation.definition.fields.end.hydra
+>                            set{3:int32, 4:int32}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                            ^ source.hydra
-#                             ^ source.hydra constant.numeric.integer.hydra
-#                              ^ source.hydra punctuation.separator.type.hydra
-#                               ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                    ^^ source.hydra
-#                                      ^ source.hydra constant.numeric.integer.hydra
-#                                       ^ source.hydra punctuation.separator.type.hydra
-#                                        ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                             ^ source.hydra
-#                                              ^ source.hydra
-#                                               ^^ source.hydra
->                    expected = λ_. (λs. `set` (λn. printInt32 n) s) {}}},
+#                            ^^^ source.hydra entity.name.type.nominal.hydra
+#                               ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                ^ source.hydra constant.numeric.integer.hydra
+#                                 ^ source.hydra punctuation.separator.type.hydra
+#                                  ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                       ^^ source.hydra
+#                                         ^ source.hydra constant.numeric.integer.hydra
+#                                          ^ source.hydra punctuation.separator.type.hydra
+#                                           ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                 ^ source.hydra
+#                                                  ^^ source.hydra
+>                    expected = λ_. (λs. `set` (λn. printInt32 n) s)
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^ source.hydra variable.other.member.hydra
 #                            ^ source.hydra
@@ -5811,12 +5873,14 @@
 #                                                                ^ source.hydra
 #                                                                 ^ source.hydra variable.other.hydra
 #                                                                  ^ source.hydra
-#                                                                   ^ source.hydra
-#                                                                    ^ source.hydra
-#                                                                     ^ source.hydra
-#                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                        ^^ source.hydra
+>                          set{}}},
+#^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                          ^^^ source.hydra entity.name.type.nominal.hydra
+#                             ^ source.hydra punctuation.definition.fields.begin.hydra
+#                              ^ source.hydra punctuation.definition.fields.end.hydra
+#                               ^ source.hydra punctuation.definition.fields.end.hydra
+#                                ^ source.hydra punctuation.definition.fields.end.hydra
+#                                 ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -5911,26 +5975,30 @@
 #                                                              ^ source.hydra
 #                                                               ^ source.hydra variable.other.hydra
 #                                                                ^ source.hydra
->                          (sets.intersection {1:int32, 2:int32} {}),
+>                          (sets.intersection
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^ source.hydra
 #                           ^^^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                            ^ source.hydra
-#                                             ^ source.hydra
-#                                              ^ source.hydra constant.numeric.integer.hydra
-#                                               ^ source.hydra punctuation.separator.type.hydra
-#                                                ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                     ^^ source.hydra
-#                                                       ^ source.hydra constant.numeric.integer.hydra
-#                                                        ^ source.hydra punctuation.separator.type.hydra
-#                                                         ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                              ^ source.hydra
-#                                                               ^ source.hydra
-#                                                                ^ source.hydra
-#                                                                 ^ source.hydra
-#                                                                  ^ source.hydra
-#                                                                   ^^ source.hydra
->                    expected = λ_. (λs. `set` (λn. printInt32 n) s) {}}},
+>                            set{1:int32, 2:int32}
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                            ^^^ source.hydra entity.name.type.nominal.hydra
+#                               ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                ^ source.hydra constant.numeric.integer.hydra
+#                                 ^ source.hydra punctuation.separator.type.hydra
+#                                  ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                       ^^ source.hydra
+#                                         ^ source.hydra constant.numeric.integer.hydra
+#                                          ^ source.hydra punctuation.separator.type.hydra
+#                                           ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                ^ source.hydra punctuation.definition.fields.end.hydra
+>                            set{}),
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                            ^^^ source.hydra entity.name.type.nominal.hydra
+#                               ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                ^ source.hydra punctuation.definition.fields.end.hydra
+#                                 ^ source.hydra
+#                                  ^^ source.hydra
+>                    expected = λ_. (λs. `set` (λn. printInt32 n) s)
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^ source.hydra variable.other.member.hydra
 #                            ^ source.hydra
@@ -5961,12 +6029,14 @@
 #                                                                ^ source.hydra
 #                                                                 ^ source.hydra variable.other.hydra
 #                                                                  ^ source.hydra
-#                                                                   ^ source.hydra
-#                                                                    ^ source.hydra
-#                                                                     ^ source.hydra
-#                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                        ^^ source.hydra
+>                          set{}}},
+#^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                          ^^^ source.hydra entity.name.type.nominal.hydra
+#                             ^ source.hydra punctuation.definition.fields.begin.hydra
+#                              ^ source.hydra punctuation.definition.fields.end.hydra
+#                               ^ source.hydra punctuation.definition.fields.end.hydra
+#                                ^ source.hydra punctuation.definition.fields.end.hydra
+#                                 ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -6145,34 +6215,36 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^ source.hydra
 #                           ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                            {1:int32, 2:int32, 3:int32}
+>                            set{1:int32, 2:int32, 3:int32}
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                            ^ source.hydra
-#                             ^ source.hydra constant.numeric.integer.hydra
-#                              ^ source.hydra punctuation.separator.type.hydra
-#                               ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                    ^^ source.hydra
-#                                      ^ source.hydra constant.numeric.integer.hydra
-#                                       ^ source.hydra punctuation.separator.type.hydra
-#                                        ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                             ^^ source.hydra
-#                                               ^ source.hydra constant.numeric.integer.hydra
-#                                                ^ source.hydra punctuation.separator.type.hydra
-#                                                 ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                      ^ source.hydra
->                            {2:int32, 4:int32}),
+#                            ^^^ source.hydra entity.name.type.nominal.hydra
+#                               ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                ^ source.hydra constant.numeric.integer.hydra
+#                                 ^ source.hydra punctuation.separator.type.hydra
+#                                  ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                       ^^ source.hydra
+#                                         ^ source.hydra constant.numeric.integer.hydra
+#                                          ^ source.hydra punctuation.separator.type.hydra
+#                                           ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                ^^ source.hydra
+#                                                  ^ source.hydra constant.numeric.integer.hydra
+#                                                   ^ source.hydra punctuation.separator.type.hydra
+#                                                    ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                         ^ source.hydra punctuation.definition.fields.end.hydra
+>                            set{2:int32, 4:int32}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                            ^ source.hydra
-#                             ^ source.hydra constant.numeric.integer.hydra
-#                              ^ source.hydra punctuation.separator.type.hydra
-#                               ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                    ^^ source.hydra
-#                                      ^ source.hydra constant.numeric.integer.hydra
-#                                       ^ source.hydra punctuation.separator.type.hydra
-#                                        ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                             ^ source.hydra
-#                                              ^ source.hydra
-#                                               ^^ source.hydra
+#                            ^^^ source.hydra entity.name.type.nominal.hydra
+#                               ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                ^ source.hydra constant.numeric.integer.hydra
+#                                 ^ source.hydra punctuation.separator.type.hydra
+#                                  ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                       ^^ source.hydra
+#                                         ^ source.hydra constant.numeric.integer.hydra
+#                                          ^ source.hydra punctuation.separator.type.hydra
+#                                           ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                 ^ source.hydra
+#                                                  ^^ source.hydra
 >                    expected = λ_. (λs. `set` (λn. printInt32 n) s)
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -6204,20 +6276,21 @@
 #                                                                ^ source.hydra
 #                                                                 ^ source.hydra variable.other.hydra
 #                                                                  ^ source.hydra
->                          {1:int32, 3:int32}}},
+>                          set{1:int32, 3:int32}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                          ^ source.hydra
-#                           ^ source.hydra constant.numeric.integer.hydra
-#                            ^ source.hydra punctuation.separator.type.hydra
-#                             ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                  ^^ source.hydra
-#                                    ^ source.hydra constant.numeric.integer.hydra
-#                                     ^ source.hydra punctuation.separator.type.hydra
-#                                      ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                           ^ source.hydra
-#                                            ^ source.hydra punctuation.definition.fields.end.hydra
-#                                             ^ source.hydra punctuation.definition.fields.end.hydra
-#                                              ^^ source.hydra
+#                          ^^^ source.hydra entity.name.type.nominal.hydra
+#                             ^ source.hydra punctuation.definition.fields.begin.hydra
+#                              ^ source.hydra constant.numeric.integer.hydra
+#                               ^ source.hydra punctuation.separator.type.hydra
+#                                ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                     ^^ source.hydra
+#                                       ^ source.hydra constant.numeric.integer.hydra
+#                                        ^ source.hydra punctuation.separator.type.hydra
+#                                         ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                              ^ source.hydra punctuation.definition.fields.end.hydra
+#                                               ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                 ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -6316,30 +6389,32 @@
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^ source.hydra
 #                           ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                            {1:int32, 2:int32}
+>                            set{1:int32, 2:int32}
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                            ^ source.hydra
-#                             ^ source.hydra constant.numeric.integer.hydra
-#                              ^ source.hydra punctuation.separator.type.hydra
-#                               ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                    ^^ source.hydra
-#                                      ^ source.hydra constant.numeric.integer.hydra
-#                                       ^ source.hydra punctuation.separator.type.hydra
-#                                        ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                             ^ source.hydra
->                            {3:int32, 4:int32}),
+#                            ^^^ source.hydra entity.name.type.nominal.hydra
+#                               ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                ^ source.hydra constant.numeric.integer.hydra
+#                                 ^ source.hydra punctuation.separator.type.hydra
+#                                  ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                       ^^ source.hydra
+#                                         ^ source.hydra constant.numeric.integer.hydra
+#                                          ^ source.hydra punctuation.separator.type.hydra
+#                                           ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                ^ source.hydra punctuation.definition.fields.end.hydra
+>                            set{3:int32, 4:int32}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                            ^ source.hydra
-#                             ^ source.hydra constant.numeric.integer.hydra
-#                              ^ source.hydra punctuation.separator.type.hydra
-#                               ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                    ^^ source.hydra
-#                                      ^ source.hydra constant.numeric.integer.hydra
-#                                       ^ source.hydra punctuation.separator.type.hydra
-#                                        ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                             ^ source.hydra
-#                                              ^ source.hydra
-#                                               ^^ source.hydra
+#                            ^^^ source.hydra entity.name.type.nominal.hydra
+#                               ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                ^ source.hydra constant.numeric.integer.hydra
+#                                 ^ source.hydra punctuation.separator.type.hydra
+#                                  ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                       ^^ source.hydra
+#                                         ^ source.hydra constant.numeric.integer.hydra
+#                                          ^ source.hydra punctuation.separator.type.hydra
+#                                           ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                 ^ source.hydra
+#                                                  ^^ source.hydra
 >                    expected = λ_. (λs. `set` (λn. printInt32 n) s)
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -6371,20 +6446,21 @@
 #                                                                ^ source.hydra
 #                                                                 ^ source.hydra variable.other.hydra
 #                                                                  ^ source.hydra
->                          {1:int32, 2:int32}}},
+>                          set{1:int32, 2:int32}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                          ^ source.hydra
-#                           ^ source.hydra constant.numeric.integer.hydra
-#                            ^ source.hydra punctuation.separator.type.hydra
-#                             ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                  ^^ source.hydra
-#                                    ^ source.hydra constant.numeric.integer.hydra
-#                                     ^ source.hydra punctuation.separator.type.hydra
-#                                      ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                           ^ source.hydra
-#                                            ^ source.hydra punctuation.definition.fields.end.hydra
-#                                             ^ source.hydra punctuation.definition.fields.end.hydra
-#                                              ^^ source.hydra
+#                          ^^^ source.hydra entity.name.type.nominal.hydra
+#                             ^ source.hydra punctuation.definition.fields.begin.hydra
+#                              ^ source.hydra constant.numeric.integer.hydra
+#                               ^ source.hydra punctuation.separator.type.hydra
+#                                ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                     ^^ source.hydra
+#                                       ^ source.hydra constant.numeric.integer.hydra
+#                                        ^ source.hydra punctuation.separator.type.hydra
+#                                         ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                              ^ source.hydra punctuation.definition.fields.end.hydra
+#                                               ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                 ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -6519,25 +6595,29 @@
 #                                                              ^ source.hydra
 #                                                               ^ source.hydra variable.other.hydra
 #                                                                ^ source.hydra
->                          (sets.difference {1:int32, 2:int32} {}),
+>                          (sets.difference
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^ source.hydra
 #                           ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                          ^ source.hydra
-#                                           ^ source.hydra
-#                                            ^ source.hydra constant.numeric.integer.hydra
-#                                             ^ source.hydra punctuation.separator.type.hydra
-#                                              ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                   ^^ source.hydra
-#                                                     ^ source.hydra constant.numeric.integer.hydra
-#                                                      ^ source.hydra punctuation.separator.type.hydra
-#                                                       ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                            ^ source.hydra
-#                                                             ^ source.hydra
-#                                                              ^ source.hydra
-#                                                               ^ source.hydra
-#                                                                ^ source.hydra
-#                                                                 ^^ source.hydra
+>                            set{1:int32, 2:int32}
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                            ^^^ source.hydra entity.name.type.nominal.hydra
+#                               ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                ^ source.hydra constant.numeric.integer.hydra
+#                                 ^ source.hydra punctuation.separator.type.hydra
+#                                  ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                       ^^ source.hydra
+#                                         ^ source.hydra constant.numeric.integer.hydra
+#                                          ^ source.hydra punctuation.separator.type.hydra
+#                                           ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                ^ source.hydra punctuation.definition.fields.end.hydra
+>                            set{}),
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                            ^^^ source.hydra entity.name.type.nominal.hydra
+#                               ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                ^ source.hydra punctuation.definition.fields.end.hydra
+#                                 ^ source.hydra
+#                                  ^^ source.hydra
 >                    expected = λ_. (λs. `set` (λn. printInt32 n) s)
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -6569,20 +6649,21 @@
 #                                                                ^ source.hydra
 #                                                                 ^ source.hydra variable.other.hydra
 #                                                                  ^ source.hydra
->                          {1:int32, 2:int32}}},
+>                          set{1:int32, 2:int32}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                          ^ source.hydra
-#                           ^ source.hydra constant.numeric.integer.hydra
-#                            ^ source.hydra punctuation.separator.type.hydra
-#                             ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                  ^^ source.hydra
-#                                    ^ source.hydra constant.numeric.integer.hydra
-#                                     ^ source.hydra punctuation.separator.type.hydra
-#                                      ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                           ^ source.hydra
-#                                            ^ source.hydra punctuation.definition.fields.end.hydra
-#                                             ^ source.hydra punctuation.definition.fields.end.hydra
-#                                              ^^ source.hydra
+#                          ^^^ source.hydra entity.name.type.nominal.hydra
+#                             ^ source.hydra punctuation.definition.fields.begin.hydra
+#                              ^ source.hydra constant.numeric.integer.hydra
+#                               ^ source.hydra punctuation.separator.type.hydra
+#                                ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                     ^^ source.hydra
+#                                       ^ source.hydra constant.numeric.integer.hydra
+#                                        ^ source.hydra punctuation.separator.type.hydra
+#                                         ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                              ^ source.hydra punctuation.definition.fields.end.hydra
+#                                               ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                 ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -6776,23 +6857,24 @@
 #                                        ^ source.hydra punctuation.separator.type.hydra
 #                                         ^^^^^ source.hydra support.type.literal.integer.hydra
 #                                              ^ source.hydra
->                            {1:int32, 2:int32, 3:int32}),
+>                            set{1:int32, 2:int32, 3:int32}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                            ^ source.hydra
-#                             ^ source.hydra constant.numeric.integer.hydra
-#                              ^ source.hydra punctuation.separator.type.hydra
-#                               ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                    ^^ source.hydra
-#                                      ^ source.hydra constant.numeric.integer.hydra
-#                                       ^ source.hydra punctuation.separator.type.hydra
-#                                        ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                             ^^ source.hydra
-#                                               ^ source.hydra constant.numeric.integer.hydra
-#                                                ^ source.hydra punctuation.separator.type.hydra
-#                                                 ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                      ^ source.hydra
-#                                                       ^ source.hydra
-#                                                        ^^ source.hydra
+#                            ^^^ source.hydra entity.name.type.nominal.hydra
+#                               ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                ^ source.hydra constant.numeric.integer.hydra
+#                                 ^ source.hydra punctuation.separator.type.hydra
+#                                  ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                       ^^ source.hydra
+#                                         ^ source.hydra constant.numeric.integer.hydra
+#                                          ^ source.hydra punctuation.separator.type.hydra
+#                                           ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                ^^ source.hydra
+#                                                  ^ source.hydra constant.numeric.integer.hydra
+#                                                   ^ source.hydra punctuation.separator.type.hydra
+#                                                    ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                         ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                          ^ source.hydra
+#                                                           ^^ source.hydra
 >                    expected = λ_. (λs. `set` (λn. printInt32 n) s)
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^ source.hydra variable.other.member.hydra
@@ -6824,24 +6906,25 @@
 #                                                                ^ source.hydra
 #                                                                 ^ source.hydra variable.other.hydra
 #                                                                  ^ source.hydra
->                          {2:int32, 4:int32, 6:int32}}},
+>                          set{2:int32, 4:int32, 6:int32}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                          ^ source.hydra
-#                           ^ source.hydra constant.numeric.integer.hydra
-#                            ^ source.hydra punctuation.separator.type.hydra
-#                             ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                  ^^ source.hydra
-#                                    ^ source.hydra constant.numeric.integer.hydra
-#                                     ^ source.hydra punctuation.separator.type.hydra
-#                                      ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                           ^^ source.hydra
-#                                             ^ source.hydra constant.numeric.integer.hydra
-#                                              ^ source.hydra punctuation.separator.type.hydra
-#                                               ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                    ^ source.hydra
-#                                                     ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                       ^^ source.hydra
+#                          ^^^ source.hydra entity.name.type.nominal.hydra
+#                             ^ source.hydra punctuation.definition.fields.begin.hydra
+#                              ^ source.hydra constant.numeric.integer.hydra
+#                               ^ source.hydra punctuation.separator.type.hydra
+#                                ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                     ^^ source.hydra
+#                                       ^ source.hydra constant.numeric.integer.hydra
+#                                        ^ source.hydra punctuation.separator.type.hydra
+#                                         ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                              ^^ source.hydra
+#                                                ^ source.hydra constant.numeric.integer.hydra
+#                                                 ^ source.hydra punctuation.separator.type.hydra
+#                                                  ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                       ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                        ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                         ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                          ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -6976,7 +7059,7 @@
 #                                                              ^ source.hydra
 #                                                               ^ source.hydra variable.other.hydra
 #                                                                ^ source.hydra
->                          (sets.map (λx. mul x 2:int32) {}),
+>                          (sets.map (λx. mul x 2:int32) set{}),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^ source.hydra
 #                           ^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -6995,11 +7078,12 @@
 #                                                 ^^^^^ source.hydra support.type.literal.integer.hydra
 #                                                      ^ source.hydra
 #                                                       ^ source.hydra
-#                                                        ^ source.hydra
-#                                                         ^ source.hydra
-#                                                          ^ source.hydra
-#                                                           ^^ source.hydra
->                    expected = λ_. (λs. `set` (λn. printInt32 n) s) {}}},
+#                                                        ^^^ source.hydra entity.name.type.nominal.hydra
+#                                                           ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                                            ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                             ^ source.hydra
+#                                                              ^^ source.hydra
+>                    expected = λ_. (λs. `set` (λn. printInt32 n) s)
 #^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                    ^^^^^^^^ source.hydra variable.other.member.hydra
 #                            ^ source.hydra
@@ -7030,12 +7114,14 @@
 #                                                                ^ source.hydra
 #                                                                 ^ source.hydra variable.other.hydra
 #                                                                  ^ source.hydra
-#                                                                   ^ source.hydra
-#                                                                    ^ source.hydra
-#                                                                     ^ source.hydra
-#                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                        ^^ source.hydra
+>                          set{}}},
+#^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                          ^^^ source.hydra entity.name.type.nominal.hydra
+#                             ^ source.hydra punctuation.definition.fields.begin.hydra
+#                              ^ source.hydra punctuation.definition.fields.end.hydra
+#                               ^ source.hydra punctuation.definition.fields.end.hydra
+#                                ^ source.hydra punctuation.definition.fields.end.hydra
+#                                 ^^ source.hydra
 >                description = none,
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.member.hydra
