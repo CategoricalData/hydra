@@ -28,10 +28,22 @@ spec :: H.Spec
 spec = do
  H.describe "Shacl.Coder.encodeTerm" $ do
 
-  H.it "encodes a bare Term.Unit as an empty description list, cx unchanged" $ do
-    H.shouldBe
-      (mapError $ ShaclCoder.encodeTerm testSubject Terms.unit 0 testGraph)
-      (Right ([], 0))
+  -- #879: a unit value is a typed node (never zero triples), so the property carrying it is present
+  H.it "encodes a bare Term.Unit as one typed description (#879)" $ do
+    case mapError $ ShaclCoder.encodeTerm testSubject Terms.unit 0 testGraph of
+      Left e -> H.expectationFailure $ "encodeTerm failed: " ++ e
+      Right (descs, cx) -> do
+        cx `H.shouldBe` 0
+        length descs `H.shouldBe` 1
+        S.size (Rdf.unGraph $ Rdf.descriptionGraph $ head descs) `H.shouldBe` 1
+
+  H.it "gives a unit-valued field a triple, so the union branch's property is present (#879)" $ do
+    case mapError $ ShaclCoder.encodeTerm testSubject enumInstance 0 testGraph of
+      Left e -> H.expectationFailure $ "encodeTerm failed: " ++ e
+      Right (descs, _) -> do
+        let triples = S.toList $ Rdf.unGraph $ Rdf.descriptionGraph $ head descs
+        -- rdf:type for the union, the field's property triple, and rdf:type for the unit node
+        length triples `H.shouldBe` 3
 
   H.it "encodes an injection with a unit-valued field (the enum-instance idiom)" $ do
     shouldSucceed

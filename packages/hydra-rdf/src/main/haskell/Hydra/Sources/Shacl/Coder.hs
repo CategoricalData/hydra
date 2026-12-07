@@ -326,7 +326,13 @@ encodeTerm = define "encodeTerm" $
           var "cx" @@ var "g",
       _Term_optional>>: lambda "mterm" $
         Optionals.match (var "mterm") (right (pair (list ([] :: [TypedTerm Rdf.Description])) (var "cx"))) ("__inner" ~> encodeTerm @@ var "subject" @@ var "__inner" @@ var "cx" @@ var "g"),
-      _Term_unit>>: constant $ right (pair (list ([] :: [TypedTerm Rdf.Description])) (var "cx")),
+      -- #879: a unit value is a typed node, so that the property carrying it is still present
+      -- (a union variant's shape requires its property; unit-typed fields have minCount 1)
+      _Term_unit>>: constant $ right (pair
+        (list [withType @@ Core.name (string "hydra.core.model.Unit") @@ record Rdf._Description [
+          Rdf._Description_subject>>: resourceToNode @@ var "subject",
+          Rdf._Description_graph>>: wrap Rdf._Graph (Sets.empty :: TypedTerm (S.Set Rdf.Triple))]])
+        (var "cx")),
       _Term_record>>: lambda "rec" $ lets [
         "rname">: Core.recordTypeName (var "rec"),
         "fields">: Core.recordFields (var "rec")] $
