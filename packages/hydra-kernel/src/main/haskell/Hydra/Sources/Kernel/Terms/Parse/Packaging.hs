@@ -115,8 +115,12 @@ module_ = Module {
      toDefinition expandAliasesInTypeSelfAware,
      toDefinition expandAliasesInTypeSelfAwareGo,
      toDefinition expandTypeNameRefSelfAware,
+     toDefinition fillOptionalFieldsInDefinition,
+     toDefinition fillOptionalFieldsInModule,
+     toDefinition fillOptionalFieldsInTerm,
      toDefinition identifier,
      toDefinition importDecl,
+     toDefinition isOptionalType,
      toDefinition isUnionType,
      toDefinition keyword,
      toDefinition keywordCapturingComments,
@@ -127,6 +131,7 @@ module_ = Module {
      toDefinition parseModule,
      toDefinition parseModuleRaw,
      toDefinition parseModuleWith,
+     toDefinition parseModuleWithTypes,
      toDefinition parseModules,
      toDefinition parseParamLine,
      toDefinition parseReturnLine,
@@ -136,6 +141,7 @@ module_ = Module {
      toDefinition qualifyLocalName,
      toDefinition reattachTermDescriptionToBody,
      toDefinition reattachTypeDescriptionToBody,
+     toDefinition recordFieldTypesOf,
      toDefinition requalifyProvisionNamesForPrimitive,
      toDefinition resolveNameRefWith,
      toDefinition resolveNameRefsInDefinitionWith,
@@ -149,6 +155,7 @@ module_ = Module {
      toDefinition token,
      toDefinition typeDefinitionParser,
      toDefinition typeEnvFromDefinitions,
+     toDefinition typeEnvOf,
      toDefinition unionTypeNamesOf,
      toDefinition universeEntryOf,
      toDefinition universeNamesOf,
@@ -1154,6 +1161,31 @@ parseModuleWith = define "parseModuleWith" $
   "cdefs" <~ Lists.map (correctCrossModuleInjectionsInDefinition @@ (var "unionTypeNames" :: TypedTerm (S.Set Name))) (var "rdefs") $
   right (Packaging.module_ (var "modName") (Packaging.moduleMetadata $ var "parsed") (Packaging.moduleDependencies $ var "parsed") (var "cdefs"))
 
+-- | True iff a type, once stripped of annotations, is an optional type (#877). Used to decide
+-- whether a missing record field may be filled with 'none'.
+isOptionalType :: TypedTermDefinition (Type -> Bool)
+isOptionalType = define "isOptionalType" $
+  doc "True iff a type (after stripping annotations) is an optional type (#877)" $
+  "typ" ~> match _Type (Strip.deannotateType @@ var "typ") (Just false) [
+    _Type_optional>>: constant true]
+
+-- | 'parseModuleWith', given a type env (every type definition across the universe, see
+-- 'typeEnvOf') in place of the set of union type names (#877). Cross-module one-field constructs
+-- over a union become injections, as in 'parseModuleWith', and then every record term whose type
+-- is in the env (or is one of the module's own types) has its missing optional fields filled with
+-- 'none' ('fillOptionalFieldsInTerm'). This is the parse-side counterpart of
+-- 'Print.Packaging.moduleDefinitionWithTypes', which leaves those fields out.
+parseModuleWithTypes :: TypedTermDefinition (M.Map ModuleName (S.Set Name) -> M.Map Name Type -> String -> Either String Module)
+parseModuleWithTypes = define "parseModuleWithTypes" $
+  doc "Parse a module against the universe and a type env, filling missing optional fields with none (#877)" $
+  "universe" ~> "typeEnv" ~> "input" ~>
+  "unionNames" <~ Sets.fromList (Lists.map ("p" ~> Pairs.first (var "p"))
+    (Lists.filter ("p" ~> isUnionType @@ Pairs.second (var "p")) (Maps.toList (var "typeEnv" :: TypedTerm (M.Map Name Type))))) $
+  "m" <<~ parseModuleWith @@ var "universe" @@ var "unionNames" @@ var "input" $
+  fillOptionalFieldsInModule
+    @@ Maps.union (typeEnvFromDefinitions @@ (Packaging.moduleDefinitions $ var "m")) (var "typeEnv" :: TypedTerm (M.Map Name Type))
+    @@ var "m"
+
 -- | True iff a type, once stripped of its 'forall' quantifiers and annotations, is a union type
 -- (#809). Used to decide whether a one-field record-style construct over this type name is actually
 -- an injection.
@@ -1263,12 +1295,12 @@ parseModules = define "parseModules" $
   Optionals.match (var "dupError")
     ("allMods" <~ (Lists.concat2 (var "depModules") (var "pass1")) $
       "universe" <~ (universeNamesOf @@ var "allMods") $
-      "unionNames" <~ (unionTypeNamesOf @@ var "allMods") $
+      "typeEnv" <~ (typeEnvOf @@ var "allMods") $
       Eithers.mapList
         ("pathText" ~> Eithers.bimap
           ("e" ~> Strings.concat (list [Pairs.first (var "pathText"), string ": ", var "e"]))
           ("m" ~> var "m")
-          (parseModuleWith @@ var "universe" @@ var "unionNames" @@ Pairs.second (var "pathText")))
+          (parseModuleWithTypes @@ var "universe" @@ var "typeEnv" @@ Pairs.second (var "pathText")))
         (var "sources"))
     ("err" ~> left (var "err"))
 
@@ -1287,6 +1319,21 @@ typeEnvFromDefinitions = define "typeEnvFromDefinitions" $
         (Packaging.typeDefinitionName $ var "td")
         (Core.typeSchemeBody $ Packaging.typeDefinitionBody $ var "td"))])
     (var "defs")))
+
+-- | The field types of a record type, once stripped of its 'forall' quantifiers and annotations,
+-- or nothing for any other type (#877).
+recordFieldTypesOf :: TypedTermDefinition (Type -> Maybe [FieldType])
+recordFieldTypesOf = define "recordFieldTypesOf" $
+  doc "The field types of a record type (after stripping foralls/annotations), if it is one (#877)" $
+  "typ" ~> match _Type (Strip.deannotateType @@ (Strip.deannotateTypeParameters @@ var "typ")) (Just nothing) [
+    _Type_record>>: "rt" ~> just (var "rt")]
+
+-- | Build a type env ('parseModuleWithTypes''s second argument) from a list of modules: every type
+-- definition across every given module, keyed by its fully-qualified name (#877).
+typeEnvOf :: TypedTermDefinition ([Module] -> M.Map Name Type)
+typeEnvOf = define "typeEnvOf" $
+  doc "Map every type definition across a list of modules to its scheme body (#877)" $
+  "mods" ~> typeEnvFromDefinitions @@ Lists.concat (Lists.map ("mod" ~> Packaging.moduleDefinitions $ var "mod") (var "mods"))
 
 -- | Correct the nominal-construction sugar's record/injection ambiguity (#809): rewrite a
 -- one-field Term.record whose type name resolves (in the given env) to a UNION type into a
@@ -1337,6 +1384,84 @@ correctInjectionsInDefinition = define "correctInjectionsInDefinition" $
       (Packaging.primitiveDefinitionSignature $ var "pd")
       (Packaging.primitiveDefinitionIsPure $ var "pd") (Packaging.primitiveDefinitionIsTotal $ var "pd")
       (Optionals.map (var "correct") (Packaging.primitiveDefinitionDefaultImplementation $ var "pd")))]
+
+-- | Fill missing optional fields in a definition's term-bearing bodies (term body + primitive
+-- default implementation), per the given type env (#877). An error names the definition.
+fillOptionalFieldsInDefinition :: TypedTermDefinition (M.Map Name Type -> Definition -> Either String Definition)
+fillOptionalFieldsInDefinition = define "fillOptionalFieldsInDefinition" $
+  doc "Fill missing optional fields in a definition's term bodies, per the type env (#877)" $
+  "env" ~> "def" ~>
+  "fill" <~ ("dname" ~> "t" ~> Eithers.bimap
+    ("e" ~> Strings.concat (list [Core.unName (var "dname"), string ": ", var "e"]))
+    ("x" ~> var "x")
+    (fillOptionalFieldsInTerm @@ (var "env" :: TypedTerm (M.Map Name Type)) @@ var "t")) $
+  match _Definition (var "def") Nothing [
+    _Definition_type>>: constant $ right (var "def"),
+    _Definition_term>>: "td" ~> Eithers.map
+      ("body" ~> Packaging.definitionTerm (Packaging.termDefinition
+        (Packaging.termDefinitionName $ var "td") (Packaging.termDefinitionMetadata $ var "td")
+        (Packaging.termDefinitionSignature $ var "td")
+        (var "body")))
+      (var "fill" @@ (Packaging.termDefinitionName $ var "td") @@ (Packaging.termDefinitionBody $ var "td")),
+    _Definition_primitive>>: "pd" ~> Eithers.map
+      ("impl" ~> Packaging.definitionPrimitive (Packaging.primitiveDefinition
+        (Packaging.primitiveDefinitionName $ var "pd") (Packaging.primitiveDefinitionMetadata $ var "pd")
+        (Packaging.primitiveDefinitionSignature $ var "pd")
+        (Packaging.primitiveDefinitionIsPure $ var "pd") (Packaging.primitiveDefinitionIsTotal $ var "pd")
+        (var "impl")))
+      (Eithers.mapOptional (var "fill" @@ (Packaging.primitiveDefinitionName $ var "pd")) (Packaging.primitiveDefinitionDefaultImplementation $ var "pd"))]
+
+-- | Fill missing optional fields in every definition of a module, per the given type env (#877).
+fillOptionalFieldsInModule :: TypedTermDefinition (M.Map Name Type -> Module -> Either String Module)
+fillOptionalFieldsInModule = define "fillOptionalFieldsInModule" $
+  doc "Fill missing optional fields in every definition of a module, per the type env (#877)" $
+  "env" ~> "mod" ~>
+  Eithers.map
+    ("defs" ~> Packaging.module_ (Packaging.moduleName $ var "mod") (Packaging.moduleMetadata $ var "mod")
+      (Packaging.moduleDependencies $ var "mod") (var "defs"))
+    (Eithers.mapList (fillOptionalFieldsInDefinition @@ (var "env" :: TypedTerm (M.Map Name Type))) (Packaging.moduleDefinitions $ var "mod"))
+
+-- | Fill a record term's missing optional fields with 'none', per the type env (#877), matching the
+-- JSON format, where an absent optional field decodes as 'none'. Only a record whose type name is
+-- in the env, whose type is a record type, and whose fields are distinct fields of that type is
+-- touched; any other record is left as written (an unknown type has nothing to fill against, and
+-- an unknown field is for type checking to report). A record with every field present is also left
+-- as written. Otherwise the fields are rebuilt in the type's order, a missing 'optional<...>' field
+-- becoming 'none', and a missing field of any other type is an error naming the field and the type.
+fillOptionalFieldsInTerm :: TypedTermDefinition (M.Map Name Type -> Term -> Either String Term)
+fillOptionalFieldsInTerm = define "fillOptionalFieldsInTerm" $
+  doc "Fill a record term's missing optional fields with none, per the type env; a missing required field is an error (#877)" $
+  "env" ~> "t0" ~>
+  "rewrite" <~ ("recurse" ~> "term" ~>
+    match _Term (var "term")
+      (Just $ var "recurse" @@ var "term") [
+      _Term_record>>: "r" ~>
+        "tname" <~ Core.recordTypeName (var "r") $
+        "flds" <~ Core.recordFields (var "r") $
+        Optionals.match (Optionals.bind (Maps.lookup (var "tname") (var "env" :: TypedTerm (M.Map Name Type))) (asTerm recordFieldTypesOf))
+          (var "recurse" @@ var "term")
+          ("fts" ~>
+            "given" <~ Maps.fromList (Lists.map ("f" ~> pair (Core.fieldName $ var "f") (Core.fieldTerm $ var "f")) (var "flds")) $
+            "schemaNames" <~ Sets.fromList (Lists.map ("ft" ~> Core.fieldTypeName $ var "ft") (var "fts")) $
+            "wellFormed" <~ Logic.and
+              (Equality.equal (Maps.size (var "given" :: TypedTerm (M.Map Name Term))) (Lists.length $ var "flds"))
+              (Lists.isEmpty (Lists.filter ("f" ~> Logic.not (Sets.member (Core.fieldName $ var "f") (var "schemaNames" :: TypedTerm (S.Set Name)))) (var "flds"))) $
+            Logic.ifElse (Logic.and (var "wellFormed")
+                (Logic.not (Equality.equal (Lists.length $ var "flds") (Lists.length $ var "fts"))))
+              ("filled" <<~ Eithers.mapList
+                ("ft" ~>
+                  "fname" <~ Core.fieldTypeName (var "ft") $
+                  Optionals.match (Maps.lookup (var "fname") (var "given" :: TypedTerm (M.Map Name Term)))
+                    (Logic.ifElse (isOptionalType @@ (Core.fieldTypeType $ var "ft"))
+                      (right (Core.field (var "fname") (Core.termOptional nothing)))
+                      (left (Strings.concat (list [
+                        string "record term of type ", Core.unName (var "tname"),
+                        string " is missing required field ", Core.unName (var "fname")]))))
+                    ("t" ~> right (Core.field (var "fname") (var "t"))))
+                (var "fts") $
+                var "recurse" @@ (Core.termRecord (Core.record (var "tname") (var "filled"))))
+              (var "recurse" @@ var "term"))]) $
+  Rewriting.rewriteTermM @@ var "rewrite" @@ var "t0"
 
 -- | Rewrite a one-field 'Term.record' whose type name is a KNOWN UNION NAME (from the given set of
 -- fully-qualified union type names, #5/#837) into a 'Term.inject' -- the cross-module counterpart
@@ -1790,7 +1915,8 @@ parseModuleRaw = define "parseModuleRaw" $
     _ParseResult_success>>: "s" ~>
       "remainder" <~ Parsing.parseSuccessRemainder (var "s") $
       Logic.ifElse (Lists.isEmpty (Parsing.parseInputCodepoints $ var "remainder"))
-        (right (Parsing.parseSuccessValue (var "s")))
+        ("parsed" <~ Parsing.parseSuccessValue (var "s") $
+          fillOptionalFieldsInModule @@ (typeEnvFromDefinitions @@ (Packaging.moduleDefinitions $ var "parsed")) @@ var "parsed")
         (left (Positions.formatParseFailure @@ var "input" @@ (Parsing.parseInputOffset $ var "remainder") @@ string "trailing input after module")),
     _ParseResult_failure>>: "e" ~> left (Positions.formatParseFailure @@ var "input" @@ (Parsing.parseInputOffset $ Parsing.parseErrorRemainder $ var "e") @@ (Parsing.parseErrorMessage $ var "e"))]
 
