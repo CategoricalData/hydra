@@ -2328,7 +2328,7 @@ syntaxRevisionGroup = define "syntaxRevisionGroup" $
     typeParseTest "R8: list<T> still parses" "list<int32>" (T.list T.int32),
     typePrintTest "R8: list prints by juxtaposition" (T.list T.int32) "list int32",
     typePrintTest "R8: a compound argument is parenthesized" (T.map T.string (T.list T.int32)) "map string (list int32)",
-    typePrintTest "R8: wrap T" (Core.typeWrap T.int32) "wrap int32",
+    typePrintTest "R8: wrap prints by juxtaposition" (Core.typeWrap T.int32) "wrap int32",
     typePrintTest "R8: an application is a function domain without parentheses"
       (T.function (T.optional (T.set T.string)) (T.either_ T.string T.int32))
       "optional (set string) \8594 either string int32",
