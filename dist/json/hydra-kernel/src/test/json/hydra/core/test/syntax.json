@@ -30467,7 +30467,7 @@
                           "record": {
                             "typeName": "hydra.core.testing.TestCaseWithMetadata",
                             "fields": [
-                              {"name": "name", "term": {"literal": {"string": "R8: wrap T"}}},
+                              {"name": "name", "term": {"literal": {"string": "R8: wrap prints by juxtaposition"}}},
                               {
                                 "name": "case",
                                 "term": {
