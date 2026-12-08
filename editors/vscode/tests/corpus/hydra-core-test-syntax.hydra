@@ -6383,7 +6383,7 @@ term syntaxRevisionGroup =
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
-        name = "R8: wrap T",
+        name = "R8: wrap prints by juxtaposition",
         case = TestCase{
           universal = UniversalTestCase{
             actual = λ_. model.type
