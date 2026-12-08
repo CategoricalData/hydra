@@ -143,6 +143,12 @@ open(p, "w").write(json.dumps(d, indent=2) + "\n")
 PY
 fi
 
+# `stack exec` never rebuilds, so a head edit (e.g. Hydra/TextualSources.hs) without a sync in between would run a
+# stale loader and report failures that are not real (#894). Build first (a no-op when nothing changed); this runs
+# before the marker is touched, so the stray-file check below does not see the build's .stack-work writes.
+echo "verify-hydra-sources: building update-json-main and update-json-test ..."
+(cd "$ROOT/heads/haskell" && stack build hydra:exe:update-json-main hydra:exe:update-json-test)
+
 echo "verify-hydra-sources: copying dist/json to $SCRATCH/json ..."
 cp -a "$ROOT/dist/json" "$SCRATCH/json"
 # The copied digests describe the REAL tree and would make both passes report a cache hit (skipping inference and
