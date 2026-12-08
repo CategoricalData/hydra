@@ -395,8 +395,7 @@ term differentiateTerm = λdx, `term`. case Term `term` {
         bindings = lists.map
             (λb. Binding{
                 name = Binding/name b,
-                term = differentiateTerm dx (Binding/term b),
-                typeScheme = none})
+                term = differentiateTerm dx (Binding/term b)})
             (Let/bindings l),
         body = differentiateTerm dx (Let/body l)}},
     annotated at = differentiateTerm dx (AnnotatedTerm/body at),
@@ -449,7 +448,6 @@ term primitiveDerivative = λname. ifElse
       (given Term{
         lambda = Lambda{
           parameter = Name{"_x"},
-          domain = none,
           body = Term{
             application = Application{
               function = Term{
@@ -465,7 +463,6 @@ term primitiveDerivative = λname. ifElse
         (given Term{
           lambda = Lambda{
             parameter = Name{"_x"},
-            domain = none,
             body = Term{
               application = Application{
                 function = Term{
@@ -490,7 +487,6 @@ term primitiveDerivative = λname. ifElse
             (given Term{
               lambda = Lambda{
                 parameter = Name{"_x"},
-                domain = none,
                 body = Term{
                   application = Application{
                     function = Term{
@@ -508,7 +504,6 @@ term primitiveDerivative = λname. ifElse
               (given Term{
                 lambda = Lambda{
                   parameter = Name{"_x"},
-                  domain = none,
                   body = Term{
                     application = Application{
                       function = Term{
@@ -540,7 +535,6 @@ term primitiveDerivative = λname. ifElse
                 (given Term{
                   lambda = Lambda{
                     parameter = Name{"_x"},
-                    domain = none,
                     body = Term{
                       application = Application{
                         function = Term{
@@ -580,7 +574,6 @@ term primitiveDerivative = λname. ifElse
                   (given Term{
                     lambda = Lambda{
                       parameter = Name{"_x"},
-                      domain = none,
                       body = Term{
                         application = Application{
                           function = Term{
@@ -624,7 +617,6 @@ term primitiveDerivative = λname. ifElse
                     (given Term{
                       lambda = Lambda{
                         parameter = Name{"_x"},
-                        domain = none,
                         body = Term{
                           application = Application{
                             function = Term{
@@ -666,7 +658,6 @@ term primitiveDerivative = λname. ifElse
                           (given Term{
                             lambda = Lambda{
                               parameter = Name{"_x"},
-                              domain = none,
                               body = Term{
                                 application = Application{
                                   function = Term{
@@ -700,7 +691,6 @@ term primitiveDerivative = λname. ifElse
                             (given Term{
                               lambda = Lambda{
                                 parameter = Name{"_x"},
-                                domain = none,
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -740,7 +730,6 @@ term primitiveDerivative = λname. ifElse
                               (given Term{
                                 lambda = Lambda{
                                   parameter = Name{"_x"},
-                                  domain = none,
                                   body = Term{
                                     application = Application{
                                       function = Term{
@@ -780,7 +769,6 @@ term primitiveDerivative = λname. ifElse
                                 (given Term{
                                   lambda = Lambda{
                                     parameter = Name{"_x"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -816,7 +804,6 @@ term primitiveDerivative = λname. ifElse
                                   (given Term{
                                     lambda = Lambda{
                                       parameter = Name{"_x"},
-                                      domain = none,
                                       body = Term{
                                         literal = Literal{
                                           float = FloatValue{
@@ -829,7 +816,6 @@ term primitiveDerivative = λname. ifElse
                                       (given Term{
                                         lambda = Lambda{
                                           parameter = Name{"_x"},
-                                          domain = none,
                                           body = Term{
                                             literal = Literal{
                                               float = FloatValue{
@@ -839,7 +825,6 @@ term primitiveDerivative = λname. ifElse
                                         (given Term{
                                           lambda = Lambda{
                                             parameter = Name{"_x"},
-                                            domain = none,
                                             body = Term{
                                               literal = Literal{
                                                 float = FloatValue{
@@ -849,7 +834,6 @@ term primitiveDerivative = λname. ifElse
                                           (given Term{
                                             lambda = Lambda{
                                               parameter = Name{"_x"},
-                                              domain = none,
                                               body = Term{
                                                 literal = Literal{
                                                   float = FloatValue{
@@ -859,7 +843,6 @@ term primitiveDerivative = λname. ifElse
                                             (given Term{
                                               lambda = Lambda{
                                                 parameter = Name{"_x"},
-                                                domain = none,
                                                 body = Term{
                                                   literal = Literal{
                                                     float = FloatValue{
@@ -869,7 +852,6 @@ term primitiveDerivative = λname. ifElse
                                               (given Term{
                                                 lambda = Lambda{
                                                   parameter = Name{"_x"},
-                                                  domain = none,
                                                   body = Term{
                                                     literal = Literal{
                                                       float = FloatValue{

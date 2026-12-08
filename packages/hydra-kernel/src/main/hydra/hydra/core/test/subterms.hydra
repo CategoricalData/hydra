@@ -20,11 +20,9 @@ import hydra.core.validate.paths
 term allTests =
   TestGroup{
     name = "subterms",
-    description = none,
     subgroups = [
       TestGroup{
         name = "subtermStep round-trip",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -40,7 +38,6 @@ term allTests =
                             SubtermStep{annotatedAnnotation}))),
                 expected = λ_. paths.subtermStep
                       SubtermStep{annotatedAnnotation}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -56,7 +53,6 @@ term allTests =
                             SubtermStep{annotatedBody}))),
                 expected = λ_. paths.subtermStep
                       SubtermStep{annotatedBody}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -72,7 +68,6 @@ term allTests =
                             SubtermStep{applicationArgument}))),
                 expected = λ_. paths.subtermStep
                       SubtermStep{applicationArgument}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -88,7 +83,6 @@ term allTests =
                             SubtermStep{applicationFunction}))),
                 expected = λ_. paths.subtermStep
                       SubtermStep{applicationFunction}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -105,7 +99,6 @@ term allTests =
                 expected = λ_. paths.subtermStep
                       SubtermStep{
                         casesCase = Name{"foo"}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -121,7 +114,6 @@ term allTests =
                             SubtermStep{casesDefault}))),
                 expected = λ_. paths.subtermStep
                       SubtermStep{casesDefault}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -137,7 +129,6 @@ term allTests =
                             SubtermStep{eitherLeft}))),
                 expected = λ_. paths.subtermStep
                       SubtermStep{eitherLeft}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -153,7 +144,6 @@ term allTests =
                             SubtermStep{eitherRight}))),
                 expected = λ_. paths.subtermStep
                       SubtermStep{eitherRight}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -171,7 +161,6 @@ term allTests =
                 expected = λ_. paths.subtermStep
                       SubtermStep{
                         injectField = Name{"bar"}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -187,7 +176,6 @@ term allTests =
                             SubtermStep{lambdaBody}))),
                 expected = λ_. paths.subtermStep
                       SubtermStep{lambdaBody}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -203,7 +191,6 @@ term allTests =
                             SubtermStep{letBinding = Name{"x"}}))),
                 expected = λ_. paths.subtermStep
                       SubtermStep{letBinding = Name{"x"}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -217,7 +204,6 @@ term allTests =
                         (paths.parseSubtermStep
                           (paths.subtermStep SubtermStep{letBody}))),
                 expected = λ_. paths.subtermStep SubtermStep{letBody}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -234,7 +220,6 @@ term allTests =
                 expected = λ_. paths.subtermStep
                       SubtermStep{
                         listElement = 3:int32}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -250,7 +235,6 @@ term allTests =
                             SubtermStep{mapEntry = 0:int32}))),
                 expected = λ_. paths.subtermStep
                       SubtermStep{mapEntry = 0:int32}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -266,7 +250,6 @@ term allTests =
                             SubtermStep{optionalGiven}))),
                 expected = λ_. paths.subtermStep
                       SubtermStep{optionalGiven}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -280,7 +263,6 @@ term allTests =
                         (paths.parseSubtermStep
                           (paths.subtermStep SubtermStep{pairFirst}))),
                 expected = λ_. paths.subtermStep SubtermStep{pairFirst}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -296,7 +278,6 @@ term allTests =
                             SubtermStep{pairSecond}))),
                 expected = λ_. paths.subtermStep
                       SubtermStep{pairSecond}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -314,7 +295,6 @@ term allTests =
                 expected = λ_. paths.subtermStep
                       SubtermStep{
                         recordField = Name{"field"}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -330,7 +310,6 @@ term allTests =
                             SubtermStep{setElement = 2:int32}))),
                 expected = λ_. paths.subtermStep
                       SubtermStep{setElement = 2:int32}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -346,7 +325,6 @@ term allTests =
                             SubtermStep{typeApplicationBody}))),
                 expected = λ_. paths.subtermStep
                       SubtermStep{typeApplicationBody}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -362,7 +340,6 @@ term allTests =
                             SubtermStep{typeLambdaBody}))),
                 expected = λ_. paths.subtermStep
                       SubtermStep{typeLambdaBody}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -376,12 +353,10 @@ term allTests =
                         (paths.parseSubtermStep
                           (paths.subtermStep SubtermStep{wrapBody}))),
                 expected = λ_. paths.subtermStep SubtermStep{wrapBody}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "subtypeStep round-trip",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -397,7 +372,6 @@ term allTests =
                             SubtypeStep{annotatedBody}))),
                 expected = λ_. paths.subtypeStep
                       SubtypeStep{annotatedBody}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -413,7 +387,6 @@ term allTests =
                             SubtypeStep{applicationArgument}))),
                 expected = λ_. paths.subtypeStep
                       SubtypeStep{applicationArgument}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -429,7 +402,6 @@ term allTests =
                             SubtypeStep{applicationFunction}))),
                 expected = λ_. paths.subtypeStep
                       SubtypeStep{applicationFunction}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -445,7 +417,6 @@ term allTests =
                             SubtypeStep{effectValue}))),
                 expected = λ_. paths.subtypeStep
                       SubtypeStep{effectValue}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -461,7 +432,6 @@ term allTests =
                             SubtypeStep{eitherLeft}))),
                 expected = λ_. paths.subtypeStep
                       SubtypeStep{eitherLeft}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -477,7 +447,6 @@ term allTests =
                             SubtypeStep{eitherRight}))),
                 expected = λ_. paths.subtypeStep
                       SubtypeStep{eitherRight}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -493,7 +462,6 @@ term allTests =
                             SubtypeStep{forallBody}))),
                 expected = λ_. paths.subtypeStep
                       SubtypeStep{forallBody}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -509,7 +477,6 @@ term allTests =
                             SubtypeStep{functionCodomain}))),
                 expected = λ_. paths.subtypeStep
                       SubtypeStep{functionCodomain}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -525,7 +492,6 @@ term allTests =
                             SubtypeStep{functionDomain}))),
                 expected = λ_. paths.subtypeStep
                       SubtypeStep{functionDomain}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -541,7 +507,6 @@ term allTests =
                             SubtypeStep{listElement}))),
                 expected = λ_. paths.subtypeStep
                       SubtypeStep{listElement}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -555,7 +520,6 @@ term allTests =
                         (paths.parseSubtypeStep
                           (paths.subtypeStep SubtypeStep{mapKeys}))),
                 expected = λ_. paths.subtypeStep SubtypeStep{mapKeys}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -569,7 +533,6 @@ term allTests =
                         (paths.parseSubtypeStep
                           (paths.subtypeStep SubtypeStep{mapValues}))),
                 expected = λ_. paths.subtypeStep SubtypeStep{mapValues}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -585,7 +548,6 @@ term allTests =
                             SubtypeStep{optionalElement}))),
                 expected = λ_. paths.subtypeStep
                       SubtypeStep{optionalElement}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -599,7 +561,6 @@ term allTests =
                         (paths.parseSubtypeStep
                           (paths.subtypeStep SubtypeStep{pairFirst}))),
                 expected = λ_. paths.subtypeStep SubtypeStep{pairFirst}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -615,7 +576,6 @@ term allTests =
                             SubtypeStep{pairSecond}))),
                 expected = λ_. paths.subtypeStep
                       SubtypeStep{pairSecond}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -633,7 +593,6 @@ term allTests =
                 expected = λ_. paths.subtypeStep
                       SubtypeStep{
                         recordField = Name{"field"}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -649,7 +608,6 @@ term allTests =
                             SubtypeStep{setElement}))),
                 expected = λ_. paths.subtypeStep
                       SubtypeStep{setElement}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -667,7 +625,6 @@ term allTests =
                 expected = λ_. paths.subtypeStep
                       SubtypeStep{
                         unionField = Name{"variant"}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -681,12 +638,10 @@ term allTests =
                         (paths.parseSubtypeStep
                           (paths.subtypeStep SubtypeStep{wrapBody}))),
                 expected = λ_. paths.subtypeStep SubtypeStep{wrapBody}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "path erasure (TermGraph : TypeGraph)",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -700,7 +655,6 @@ term allTests =
                         (eraseSubtermPath
                           SubtermPath{[SubtermStep{listElement = 0:int32}]})),
                 expected = λ_. "listElement"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -714,7 +668,6 @@ term allTests =
                         (eraseSubtermPath
                           SubtermPath{[SubtermStep{setElement = 0:int32}]})),
                 expected = λ_. "setElement"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -728,7 +681,6 @@ term allTests =
                         (eraseSubtermPath
                           SubtermPath{[SubtermStep{optionalGiven}]})),
                 expected = λ_. "optionalElement"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -742,7 +694,6 @@ term allTests =
                         (eraseSubtermPath
                           SubtermPath{[SubtermStep{injectField = Name{"left"}}]})),
                 expected = λ_. "unionField:left"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -756,7 +707,6 @@ term allTests =
                         (eraseSubtermPath
                           SubtermPath{[SubtermStep{recordField = Name{"age"}}]})),
                 expected = λ_. "recordField:age"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -770,7 +720,6 @@ term allTests =
                         (eraseSubtermPath
                           SubtermPath{[SubtermStep{mapEntry = 2:int32}, SubtermStep{pairFirst}]})),
                 expected = λ_. "mapKeys"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -784,7 +733,6 @@ term allTests =
                         (eraseSubtermPath
                           SubtermPath{[SubtermStep{mapEntry = 2:int32}, SubtermStep{pairSecond}]})),
                 expected = λ_. "mapValues"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -798,7 +746,6 @@ term allTests =
                         (eraseSubtermPath
                           SubtermPath{[SubtermStep{listElement = 0:int32}, SubtermStep{recordField = Name{"x"}}]})),
                 expected = λ_. "listElement/recordField:x"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -812,7 +759,6 @@ term allTests =
                         (eraseSubtermPath
                           SubtermPath{[SubtermStep{lambdaBody}]})),
                 expected = λ_. "<<no type-side position>>"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -826,7 +772,6 @@ term allTests =
                         (eraseSubtermPath
                           SubtermPath{[SubtermStep{applicationFunction}]})),
                 expected = λ_. "<<no type-side position>>"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -840,12 +785,10 @@ term allTests =
                         (eraseSubtermPath
                           SubtermPath{[SubtermStep{mapEntry = 0:int32}]})),
                 expected = λ_. "<<no type-side position>>"}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "synthesizeType on elaborated empty leaves",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -884,7 +827,6 @@ term allTests =
                           literal = LiteralType{
                             float = FloatType{
                               `float64`}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -921,7 +863,6 @@ term allTests =
                         list = Type{
                           literal = LiteralType{
                             `string`}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -960,7 +901,6 @@ term allTests =
                           literal = LiteralType{
                             integer = IntegerType{
                               `int32`}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1008,7 +948,6 @@ term allTests =
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1059,7 +998,6 @@ term allTests =
                           right = Type{
                             literal = LiteralType{
                               `string`}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1110,7 +1048,6 @@ term allTests =
                             literal = LiteralType{
                               float = FloatType{
                                 `float64`}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1159,7 +1096,6 @@ term allTests =
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1192,7 +1128,6 @@ term allTests =
                           body = Type{
                             optional = Type{
                               variable = Name{"t"}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1235,12 +1170,10 @@ term allTests =
                                   `string`}},
                               values = Type{
                                 variable = Name{"v"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "graphToTermGraph on elaborated absent optionals",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1318,7 +1251,6 @@ term allTests =
                           schemaTypes = maps.empty,
                           typeVariables = sets.empty}),
                 expected = λ_. "ok"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1402,7 +1334,6 @@ term allTests =
                           schemaTypes = maps.empty,
                           typeVariables = sets.empty}),
                 expected = λ_. "ok"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1496,7 +1427,6 @@ term allTests =
                           schemaTypes = maps.empty,
                           typeVariables = sets.empty}),
                 expected = λ_. "ok"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1596,7 +1526,6 @@ term allTests =
                           schemaTypes = maps.empty,
                           typeVariables = sets.empty}),
                 expected = λ_. "ok"}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}

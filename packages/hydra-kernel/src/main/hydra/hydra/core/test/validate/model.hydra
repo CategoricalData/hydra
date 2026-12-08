@@ -20,7 +20,6 @@ import hydra.core.validation
 term allTests =
   TestGroup{
     name = "validate.core",
-    description = none,
     subgroups = [
       annotationTests,
       typeAnnotationEnvironmentTests,
@@ -37,7 +36,6 @@ term allTests =
 term annotationTests =
   TestGroup{
     name = "annotations",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -61,14 +59,12 @@ term annotationTests =
                   none
                   "valid"
                   (λe. invalidTermError e)}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term duplicateBindingsTests =
   TestGroup{
     name = "duplicate bindings",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -92,7 +88,6 @@ term duplicateBindingsTests =
                   none
                   "valid"
                   (λe. invalidTermError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -108,11 +103,7 @@ term duplicateBindingsTests =
                         testGraph
                         Term{
                           let = Let{
-                            bindings = [
-                              Binding{
-                                name = Name{"x"},
-                                term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
-                                typeScheme = none}],
+                            bindings = [Binding{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}],
                             body = Term{
                               variable = Name{"x"}}}})))
                   "valid"
@@ -121,7 +112,6 @@ term duplicateBindingsTests =
                   none
                   "valid"
                   (λe. invalidTermError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -138,14 +128,8 @@ term duplicateBindingsTests =
                         Term{
                           let = Let{
                             bindings = [
-                              Binding{
-                                name = Name{"x"},
-                                term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
-                                typeScheme = none},
-                              Binding{
-                                name = Name{"y"},
-                                term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
-                                typeScheme = none}],
+                              Binding{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}},
+                              Binding{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}],
                             body = Term{
                               variable = Name{"x"}}}})))
                   "valid"
@@ -154,7 +138,6 @@ term duplicateBindingsTests =
                   none
                   "valid"
                   (λe. invalidTermError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -171,14 +154,8 @@ term duplicateBindingsTests =
                         Term{
                           let = Let{
                             bindings = [
-                              Binding{
-                                name = Name{"x"},
-                                term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
-                                typeScheme = none},
-                              Binding{
-                                name = Name{"x"},
-                                term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
-                                typeScheme = none}],
+                              Binding{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}},
+                              Binding{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}],
                             body = Term{
                               variable = Name{"x"}}}})))
                   "valid"
@@ -190,7 +167,6 @@ term duplicateBindingsTests =
                       name = Name{"x"}}})
                   "valid"
                   (λe. invalidTermError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -207,18 +183,11 @@ term duplicateBindingsTests =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"f"},
-                            domain = none,
                             body = Term{
                               let = Let{
                                 bindings = [
-                                  Binding{
-                                    name = Name{"a"},
-                                    term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
-                                    typeScheme = none},
-                                  Binding{
-                                    name = Name{"a"},
-                                    term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
-                                    typeScheme = none}],
+                                  Binding{name = Name{"a"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}},
+                                  Binding{name = Name{"a"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}],
                                 body = Term{
                                   variable = Name{"a"}}}}}})))
                   "valid"
@@ -230,7 +199,6 @@ term duplicateBindingsTests =
                       name = Name{"a"}}})
                   "valid"
                   (λe. invalidTermError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -246,22 +214,12 @@ term duplicateBindingsTests =
                         testGraph
                         Term{
                           let = Let{
-                            bindings = [
-                              Binding{
-                                name = Name{"x"},
-                                term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
-                                typeScheme = none}],
+                            bindings = [Binding{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}],
                             body = Term{
                               let = Let{
                                 bindings = [
-                                  Binding{
-                                    name = Name{"y"},
-                                    term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
-                                    typeScheme = none},
-                                  Binding{
-                                    name = Name{"y"},
-                                    term = Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}},
-                                    typeScheme = none}],
+                                  Binding{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}},
+                                  Binding{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}}],
                                 body = Term{
                                   variable = Name{"y"}}}}}})))
                   "valid"
@@ -273,7 +231,6 @@ term duplicateBindingsTests =
                       name = Name{"y"}}})
                   "valid"
                   (λe. invalidTermError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -295,16 +252,9 @@ term duplicateBindingsTests =
                                 term = Term{
                                   let = Let{
                                     bindings = [
-                                      Binding{
-                                        name = Name{"a"},
-                                        term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
-                                        typeScheme = none},
-                                      Binding{
-                                        name = Name{"a"},
-                                        term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
-                                        typeScheme = none}],
-                                    body = Term{variable = Name{"a"}}}},
-                                typeScheme = none}],
+                                      Binding{name = Name{"a"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}},
+                                      Binding{name = Name{"a"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}],
+                                    body = Term{variable = Name{"a"}}}}}],
                             body = Term{
                               variable = Name{"x"}}}})))
                   "valid"
@@ -316,7 +266,6 @@ term duplicateBindingsTests =
                       name = Name{"a"}}})
                   "valid"
                   (λe. invalidTermError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -332,18 +281,10 @@ term duplicateBindingsTests =
                         testGraph
                         Term{
                           let = Let{
-                            bindings = [
-                              Binding{
-                                name = Name{"x"},
-                                term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
-                                typeScheme = none}],
+                            bindings = [Binding{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}],
                             body = Term{
                               let = Let{
-                                bindings = [
-                                  Binding{
-                                    name = Name{"x"},
-                                    term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
-                                    typeScheme = none}],
+                                bindings = [Binding{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}],
                                 body = Term{
                                   variable = Name{"x"}}}}}})))
                   "valid"
@@ -352,14 +293,12 @@ term duplicateBindingsTests =
                   none
                   "valid"
                   (λe. invalidTermError e)}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term duplicateFieldsTests =
   TestGroup{
     name = "duplicate fields",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -383,7 +322,6 @@ term duplicateFieldsTests =
                   none
                   "valid"
                   (λe. invalidTermError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -409,7 +347,6 @@ term duplicateFieldsTests =
                   none
                   "valid"
                   (λe. invalidTermError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -438,7 +375,6 @@ term duplicateFieldsTests =
                       name = Name{"x"}}})
                   "valid"
                   (λe. invalidTermError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -455,7 +391,6 @@ term duplicateFieldsTests =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"f"},
-                            domain = none,
                             body = Term{
                               record = Record{
                                 typeName = Name{"Point"},
@@ -471,7 +406,6 @@ term duplicateFieldsTests =
                       name = Name{"x"}}})
                   "valid"
                   (λe. invalidTermError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -487,11 +421,7 @@ term duplicateFieldsTests =
                         testGraph
                         Term{
                           let = Let{
-                            bindings = [
-                              Binding{
-                                name = Name{"r"},
-                                term = Term{literal = Literal{integer = IntegerValue{int32 = 0:int32}}},
-                                typeScheme = none}],
+                            bindings = [Binding{name = Name{"r"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 0:int32}}}}],
                             body = Term{
                               record = Record{
                                 typeName = Name{"Point"},
@@ -507,14 +437,12 @@ term duplicateFieldsTests =
                       name = Name{"x"}}})
                   "valid"
                   (λe. invalidTermError e)}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term emptyLetBindingsTests =
   TestGroup{
     name = "empty let bindings",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -530,11 +458,7 @@ term emptyLetBindingsTests =
                         testGraph
                         Term{
                           let = Let{
-                            bindings = [
-                              Binding{
-                                name = Name{"x"},
-                                term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
-                                typeScheme = none}],
+                            bindings = [Binding{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}],
                             body = Term{
                               variable = Name{"x"}}}})))
                   "valid"
@@ -543,7 +467,6 @@ term emptyLetBindingsTests =
                   none
                   "valid"
                   (λe. invalidTermError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -572,14 +495,12 @@ term emptyLetBindingsTests =
                       location = SubtermPath{[]}}})
                   "valid"
                   (λe. invalidTermError e)}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term identityApplicationTests =
   TestGroup{
     name = "identity application",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -598,7 +519,6 @@ term identityApplicationTests =
                             function = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
@@ -613,7 +533,6 @@ term identityApplicationTests =
                   none
                   "valid"
                   (λe. invalidTermError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -632,7 +551,6 @@ term identityApplicationTests =
                             function = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{
                                   variable = Name{"x"}}}},
                             argument = Term{
@@ -647,14 +565,12 @@ term identityApplicationTests =
                       location = SubtermPath{[]}}})
                   "valid"
                   (λe. invalidTermError e)}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term profileBehaviourTests =
   TestGroup{
     name = "profile-aware behaviour",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -747,7 +663,6 @@ term profileBehaviourTests =
                                 InvalidTermError{emptyLetBindings = EmptyLetBindingsError{location = SubtermPath{[SubtermStep{letBody}]}}}],
                               warnings = []})))
                       "]"))}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -840,7 +755,6 @@ term profileBehaviourTests =
                                 InvalidTermError{emptyLetBindings = EmptyLetBindingsError{location = SubtermPath{[]}}},
                                 InvalidTermError{emptyLetBindings = EmptyLetBindingsError{location = SubtermPath{[SubtermStep{letBody}]}}}]})))
                       "]"))}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -921,7 +835,6 @@ term profileBehaviourTests =
                               errors = [],
                               warnings = []})))
                       "]"))}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1010,14 +923,12 @@ term profileBehaviourTests =
                               errors = [InvalidTermError{emptyLetBindings = EmptyLetBindingsError{location = SubtermPath{[]}}}],
                               warnings = []})))
                       "]"))}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term typeAnnotationEnvironmentTests =
   TestGroup{
     name = "type annotation environment",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -1034,7 +945,6 @@ term typeAnnotationEnvironmentTests =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"y"},
-                            domain = none,
                             body = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
@@ -1058,7 +968,6 @@ term typeAnnotationEnvironmentTests =
                   none
                   "valid"
                   (λe. invalidTermError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1090,7 +999,6 @@ term typeAnnotationEnvironmentTests =
                             body = Term{
                               lambda = Lambda{
                                 parameter = Name{"z"},
-                                domain = none,
                                 body = Term{
                                   variable = Name{"z"}}}}}})))
                   "valid"
@@ -1102,7 +1010,6 @@ term typeAnnotationEnvironmentTests =
                       name = Name{"unbound"}}})
                   "valid"
                   (λe. invalidTermError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1142,7 +1049,6 @@ term typeAnnotationEnvironmentTests =
                       name = Name{"x"}}})
                   "valid"
                   (λe. invalidTermError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1188,7 +1094,6 @@ term typeAnnotationEnvironmentTests =
                       name = Name{"a"}}})
                   "valid"
                   (λe. invalidTermError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1205,7 +1110,6 @@ term typeAnnotationEnvironmentTests =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"y"},
-                            domain = none,
                             body = Term{
                               let = Let{
                                 bindings = [
@@ -1235,7 +1139,6 @@ term typeAnnotationEnvironmentTests =
                   none
                   "valid"
                   (λe. invalidTermError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1252,7 +1155,6 @@ term typeAnnotationEnvironmentTests =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"y"},
-                            domain = none,
                             body = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
@@ -1290,14 +1192,12 @@ term typeAnnotationEnvironmentTests =
                   none
                   "valid"
                   (λe. invalidTermError e)}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term unknownPrimitiveTests =
   TestGroup{
     name = "unknown primitive",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -1319,7 +1219,6 @@ term unknownPrimitiveTests =
                   none
                   "valid"
                   (λe. invalidTermError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1344,14 +1243,12 @@ term unknownPrimitiveTests =
                       name = Name{"hydra.lib.nonexistent.foo"}}})
                   "valid"
                   (λe. invalidTermError e)}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term untypedTermVariableTests =
   TestGroup{
     name = "untyped term variable",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -1368,7 +1265,6 @@ term untypedTermVariableTests =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               variable = Name{"x"}}}})))
                   "valid"
@@ -1380,7 +1276,6 @@ term untypedTermVariableTests =
                       name = Name{"x"}}})
                   "valid"
                   (λe. invalidTermError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1397,7 +1292,6 @@ term untypedTermVariableTests =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               variable = Name{"x"}}}})))
                   "valid"
@@ -1406,14 +1300,12 @@ term untypedTermVariableTests =
                   none
                   "valid"
                   (λe. invalidTermError e)}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term variableShadowingTests =
   TestGroup{
     name = "variable shadowing",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -1430,7 +1322,6 @@ term variableShadowingTests =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               variable = Name{"x"}}}})))
                   "valid"
@@ -1439,7 +1330,6 @@ term variableShadowingTests =
                   none
                   "valid"
                   (λe. invalidTermError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1456,11 +1346,9 @@ term variableShadowingTests =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{
                                   variable = Name{"x"}}}}}})))
                   "valid"
@@ -1469,7 +1357,6 @@ term variableShadowingTests =
                   none
                   "valid"
                   (λe. invalidTermError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1486,14 +1373,9 @@ term variableShadowingTests =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               let = Let{
-                                bindings = [
-                                  Binding{
-                                    name = Name{"x"},
-                                    term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
-                                    typeScheme = none}],
+                                bindings = [Binding{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}],
                                 body = Term{
                                   variable = Name{"x"}}}}}})))
                   "valid"
@@ -1502,6 +1384,5 @@ term variableShadowingTests =
                   none
                   "valid"
                   (λe. invalidTermError e)}},
-        description = none,
         tags = [],
         provisions = []}]}

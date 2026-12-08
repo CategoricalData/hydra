@@ -13,23 +13,13 @@ import hydra.core.test.testTypes
 import hydra.core.testing
 
 term allTests =
-  TestGroup{
-    name = "Algebraic types",
-    description = none,
-    subgroups = [unitTests, pairsTests, eithersTests, optionalsTests],
-    cases = []}
+  TestGroup{name = "Algebraic types", subgroups = [unitTests, pairsTests, eithersTests, optionalsTests], cases = []}
 
-term unitTests =
-  TestGroup{
-    name = "Unit",
-    description = none,
-    subgroups = [unitTermTests, unitTermInPolymorphicContextTests],
-    cases = []}
+term unitTests = TestGroup{name = "Unit", subgroups = [unitTermTests, unitTermInPolymorphicContextTests], cases = []}
 
 term unitTermTests =
   TestGroup{
     name = "Unit term",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -46,14 +36,12 @@ term unitTermTests =
                     testGraph
                     Term{`unit`}),
             expected = λ_. `type` Type{`unit`}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term unitTermInPolymorphicContextTests =
   TestGroup{
     name = "Unit term in polymorphic context",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -71,7 +59,6 @@ term unitTermInPolymorphicContextTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"x"},
-                        domain = none,
                         body = Term{
                           `unit`}}}),
             expected = λ_. `type`
@@ -84,21 +71,18 @@ term unitTermInPolymorphicContextTests =
                             variable = Name{"t0"}},
                           codomain = Type{
                             `unit`}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term pairsTests =
   TestGroup{
     name = "Pairs",
-    description = none,
     subgroups = [basicPairsTests, polymorphicPairsTests, pairsInComplexContextsTests, nestedPairsTests, pairsWithComplexTypesTests],
     cases = []}
 
 term basicPairsTests =
   TestGroup{
     name = "Basic pairs",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -125,7 +109,6 @@ term basicPairsTests =
                       second = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -151,7 +134,6 @@ term basicPairsTests =
                       second = Type{
                         literal = LiteralType{
                           `boolean`}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -178,14 +160,12 @@ term basicPairsTests =
                         literal = LiteralType{
                           integer = IntegerType{
                             `int32`}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term polymorphicPairsTests =
   TestGroup{
     name = "Polymorphic pairs",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -203,7 +183,6 @@ term polymorphicPairsTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"x"},
-                        domain = none,
                         body = Term{
                           pair = (Term{variable = Name{"x"}}, Term{literal = Literal{string = "constant"}})}}}),
             expected = λ_. `type`
@@ -221,7 +200,6 @@ term polymorphicPairsTests =
                               second = Type{
                                 literal = LiteralType{
                                   `string`}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -239,7 +217,6 @@ term polymorphicPairsTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"x"},
-                        domain = none,
                         body = Term{
                           pair = (Term{literal = Literal{string = "constant"}}, Term{variable = Name{"x"}})}}}),
             expected = λ_. `type`
@@ -257,7 +234,6 @@ term polymorphicPairsTests =
                                   `string`}},
                               second = Type{
                                 variable = Name{"t0"}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -275,11 +251,9 @@ term polymorphicPairsTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"x"},
-                        domain = none,
                         body = Term{
                           lambda = Lambda{
                             parameter = Name{"y"},
-                            domain = none,
                             body = Term{
                               pair = (Term{variable = Name{"x"}}, Term{variable = Name{"y"}})}}}}}),
             expected = λ_. `type`
@@ -303,7 +277,6 @@ term polymorphicPairsTests =
                                         variable = Name{"t0"}},
                                       second = Type{
                                         variable = Name{"t1"}}}}}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -321,7 +294,6 @@ term polymorphicPairsTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"x"},
-                        domain = none,
                         body = Term{
                           pair = (Term{variable = Name{"x"}}, Term{variable = Name{"x"}})}}}),
             expected = λ_. `type`
@@ -338,14 +310,12 @@ term polymorphicPairsTests =
                                 variable = Name{"t0"}},
                               second = Type{
                                 variable = Name{"t0"}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term pairsInComplexContextsTests =
   TestGroup{
     name = "Pairs in complex contexts",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -377,7 +347,6 @@ term pairsInComplexContextsTests =
                         second = Type{
                           literal = LiteralType{
                             `string`}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -398,8 +367,7 @@ term pairsInComplexContextsTests =
                           Binding{
                             name = Name{"result"},
                             term = Term{
-                              pair = (Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}, Term{literal = Literal{string = "answer"}})},
-                            typeScheme = none}],
+                              pair = (Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}, Term{literal = Literal{string = "answer"}})}}],
                         body = Term{
                           variable = Name{"result"}}}}),
             expected = λ_. `type`
@@ -412,14 +380,12 @@ term pairsInComplexContextsTests =
                       second = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term nestedPairsTests =
   TestGroup{
     name = "Nested pairs",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -461,7 +427,6 @@ term nestedPairsTests =
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -494,7 +459,6 @@ term nestedPairsTests =
                       second = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -526,14 +490,12 @@ term nestedPairsTests =
                         second = Type{
                           literal = LiteralType{
                             `string`}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term pairsWithComplexTypesTests =
   TestGroup{
     name = "Pairs with complex types",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -567,7 +529,6 @@ term pairsWithComplexTypesTests =
                         literal = LiteralType{
                           integer = IntegerType{
                             `int32`}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -600,14 +561,12 @@ term pairsWithComplexTypesTests =
                           `string`}},
                       second = Type{
                         variable = Name{"Person"}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term eithersTests =
   TestGroup{
     name = "Eithers",
-    description = none,
     subgroups = [
       leftValuesTests,
       rightValuesTests,
@@ -620,7 +579,6 @@ term eithersTests =
 term leftValuesTests =
   TestGroup{
     name = "Left values",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -652,7 +610,6 @@ term leftValuesTests =
                                 `int32`}}},
                           right = Type{
                             variable = Name{"t0"}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -682,7 +639,6 @@ term leftValuesTests =
                               `string`}},
                           right = Type{
                             variable = Name{"t0"}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -712,14 +668,12 @@ term leftValuesTests =
                               `boolean`}},
                           right = Type{
                             variable = Name{"t0"}}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term rightValuesTests =
   TestGroup{
     name = "Right values",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -751,7 +705,6 @@ term rightValuesTests =
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -781,7 +734,6 @@ term rightValuesTests =
                           right = Type{
                             literal = LiteralType{
                               `string`}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -811,14 +763,12 @@ term rightValuesTests =
                           right = Type{
                             literal = LiteralType{
                               `boolean`}}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term polymorphicEithersTests =
   TestGroup{
     name = "Polymorphic eithers",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -836,7 +786,6 @@ term polymorphicEithersTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"x"},
-                        domain = none,
                         body = Term{
                           either = left Term{
                               variable = Name{"x"}}}}}),
@@ -857,7 +806,6 @@ term polymorphicEithersTests =
                                     variable = Name{"t0"}},
                                   right = Type{
                                     variable = Name{"t1"}}}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -875,7 +823,6 @@ term polymorphicEithersTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"x"},
-                        domain = none,
                         body = Term{
                           either = right Term{
                               variable = Name{"x"}}}}}),
@@ -896,7 +843,6 @@ term polymorphicEithersTests =
                                     variable = Name{"t1"}},
                                   right = Type{
                                     variable = Name{"t0"}}}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -914,11 +860,9 @@ term polymorphicEithersTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"flag"},
-                        domain = none,
                         body = Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -954,14 +898,12 @@ term polymorphicEithersTests =
                                     variable = Name{"t0"}},
                                   right = Type{
                                     variable = Name{"t0"}}}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term eithersInComplexContextsTests =
   TestGroup{
     name = "Eithers in complex contexts",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -991,7 +933,6 @@ term eithersInComplexContextsTests =
                           literal = LiteralType{
                             integer = IntegerType{
                               `int32`}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1011,8 +952,7 @@ term eithersInComplexContextsTests =
                         bindings = [
                           Binding{
                             name = Name{"result"},
-                            term = Term{either = right Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}},
-                            typeScheme = none}],
+                            term = Term{either = right Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}}],
                         body = Term{
                           variable = Name{"result"}}}}),
             expected = λ_. `type`
@@ -1027,14 +967,12 @@ term eithersInComplexContextsTests =
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term nestedEithersTests =
   TestGroup{
     name = "Nested eithers",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -1074,7 +1012,6 @@ term nestedEithersTests =
                                     variable = Name{"t0"}}}},
                               right = Type{
                                 variable = Name{"t1"}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1112,7 +1049,6 @@ term nestedEithersTests =
                                       `string`}}}},
                               right = Type{
                                 variable = Name{"t1"}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1142,7 +1078,6 @@ term nestedEithersTests =
                           right = Type{
                             literal = LiteralType{
                               `boolean`}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1175,7 +1110,6 @@ term nestedEithersTests =
                                   `int32`}}}},
                           right = Type{
                             variable = Name{"t0"}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1206,14 +1140,12 @@ term nestedEithersTests =
                           literal = LiteralType{
                             integer = IntegerType{
                               `int32`}}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term eithersWithComplexTypesTests =
   TestGroup{
     name = "Eithers with complex types",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -1246,7 +1178,6 @@ term eithersWithComplexTypesTests =
                             variable = testTypePersonName},
                           right = Type{
                             variable = Name{"t0"}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1279,14 +1210,12 @@ term eithersWithComplexTypesTests =
                             variable = Name{"t0"}},
                           right = Type{
                             variable = testTypePersonName}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term optionalsTests =
   TestGroup{
     name = "Optionals",
-    description = none,
     subgroups = [
       monomorphicOptionalsTests,
       polymorphicOptionalsTests,
@@ -1298,7 +1227,6 @@ term optionalsTests =
 term monomorphicOptionalsTests =
   TestGroup{
     name = "Monomorphic optionals",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -1321,7 +1249,6 @@ term monomorphicOptionalsTests =
                       body = Type{
                         optional = Type{
                           variable = Name{"t0"}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1347,7 +1274,6 @@ term monomorphicOptionalsTests =
                       literal = LiteralType{
                         integer = IntegerType{
                           `int32`}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1371,7 +1297,6 @@ term monomorphicOptionalsTests =
                     optional = Type{
                       literal = LiteralType{
                         `string`}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1395,14 +1320,12 @@ term monomorphicOptionalsTests =
                     optional = Type{
                       literal = LiteralType{
                         `boolean`}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term polymorphicOptionalsTests =
   TestGroup{
     name = "Polymorphic optionals",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -1420,7 +1343,6 @@ term polymorphicOptionalsTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"x"},
-                        domain = none,
                         body = Term{
                           optional = given Term{
                               variable = Name{"x"}}}}}),
@@ -1435,7 +1357,6 @@ term polymorphicOptionalsTests =
                           codomain = Type{
                             optional = Type{
                               variable = Name{"t0"}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1453,7 +1374,6 @@ term polymorphicOptionalsTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"x"},
-                        domain = none,
                         body = Term{
                           optional = none}}}),
             expected = λ_. `type`
@@ -1470,7 +1390,6 @@ term polymorphicOptionalsTests =
                               codomain = Type{
                                 optional = Type{
                                   variable = Name{"t1"}}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1488,11 +1407,9 @@ term polymorphicOptionalsTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"x"},
-                        domain = none,
                         body = Term{
                           lambda = Lambda{
                             parameter = Name{"flag"},
-                            domain = none,
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -1524,14 +1441,12 @@ term polymorphicOptionalsTests =
                               codomain = Type{
                                 optional = Type{
                                   variable = Name{"t0"}}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term optionalsInComplexContextsTests =
   TestGroup{
     name = "Optionals in complex contexts",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -1568,7 +1483,6 @@ term optionalsInComplexContextsTests =
                       argument = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1588,8 +1502,7 @@ term optionalsInComplexContextsTests =
                         bindings = [
                           Binding{
                             name = Name{"maybeValue"},
-                            term = Term{optional = given Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}},
-                            typeScheme = none}],
+                            term = Term{optional = given Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}}],
                         body = Term{
                           variable = Name{"maybeValue"}}}}),
             expected = λ_. `type`
@@ -1598,14 +1511,12 @@ term optionalsInComplexContextsTests =
                       literal = LiteralType{
                         integer = IntegerType{
                           `int32`}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term nestedOptionalsTests =
   TestGroup{
     name = "Nested optionals",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -1631,7 +1542,6 @@ term nestedOptionalsTests =
                       optional = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1659,7 +1569,6 @@ term nestedOptionalsTests =
                         literal = LiteralType{
                           integer = IntegerType{
                             `int32`}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1685,14 +1594,12 @@ term nestedOptionalsTests =
                       optional = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term optionalsWithComplexTypesTests =
   TestGroup{
     name = "Optionals with complex types",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -1722,6 +1629,5 @@ term optionalsWithComplexTypesTests =
                           literal = LiteralType{
                             integer = IntegerType{
                               `int32`}}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}

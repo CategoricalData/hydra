@@ -15,21 +15,18 @@ import hydra.core.testing
 term allTests =
   TestGroup{
     name = "Nominal types",
-    description = none,
     subgroups = [recordsTests, unionsTests, wrappedTermsTests, eliminationsTests],
     cases = []}
 
 term recordsTests =
   TestGroup{
     name = "Records",
-    description = none,
     subgroups = [monomorphicRecordsTests, polymorphicRecordsTests, recordsInComplexContextsTests, multiParameterPolymorphicRecordsTests],
     cases = []}
 
 term monomorphicRecordsTests =
   TestGroup{
     name = "Monomorphic records",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -51,7 +48,6 @@ term monomorphicRecordsTests =
                           Field{name = Name{"lat"}, term = Term{literal = Literal{float = FloatValue{float32 = 19.5429:float32}}}},
                           Field{name = Name{"lon"}, term = Term{literal = Literal{float = FloatValue{float32 = -155.6659:float32}}}}]}}),
             expected = λ_. `type` Type{variable = Name{"LatLon"}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -69,7 +65,6 @@ term monomorphicRecordsTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"x"},
-                        domain = none,
                         body = Term{
                           record = Record{
                             typeName = Name{"LatLon"},
@@ -85,7 +80,6 @@ term monomorphicRecordsTests =
                             `float32`}}},
                       codomain = Type{
                         variable = Name{"LatLon"}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -108,7 +102,6 @@ term monomorphicRecordsTests =
                           Field{name = Name{"lastName"}, term = Term{literal = Literal{string = "Smith"}}},
                           Field{name = Name{"age"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 30:int32}}}}]}}),
             expected = λ_. `type` Type{variable = Name{"Person"}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -128,7 +121,6 @@ term monomorphicRecordsTests =
                         typeName = Name{"Unit"},
                         fields = []}}),
             expected = λ_. `type` Type{variable = Name{"Unit"}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -146,11 +138,9 @@ term monomorphicRecordsTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"name"},
-                        domain = none,
                         body = Term{
                           lambda = Lambda{
                             parameter = Name{"age"},
-                            domain = none,
                             body = Term{
                               record = Record{
                                 typeName = Name{"Person"},
@@ -172,14 +162,12 @@ term monomorphicRecordsTests =
                                 `int32`}}},
                           codomain = Type{
                             variable = Name{"Person"}}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term polymorphicRecordsTests =
   TestGroup{
     name = "Polymorphic records",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -209,7 +197,6 @@ term polymorphicRecordsTests =
                         literal = LiteralType{
                           float = FloatType{
                             `float32`}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -239,7 +226,6 @@ term polymorphicRecordsTests =
                         literal = LiteralType{
                           integer = IntegerType{
                             `int64`}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -257,7 +243,6 @@ term polymorphicRecordsTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"x"},
-                        domain = none,
                         body = Term{
                           record = Record{
                             typeName = Name{"LatLonPoly"},
@@ -278,7 +263,6 @@ term polymorphicRecordsTests =
                                 variable = Name{"LatLonPoly"}},
                               argument = Type{
                                 variable = Name{"t0"}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -307,7 +291,6 @@ term polymorphicRecordsTests =
                       argument = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -325,7 +308,6 @@ term polymorphicRecordsTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"x"},
-                        domain = none,
                         body = Term{
                           record = Record{
                             typeName = Name{"BuddyListA"},
@@ -346,14 +328,12 @@ term polymorphicRecordsTests =
                                 variable = Name{"BuddyListA"}},
                               argument = Type{
                                 variable = Name{"t0"}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term recordsInComplexContextsTests =
   TestGroup{
     name = "Records in complex contexts",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -390,7 +370,6 @@ term recordsInComplexContextsTests =
                         variable = Name{"Person"}},
                       second = Type{
                         variable = Name{"LatLon"}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -437,7 +416,6 @@ term recordsInComplexContextsTests =
                           argument = Type{
                             literal = LiteralType{
                               `string`}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -467,14 +445,12 @@ term recordsInComplexContextsTests =
                                       Field{name = Name{"head"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 43:int32}}}},
                                       Field{name = Name{"tail"}, term = Term{optional = none}}]}}}}]}}),
             expected = λ_. `type` Type{variable = Name{"IntList"}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term multiParameterPolymorphicRecordsTests =
   TestGroup{
     name = "Multi-parameter polymorphic records",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -515,7 +491,6 @@ term multiParameterPolymorphicRecordsTests =
                       argument = Type{
                         literal = LiteralType{
                           `boolean`}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -533,11 +508,9 @@ term multiParameterPolymorphicRecordsTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"k"},
-                        domain = none,
                         body = Term{
                           lambda = Lambda{
                             parameter = Name{"v"},
-                            domain = none,
                             body = Term{
                               record = Record{
                                 typeName = Name{"Triple"},
@@ -594,14 +567,12 @@ term multiParameterPolymorphicRecordsTests =
                                         literal = LiteralType{
                                           integer = IntegerType{
                                             `int32`}}}}}}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term recordEliminationsTests =
   TestGroup{
     name = "Record eliminations",
-    description = none,
     subgroups = [
       simpleRecordProjectionsTests,
       recordProjectionsAppliedToRecordsTests,
@@ -619,7 +590,6 @@ term recordEliminationsTests =
 term simpleRecordProjectionsTests =
   TestGroup{
     name = "Simple record projections",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -646,7 +616,6 @@ term simpleRecordProjectionsTests =
                       codomain = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -673,7 +642,6 @@ term simpleRecordProjectionsTests =
                       codomain = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -701,7 +669,6 @@ term simpleRecordProjectionsTests =
                         literal = LiteralType{
                           integer = IntegerType{
                             `int32`}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -729,7 +696,6 @@ term simpleRecordProjectionsTests =
                         literal = LiteralType{
                           float = FloatType{
                             `float32`}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -757,14 +723,12 @@ term simpleRecordProjectionsTests =
                         literal = LiteralType{
                           float = FloatType{
                             `float32`}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term recordProjectionsAppliedToRecordsTests =
   TestGroup{
     name = "Record projections applied to records",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -796,7 +760,6 @@ term recordProjectionsAppliedToRecordsTests =
                   Type{
                     literal = LiteralType{
                       `string`}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -829,7 +792,6 @@ term recordProjectionsAppliedToRecordsTests =
                     literal = LiteralType{
                       integer = IntegerType{
                         `int32`}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -861,14 +823,12 @@ term recordProjectionsAppliedToRecordsTests =
                     literal = LiteralType{
                       float = FloatType{
                         `float32`}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term polymorphicRecordProjectionsTests =
   TestGroup{
     name = "Polymorphic record projections",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -901,7 +861,6 @@ term polymorphicRecordProjectionsTests =
                                 variable = Name{"t0"}}}},
                           codomain = Type{
                             variable = Name{"t0"}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -934,7 +893,6 @@ term polymorphicRecordProjectionsTests =
                                 variable = Name{"t0"}}}},
                           codomain = Type{
                             variable = Name{"t0"}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -967,7 +925,6 @@ term polymorphicRecordProjectionsTests =
                                 variable = Name{"t0"}}}},
                           codomain = Type{
                             variable = Name{"t0"}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1005,14 +962,12 @@ term polymorphicRecordProjectionsTests =
                                   variable = Name{"BuddyListB"}},
                                 argument = Type{
                                   variable = Name{"t0"}}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term polymorphicRecordProjectionsAppliedTests =
   TestGroup{
     name = "Polymorphic record projections applied",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -1044,7 +999,6 @@ term polymorphicRecordProjectionsAppliedTests =
                     literal = LiteralType{
                       integer = IntegerType{
                         `int32`}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1076,7 +1030,6 @@ term polymorphicRecordProjectionsAppliedTests =
                     literal = LiteralType{
                       float = FloatType{
                         `float64`}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1107,14 +1060,12 @@ term polymorphicRecordProjectionsAppliedTests =
                   Type{
                     literal = LiteralType{
                       `string`}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term recordProjectionsWithVariablesTests =
   TestGroup{
     name = "Record projections with variables",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -1132,7 +1083,6 @@ term recordProjectionsWithVariablesTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"person"},
-                        domain = none,
                         body = Term{
                           application = Application{
                             function = Term{
@@ -1149,7 +1099,6 @@ term recordProjectionsWithVariablesTests =
                       codomain = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1167,7 +1116,6 @@ term recordProjectionsWithVariablesTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"coords"},
-                        domain = none,
                         body = Term{
                           application = Application{
                             function = Term{
@@ -1190,7 +1138,6 @@ term recordProjectionsWithVariablesTests =
                                 variable = Name{"t0"}}}},
                           codomain = Type{
                             variable = Name{"t0"}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1208,7 +1155,6 @@ term recordProjectionsWithVariablesTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"person"},
-                        domain = none,
                         body = Term{
                           pair = (
                               Term{
@@ -1238,14 +1184,12 @@ term recordProjectionsWithVariablesTests =
                           second = Type{
                             literal = LiteralType{
                               `string`}}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term recordProjectionsInComplexContextsTests =
   TestGroup{
     name = "Record projections in complex contexts",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -1271,12 +1215,10 @@ term recordProjectionsInComplexContextsTests =
                                 fields = [
                                   Field{name = Name{"firstName"}, term = Term{literal = Literal{string = "Charlie"}}},
                                   Field{name = Name{"lastName"}, term = Term{literal = Literal{string = "Brown"}}},
-                                  Field{name = Name{"age"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 35:int32}}}}]}},
-                            typeScheme = none},
+                                  Field{name = Name{"age"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 35:int32}}}}]}}},
                           Binding{
                             name = Name{"getName"},
-                            term = Term{project = Projection{typeName = testTypePersonName, fieldName = Name{"firstName"}}},
-                            typeScheme = none}],
+                            term = Term{project = Projection{typeName = testTypePersonName, fieldName = Name{"firstName"}}}}],
                         body = Term{
                           application = Application{
                             function = Term{
@@ -1287,7 +1229,6 @@ term recordProjectionsInComplexContextsTests =
                   Type{
                     literal = LiteralType{
                       `string`}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1324,7 +1265,6 @@ term recordProjectionsInComplexContextsTests =
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1352,14 +1292,12 @@ term recordProjectionsInComplexContextsTests =
                         codomain = Type{
                           literal = LiteralType{
                             `string`}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term multiParameterPolymorphicProjectionsTests =
   TestGroup{
     name = "Multi-parameter polymorphic projections",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -1406,7 +1344,6 @@ term multiParameterPolymorphicProjectionsTests =
                                         variable = Name{"t2"}}}},
                                   codomain = Type{
                                     variable = Name{"t0"}}}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1438,7 +1375,6 @@ term multiParameterPolymorphicProjectionsTests =
                   Type{
                     literal = LiteralType{
                       `string`}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1456,27 +1392,23 @@ term multiParameterPolymorphicProjectionsTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"triple"},
-                        domain = none,
                         body = Term{
                           lambda = Lambda{
                             parameter = Name{"key"},
-                            domain = none,
                             body = Term{
                               application = Application{
                                 function = Term{
                                   cases = CaseStatement{
                                     typeName = testTypePersonOrSomethingName,
-                                    default = none,
                                     cases = [
                                       CaseAlternative{
                                         name = Name{"person"},
-                                        handler = Term{lambda = Lambda{parameter = Name{"p"}, domain = none, body = Term{optional = none}}}},
+                                        handler = Term{lambda = Lambda{parameter = Name{"p"}, body = Term{optional = none}}}},
                                       CaseAlternative{
                                         name = Name{"other"},
                                         handler = Term{
                                           lambda = Lambda{
                                             parameter = Name{"m"},
-                                            domain = none,
                                             body = Term{
                                               application = Application{
                                                 function = Term{
@@ -1539,14 +1471,12 @@ term multiParameterPolymorphicProjectionsTests =
                                           codomain = Type{
                                             optional = Type{
                                               variable = Name{"t2"}}}}}}}}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term higherOrderRecordProjectionsTests =
   TestGroup{
     name = "Higher-order record projections",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -1592,7 +1522,6 @@ term higherOrderRecordProjectionsTests =
                     list = Type{
                       literal = LiteralType{
                         `string`}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1637,7 +1566,6 @@ term higherOrderRecordProjectionsTests =
                       literal = LiteralType{
                         integer = IntegerType{
                           `int32`}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1661,7 +1589,6 @@ term higherOrderRecordProjectionsTests =
                             argument = Term{
                               lambda = Lambda{
                                 parameter = Name{"person"},
-                                domain = none,
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -1700,14 +1627,12 @@ term higherOrderRecordProjectionsTests =
                   Type{
                     list = Type{
                       variable = testTypePersonName}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term recursiveRecordProjectionsTests =
   TestGroup{
     name = "Recursive record projections",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -1725,7 +1650,6 @@ term recursiveRecordProjectionsTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"intList"},
-                        domain = none,
                         body = Term{
                           application = Application{
                             function = Term{
@@ -1759,14 +1683,12 @@ term recursiveRecordProjectionsTests =
                         literal = LiteralType{
                           integer = IntegerType{
                             `int32`}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term recordProjectionsWithMutualRecursionTests =
   TestGroup{
     name = "Record projections with mutual recursion",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -1799,7 +1721,6 @@ term recordProjectionsWithMutualRecursionTests =
                                 variable = Name{"t0"}}}},
                           codomain = Type{
                             variable = Name{"t0"}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1837,7 +1758,6 @@ term recordProjectionsWithMutualRecursionTests =
                                   variable = testTypeBuddyListAName},
                                 argument = Type{
                                   variable = Name{"t0"}}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1855,7 +1775,6 @@ term recordProjectionsWithMutualRecursionTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"listA"},
-                        domain = none,
                         body = Term{
                           application = Application{
                             function = Term{
@@ -1877,7 +1796,6 @@ term recordProjectionsWithMutualRecursionTests =
                             argument = Term{
                               lambda = Lambda{
                                 parameter = Name{"listB"},
-                                domain = none,
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -1919,14 +1837,12 @@ term recordProjectionsWithMutualRecursionTests =
                                   variable = testTypeBuddyListBName},
                                 argument = Type{
                                   variable = Name{"t0"}}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term unionsTests =
   TestGroup{
     name = "Unions",
-    description = none,
     subgroups = [
       simpleUnionInjectionsTests,
       unionInjectionsWithDataTests,
@@ -1940,7 +1856,6 @@ term unionsTests =
 term simpleUnionInjectionsTests =
   TestGroup{
     name = "Simple union injections",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -1965,7 +1880,6 @@ term simpleUnionInjectionsTests =
             expected = λ_. `type`
                   Type{
                     variable = testTypeComparisonName}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1990,7 +1904,6 @@ term simpleUnionInjectionsTests =
             expected = λ_. `type`
                   Type{
                     variable = testTypeComparisonName}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -2015,14 +1928,12 @@ term simpleUnionInjectionsTests =
             expected = λ_. `type`
                   Type{
                     variable = testTypeComparisonName}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term unionInjectionsWithDataTests =
   TestGroup{
     name = "Union injections with data",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -2049,7 +1960,6 @@ term unionInjectionsWithDataTests =
             expected = λ_. `type`
                   Type{
                     variable = testTypeNumberName}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -2076,7 +1986,6 @@ term unionInjectionsWithDataTests =
             expected = λ_. `type`
                   Type{
                     variable = testTypeNumberName}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -2103,7 +2012,6 @@ term unionInjectionsWithDataTests =
             expected = λ_. `type`
                   Type{
                     variable = testTypeTimestampName}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -2129,14 +2037,12 @@ term unionInjectionsWithDataTests =
             expected = λ_. `type`
                   Type{
                     variable = testTypeTimestampName}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term polymorphicUnionInjectionsTests =
   TestGroup{
     name = "Polymorphic union injections",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -2173,7 +2079,6 @@ term polymorphicUnionInjectionsTests =
                             variable = testTypePersonOrSomethingName},
                           argument = Type{
                             variable = Name{"t0"}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -2204,7 +2109,6 @@ term polymorphicUnionInjectionsTests =
                       argument = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -2237,14 +2141,12 @@ term polymorphicUnionInjectionsTests =
                         literal = LiteralType{
                           integer = IntegerType{
                             `int32`}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term polymorphicRecursiveUnionInjectionsTests =
   TestGroup{
     name = "Polymorphic recursive union injections",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -2277,7 +2179,6 @@ term polymorphicRecursiveUnionInjectionsTests =
                             variable = testTypeUnionPolymorphicRecursiveName},
                           argument = Type{
                             variable = Name{"t0"}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -2308,7 +2209,6 @@ term polymorphicRecursiveUnionInjectionsTests =
                       argument = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -2341,14 +2241,12 @@ term polymorphicRecursiveUnionInjectionsTests =
                         literal = LiteralType{
                           integer = IntegerType{
                             `int32`}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term polymorphicUnionsFromLambdaTests =
   TestGroup{
     name = "Polymorphic unions from lambda",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -2366,7 +2264,6 @@ term polymorphicUnionsFromLambdaTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"x"},
-                        domain = none,
                         body = Term{
                           inject = Injection{
                             typeName = testTypePersonOrSomethingName,
@@ -2388,7 +2285,6 @@ term polymorphicUnionsFromLambdaTests =
                                 variable = testTypePersonOrSomethingName},
                               argument = Type{
                                 variable = Name{"t0"}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -2406,7 +2302,6 @@ term polymorphicUnionsFromLambdaTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"x"},
-                        domain = none,
                         body = Term{
                           inject = Injection{
                             typeName = testTypeUnionPolymorphicRecursiveName,
@@ -2428,14 +2323,12 @@ term polymorphicUnionsFromLambdaTests =
                                 variable = testTypeUnionPolymorphicRecursiveName},
                               argument = Type{
                                 variable = Name{"t0"}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term unionsInComplexContextsTests =
   TestGroup{
     name = "Unions in complex contexts",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -2467,7 +2360,6 @@ term unionsInComplexContextsTests =
                       second = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -2500,7 +2392,6 @@ term unionsInComplexContextsTests =
                   Type{
                     list = Type{
                       variable = testTypeNumberName}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -2525,8 +2416,7 @@ term unionsInComplexContextsTests =
                                 typeName = testTypePersonOrSomethingName,
                                 field = Field{
                                   name = Name{"other"},
-                                  term = Term{literal = Literal{string = "test"}}}}},
-                            typeScheme = none}],
+                                  term = Term{literal = Literal{string = "test"}}}}}}],
                         body = Term{
                           variable = Name{"value"}}}}),
             expected = λ_. `type`
@@ -2537,14 +2427,12 @@ term unionsInComplexContextsTests =
                       argument = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term multiParameterPolymorphicInjectionsTests =
   TestGroup{
     name = "Multi-parameter polymorphic injections",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -2584,7 +2472,6 @@ term multiParameterPolymorphicInjectionsTests =
                                     `int32`}}}}},
                           argument = Type{
                             variable = Name{"t0"}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -2622,7 +2509,6 @@ term multiParameterPolymorphicInjectionsTests =
                           argument = Type{
                             literal = LiteralType{
                               `string`}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -2671,7 +2557,6 @@ term multiParameterPolymorphicInjectionsTests =
                                   literal = LiteralType{
                                     integer = IntegerType{
                                       `int32`}}}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -2689,15 +2574,12 @@ term multiParameterPolymorphicInjectionsTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"x0"},
-                        domain = none,
                         body = Term{
                           lambda = Lambda{
                             parameter = Name{"x1"},
-                            domain = none,
                             body = Term{
                               lambda = Lambda{
                                 parameter = Name{"x2"},
-                                domain = none,
                                 body = Term{
                                   map = map{
                                     Term{literal = Literal{string = "key"}} = Term{
@@ -2796,14 +2678,12 @@ term multiParameterPolymorphicInjectionsTests =
                                                                         variable = Name{"t5"}}}},
                                                                   argument = Type{
                                                                     variable = Name{"t1"}}}}}}}}}}}}}}}}}}}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term unionEliminationsTests =
   TestGroup{
     name = "Union eliminations",
-    description = none,
     subgroups = [
       simpleUnitVariantEliminationsTests,
       unionEliminationsWithDataTests,
@@ -2819,7 +2699,6 @@ term unionEliminationsTests =
 term simpleUnitVariantEliminationsTests =
   TestGroup{
     name = "Simple unit inject eliminations",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -2837,28 +2716,24 @@ term simpleUnitVariantEliminationsTests =
                     Term{
                       cases = CaseStatement{
                         typeName = testTypeComparisonName,
-                        default = none,
                         cases = [
                           CaseAlternative{
                             name = Name{"lessThan"},
                             handler = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{literal = Literal{string = "less"}}}}},
                           CaseAlternative{
                             name = Name{"equalTo"},
                             handler = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{literal = Literal{string = "equal"}}}}},
                           CaseAlternative{
                             name = Name{"greaterThan"},
                             handler = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{literal = Literal{string = "greater"}}}}}]}}),
             expected = λ_. `type`
                   Type{
@@ -2868,7 +2743,6 @@ term simpleUnitVariantEliminationsTests =
                       codomain = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -2886,14 +2760,12 @@ term simpleUnitVariantEliminationsTests =
                     Term{
                       cases = CaseStatement{
                         typeName = testTypeComparisonName,
-                        default = none,
                         cases = [
                           CaseAlternative{
                             name = Name{"lessThan"},
                             handler = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
@@ -2903,7 +2775,6 @@ term simpleUnitVariantEliminationsTests =
                             handler = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
@@ -2913,7 +2784,6 @@ term simpleUnitVariantEliminationsTests =
                             handler = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
@@ -2927,7 +2797,6 @@ term simpleUnitVariantEliminationsTests =
                         literal = LiteralType{
                           integer = IntegerType{
                             `int32`}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -2947,28 +2816,24 @@ term simpleUnitVariantEliminationsTests =
                         function = Term{
                           cases = CaseStatement{
                             typeName = testTypeComparisonName,
-                            default = none,
                             cases = [
                               CaseAlternative{
                                 name = Name{"lessThan"},
                                 handler = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{literal = Literal{string = "less"}}}}},
                               CaseAlternative{
                                 name = Name{"equalTo"},
                                 handler = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{literal = Literal{string = "equal"}}}}},
                               CaseAlternative{
                                 name = Name{"greaterThan"},
                                 handler = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{literal = Literal{string = "greater"}}}}}]}},
                         argument = Term{
                           inject = Injection{
@@ -2981,14 +2846,12 @@ term simpleUnitVariantEliminationsTests =
                   Type{
                     literal = LiteralType{
                       `string`}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term unionEliminationsWithDataTests =
   TestGroup{
     name = "Union eliminations with data",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -3006,21 +2869,15 @@ term unionEliminationsWithDataTests =
                     Term{
                       cases = CaseStatement{
                         typeName = testTypeNumberName,
-                        default = none,
                         cases = [
                           CaseAlternative{
                             name = Name{"int"},
-                            handler = Term{
-                              lambda = Lambda{
-                                parameter = Name{"i"},
-                                domain = none,
-                                body = Term{variable = Name{"i"}}}}},
+                            handler = Term{lambda = Lambda{parameter = Name{"i"}, body = Term{variable = Name{"i"}}}}},
                           CaseAlternative{
                             name = Name{"float"},
                             handler = Term{
                               lambda = Lambda{
                                 parameter = Name{"f"},
-                                domain = none,
                                 body = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
@@ -3034,7 +2891,6 @@ term unionEliminationsWithDataTests =
                         literal = LiteralType{
                           integer = IntegerType{
                             `int32`}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -3052,14 +2908,12 @@ term unionEliminationsWithDataTests =
                     Term{
                       cases = CaseStatement{
                         typeName = testTypeNumberName,
-                        default = none,
                         cases = [
                           CaseAlternative{
                             name = Name{"int"},
                             handler = Term{
                               lambda = Lambda{
                                 parameter = Name{"i"},
-                                domain = none,
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -3071,7 +2925,6 @@ term unionEliminationsWithDataTests =
                             handler = Term{
                               lambda = Lambda{
                                 parameter = Name{"f"},
-                                domain = none,
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -3086,7 +2939,6 @@ term unionEliminationsWithDataTests =
                       codomain = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -3106,14 +2958,12 @@ term unionEliminationsWithDataTests =
                         function = Term{
                           cases = CaseStatement{
                             typeName = testTypeNumberName,
-                            default = none,
                             cases = [
                               CaseAlternative{
                                 name = Name{"int"},
                                 handler = Term{
                                   lambda = Lambda{
                                     parameter = Name{"i"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -3131,7 +2981,6 @@ term unionEliminationsWithDataTests =
                                 handler = Term{
                                   lambda = Lambda{
                                     parameter = Name{"f"},
-                                    domain = none,
                                     body = Term{
                                       literal = Literal{
                                         integer = IntegerValue{
@@ -3150,7 +2999,6 @@ term unionEliminationsWithDataTests =
                     literal = LiteralType{
                       integer = IntegerType{
                         `int32`}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -3168,14 +3016,12 @@ term unionEliminationsWithDataTests =
                     Term{
                       cases = CaseStatement{
                         typeName = testTypeTimestampName,
-                        default = none,
                         cases = [
                           CaseAlternative{
                             name = Name{"unixTimeMillis"},
                             handler = Term{
                               lambda = Lambda{
                                 parameter = Name{"millis"},
-                                domain = none,
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -3184,11 +3030,7 @@ term unionEliminationsWithDataTests =
                                       variable = Name{"millis"}}}}}}},
                           CaseAlternative{
                             name = Name{"date"},
-                            handler = Term{
-                              lambda = Lambda{
-                                parameter = Name{"dateStr"},
-                                domain = none,
-                                body = Term{variable = Name{"dateStr"}}}}}]}}),
+                            handler = Term{lambda = Lambda{parameter = Name{"dateStr"}, body = Term{variable = Name{"dateStr"}}}}}]}}),
             expected = λ_. `type`
                   Type{
                     function = FunctionType{
@@ -3197,21 +3039,18 @@ term unionEliminationsWithDataTests =
                       codomain = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term polymorphicUnionEliminationsTests =
   TestGroup{
     name = "Polymorphic union eliminations",
-    description = none,
     subgroups = [simplePolymorphicUnionTests, usingUnionPolymorphicRecursiveTests, usingKernelTypesTests],
     cases = []}
 
 term simplePolymorphicUnionTests =
   TestGroup{
     name = "Simple polymorphic unions",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -3229,14 +3068,12 @@ term simplePolymorphicUnionTests =
                     Term{
                       cases = CaseStatement{
                         typeName = testTypePersonOrSomethingName,
-                        default = none,
                         cases = [
                           CaseAlternative{
                             name = Name{"person"},
                             handler = Term{
                               lambda = Lambda{
                                 parameter = Name{"p"},
-                                domain = none,
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -3247,11 +3084,7 @@ term simplePolymorphicUnionTests =
                                       variable = Name{"p"}}}}}}},
                           CaseAlternative{
                             name = Name{"other"},
-                            handler = Term{
-                              lambda = Lambda{
-                                parameter = Name{"x"},
-                                domain = none,
-                                body = Term{variable = Name{"x"}}}}}]}}),
+                            handler = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{variable = Name{"x"}}}}}]}}),
             expected = λ_. `type`
                   Type{
                     function = FunctionType{
@@ -3265,7 +3098,6 @@ term simplePolymorphicUnionTests =
                       codomain = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -3285,14 +3117,12 @@ term simplePolymorphicUnionTests =
                         function = Term{
                           cases = CaseStatement{
                             typeName = testTypePersonOrSomethingName,
-                            default = none,
                             cases = [
                               CaseAlternative{
                                 name = Name{"person"},
                                 handler = Term{
                                   lambda = Lambda{
                                     parameter = Name{"p"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -3303,11 +3133,7 @@ term simplePolymorphicUnionTests =
                                           variable = Name{"p"}}}}}}},
                               CaseAlternative{
                                 name = Name{"other"},
-                                handler = Term{
-                                  lambda = Lambda{
-                                    parameter = Name{"x"},
-                                    domain = none,
-                                    body = Term{variable = Name{"x"}}}}}]}},
+                                handler = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{variable = Name{"x"}}}}}]}},
                         argument = Term{
                           inject = Injection{
                             typeName = testTypePersonOrSomethingName,
@@ -3320,14 +3146,12 @@ term simplePolymorphicUnionTests =
                   Type{
                     literal = LiteralType{
                       `string`}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term usingUnionPolymorphicRecursiveTests =
   TestGroup{
     name = "using UnionPolymorphicRecursive",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -3357,14 +3181,12 @@ term usingUnionPolymorphicRecursiveTests =
                                     handler = Term{
                                       lambda = Lambda{
                                         parameter = Name{"i"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
                                               variable = Name{"hydra.core.lib.literals.printInt32"}},
                                             argument = Term{
-                                              variable = Name{"i"}}}}}}}]}},
-                            typeScheme = none}],
+                                              variable = Name{"i"}}}}}}}]}}}],
                         body = Term{
                           variable = Name{"test"}}}}),
             expected = λ_. `type`
@@ -3381,7 +3203,6 @@ term usingUnionPolymorphicRecursiveTests =
                       codomain = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -3415,7 +3236,6 @@ term usingUnionPolymorphicRecursiveTests =
                                         handler = Term{
                                           lambda = Lambda{
                                             parameter = Name{"i"},
-                                            domain = none,
                                             body = Term{
                                               application = Application{
                                                 function = Term{
@@ -3430,15 +3250,13 @@ term usingUnionPolymorphicRecursiveTests =
                                       term = Term{
                                         literal = Literal{
                                           integer = IntegerValue{
-                                            int32 = 42:int32}}}}}}}},
-                            typeScheme = none}],
+                                            int32 = 42:int32}}}}}}}}}],
                         body = Term{
                           variable = Name{"test"}}}}),
             expected = λ_. `type`
                   Type{
                     literal = LiteralType{
                       `string`}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -3461,7 +3279,6 @@ term usingUnionPolymorphicRecursiveTests =
                             term = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -3476,15 +3293,13 @@ term usingUnionPolymorphicRecursiveTests =
                                             handler = Term{
                                               lambda = Lambda{
                                                 parameter = Name{"i"},
-                                                domain = none,
                                                 body = Term{
                                                   application = Application{
                                                     function = Term{
                                                       variable = Name{"hydra.core.lib.literals.printInt32"}},
                                                     argument = Term{
                                                       variable = Name{"i"}}}}}}}]}},
-                                    argument = Term{variable = Name{"x"}}}}}},
-                            typeScheme = none}],
+                                    argument = Term{variable = Name{"x"}}}}}}}],
                         body = Term{
                           variable = Name{"test"}}}}),
             expected = λ_. `type`
@@ -3501,7 +3316,6 @@ term usingUnionPolymorphicRecursiveTests =
                       codomain = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -3524,7 +3338,6 @@ term usingUnionPolymorphicRecursiveTests =
                             term = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -3539,10 +3352,8 @@ term usingUnionPolymorphicRecursiveTests =
                                             handler = Term{
                                               lambda = Lambda{
                                                 parameter = Name{"ignored"},
-                                                domain = none,
                                                 body = Term{literal = Literal{string = "foo"}}}}}]}},
-                                    argument = Term{variable = Name{"x"}}}}}},
-                            typeScheme = none}],
+                                    argument = Term{variable = Name{"x"}}}}}}}],
                         body = Term{
                           variable = Name{"test"}}}}),
             expected = λ_. `type`
@@ -3560,14 +3371,12 @@ term usingUnionPolymorphicRecursiveTests =
                           codomain = Type{
                             literal = LiteralType{
                               `string`}}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term usingKernelTypesTests =
   TestGroup{
     name = "Using kernel types",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -3585,28 +3394,23 @@ term usingKernelTypesTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"dir"},
-                        domain = none,
                         body = Term{
                           lambda = Lambda{
                             parameter = Name{"coder"},
-                            domain = none,
                             body = Term{
                               application = Application{
                                 function = Term{
                                   cases = CaseStatement{
                                     typeName = Name{"hydra.core.coders.CoderDirection"},
-                                    default = none,
                                     cases = [
                                       CaseAlternative{
                                         name = Name{"encode"},
                                         handler = Term{
                                           lambda = Lambda{
                                             parameter = Name{"_"},
-                                            domain = none,
                                             body = Term{
                                               lambda = Lambda{
                                                 parameter = Name{"v12"},
-                                                domain = none,
                                                 body = Term{
                                                   application = Application{
                                                     function = Term{
@@ -3624,11 +3428,9 @@ term usingKernelTypesTests =
                                         handler = Term{
                                           lambda = Lambda{
                                             parameter = Name{"_"},
-                                            domain = none,
                                             body = Term{
                                               lambda = Lambda{
                                                 parameter = Name{"v12"},
-                                                domain = none,
                                                 body = Term{
                                                   application = Application{
                                                     function = Term{
@@ -3680,14 +3482,12 @@ term usingKernelTypesTests =
                                             variable = Name{"t1"}},
                                           right = Type{
                                             variable = Name{"t0"}}}}}}}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term unionEliminationsWithDefaultsTests =
   TestGroup{
     name = "Union eliminations with defaults",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -3714,14 +3514,12 @@ term unionEliminationsWithDefaultsTests =
                             handler = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{literal = Literal{string = "less"}}}}},
                           CaseAlternative{
                             name = Name{"equalTo"},
                             handler = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{literal = Literal{string = "equal"}}}}}]}}),
             expected = λ_. `type`
                   Type{
@@ -3731,7 +3529,6 @@ term unionEliminationsWithDefaultsTests =
                       codomain = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -3756,11 +3553,7 @@ term unionEliminationsWithDefaultsTests =
                         cases = [
                           CaseAlternative{
                             name = Name{"int"},
-                            handler = Term{
-                              lambda = Lambda{
-                                parameter = Name{"i"},
-                                domain = none,
-                                body = Term{variable = Name{"i"}}}}}]}}),
+                            handler = Term{lambda = Lambda{parameter = Name{"i"}, body = Term{variable = Name{"i"}}}}}]}}),
             expected = λ_. `type`
                   Type{
                     function = FunctionType{
@@ -3770,7 +3563,6 @@ term unionEliminationsWithDefaultsTests =
                         literal = LiteralType{
                           integer = IntegerType{
                             `int32`}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -3797,7 +3589,6 @@ term unionEliminationsWithDefaultsTests =
                             handler = Term{
                               lambda = Lambda{
                                 parameter = Name{"b"},
-                                domain = none,
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -3806,11 +3597,7 @@ term unionEliminationsWithDefaultsTests =
                                       variable = Name{"b"}}}}}}},
                           CaseAlternative{
                             name = Name{"string"},
-                            handler = Term{
-                              lambda = Lambda{
-                                parameter = Name{"s"},
-                                domain = none,
-                                body = Term{variable = Name{"s"}}}}}]}}),
+                            handler = Term{lambda = Lambda{parameter = Name{"s"}, body = Term{variable = Name{"s"}}}}}]}}),
             expected = λ_. `type`
                   Type{
                     function = FunctionType{
@@ -3819,14 +3606,12 @@ term unionEliminationsWithDefaultsTests =
                       codomain = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term nestedUnionEliminationsTests =
   TestGroup{
     name = "Nested union eliminations",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -3844,14 +3629,12 @@ term nestedUnionEliminationsTests =
                     Term{
                       cases = CaseStatement{
                         typeName = testTypePersonOrSomethingName,
-                        default = none,
                         cases = [
                           CaseAlternative{
                             name = Name{"person"},
                             handler = Term{
                               lambda = Lambda{
                                 parameter = Name{"p"},
-                                domain = none,
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -3865,20 +3648,17 @@ term nestedUnionEliminationsTests =
                             handler = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{
                                   application = Application{
                                     function = Term{
                                       cases = CaseStatement{
                                         typeName = testTypeNumberName,
-                                        default = none,
                                         cases = [
                                           CaseAlternative{
                                             name = Name{"int"},
                                             handler = Term{
                                               lambda = Lambda{
                                                 parameter = Name{"i"},
-                                                domain = none,
                                                 body = Term{
                                                   application = Application{
                                                     function = Term{
@@ -3890,7 +3670,6 @@ term nestedUnionEliminationsTests =
                                             handler = Term{
                                               lambda = Lambda{
                                                 parameter = Name{"f"},
-                                                domain = none,
                                                 body = Term{
                                                   application = Application{
                                                     function = Term{
@@ -3911,7 +3690,6 @@ term nestedUnionEliminationsTests =
                       codomain = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -3931,14 +3709,12 @@ term nestedUnionEliminationsTests =
                           Term{
                             cases = CaseStatement{
                               typeName = testTypeComparisonName,
-                              default = none,
                               cases = [
                                 CaseAlternative{
                                   name = Name{"lessThan"},
                                   handler = Term{
                                     lambda = Lambda{
                                       parameter = Name{"x"},
-                                      domain = none,
                                       body = Term{
                                         literal = Literal{
                                           integer = IntegerValue{
@@ -3948,7 +3724,6 @@ term nestedUnionEliminationsTests =
                                   handler = Term{
                                     lambda = Lambda{
                                       parameter = Name{"x"},
-                                      domain = none,
                                       body = Term{
                                         literal = Literal{
                                           integer = IntegerValue{
@@ -3958,7 +3733,6 @@ term nestedUnionEliminationsTests =
                                   handler = Term{
                                     lambda = Lambda{
                                       parameter = Name{"x"},
-                                      domain = none,
                                       body = Term{
                                         literal = Literal{
                                           integer = IntegerValue{
@@ -3978,14 +3752,12 @@ term nestedUnionEliminationsTests =
                       second = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term unionEliminationsInComplexContextsTests =
   TestGroup{
     name = "Union eliminations in complex contexts",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -4008,30 +3780,25 @@ term unionEliminationsInComplexContextsTests =
                             term = Term{
                               cases = CaseStatement{
                                 typeName = testTypeComparisonName,
-                                default = none,
                                 cases = [
                                   CaseAlternative{
                                     name = Name{"lessThan"},
                                     handler = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
-                                        domain = none,
                                         body = Term{literal = Literal{string = "less"}}}}},
                                   CaseAlternative{
                                     name = Name{"equalTo"},
                                     handler = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
-                                        domain = none,
                                         body = Term{literal = Literal{string = "equal"}}}}},
                                   CaseAlternative{
                                     name = Name{"greaterThan"},
                                     handler = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
-                                        domain = none,
-                                        body = Term{literal = Literal{string = "greater"}}}}}]}},
-                            typeScheme = none}],
+                                        body = Term{literal = Literal{string = "greater"}}}}}]}}}],
                         body = Term{
                           variable = Name{"matcher"}}}}),
             expected = λ_. `type`
@@ -4042,7 +3809,6 @@ term unionEliminationsInComplexContextsTests =
                       codomain = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -4068,14 +3834,12 @@ term unionEliminationsInComplexContextsTests =
                                 function = Term{
                                   cases = CaseStatement{
                                     typeName = testTypePersonOrSomethingName,
-                                    default = none,
                                     cases = [
                                       CaseAlternative{
                                         name = Name{"person"},
                                         handler = Term{
                                           lambda = Lambda{
                                             parameter = Name{"p"},
-                                            domain = none,
                                             body = Term{
                                               application = Application{
                                                 function = Term{
@@ -4086,11 +3850,7 @@ term unionEliminationsInComplexContextsTests =
                                                   variable = Name{"p"}}}}}}},
                                       CaseAlternative{
                                         name = Name{"other"},
-                                        handler = Term{
-                                          lambda = Lambda{
-                                            parameter = Name{"x"},
-                                            domain = none,
-                                            body = Term{variable = Name{"x"}}}}}]}},
+                                        handler = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{variable = Name{"x"}}}}}]}},
                                 argument = Term{
                                   inject = Injection{
                                     typeName = testTypePersonOrSomethingName,
@@ -4104,7 +3864,6 @@ term unionEliminationsInComplexContextsTests =
             expected = λ_. `type`
                   Type{
                     variable = testTypePersonName}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -4126,14 +3885,12 @@ term unionEliminationsInComplexContextsTests =
                             function = Term{
                               cases = CaseStatement{
                                 typeName = testTypePersonOrSomethingName,
-                                default = none,
                                 cases = [
                                   CaseAlternative{
                                     name = Name{"person"},
                                     handler = Term{
                                       lambda = Lambda{
                                         parameter = Name{"p"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -4144,11 +3901,7 @@ term unionEliminationsInComplexContextsTests =
                                               variable = Name{"p"}}}}}}},
                                   CaseAlternative{
                                     name = Name{"other"},
-                                    handler = Term{
-                                      lambda = Lambda{
-                                        parameter = Name{"x"},
-                                        domain = none,
-                                        body = Term{variable = Name{"x"}}}}}]}},
+                                    handler = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{variable = Name{"x"}}}}}]}},
                             argument = Term{
                               inject = Injection{
                                 typeName = testTypePersonOrSomethingName,
@@ -4165,14 +3918,12 @@ term unionEliminationsInComplexContextsTests =
                       literal = LiteralType{
                         integer = IntegerType{
                           `int32`}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term multiParameterPolymorphicCaseStatementsTests =
   TestGroup{
     name = "Multi-parameter polymorphic case statements",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -4190,14 +3941,12 @@ term multiParameterPolymorphicCaseStatementsTests =
                     Term{
                       cases = CaseStatement{
                         typeName = testTypeEitherName,
-                        default = none,
                         cases = [
                           CaseAlternative{
                             name = Name{"left"},
                             handler = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -4209,7 +3958,6 @@ term multiParameterPolymorphicCaseStatementsTests =
                             handler = Term{
                               lambda = Lambda{
                                 parameter = Name{"y"},
-                                domain = none,
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -4236,7 +3984,6 @@ term multiParameterPolymorphicCaseStatementsTests =
                       codomain = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -4256,14 +4003,12 @@ term multiParameterPolymorphicCaseStatementsTests =
                         function = Term{
                           cases = CaseStatement{
                             typeName = testTypeEitherName,
-                            default = none,
                             cases = [
                               CaseAlternative{
                                 name = Name{"left"},
                                 handler = Term{
                                   lambda = Lambda{
                                     parameter = Name{"n"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -4281,7 +4026,6 @@ term multiParameterPolymorphicCaseStatementsTests =
                                 handler = Term{
                                   lambda = Lambda{
                                     parameter = Name{"s"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -4302,7 +4046,6 @@ term multiParameterPolymorphicCaseStatementsTests =
                     literal = LiteralType{
                       integer = IntegerType{
                         `int32`}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -4320,20 +4063,17 @@ term multiParameterPolymorphicCaseStatementsTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"triple"},
-                        domain = none,
                         body = Term{
                           application = Application{
                             function = Term{
                               cases = CaseStatement{
                                 typeName = testTypeEitherName,
-                                default = none,
                                 cases = [
                                   CaseAlternative{
                                     name = Name{"left"},
                                     handler = Term{
                                       lambda = Lambda{
                                         parameter = Name{"coords"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -4347,7 +4087,6 @@ term multiParameterPolymorphicCaseStatementsTests =
                                     handler = Term{
                                       lambda = Lambda{
                                         parameter = Name{"t"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -4422,7 +4161,6 @@ term multiParameterPolymorphicCaseStatementsTests =
                                                 variable = Name{"t4"}}}},
                                           codomain = Type{
                                             variable = Name{"t1"}}}}}}}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -4445,44 +4183,37 @@ term multiParameterPolymorphicCaseStatementsTests =
                             term = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{
                                   inject = Injection{
                                     typeName = testTypeEitherName,
                                     field = Field{
                                       name = Name{"left"},
-                                      term = Term{variable = Name{"x"}}}}}}},
-                            typeScheme = none},
+                                      term = Term{variable = Name{"x"}}}}}}}},
                           Binding{
                             name = Name{"makeRight"},
                             term = Term{
                               lambda = Lambda{
                                 parameter = Name{"y"},
-                                domain = none,
                                 body = Term{
                                   inject = Injection{
                                     typeName = testTypeEitherName,
                                     field = Field{
                                       name = Name{"right"},
-                                      term = Term{variable = Name{"y"}}}}}}},
-                            typeScheme = none}],
+                                      term = Term{variable = Name{"y"}}}}}}}}],
                         body = Term{
                           lambda = Lambda{
                             parameter = Name{"flag"},
-                            domain = none,
                             body = Term{
                               application = Application{
                                 function = Term{
                                   cases = CaseStatement{
                                     typeName = testTypeEitherName,
-                                    default = none,
                                     cases = [
                                       CaseAlternative{
                                         name = Name{"left"},
                                         handler = Term{
                                           lambda = Lambda{
                                             parameter = Name{"n"},
-                                            domain = none,
                                             body = Term{
                                               application = Application{
                                                 function = Term{
@@ -4504,7 +4235,6 @@ term multiParameterPolymorphicCaseStatementsTests =
                                         handler = Term{
                                           lambda = Lambda{
                                             parameter = Name{"s"},
-                                            domain = none,
                                             body = Term{
                                               application = Application{
                                                 function = Term{
@@ -4547,14 +4277,12 @@ term multiParameterPolymorphicCaseStatementsTests =
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term higherOrderUnionEliminationsTests =
   TestGroup{
     name = "Higher-order union eliminations",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -4578,28 +4306,24 @@ term higherOrderUnionEliminationsTests =
                             argument = Term{
                               cases = CaseStatement{
                                 typeName = testTypeComparisonName,
-                                default = none,
                                 cases = [
                                   CaseAlternative{
                                     name = Name{"lessThan"},
                                     handler = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
-                                        domain = none,
                                         body = Term{literal = Literal{string = "less"}}}}},
                                   CaseAlternative{
                                     name = Name{"equalTo"},
                                     handler = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
-                                        domain = none,
                                         body = Term{literal = Literal{string = "equal"}}}}},
                                   CaseAlternative{
                                     name = Name{"greaterThan"},
                                     handler = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
-                                        domain = none,
                                         body = Term{literal = Literal{string = "greater"}}}}}]}}}},
                         argument = Term{
                           list = [
@@ -4616,7 +4340,6 @@ term higherOrderUnionEliminationsTests =
                     list = Type{
                       literal = LiteralType{
                         `string`}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -4634,7 +4357,6 @@ term higherOrderUnionEliminationsTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"comp"},
-                        domain = none,
                         body = Term{
                           application = Application{
                             function = Term{
@@ -4644,28 +4366,24 @@ term higherOrderUnionEliminationsTests =
                                 function = Term{
                                   cases = CaseStatement{
                                     typeName = testTypeComparisonName,
-                                    default = none,
                                     cases = [
                                       CaseAlternative{
                                         name = Name{"lessThan"},
                                         handler = Term{
                                           lambda = Lambda{
                                             parameter = Name{"x"},
-                                            domain = none,
                                             body = Term{literal = Literal{string = "less"}}}}},
                                       CaseAlternative{
                                         name = Name{"equalTo"},
                                         handler = Term{
                                           lambda = Lambda{
                                             parameter = Name{"x"},
-                                            domain = none,
                                             body = Term{literal = Literal{string = "equal"}}}}},
                                       CaseAlternative{
                                         name = Name{"greaterThan"},
                                         handler = Term{
                                           lambda = Lambda{
                                             parameter = Name{"x"},
-                                            domain = none,
                                             body = Term{literal = Literal{string = "greater"}}}}}]}},
                                 argument = Term{
                                   variable = Name{"comp"}}}}}}}}),
@@ -4678,7 +4396,6 @@ term higherOrderUnionEliminationsTests =
                         literal = LiteralType{
                           integer = IntegerType{
                             `int32`}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -4696,20 +4413,17 @@ term higherOrderUnionEliminationsTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"unionValue"},
-                        domain = none,
                         body = Term{
                           application = Application{
                             function = Term{
                               cases = CaseStatement{
                                 typeName = testTypeNumberName,
-                                default = none,
                                 cases = [
                                   CaseAlternative{
                                     name = Name{"int"},
                                     handler = Term{
                                       lambda = Lambda{
                                         parameter = Name{"i"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -4727,7 +4441,6 @@ term higherOrderUnionEliminationsTests =
                                     handler = Term{
                                       lambda = Lambda{
                                         parameter = Name{"f"},
-                                        domain = none,
                                         body = Term{
                                           literal = Literal{
                                             integer = IntegerValue{
@@ -4743,14 +4456,12 @@ term higherOrderUnionEliminationsTests =
                         literal = LiteralType{
                           integer = IntegerType{
                             `int32`}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term recursiveUnionEliminationsTests =
   TestGroup{
     name = "Recursive union eliminations",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -4768,27 +4479,23 @@ term recursiveUnionEliminationsTests =
                     Term{
                       cases = CaseStatement{
                         typeName = testTypeHydraTypeName,
-                        default = none,
                         cases = [
                           CaseAlternative{
                             name = Name{"literal"},
                             handler = Term{
                               lambda = Lambda{
                                 parameter = Name{"lit"},
-                                domain = none,
                                 body = Term{
                                   application = Application{
                                     function = Term{
                                       cases = CaseStatement{
                                         typeName = testTypeHydraLiteralTypeName,
-                                        default = none,
                                         cases = [
                                           CaseAlternative{
                                             name = Name{"boolean"},
                                             handler = Term{
                                               lambda = Lambda{
                                                 parameter = Name{"b"},
-                                                domain = none,
                                                 body = Term{
                                                   application = Application{
                                                     function = Term{
@@ -4797,11 +4504,7 @@ term recursiveUnionEliminationsTests =
                                                       variable = Name{"b"}}}}}}},
                                           CaseAlternative{
                                             name = Name{"string"},
-                                            handler = Term{
-                                              lambda = Lambda{
-                                                parameter = Name{"s"},
-                                                domain = none,
-                                                body = Term{variable = Name{"s"}}}}}]}},
+                                            handler = Term{lambda = Lambda{parameter = Name{"s"}, body = Term{variable = Name{"s"}}}}}]}},
                                     argument = Term{
                                       variable = Name{"lit"}}}}}}},
                           CaseAlternative{
@@ -4809,7 +4512,6 @@ term recursiveUnionEliminationsTests =
                             handler = Term{
                               lambda = Lambda{
                                 parameter = Name{"nested"},
-                                domain = none,
                                 body = Term{literal = Literal{string = "list"}}}}}]}}),
             expected = λ_. `type`
                   Type{
@@ -4819,14 +4521,12 @@ term recursiveUnionEliminationsTests =
                       codomain = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term wrappedTermsTests =
   TestGroup{
     name = "Wrapped terms",
-    description = none,
     subgroups = [
       monomorphicWrappedTermsTests,
       polymorphicWrappedTermsTests,
@@ -4839,7 +4539,6 @@ term wrappedTermsTests =
 term monomorphicWrappedTermsTests =
   TestGroup{
     name = "Monomorphic wrapped terms",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -4863,7 +4562,6 @@ term monomorphicWrappedTermsTests =
             expected = λ_. `type`
                   Type{
                     variable = testTypeStringAliasName}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -4887,7 +4585,6 @@ term monomorphicWrappedTermsTests =
             expected = λ_. `type`
                   Type{
                     variable = testTypeStringAliasName}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -4914,14 +4611,12 @@ term monomorphicWrappedTermsTests =
                       second = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term polymorphicWrappedTermsTests =
   TestGroup{
     name = "Polymorphic wrapped terms",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -4952,7 +4647,6 @@ term polymorphicWrappedTermsTests =
                         literal = LiteralType{
                           integer = IntegerType{
                             `int32`}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -4980,7 +4674,6 @@ term polymorphicWrappedTermsTests =
                       argument = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -4998,7 +4691,6 @@ term polymorphicWrappedTermsTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"x"},
-                        domain = none,
                         body = Term{
                           wrap = WrappedTerm{
                             typeName = testTypePolymorphicWrapperName,
@@ -5018,14 +4710,12 @@ term polymorphicWrappedTermsTests =
                                 variable = testTypePolymorphicWrapperName},
                               argument = Type{
                                 variable = Name{"t0"}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term wrappedTermsInComplexContextsTests =
   TestGroup{
     name = "Wrapped terms in complex contexts",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -5050,7 +4740,6 @@ term wrappedTermsInComplexContextsTests =
             expected = λ_. `type`
                   Type{
                     variable = testTypePersonName}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -5073,14 +4762,12 @@ term wrappedTermsInComplexContextsTests =
                             term = Term{
                               wrap = WrappedTerm{
                                 typeName = testTypeStringAliasName,
-                                body = Term{literal = Literal{string = "test"}}}},
-                            typeScheme = none}],
+                                body = Term{literal = Literal{string = "test"}}}}}],
                         body = Term{
                           variable = Name{"alias"}}}}),
             expected = λ_. `type`
                   Type{
                     variable = testTypeStringAliasName}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -5103,14 +4790,12 @@ term wrappedTermsInComplexContextsTests =
                   Type{
                     list = Type{
                       variable = testTypeStringAliasName}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term nestedWrappedTermsTests =
   TestGroup{
     name = "Nested wrapped terms",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -5146,7 +4831,6 @@ term nestedWrappedTermsTests =
                           second = Type{
                             literal = LiteralType{
                               `string`}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -5176,7 +4860,6 @@ term nestedWrappedTermsTests =
                           literal = LiteralType{
                             integer = IntegerType{
                               `int32`}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -5213,14 +4896,12 @@ term nestedWrappedTermsTests =
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term multipleWrappingLevelsTests =
   TestGroup{
     name = "Multiple wrapping levels",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -5246,7 +4927,6 @@ term multipleWrappingLevelsTests =
                   Type{
                     optional = Type{
                       variable = testTypeStringAliasName}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -5281,14 +4961,12 @@ term multipleWrappingLevelsTests =
                           literal = LiteralType{
                             integer = IntegerType{
                               `int32`}}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term multiParameterPolymorphicWrappersTests =
   TestGroup{
     name = "Multi-parameter polymorphic wrappers",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -5327,7 +5005,6 @@ term multiParameterPolymorphicWrappersTests =
                       argument = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -5345,15 +5022,12 @@ term multiParameterPolymorphicWrappersTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"v1"},
-                        domain = none,
                         body = Term{
                           lambda = Lambda{
                             parameter = Name{"e"},
-                            domain = none,
                             body = Term{
                               lambda = Lambda{
                                 parameter = Name{"v2"},
-                                domain = none,
                                 body = Term{
                                   wrap = WrappedTerm{
                                     typeName = testTypeSymmetricTripleName,
@@ -5393,7 +5067,6 @@ term multiParameterPolymorphicWrappersTests =
                                                 variable = Name{"t0"}}}},
                                           argument = Type{
                                             variable = Name{"t1"}}}}}}}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -5416,7 +5089,6 @@ term multiParameterPolymorphicWrappersTests =
                             term = Term{
                               lambda = Lambda{
                                 parameter = Name{"lst"},
-                                domain = none,
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -5428,11 +5100,9 @@ term multiParameterPolymorphicWrappersTests =
                                             argument = Term{
                                               lambda = Lambda{
                                                 parameter = Name{"acc"},
-                                                domain = none,
                                                 body = Term{
                                                   lambda = Lambda{
                                                     parameter = Name{"x"},
-                                                    domain = none,
                                                     body = Term{
                                                       application = Application{
                                                         function = Term{
@@ -5447,16 +5117,13 @@ term multiParameterPolymorphicWrappersTests =
                                           literal = Literal{
                                             integer = IntegerValue{
                                               int32 = 0:int32}}}}},
-                                    argument = Term{variable = Name{"lst"}}}}}},
-                            typeScheme = none}],
+                                    argument = Term{variable = Name{"lst"}}}}}}}],
                         body = Term{
                           lambda = Lambda{
                             parameter = Name{"nums1"},
-                            domain = none,
                             body = Term{
                               lambda = Lambda{
                                 parameter = Name{"nums2"},
-                                domain = none,
                                 body = Term{
                                   wrap = WrappedTerm{
                                     typeName = testTypeSymmetricTripleName,
@@ -5508,14 +5175,12 @@ term multiParameterPolymorphicWrappersTests =
                                     literal = LiteralType{
                                       integer = IntegerType{
                                         `int32`}}}}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term wrapEliminationsTests =
   TestGroup{
     name = "Wrap eliminations",
-    description = none,
     subgroups = [
       monomorphicUnwrappingTests,
       polymorphicUnwrappingTests,
@@ -5529,7 +5194,6 @@ term wrapEliminationsTests =
 term monomorphicUnwrappingTests =
   TestGroup{
     name = "Monomorphic unwrapping",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -5554,14 +5218,12 @@ term monomorphicUnwrappingTests =
                       codomain = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term polymorphicUnwrappingTests =
   TestGroup{
     name = "Polymorphic unwrapping",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -5593,14 +5255,12 @@ term polymorphicUnwrappingTests =
                           codomain = Type{
                             list = Type{
                               variable = Name{"t0"}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term unwrapEliminationsInApplicationsTests =
   TestGroup{
     name = "Unwrap eliminations in applications",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -5629,7 +5289,6 @@ term unwrapEliminationsInApplicationsTests =
                   Type{
                     literal = LiteralType{
                       `string`}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -5661,14 +5320,12 @@ term unwrapEliminationsInApplicationsTests =
                       literal = LiteralType{
                         integer = IntegerType{
                           `int32`}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term unwrapInComplexContextsTests =
   TestGroup{
     name = "Unwrap in complex contexts",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -5686,14 +5343,13 @@ term unwrapInComplexContextsTests =
                     Term{
                       let = Let{
                         bindings = [
-                          Binding{name = Name{"unwrapper"}, term = Term{unwrap = testTypeStringAliasName}, typeScheme = none},
+                          Binding{name = Name{"unwrapper"}, term = Term{unwrap = testTypeStringAliasName}},
                           Binding{
                             name = Name{"wrapped"},
                             term = Term{
                               wrap = WrappedTerm{
                                 typeName = testTypeStringAliasName,
-                                body = Term{literal = Literal{string = "test"}}}},
-                            typeScheme = none}],
+                                body = Term{literal = Literal{string = "test"}}}}}],
                         body = Term{
                           application = Application{
                             function = Term{
@@ -5704,7 +5360,6 @@ term unwrapInComplexContextsTests =
                   Type{
                     literal = LiteralType{
                       `string`}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -5734,7 +5389,6 @@ term unwrapInComplexContextsTests =
                       second = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -5752,7 +5406,6 @@ term unwrapInComplexContextsTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"wrapped"},
-                        domain = none,
                         body = Term{
                           application = Application{
                             function = Term{
@@ -5767,14 +5420,12 @@ term unwrapInComplexContextsTests =
                       codomain = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term multiParameterPolymorphicUnwrappersTests =
   TestGroup{
     name = "Multi-parameter polymorphic unwrappers",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -5792,7 +5443,6 @@ term multiParameterPolymorphicUnwrappersTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"st"},
-                        domain = none,
                         body = Term{
                           pair = (
                               Term{
@@ -5842,7 +5492,6 @@ term multiParameterPolymorphicUnwrappersTests =
                                     variable = Name{"t0"}},
                                   second = Type{
                                     variable = Name{"t0"}}}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -5865,7 +5514,6 @@ term multiParameterPolymorphicUnwrappersTests =
                             term = Term{
                               lambda = Lambda{
                                 parameter = Name{"st"},
-                                domain = none,
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -5877,12 +5525,10 @@ term multiParameterPolymorphicUnwrappersTests =
                                         function = Term{
                                           unwrap = testTypeSymmetricTripleName},
                                         argument = Term{
-                                          variable = Name{"st"}}}}}}}},
-                            typeScheme = none}],
+                                          variable = Name{"st"}}}}}}}}}],
                         body = Term{
                           lambda = Lambda{
                             parameter = Name{"triples"},
-                            domain = none,
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -5916,7 +5562,6 @@ term multiParameterPolymorphicUnwrappersTests =
                               codomain = Type{
                                 set = Type{
                                   variable = Name{"t1"}}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -5934,7 +5579,6 @@ term multiParameterPolymorphicUnwrappersTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"mst"},
-                        domain = none,
                         body = Term{
                           application = Application{
                             function = Term{
@@ -5950,7 +5594,6 @@ term multiParameterPolymorphicUnwrappersTests =
                             argument = Term{
                               lambda = Lambda{
                                 parameter = Name{"st"},
-                                domain = none,
                                 body = Term{
                                   optional = given Term{
                                       application = Application{
@@ -5987,14 +5630,12 @@ term multiParameterPolymorphicUnwrappersTests =
                               codomain = Type{
                                 optional = Type{
                                   variable = Name{"t1"}}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term chainedUnwrappingTests =
   TestGroup{
     name = "Chained unwrapping",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -6012,7 +5653,6 @@ term chainedUnwrappingTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"wrapped"},
-                        domain = none,
                         body = Term{
                           application = Application{
                             function = Term{
@@ -6036,7 +5676,6 @@ term chainedUnwrappingTests =
                       codomain = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -6054,7 +5693,6 @@ term chainedUnwrappingTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"wrappedList"},
-                        domain = none,
                         body = Term{
                           application = Application{
                             function = Term{
@@ -6091,14 +5729,12 @@ term chainedUnwrappingTests =
                           literal = LiteralType{
                             integer = IntegerType{
                               `int32`}}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term multipleUnwrapOperationsTests =
   TestGroup{
     name = "Multiple unwrap operations",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -6116,11 +5752,9 @@ term multipleUnwrapOperationsTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"stringWrapped"},
-                        domain = none,
                         body = Term{
                           lambda = Lambda{
                             parameter = Name{"listWrapped"},
-                            domain = none,
                             body = Term{
                               pair = (
                                   Term{
@@ -6155,21 +5789,18 @@ term multipleUnwrapOperationsTests =
                                   second = Type{
                                     list = Type{
                                       variable = Name{"t0"}}}}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term eliminationsTests =
   TestGroup{
     name = "Eliminations",
-    description = none,
     subgroups = [recordEliminationsTests, unionEliminationsTests, wrapEliminationsTests],
     cases = []}
 
 term projectionsWithVariablesTests =
   TestGroup{
     name = "Projections with variables",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -6187,7 +5818,6 @@ term projectionsWithVariablesTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"person"},
-                        domain = none,
                         body = Term{
                           application = Application{
                             function = Term{
@@ -6204,7 +5834,6 @@ term projectionsWithVariablesTests =
                       codomain = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -6222,7 +5851,6 @@ term projectionsWithVariablesTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"coords"},
-                        domain = none,
                         body = Term{
                           application = Application{
                             function = Term{
@@ -6245,7 +5873,6 @@ term projectionsWithVariablesTests =
                                 variable = Name{"t0"}}}},
                           codomain = Type{
                             variable = Name{"t0"}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -6263,7 +5890,6 @@ term projectionsWithVariablesTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"person"},
-                        domain = none,
                         body = Term{
                           pair = (
                               Term{
@@ -6293,6 +5919,5 @@ term projectionsWithVariablesTests =
                           second = Type{
                             literal = LiteralType{
                               `string`}}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}

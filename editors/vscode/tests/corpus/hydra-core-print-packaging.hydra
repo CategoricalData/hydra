@@ -19,7 +19,9 @@ import hydra.core.names
 import hydra.core.packaging
 import hydra.core.parse.packaging
 import hydra.core.print.model
+import hydra.core.rewriting
 import hydra.core.serialization
+import hydra.core.strip
 import hydra.core.typing
 
 ## Build a candidate alias from the last n dotted segments of a module's full name
@@ -293,7 +295,7 @@ term moduleDefinitionWith = λuniverse, mod.
   let ownNs := Module/name mod in
   let usedDeps := lists.map
       (λnm. maps.findWithDefault
-          ModuleDependency{module = nm, package = none}
+          ModuleDependency{module = nm}
           nm
           declaredByModule)
       (lists.filter
@@ -309,8 +311,87 @@ term moduleDefinitionWith = λuniverse, mod.
     "# hydra-syntax: 2\n"
     (strings.join "\n\n" (lists.cons headerStr sections))
 
+## Print a module as a string, leaving out none-valued fields of known record types (#877)
+term moduleDefinitionWithTypes = λuniverse, typeEnv, mod.
+  let ownTypes := maps.fromList
+      (optionals.givens
+        (lists.map
+          (λdef. case Definition def {
+              type td = given (TypeDefinition/name td, TypeScheme/body (TypeDefinition/body td)),
+              _ = none})
+          (Module/definitions mod))) in
+  let env := maps.union ownTypes typeEnv in
+  moduleDefinitionWith
+    universe
+    Module{
+      name = Module/name mod,
+      metadata = Module/metadata mod,
+      dependencies = Module/dependencies mod,
+      definitions = lists.map
+          (omitNoneFieldsInDefinition env)
+          (Module/definitions mod)}
+
 ## Print a module name as a string
 term moduleNameString = λn. ModuleName/ n
+
+## Leave out none-valued fields of known record types in a definition's term bodies (#877)
+term omitNoneFieldsInDefinition = λenv, def.
+  let omit := omitNoneFieldsInTerm env
+  in case Definition def {
+    type _ = def,
+    term td = Definition{
+      term = TermDefinition{
+        name = TermDefinition/name td,
+        metadata = TermDefinition/metadata td,
+        signature = TermDefinition/signature td,
+        body = omit (TermDefinition/body td)}},
+    primitive pd = Definition{
+      primitive = PrimitiveDefinition{
+        name = PrimitiveDefinition/name pd,
+        metadata = PrimitiveDefinition/metadata pd,
+        signature = PrimitiveDefinition/signature pd,
+        isPure = PrimitiveDefinition/isPure pd,
+        isTotal = PrimitiveDefinition/isTotal pd,
+        defaultImplementation = optionals.map
+            omit
+            (PrimitiveDefinition/defaultImplementation
+              pd)}}}
+
+## Leave out a record term's none-valued simple optional fields, per the type env (#877)
+term omitNoneFieldsInTerm = λenv, t0.
+  let isSimpleOptional := λtyp. case Type (deannotateType typ) {
+        optional inner = case Type (deannotateType inner) {
+            optional _ = false,
+            _ = true},
+        _ = false} in
+  let isBareNone := λt. case Term t {optional m = optionals.isNone m, _ = false} in
+  let rewrite := λrecurse, `term`. case Term `term` {
+        record r = let tname := Record/typeName r
+          in optionals.match
+            (maps.lookup tname env)
+            (recurse `term`)
+            (λty. case Type (deannotateType
+                (deannotateTypeParameters ty)) {
+                record fts = let omittable := sets.fromList
+                      (lists.map
+                        (λft. FieldType/name ft)
+                        (lists.filter
+                          (λft. isSimpleOptional (FieldType/type ft))
+                          fts)) in
+                  let kept := lists.filter
+                      (λf. not
+                          (and
+                            (sets.member (Field/name f) omittable)
+                            (isBareNone (Field/term f))))
+                      (Record/fields r) in
+                  recurse
+                    Term{
+                      record = Record{
+                        typeName = tname,
+                        fields = kept}},
+                _ = recurse `term`}),
+        _ = recurse `term`} in
+  rewriteTerm rewrite t0
 
 ## Print a primitive definition as a string, shortening nominal references via the given import-alias map (#803)
 term primitiveDefinition = λaliases, pd.
@@ -405,7 +486,6 @@ term termDefinition = λaliases, td.
               description = given wddD,
               comments = [],
               seeAlso = [],
-              lifecycle = none,
               provisions = []}
             (λwddEm. EntityMetadata{
                 description = given (optionals.match
@@ -473,7 +553,6 @@ term typeDefinition = λaliases, td.
               description = given wddD,
               comments = [],
               seeAlso = [],
-              lifecycle = none,
               provisions = []}
             (λwddEm. EntityMetadata{
                 description = given (optionals.match

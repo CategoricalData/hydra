@@ -229,8 +229,7 @@ term normalizeTypeVariablesInTerm = λ`term`.
                             (Binding/term b) in
                         let b1 := Binding{
                           name = Binding/name b,
-                          term = newVal,
-                          typeScheme = none} in
+                          term = newVal} in
                         step (lists.cons b1 acc) tl in
                       let withType := λts.
                           let vars := TypeScheme/variables ts in

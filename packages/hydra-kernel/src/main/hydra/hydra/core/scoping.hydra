@@ -183,16 +183,11 @@ term typeSchemeToTermSignature = λts.
   let params := lists.zipWith
       (λi, ty. Parameter{
           name = given Name{strings.concat2 "arg" (printInt32 i)},
-          description = none,
           type = ty,
-          isLazy = false,
-          annotations = none})
+          isLazy = false})
       (range 0:int32 (lists.length paramTypes))
       paramTypes in
-  let result := Result{
-    description = none,
-    type = resultType,
-    annotations = none} in
+  let result := Result{type = resultType} in
   TermSignature{
     typeParameters = typeParams,
     parameters = params,

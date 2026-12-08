@@ -140,7 +140,8 @@ term compileEncoder = λtypes, compactMaps, typ.
                       (λv. eithers.map
                           (λev. given (fname, ev))
                           (applyNode innerEncoder run v)),
-                  _ = left "expected maybe term for optional field"}))
+                  _ = left (strings.concat
+                      ["expected maybe term for optional field ", Name/ (FieldType/name ft)])}))
             (let valueEncoder := recurse ftype
             in fieldNode
               (λrun, f. eithers.map
@@ -152,14 +153,17 @@ term compileEncoder = λtypes, compactMaps, typ.
       let encoders := lists.map fieldEncoder rt in
       node
         (λrun, `term`, strippedTerm. case Term strippedTerm {
-            record r = eithers.map
-                (λps. Value{
-                    object = givens ps})
-                (eithers.mapList
-                  (λef. Coder/encode
-                      (pairs.first ef)
-                      (run, pairs.second ef))
-                  (lists.zip encoders (Record/fields r))),
+            record r = match
+                (recordFieldsMismatch rt r)
+                (eithers.map
+                  (λps. Value{
+                      object = givens ps})
+                  (eithers.mapList
+                    (λef. Coder/encode
+                        (pairs.first ef)
+                        (run, pairs.second ef))
+                    (lists.zip encoders (Record/fields r))))
+                (λerr. left err),
             _ = left "expected record term"}),
     union rt = let variants := maps.fromList
           (lists.reverse
@@ -335,6 +339,28 @@ term encodeLiteral = λlit. case Literal lit {
     integer i = encodeInteger i,
     string s = right Value{string = s}}
 
+## Name the fields a record term is missing or has in excess of its type, or nothing if there are none (#877)
+term recordFieldsMismatch = λfts, r.
+  let typeNames := lists.map (λft. FieldType/name ft) fts in
+  let termNames := lists.map (λf. Field/name f) (Record/fields r) in
+  let showNames := λns. strings.join ", " (lists.map (λn. Name/ n) ns) in
+  let missing := lists.filter
+      (λn. not (sets.member n (sets.fromList termNames)))
+      typeNames in
+  let extra := lists.filter
+      (λn. not (sets.member n (sets.fromList typeNames)))
+      termNames in
+  ifElse
+    (and (lists.isEmpty missing) (lists.isEmpty extra))
+    none
+    (given (strings.concat
+      [
+        "record term of type ",
+        Name/ (Record/typeName r),
+        " does not match its type's fields",
+        ifElse (lists.isEmpty missing) "" (strings.concat ["; missing: ", showNames missing]),
+        ifElse (lists.isEmpty extra) "" (strings.concat ["; unexpected: ", showNames extra])]))
+
 ## True for IEEE sentinel strings that JSON must escape as a string to preserve.
 term requiresJsonStringSentinel = λs. or
     (equal s "NaN")
@@ -477,7 +503,8 @@ term toJson = λtypes, compactMaps, tname, typ, `term`.
                           eithers.map
                             (λev. given (fname, ev))
                             encoded),
-                    _ = left "expected maybe term for optional field"})
+                    _ = left (strings.concat
+                        ["expected maybe term for optional field ", Name/ (FieldType/name ft)])})
                   (let encoded := toJson
                       types
                       compactMaps
@@ -494,10 +521,13 @@ term toJson = λtypes, compactMaps, tname, typ, `term`.
                     (pairs.first ftf)
                     (pairs.second ftf))
                 (lists.zip fieldTypes fields) in
-            eithers.map
-              (λpairs. Value{
-                  object = givens pairs})
-              encodedPairs,
+            match
+              (recordFieldsMismatch fieldTypes r)
+              (eithers.map
+                (λpairs. Value{
+                    object = givens pairs})
+                encodedPairs)
+              (λerr. left err),
           _ = left "expected record term"},
       union rt = case Term strippedTerm {
           inject inj = let field := Injection/field inj in

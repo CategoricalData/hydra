@@ -7,5 +7,4 @@ import hydra.core.test.validate.packaging as packaging
 import hydra.core.testing
 
 ## The group of all validation tests
-term allTests =
-  TestGroup{name = "validation", description = none, subgroups = [model.allTests, packaging.allTests], cases = []}
+term allTests = TestGroup{name = "validation", subgroups = [model.allTests, packaging.allTests], cases = []}

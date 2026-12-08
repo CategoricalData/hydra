@@ -12,11 +12,9 @@ import hydra.core.testing
 term allTests =
   TestGroup{
     name = "hoistLet",
-    description = none,
     subgroups = [
       TestGroup{
         name = "hoistLetBindings",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -32,7 +30,6 @@ term allTests =
                               term = Term{
                                 lambda = Lambda{
                                   parameter = Name{"a"},
-                                  domain = none,
                                   body = Term{
                                     let = Let{
                                       bindings = [
@@ -49,8 +46,7 @@ term allTests =
                                               argument = Term{
                                                 literal = Literal{
                                                   integer = IntegerValue{
-                                                    int32 = 1:int32}}}}},
-                                          typeScheme = none}],
+                                                    int32 = 1:int32}}}}}}],
                                       body = Term{
                                         application = Application{
                                           function = Term{
@@ -62,8 +58,7 @@ term allTests =
                                           argument = Term{
                                             literal = Literal{
                                               integer = IntegerValue{
-                                                int32 = 2:int32}}}}}}}}},
-                              typeScheme = none}],
+                                                int32 = 2:int32}}}}}}}}}}],
                           body = Term{
                             application = Application{
                               function = Term{
@@ -80,7 +75,6 @@ term allTests =
                             term = Term{
                               lambda = Lambda{
                                 parameter = Name{"a"},
-                                domain = none,
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -96,14 +90,12 @@ term allTests =
                                     argument = Term{
                                       literal = Literal{
                                         integer = IntegerValue{
-                                          int32 = 2:int32}}}}}}},
-                            typeScheme = none},
+                                          int32 = 2:int32}}}}}}}},
                           Binding{
                             name = Name{"f_g"},
                             term = Term{
                               lambda = Lambda{
                                 parameter = Name{"a"},
-                                domain = none,
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -115,8 +107,7 @@ term allTests =
                                     argument = Term{
                                       literal = Literal{
                                         integer = IntegerValue{
-                                          int32 = 1:int32}}}}}}},
-                            typeScheme = none}],
+                                          int32 = 1:int32}}}}}}}}],
                         body = Term{
                           application = Application{
                             function = Term{
@@ -125,7 +116,6 @@ term allTests =
                               literal = Literal{
                                 integer = IntegerValue{
                                   int32 = 10:int32}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -142,15 +132,10 @@ term allTests =
                                 typeApplication = TypeApplicationTerm{
                                   body = Term{
                                     let = Let{
-                                      bindings = [
-                                        Binding{
-                                          name = Name{"y"},
-                                          term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
-                                          typeScheme = none}],
+                                      bindings = [Binding{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}],
                                       body = Term{
                                         lambda = Lambda{
                                           parameter = Name{"x"},
-                                          domain = none,
                                           body = Term{
                                             application = Application{
                                               function = Term{
@@ -164,8 +149,7 @@ term allTests =
                                   type = Type{
                                     literal = LiteralType{
                                       integer = IntegerType{
-                                        `int32`}}}}},
-                              typeScheme = none}],
+                                        `int32`}}}}}}],
                           body = Term{
                             application = Application{
                               function = Term{
@@ -184,7 +168,6 @@ term allTests =
                                 body = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -198,12 +181,8 @@ term allTests =
                                 type = Type{
                                   literal = LiteralType{
                                     integer = IntegerType{
-                                      `int32`}}}}},
-                            typeScheme = none},
-                          Binding{
-                            name = Name{"f_y"},
-                            term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
-                            typeScheme = none}],
+                                      `int32`}}}}}},
+                          Binding{name = Name{"f_y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}],
                         body = Term{
                           application = Application{
                             function = Term{
@@ -212,12 +191,10 @@ term allTests =
                               literal = Literal{
                                 integer = IntegerValue{
                                   int32 = 10:int32}}}}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "hoistPolymorphicLetBindings",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -250,7 +227,6 @@ term allTests =
                                 constraints = empty}}],
                         body = Term{
                           variable = Name{"x"}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -313,7 +289,6 @@ term allTests =
                                   variable = Name{"x"}}}},
                             argument = Term{
                               variable = Name{"y"}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -327,7 +302,7 @@ term allTests =
                           bindings = [
                             Binding{
                               name = Name{"id"},
-                              term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
+                              term = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{variable = Name{"x"}}}},
                               typeScheme = given TypeScheme{
                                   variables = [Name{"a"}],
                                   body = Type{
@@ -348,7 +323,7 @@ term allTests =
                         bindings = [
                           Binding{
                             name = Name{"id"},
-                            term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
+                            term = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{variable = Name{"x"}}}},
                             typeScheme = given TypeScheme{
                                 variables = [Name{"a"}],
                                 body = Type{
@@ -364,7 +339,6 @@ term allTests =
                               literal = Literal{
                                 integer = IntegerValue{
                                   int32 = 42:int32}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -381,13 +355,12 @@ term allTests =
                               term = Term{
                                 lambda = Lambda{
                                   parameter = Name{"a"},
-                                  domain = none,
                                   body = Term{
                                     let = Let{
                                       bindings = [
                                         Binding{
                                           name = Name{"id"},
-                                          term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
+                                          term = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{variable = Name{"x"}}}},
                                           typeScheme = given TypeScheme{
                                               variables = [Name{"b"}],
                                               body = Type{
@@ -430,7 +403,6 @@ term allTests =
                             term = Term{
                               lambda = Lambda{
                                 parameter = Name{"a"},
-                                domain = none,
                                 body = Term{
                                   application = Application{
                                     function = Term{variable = Name{"f_id"}},
@@ -456,7 +428,6 @@ term allTests =
                                 body = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{variable = Name{"x"}}}}}},
                             typeScheme = given TypeScheme{
                                 variables = [Name{"b"}],
@@ -473,7 +444,6 @@ term allTests =
                               literal = Literal{
                                 integer = IntegerValue{
                                   int32 = 42:int32}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -499,7 +469,6 @@ term allTests =
                                           term = Term{
                                             lambda = Lambda{
                                               parameter = Name{"x"},
-                                              domain = none,
                                               body = Term{
                                                 application = Application{
                                                   function = Term{
@@ -606,7 +575,6 @@ term allTests =
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -643,7 +611,6 @@ term allTests =
                             argument = Term{
                               literal = Literal{
                                 string = "hello"}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -676,7 +643,6 @@ term allTests =
                                               term = Term{
                                                 lambda = Lambda{
                                                   parameter = Name{"x"},
-                                                  domain = none,
                                                   body = Term{
                                                     application = Application{
                                                       function = Term{
@@ -811,7 +777,6 @@ term allTests =
                                         body = Term{
                                           lambda = Lambda{
                                             parameter = Name{"x"},
-                                            domain = none,
                                             body = Term{
                                               application = Application{
                                                 function = Term{
@@ -861,7 +826,6 @@ term allTests =
                               literal = Literal{
                                 integer = IntegerValue{
                                   int32 = 2:int32}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -894,7 +858,6 @@ term allTests =
                                               term = Term{
                                                 lambda = Lambda{
                                                   parameter = Name{"x"},
-                                                  domain = none,
                                                   body = Term{
                                                     application = Application{
                                                       function = Term{
@@ -1029,7 +992,6 @@ term allTests =
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -1075,7 +1037,6 @@ term allTests =
                               literal = Literal{
                                 integer = IntegerValue{
                                   int32 = 2:int32}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1108,7 +1069,6 @@ term allTests =
                                           term = Term{
                                             lambda = Lambda{
                                               parameter = Name{"y"},
-                                              domain = none,
                                               body = Term{
                                                 application = Application{
                                                   function = Term{
@@ -1232,7 +1192,6 @@ term allTests =
                                         body = Term{
                                           lambda = Lambda{
                                             parameter = Name{"y"},
-                                            domain = none,
                                             body = Term{
                                               application = Application{
                                                 function = Term{
@@ -1280,7 +1239,6 @@ term allTests =
                               literal = Literal{
                                 integer = IntegerValue{
                                   int32 = 10:int32}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1306,7 +1264,6 @@ term allTests =
                                           term = Term{
                                             lambda = Lambda{
                                               parameter = Name{"y"},
-                                              domain = none,
                                               body = Term{
                                                 application = Application{
                                                   function = Term{
@@ -1328,7 +1285,6 @@ term allTests =
                                           term = Term{
                                             lambda = Lambda{
                                               parameter = Name{"z"},
-                                              domain = none,
                                               body = Term{
                                                 application = Application{
                                                   function = Term{variable = Name{"g"}},
@@ -1418,7 +1374,6 @@ term allTests =
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"y"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -1459,7 +1414,6 @@ term allTests =
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"z"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -1493,7 +1447,6 @@ term allTests =
                               literal = Literal{
                                 integer = IntegerValue{
                                   int32 = 10:int32}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1519,11 +1472,9 @@ term allTests =
                                           term = Term{
                                             lambda = Lambda{
                                               parameter = Name{"v"},
-                                              domain = none,
                                               body = Term{
                                                 lambda = Lambda{
                                                   parameter = Name{"t"},
-                                                  domain = none,
                                                   body = Term{
                                                     application = Application{
                                                       function = Term{
@@ -1559,11 +1510,9 @@ term allTests =
                                           term = Term{
                                             lambda = Lambda{
                                               parameter = Name{"v"},
-                                              domain = none,
                                               body = Term{
                                                 lambda = Lambda{
                                                   parameter = Name{"t"},
-                                                  domain = none,
                                                   body = Term{
                                                     application = Application{
                                                       function = Term{
@@ -1676,11 +1625,9 @@ term allTests =
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"v"},
-                                        domain = none,
                                         body = Term{
                                           lambda = Lambda{
                                             parameter = Name{"t"},
-                                            domain = none,
                                             body = Term{
                                               application = Application{
                                                 function = Term{
@@ -1733,11 +1680,9 @@ term allTests =
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"v"},
-                                        domain = none,
                                         body = Term{
                                           lambda = Lambda{
                                             parameter = Name{"t"},
-                                            domain = none,
                                             body = Term{
                                               application = Application{
                                                 function = Term{
@@ -1779,7 +1724,6 @@ term allTests =
                               literal = Literal{
                                 integer = IntegerValue{
                                   int32 = 10:int32}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1790,18 +1734,10 @@ term allTests =
                       (hoistPolymorphicLetBindings
                         (λb. true)
                         Let{
-                          bindings = [
-                            Binding{
-                              name = Name{"x"},
-                              term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
-                              typeScheme = none}],
+                          bindings = [Binding{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}],
                           body = Term{
                             let = Let{
-                              bindings = [
-                                Binding{
-                                  name = Name{"y"},
-                                  term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
-                                  typeScheme = none}],
+                              bindings = [Binding{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}],
                               body = Term{
                                 application = Application{
                                   function = Term{
@@ -1814,18 +1750,10 @@ term allTests =
                                     variable = Name{"y"}}}}}}}),
                 expected = λ_. `let`
                       Let{
-                        bindings = [
-                          Binding{
-                            name = Name{"x"},
-                            term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
-                            typeScheme = none}],
+                        bindings = [Binding{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}],
                         body = Term{
                           let = Let{
-                            bindings = [
-                              Binding{
-                                name = Name{"y"},
-                                term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
-                                typeScheme = none}],
+                            bindings = [Binding{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}],
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -1836,7 +1764,6 @@ term allTests =
                                       variable = Name{"x"}}}},
                                 argument = Term{
                                   variable = Name{"y"}}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1850,7 +1777,7 @@ term allTests =
                           bindings = [
                             Binding{
                               name = Name{"id"},
-                              term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
+                              term = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{variable = Name{"x"}}}},
                               typeScheme = given TypeScheme{
                                   variables = [],
                                   body = Type{
@@ -1869,13 +1796,12 @@ term allTests =
                               term = Term{
                                 lambda = Lambda{
                                   parameter = Name{"a"},
-                                  domain = none,
                                   body = Term{
                                     let = Let{
                                       bindings = [
                                         Binding{
                                           name = Name{"id2"},
-                                          term = Term{lambda = Lambda{parameter = Name{"y"}, domain = none, body = Term{variable = Name{"y"}}}},
+                                          term = Term{lambda = Lambda{parameter = Name{"y"}, body = Term{variable = Name{"y"}}}},
                                           typeScheme = given TypeScheme{
                                               variables = [Name{"b"}],
                                               body = Type{
@@ -1919,7 +1845,7 @@ term allTests =
                         bindings = [
                           Binding{
                             name = Name{"id"},
-                            term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
+                            term = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{variable = Name{"x"}}}},
                             typeScheme = given TypeScheme{
                                 variables = [],
                                 body = Type{
@@ -1938,7 +1864,6 @@ term allTests =
                             term = Term{
                               lambda = Lambda{
                                 parameter = Name{"a"},
-                                domain = none,
                                 body = Term{
                                   application = Application{
                                     function = Term{variable = Name{"f_id2"}},
@@ -1969,7 +1894,6 @@ term allTests =
                                 body = Term{
                                   lambda = Lambda{
                                     parameter = Name{"y"},
-                                    domain = none,
                                     body = Term{variable = Name{"y"}}}}}},
                             typeScheme = given TypeScheme{
                                 variables = [Name{"b"}],
@@ -1986,7 +1910,6 @@ term allTests =
                               literal = Literal{
                                 integer = IntegerValue{
                                   int32 = 42:int32}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2009,7 +1932,7 @@ term allTests =
                                       bindings = [
                                         Binding{
                                           name = Name{"g"},
-                                          term = Term{lambda = Lambda{parameter = Name{"y"}, domain = none, body = Term{variable = Name{"y"}}}},
+                                          term = Term{lambda = Lambda{parameter = Name{"y"}, body = Term{variable = Name{"y"}}}},
                                           typeScheme = given TypeScheme{
                                               variables = [Name{"a"}],
                                               body = Type{
@@ -2032,7 +1955,6 @@ term allTests =
                                                   term = Term{
                                                     lambda = Lambda{
                                                       parameter = Name{"z"},
-                                                      domain = none,
                                                       body = Term{
                                                         application = Application{
                                                           function = Term{variable = Name{"g"}},
@@ -2136,7 +2058,6 @@ term allTests =
                                 body = Term{
                                   lambda = Lambda{
                                     parameter = Name{"y"},
-                                    domain = none,
                                     body = Term{variable = Name{"y"}}}}}},
                             typeScheme = given TypeScheme{
                                 variables = [Name{"a"}],
@@ -2153,7 +2074,6 @@ term allTests =
                                 body = Term{
                                   lambda = Lambda{
                                     parameter = Name{"z"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -2181,7 +2101,6 @@ term allTests =
                               literal = Literal{
                                 integer = IntegerValue{
                                   int32 = 20:int32}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2234,7 +2153,6 @@ term allTests =
                                               term = Term{
                                                 lambda = Lambda{
                                                   parameter = Name{"x"},
-                                                  domain = none,
                                                   body = Term{
                                                     application = Application{
                                                       function = Term{
@@ -2397,7 +2315,6 @@ term allTests =
                                         body = Term{
                                           lambda = Lambda{
                                             parameter = Name{"x"},
-                                            domain = none,
                                             body = Term{
                                               application = Application{
                                                 function = Term{
@@ -2451,7 +2368,6 @@ term allTests =
                               literal = Literal{
                                 integer = IntegerValue{
                                   int32 = 2:int32}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2487,7 +2403,6 @@ term allTests =
                                               term = Term{
                                                 lambda = Lambda{
                                                   parameter = Name{"x"},
-                                                  domain = none,
                                                   body = Term{
                                                     application = Application{
                                                       function = Term{
@@ -2512,7 +2427,6 @@ term allTests =
                                                   term = Term{
                                                     lambda = Lambda{
                                                       parameter = Name{"y"},
-                                                      domain = none,
                                                       body = Term{
                                                         application = Application{
                                                           function = Term{
@@ -2613,7 +2527,6 @@ term allTests =
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -2654,7 +2567,6 @@ term allTests =
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"y"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -2688,7 +2600,6 @@ term allTests =
                               literal = Literal{
                                 integer = IntegerValue{
                                   int32 = 1:int32}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2705,7 +2616,6 @@ term allTests =
                               term = Term{
                                 lambda = Lambda{
                                   parameter = Name{"x"},
-                                  domain = none,
                                   body = Term{
                                     let = Let{
                                       bindings = [
@@ -2714,7 +2624,6 @@ term allTests =
                                           term = Term{
                                             lambda = Lambda{
                                               parameter = Name{"y"},
-                                              domain = none,
                                               body = Term{
                                                 application = Application{
                                                   function = Term{
@@ -2739,7 +2648,6 @@ term allTests =
                                               term = Term{
                                                 lambda = Lambda{
                                                   parameter = Name{"z"},
-                                                  domain = none,
                                                   body = Term{
                                                     application = Application{
                                                       function = Term{variable = Name{"g"}},
@@ -2788,7 +2696,6 @@ term allTests =
                             term = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -2819,11 +2726,9 @@ term allTests =
                             term = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{
                                   lambda = Lambda{
                                     parameter = Name{"y"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -2833,8 +2738,7 @@ term allTests =
                                             argument = Term{
                                               variable = Name{"x"}}}},
                                         argument = Term{
-                                          variable = Name{"y"}}}}}}}},
-                            typeScheme = none},
+                                          variable = Name{"y"}}}}}}}}},
                           Binding{
                             name = Name{"wrapper_h"},
                             term = Term{
@@ -2843,11 +2747,9 @@ term allTests =
                                 body = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"z"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -2873,7 +2775,6 @@ term allTests =
                               literal = Literal{
                                 integer = IntegerValue{
                                   int32 = 1:int32}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3038,7 +2939,6 @@ term allTests =
                               variable = Name{"f"}},
                             argument = Term{
                               variable = Name{"name_x"}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3163,12 +3063,10 @@ term allTests =
                                 constraints = empty}}],
                         body = Term{
                           variable = Name{"f"}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "hoistPolymorphicTypeParameters",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -3190,15 +3088,12 @@ term allTests =
                                       term = Term{
                                         lambda = Lambda{
                                           parameter = Name{"forLeft"},
-                                          domain = none,
                                           body = Term{
                                             lambda = Lambda{
                                               parameter = Name{"forRight"},
-                                              domain = none,
                                               body = Term{
                                                 lambda = Lambda{
                                                   parameter = Name{"e"},
-                                                  domain = none,
                                                   body = Term{
                                                     application = Application{
                                                       function = Term{
@@ -3321,15 +3216,12 @@ term allTests =
                                         body = Term{
                                           lambda = Lambda{
                                             parameter = Name{"forLeft"},
-                                            domain = none,
                                             body = Term{
                                               lambda = Lambda{
                                                 parameter = Name{"forRight"},
-                                                domain = none,
                                                 body = Term{
                                                   lambda = Lambda{
                                                     parameter = Name{"e"},
-                                                    domain = none,
                                                     body = Term{
                                                       application = Application{
                                                         function = Term{
@@ -3363,7 +3255,6 @@ term allTests =
                                 constraints = empty}}],
                         body = Term{
                           variable = Name{"f"}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3382,11 +3273,7 @@ term allTests =
                                   bindings = [
                                     Binding{
                                       name = Name{"returnT"},
-                                      term = Term{
-                                        lambda = Lambda{
-                                          parameter = Name{"unit"},
-                                          domain = none,
-                                          body = Term{variable = Name{"undefined"}}}},
+                                      term = Term{lambda = Lambda{parameter = Name{"unit"}, body = Term{variable = Name{"undefined"}}}},
                                       typeScheme = given TypeScheme{
                                           variables = [Name{"t"}],
                                           body = Type{
@@ -3431,7 +3318,6 @@ term allTests =
                                 body = Term{
                                   lambda = Lambda{
                                     parameter = Name{"unit"},
-                                    domain = none,
                                     body = Term{variable = Name{"undefined"}}}}}},
                             typeScheme = given TypeScheme{
                                 variables = [Name{"t"}],
@@ -3442,7 +3328,6 @@ term allTests =
                                 constraints = empty}}],
                         body = Term{
                           variable = Name{"f"}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3461,7 +3346,7 @@ term allTests =
                                   bindings = [
                                     Binding{
                                       name = Name{"nested"},
-                                      term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"undefined"}}}},
+                                      term = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{variable = Name{"undefined"}}}},
                                       typeScheme = given TypeScheme{
                                           variables = [Name{"t0"}, Name{"t1"}, Name{"t2"}],
                                           body = Type{
@@ -3545,7 +3430,6 @@ term allTests =
                                         body = Term{
                                           lambda = Lambda{
                                             parameter = Name{"x"},
-                                            domain = none,
                                             body = Term{
                                               variable = Name{"undefined"}}}}}}}}}},
                             typeScheme = given TypeScheme{
@@ -3566,7 +3450,6 @@ term allTests =
                                 constraints = empty}}],
                         body = Term{
                           variable = Name{"f"}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3585,7 +3468,7 @@ term allTests =
                                   bindings = [
                                     Binding{
                                       name = Name{"id1"},
-                                      term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
+                                      term = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{variable = Name{"x"}}}},
                                       typeScheme = given TypeScheme{
                                           variables = [Name{"t"}],
                                           body = Type{
@@ -3595,7 +3478,7 @@ term allTests =
                                           constraints = empty}},
                                     Binding{
                                       name = Name{"id2"},
-                                      term = Term{lambda = Lambda{parameter = Name{"y"}, domain = none, body = Term{variable = Name{"y"}}}},
+                                      term = Term{lambda = Lambda{parameter = Name{"y"}, body = Term{variable = Name{"y"}}}},
                                       typeScheme = given TypeScheme{
                                           variables = [Name{"t"}],
                                           body = Type{
@@ -3682,7 +3565,6 @@ term allTests =
                                 body = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{variable = Name{"x"}}}}}},
                             typeScheme = given TypeScheme{
                                 variables = [Name{"t"}],
@@ -3699,7 +3581,6 @@ term allTests =
                                 body = Term{
                                   lambda = Lambda{
                                     parameter = Name{"y"},
-                                    domain = none,
                                     body = Term{variable = Name{"y"}}}}}},
                             typeScheme = given TypeScheme{
                                 variables = [Name{"t"}],
@@ -3710,7 +3591,6 @@ term allTests =
                                 constraints = empty}}],
                         body = Term{
                           variable = Name{"outer"}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3736,7 +3616,6 @@ term allTests =
                                           term = Term{
                                             lambda = Lambda{
                                               parameter = Name{"x"},
-                                              domain = none,
                                               body = Term{
                                                 application = Application{
                                                   function = Term{
@@ -3843,7 +3722,6 @@ term allTests =
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -3880,7 +3758,6 @@ term allTests =
                             argument = Term{
                               literal = Literal{
                                 string = "hello"}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3902,11 +3779,9 @@ term allTests =
                                       term = Term{
                                         lambda = Lambda{
                                           parameter = Name{"s"},
-                                          domain = none,
                                           body = Term{
                                             lambda = Lambda{
                                               parameter = Name{"t"},
-                                              domain = none,
                                               body = Term{variable = Name{"undefined"}}}}}},
                                       typeScheme = given TypeScheme{
                                           variables = [Name{"s"}, Name{"t"}, Name{"v"}],
@@ -3977,11 +3852,9 @@ term allTests =
                                         body = Term{
                                           lambda = Lambda{
                                             parameter = Name{"s"},
-                                            domain = none,
                                             body = Term{
                                               lambda = Lambda{
                                                 parameter = Name{"t"},
-                                                domain = none,
                                                 body = Term{
                                                   variable = Name{"undefined"}}}}}}}}}}}},
                             typeScheme = given TypeScheme{
@@ -3998,7 +3871,6 @@ term allTests =
                                 constraints = empty}}],
                         body = Term{
                           variable = Name{"f"}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -4020,11 +3892,9 @@ term allTests =
                                       term = Term{
                                         lambda = Lambda{
                                           parameter = Name{"x"},
-                                          domain = none,
                                           body = Term{
                                             lambda = Lambda{
                                               parameter = Name{"y"},
-                                              domain = none,
                                               body = Term{variable = Name{"undefined"}}}}}},
                                       typeScheme = given TypeScheme{
                                           variables = [Name{"t0"}, Name{"t1"}, Name{"t2"}],
@@ -4095,11 +3965,9 @@ term allTests =
                                         body = Term{
                                           lambda = Lambda{
                                             parameter = Name{"x"},
-                                            domain = none,
                                             body = Term{
                                               lambda = Lambda{
                                                 parameter = Name{"y"},
-                                                domain = none,
                                                 body = Term{
                                                   variable = Name{"undefined"}}}}}}}}}}}},
                             typeScheme = given TypeScheme{
@@ -4116,7 +3984,6 @@ term allTests =
                                 constraints = empty}}],
                         body = Term{
                           variable = Name{"f"}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -4133,15 +4000,12 @@ term allTests =
                               term = Term{
                                 lambda = Lambda{
                                   parameter = Name{"mutate"},
-                                  domain = none,
                                   body = Term{
                                     lambda = Lambda{
                                       parameter = Name{"restore"},
-                                      domain = none,
                                       body = Term{
                                         lambda = Lambda{
                                           parameter = Name{"f"},
-                                          domain = none,
                                           body = Term{
                                             let = Let{
                                               bindings = [
@@ -4150,15 +4014,12 @@ term allTests =
                                                   term = Term{
                                                     lambda = Lambda{
                                                       parameter = Name{"forLeft"},
-                                                      domain = none,
                                                       body = Term{
                                                         lambda = Lambda{
                                                           parameter = Name{"forRight"},
-                                                          domain = none,
                                                           body = Term{
                                                             lambda = Lambda{
                                                               parameter = Name{"e"},
-                                                              domain = none,
                                                               body = Term{
                                                                 application = Application{
                                                                   function = Term{
@@ -4239,15 +4100,12 @@ term allTests =
                             term = Term{
                               lambda = Lambda{
                                 parameter = Name{"mutate"},
-                                domain = none,
                                 body = Term{
                                   lambda = Lambda{
                                     parameter = Name{"restore"},
-                                    domain = none,
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"f"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -4301,15 +4159,12 @@ term allTests =
                                         body = Term{
                                           lambda = Lambda{
                                             parameter = Name{"forLeft"},
-                                            domain = none,
                                             body = Term{
                                               lambda = Lambda{
                                                 parameter = Name{"forRight"},
-                                                domain = none,
                                                 body = Term{
                                                   lambda = Lambda{
                                                     parameter = Name{"e"},
-                                                    domain = none,
                                                     body = Term{
                                                       application = Application{
                                                         function = Term{
@@ -4343,7 +4198,6 @@ term allTests =
                                 constraints = empty}}],
                         body = Term{
                           variable = Name{"mutateTrace"}}}}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}

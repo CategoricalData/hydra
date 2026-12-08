@@ -15,7 +15,6 @@ import hydra.core.testing
 term allTests =
   TestGroup{
     name = "Algebraic terms",
-    description = none,
     subgroups = [
       testGroupForCollectionPrimitives,
       testGroupForEithers,
@@ -30,11 +29,9 @@ term allTests =
 term testGroupForCollectionPrimitives =
   TestGroup{
     name = "Collection primitives",
-    description = none,
     subgroups = [
       TestGroup{
         name = "maps.map applied to a function",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -73,7 +70,6 @@ term testGroupForCollectionPrimitives =
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}},
                           Name{"t1"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -93,7 +89,6 @@ term testGroupForCollectionPrimitives =
                             argument = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{
                                   list = [Term{variable = Name{"x"}}]}}}}}),
                 expected = λ_. typeScheme
@@ -116,7 +111,6 @@ term testGroupForCollectionPrimitives =
                                     variable = Name{"t1"}}}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -157,12 +151,10 @@ term testGroupForCollectionPrimitives =
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}},
                           Name{"t1"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "sets.map applied to a function",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -197,7 +189,6 @@ term testGroupForCollectionPrimitives =
                             classes = set{
                               TypeClassConstraint{simple = Name{"numeric"}},
                               TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -232,12 +223,10 @@ term testGroupForCollectionPrimitives =
                                     `int32`}}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Composing collection primitives in let",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -258,8 +247,7 @@ term testGroupForCollectionPrimitives =
                                 term = Term{
                                   application = Application{
                                     function = Term{variable = Name{"hydra.core.lib.maps.map"}},
-                                    argument = Term{variable = Name{"hydra.core.lib.sets.fromList"}}}},
-                                typeScheme = none}],
+                                    argument = Term{variable = Name{"hydra.core.lib.sets.fromList"}}}}}],
                             body = Term{
                               variable = Name{"f"}}}}),
                 expected = λ_. typeScheme
@@ -284,7 +272,6 @@ term testGroupForCollectionPrimitives =
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}},
                           Name{"t1"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -305,8 +292,7 @@ term testGroupForCollectionPrimitives =
                                 term = Term{
                                   application = Application{
                                     function = Term{variable = Name{"hydra.core.lib.maps.map"}},
-                                    argument = Term{variable = Name{"hydra.core.lib.sets.fromList"}}}},
-                                typeScheme = none},
+                                    argument = Term{variable = Name{"hydra.core.lib.sets.fromList"}}}}},
                               Binding{
                                 name = Name{"g"},
                                 term = Term{
@@ -317,8 +303,7 @@ term testGroupForCollectionPrimitives =
                                         Term{literal = Literal{string = "a"}} = Term{
                                           list = [
                                             Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
-                                            Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]}}}}},
-                                typeScheme = none}],
+                                            Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]}}}}}}],
                             body = Term{
                               variable = Name{"g"}}}}),
                 expected = λ_. typeScheme
@@ -335,12 +320,10 @@ term testGroupForCollectionPrimitives =
                                   integer = IntegerType{
                                     `int32`}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Map operations in lambdas",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -356,7 +339,6 @@ term testGroupForCollectionPrimitives =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"m"},
-                            domain = none,
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -389,7 +371,6 @@ term testGroupForCollectionPrimitives =
                                       `int32`}}}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -405,11 +386,9 @@ term testGroupForCollectionPrimitives =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"f"},
-                            domain = none,
                             body = Term{
                               lambda = Lambda{
                                 parameter = Name{"m"},
-                                domain = none,
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -447,12 +426,10 @@ term testGroupForCollectionPrimitives =
                                       variable = Name{"t1"}}}}}}}},
                         constraints = map{
                           Name{"t2"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Fully applied collection conversions",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -483,7 +460,6 @@ term testGroupForCollectionPrimitives =
                               integer = IntegerType{
                                 `int32`}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -528,7 +504,6 @@ term testGroupForCollectionPrimitives =
                                 integer = IntegerType{
                                   `int32`}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -576,7 +551,6 @@ term testGroupForCollectionPrimitives =
                                   integer = IntegerType{
                                     `int32`}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}
@@ -584,11 +558,9 @@ term testGroupForCollectionPrimitives =
 term testGroupForEithers =
   TestGroup{
     name = "Either terms",
-    description = none,
     subgroups = [
       TestGroup{
         name = "Left values",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -619,7 +591,6 @@ term testGroupForEithers =
                                   integer = IntegerType{
                                     `int32`}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -647,12 +618,10 @@ term testGroupForEithers =
                             right = Type{
                               variable = Name{"t0"}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Right values",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -683,7 +652,6 @@ term testGroupForEithers =
                                   integer = IntegerType{
                                     `int32`}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -713,12 +681,10 @@ term testGroupForEithers =
                                 integer = IntegerType{
                                   `int32`}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Polymorphic either values",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -743,7 +709,6 @@ term testGroupForEithers =
                             right = Type{
                               variable = Name{"t1"}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -769,12 +734,10 @@ term testGroupForEithers =
                               list = Type{
                                 variable = Name{"t1"}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Nested either values",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -811,7 +774,6 @@ term testGroupForEithers =
                                 literal = LiteralType{
                                   `boolean`}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -848,12 +810,10 @@ term testGroupForEithers =
                                     literal = LiteralType{
                                       `boolean`}}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Either in lambda",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -869,7 +829,6 @@ term testGroupForEithers =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               either = left Term{
                                   variable = Name{"x"}}}}}),
@@ -887,7 +846,6 @@ term testGroupForEithers =
                                 right = Type{
                                   variable = Name{"t1"}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -903,7 +861,6 @@ term testGroupForEithers =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               either = right Term{
                                   variable = Name{"x"}}}}}),
@@ -921,12 +878,10 @@ term testGroupForEithers =
                                 right = Type{
                                   variable = Name{"t0"}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Either in data structures",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -957,7 +912,6 @@ term testGroupForEithers =
                                   integer = IntegerType{
                                     `int32`}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -996,7 +950,6 @@ term testGroupForEithers =
                               list = Type{
                                 variable = Name{"t0"}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}
@@ -1004,11 +957,9 @@ term testGroupForEithers =
 term testGroupForFolds =
   TestGroup{
     name = "Eliminations",
-    description = none,
     subgroups = [
       TestGroup{
         name = "List eliminations (folds)",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1043,7 +994,6 @@ term testGroupForFolds =
                                   variable = Name{"t0"}}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1083,7 +1033,6 @@ term testGroupForFolds =
                                 integer = IntegerType{
                                   `int32`}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1125,12 +1074,10 @@ term testGroupForFolds =
                             integer = IntegerType{
                               `int32`}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Optional eliminations",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1146,7 +1093,6 @@ term testGroupForFolds =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"m"},
-                            domain = none,
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -1178,7 +1124,6 @@ term testGroupForFolds =
                                 integer = IntegerType{
                                   `int32`}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1218,7 +1163,6 @@ term testGroupForFolds =
                             integer = IntegerType{
                               `int32`}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1255,7 +1199,6 @@ term testGroupForFolds =
                             integer = IntegerType{
                               `int32`}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1271,7 +1214,6 @@ term testGroupForFolds =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -1298,7 +1240,6 @@ term testGroupForFolds =
                               optional = Type{
                                 variable = Name{"t0"}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1314,7 +1255,6 @@ term testGroupForFolds =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"m"},
-                            domain = none,
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -1330,7 +1270,6 @@ term testGroupForFolds =
                                 argument = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       list = [Term{variable = Name{"x"}}]}}}}}}}),
                 expected = λ_. typeScheme
@@ -1345,7 +1284,6 @@ term testGroupForFolds =
                               list = Type{
                                 variable = Name{"t0"}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}
@@ -1353,11 +1291,9 @@ term testGroupForFolds =
 term testGroupForLists =
   TestGroup{
     name = "List terms",
-    description = none,
     subgroups = [
       TestGroup{
         name = "List of strings",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1380,12 +1316,10 @@ term testGroupForLists =
                             literal = LiteralType{
                               `string`}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "List of lists of strings",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1409,12 +1343,10 @@ term testGroupForLists =
                               literal = LiteralType{
                                 `string`}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Empty list",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1435,12 +1367,10 @@ term testGroupForLists =
                           list = Type{
                             variable = Name{"t0"}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "List containing an empty list",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1462,12 +1392,10 @@ term testGroupForLists =
                             list = Type{
                               variable = Name{"t0"}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Lambda producing a polymorphic list",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1483,7 +1411,6 @@ term testGroupForLists =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               list = [Term{variable = Name{"x"}}]}}}),
                 expected = λ_. typeScheme
@@ -1497,12 +1424,10 @@ term testGroupForLists =
                               list = Type{
                                 variable = Name{"t0"}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Lambda producing a list of integers",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1518,7 +1443,6 @@ term testGroupForLists =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               list = [Term{variable = Name{"x"}}, Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}]}}}),
                 expected = λ_. typeScheme
@@ -1536,12 +1460,10 @@ term testGroupForLists =
                                   integer = IntegerType{
                                     `int32`}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "List with repeated variables",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1557,7 +1479,6 @@ term testGroupForLists =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               list = [Term{variable = Name{"x"}}, Term{literal = Literal{string = "foo"}}, Term{variable = Name{"x"}}]}}}),
                 expected = λ_. typeScheme
@@ -1573,7 +1494,6 @@ term testGroupForLists =
                                 literal = LiteralType{
                                   `string`}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}
@@ -1581,7 +1501,6 @@ term testGroupForLists =
 term testGroupForMaps =
   TestGroup{
     name = "Map terms",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -1610,7 +1529,6 @@ term testGroupForMaps =
                           literal = LiteralType{
                             `string`}}}},
                     constraints = map{}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1635,7 +1553,6 @@ term testGroupForMaps =
                           variable = Name{"t1"}}}},
                     constraints = map{
                       Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1651,11 +1568,9 @@ term testGroupForMaps =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"x"},
-                        domain = none,
                         body = Term{
                           lambda = Lambda{
                             parameter = Name{"y"},
-                            domain = none,
                             body = Term{
                               map = map{
                                 Term{variable = Name{"x"}} = Term{literal = Literal{float = FloatValue{float64 = 0.1:float64}}},
@@ -1681,14 +1596,12 @@ term testGroupForMaps =
                                       `float64`}}}}}}}}},
                     constraints = map{
                       Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term testGroupForOptionals =
   TestGroup{
     name = "Optional terms",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -1715,7 +1628,6 @@ term testGroupForOptionals =
                           integer = IntegerType{
                             `int32`}}}},
                     constraints = map{}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1736,18 +1648,15 @@ term testGroupForOptionals =
                       optional = Type{
                         variable = Name{"t0"}}},
                     constraints = map{}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term testGroupForPairs =
   TestGroup{
     name = "Pair terms",
-    description = none,
     subgroups = [
       TestGroup{
         name = "Monotyped pairs",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1775,7 +1684,6 @@ term testGroupForPairs =
                                 integer = IntegerType{
                                   `int32`}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1809,12 +1717,10 @@ term testGroupForPairs =
                                   float = FloatType{
                                     `float32`}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Polytyped pairs",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1841,7 +1747,6 @@ term testGroupForPairs =
                               literal = LiteralType{
                                 `string`}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1868,12 +1773,10 @@ term testGroupForPairs =
                               list = Type{
                                 variable = Name{"t1"}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Nested pairs",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1909,7 +1812,6 @@ term testGroupForPairs =
                               literal = LiteralType{
                                 `boolean`}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1949,12 +1851,10 @@ term testGroupForPairs =
                                       float = FloatType{
                                         `float32`}}}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Pairs in lambda",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1970,7 +1870,6 @@ term testGroupForPairs =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               pair = (Term{variable = Name{"x"}}, Term{literal = Literal{string = "constant"}})}}}),
                 expected = λ_. typeScheme
@@ -1988,7 +1887,6 @@ term testGroupForPairs =
                                   literal = LiteralType{
                                     `string`}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2004,7 +1902,6 @@ term testGroupForPairs =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"p"},
-                            domain = none,
                             body = Term{
                               pair = (Term{variable = Name{"p"}}, Term{variable = Name{"p"}})}}}),
                 expected = λ_. typeScheme
@@ -2021,12 +1918,10 @@ term testGroupForPairs =
                                 second = Type{
                                   variable = Name{"t0"}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Pairs in data structures",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -2059,7 +1954,6 @@ term testGroupForPairs =
                                   integer = IntegerType{
                                     `int32`}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2087,12 +1981,10 @@ term testGroupForPairs =
                                 literal = LiteralType{
                                   `string`}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Additional cases",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -2120,7 +2012,6 @@ term testGroupForPairs =
                               literal = LiteralType{
                                 `string`}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2147,7 +2038,6 @@ term testGroupForPairs =
                               literal = LiteralType{
                                 `string`}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2174,7 +2064,6 @@ term testGroupForPairs =
                               list = Type{
                                 variable = Name{"t1"}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}
@@ -2182,7 +2071,6 @@ term testGroupForPairs =
 term testGroupForSets =
   TestGroup{
     name = "Set terms",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -2206,7 +2094,6 @@ term testGroupForSets =
                         literal = LiteralType{
                           `boolean`}}},
                     constraints = map{}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -2229,6 +2116,5 @@ term testGroupForSets =
                           variable = Name{"t0"}}}},
                     constraints = map{
                       Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}

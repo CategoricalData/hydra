@@ -529,8 +529,7 @@ term hoistSubterms = λshouldHoist, cx0, term0.
                     capturedVars in
                 let newBinding := Binding{
                   name = bindingName,
-                  term = wrappedTerm,
-                  typeScheme = none} in
+                  term = wrappedTerm} in
                 ((add newCounter 1:int32, lists.cons newBinding newBindings), reference))
                 (newAcc, processedTerm)} in
       let result := rewriteAndFoldTermWithGraphAndPath

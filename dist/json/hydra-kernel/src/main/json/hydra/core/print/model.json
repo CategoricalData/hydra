@@ -5412,6 +5412,18 @@
                     "literal": {"string": "Print a map term's entries in braces, with a 'map' head if requested; the empty map is always 'map{}'"}}}]}}}}},
     {
       "term": {
+        "name": "hydra.core.print.model.omitNoneFieldsWhenSchemaFree",
+        "signature": {"typeParameters": [], "parameters": [], "result": {"type": {"literal": "boolean"}}},
+        "body": {
+          "annotated": {
+            "body": {"literal": {"boolean": false}},
+            "annotation": {
+              "map": [
+                {
+                  "key": {"variable": "description"},
+                  "value": {"literal": {"string": "Whether schema-free term printing leaves out record fields whose value is a bare none (#877)"}}}]}}}}},
+    {
+      "term": {
         "name": "hydra.core.print.model.optional",
         "signature": {
           "typeParameters": [{"name": "t0", "constraints": []}],
@@ -7495,6 +7507,67 @@
                     "literal": {"string": "Print a projection as a string, shortening the type name via the given import-alias map (#803)"}}}]}}}}},
     {
       "term": {
+        "name": "hydra.core.print.model.recordFieldsToPrint",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [{"name": "arg0", "type": {"list": {"variable": "hydra.core.model.Field"}}, "isLazy": false}],
+          "result": {"type": {"list": {"variable": "hydra.core.model.Field"}}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "flds",
+                "domain": {"list": {"variable": "hydra.core.model.Field"}},
+                "body": {
+                  "application": {
+                    "function": {
+                      "application": {
+                        "function": {
+                          "application": {
+                            "function": {
+                              "typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"list": {"variable": "hydra.core.model.Field"}}}},
+                            "argument": {"variable": "hydra.core.print.model.omitNoneFieldsWhenSchemaFree"}}},
+                        "argument": {
+                          "application": {
+                            "function": {
+                              "application": {
+                                "function": {
+                                  "typeApplication": {"body": {"variable": "hydra.core.lib.lists.filter"}, "type": {"variable": "hydra.core.model.Field"}}},
+                                "argument": {
+                                  "lambda": {
+                                    "parameter": "f",
+                                    "domain": {"variable": "hydra.core.model.Field"},
+                                    "body": {
+                                      "application": {
+                                        "function": {
+                                          "cases": {
+                                            "typeName": "hydra.core.model.Term",
+                                            "default": {"literal": {"boolean": true}},
+                                            "cases": [
+                                              {
+                                                "name": "optional",
+                                                "handler": {
+                                                  "lambda": {
+                                                    "parameter": "m",
+                                                    "domain": {"optional": {"variable": "hydra.core.model.Term"}},
+                                                    "body": {
+                                                      "application": {
+                                                        "function": {
+                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.optionals.isGiven"}, "type": {"variable": "hydra.core.model.Term"}}},
+                                                        "argument": {"variable": "m"}}}}}}]}},
+                                        "argument": {
+                                          "application": {"function": {"project": {"typeName": "hydra.core.model.Field", "fieldName": "term"}}, "argument": {"variable": "f"}}}}}}}}},
+                            "argument": {"variable": "flds"}}}}},
+                    "argument": {"variable": "flds"}}}}},
+            "annotation": {
+              "map": [
+                {
+                  "key": {"variable": "description"},
+                  "value": {
+                    "literal": {
+                      "string": "The fields of a record term to print, leaving out bare none fields if omitNoneFieldsWhenSchemaFree is on (#877)"}}}]}}}}},
+    {
+      "term": {
         "name": "hydra.core.print.model.set",
         "signature": {
           "typeParameters": [{"name": "t0", "constraints": [{"simple": "ordering"}]}],
@@ -9440,8 +9513,11 @@
                                                                 "name": "flds",
                                                                 "term": {
                                                                   "application": {
-                                                                    "function": {"project": {"typeName": "hydra.core.model.Record", "fieldName": "fields"}},
-                                                                    "argument": {"variable": "rec"}}},
+                                                                    "function": {"variable": "hydra.core.print.model.recordFieldsToPrint"},
+                                                                    "argument": {
+                                                                      "application": {
+                                                                        "function": {"project": {"typeName": "hydra.core.model.Record", "fieldName": "fields"}},
+                                                                        "argument": {"variable": "rec"}}}}},
                                                                 "typeScheme": {"variables": [], "body": {"list": {"variable": "hydra.core.model.Field"}}, "constraints": []}}],
                                                             "body": {
                                                               "application": {

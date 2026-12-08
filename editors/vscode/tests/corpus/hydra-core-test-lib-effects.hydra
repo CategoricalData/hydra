@@ -16,11 +16,9 @@ import hydra.core.testing
 term allTests =
   TestGroup{
     name = "hydra.core.lib.effects primitives",
-    description = none,
     subgroups = [
       TestGroup{
         name = "appliesEffectfulFunctionToEffectfulArgument",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -31,12 +29,10 @@ term allTests =
                       (effects.pure (λs. concat2 ">" s))
                       (effects.pure "y"),
                 expected = λ_. ">y"}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.effects.apply.appliesEffectfulFunctionToEffectfulArgument"}]}]},
       TestGroup{
         name = "threadsResultIntoNextEffect",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -47,12 +43,10 @@ term allTests =
                       (effects.pure "abc")
                       (λs. effects.pure (concat2 s "!")),
                 expected = λ_. "abc!"}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.effects.bind.threadsResultIntoNextEffect"}]}]},
       TestGroup{
         name = "performsEffectsInOrderExactlyOnce",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -82,12 +76,10 @@ term allTests =
                                   (readFile
                                     FilePath{"/tmp/hydra-testing/bind-order.txt"})))),
                 expected = λ_. "AB"}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.effects.bind.performsEffectsInOrderExactlyOnce"}]}]},
       TestGroup{
         name = "sequencesTwoKleisliArrows",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -99,12 +91,10 @@ term allTests =
                       (λb. effects.pure (concat2 b "2"))
                       "n",
                 expected = λ_. "n12"}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.effects.compose.sequencesTwoKleisliArrows"}]}]},
       TestGroup{
         name = "sequencesEffectReturningStepOverList",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -116,12 +106,10 @@ term allTests =
                       ""
                       ["a", "b", "c"],
                 expected = λ_. "abc"}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.effects.foldList.sequencesEffectReturningStepOverList"}]}]},
       TestGroup{
         name = "performsElementEffectsLeftToRightExactlyOnce",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -152,12 +140,10 @@ term allTests =
                               (readFile
                                 FilePath{"/tmp/hydra-testing/fold-order.txt"}))),
                 expected = λ_. "ABC"}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.effects.foldList.performsElementEffectsLeftToRightExactlyOnce"}]}]},
       TestGroup{
         name = "appliesPureFunctionToEffectResult",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -168,12 +154,10 @@ term allTests =
                       (λs. concat2 s "-mapped")
                       (effects.pure "x"),
                 expected = λ_. "x-mapped"}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.effects.map.appliesPureFunctionToEffectResult"}]}]},
       TestGroup{
         name = "appliesEffectReturningFunctionAndCollectsResults",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -186,12 +170,10 @@ term allTests =
                         (λx. effects.pure (concat2 x "."))
                         ["a", "b"]),
                 expected = λ_. "a.b."}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.effects.mapList.appliesEffectReturningFunctionAndCollectsResults"}]}]},
       TestGroup{
         name = "performsElementEffectsLeftToRightExactlyOnce",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -219,12 +201,10 @@ term allTests =
                               (readFile
                                 FilePath{"/tmp/hydra-testing/maplist-order.txt"}))),
                 expected = λ_. "ABC"}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.effects.mapList.performsElementEffectsLeftToRightExactlyOnce"}]}]},
       TestGroup{
         name = "appliesFunctionWhenPresentPassesThroughNoneWhenAbsent",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -237,7 +217,6 @@ term allTests =
                         (λx. effects.pure (concat2 x "!"))
                         (given "present")),
                 expected = λ_. "present!"}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.effects.mapOptional.appliesFunctionWhenPresentPassesThroughNoneWhenAbsent"}]},
           TestCaseWithMetadata{
@@ -250,12 +229,10 @@ term allTests =
                         (λx. effects.pure x)
                         none),
                 expected = λ_. "<none>"}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.effects.mapOptional.appliesFunctionWhenPresentPassesThroughNoneWhenAbsent"}]}]},
       TestGroup{
         name = "performsExactlyZeroOrOneEffect",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -283,7 +260,6 @@ term allTests =
                               (readFile
                                 FilePath{"/tmp/hydra-testing/mapopt-none.txt"}))),
                 expected = λ_. "seed"}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.effects.mapOptional.performsExactlyZeroOrOneEffect"}]},
           TestCaseWithMetadata{
@@ -311,12 +287,10 @@ term allTests =
                               (readFile
                                 FilePath{"/tmp/hydra-testing/mapopt-given.txt"}))),
                 expected = λ_. "seedX"}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.effects.mapOptional.performsExactlyZeroOrOneEffect"}]}]},
       TestGroup{
         name = "liftsValueWithoutHostInteraction",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -325,7 +299,6 @@ term allTests =
               effectful = EffectfulTestCase{
                 actual = λ_. effects.pure "hello",
                 expected = λ_. "hello"}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.effects.pure.liftsValueWithoutHostInteraction"}]}]}],
     cases = []}

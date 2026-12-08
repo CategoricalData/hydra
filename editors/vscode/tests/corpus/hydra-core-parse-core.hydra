@@ -452,11 +452,7 @@ term caseSugarField =
                       let handler := match
                           mbinder
                           body
-                          (λb. Term{
-                              lambda = Lambda{
-                                parameter = b,
-                                domain = none,
-                                body = body}}) in
+                          (λb. Term{lambda = Lambda{parameter = b, body = body}}) in
                       Field{name = vname, term = handler})
                     (parsers.lazy (λ_. `term`)))))]
 
@@ -719,7 +715,6 @@ term doTerm =
                                     argument = Term{
                                       lambda = Lambda{
                                         parameter = first clause,
-                                        domain = none,
                                         body = k}}}}) in
                         withDefault Term{`unit`} (lists.foldr step none clauses)))))))
 
@@ -945,30 +940,26 @@ term lambdaTerm =
                         in Term{
                           lambda = Lambda{
                             parameter = pv,
-                            domain = none,
                             body = (λxn, yn, scrut, body.
                                 let pvar := Name{"_hydra_destructure_pair"} in
                                 let pref := Term{variable = pvar} in
                                 let bScrut := Binding{
                                   name = pvar,
-                                  term = scrut,
-                                  typeScheme = none} in
+                                  term = scrut} in
                                 let bX := Binding{
                                   name = xn,
                                   term = Term{
                                     application = Application{
                                       function = Term{
                                         variable = Name{"hydra.core.lib.pairs.first"}},
-                                      argument = pref}},
-                                  typeScheme = none} in
+                                      argument = pref}}} in
                                 let bY := Binding{
                                   name = yn,
                                   term = Term{
                                     application = Application{
                                       function = Term{
                                         variable = Name{"hydra.core.lib.pairs.second"}},
-                                      argument = pref}},
-                                  typeScheme = none} in
+                                      argument = pref}}} in
                                 Term{
                                   let = Let{
                                     bindings = [bScrut, bX, bY],
@@ -989,14 +980,12 @@ term lambdaTerm =
                         in Term{
                           lambda = Lambda{
                             parameter = pv,
-                            domain = none,
                             body = (λtname, fields, scrut, body.
                                 let rvar := Name{"_hydra_destructure_record"} in
                                 let rref := Term{variable = rvar} in
                                 let bScrut := Binding{
                                   name = rvar,
-                                  term = scrut,
-                                  typeScheme = none} in
+                                  term = scrut} in
                                 let fieldBindings := lists.map
                                     (λfn. Binding{
                                         name = fn,
@@ -1006,8 +995,7 @@ term lambdaTerm =
                                               project = Projection{
                                                 typeName = tname,
                                                 fieldName = fn}},
-                                            argument = rref}},
-                                        typeScheme = none})
+                                            argument = rref}}})
                                     fields in
                                 Term{
                                   let = Let{
@@ -1068,23 +1056,21 @@ term letTerm =
                           (λbody. (λxn, yn, scrut, body.
                               let pvar := Name{"_hydra_destructure_pair"} in
                               let pref := Term{variable = pvar} in
-                              let bScrut := Binding{name = pvar, term = scrut, typeScheme = none} in
+                              let bScrut := Binding{name = pvar, term = scrut} in
                               let bX := Binding{
                                 name = xn,
                                 term = Term{
                                   application = Application{
                                     function = Term{
                                       variable = Name{"hydra.core.lib.pairs.first"}},
-                                    argument = pref}},
-                                typeScheme = none} in
+                                    argument = pref}}} in
                               let bY := Binding{
                                 name = yn,
                                 term = Term{
                                   application = Application{
                                     function = Term{
                                       variable = Name{"hydra.core.lib.pairs.second"}},
-                                    argument = pref}},
-                                typeScheme = none} in
+                                    argument = pref}}} in
                               Term{let = Let{bindings = [bScrut, bX, bY], body = body}})
                               (first pat)
                               (second pat)
@@ -1102,10 +1088,7 @@ term letTerm =
                           (λbody. (λtname, fields, scrut, body.
                               let rvar := Name{"_hydra_destructure_record"} in
                               let rref := Term{variable = rvar} in
-                              let bScrut := Binding{
-                                name = rvar,
-                                term = scrut,
-                                typeScheme = none} in
+                              let bScrut := Binding{name = rvar, term = scrut} in
                               let fieldBindings := lists.map
                                   (λfn. Binding{
                                       name = fn,
@@ -1115,8 +1098,7 @@ term letTerm =
                                             project = Projection{
                                               typeName = tname,
                                               fieldName = fn}},
-                                          argument = rref}},
-                                      typeScheme = none})
+                                          argument = rref}}})
                                   fields in
                               Term{
                                 let = Let{
@@ -1383,12 +1365,7 @@ term parameterPosition =
                     rest)
                 (parsers.many (boundedPostfixType (parsers.alt (followedBy (parsers.char 64:int32)) (followedBy typeAtom)))))))
         (λt. parsers.map
-            (λda. Parameter{
-                name = none,
-                description = first da,
-                type = t,
-                isLazy = isGiven mlazy,
-                annotations = second da})
+            (λda. Parameter{description = first da, type = t, isLazy = isGiven mlazy, annotations = second da})
             trailingAnnotations))
 
 ## Parse a complete term from a string, requiring the parse to consume all input

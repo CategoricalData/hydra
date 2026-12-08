@@ -2083,24 +2083,16 @@
 #                                             ^ source.hydra
 #                                              ^ source.hydra variable.other.hydra
 #                                               ^^ source.hydra
->                          term = newVal,
+>                          term = newVal} in
 #^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                          ^^^^ source.hydra variable.other.member.hydra
 #                              ^ source.hydra
 #                               ^ source.hydra keyword.operator.equals.hydra
 #                                ^ source.hydra
 #                                 ^^^^^^ source.hydra variable.other.hydra
-#                                       ^^ source.hydra
->                          typeScheme = none} in
-#^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                          ^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                    ^ source.hydra
-#                                     ^ source.hydra keyword.operator.equals.hydra
-#                                      ^ source.hydra
-#                                       ^^^^ source.hydra keyword.control.hydra
-#                                           ^ source.hydra punctuation.definition.fields.end.hydra
-#                                            ^ source.hydra
-#                                             ^^ source.hydra keyword.control.hydra
+#                                       ^ source.hydra punctuation.definition.fields.end.hydra
+#                                        ^ source.hydra
+#                                         ^^ source.hydra keyword.control.hydra
 >                        step (lists.cons b1 acc) tl in
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                        ^^^^ source.hydra variable.other.hydra

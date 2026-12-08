@@ -13,15 +13,12 @@ import hydra.core.testing
 term allTests =
   TestGroup{
     name = "hydra.core.lib.text primitives",
-    description = none,
     subgroups = [
       TestGroup{
         name = "decodeUtf8",
-        description = none,
         subgroups = [
           TestGroup{
             name = "decodesValidUtf8",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -47,7 +44,6 @@ term allTests =
                             either = right Term{
                                 literal = Literal{
                                   string = ""}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.text.decodeUtf8.decodesValidUtf8"}]},
               TestCaseWithMetadata{
@@ -73,7 +69,6 @@ term allTests =
                             either = right Term{
                                 literal = Literal{
                                   string = "hello"}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.text.decodeUtf8.decodesValidUtf8"}]},
               TestCaseWithMetadata{
@@ -99,12 +94,10 @@ term allTests =
                             either = right Term{
                                 literal = Literal{
                                   string = "événement"}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.text.decodeUtf8.decodesValidUtf8"}]}]},
           TestGroup{
             name = "leftOnInvalidUtf8",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -133,13 +126,11 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.text.decodeUtf8.leftOnInvalidUtf8"}]}]}],
         cases = []},
       TestGroup{
         name = "encodesExactUtf8Bytes",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -164,7 +155,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           binary = "":binary}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.text.encodeUtf8.encodesExactUtf8Bytes"}]},
           TestCaseWithMetadata{
@@ -189,7 +179,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           binary = "aGVsbG8=":binary}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.text.encodeUtf8.encodesExactUtf8Bytes"}]},
           TestCaseWithMetadata{
@@ -214,7 +203,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           binary = "w6l2w6luZW1lbnQ=":binary}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.text.encodeUtf8.encodesExactUtf8Bytes"}]}]}],
     cases = []}

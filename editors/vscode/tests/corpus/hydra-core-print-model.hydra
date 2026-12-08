@@ -725,6 +725,9 @@ term mapTermExpr = λbudget, aliases, headed, m. ifElse
         (curlyBracesList none halfBlockStyle entryExprs) in
     ifElse headed (prefix "map" braces) braces)
 
+## Whether schema-free term printing leaves out record fields whose value is a bare none (#877)
+term omitNoneFieldsWhenSchemaFree = false
+
 ## Print an optional value using a given function to print the element
 term optional = λf, mx. optionals.match mx "none" (λx. strings.concat2 "given(" (strings.concat2 (f x) ")"))
 
@@ -966,6 +969,14 @@ term projection = λaliases, proj.
       (Name/ (Projection/fieldName proj))
       (printNameAliased aliases (Projection/fieldName proj)) in
   eliminationPath tname (given (fname, bareField))
+
+## The fields of a record term to print, leaving out bare none fields if omitNoneFieldsWhenSchemaFree is on (#877)
+term recordFieldsToPrint = λflds. ifElse
+    omitNoneFieldsWhenSchemaFree
+    (lists.filter
+      (λf. case Term (Field/term f) {optional m = optionals.isGiven m, _ = true})
+      flds)
+    flds
 
 ## Print a set using a given function to print each element, in canonical (ascending) order
 term set = λf, xs.
@@ -1250,7 +1261,7 @@ term termExprAtPrecBudget = λbudget, aliases, ctx, t.
     record rec = let tname := printNameAliased
           aliases
           (Record/typeName rec) in
-      let flds := Record/fields rec in
+      let flds := recordFieldsToPrint (Record/fields rec) in
       ifx
         Op{
           symbol = sym "",

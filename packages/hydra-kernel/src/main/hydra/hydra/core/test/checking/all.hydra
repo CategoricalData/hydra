@@ -14,7 +14,6 @@ import hydra.core.testing
 term allTests =
   TestGroup{
     name = "checking",
-    description = none,
     subgroups = [
       advanced.allTests,
       algebraicTypes.allTests,

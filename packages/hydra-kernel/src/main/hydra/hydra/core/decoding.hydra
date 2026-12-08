@@ -2619,12 +2619,10 @@ term decodeModule = λcx, graph, mod. eithers.bind
                       ["Term decoders for ", ModuleName/ (Module/name mod)]),
                   comments = [],
                   seeAlso = [],
-                  lifecycle = none,
                   provisions = []},
               dependencies = lists.map
                   (λns. ModuleDependency{
-                      module = ns,
-                      package = none})
+                      module = ns})
                   (lists.concat2
                     [
                       ModuleName{"hydra.core.extract.model"},
@@ -2637,7 +2635,6 @@ term decodeModule = λcx, graph, mod. eithers.bind
                   (λb. Definition{
                       term = TermDefinition{
                         name = Binding/name b,
-                        metadata = none,
                         signature = optionals.map
                             typeSchemeToTermSignature
                             (Binding/typeScheme b),

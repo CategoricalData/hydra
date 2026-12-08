@@ -15,7 +15,6 @@ import hydra.core.testing
 term allTests =
   TestGroup{
     name = "Fundamentals",
-    description = none,
     subgroups = [
       testGroupForLambdas,
       testGroupForLet,
@@ -28,11 +27,9 @@ term allTests =
 term testGroupForLambdas =
   TestGroup{
     name = "Lambdas",
-    description = none,
     subgroups = [
       TestGroup{
         name = "Simple lambdas",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -48,7 +45,6 @@ term testGroupForLambdas =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               variable = Name{"x"}}}}),
                 expected = λ_. typeScheme
@@ -61,7 +57,6 @@ term testGroupForLambdas =
                             codomain = Type{
                               variable = Name{"t0"}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -77,7 +72,6 @@ term testGroupForLambdas =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               literal = Literal{
                                 integer = IntegerValue{
@@ -94,12 +88,10 @@ term testGroupForLambdas =
                                 integer = IntegerType{
                                   `int16`}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Nested lambdas",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -115,11 +107,9 @@ term testGroupForLambdas =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               lambda = Lambda{
                                 parameter = Name{"y"},
-                                domain = none,
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -145,7 +135,6 @@ term testGroupForLambdas =
                                   variable = Name{"t0"}}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -161,13 +150,11 @@ term testGroupForLambdas =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               list = [
                                 Term{
                                   lambda = Lambda{
                                     parameter = Name{"y"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -193,12 +180,10 @@ term testGroupForLambdas =
                                     variable = Name{"t0"}}}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Nested lambdas with shadowing",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -214,11 +199,9 @@ term testGroupForLambdas =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -249,7 +232,6 @@ term testGroupForLambdas =
                                     integer = IntegerType{
                                       `int32`}}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}
@@ -257,11 +239,9 @@ term testGroupForLambdas =
 term testGroupForLet =
   TestGroup{
     name = "Let terms",
-    description = none,
     subgroups = [
       TestGroup{
         name = "Simple",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -276,19 +256,13 @@ term testGroupForLet =
                         testGraph
                         Term{
                           let = Let{
-                            bindings = [
-                              Binding{
-                                name = Name{"x"},
-                                term = Term{literal = Literal{float = FloatValue{float32 = 42.0:float32}}},
-                                typeScheme = none}],
+                            bindings = [Binding{name = Name{"x"}, term = Term{literal = Literal{float = FloatValue{float32 = 42.0:float32}}}}],
                             body = Term{
                               lambda = Lambda{
                                 parameter = Name{"y"},
-                                domain = none,
                                 body = Term{
                                   lambda = Lambda{
                                     parameter = Name{"z"},
-                                    domain = none,
                                     body = Term{
                                       variable = Name{"x"}}}}}}}}),
                 expected = λ_. typeScheme
@@ -307,12 +281,10 @@ term testGroupForLet =
                                     float = FloatType{
                                       `float32`}}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Empty let",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -340,7 +312,6 @@ term testGroupForLet =
                             integer = IntegerType{
                               `int32`}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -359,7 +330,6 @@ term testGroupForLet =
                             body = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{
                                   variable = Name{"x"}}}}}}),
                 expected = λ_. typeScheme
@@ -372,12 +342,10 @@ term testGroupForLet =
                             codomain = Type{
                               variable = Name{"t0"}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Trivial let",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -392,11 +360,7 @@ term testGroupForLet =
                         testGraph
                         Term{
                           let = Let{
-                            bindings = [
-                              Binding{
-                                name = Name{"foo"},
-                                term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
-                                typeScheme = none}],
+                            bindings = [Binding{name = Name{"foo"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}],
                             body = Term{
                               variable = Name{"foo"}}}}),
                 expected = λ_. typeScheme
@@ -407,7 +371,6 @@ term testGroupForLet =
                             integer = IntegerType{
                               `int32`}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -422,11 +385,7 @@ term testGroupForLet =
                         testGraph
                         Term{
                           let = Let{
-                            bindings = [
-                              Binding{
-                                name = Name{"foo"},
-                                term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
-                                typeScheme = none}],
+                            bindings = [Binding{name = Name{"foo"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}],
                             body = Term{
                               variable = Name{"foo"}}}}),
                 expected = λ_. typeScheme
@@ -437,12 +396,10 @@ term testGroupForLet =
                             integer = IntegerType{
                               `int32`}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Multiple references to a let-bound term",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -458,14 +415,8 @@ term testGroupForLet =
                         Term{
                           let = Let{
                             bindings = [
-                              Binding{
-                                name = Name{"foo"},
-                                term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
-                                typeScheme = none},
-                              Binding{
-                                name = Name{"bar"},
-                                term = Term{literal = Literal{integer = IntegerValue{int32 = 137:int32}}},
-                                typeScheme = none}],
+                              Binding{name = Name{"foo"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}},
+                              Binding{name = Name{"bar"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 137:int32}}}}],
                             body = Term{
                               list = [Term{variable = Name{"foo"}}, Term{variable = Name{"bar"}}, Term{variable = Name{"foo"}}]}}}),
                 expected = λ_. typeScheme
@@ -477,12 +428,10 @@ term testGroupForLet =
                               integer = IntegerType{
                                 `int32`}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Nested let",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -497,18 +446,10 @@ term testGroupForLet =
                         testGraph
                         Term{
                           let = Let{
-                            bindings = [
-                              Binding{
-                                name = Name{"foo"},
-                                term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
-                                typeScheme = none}],
+                            bindings = [Binding{name = Name{"foo"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}],
                             body = Term{
                               let = Let{
-                                bindings = [
-                                  Binding{
-                                    name = Name{"bar"},
-                                    term = Term{literal = Literal{integer = IntegerValue{int32 = 137:int32}}},
-                                    typeScheme = none}],
+                                bindings = [Binding{name = Name{"bar"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 137:int32}}}}],
                                 body = Term{
                                   list = [Term{variable = Name{"foo"}}, Term{variable = Name{"bar"}}]}}}}}),
                 expected = λ_. typeScheme
@@ -520,7 +461,6 @@ term testGroupForLet =
                               integer = IntegerType{
                                 `int32`}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -535,19 +475,14 @@ term testGroupForLet =
                         testGraph
                         Term{
                           let = Let{
-                            bindings = [
-                              Binding{
-                                name = Name{"foo"},
-                                term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
-                                typeScheme = none}],
+                            bindings = [Binding{name = Name{"foo"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}],
                             body = Term{
                               let = Let{
                                 bindings = [
                                   Binding{
                                     name = Name{"bar"},
                                     term = Term{
-                                      pair = (Term{variable = Name{"foo"}}, Term{literal = Literal{integer = IntegerValue{int32 = 137:int32}}})},
-                                    typeScheme = none}],
+                                      pair = (Term{variable = Name{"foo"}}, Term{literal = Literal{integer = IntegerValue{int32 = 137:int32}}})}}],
                                 body = Term{
                                   variable = Name{"bar"}}}}}}),
                 expected = λ_. typeScheme
@@ -564,7 +499,6 @@ term testGroupForLet =
                                 integer = IntegerType{
                                   `int32`}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -582,12 +516,7 @@ term testGroupForLet =
                             bindings = [
                               Binding{
                                 name = Name{"sng"},
-                                term = Term{
-                                  lambda = Lambda{
-                                    parameter = Name{"x"},
-                                    domain = none,
-                                    body = Term{list = [Term{variable = Name{"x"}}]}}},
-                                typeScheme = none}],
+                                term = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{list = [Term{variable = Name{"x"}}]}}}}],
                             body = Term{
                               let = Let{
                                 bindings = [
@@ -599,26 +528,22 @@ term testGroupForLet =
                                         argument = Term{
                                           literal = Literal{
                                             integer = IntegerValue{
-                                              int32 = 42:int32}}}}},
-                                    typeScheme = none},
+                                              int32 = 42:int32}}}}}},
                                   Binding{
                                     name = Name{"bar"},
                                     term = Term{
                                       application = Application{
                                         function = Term{variable = Name{"sng"}},
-                                        argument = Term{literal = Literal{string = "bar"}}}},
-                                    typeScheme = none},
+                                        argument = Term{literal = Literal{string = "bar"}}}}},
                                   Binding{
                                     name = Name{"quux"},
                                     term = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{variable = Name{"sng"}},
-                                            argument = Term{variable = Name{"x"}}}}}},
-                                    typeScheme = none}],
+                                            argument = Term{variable = Name{"x"}}}}}}}],
                                 body = Term{
                                   pair = (
                                       Term{variable = Name{"foo"}},
@@ -647,12 +572,10 @@ term testGroupForLet =
                                     list = Type{
                                       variable = Name{"t0"}}}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Nested let with shadowing",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -667,14 +590,10 @@ term testGroupForLet =
                         testGraph
                         Term{
                           let = Let{
-                            bindings = [Binding{name = Name{"foo"}, term = Term{literal = Literal{string = "foo"}}, typeScheme = none}],
+                            bindings = [Binding{name = Name{"foo"}, term = Term{literal = Literal{string = "foo"}}}],
                             body = Term{
                               let = Let{
-                                bindings = [
-                                  Binding{
-                                    name = Name{"foo"},
-                                    term = Term{literal = Literal{integer = IntegerValue{int32 = 137:int32}}},
-                                    typeScheme = none}],
+                                bindings = [Binding{name = Name{"foo"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 137:int32}}}}],
                                 body = Term{
                                   variable = Name{"foo"}}}}}}),
                 expected = λ_. typeScheme
@@ -685,7 +604,6 @@ term testGroupForLet =
                             integer = IntegerType{
                               `int32`}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -701,15 +619,11 @@ term testGroupForLet =
                         Term{
                           let = Let{
                             bindings = [
-                              Binding{name = Name{"foo"}, term = Term{literal = Literal{string = "foo"}}, typeScheme = none},
-                              Binding{name = Name{"bar"}, term = Term{variable = Name{"foo"}}, typeScheme = none}],
+                              Binding{name = Name{"foo"}, term = Term{literal = Literal{string = "foo"}}},
+                              Binding{name = Name{"bar"}, term = Term{variable = Name{"foo"}}}],
                             body = Term{
                               let = Let{
-                                bindings = [
-                                  Binding{
-                                    name = Name{"foo"},
-                                    term = Term{literal = Literal{integer = IntegerValue{int32 = 137:int32}}},
-                                    typeScheme = none}],
+                                bindings = [Binding{name = Name{"foo"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 137:int32}}}}],
                                 body = Term{
                                   pair = (Term{variable = Name{"bar"}}, Term{variable = Name{"foo"}})}}}}}),
                 expected = λ_. typeScheme
@@ -725,12 +639,10 @@ term testGroupForLet =
                                 integer = IntegerType{
                                   `int32`}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Let-polymorphism",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -745,19 +657,13 @@ term testGroupForLet =
                         testGraph
                         Term{
                           let = Let{
-                            bindings = [
-                              Binding{
-                                name = Name{"x"},
-                                term = Term{literal = Literal{float = FloatValue{float32 = 42.0:float32}}},
-                                typeScheme = none}],
+                            bindings = [Binding{name = Name{"x"}, term = Term{literal = Literal{float = FloatValue{float32 = 42.0:float32}}}}],
                             body = Term{
                               lambda = Lambda{
                                 parameter = Name{"y"},
-                                domain = none,
                                 body = Term{
                                   lambda = Lambda{
                                     parameter = Name{"z"},
-                                    domain = none,
                                     body = Term{
                                       variable = Name{"x"}}}}}}}}),
                 expected = λ_. typeScheme
@@ -776,7 +682,6 @@ term testGroupForLet =
                                     float = FloatType{
                                       `float32`}}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -797,7 +702,6 @@ term testGroupForLet =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"z"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -806,20 +710,16 @@ term testGroupForLet =
                                               variable = Name{"hydra.core.lib.math.mul"}},
                                             argument = Term{
                                               variable = Name{"z"}}}},
-                                        argument = Term{variable = Name{"z"}}}}}},
-                                typeScheme = none}],
+                                        argument = Term{variable = Name{"z"}}}}}}}],
                             body = Term{
                               lambda = Lambda{
                                 parameter = Name{"f"},
-                                domain = none,
                                 body = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"y"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -901,7 +801,6 @@ term testGroupForLet =
                                         `boolean`}}}}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -916,15 +815,10 @@ term testGroupForLet =
                         testGraph
                         Term{
                           let = Let{
-                            bindings = [
-                              Binding{
-                                name = Name{"id"},
-                                term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
-                                typeScheme = none}],
+                            bindings = [Binding{name = Name{"id"}, term = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{variable = Name{"x"}}}}}],
                             body = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -945,7 +839,6 @@ term testGroupForLet =
                             codomain = Type{
                               variable = Name{"t0"}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -960,11 +853,7 @@ term testGroupForLet =
                         testGraph
                         Term{
                           let = Let{
-                            bindings = [
-                              Binding{
-                                name = Name{"id"},
-                                term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
-                                typeScheme = none}],
+                            bindings = [Binding{name = Name{"id"}, term = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{variable = Name{"x"}}}}}],
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -984,7 +873,6 @@ term testGroupForLet =
                               integer = IntegerType{
                                 `int32`}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -999,15 +887,10 @@ term testGroupForLet =
                         testGraph
                         Term{
                           let = Let{
-                            bindings = [
-                              Binding{
-                                name = Name{"id"},
-                                term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
-                                typeScheme = none}],
+                            bindings = [Binding{name = Name{"id"}, term = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{variable = Name{"x"}}}}}],
                             body = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -1025,7 +908,6 @@ term testGroupForLet =
                               list = Type{
                                 variable = Name{"t0"}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1040,11 +922,7 @@ term testGroupForLet =
                         testGraph
                         Term{
                           let = Let{
-                            bindings = [
-                              Binding{
-                                name = Name{"id"},
-                                term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
-                                typeScheme = none}],
+                            bindings = [Binding{name = Name{"id"}, term = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{variable = Name{"x"}}}}}],
                             body = Term{
                               pair = (
                                   Term{
@@ -1068,7 +946,6 @@ term testGroupForLet =
                               literal = LiteralType{
                                 `string`}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1086,12 +963,7 @@ term testGroupForLet =
                             bindings = [
                               Binding{
                                 name = Name{"list"},
-                                term = Term{
-                                  lambda = Lambda{
-                                    parameter = Name{"x"},
-                                    domain = none,
-                                    body = Term{list = [Term{variable = Name{"x"}}]}}},
-                                typeScheme = none}],
+                                term = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{list = [Term{variable = Name{"x"}}]}}}}],
                             body = Term{
                               pair = (
                                   Term{
@@ -1117,7 +989,6 @@ term testGroupForLet =
                                 literal = LiteralType{
                                   `string`}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1133,10 +1004,7 @@ term testGroupForLet =
                         Term{
                           let = Let{
                             bindings = [
-                              Binding{
-                                name = Name{"id"},
-                                term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
-                                typeScheme = none},
+                              Binding{name = Name{"id"}, term = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{variable = Name{"x"}}}}},
                               Binding{
                                 name = Name{"fortytwo"},
                                 term = Term{
@@ -1145,15 +1013,13 @@ term testGroupForLet =
                                     argument = Term{
                                       literal = Literal{
                                         integer = IntegerValue{
-                                          int32 = 42:int32}}}}},
-                                typeScheme = none},
+                                          int32 = 42:int32}}}}}},
                               Binding{
                                 name = Name{"foo"},
                                 term = Term{
                                   application = Application{
                                     function = Term{variable = Name{"id"}},
-                                    argument = Term{literal = Literal{string = "foo"}}}},
-                                typeScheme = none}],
+                                    argument = Term{literal = Literal{string = "foo"}}}}}],
                             body = Term{
                               pair = (Term{variable = Name{"fortytwo"}}, Term{variable = Name{"foo"}})}}}),
                 expected = λ_. typeScheme
@@ -1169,7 +1035,6 @@ term testGroupForLet =
                               literal = LiteralType{
                                 `string`}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1193,19 +1058,14 @@ term testGroupForLet =
                                     argument = Term{
                                       literal = Literal{
                                         integer = IntegerValue{
-                                          int32 = 42:int32}}}}},
-                                typeScheme = none},
-                              Binding{
-                                name = Name{"id"},
-                                term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
-                                typeScheme = none},
+                                          int32 = 42:int32}}}}}},
+                              Binding{name = Name{"id"}, term = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{variable = Name{"x"}}}}},
                               Binding{
                                 name = Name{"foo"},
                                 term = Term{
                                   application = Application{
                                     function = Term{variable = Name{"id"}},
-                                    argument = Term{literal = Literal{string = "foo"}}}},
-                                typeScheme = none}],
+                                    argument = Term{literal = Literal{string = "foo"}}}}}],
                             body = Term{
                               pair = (Term{variable = Name{"fortytwo"}}, Term{variable = Name{"foo"}})}}}),
                 expected = λ_. typeScheme
@@ -1221,12 +1081,10 @@ term testGroupForLet =
                               literal = LiteralType{
                                 `string`}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Recursive and mutually recursive let (@wisnesky's test cases)",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1247,11 +1105,9 @@ term testGroupForLet =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"y"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -1263,8 +1119,7 @@ term testGroupForLet =
                                                     integer = IntegerValue{
                                                       int32 = 0:int32}}}}},
                                             argument = Term{
-                                              variable = Name{"x"}}}}}}}},
-                                typeScheme = none}],
+                                              variable = Name{"x"}}}}}}}}}],
                             body = Term{
                               variable = Name{"f"}}}}),
                 expected = λ_. typeScheme
@@ -1285,7 +1140,6 @@ term testGroupForLet =
                                 codomain = Type{
                                   variable = Name{"t0"}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1301,8 +1155,8 @@ term testGroupForLet =
                         Term{
                           let = Let{
                             bindings = [
-                              Binding{name = Name{"x"}, term = Term{variable = Name{"y"}}, typeScheme = none},
-                              Binding{name = Name{"y"}, term = Term{variable = Name{"x"}}, typeScheme = none}],
+                              Binding{name = Name{"x"}, term = Term{variable = Name{"y"}}},
+                              Binding{name = Name{"y"}, term = Term{variable = Name{"x"}}}],
                             body = Term{
                               pair = (Term{variable = Name{"x"}}, Term{variable = Name{"y"}})}}}),
                 expected = λ_. typeScheme
@@ -1315,7 +1169,6 @@ term testGroupForLet =
                             second = Type{
                               variable = Name{"t1"}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1336,11 +1189,9 @@ term testGroupForLet =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"y"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -1358,8 +1209,7 @@ term testGroupForLet =
                                                         argument = Term{
                                                           variable = Name{"x"}}}}}},
                                                 argument = Term{
-                                                  variable = Name{"y"}}}}}}}}}},
-                                typeScheme = none}],
+                                                  variable = Name{"y"}}}}}}}}}}}],
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -1393,7 +1243,6 @@ term testGroupForLet =
                           variable = Name{"t0"}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1409,21 +1258,16 @@ term testGroupForLet =
                         Term{
                           let = Let{
                             bindings = [
-                              Binding{
-                                name = Name{"id"},
-                                term = Term{lambda = Lambda{parameter = Name{"z"}, domain = none, body = Term{variable = Name{"z"}}}},
-                                typeScheme = none},
+                              Binding{name = Name{"id"}, term = Term{lambda = Lambda{parameter = Name{"z"}, body = Term{variable = Name{"z"}}}}},
                               Binding{
                                 name = Name{"f"},
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"p0"},
-                                    domain = none,
                                     body = Term{
                                       pair = (
                                           Term{application = Application{function = Term{variable = Name{"id"}}, argument = Term{variable = Name{"p0"}}}},
-                                          Term{application = Application{function = Term{variable = Name{"id"}}, argument = Term{variable = Name{"p0"}}}})}}},
-                                typeScheme = none}],
+                                          Term{application = Application{function = Term{variable = Name{"id"}}, argument = Term{variable = Name{"p0"}}}})}}}}],
                             body = Term{
                               literal = Literal{
                                 integer = IntegerValue{
@@ -1436,7 +1280,6 @@ term testGroupForLet =
                             integer = IntegerType{
                               `int32`}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1452,11 +1295,8 @@ term testGroupForLet =
                         Term{
                           let = Let{
                             bindings = [
-                              Binding{
-                                name = Name{"x"},
-                                term = Term{lambda = Lambda{parameter = Name{"y"}, domain = none, body = Term{variable = Name{"y"}}}},
-                                typeScheme = none},
-                              Binding{name = Name{"z"}, term = Term{variable = Name{"x"}}, typeScheme = none}],
+                              Binding{name = Name{"x"}, term = Term{lambda = Lambda{parameter = Name{"y"}, body = Term{variable = Name{"y"}}}}},
+                              Binding{name = Name{"z"}, term = Term{variable = Name{"x"}}}],
                             body = Term{
                               pair = (Term{variable = Name{"x"}}, Term{variable = Name{"z"}})}}}),
                 expected = λ_. typeScheme
@@ -1477,7 +1317,6 @@ term testGroupForLet =
                                 codomain = Type{
                                   variable = Name{"t1"}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1493,12 +1332,9 @@ term testGroupForLet =
                         Term{
                           let = Let{
                             bindings = [
-                              Binding{
-                                name = Name{"x"},
-                                term = Term{lambda = Lambda{parameter = Name{"y"}, domain = none, body = Term{variable = Name{"y"}}}},
-                                typeScheme = none},
-                              Binding{name = Name{"z"}, term = Term{variable = Name{"x"}}, typeScheme = none},
-                              Binding{name = Name{"w"}, term = Term{variable = Name{"z"}}, typeScheme = none}],
+                              Binding{name = Name{"x"}, term = Term{lambda = Lambda{parameter = Name{"y"}, body = Term{variable = Name{"y"}}}}},
+                              Binding{name = Name{"z"}, term = Term{variable = Name{"x"}}},
+                              Binding{name = Name{"w"}, term = Term{variable = Name{"z"}}}],
                             body = Term{
                               pair = (Term{variable = Name{"x"}}, Term{pair = (Term{variable = Name{"w"}}, Term{variable = Name{"z"}})})}}}),
                 expected = λ_. typeScheme
@@ -1527,12 +1363,10 @@ term testGroupForLet =
                                     codomain = Type{
                                       variable = Name{"t2"}}}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Recursive and mutually recursive let with polymorphism",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1548,24 +1382,19 @@ term testGroupForLet =
                         Term{
                           let = Let{
                             bindings = [
-                              Binding{
-                                name = Name{"id"},
-                                term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
-                                typeScheme = none},
+                              Binding{name = Name{"id"}, term = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{variable = Name{"x"}}}}},
                               Binding{
                                 name = Name{"f"},
                                 term = Term{
                                   application = Application{
                                     function = Term{variable = Name{"hydra.core.lib.strings.length"}},
-                                    argument = Term{variable = Name{"g"}}}},
-                                typeScheme = none},
+                                    argument = Term{variable = Name{"g"}}}}},
                               Binding{
                                 name = Name{"g"},
                                 term = Term{
                                   application = Application{
                                     function = Term{variable = Name{"hydra.core.lib.strings.fromList"}},
-                                    argument = Term{list = [Term{variable = Name{"f"}}]}}},
-                                typeScheme = none}],
+                                    argument = Term{list = [Term{variable = Name{"f"}}]}}}}],
                             body = Term{
                               pair = (Term{variable = Name{"f"}}, Term{variable = Name{"g"}})}}}),
                 expected = λ_. typeScheme
@@ -1581,7 +1410,6 @@ term testGroupForLet =
                               literal = LiteralType{
                                 `string`}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1597,10 +1425,7 @@ term testGroupForLet =
                         Term{
                           let = Let{
                             bindings = [
-                              Binding{
-                                name = Name{"id"},
-                                term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
-                                typeScheme = none},
+                              Binding{name = Name{"id"}, term = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{variable = Name{"x"}}}}},
                               Binding{
                                 name = Name{"f"},
                                 term = Term{
@@ -1611,8 +1436,7 @@ term testGroupForLet =
                                         function = Term{
                                           variable = Name{"hydra.core.lib.strings.length"}},
                                         argument = Term{
-                                          variable = Name{"g"}}}}}},
-                                typeScheme = none},
+                                          variable = Name{"g"}}}}}}},
                               Binding{
                                 name = Name{"g"},
                                 term = Term{
@@ -1623,8 +1447,7 @@ term testGroupForLet =
                                         function = Term{
                                           variable = Name{"hydra.core.lib.strings.fromList"}},
                                         argument = Term{
-                                          list = [Term{variable = Name{"f"}}]}}}}},
-                                typeScheme = none}],
+                                          list = [Term{variable = Name{"f"}}]}}}}}}],
                             body = Term{
                               pair = (Term{variable = Name{"f"}}, Term{variable = Name{"g"}})}}}),
                 expected = λ_. typeScheme
@@ -1640,7 +1463,6 @@ term testGroupForLet =
                               literal = LiteralType{
                                 `string`}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1666,12 +1488,8 @@ term testGroupForLet =
                                         function = Term{
                                           variable = Name{"hydra.core.lib.strings.length"}},
                                         argument = Term{
-                                          variable = Name{"g"}}}}}},
-                                typeScheme = none},
-                              Binding{
-                                name = Name{"id"},
-                                term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
-                                typeScheme = none},
+                                          variable = Name{"g"}}}}}}},
+                              Binding{name = Name{"id"}, term = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{variable = Name{"x"}}}}},
                               Binding{
                                 name = Name{"g"},
                                 term = Term{
@@ -1682,8 +1500,7 @@ term testGroupForLet =
                                         function = Term{
                                           variable = Name{"hydra.core.lib.strings.fromList"}},
                                         argument = Term{
-                                          list = [Term{variable = Name{"f"}}]}}}}},
-                                typeScheme = none}],
+                                          list = [Term{variable = Name{"f"}}]}}}}}}],
                             body = Term{
                               pair = (Term{variable = Name{"f"}}, Term{variable = Name{"g"}})}}}),
                 expected = λ_. typeScheme
@@ -1699,12 +1516,10 @@ term testGroupForLet =
                               literal = LiteralType{
                                 `string`}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Recursion involving polymorphic functions",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1725,11 +1540,9 @@ term testGroupForLet =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"b"},
-                                    domain = none,
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -1751,18 +1564,15 @@ term testGroupForLet =
                                                     argument = Term{
                                                       variable = Name{"b"}}}},
                                                 argument = Term{
-                                                  variable = Name{"x"}}}}}}}}}},
-                                typeScheme = none},
+                                                  variable = Name{"x"}}}}}}}}}}},
                               Binding{
                                 name = Name{"g"},
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"b"},
-                                    domain = none,
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -1784,8 +1594,7 @@ term testGroupForLet =
                                                     argument = Term{
                                                       variable = Name{"x"}}}}}},
                                             argument = Term{
-                                              list = [Term{list = [Term{variable = Name{"x"}}]}]}}}}}}},
-                                typeScheme = none}],
+                                              list = [Term{list = [Term{variable = Name{"x"}}]}]}}}}}}}}],
                             body = Term{
                               variable = Name{"f"}}}}),
                 expected = λ_. typeScheme
@@ -1805,7 +1614,6 @@ term testGroupForLet =
                                     list = Type{
                                       variable = Name{"t0"}}}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1832,22 +1640,18 @@ term testGroupForLet =
                                         argument = Term{
                                           lambda = Lambda{
                                             parameter = Name{"x"},
-                                            domain = none,
                                             body = Term{
                                               literal = Literal{
                                                 boolean = false}}}}}},
-                                    argument = Term{literal = Literal{boolean = false}}}},
-                                typeScheme = none},
+                                    argument = Term{literal = Literal{boolean = false}}}}},
                               Binding{
                                 name = Name{"rec"},
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"f"},
-                                    domain = none,
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"b0"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -1861,8 +1665,7 @@ term testGroupForLet =
                                                     argument = Term{
                                                       variable = Name{"f"}}}},
                                                 argument = Term{
-                                                  variable = Name{"b0"}}}}}}}}}},
-                                typeScheme = none}],
+                                                  variable = Name{"b0"}}}}}}}}}}}],
                             body = Term{
                               pair = (Term{variable = Name{"inst"}}, Term{variable = Name{"rec"}})}}}),
                 expected = λ_. typeScheme
@@ -1888,7 +1691,6 @@ term testGroupForLet =
                                     codomain = Type{
                                       variable = Name{"t0"}}}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1912,17 +1714,14 @@ term testGroupForLet =
                                     argument = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
-                                        domain = none,
                                         body = Term{
                                           literal = Literal{
-                                            boolean = false}}}}}},
-                                typeScheme = none},
+                                            boolean = false}}}}}}},
                               Binding{
                                 name = Name{"rec"},
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"f"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{variable = Name{"f"}},
@@ -1931,8 +1730,7 @@ term testGroupForLet =
                                             function = Term{
                                               variable = Name{"rec"}},
                                             argument = Term{
-                                              variable = Name{"f"}}}}}}}},
-                                typeScheme = none}],
+                                              variable = Name{"f"}}}}}}}}}],
                             body = Term{
                               pair = (Term{variable = Name{"inst"}}, Term{variable = Name{"rec"}})}}}),
                 expected = λ_. typeScheme
@@ -1954,7 +1752,6 @@ term testGroupForLet =
                                 codomain = Type{
                                   variable = Name{"t0"}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1978,11 +1775,9 @@ term testGroupForLet =
                                     argument = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
-                                        domain = none,
                                         body = Term{
                                           literal = Literal{
-                                            boolean = false}}}}}},
-                                typeScheme = none},
+                                            boolean = false}}}}}}},
                               Binding{
                                 name = Name{"inst2"},
                                 term = Term{
@@ -1991,18 +1786,15 @@ term testGroupForLet =
                                     argument = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
-                                        domain = none,
                                         body = Term{
                                           literal = Literal{
                                             integer = IntegerValue{
-                                              int32 = 42:int32}}}}}}},
-                                typeScheme = none},
+                                              int32 = 42:int32}}}}}}}},
                               Binding{
                                 name = Name{"rec"},
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"f"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{variable = Name{"f"}},
@@ -2011,8 +1803,7 @@ term testGroupForLet =
                                             function = Term{
                                               variable = Name{"rec"}},
                                             argument = Term{
-                                              variable = Name{"f"}}}}}}}},
-                                typeScheme = none}],
+                                              variable = Name{"f"}}}}}}}}}],
                             body = Term{
                               pair = (Term{variable = Name{"inst1"}}, Term{pair = (Term{variable = Name{"inst2"}}, Term{variable = Name{"rec"}})})}}}),
                 expected = λ_. typeScheme
@@ -2040,7 +1831,6 @@ term testGroupForLet =
                                     codomain = Type{
                                       variable = Name{"t0"}}}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2056,8 +1846,8 @@ term testGroupForLet =
                         Term{
                           let = Let{
                             bindings = [
-                              Binding{name = Name{"foo"}, term = Term{variable = Name{"bar"}}, typeScheme = none},
-                              Binding{name = Name{"bar"}, term = Term{variable = Name{"foo"}}, typeScheme = none}],
+                              Binding{name = Name{"foo"}, term = Term{variable = Name{"bar"}}},
+                              Binding{name = Name{"bar"}, term = Term{variable = Name{"foo"}}}],
                             body = Term{
                               pair = (Term{variable = Name{"foo"}}, Term{variable = Name{"bar"}})}}}),
                 expected = λ_. typeScheme
@@ -2070,12 +1860,10 @@ term testGroupForLet =
                             second = Type{
                               variable = Name{"t1"}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Over-generalization of hoisted let-bindings",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -2091,11 +1879,9 @@ term testGroupForLet =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"g"},
-                            domain = none,
                             body = Term{
                               lambda = Lambda{
                                 parameter = Name{"val"},
-                                domain = none,
                                 body = Term{
                                   let = Let{
                                     bindings = [
@@ -2104,8 +1890,7 @@ term testGroupForLet =
                                         term = Term{
                                           application = Application{
                                             function = Term{variable = Name{"g"}},
-                                            argument = Term{variable = Name{"val"}}}},
-                                        typeScheme = none}],
+                                            argument = Term{variable = Name{"val"}}}}}],
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -2142,7 +1927,6 @@ term testGroupForLet =
                                     second = Type{
                                       variable = Name{"t1"}}}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2163,28 +1947,23 @@ term testGroupForLet =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"g"},
-                                    domain = none,
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"val"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
                                               variable = Name{"g"}},
                                             argument = Term{
-                                              variable = Name{"val"}}}}}}}},
-                                typeScheme = none},
+                                              variable = Name{"val"}}}}}}}}},
                               Binding{
                                 name = Name{"f"},
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"g"},
-                                    domain = none,
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"val"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -2202,8 +1981,7 @@ term testGroupForLet =
                                                         argument = Term{
                                                           variable = Name{"g"}}}},
                                                     argument = Term{
-                                                      variable = Name{"val"}}}}}}}}}}}},
-                                typeScheme = none}],
+                                                      variable = Name{"val"}}}}}}}}}}}}}],
                             body = Term{
                               variable = Name{"f"}}}}),
                 expected = λ_. typeScheme
@@ -2232,7 +2010,6 @@ term testGroupForLet =
                                     second = Type{
                                       variable = Name{"t1"}}}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2253,15 +2030,12 @@ term testGroupForLet =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"rec"},
-                                    domain = none,
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"val"},
-                                        domain = none,
                                         body = Term{
                                           lambda = Lambda{
                                             parameter = Name{"x"},
-                                            domain = none,
                                             body = Term{
                                               let = Let{
                                                 bindings = [
@@ -2275,30 +2049,25 @@ term testGroupForLet =
                                                               variable = Name{"rec"}},
                                                             argument = Term{
                                                               variable = Name{"val"}}}},
-                                                        argument = Term{variable = Name{"x"}}}},
-                                                    typeScheme = none}],
+                                                        argument = Term{variable = Name{"x"}}}}}],
                                                 body = Term{
                                                   pair = (
                                                       Term{
                                                         application = Application{
                                                           function = Term{variable = Name{"hydra.core.lib.pairs.first"}},
                                                           argument = Term{variable = Name{"r"}}}},
-                                                      Term{variable = Name{"x"}})}}}}}}}}},
-                                typeScheme = none},
+                                                      Term{variable = Name{"x"}})}}}}}}}}}},
                               Binding{
                                 name = Name{"main"},
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"rec"},
-                                    domain = none,
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"val"},
-                                        domain = none,
                                         body = Term{
                                           lambda = Lambda{
                                             parameter = Name{"x"},
-                                            domain = none,
                                             body = Term{
                                               application = Application{
                                                 function = Term{
@@ -2312,8 +2081,7 @@ term testGroupForLet =
                                                     argument = Term{
                                                       variable = Name{"val"}}}},
                                                 argument = Term{
-                                                  variable = Name{"x"}}}}}}}}}},
-                                typeScheme = none}],
+                                                  variable = Name{"x"}}}}}}}}}}}],
                             body = Term{
                               variable = Name{"main"}}}}),
                 expected = λ_. typeScheme
@@ -2350,7 +2118,6 @@ term testGroupForLet =
                                         second = Type{
                                           variable = Name{"t1"}}}}}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2371,32 +2138,26 @@ term testGroupForLet =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"f"},
-                                    domain = none,
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"val"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
                                               variable = Name{"f"}},
                                             argument = Term{
-                                              variable = Name{"val"}}}}}}}},
-                                typeScheme = none},
+                                              variable = Name{"val"}}}}}}}}},
                               Binding{
                                 name = Name{"main"},
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"f"},
-                                    domain = none,
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"val"},
-                                        domain = none,
                                         body = Term{
                                           lambda = Lambda{
                                             parameter = Name{"b"},
-                                            domain = none,
                                             body = Term{
                                               application = Application{
                                                 function = Term{
@@ -2418,8 +2179,7 @@ term testGroupForLet =
                                                         argument = Term{
                                                           variable = Name{"val"}}}}}},
                                                 argument = Term{
-                                                  pair = (Term{variable = Name{"val"}}, Term{literal = Literal{integer = IntegerValue{int32 = 0:int32}}})}}}}}}}}},
-                                typeScheme = none}],
+                                                  pair = (Term{variable = Name{"val"}}, Term{literal = Literal{integer = IntegerValue{int32 = 0:int32}}})}}}}}}}}}}],
                             body = Term{
                               variable = Name{"main"}}}}),
                 expected = λ_. typeScheme
@@ -2457,7 +2217,6 @@ term testGroupForLet =
                                             integer = IntegerType{
                                               `int32`}}}}}}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2478,11 +2237,9 @@ term testGroupForLet =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"rec"},
-                                    domain = none,
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"val"},
-                                        domain = none,
                                         body = Term{
                                           let = Let{
                                             bindings = [
@@ -2491,8 +2248,7 @@ term testGroupForLet =
                                                 term = Term{
                                                   application = Application{
                                                     function = Term{variable = Name{"rec"}},
-                                                    argument = Term{variable = Name{"val"}}}},
-                                                typeScheme = none}],
+                                                    argument = Term{variable = Name{"val"}}}}}],
                                             body = Term{
                                               pair = (
                                                   Term{
@@ -2502,22 +2258,18 @@ term testGroupForLet =
                                                   Term{
                                                     application = Application{
                                                       function = Term{variable = Name{"hydra.core.lib.pairs.second"}},
-                                                      argument = Term{variable = Name{"r"}}}})}}}}}}},
-                                typeScheme = none},
+                                                      argument = Term{variable = Name{"r"}}}})}}}}}}}},
                               Binding{
                                 name = Name{"main"},
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"rec"},
-                                    domain = none,
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"val"},
-                                        domain = none,
                                         body = Term{
                                           lambda = Lambda{
                                             parameter = Name{"b"},
-                                            domain = none,
                                             body = Term{
                                               application = Application{
                                                 function = Term{
@@ -2539,8 +2291,7 @@ term testGroupForLet =
                                                         argument = Term{
                                                           variable = Name{"val"}}}}}},
                                                 argument = Term{
-                                                  pair = (Term{variable = Name{"val"}}, Term{literal = Literal{integer = IntegerValue{int32 = 0:int32}}})}}}}}}}}},
-                                typeScheme = none}],
+                                                  pair = (Term{variable = Name{"val"}}, Term{literal = Literal{integer = IntegerValue{int32 = 0:int32}}})}}}}}}}}}}],
                             body = Term{
                               variable = Name{"main"}}}}),
                 expected = λ_. typeScheme
@@ -2578,7 +2329,6 @@ term testGroupForLet =
                                             integer = IntegerType{
                                               `int32`}}}}}}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2599,32 +2349,26 @@ term testGroupForLet =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"forFields"},
-                                    domain = none,
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"val"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
                                               variable = Name{"forFields"}},
                                             argument = Term{
-                                              variable = Name{"val"}}}}}}}},
-                                typeScheme = none},
+                                              variable = Name{"val"}}}}}}}}},
                               Binding{
                                 name = Name{"r"},
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"forFields"},
-                                    domain = none,
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"val"},
-                                        domain = none,
                                         body = Term{
                                           lambda = Lambda{
                                             parameter = Name{"b"},
-                                            domain = none,
                                             body = Term{
                                               application = Application{
                                                 function = Term{
@@ -2646,8 +2390,7 @@ term testGroupForLet =
                                                         argument = Term{
                                                           variable = Name{"val"}}}}}},
                                                 argument = Term{
-                                                  pair = (Term{variable = Name{"val"}}, Term{literal = Literal{integer = IntegerValue{int32 = 0:int32}}})}}}}}}}}},
-                                typeScheme = none}],
+                                                  pair = (Term{variable = Name{"val"}}, Term{literal = Literal{integer = IntegerValue{int32 = 0:int32}}})}}}}}}}}}}],
                             body = Term{
                               variable = Name{"r"}}}}),
                 expected = λ_. typeScheme
@@ -2685,7 +2428,6 @@ term testGroupForLet =
                                             integer = IntegerType{
                                               `int32`}}}}}}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}
@@ -2693,7 +2435,6 @@ term testGroupForLet =
 term testGroupForLiterals =
   TestGroup{
     name = "Literals",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -2718,7 +2459,6 @@ term testGroupForLiterals =
                         integer = IntegerType{
                           `int32`}}},
                     constraints = map{}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -2741,7 +2481,6 @@ term testGroupForLiterals =
                       literal = LiteralType{
                         `string`}},
                     constraints = map{}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -2764,7 +2503,6 @@ term testGroupForLiterals =
                       literal = LiteralType{
                         `boolean`}},
                     constraints = map{}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -2789,18 +2527,15 @@ term testGroupForLiterals =
                         float = FloatType{
                           `float64`}}},
                     constraints = map{}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term testGroupForPathologicalTerms =
   TestGroup{
     name = "Pathological terms",
-    description = none,
     subgroups = [
       TestGroup{
         name = "Recursion",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -2815,7 +2550,7 @@ term testGroupForPathologicalTerms =
                         testGraph
                         Term{
                           let = Let{
-                            bindings = [Binding{name = Name{"x"}, term = Term{variable = Name{"x"}}, typeScheme = none}],
+                            bindings = [Binding{name = Name{"x"}, term = Term{variable = Name{"x"}}}],
                             body = Term{
                               variable = Name{"x"}}}}),
                 expected = λ_. typeScheme
@@ -2824,7 +2559,6 @@ term testGroupForPathologicalTerms =
                         body = Type{
                           variable = Name{"t0"}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2840,10 +2574,7 @@ term testGroupForPathologicalTerms =
                         Term{
                           let = Let{
                             bindings = [
-                              Binding{
-                                name = Name{"id"},
-                                term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
-                                typeScheme = none},
+                              Binding{name = Name{"id"}, term = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{variable = Name{"x"}}}}},
                               Binding{
                                 name = Name{"weird"},
                                 term = Term{
@@ -2854,8 +2585,7 @@ term testGroupForPathologicalTerms =
                                           variable = Name{"id"}},
                                         argument = Term{
                                           variable = Name{"id"}}}},
-                                    argument = Term{variable = Name{"id"}}}},
-                                typeScheme = none}],
+                                    argument = Term{variable = Name{"id"}}}}}],
                             body = Term{
                               variable = Name{"weird"}}}}),
                 expected = λ_. typeScheme
@@ -2868,7 +2598,6 @@ term testGroupForPathologicalTerms =
                             codomain = Type{
                               variable = Name{"t0"}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2889,7 +2618,6 @@ term testGroupForPathologicalTerms =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{variable = Name{"f"}},
@@ -2898,8 +2626,7 @@ term testGroupForPathologicalTerms =
                                             function = Term{
                                               variable = Name{"f"}},
                                             argument = Term{
-                                              variable = Name{"x"}}}}}}}},
-                                typeScheme = none}],
+                                              variable = Name{"x"}}}}}}}}}],
                             body = Term{
                               variable = Name{"f"}}}}),
                 expected = λ_. typeScheme
@@ -2912,7 +2639,6 @@ term testGroupForPathologicalTerms =
                             codomain = Type{
                               variable = Name{"t0"}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2933,12 +2659,10 @@ term testGroupForPathologicalTerms =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"y"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{variable = Name{"x"}},
-                                        argument = Term{variable = Name{"y"}}}}}},
-                                typeScheme = none}],
+                                        argument = Term{variable = Name{"y"}}}}}}}],
                             body = Term{
                               variable = Name{"x"}}}}),
                 expected = λ_. typeScheme
@@ -2951,7 +2675,6 @@ term testGroupForPathologicalTerms =
                             codomain = Type{
                               variable = Name{"t1"}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2972,7 +2695,6 @@ term testGroupForPathologicalTerms =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"f"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{variable = Name{"f"}},
@@ -2981,8 +2703,7 @@ term testGroupForPathologicalTerms =
                                             function = Term{
                                               variable = Name{"paradox"}},
                                             argument = Term{
-                                              variable = Name{"f"}}}}}}}},
-                                typeScheme = none}],
+                                              variable = Name{"f"}}}}}}}}}],
                             body = Term{
                               variable = Name{"paradox"}}}}),
                 expected = λ_. typeScheme
@@ -2999,7 +2720,6 @@ term testGroupForPathologicalTerms =
                             codomain = Type{
                               variable = Name{"t0"}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3020,7 +2740,6 @@ term testGroupForPathologicalTerms =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{variable = Name{"g"}},
@@ -3029,14 +2748,12 @@ term testGroupForPathologicalTerms =
                                             function = Term{
                                               variable = Name{"f"}},
                                             argument = Term{
-                                              variable = Name{"x"}}}}}}}},
-                                typeScheme = none},
+                                              variable = Name{"x"}}}}}}}}},
                               Binding{
                                 name = Name{"g"},
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"y"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{variable = Name{"f"}},
@@ -3045,8 +2762,7 @@ term testGroupForPathologicalTerms =
                                             function = Term{
                                               variable = Name{"g"}},
                                             argument = Term{
-                                              variable = Name{"y"}}}}}}}},
-                                typeScheme = none}],
+                                              variable = Name{"y"}}}}}}}}}],
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -3067,12 +2783,10 @@ term testGroupForPathologicalTerms =
                             integer = IntegerType{
                               `int32`}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Infinite lists",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -3100,8 +2814,7 @@ term testGroupForPathologicalTerms =
                                           literal = Literal{
                                             integer = IntegerValue{
                                               int32 = 42:int32}}}}},
-                                    argument = Term{variable = Name{"self"}}}},
-                                typeScheme = none}],
+                                    argument = Term{variable = Name{"self"}}}}}],
                             body = Term{
                               variable = Name{"self"}}}}),
                 expected = λ_. typeScheme
@@ -3113,7 +2826,6 @@ term testGroupForPathologicalTerms =
                               integer = IntegerType{
                                 `int32`}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3129,7 +2841,6 @@ term testGroupForPathologicalTerms =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               let = Let{
                                 bindings = [
@@ -3143,8 +2854,7 @@ term testGroupForPathologicalTerms =
                                               variable = Name{"hydra.core.lib.lists.cons"}},
                                             argument = Term{
                                               variable = Name{"x"}}}},
-                                        argument = Term{variable = Name{"self"}}}},
-                                    typeScheme = none}],
+                                        argument = Term{variable = Name{"self"}}}}}],
                                 body = Term{
                                   variable = Name{"self"}}}}}}),
                 expected = λ_. typeScheme
@@ -3158,7 +2868,6 @@ term testGroupForPathologicalTerms =
                               list = Type{
                                 variable = Name{"t0"}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3179,7 +2888,6 @@ term testGroupForPathologicalTerms =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"e"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -3193,12 +2901,10 @@ term testGroupForPathologicalTerms =
                                             function = Term{
                                               variable = Name{"self"}},
                                             argument = Term{
-                                              variable = Name{"e"}}}}}}}},
-                                typeScheme = none}],
+                                              variable = Name{"e"}}}}}}}}}],
                             body = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -3216,7 +2922,6 @@ term testGroupForPathologicalTerms =
                               list = Type{
                                 variable = Name{"t0"}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3237,7 +2942,6 @@ term testGroupForPathologicalTerms =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -3261,8 +2965,7 @@ term testGroupForPathologicalTerms =
                                                 argument = Term{
                                                   literal = Literal{
                                                     integer = IntegerValue{
-                                                      int32 = 1:int32}}}}}}}}}}},
-                                typeScheme = none}],
+                                                      int32 = 1:int32}}}}}}}}}}}}],
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -3280,7 +2983,6 @@ term testGroupForPathologicalTerms =
                               integer = IntegerType{
                                 `int32`}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}
@@ -3288,11 +2990,9 @@ term testGroupForPathologicalTerms =
 term testGroupForPolymorphism =
   TestGroup{
     name = "Polymorphism",
-    description = none,
     subgroups = [
       TestGroup{
         name = "Simple lists and optionals",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -3313,7 +3013,6 @@ term testGroupForPolymorphism =
                           list = Type{
                             variable = Name{"t0"}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3334,7 +3033,6 @@ term testGroupForPolymorphism =
                           optional = Type{
                             variable = Name{"t0"}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3361,12 +3059,10 @@ term testGroupForPolymorphism =
                               integer = IntegerType{
                                 `int32`}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Lambdas, lists, and products",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -3382,7 +3078,6 @@ term testGroupForPolymorphism =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               variable = Name{"x"}}}}),
                 expected = λ_. typeScheme
@@ -3395,7 +3090,6 @@ term testGroupForPolymorphism =
                             codomain = Type{
                               variable = Name{"t0"}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3411,7 +3105,6 @@ term testGroupForPolymorphism =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               pair = (Term{variable = Name{"x"}}, Term{variable = Name{"x"}})}}}),
                 expected = λ_. typeScheme
@@ -3428,7 +3121,6 @@ term testGroupForPolymorphism =
                                 second = Type{
                                   variable = Name{"t0"}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3444,7 +3136,6 @@ term testGroupForPolymorphism =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               list = [Term{variable = Name{"x"}}]}}}),
                 expected = λ_. typeScheme
@@ -3458,7 +3149,6 @@ term testGroupForPolymorphism =
                               list = Type{
                                 variable = Name{"t0"}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3473,8 +3163,8 @@ term testGroupForPolymorphism =
                         testGraph
                         Term{
                           list = [
-                            Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
-                            Term{lambda = Lambda{parameter = Name{"y"}, domain = none, body = Term{variable = Name{"y"}}}}]}),
+                            Term{lambda = Lambda{parameter = Name{"x"}, body = Term{variable = Name{"x"}}}},
+                            Term{lambda = Lambda{parameter = Name{"y"}, body = Term{variable = Name{"y"}}}}]}),
                 expected = λ_. typeScheme
                       TypeScheme{
                         variables = [Name{"t0"}],
@@ -3486,7 +3176,6 @@ term testGroupForPolymorphism =
                               codomain = Type{
                                 variable = Name{"t0"}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3504,11 +3193,9 @@ term testGroupForPolymorphism =
                             Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{
                                   lambda = Lambda{
                                     parameter = Name{"y"},
-                                    domain = none,
                                     body = Term{
                                       pair = (Term{variable = Name{"y"}}, Term{variable = Name{"x"}})}}}}}]}),
                 expected = λ_. typeScheme
@@ -3530,12 +3217,10 @@ term testGroupForPolymorphism =
                                       second = Type{
                                         variable = Name{"t0"}}}}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Lambdas and application",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -3553,7 +3238,6 @@ term testGroupForPolymorphism =
                             function = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{
                                   variable = Name{"x"}}}},
                             argument = Term{
@@ -3566,12 +3250,10 @@ term testGroupForPolymorphism =
                           literal = LiteralType{
                             `string`}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Primitives and application",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -3599,12 +3281,10 @@ term testGroupForPolymorphism =
                               integer = IntegerType{
                                 `int32`}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Lambdas and primitives",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -3634,7 +3314,6 @@ term testGroupForPolymorphism =
                                   variable = Name{"t0"}}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3650,7 +3329,6 @@ term testGroupForPolymorphism =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -3672,7 +3350,6 @@ term testGroupForPolymorphism =
                                   variable = Name{"t0"}}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3688,7 +3365,6 @@ term testGroupForPolymorphism =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -3710,12 +3386,10 @@ term testGroupForPolymorphism =
                               variable = Name{"t0"}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Mixed expressions with lambdas, constants, and primitive functions",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -3731,7 +3405,6 @@ term testGroupForPolymorphism =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -3766,12 +3439,10 @@ term testGroupForPolymorphism =
                                 integer = IntegerType{
                                   `int32`}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Application terms",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -3789,7 +3460,6 @@ term testGroupForPolymorphism =
                             function = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{
                                   variable = Name{"x"}}}},
                             argument = Term{
@@ -3802,7 +3472,6 @@ term testGroupForPolymorphism =
                           literal = LiteralType{
                             `string`}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3818,7 +3487,6 @@ term testGroupForPolymorphism =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -3853,12 +3521,10 @@ term testGroupForPolymorphism =
                                 integer = IntegerType{
                                   `int32`}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Phantom type variables",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -3887,7 +3553,6 @@ term testGroupForPolymorphism =
                           literal = LiteralType{
                             `boolean`}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3915,7 +3580,6 @@ term testGroupForPolymorphism =
                           literal = LiteralType{
                             `boolean`}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3954,7 +3618,6 @@ term testGroupForPolymorphism =
                             literal = LiteralType{
                               `boolean`}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3984,7 +3647,6 @@ term testGroupForPolymorphism =
                               literal = LiteralType{
                                 `boolean`}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}
@@ -3992,11 +3654,9 @@ term testGroupForPolymorphism =
 term testGroupForPrimitives =
   TestGroup{
     name = "Primitives",
-    description = none,
     subgroups = [
       TestGroup{
         name = "Effect primitives",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -4024,7 +3684,6 @@ term testGroupForPrimitives =
                             literal = LiteralType{
                               `string`}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -4050,7 +3709,6 @@ term testGroupForPrimitives =
                                     argument = Term{
                                       lambda = Lambda{
                                         parameter = Name{"s"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -4073,7 +3731,6 @@ term testGroupForPrimitives =
                               integer = IntegerType{
                                 `int32`}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -4102,7 +3759,6 @@ term testGroupForPrimitives =
                             argument = Term{
                               lambda = Lambda{
                                 parameter = Name{"s"},
-                                domain = none,
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -4122,7 +3778,6 @@ term testGroupForPrimitives =
                               integer = IntegerType{
                                 `int32`}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -4146,7 +3801,6 @@ term testGroupForPrimitives =
                                     argument = Term{
                                       lambda = Lambda{
                                         parameter = Name{"s"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -4160,7 +3814,6 @@ term testGroupForPrimitives =
                                 argument = Term{
                                   lambda = Lambda{
                                     parameter = Name{"n"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -4179,7 +3832,6 @@ term testGroupForPrimitives =
                               integer = IntegerType{
                                 `int32`}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -4203,11 +3855,9 @@ term testGroupForPrimitives =
                                     argument = Term{
                                       lambda = Lambda{
                                         parameter = Name{"acc"},
-                                        domain = none,
                                         body = Term{
                                           lambda = Lambda{
                                             parameter = Name{"s"},
-                                            domain = none,
                                             body = Term{
                                               application = Application{
                                                 function = Term{
@@ -4241,7 +3891,6 @@ term testGroupForPrimitives =
                               integer = IntegerType{
                                 `int32`}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -4278,7 +3927,6 @@ term testGroupForPrimitives =
                               integer = IntegerType{
                                 `int32`}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -4300,7 +3948,6 @@ term testGroupForPrimitives =
                                 argument = Term{
                                   lambda = Lambda{
                                     parameter = Name{"s"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -4323,7 +3970,6 @@ term testGroupForPrimitives =
                                 integer = IntegerType{
                                   `int32`}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -4345,7 +3991,6 @@ term testGroupForPrimitives =
                                 argument = Term{
                                   lambda = Lambda{
                                     parameter = Name{"s"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -4370,12 +4015,10 @@ term testGroupForPrimitives =
                                 integer = IntegerType{
                                   `int32`}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "File primitives",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -4410,7 +4053,6 @@ term testGroupForPrimitives =
                                 literal = LiteralType{
                                   `binary`}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -4449,7 +4091,6 @@ term testGroupForPrimitives =
                               right = Type{
                                 `unit`}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -4486,7 +4127,6 @@ term testGroupForPrimitives =
                             argument = Term{
                               lambda = Lambda{
                                 parameter = Name{"result"},
-                                domain = none,
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -4509,12 +4149,10 @@ term testGroupForPrimitives =
                                 literal = LiteralType{
                                   `binary`}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Monomorphic primitive functions",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -4542,12 +4180,10 @@ term testGroupForPrimitives =
                                 integer = IntegerType{
                                   `int32`}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Polymorphic primitive functions",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -4563,7 +4199,6 @@ term testGroupForPrimitives =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"el"},
-                            domain = none,
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -4582,7 +4217,6 @@ term testGroupForPrimitives =
                                 integer = IntegerType{
                                   `int32`}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -4598,7 +4232,6 @@ term testGroupForPrimitives =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"el"},
-                            domain = none,
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -4619,7 +4252,6 @@ term testGroupForPrimitives =
                                 integer = IntegerType{
                                   `int32`}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -4647,7 +4279,6 @@ term testGroupForPrimitives =
                               list = Type{
                                 variable = Name{"t0"}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -4663,7 +4294,6 @@ term testGroupForPrimitives =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"lists"},
-                            domain = none,
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -4683,7 +4313,6 @@ term testGroupForPrimitives =
                               list = Type{
                                 variable = Name{"t0"}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -4699,7 +4328,6 @@ term testGroupForPrimitives =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"lists"},
-                            domain = none,
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -4724,7 +4352,6 @@ term testGroupForPrimitives =
                                 integer = IntegerType{
                                   `int32`}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -4740,7 +4367,6 @@ term testGroupForPrimitives =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"list"},
-                            domain = none,
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -4764,7 +4390,6 @@ term testGroupForPrimitives =
                                 integer = IntegerType{
                                   `int32`}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -4780,7 +4405,6 @@ term testGroupForPrimitives =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"list"},
-                            domain = none,
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -4814,7 +4438,6 @@ term testGroupForPrimitives =
                                 integer = IntegerType{
                                   `int32`}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -4830,7 +4453,6 @@ term testGroupForPrimitives =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"lists"},
-                            domain = none,
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -4855,7 +4477,6 @@ term testGroupForPrimitives =
                                 integer = IntegerType{
                                   `int32`}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}

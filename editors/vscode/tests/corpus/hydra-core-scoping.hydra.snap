@@ -1798,14 +1798,6 @@
 #                                                               ^ source.hydra
 #                                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                 ^^ source.hydra
->          description = none,
-#^^^^^^^^^^ source.hydra
-#          ^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                     ^ source.hydra
-#                      ^ source.hydra keyword.operator.equals.hydra
-#                       ^ source.hydra
-#                        ^^^^ source.hydra keyword.control.hydra
-#                            ^^ source.hydra
 >          type = ty,
 #^^^^^^^^^^ source.hydra
 #          ^^^^ source.hydra variable.other.member.hydra
@@ -1814,23 +1806,15 @@
 #                ^ source.hydra
 #                 ^^ source.hydra variable.other.hydra
 #                   ^^ source.hydra
->          isLazy = false,
+>          isLazy = false})
 #^^^^^^^^^^ source.hydra
 #          ^^^^^^ source.hydra variable.other.member.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
 #                   ^^^^^ source.hydra constant.language.boolean.hydra
-#                        ^^ source.hydra
->          annotations = none})
-#^^^^^^^^^^ source.hydra
-#          ^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                     ^ source.hydra
-#                      ^ source.hydra keyword.operator.equals.hydra
-#                       ^ source.hydra
-#                        ^^^^ source.hydra keyword.control.hydra
-#                            ^ source.hydra punctuation.definition.fields.end.hydra
-#                             ^^ source.hydra
+#                        ^ source.hydra punctuation.definition.fields.end.hydra
+#                         ^^ source.hydra
 >      (range 0:int32 (lists.length paramTypes))
 #^^^^^^^ source.hydra
 #       ^^^^^ source.hydra variable.other.hydra
@@ -1848,7 +1832,7 @@
 #      ^^^^^^^^^^ source.hydra variable.other.hydra
 #                ^ source.hydra
 #                 ^^ source.hydra keyword.control.hydra
->  let result := Result{
+>  let result := Result{type = resultType} in
 #^^ source.hydra
 #  ^^^ source.hydra keyword.control.hydra
 #     ^ source.hydra
@@ -1858,32 +1842,14 @@
 #               ^ source.hydra
 #                ^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                      ^ source.hydra punctuation.definition.fields.begin.hydra
->    description = none,
-#^^^^ source.hydra
-#    ^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#               ^ source.hydra
-#                ^ source.hydra keyword.operator.equals.hydra
-#                 ^ source.hydra
-#                  ^^^^ source.hydra keyword.control.hydra
-#                      ^^ source.hydra
->    type = resultType,
-#^^^^ source.hydra
-#    ^^^^ source.hydra variable.other.member.hydra
-#        ^ source.hydra
-#         ^ source.hydra keyword.operator.equals.hydra
-#          ^ source.hydra
-#           ^^^^^^^^^^ source.hydra variable.other.hydra
-#                     ^^ source.hydra
->    annotations = none} in
-#^^^^ source.hydra
-#    ^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#               ^ source.hydra
-#                ^ source.hydra keyword.operator.equals.hydra
-#                 ^ source.hydra
-#                  ^^^^ source.hydra keyword.control.hydra
-#                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                       ^ source.hydra
-#                        ^^ source.hydra keyword.control.hydra
+#                       ^^^^ source.hydra variable.other.member.hydra
+#                           ^ source.hydra
+#                            ^ source.hydra keyword.operator.equals.hydra
+#                             ^ source.hydra
+#                              ^^^^^^^^^^ source.hydra variable.other.hydra
+#                                        ^ source.hydra punctuation.definition.fields.end.hydra
+#                                         ^ source.hydra
+#                                          ^^ source.hydra keyword.control.hydra
 >  TermSignature{
 #^^ source.hydra
 #  ^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra

@@ -16,11 +16,9 @@ import hydra.core.testing
 term allTests =
   TestGroup{
     name = "hydra.core.lib.eithers primitives",
-    description = none,
     subgroups = [
       TestGroup{
         name = "chainsOnRightShortCircuitsOnLeft",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -42,7 +40,6 @@ term allTests =
                         (λn. printInt32 n)
                         e)
                       (right 2:int32)}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.bind.chainsOnRightShortCircuitsOnLeft"}]},
           TestCaseWithMetadata{
@@ -64,7 +61,6 @@ term allTests =
                         (λn. printInt32 n)
                         e)
                       (left 0:int32)}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.bind.chainsOnRightShortCircuitsOnLeft"}]},
           TestCaseWithMetadata{
@@ -86,12 +82,10 @@ term allTests =
                         (λn. printInt32 n)
                         e)
                       (left 42:int32)}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.bind.chainsOnRightShortCircuitsOnLeft"}]}]},
       TestGroup{
         name = "mapsBothSidesIndependently",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -111,7 +105,6 @@ term allTests =
                         (λn. printInt32 n)
                         e)
                       (left 10:int32)}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.bimap.mapsBothSidesIndependently"}]},
           TestCaseWithMetadata{
@@ -131,12 +124,10 @@ term allTests =
                         (λn. printInt32 n)
                         e)
                       (right 2:int32)}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.bimap.mapsBothSidesIndependently"}]}]},
       TestGroup{
         name = "testsLeftVariant",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -146,7 +137,6 @@ term allTests =
                 actual = λ_. (λb. printBoolean b)
                       (eithers.isLeft (left 42:int32)),
                 expected = λ_. (λb. printBoolean b) true}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.isLeft.testsLeftVariant"}]},
           TestCaseWithMetadata{
@@ -156,12 +146,10 @@ term allTests =
                 actual = λ_. (λb. printBoolean b)
                       (eithers.isLeft (right "test")),
                 expected = λ_. (λb. printBoolean b) false}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.isLeft.testsLeftVariant"}]}]},
       TestGroup{
         name = "testsRightVariant",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -171,7 +159,6 @@ term allTests =
                 actual = λ_. (λb. printBoolean b)
                       (eithers.isRight (right "test")),
                 expected = λ_. (λb. printBoolean b) true}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.isRight.testsRightVariant"}]},
           TestCaseWithMetadata{
@@ -181,12 +168,10 @@ term allTests =
                 actual = λ_. (λb. printBoolean b)
                       (eithers.isRight (left 42:int32)),
                 expected = λ_. (λb. printBoolean b) false}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.isRight.testsRightVariant"}]}]},
       TestGroup{
         name = "eliminatesByVariant",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -199,7 +184,6 @@ term allTests =
                         (λs. length s)
                         (left 5:int32)),
                 expected = λ_. (λn. printInt32 n) 10:int32}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.either.eliminatesByVariant"}]},
           TestCaseWithMetadata{
@@ -212,12 +196,10 @@ term allTests =
                         (λs. length s)
                         (right "ab")),
                 expected = λ_. (λn. printInt32 n) 2:int32}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.either.eliminatesByVariant"}]}]},
       TestGroup{
         name = "foldsLeftShortCircuitingOnLeft",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -240,7 +222,6 @@ term allTests =
                         (λn. printInt32 n)
                         e)
                       (right 6:int32)}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.foldList.foldsLeftShortCircuitingOnLeft"}]},
           TestCaseWithMetadata{
@@ -263,7 +244,6 @@ term allTests =
                         (λn. printInt32 n)
                         e)
                       (left "zero")}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.foldList.foldsLeftShortCircuitingOnLeft"}]},
           TestCaseWithMetadata{
@@ -286,12 +266,10 @@ term allTests =
                         (λn. printInt32 n)
                         e)
                       (right 0:int32)}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.foldList.foldsLeftShortCircuitingOnLeft"}]}]},
       TestGroup{
         name = "constructsLeftVariant",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -308,12 +286,10 @@ term allTests =
                         (λn. printInt32 n)
                         e)
                       (left 5:int32)}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.left.constructsLeftVariant"}]}]},
       TestGroup{
         name = "extractsLeftValuesPreservingOrder",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -325,7 +301,6 @@ term allTests =
                         [left 1:int32, right "a", left 2:int32, right "b"]),
                 expected = λ_. (λxs. model.list (λn. printInt32 n) xs)
                       [1:int32, 2:int32]}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.lefts.extractsLeftValuesPreservingOrder"}]},
           TestCaseWithMetadata{
@@ -337,7 +312,6 @@ term allTests =
                         [left 1:int32, left 2:int32]),
                 expected = λ_. (λxs. model.list (λn. printInt32 n) xs)
                       [1:int32, 2:int32]}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.lefts.extractsLeftValuesPreservingOrder"}]},
           TestCaseWithMetadata{
@@ -348,7 +322,6 @@ term allTests =
                       (eithers.lefts [right "a", right "b"]),
                 expected = λ_. (λxs. model.list (λn. printInt32 n) xs)
                       []}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.lefts.extractsLeftValuesPreservingOrder"}]},
           TestCaseWithMetadata{
@@ -359,12 +332,10 @@ term allTests =
                       (eithers.lefts []),
                 expected = λ_. (λxs. model.list (λn. printInt32 n) xs)
                       []}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.lefts.extractsLeftValuesPreservingOrder"}]}]},
       TestGroup{
         name = "constructsRightVariant",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -381,12 +352,10 @@ term allTests =
                         (λn. printInt32 n)
                         e)
                       (right 5:int32)}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.right.constructsRightVariant"}]}]},
       TestGroup{
         name = "extractsRightValuesPreservingOrder",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -398,7 +367,6 @@ term allTests =
                         [left 1:int32, right "a", left 2:int32, right "b"]),
                 expected = λ_. (λxs. model.list (λs. printString s) xs)
                       ["a", "b"]}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.rights.extractsRightValuesPreservingOrder"}]},
           TestCaseWithMetadata{
@@ -409,7 +377,6 @@ term allTests =
                       (eithers.rights [right "a", right "b"]),
                 expected = λ_. (λxs. model.list (λs. printString s) xs)
                       ["a", "b"]}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.rights.extractsRightValuesPreservingOrder"}]},
           TestCaseWithMetadata{
@@ -421,7 +388,6 @@ term allTests =
                         [left 1:int32, left 2:int32]),
                 expected = λ_. (λxs. model.list (λs. printString s) xs)
                       []}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.rights.extractsRightValuesPreservingOrder"}]},
           TestCaseWithMetadata{
@@ -432,12 +398,10 @@ term allTests =
                       (eithers.rights []),
                 expected = λ_. (λxs. model.list (λs. printString s) xs)
                       []}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.rights.extractsRightValuesPreservingOrder"}]}]},
       TestGroup{
         name = "splitsIntoLeftsAndRights",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -455,7 +419,6 @@ term allTests =
                         (λxs. model.list (λs. printString s) xs)
                         p)
                       ([1:int32, 2:int32], ["a", "b"])}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.partition.splitsIntoLeftsAndRights"}]},
           TestCaseWithMetadata{
@@ -473,7 +436,6 @@ term allTests =
                         (λxs. model.list (λs. printString s) xs)
                         p)
                       ([1:int32, 2:int32], [])}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.partition.splitsIntoLeftsAndRights"}]},
           TestCaseWithMetadata{
@@ -490,7 +452,6 @@ term allTests =
                         (λxs. model.list (λs. printString s) xs)
                         p)
                       ([], ["a", "b"])}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.partition.splitsIntoLeftsAndRights"}]},
           TestCaseWithMetadata{
@@ -507,12 +468,10 @@ term allTests =
                         (λxs. model.list (λs. printString s) xs)
                         p)
                       ([], [])}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.partition.splitsIntoLeftsAndRights"}]}]},
       TestGroup{
         name = "mapsRightPreservesLeft",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -531,7 +490,6 @@ term allTests =
                         (λn. printInt32 n)
                         e)
                       (right 10:int32)}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.map.mapsRightPreservesLeft"}]},
           TestCaseWithMetadata{
@@ -550,12 +508,10 @@ term allTests =
                         (λn. printInt32 n)
                         e)
                       (left 99:int32)}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.map.mapsRightPreservesLeft"}]}]},
       TestGroup{
         name = "traversesCollectingOrShortCircuiting",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -577,7 +533,6 @@ term allTests =
                         (λxs. model.list (λn. printInt32 n) xs)
                         e)
                       (right [2:int32, 4:int32, 6:int32])}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.mapList.traversesCollectingOrShortCircuiting"}]},
           TestCaseWithMetadata{
@@ -599,7 +554,6 @@ term allTests =
                         (λxs. model.list (λn. printInt32 n) xs)
                         e)
                       (left "zero")}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.mapList.traversesCollectingOrShortCircuiting"}]},
           TestCaseWithMetadata{
@@ -621,12 +575,10 @@ term allTests =
                         (λxs. model.list (λn. printInt32 n) xs)
                         e)
                       (right [])}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.mapList.traversesCollectingOrShortCircuiting"}]}]},
       TestGroup{
         name = "traversesOptionalCollectingOrShortCircuiting",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -648,7 +600,6 @@ term allTests =
                         (λmx. model.optional (λn. printInt32 n) mx)
                         e)
                       (right (given 10:int32))}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.mapOptional.traversesOptionalCollectingOrShortCircuiting"}]},
           TestCaseWithMetadata{
@@ -670,7 +621,6 @@ term allTests =
                         (λmx. model.optional (λn. printInt32 n) mx)
                         e)
                       (left "zero")}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.mapOptional.traversesOptionalCollectingOrShortCircuiting"}]},
           TestCaseWithMetadata{
@@ -692,12 +642,10 @@ term allTests =
                         (λmx. model.optional (λn. printInt32 n) mx)
                         e)
                       (right none)}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.mapOptional.traversesOptionalCollectingOrShortCircuiting"}]}]},
       TestGroup{
         name = "traversesSetCollectingOrShortCircuiting",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -722,7 +670,6 @@ term allTests =
                         2:int32,
                         4:int32,
                         6:int32})}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.mapSet.traversesSetCollectingOrShortCircuiting"}]},
           TestCaseWithMetadata{
@@ -744,7 +691,6 @@ term allTests =
                         (λs. model.set (λn. printInt32 n) s)
                         e)
                       (left -1:int32)}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.mapSet.traversesSetCollectingOrShortCircuiting"}]},
           TestCaseWithMetadata{
@@ -766,7 +712,6 @@ term allTests =
                         (λs. model.set (λn. printInt32 n) s)
                         e)
                       (right set{})}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.eithers.mapSet.traversesSetCollectingOrShortCircuiting"}]}]}],
     cases = []}

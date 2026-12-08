@@ -13,11 +13,9 @@ import hydra.core.testing
 term allTests =
   TestGroup{
     name = "hydra.core.lib.equality primitives",
-    description = none,
     subgroups = [
       TestGroup{
         name = "structuralEquivalence",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -49,7 +47,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = true}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.structuralEquivalence"}]},
           TestCaseWithMetadata{
@@ -81,12 +78,10 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = false}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.structuralEquivalence"}]}]},
       TestGroup{
         name = "decimalScaleSensitive",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -116,7 +111,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = true}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.decimalScaleSensitive"}]},
           TestCaseWithMetadata{
@@ -146,7 +140,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = false}}}},
-            description = none,
             tags = [Tag{"scaleDistinct"}],
             provisions = [Name{"hydra.core.lib.equality.equal.decimalScaleSensitive"}]},
           TestCaseWithMetadata{
@@ -176,12 +169,10 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = false}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.decimalScaleSensitive"}]}]},
       TestGroup{
         name = "collectionContentsCompared",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -211,7 +202,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = false}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.collectionContentsCompared"}]},
           TestCaseWithMetadata{
@@ -241,7 +231,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = true}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.collectionContentsCompared"}]},
           TestCaseWithMetadata{
@@ -271,7 +260,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = false}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.collectionContentsCompared"}]},
           TestCaseWithMetadata{
@@ -301,12 +289,10 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = true}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.collectionContentsCompared"}]}]},
       TestGroup{
         name = "ieee754ExtendedFloatSemantics",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -338,7 +324,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = true}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.ieee754ExtendedFloatSemantics"}]},
           TestCaseWithMetadata{
@@ -370,7 +355,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = false}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.ieee754ExtendedFloatSemantics"}]},
           TestCaseWithMetadata{
@@ -402,7 +386,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = true}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.ieee754ExtendedFloatSemantics"}]},
           TestCaseWithMetadata{
@@ -434,7 +417,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = true}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.ieee754ExtendedFloatSemantics"}]},
           TestCaseWithMetadata{
@@ -466,12 +448,10 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = false}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.ieee754ExtendedFloatSemantics"}]}]},
       TestGroup{
         name = "structuralEquivalence",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -505,7 +485,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = true}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.structuralEquivalence"}]},
           TestCaseWithMetadata{
@@ -539,7 +518,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = false}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.structuralEquivalence"}]},
           TestCaseWithMetadata{
@@ -572,7 +550,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = false}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.structuralEquivalence"}]},
           TestCaseWithMetadata{
@@ -606,7 +583,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = false}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.structuralEquivalence"}]},
           TestCaseWithMetadata{
@@ -644,7 +620,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = true}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.structuralEquivalence"}]},
           TestCaseWithMetadata{
@@ -682,12 +657,10 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = false}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.structuralEquivalence"}]}]},
       TestGroup{
         name = "structuralEquivalence",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -721,7 +694,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = true}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.structuralEquivalence"}]},
           TestCaseWithMetadata{
@@ -755,7 +727,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = true}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.structuralEquivalence"}]},
           TestCaseWithMetadata{
@@ -789,7 +760,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = false}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.structuralEquivalence"}]},
           TestCaseWithMetadata{
@@ -822,12 +792,10 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = false}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.structuralEquivalence"}]}]},
       TestGroup{
         name = "structuralEquivalence",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -859,7 +827,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = true}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.structuralEquivalence"}]},
           TestCaseWithMetadata{
@@ -891,7 +858,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = true}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.structuralEquivalence"}]},
           TestCaseWithMetadata{
@@ -922,7 +888,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = false}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.structuralEquivalence"}]},
           TestCaseWithMetadata{
@@ -954,7 +919,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = false}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.structuralEquivalence"}]},
           TestCaseWithMetadata{
@@ -988,7 +952,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = true}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.structuralEquivalence"}]},
           TestCaseWithMetadata{
@@ -1022,12 +985,10 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = false}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.equal.structuralEquivalence"}]}]},
       TestGroup{
         name = "negatesEqual",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1059,7 +1020,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = false}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.notEqual.negatesEqual"}]},
           TestCaseWithMetadata{
@@ -1091,7 +1051,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = true}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.notEqual.negatesEqual"}]},
           TestCaseWithMetadata{
@@ -1121,7 +1080,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = false}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.notEqual.negatesEqual"}]},
           TestCaseWithMetadata{
@@ -1151,7 +1109,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = true}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.notEqual.negatesEqual"}]},
           TestCaseWithMetadata{
@@ -1183,7 +1140,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = false}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.notEqual.negatesEqual"}]},
           TestCaseWithMetadata{
@@ -1215,12 +1171,10 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = true}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.notEqual.negatesEqual"}]}]},
       TestGroup{
         name = "negatesEqualOnCollections",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1254,7 +1208,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = false}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.notEqual.negatesEqualOnCollections"}]},
           TestCaseWithMetadata{
@@ -1288,7 +1241,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = true}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.notEqual.negatesEqualOnCollections"}]},
           TestCaseWithMetadata{
@@ -1322,7 +1274,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = false}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.notEqual.negatesEqualOnCollections"}]},
           TestCaseWithMetadata{
@@ -1356,7 +1307,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = true}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.notEqual.negatesEqualOnCollections"}]},
           TestCaseWithMetadata{
@@ -1388,7 +1338,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = false}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.notEqual.negatesEqualOnCollections"}]},
           TestCaseWithMetadata{
@@ -1419,7 +1368,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = true}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.equality.notEqual.negatesEqualOnCollections"}]}]}],
     cases = []}

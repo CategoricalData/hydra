@@ -20,11 +20,9 @@ import hydra.core.testing
 term allTests =
   TestGroup{
     name = "JSON round-trip",
-    description = none,
     subgroups = [
       TestGroup{
         name = "literal types",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -106,7 +104,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = true}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -188,7 +185,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = false}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -280,7 +276,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             int8 = 42:int8}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -372,7 +367,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             int8 = -17:int8}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -464,7 +458,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             int16 = 1000:int16}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -556,7 +549,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             int32 = 100000:int32}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -648,7 +640,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             uint8 = 200:uint8}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -740,7 +731,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             uint16 = 50000:uint16}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -832,7 +822,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             uint32 = 4000000000:uint32}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -924,7 +913,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             int64 = 1000000000000:int64}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1016,7 +1004,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float32 = 1.5:float32}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1108,7 +1095,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = 3.14159:float64}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1200,7 +1186,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float32 = NaN:float32}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1292,7 +1277,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float32 = Infinity:float32}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1384,7 +1368,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float32 = -Infinity:float32}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1476,7 +1459,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float32 = -0.0:float32}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1568,7 +1550,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = NaN:float64}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1660,7 +1641,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = Infinity:float64}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1752,7 +1732,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = -Infinity:float64}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1844,7 +1823,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = -0.0:float64}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1920,7 +1898,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "hello"}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1996,7 +1973,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = ""}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2072,12 +2048,10 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "hello world"}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "decimal precision",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -2159,7 +2133,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           decimal = 0}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2241,7 +2214,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           decimal = 42}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2323,7 +2295,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           decimal = -17}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2405,7 +2376,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           decimal = 3.14}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2487,7 +2457,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           decimal = -2.5}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2569,7 +2538,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           decimal = 1.0e-20}}}},
-            description = none,
             tags = [Tag{"scaleDistinct"}],
             provisions = []},
           TestCaseWithMetadata{
@@ -2651,12 +2619,10 @@ term allTests =
                       Term{
                         literal = Literal{
                           decimal = 100000000000000000000}}}},
-            description = none,
             tags = [Tag{"scaleDistinct"}],
             provisions = []}]},
       TestGroup{
         name = "collection types",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -2758,7 +2724,6 @@ term allTests =
                           Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                           Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                           Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2842,7 +2807,6 @@ term allTests =
                 expected = λ_. `term`
                       Term{
                         list = [Term{literal = Literal{string = "a"}}, Term{literal = Literal{string = "b"}}]}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2927,7 +2891,6 @@ term allTests =
                           Term{list = []})
                         (left "staged jsonCoder encode disagrees with toJson")),
                 expected = λ_. `term` Term{list = []}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3043,7 +3006,6 @@ term allTests =
                               Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]},
                           Term{list = [Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}]}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3135,7 +3097,6 @@ term allTests =
                         set = set{
                           Term{literal = Literal{string = "a"}},
                           Term{literal = Literal{string = "b"}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3220,12 +3181,10 @@ term allTests =
                           Term{set = set{}})
                         (left "staged jsonCoder encode disagrees with toJson")),
                 expected = λ_. `term` Term{set = set{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "optional types",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -3317,7 +3276,6 @@ term allTests =
                         optional = given Term{
                             literal = Literal{
                               string = "hello"}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3396,7 +3354,6 @@ term allTests =
                           Term{optional = none})
                         (left "staged jsonCoder encode disagrees with toJson")),
                 expected = λ_. `term` Term{optional = none}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3498,7 +3455,6 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = 42:int32}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3583,7 +3539,6 @@ term allTests =
                           Term{optional = none})
                         (left "staged jsonCoder encode disagrees with toJson")),
                 expected = λ_. `term` Term{optional = none}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3677,7 +3632,6 @@ term allTests =
                       Term{
                         optional = given Term{
                             optional = none}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3779,12 +3733,10 @@ term allTests =
                             optional = given Term{
                                 literal = Literal{
                                   string = "hello"}}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "record types",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -3884,7 +3836,6 @@ term allTests =
                           fields = [
                             Field{name = Name{"name"}, term = Term{literal = Literal{string = "Alice"}}},
                             Field{name = Name{"age"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 30:int32}}}}]}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3984,7 +3935,6 @@ term allTests =
                           fields = [
                             Field{name = Name{"name"}, term = Term{literal = Literal{string = "Alice"}}},
                             Field{name = Name{"email"}, term = Term{optional = given Term{literal = Literal{string = "alice@example.com"}}}}]}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -4084,7 +4034,6 @@ term allTests =
                           fields = [
                             Field{name = Name{"name"}, term = Term{literal = Literal{string = "Alice"}}},
                             Field{name = Name{"email"}, term = Term{optional = none}}]}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -4202,7 +4151,6 @@ term allTests =
                             Field{
                               name = Name{"age"},
                               term = Term{optional = given Term{literal = Literal{integer = IntegerValue{int32 = 25:int32}}}}}]}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -4342,12 +4290,10 @@ term allTests =
                                         literal = Literal{
                                           integer = IntegerValue{
                                             int32 = 42:int32}}}}}}]}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "parametric types",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -4525,7 +4471,6 @@ term allTests =
                           fields = [
                             Field{name = Name{"target"}, term = Term{literal = Literal{string = "example.AtomId"}}},
                             Field{name = Name{"note"}, term = Term{literal = Literal{string = "authored by"}}}]}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -4741,7 +4686,6 @@ term allTests =
                               fields = [
                                 Field{name = Name{"target"}, term = Term{literal = Literal{string = "example.AtomId2"}}},
                                 Field{name = Name{"note"}, term = Term{literal = Literal{string = "cites"}}}]}}]}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -5012,7 +4956,6 @@ term allTests =
                                           field = Field{name = Name{"second"}, term = Term{`unit`}}}}},
                                     Field{name = Name{"value"}, term = Term{literal = Literal{float = FloatValue{float64 = 1.5:float64}}}},
                                     Field{name = Name{"error"}, term = Term{optional = none}}]}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -5139,12 +5082,10 @@ term allTests =
                                           field = Field{name = Name{"second"}, term = Term{`unit`}}}}},
                                     Field{name = Name{"value"}, term = Term{literal = Literal{float = FloatValue{float64 = 1.5:float64}}}},
                                     Field{name = Name{"error"}, term = Term{optional = none}}]}}}}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "either types",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -5266,7 +5207,6 @@ term allTests =
                         either = left Term{
                             literal = Literal{
                               string = "hello"}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -5392,7 +5332,6 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = 42:int32}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -5456,12 +5395,10 @@ term allTests =
                             object = [("left", Value{string = "hello"}), ("right", Value{number = 42})]})
                         (left "staged jsonCoder decode disagrees with fromJson")),
                 expected = λ_. "rejected"}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "union types",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -5575,7 +5512,6 @@ term allTests =
                             term = Term{
                               literal = Literal{
                                 string = "hello"}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -5689,7 +5625,6 @@ term allTests =
                             term = Term{
                               literal = Literal{
                                 boolean = true}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -5799,7 +5734,6 @@ term allTests =
                             name = Name{"unit"},
                             term = Term{
                               `unit`}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -5862,7 +5796,6 @@ term allTests =
                                   `unit`}}}})
                         (left "staged jsonCoder encode disagrees with toJson")),
                 expected = λ_. "\"unit\""}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -5928,7 +5861,6 @@ term allTests =
                                     string = "hello"}}}}})
                         (left "staged jsonCoder encode disagrees with toJson")),
                 expected = λ_. "{\"string\": \"hello\"}"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -5987,12 +5919,10 @@ term allTests =
                             name = Name{"unit"},
                             term = Term{
                               `unit`}}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "map types",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -6118,7 +6048,6 @@ term allTests =
                             [
                               (Term{literal = Literal{string = "a"}}, Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}),
                               (Term{literal = Literal{string = "b"}}, Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}})]}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -6187,7 +6116,6 @@ term allTests =
                                   (Term{literal = Literal{string = "b"}}, Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}})]})
                         (left "staged jsonCoder encode disagrees with toJson")),
                 expected = λ_. "{\"a\": 1, \"b\": 2}"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -6244,7 +6172,6 @@ term allTests =
                           Term{map = maps.fromList []})
                         (left "staged jsonCoder encode disagrees with toJson")),
                 expected = λ_. "{}"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -6313,7 +6240,6 @@ term allTests =
                                   (Term{literal = Literal{string = "b"}}, Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}})]})
                         (left "staged jsonCoder encode disagrees with toJson")),
                 expected = λ_. "[{\"key\": \"a\", \"value\": 1}, {\"key\": \"b\", \"value\": 2}]"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -6443,7 +6369,6 @@ term allTests =
                               (
                                 Term{literal = Literal{string = "alice@example.com"}},
                                 Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}})]}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -6515,7 +6440,6 @@ term allTests =
                                     Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}})]})
                         (left "staged jsonCoder encode disagrees with toJson")),
                 expected = λ_. "{\"alice@example.com\": 1}"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -6651,7 +6575,6 @@ term allTests =
                               (
                                 Term{wrap = WrappedTerm{typeName = Name{"test"}, body = Term{literal = Literal{string = "k1"}}}},
                                 Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}})]}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -6726,7 +6649,6 @@ term allTests =
                                     Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}})]})
                         (left "staged jsonCoder encode disagrees with toJson")),
                 expected = λ_. "{\"k1\": 1}"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -6892,7 +6814,6 @@ term allTests =
                                         typeName = Name{"test"},
                                         body = Term{literal = Literal{string = "k1"}}}}}},
                                 Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}})]}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -7028,7 +6949,6 @@ term allTests =
                               (
                                 Term{wrap = WrappedTerm{typeName = Name{"test"}, body = Term{literal = Literal{string = "alice@example.com"}}}},
                                 Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}})]}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -7103,7 +7023,6 @@ term allTests =
                             [
                               (Term{literal = Literal{string = "a"}}, Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}),
                               (Term{literal = Literal{string = "b"}}, Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}})]}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -7239,7 +7158,6 @@ term allTests =
                                     typeName = Name{"test"},
                                     fields = [Field{name = Name{"value"}, term = Term{literal = Literal{string = "k1"}}}]}},
                                 Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}})]}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -7317,7 +7235,6 @@ term allTests =
                                     Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}})]})
                         (left "staged jsonCoder encode disagrees with toJson")),
                 expected = λ_. "[{\"key\": {\"value\": \"k1\"}, \"value\": 1}]"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -7471,7 +7388,6 @@ term allTests =
                                     typeName = Name{"test"},
                                     field = Field{name = Name{"string"}, term = Term{literal = Literal{string = "k1"}}}}},
                                 Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}})]}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -7607,7 +7523,6 @@ term allTests =
                               (
                                 Term{list = [Term{literal = Literal{string = "k1"}}]},
                                 Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}})]}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -7743,12 +7658,10 @@ term allTests =
                               (
                                 Term{optional = given Term{literal = Literal{string = "k1"}}},
                                 Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}})]}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "variables",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -7815,7 +7728,6 @@ term allTests =
                           Term{variable = Name{"lon42"}})
                         (left "staged jsonCoder encode disagrees with toJson")),
                 expected = λ_. `term` Term{variable = Name{"lon42"}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -7848,7 +7760,6 @@ term allTests =
                           Term{variable = Name{"lon42"}})
                         (left "staged jsonCoder encode disagrees with toJson")),
                 expected = λ_. "{\"@var\": \"lon42\"}"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -7924,7 +7835,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "@var"}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -7963,7 +7873,6 @@ term allTests =
                               string = "@var"}})
                         (left "staged jsonCoder encode disagrees with toJson")),
                 expected = λ_. "\"@var\""}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -8035,7 +7944,6 @@ term allTests =
                 expected = λ_. `term`
                       Term{
                         variable = Name{"example.ns.lon42"}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -8071,7 +7979,6 @@ term allTests =
                             variable = Name{"example.ns.lon42"}})
                         (left "staged jsonCoder encode disagrees with toJson")),
                 expected = λ_. "{\"@var\": \"example.ns.lon42\"}"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -8171,7 +8078,6 @@ term allTests =
                           fields = [
                             Field{name = Name{"latitude"}, term = Term{literal = Literal{float = FloatValue{float64 = 47.6:float64}}}},
                             Field{name = Name{"longitude"}, term = Term{variable = Name{"lon42"}}}]}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -8255,7 +8161,6 @@ term allTests =
                 expected = λ_. `term`
                       Term{
                         list = [Term{literal = Literal{string = "a"}}, Term{variable = Name{"b"}}, Term{literal = Literal{string = "c"}}]}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -8343,7 +8248,6 @@ term allTests =
                       Term{
                         set = set{
                           Term{variable = Name{"x"}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -8431,7 +8335,6 @@ term allTests =
                       Term{
                         optional = given Term{
                             variable = Name{"opt1"}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -8541,7 +8444,6 @@ term allTests =
                             name = Name{"string"},
                             term = Term{
                               variable = Name{"u1"}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -8637,7 +8539,6 @@ term allTests =
                           typeName = Name{"test"},
                           body = Term{
                             variable = Name{"w1"}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -8749,7 +8650,6 @@ term allTests =
                       Term{
                         map = maps.fromList
                             [(Term{literal = Literal{string = "a"}}, Term{variable = Name{"v1"}})]}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -8818,7 +8718,6 @@ term allTests =
                                   (Term{literal = Literal{string = "k2"}}, Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}})]})
                         (left "staged jsonCoder encode disagrees with toJson")),
                 expected = λ_. "[{\"key\": \"k2\", \"value\": 2}, {\"key\": {\"@var\": \"k1\"}, \"value\": 1}]"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -8944,7 +8843,6 @@ term allTests =
                             [
                               (Term{variable = Name{"k1"}}, Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}),
                               (Term{literal = Literal{string = "k2"}}, Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}})]}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -8977,7 +8875,6 @@ term allTests =
                           Term{variable = Name{"lon42"}})
                         (left "staged jsonCoder encode disagrees with toJson")),
                 expected = λ_. "{\"@var\": \"lon42\"}"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -9017,12 +8914,10 @@ term allTests =
                             object = [("@var", Value{number = 1})]})
                         (left "staged jsonCoder decode disagrees with fromJson")),
                 expected = λ_. "rejected"}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "wire shape",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -9073,7 +8968,6 @@ term allTests =
                                 int8 = 42:int8}}})
                         (left "staged jsonCoder encode disagrees with toJson")),
                 expected = λ_. "42"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -9124,7 +9018,6 @@ term allTests =
                                 int16 = 1000:int16}}})
                         (left "staged jsonCoder encode disagrees with toJson")),
                 expected = λ_. "1000"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -9175,7 +9068,6 @@ term allTests =
                                 int32 = 100003:int32}}})
                         (left "staged jsonCoder encode disagrees with toJson")),
                 expected = λ_. "100003"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -9226,7 +9118,6 @@ term allTests =
                                 uint8 = 200:uint8}}})
                         (left "staged jsonCoder encode disagrees with toJson")),
                 expected = λ_. "200"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -9277,7 +9168,6 @@ term allTests =
                                 uint16 = 50003:uint16}}})
                         (left "staged jsonCoder encode disagrees with toJson")),
                 expected = λ_. "50003"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -9328,7 +9218,6 @@ term allTests =
                                 uint32 = 4000000001:uint32}}})
                         (left "staged jsonCoder encode disagrees with toJson")),
                 expected = λ_. "4000000001"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -9379,7 +9268,6 @@ term allTests =
                                 int64 = 1000000000007:int64}}})
                         (left "staged jsonCoder encode disagrees with toJson")),
                 expected = λ_. "\"1000000000007\""}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -9430,7 +9318,6 @@ term allTests =
                                 uint64 = 1000000000007:uint64}}})
                         (left "staged jsonCoder encode disagrees with toJson")),
                 expected = λ_. "\"1000000000007\""}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -9481,7 +9368,6 @@ term allTests =
                                 bigint = 1000000000007:bigint}}})
                         (left "staged jsonCoder encode disagrees with toJson")),
                 expected = λ_. "\"1000000000007\""}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}

@@ -13,15 +13,12 @@ import hydra.core.testing
 term allTests =
   TestGroup{
     name = "hydra.core.lib.lists primitives",
-    description = none,
     subgroups = [
       TestGroup{
         name = "apply",
-        description = none,
         subgroups = [
           TestGroup{
             name = "sequentialComposition",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -57,12 +54,10 @@ term allTests =
                               Term{literal = Literal{string = "one"}},
                               Term{literal = Literal{string = "two"}},
                               Term{literal = Literal{string = "three"}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.apply.sequentialComposition"}]}]},
           TestGroup{
             name = "identityCases",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -87,7 +82,6 @@ term allTests =
                                 argument = Term{
                                   list = []}}}),
                     expected = λ_. `term` Term{list = []}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.apply.identityCases"}]},
               TestCaseWithMetadata{
@@ -114,7 +108,6 @@ term allTests =
                     expected = λ_. `term`
                           Term{
                             list = [Term{literal = Literal{string = "HELLO"}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.apply.identityCases"}]},
               TestCaseWithMetadata{
@@ -141,17 +134,14 @@ term allTests =
                     expected = λ_. `term`
                           Term{
                             list = [Term{literal = Literal{string = "TEST"}}, Term{literal = Literal{string = "test"}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.apply.identityCases"}]}]}],
         cases = []},
       TestGroup{
         name = "bind",
-        description = none,
         subgroups = [
           TestGroup{
             name = "flatMapsOverElements",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -180,7 +170,6 @@ term allTests =
                                 argument = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -198,7 +187,6 @@ term allTests =
                               Term{literal = Literal{integer = IntegerValue{int32 = -2:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = -3:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = -4:int32}}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.bind.flatMapsOverElements"}]},
               TestCaseWithMetadata{
@@ -223,7 +211,6 @@ term allTests =
                                 argument = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -237,7 +224,6 @@ term allTests =
                     expected = λ_. `term`
                           Term{
                             list = [Term{literal = Literal{integer = IntegerValue{int32 = -5:int32}}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.bind.flatMapsOverElements"}]},
               TestCaseWithMetadata{
@@ -265,7 +251,6 @@ term allTests =
                                 argument = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -282,12 +267,10 @@ term allTests =
                               Term{literal = Literal{integer = IntegerValue{int32 = -1:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = -1:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = -2:int32}}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.bind.flatMapsOverElements"}]}]},
           TestGroup{
             name = "emptyInput",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -312,7 +295,6 @@ term allTests =
                                 argument = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -324,13 +306,11 @@ term allTests =
                                             argument = Term{
                                               variable = Name{"x"}}}}}}}}}}),
                     expected = λ_. `term` Term{list = []}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.bind.emptyInput"}]}]}],
         cases = []},
       TestGroup{
         name = "compose",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -355,7 +335,6 @@ term allTests =
                                     argument = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
-                                        domain = none,
                                         body = Term{
                                           list = [
                                             Term{variable = Name{"x"}},
@@ -370,7 +349,6 @@ term allTests =
                                 argument = Term{
                                   lambda = Lambda{
                                     parameter = Name{"y"},
-                                    domain = none,
                                     body = Term{
                                       list = [
                                         Term{variable = Name{"y"}},
@@ -393,7 +371,6 @@ term allTests =
                           Term{literal = Literal{integer = IntegerValue{int32 = 4:int32}}},
                           Term{literal = Literal{integer = IntegerValue{int32 = 30:int32}}},
                           Term{literal = Literal{integer = IntegerValue{int32 = 31:int32}}}]}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -418,13 +395,11 @@ term allTests =
                                     argument = Term{
                                       lambda = Lambda{
                                         parameter = Name{"_"},
-                                        domain = none,
                                         body = Term{
                                           list = []}}}}},
                                 argument = Term{
                                   lambda = Lambda{
                                     parameter = Name{"y"},
-                                    domain = none,
                                     body = Term{
                                       list = [Term{variable = Name{"y"}}]}}}}},
                             argument = Term{
@@ -432,16 +407,13 @@ term allTests =
                                 integer = IntegerValue{
                                   int32 = 0:int32}}}}}),
                 expected = λ_. `term` Term{list = []}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "concat",
-        description = none,
         subgroups = [
           TestGroup{
             name = "flattensPreservingOrder",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -486,7 +458,6 @@ term allTests =
                               Term{literal = Literal{integer = IntegerValue{int32 = 6:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 7:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 8:int32}}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.concat.flattensPreservingOrder"}]},
               TestCaseWithMetadata{
@@ -519,7 +490,6 @@ term allTests =
                               Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.concat.flattensPreservingOrder"}]},
               TestCaseWithMetadata{
@@ -550,12 +520,10 @@ term allTests =
                               Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.concat.flattensPreservingOrder"}]}]},
           TestGroup{
             name = "emptyInputs",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -576,7 +544,6 @@ term allTests =
                                 argument = Term{
                                   list = [Term{list = []}, Term{list = []}, Term{list = []}]}}}),
                     expected = λ_. `term` Term{list = []}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.concat.emptyInputs"}]},
               TestCaseWithMetadata{
@@ -597,17 +564,14 @@ term allTests =
                                 argument = Term{
                                   list = []}}}),
                     expected = λ_. `term` Term{list = []}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.concat.emptyInputs"}]}]}],
         cases = []},
       TestGroup{
         name = "concat2",
-        description = none,
         subgroups = [
           TestGroup{
             name = "appendsPreservingOrder",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -642,7 +606,6 @@ term allTests =
                               Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 4:int32}}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.concat2.appendsPreservingOrder"}]},
               TestCaseWithMetadata{
@@ -671,7 +634,6 @@ term allTests =
                             list = [
                               Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.concat2.appendsPreservingOrder"}]},
               TestCaseWithMetadata{
@@ -702,12 +664,10 @@ term allTests =
                               Term{literal = Literal{string = "b"}},
                               Term{literal = Literal{string = "c"}},
                               Term{literal = Literal{string = "d"}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.concat2.appendsPreservingOrder"}]}]},
           TestGroup{
             name = "identityOnEmpty",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -738,7 +698,6 @@ term allTests =
                             list = [
                               Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.concat2.identityOnEmpty"}]},
               TestCaseWithMetadata{
@@ -769,7 +728,6 @@ term allTests =
                             list = [
                               Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.concat2.identityOnEmpty"}]},
               TestCaseWithMetadata{
@@ -794,13 +752,11 @@ term allTests =
                                 argument = Term{
                                   list = []}}}),
                     expected = λ_. `term` Term{list = []}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.concat2.identityOnEmpty"}]}]}],
         cases = []},
       TestGroup{
         name = "prependsElement",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -834,7 +790,6 @@ term allTests =
                           Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                           Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                           Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.cons.prependsElement"}]},
           TestCaseWithMetadata{
@@ -863,7 +818,6 @@ term allTests =
                 expected = λ_. `term`
                       Term{
                         list = [Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}]}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.cons.prependsElement"}]},
           TestCaseWithMetadata{
@@ -897,7 +851,6 @@ term allTests =
                           Term{literal = Literal{integer = IntegerValue{int32 = -1:int32}}},
                           Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                           Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.cons.prependsElement"}]},
           TestCaseWithMetadata{
@@ -925,16 +878,13 @@ term allTests =
                 expected = λ_. `term`
                       Term{
                         list = [Term{literal = Literal{string = "hello"}}, Term{literal = Literal{string = "world"}}]}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.cons.prependsElement"}]}]},
       TestGroup{
         name = "drop",
-        description = none,
         subgroups = [
           TestGroup{
             name = "dropsFromFront",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -971,7 +921,6 @@ term allTests =
                               Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 4:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 5:int32}}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.drop.dropsFromFront"}]},
               TestCaseWithMetadata{
@@ -1001,7 +950,6 @@ term allTests =
                                     Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}}),
                     expected = λ_. `term` Term{list = []}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.drop.dropsFromFront"}]},
               TestCaseWithMetadata{
@@ -1030,7 +978,6 @@ term allTests =
                                     Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]}}}),
                     expected = λ_. `term` Term{list = []}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.drop.dropsFromFront"}]},
               TestCaseWithMetadata{
@@ -1057,12 +1004,10 @@ term allTests =
                                 argument = Term{
                                   list = []}}}),
                     expected = λ_. `term` Term{list = []}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.drop.dropsFromFront"}]}]},
           TestGroup{
             name = "nonPositiveIsIdentity",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -1097,7 +1042,6 @@ term allTests =
                               Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.drop.nonPositiveIsIdentity"}]},
               TestCaseWithMetadata{
@@ -1132,13 +1076,11 @@ term allTests =
                               Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.drop.nonPositiveIsIdentity"}]}]}],
         cases = []},
       TestGroup{
         name = "dropsLeadingMatches",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1161,7 +1103,6 @@ term allTests =
                                 argument = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -1187,7 +1128,6 @@ term allTests =
                           Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}},
                           Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                           Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}]}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.dropWhile.dropsLeadingMatches"}]},
           TestCaseWithMetadata{
@@ -1210,7 +1150,6 @@ term allTests =
                                 argument = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -1229,7 +1168,6 @@ term allTests =
                                 Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                 Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}}),
                 expected = λ_. `term` Term{list = []}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.dropWhile.dropsLeadingMatches"}]},
           TestCaseWithMetadata{
@@ -1252,7 +1190,6 @@ term allTests =
                                 argument = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -1276,7 +1213,6 @@ term allTests =
                           Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                           Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                           Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.dropWhile.dropsLeadingMatches"}]},
           TestCaseWithMetadata{
@@ -1299,7 +1235,6 @@ term allTests =
                                 argument = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -1315,16 +1250,13 @@ term allTests =
                             argument = Term{
                               list = []}}}),
                 expected = λ_. `term` Term{list = []}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.dropWhile.dropsLeadingMatches"}]}]},
       TestGroup{
         name = "elem",
-        description = none,
         subgroups = [
           TestGroup{
             name = "testsSetMembership",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -1357,7 +1289,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.member.testsSetMembership"}]},
               TestCaseWithMetadata{
@@ -1387,7 +1318,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.member.testsSetMembership"}]},
               TestCaseWithMetadata{
@@ -1421,7 +1351,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.member.testsSetMembership"}]},
               TestCaseWithMetadata{
@@ -1453,12 +1382,10 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.member.testsSetMembership"}]}]},
           TestGroup{
             name = "falseWhenAbsentOrEmpty",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -1491,7 +1418,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.member.falseWhenAbsentOrEmpty"}]},
               TestCaseWithMetadata{
@@ -1521,7 +1447,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.member.falseWhenAbsentOrEmpty"}]},
               TestCaseWithMetadata{
@@ -1551,7 +1476,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.member.falseWhenAbsentOrEmpty"}]},
               TestCaseWithMetadata{
@@ -1580,17 +1504,14 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.member.falseWhenAbsentOrEmpty"}]}]}],
         cases = []},
       TestGroup{
         name = "filter",
-        description = none,
         subgroups = [
           TestGroup{
             name = "keepsMatchingElements",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -1613,7 +1534,6 @@ term allTests =
                                     argument = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -1639,7 +1559,6 @@ term allTests =
                               Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 4:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 5:int32}}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.filter.keepsMatchingElements"}]},
               TestCaseWithMetadata{
@@ -1662,7 +1581,6 @@ term allTests =
                                     argument = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -1686,7 +1604,6 @@ term allTests =
                               Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.filter.keepsMatchingElements"}]},
               TestCaseWithMetadata{
@@ -1709,7 +1626,6 @@ term allTests =
                                     argument = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -1728,12 +1644,10 @@ term allTests =
                                     Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}}),
                     expected = λ_. `term` Term{list = []}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.filter.keepsMatchingElements"}]}]},
           TestGroup{
             name = "emptyInput",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -1756,7 +1670,6 @@ term allTests =
                                     argument = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -1772,17 +1685,14 @@ term allTests =
                                 argument = Term{
                                   list = []}}}),
                     expected = λ_. `term` Term{list = []}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.filter.emptyInput"}]}]}],
         cases = []},
       TestGroup{
         name = "find",
-        description = none,
         subgroups = [
           TestGroup{
             name = "returnsFirstMatch",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -1805,7 +1715,6 @@ term allTests =
                                     argument = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -1830,7 +1739,6 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     int32 = 4:int32}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.find.returnsFirstMatch"}]},
               TestCaseWithMetadata{
@@ -1853,7 +1761,6 @@ term allTests =
                                     argument = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -1877,7 +1784,6 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     int32 = 1:int32}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.find.returnsFirstMatch"}]},
               TestCaseWithMetadata{
@@ -1900,7 +1806,6 @@ term allTests =
                                     argument = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -1921,12 +1826,10 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     int32 = 42:int32}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.find.returnsFirstMatch"}]}]},
           TestGroup{
             name = "noneWhenNoMatchOrEmpty",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -1949,7 +1852,6 @@ term allTests =
                                     argument = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -1968,7 +1870,6 @@ term allTests =
                                     Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}}),
                     expected = λ_. `term` Term{optional = none}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.find.noneWhenNoMatchOrEmpty"}]},
               TestCaseWithMetadata{
@@ -1991,7 +1892,6 @@ term allTests =
                                     argument = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -2007,13 +1907,11 @@ term allTests =
                                 argument = Term{
                                   list = []}}}),
                     expected = λ_. `term` Term{optional = none}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.find.noneWhenNoMatchOrEmpty"}]}]}],
         cases = []},
       TestGroup{
         name = "foldList",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -2038,11 +1936,9 @@ term allTests =
                                     argument = Term{
                                       lambda = Lambda{
                                         parameter = Name{"acc"},
-                                        domain = none,
                                         body = Term{
                                           lambda = Lambda{
                                             parameter = Name{"x"},
-                                            domain = none,
                                             body = Term{
                                               list = [
                                                 Term{
@@ -2076,7 +1972,6 @@ term allTests =
                           Term{literal = Literal{integer = IntegerValue{int32 = -1:int32}}},
                           Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                           Term{literal = Literal{integer = IntegerValue{int32 = -3:int32}}}]}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2101,11 +1996,9 @@ term allTests =
                                     argument = Term{
                                       lambda = Lambda{
                                         parameter = Name{"acc"},
-                                        domain = none,
                                         body = Term{
                                           lambda = Lambda{
                                             parameter = Name{"x"},
-                                            domain = none,
                                             body = Term{
                                               list = [
                                                 Term{
@@ -2133,16 +2026,13 @@ term allTests =
                 expected = λ_. `term`
                       Term{
                         list = [Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}}]}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "foldl",
-        description = none,
         subgroups = [
           TestGroup{
             name = "appliesLeftAssociatively",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -2181,7 +2071,6 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = 10:int32}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.foldl.appliesLeftAssociatively"}]},
               TestCaseWithMetadata{
@@ -2219,7 +2108,6 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = 24:int32}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.foldl.appliesLeftAssociatively"}]},
               TestCaseWithMetadata{
@@ -2254,7 +2142,6 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = 15:int32}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.foldl.appliesLeftAssociatively"}]},
               TestCaseWithMetadata{
@@ -2292,12 +2179,10 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = 4:int32}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.foldl.appliesLeftAssociatively"}]}]},
           TestGroup{
             name = "emptyListReturnsAccumulator",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -2332,17 +2217,14 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = 5:int32}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.foldl.emptyListReturnsAccumulator"}]}]}],
         cases = []},
       TestGroup{
         name = "foldr",
-        description = none,
         subgroups = [
           TestGroup{
             name = "appliesRightAssociatively",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -2380,7 +2262,6 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = 2:int32}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.foldr.appliesRightAssociatively"}]},
               TestCaseWithMetadata{
@@ -2415,7 +2296,6 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = 15:int32}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.foldr.appliesRightAssociatively"}]},
               TestCaseWithMetadata{
@@ -2454,7 +2334,6 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = 10:int32}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.foldr.appliesRightAssociatively"}]},
               TestCaseWithMetadata{
@@ -2492,12 +2371,10 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = -8:int32}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.foldr.appliesRightAssociatively"}]}]},
           TestGroup{
             name = "emptyListReturnsAccumulator",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -2532,17 +2409,14 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = 5:int32}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.foldr.emptyListReturnsAccumulator"}]}]}],
         cases = []},
       TestGroup{
         name = "group",
-        description = none,
         subgroups = [
           TestGroup{
             name = "groupsConsecutiveDuplicates",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -2583,7 +2457,6 @@ term allTests =
                                   Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]},
                               Term{list = [Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]},
                               Term{list = [Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}]}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.group.groupsConsecutiveDuplicates"}]},
               TestCaseWithMetadata{
@@ -2612,7 +2485,6 @@ term allTests =
                               Term{list = [Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}]},
                               Term{list = [Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]},
                               Term{list = [Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.group.groupsConsecutiveDuplicates"}]},
               TestCaseWithMetadata{
@@ -2643,7 +2515,6 @@ term allTests =
                                   Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                   Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                   Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}]}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.group.groupsConsecutiveDuplicates"}]},
               TestCaseWithMetadata{
@@ -2666,12 +2537,10 @@ term allTests =
                     expected = λ_. `term`
                           Term{
                             list = [Term{list = [Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}]}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.group.groupsConsecutiveDuplicates"}]}]},
           TestGroup{
             name = "emptyInput",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -2692,17 +2561,14 @@ term allTests =
                                 argument = Term{
                                   list = []}}}),
                     expected = λ_. `term` Term{list = []}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.group.emptyInput"}]}]}],
         cases = []},
       TestGroup{
         name = "intercalate",
-        description = none,
         subgroups = [
           TestGroup{
             name = "insertsSeparatorBetweenLists",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -2757,7 +2623,6 @@ term allTests =
                               Term{literal = Literal{integer = IntegerValue{int32 = 6:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 7:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 8:int32}}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.join.insertsSeparatorBetweenLists"}]},
               TestCaseWithMetadata{
@@ -2796,7 +2661,6 @@ term allTests =
                               Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 4:int32}}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.join.insertsSeparatorBetweenLists"}]},
               TestCaseWithMetadata{
@@ -2831,7 +2695,6 @@ term allTests =
                               Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 99:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.join.insertsSeparatorBetweenLists"}]},
               TestCaseWithMetadata{
@@ -2866,7 +2729,6 @@ term allTests =
                               Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.join.insertsSeparatorBetweenLists"}]},
               TestCaseWithMetadata{
@@ -2896,12 +2758,10 @@ term allTests =
                               Term{literal = Literal{integer = IntegerValue{int32 = 0:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 0:int32}}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.join.insertsSeparatorBetweenLists"}]}]},
           TestGroup{
             name = "emptyListOfLists",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -2926,17 +2786,14 @@ term allTests =
                                 argument = Term{
                                   list = []}}}),
                     expected = λ_. `term` Term{list = []}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.join.emptyListOfLists"}]}]}],
         cases = []},
       TestGroup{
         name = "intersperse",
-        description = none,
         subgroups = [
           TestGroup{
             name = "insertsElementBetweenItems",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -2972,7 +2829,6 @@ term allTests =
                               Term{literal = Literal{string = "two"}},
                               Term{literal = Literal{string = "and"}},
                               Term{literal = Literal{string = "three"}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.intersperse.insertsElementBetweenItems"}]},
               TestCaseWithMetadata{
@@ -3003,7 +2859,6 @@ term allTests =
                               Term{literal = Literal{string = "a"}},
                               Term{literal = Literal{string = "+"}},
                               Term{literal = Literal{string = "b"}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.intersperse.insertsElementBetweenItems"}]},
               TestCaseWithMetadata{
@@ -3040,12 +2895,10 @@ term allTests =
                               Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 0:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.intersperse.insertsElementBetweenItems"}]}]},
           TestGroup{
             name = "noInsertionBelowTwoElements",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -3073,7 +2926,6 @@ term allTests =
                     expected = λ_. `term`
                           Term{
                             list = [Term{literal = Literal{string = "only"}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.intersperse.noInsertionBelowTwoElements"}]},
               TestCaseWithMetadata{
@@ -3099,13 +2951,11 @@ term allTests =
                                 argument = Term{
                                   list = []}}}),
                     expected = λ_. `term` Term{list = []}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.intersperse.noInsertionBelowTwoElements"}]}]}],
         cases = []},
       TestGroup{
         name = "countsElements",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -3133,7 +2983,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             int32 = 3:int32}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.length.countsElements"}]},
           TestCaseWithMetadata{
@@ -3158,7 +3007,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             int32 = 0:int32}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.length.countsElements"}]},
           TestCaseWithMetadata{
@@ -3183,7 +3031,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             int32 = 1:int32}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.length.countsElements"}]},
           TestCaseWithMetadata{
@@ -3218,7 +3065,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             int32 = 10:int32}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.length.countsElements"}]},
           TestCaseWithMetadata{
@@ -3246,16 +3092,13 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             int32 = 3:int32}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.length.countsElements"}]}]},
       TestGroup{
         name = "map",
-        description = none,
         subgroups = [
           TestGroup{
             name = "appliesFunctionElementwise",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -3282,7 +3125,6 @@ term allTests =
                     expected = λ_. `term`
                           Term{
                             list = [Term{literal = Literal{string = "ONE"}}, Term{literal = Literal{string = "TWO"}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.map.appliesFunctionElementwise"}]},
               TestCaseWithMetadata{
@@ -3309,7 +3151,6 @@ term allTests =
                     expected = λ_. `term`
                           Term{
                             list = [Term{literal = Literal{string = "HELLO"}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.map.appliesFunctionElementwise"}]},
               TestCaseWithMetadata{
@@ -3342,12 +3183,10 @@ term allTests =
                               Term{literal = Literal{integer = IntegerValue{int32 = -1:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = -2:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = -3:int32}}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.map.appliesFunctionElementwise"}]}]},
           TestGroup{
             name = "identityAndEmptyCases",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -3372,7 +3211,6 @@ term allTests =
                                 argument = Term{
                                   list = []}}}),
                     expected = λ_. `term` Term{list = []}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.map.identityAndEmptyCases"}]},
               TestCaseWithMetadata{
@@ -3405,13 +3243,11 @@ term allTests =
                               Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.map.identityAndEmptyCases"}]}]}],
         cases = []},
       TestGroup{
         name = "mapList",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -3434,7 +3270,6 @@ term allTests =
                                 argument = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -3498,7 +3333,6 @@ term allTests =
                             list = [
                               Term{literal = Literal{integer = IntegerValue{int32 = 12:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 13:int32}}}]}]}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3521,7 +3355,6 @@ term allTests =
                                 argument = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -3567,7 +3400,6 @@ term allTests =
                                 Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                 Term{literal = Literal{integer = IntegerValue{int32 = 0:int32}}}]}}}),
                 expected = λ_. `term` Term{list = []}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3590,7 +3422,6 @@ term allTests =
                                 argument = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -3634,12 +3465,10 @@ term allTests =
                             argument = Term{
                               list = []}}}),
                 expected = λ_. `term` Term{list = [Term{list = []}]}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "mapOptional",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -3662,7 +3491,6 @@ term allTests =
                                 argument = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -3713,7 +3541,6 @@ term allTests =
                         list = [
                           Term{optional = given Term{literal = Literal{integer = IntegerValue{int32 = 33:int32}}}},
                           Term{optional = given Term{literal = Literal{integer = IntegerValue{int32 = 34:int32}}}}]}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3736,7 +3563,6 @@ term allTests =
                                 argument = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -3783,7 +3609,6 @@ term allTests =
                                     integer = IntegerValue{
                                       int32 = 0:int32}}}}}}),
                 expected = λ_. `term` Term{list = []}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3806,7 +3631,6 @@ term allTests =
                                 argument = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -3852,12 +3676,10 @@ term allTests =
                 expected = λ_. `term`
                       Term{
                         list = [Term{optional = none}]}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "mapSet",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -3880,7 +3702,6 @@ term allTests =
                                 argument = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -3944,7 +3765,6 @@ term allTests =
                             set = set{
                               Term{literal = Literal{integer = IntegerValue{int32 = 22:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 23:int32}}}}}]}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3967,7 +3787,6 @@ term allTests =
                                 argument = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -4013,7 +3832,6 @@ term allTests =
                                 Term{literal = Literal{integer = IntegerValue{int32 = 0:int32}}},
                                 Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}}}),
                 expected = λ_. `term` Term{list = []}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -4036,7 +3854,6 @@ term allTests =
                                 argument = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -4080,16 +3897,13 @@ term allTests =
                             argument = Term{
                               set = set{}}}}),
                 expected = λ_. `term` Term{list = [Term{set = set{}}]}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "maybeAt",
-        description = none,
         subgroups = [
           TestGroup{
             name = "returnsElementAtIndex",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -4124,7 +3938,6 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     int32 = 20:int32}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.at.returnsElementAtIndex"}]},
               TestCaseWithMetadata{
@@ -4159,7 +3972,6 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     int32 = 10:int32}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.at.returnsElementAtIndex"}]},
               TestCaseWithMetadata{
@@ -4194,12 +4006,10 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     int32 = 30:int32}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.at.returnsElementAtIndex"}]}]},
           TestGroup{
             name = "noneWhenOutOfRange",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -4229,7 +4039,6 @@ term allTests =
                                     Term{literal = Literal{integer = IntegerValue{int32 = 20:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 30:int32}}}]}}}),
                     expected = λ_. `term` Term{optional = none}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.at.noneWhenOutOfRange"}]},
               TestCaseWithMetadata{
@@ -4259,7 +4068,6 @@ term allTests =
                                     Term{literal = Literal{integer = IntegerValue{int32 = 20:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 30:int32}}}]}}}),
                     expected = λ_. `term` Term{optional = none}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.at.noneWhenOutOfRange"}]},
               TestCaseWithMetadata{
@@ -4286,17 +4094,14 @@ term allTests =
                                 argument = Term{
                                   list = []}}}),
                     expected = λ_. `term` Term{optional = none}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.at.noneWhenOutOfRange"}]}]}],
         cases = []},
       TestGroup{
         name = "maybeHead",
-        description = none,
         subgroups = [
           TestGroup{
             name = "returnsFirstElement",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -4325,7 +4130,6 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     int32 = 1:int32}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.head.returnsFirstElement"}]},
               TestCaseWithMetadata{
@@ -4351,7 +4155,6 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     int32 = 42:int32}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.head.returnsFirstElement"}]},
               TestCaseWithMetadata{
@@ -4376,12 +4179,10 @@ term allTests =
                             optional = given Term{
                                 literal = Literal{
                                   string = "hello"}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.head.returnsFirstElement"}]}]},
           TestGroup{
             name = "noneWhenEmpty",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -4402,7 +4203,6 @@ term allTests =
                                 argument = Term{
                                   list = []}}}),
                     expected = λ_. `term` Term{optional = none}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.head.noneWhenEmpty"}]},
               TestCaseWithMetadata{
@@ -4423,17 +4223,14 @@ term allTests =
                                 argument = Term{
                                   list = []}}}),
                     expected = λ_. `term` Term{optional = none}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.head.noneWhenEmpty"}]}]}],
         cases = []},
       TestGroup{
         name = "maybeInit",
-        description = none,
         subgroups = [
           TestGroup{
             name = "returnsAllButLast",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -4462,7 +4259,6 @@ term allTests =
                                 list = [
                                   Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                   Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.init.returnsAllButLast"}]},
               TestCaseWithMetadata{
@@ -4486,7 +4282,6 @@ term allTests =
                           Term{
                             optional = given Term{
                                 list = []}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.init.returnsAllButLast"}]},
               TestCaseWithMetadata{
@@ -4513,12 +4308,10 @@ term allTests =
                           Term{
                             optional = given Term{
                                 list = [Term{literal = Literal{string = "a"}}, Term{literal = Literal{string = "b"}}]}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.init.returnsAllButLast"}]}]},
           TestGroup{
             name = "noneWhenEmpty",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -4539,17 +4332,14 @@ term allTests =
                                 argument = Term{
                                   list = []}}}),
                     expected = λ_. `term` Term{optional = none}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.init.noneWhenEmpty"}]}]}],
         cases = []},
       TestGroup{
         name = "maybeLast",
-        description = none,
         subgroups = [
           TestGroup{
             name = "returnsLastElement",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -4578,7 +4368,6 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     int32 = 3:int32}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.last.returnsLastElement"}]},
               TestCaseWithMetadata{
@@ -4604,7 +4393,6 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     int32 = 42:int32}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.last.returnsLastElement"}]},
               TestCaseWithMetadata{
@@ -4629,12 +4417,10 @@ term allTests =
                             optional = given Term{
                                 literal = Literal{
                                   string = "world"}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.last.returnsLastElement"}]}]},
           TestGroup{
             name = "noneWhenEmpty",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -4655,17 +4441,14 @@ term allTests =
                                 argument = Term{
                                   list = []}}}),
                     expected = λ_. `term` Term{optional = none}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.last.noneWhenEmpty"}]}]}],
         cases = []},
       TestGroup{
         name = "maybeTail",
-        description = none,
         subgroups = [
           TestGroup{
             name = "returnsAllButFirst",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -4694,7 +4477,6 @@ term allTests =
                                 list = [
                                   Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                   Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.tail.returnsAllButFirst"}]},
               TestCaseWithMetadata{
@@ -4718,7 +4500,6 @@ term allTests =
                           Term{
                             optional = given Term{
                                 list = []}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.tail.returnsAllButFirst"}]},
               TestCaseWithMetadata{
@@ -4745,12 +4526,10 @@ term allTests =
                           Term{
                             optional = given Term{
                                 list = [Term{literal = Literal{string = "b"}}, Term{literal = Literal{string = "c"}}]}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.tail.returnsAllButFirst"}]}]},
           TestGroup{
             name = "noneWhenEmpty",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -4771,17 +4550,14 @@ term allTests =
                                 argument = Term{
                                   list = []}}}),
                     expected = λ_. `term` Term{optional = none}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.tail.noneWhenEmpty"}]}]}],
         cases = []},
       TestGroup{
         name = "nub",
-        description = none,
         subgroups = [
           TestGroup{
             name = "removesDuplicatesPreservingFirstOccurrence",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -4814,7 +4590,6 @@ term allTests =
                               Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 4:int32}}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.distinct.removesDuplicatesPreservingFirstOccurrence"}]},
               TestCaseWithMetadata{
@@ -4843,7 +4618,6 @@ term allTests =
                               Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.distinct.removesDuplicatesPreservingFirstOccurrence"}]},
               TestCaseWithMetadata{
@@ -4869,7 +4643,6 @@ term allTests =
                     expected = λ_. `term`
                           Term{
                             list = [Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.distinct.removesDuplicatesPreservingFirstOccurrence"}]},
               TestCaseWithMetadata{
@@ -4892,7 +4665,6 @@ term allTests =
                     expected = λ_. `term`
                           Term{
                             list = [Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.distinct.removesDuplicatesPreservingFirstOccurrence"}]},
               TestCaseWithMetadata{
@@ -4922,12 +4694,10 @@ term allTests =
                               Term{literal = Literal{string = "a"}},
                               Term{literal = Literal{string = "b"}},
                               Term{literal = Literal{string = "c"}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.distinct.removesDuplicatesPreservingFirstOccurrence"}]}]},
           TestGroup{
             name = "emptyInput",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -4948,13 +4718,11 @@ term allTests =
                                 argument = Term{
                                   list = []}}}),
                     expected = λ_. `term` Term{list = []}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.distinct.emptyInput"}]}]}],
         cases = []},
       TestGroup{
         name = "testsZeroLength",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -4978,7 +4746,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = true}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.isEmpty.testsZeroLength"}]},
           TestCaseWithMetadata{
@@ -5002,7 +4769,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = false}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.isEmpty.testsZeroLength"}]},
           TestCaseWithMetadata{
@@ -5029,7 +4795,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = false}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.isEmpty.testsZeroLength"}]},
           TestCaseWithMetadata{
@@ -5053,7 +4818,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = true}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.isEmpty.testsZeroLength"}]},
           TestCaseWithMetadata{
@@ -5077,16 +4841,13 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = false}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.isEmpty.testsZeroLength"}]}]},
       TestGroup{
         name = "partition",
-        description = none,
         subgroups = [
           TestGroup{
             name = "splitsBySatisfaction",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -5109,7 +4870,6 @@ term allTests =
                                     argument = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -5143,7 +4903,6 @@ term allTests =
                                     Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]})}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.partition.splitsBySatisfaction"}]},
               TestCaseWithMetadata{
@@ -5166,7 +4925,6 @@ term allTests =
                                     argument = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -5194,12 +4952,10 @@ term allTests =
                                     Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 5:int32}}}]})}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.partition.splitsBySatisfaction"}]}]},
           TestGroup{
             name = "boundaryCases",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -5222,7 +4978,6 @@ term allTests =
                                     argument = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -5249,7 +5004,6 @@ term allTests =
                                     Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]},
                                 Term{list = []})}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.partition.boundaryCases"}]},
               TestCaseWithMetadata{
@@ -5272,7 +5026,6 @@ term allTests =
                                     argument = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -5299,7 +5052,6 @@ term allTests =
                                     Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]})}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.partition.boundaryCases"}]},
               TestCaseWithMetadata{
@@ -5322,7 +5074,6 @@ term allTests =
                                     argument = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -5340,13 +5091,11 @@ term allTests =
                     expected = λ_. `term`
                           Term{
                             pair = (Term{list = []}, Term{list = []})}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.partition.boundaryCases"}]}]}],
         cases = []},
       TestGroup{
         name = "repeatsValueNTimes",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -5380,7 +5129,6 @@ term allTests =
                           Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                           Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                           Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}]}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.replicate.repeatsValueNTimes"}]},
           TestCaseWithMetadata{
@@ -5409,7 +5157,6 @@ term allTests =
                                 integer = IntegerValue{
                                   int32 = 1:int32}}}}}),
                 expected = λ_. `term` Term{list = []}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.replicate.repeatsValueNTimes"}]},
           TestCaseWithMetadata{
@@ -5440,7 +5187,6 @@ term allTests =
                 expected = λ_. `term`
                       Term{
                         list = [Term{literal = Literal{integer = IntegerValue{int32 = 99:int32}}}]}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.replicate.repeatsValueNTimes"}]},
           TestCaseWithMetadata{
@@ -5470,12 +5216,10 @@ term allTests =
                 expected = λ_. `term`
                       Term{
                         list = [Term{literal = Literal{string = "hello"}}, Term{literal = Literal{string = "hello"}}]}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.replicate.repeatsValueNTimes"}]}]},
       TestGroup{
         name = "reversesElementOrder",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -5506,7 +5250,6 @@ term allTests =
                           Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}},
                           Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                           Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}]}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.reverse.reversesElementOrder"}]},
           TestCaseWithMetadata{
@@ -5529,7 +5272,6 @@ term allTests =
                 expected = λ_. `term`
                       Term{
                         list = [Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}]}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.reverse.reversesElementOrder"}]},
           TestCaseWithMetadata{
@@ -5550,7 +5292,6 @@ term allTests =
                             argument = Term{
                               list = []}}}),
                 expected = λ_. `term` Term{list = []}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.reverse.reversesElementOrder"}]},
           TestCaseWithMetadata{
@@ -5577,7 +5318,6 @@ term allTests =
                         list = [
                           Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                           Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}]}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.reverse.reversesElementOrder"}]},
           TestCaseWithMetadata{
@@ -5606,12 +5346,10 @@ term allTests =
                           Term{literal = Literal{string = "c"}},
                           Term{literal = Literal{string = "b"}},
                           Term{literal = Literal{string = "a"}}]}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.reverse.reversesElementOrder"}]}]},
       TestGroup{
         name = "wrapsOneElement",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -5636,7 +5374,6 @@ term allTests =
                 expected = λ_. `term`
                       Term{
                         list = [Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}]}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.singleton.wrapsOneElement"}]},
           TestCaseWithMetadata{
@@ -5661,7 +5398,6 @@ term allTests =
                 expected = λ_. `term`
                       Term{
                         list = [Term{literal = Literal{integer = IntegerValue{int32 = -1:int32}}}]}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.singleton.wrapsOneElement"}]},
           TestCaseWithMetadata{
@@ -5686,7 +5422,6 @@ term allTests =
                 expected = λ_. `term`
                       Term{
                         list = [Term{literal = Literal{integer = IntegerValue{int32 = 0:int32}}}]}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.singleton.wrapsOneElement"}]},
           TestCaseWithMetadata{
@@ -5710,12 +5445,10 @@ term allTests =
                 expected = λ_. `term`
                       Term{
                         list = [Term{literal = Literal{string = "hello"}}]}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.singleton.wrapsOneElement"}]}]},
       TestGroup{
         name = "ordersAscending",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -5748,7 +5481,6 @@ term allTests =
                           Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}},
                           Term{literal = Literal{integer = IntegerValue{int32 = 4:int32}}},
                           Term{literal = Literal{integer = IntegerValue{int32 = 5:int32}}}]}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.sort.ordersAscending"}]},
           TestCaseWithMetadata{
@@ -5777,7 +5509,6 @@ term allTests =
                           Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                           Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                           Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.sort.ordersAscending"}]},
           TestCaseWithMetadata{
@@ -5806,7 +5537,6 @@ term allTests =
                           Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                           Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                           Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.sort.ordersAscending"}]},
           TestCaseWithMetadata{
@@ -5829,7 +5559,6 @@ term allTests =
                 expected = λ_. `term`
                       Term{
                         list = [Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}]}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.sort.ordersAscending"}]},
           TestCaseWithMetadata{
@@ -5850,7 +5579,6 @@ term allTests =
                             argument = Term{
                               list = []}}}),
                 expected = λ_. `term` Term{list = []}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.sort.ordersAscending"}]},
           TestCaseWithMetadata{
@@ -5883,7 +5611,6 @@ term allTests =
                           Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                           Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                           Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.sort.ordersAscending"}]},
           TestCaseWithMetadata{
@@ -5912,16 +5639,13 @@ term allTests =
                           Term{literal = Literal{string = "apple"}},
                           Term{literal = Literal{string = "banana"}},
                           Term{literal = Literal{string = "zebra"}}]}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.sort.ordersAscending"}]}]},
       TestGroup{
         name = "sortOn",
-        description = none,
         subgroups = [
           TestGroup{
             name = "ordersByKeyFunction",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -5954,7 +5678,6 @@ term allTests =
                               Term{literal = Literal{string = "hi"}},
                               Term{literal = Literal{string = "hello"}},
                               Term{literal = Literal{string = "world"}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.sortBy.ordersByKeyFunction"}]},
               TestCaseWithMetadata{
@@ -5987,7 +5710,6 @@ term allTests =
                               Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.sortBy.ordersByKeyFunction"}]},
               TestCaseWithMetadata{
@@ -6020,12 +5742,10 @@ term allTests =
                               Term{literal = Literal{integer = IntegerValue{int32 = -1:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = -3:int32}}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.sortBy.ordersByKeyFunction"}]}]},
           TestGroup{
             name = "boundaryInputs",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -6050,7 +5770,6 @@ term allTests =
                                 argument = Term{
                                   list = []}}}),
                     expected = λ_. `term` Term{list = []}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.sortBy.boundaryInputs"}]},
               TestCaseWithMetadata{
@@ -6077,13 +5796,11 @@ term allTests =
                     expected = λ_. `term`
                           Term{
                             list = [Term{literal = Literal{string = "test"}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.sortBy.boundaryInputs"}]}]}],
         cases = []},
       TestGroup{
         name = "splitsAtFirstNonMatch",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -6106,7 +5823,6 @@ term allTests =
                                 argument = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -6138,7 +5854,6 @@ term allTests =
                                 Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}},
                                 Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                 Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]})}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.span.splitsAtFirstNonMatch"}]},
           TestCaseWithMetadata{
@@ -6161,7 +5876,6 @@ term allTests =
                                 argument = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -6188,7 +5902,6 @@ term allTests =
                                 Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                 Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]},
                             Term{list = []})}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.span.splitsAtFirstNonMatch"}]},
           TestCaseWithMetadata{
@@ -6211,7 +5924,6 @@ term allTests =
                                 argument = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -6238,7 +5950,6 @@ term allTests =
                                 Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                 Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                 Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]})}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.span.splitsAtFirstNonMatch"}]},
           TestCaseWithMetadata{
@@ -6261,7 +5972,6 @@ term allTests =
                                 argument = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -6279,16 +5989,13 @@ term allTests =
                 expected = λ_. `term`
                       Term{
                         pair = (Term{list = []}, Term{list = []})}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.span.splitsAtFirstNonMatch"}]}]},
       TestGroup{
         name = "take",
-        description = none,
         subgroups = [
           TestGroup{
             name = "takesFromFront",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -6324,7 +6031,6 @@ term allTests =
                             list = [
                               Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.take.takesFromFront"}]},
               TestCaseWithMetadata{
@@ -6359,7 +6065,6 @@ term allTests =
                               Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.take.takesFromFront"}]},
               TestCaseWithMetadata{
@@ -6392,7 +6097,6 @@ term allTests =
                             list = [
                               Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.take.takesFromFront"}]},
               TestCaseWithMetadata{
@@ -6419,12 +6123,10 @@ term allTests =
                                 argument = Term{
                                   list = []}}}),
                     expected = λ_. `term` Term{list = []}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.take.takesFromFront"}]}]},
           TestGroup{
             name = "nonPositiveIsEmpty",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -6454,7 +6156,6 @@ term allTests =
                                     Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}}),
                     expected = λ_. `term` Term{list = []}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.take.nonPositiveIsEmpty"}]},
               TestCaseWithMetadata{
@@ -6484,13 +6185,11 @@ term allTests =
                                     Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}}),
                     expected = λ_. `term` Term{list = []}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.take.nonPositiveIsEmpty"}]}]}],
         cases = []},
       TestGroup{
         name = "swapsRowsAndColumns",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -6535,7 +6234,6 @@ term allTests =
                             list = [
                               Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 6:int32}}}]}]}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.transpose.swapsRowsAndColumns"}]},
           TestCaseWithMetadata{
@@ -6556,7 +6254,6 @@ term allTests =
                             argument = Term{
                               list = []}}}),
                 expected = λ_. `term` Term{list = []}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.transpose.swapsRowsAndColumns"}]},
           TestCaseWithMetadata{
@@ -6587,7 +6284,6 @@ term allTests =
                           Term{list = [Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}]},
                           Term{list = [Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]},
                           Term{list = [Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}]}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.transpose.swapsRowsAndColumns"}]},
           TestCaseWithMetadata{
@@ -6618,7 +6314,6 @@ term allTests =
                               Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}]}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.transpose.swapsRowsAndColumns"}]},
           TestCaseWithMetadata{
@@ -6661,16 +6356,13 @@ term allTests =
                               Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 5:int32}}}]},
                           Term{list = [Term{literal = Literal{integer = IntegerValue{int32 = 6:int32}}}]}]}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.lists.transpose.swapsRowsAndColumns"}]}]},
       TestGroup{
         name = "uncons",
-        description = none,
         subgroups = [
           TestGroup{
             name = "splitsHeadAndTail",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -6702,7 +6394,6 @@ term allTests =
                                       list = [
                                         Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                         Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]})}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.uncons.splitsHeadAndTail"}]},
               TestCaseWithMetadata{
@@ -6726,12 +6417,10 @@ term allTests =
                           Term{
                             optional = given Term{
                                 pair = (Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}, Term{list = []})}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.uncons.splitsHeadAndTail"}]}]},
           TestGroup{
             name = "noneWhenEmpty",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -6752,17 +6441,14 @@ term allTests =
                                 argument = Term{
                                   list = []}}}),
                     expected = λ_. `term` Term{optional = none}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.uncons.noneWhenEmpty"}]}]}],
         cases = []},
       TestGroup{
         name = "zip",
-        description = none,
         subgroups = [
           TestGroup{
             name = "pairsElementwise",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -6801,7 +6487,6 @@ term allTests =
                                 pair = (Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}, Term{literal = Literal{string = "b"}})},
                               Term{
                                 pair = (Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}, Term{literal = Literal{string = "c"}})}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.zip.pairsElementwise"}]},
               TestCaseWithMetadata{
@@ -6837,7 +6522,6 @@ term allTests =
                                 pair = (Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}, Term{literal = Literal{string = "a"}})},
                               Term{
                                 pair = (Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}, Term{literal = Literal{string = "b"}})}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.zip.pairsElementwise"}]},
               TestCaseWithMetadata{
@@ -6871,12 +6555,10 @@ term allTests =
                                 pair = (Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}, Term{literal = Literal{string = "a"}})},
                               Term{
                                 pair = (Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}, Term{literal = Literal{string = "b"}})}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.zip.pairsElementwise"}]}]},
           TestGroup{
             name = "emptyWhenEitherEmpty",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -6901,7 +6583,6 @@ term allTests =
                                 argument = Term{
                                   list = [Term{literal = Literal{string = "a"}}, Term{literal = Literal{string = "b"}}]}}}),
                     expected = λ_. `term` Term{list = []}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.zip.emptyWhenEitherEmpty"}]},
               TestCaseWithMetadata{
@@ -6928,7 +6609,6 @@ term allTests =
                                 argument = Term{
                                   list = []}}}),
                     expected = λ_. `term` Term{list = []}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.zip.emptyWhenEitherEmpty"}]},
               TestCaseWithMetadata{
@@ -6953,17 +6633,14 @@ term allTests =
                                 argument = Term{
                                   list = []}}}),
                     expected = λ_. `term` Term{list = []}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.zip.emptyWhenEitherEmpty"}]}]}],
         cases = []},
       TestGroup{
         name = "zipWith",
-        description = none,
         subgroups = [
           TestGroup{
             name = "combinesElementwiseByFunction",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -7003,7 +6680,6 @@ term allTests =
                               Term{literal = Literal{integer = IntegerValue{int32 = 5:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 7:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 9:int32}}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.zipWith.combinesElementwiseByFunction"}]},
               TestCaseWithMetadata{
@@ -7041,7 +6717,6 @@ term allTests =
                             list = [
                               Term{literal = Literal{integer = IntegerValue{int32 = 5:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 7:int32}}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.zipWith.combinesElementwiseByFunction"}]},
               TestCaseWithMetadata{
@@ -7079,7 +6754,6 @@ term allTests =
                             list = [
                               Term{literal = Literal{integer = IntegerValue{int32 = 5:int32}}},
                               Term{literal = Literal{integer = IntegerValue{int32 = 7:int32}}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.zipWith.combinesElementwiseByFunction"}]},
               TestCaseWithMetadata{
@@ -7110,12 +6784,10 @@ term allTests =
                     expected = λ_. `term`
                           Term{
                             list = [Term{literal = Literal{string = "a1"}}, Term{literal = Literal{string = "b2"}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.zipWith.combinesElementwiseByFunction"}]}]},
           TestGroup{
             name = "emptyWhenEitherEmpty",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -7147,7 +6819,6 @@ term allTests =
                                     Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                                     Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}}),
                     expected = λ_. `term` Term{list = []}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.zipWith.emptyWhenEitherEmpty"}]},
               TestCaseWithMetadata{
@@ -7179,7 +6850,6 @@ term allTests =
                                 argument = Term{
                                   list = []}}}),
                     expected = λ_. `term` Term{list = []}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.lists.zipWith.emptyWhenEitherEmpty"}]}]}],
         cases = []}],

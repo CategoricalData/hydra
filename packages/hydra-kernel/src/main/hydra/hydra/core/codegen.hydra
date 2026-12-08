@@ -341,16 +341,12 @@ term generateModuleDoc = λmod.
             Section{
               heading = Heading{
                 level = 2:int32,
-                content = [Inline{text = localNameOf (PrimitiveDefinition/name pd)}],
-                anchor = none},
+                content = [Inline{text = localNameOf (PrimitiveDefinition/name pd)}]},
               content = lists.concat
                   [
                     [
-                      Block{
-                        paragraph = Paragraph{
-                          content = [Inline{text = optionals.withDefault "*(undocumented)*" mdoc}],
-                          anchor = none}},
-                      Block{paragraph = Paragraph{content = [Inline{code = sig}], anchor = none}}],
+                      Block{paragraph = Paragraph{content = [Inline{text = optionals.withDefault "*(undocumented)*" mdoc}]}},
+                      Block{paragraph = Paragraph{content = [Inline{code = sig}]}}],
                     let params := TermSignature/parameters psig in
                     let result := TermSignature/result psig in
                     let returns := Block{
@@ -360,18 +356,17 @@ term generateModuleDoc = λmod.
                             (optionals.toList
                               (optionals.map
                                 (λd. Inline{text = strings.concat2 ": " d})
-                                (Result/description result))),
-                        anchor = none}} in
+                                (Result/description result)))}} in
                     ifElse
                       (lists.isEmpty params)
                       (ifElse (optionals.isGiven (Result/description result)) [returns] [])
                       [
-                        Block{paragraph = Paragraph{content = [Inline{strong = [Inline{text = "Parameters"}]}], anchor = none}},
+                        Block{paragraph = Paragraph{content = [Inline{strong = [Inline{text = "Parameters"}]}]}},
                         Block{
                           list = List{
                             ordered = false,
                             items = lists.map
-                                (λc. ListItem{[Block{paragraph = Paragraph{content = c, anchor = none}}]})
+                                (λc. ListItem{[Block{paragraph = Paragraph{content = c}}]})
                                 (lists.zipWith
                                   (λi, p. lists.concat2
                                       [
@@ -400,11 +395,9 @@ term generateModuleDoc = λmod.
                                 (λv. strings.concat2 (strings.concat2 "Deprecated since: " (Version/ v)) ".")
                                 mdepr in
                             let parts := lists.concat2 (optionals.toList availText) (optionals.toList deprText) in
-                            Paragraph{
-                              content = [Inline{emphasis = [Inline{text = strings.join " " parts}]}],
-                              anchor = none}})
+                            Paragraph{content = [Inline{emphasis = [Inline{text = strings.join " " parts}]}]}})
                       (optionals.toList mlifecycle),
-                    lists.map (λc. Block{paragraph = Paragraph{content = [Inline{text = c}], anchor = none}}) comments,
+                    lists.map (λc. Block{paragraph = Paragraph{content = [Inline{text = c}]}}) comments,
                     lists.map
                       (λp. Block{
                           paragraph = let pname := Provision/name p in
@@ -419,8 +412,7 @@ term generateModuleDoc = λmod.
                                     Inline{text = strings.concat2 (strings.concat2 (strings.concat2 (strings.concat2 "[" upperDashed) "] (") kindStr) ")"}]},
                                 Inline{text = strings.concat2 " " pstatement}],
                               anchor = given upperDashed}})
-                      provisions],
-              anchor = none},
+                      provisions]},
           term td = let mdoc := optionals.bind
                 (TermDefinition/metadata td)
                 (λem. EntityMetadata/description em) in
@@ -489,8 +481,7 @@ term generateModuleDoc = λmod.
                             (optionals.map
                               (λd. Inline{
                                   text = strings.concat2 ": " d})
-                              (Result/description result))),
-                      anchor = none}} in
+                              (Result/description result)))}} in
                   ifElse
                     (lists.isEmpty params)
                     (ifElse
@@ -499,12 +490,12 @@ term generateModuleDoc = λmod.
                       [returns]
                       [])
                     [
-                      Block{paragraph = Paragraph{content = [Inline{strong = [Inline{text = "Parameters"}]}], anchor = none}},
+                      Block{paragraph = Paragraph{content = [Inline{strong = [Inline{text = "Parameters"}]}]}},
                       Block{
                         list = List{
                           ordered = false,
                           items = lists.map
-                              (λc. ListItem{[Block{paragraph = Paragraph{content = c, anchor = none}}]})
+                              (λc. ListItem{[Block{paragraph = Paragraph{content = c}}]})
                               (lists.zipWith
                                 (λi, p. lists.concat2
                                     [
@@ -538,16 +529,12 @@ term generateModuleDoc = λmod.
             Section{
               heading = Heading{
                 level = 2:int32,
-                content = [Inline{text = localNameOf (TermDefinition/name td)}],
-                anchor = none},
+                content = [Inline{text = localNameOf (TermDefinition/name td)}]},
               content = lists.concat
                   [
                     [
-                      Block{
-                        paragraph = Paragraph{
-                          content = [Inline{text = optionals.withDefault "*(undocumented)*" mdoc}],
-                          anchor = none}},
-                      Block{paragraph = Paragraph{content = [Inline{code = sig}], anchor = none}}],
+                      Block{paragraph = Paragraph{content = [Inline{text = optionals.withDefault "*(undocumented)*" mdoc}]}},
+                      Block{paragraph = Paragraph{content = [Inline{code = sig}]}}],
                     extra,
                     lists.map
                       (λlc. Block{
@@ -560,11 +547,9 @@ term generateModuleDoc = λmod.
                                 (λv. strings.concat2 (strings.concat2 "Deprecated since: " (Version/ v)) ".")
                                 mdepr in
                             let parts := lists.concat2 (optionals.toList availText) (optionals.toList deprText) in
-                            Paragraph{
-                              content = [Inline{emphasis = [Inline{text = strings.join " " parts}]}],
-                              anchor = none}})
+                            Paragraph{content = [Inline{emphasis = [Inline{text = strings.join " " parts}]}]}})
                       (optionals.toList mlifecycle),
-                    lists.map (λc. Block{paragraph = Paragraph{content = [Inline{text = c}], anchor = none}}) comments,
+                    lists.map (λc. Block{paragraph = Paragraph{content = [Inline{text = c}]}}) comments,
                     lists.map
                       (λp. Block{
                           paragraph = let pname := Provision/name p in
@@ -579,8 +564,7 @@ term generateModuleDoc = λmod.
                                     Inline{text = strings.concat2 (strings.concat2 (strings.concat2 (strings.concat2 "[" upperDashed) "] (") kindStr) ")"}]},
                                 Inline{text = strings.concat2 " " pstatement}],
                               anchor = given upperDashed}})
-                      provisions],
-              anchor = none},
+                      provisions]},
           type tyd = let tbody := TypeDefinition/body tyd in
             let mdoc := optionals.match
                 (optionals.bind
@@ -615,23 +599,19 @@ term generateModuleDoc = λmod.
             Section{
               heading = Heading{
                 level = 2:int32,
-                content = [Inline{text = localNameOf (TypeDefinition/name tyd)}],
-                anchor = none},
+                content = [Inline{text = localNameOf (TypeDefinition/name tyd)}]},
               content = lists.concat
                   [
                     [
-                      Block{
-                        paragraph = Paragraph{
-                          content = [Inline{text = optionals.withDefault "*(undocumented)*" mdoc}],
-                          anchor = none}},
-                      Block{paragraph = Paragraph{content = [Inline{code = sig}], anchor = none}}],
+                      Block{paragraph = Paragraph{content = [Inline{text = optionals.withDefault "*(undocumented)*" mdoc}]}},
+                      Block{paragraph = Paragraph{content = [Inline{code = sig}]}}],
                     let fieldList := λlabel, fields. [
-                          Block{paragraph = Paragraph{content = [Inline{strong = [Inline{text = label}]}], anchor = none}},
+                          Block{paragraph = Paragraph{content = [Inline{strong = [Inline{text = label}]}]}},
                           Block{
                             list = List{
                               ordered = false,
                               items = lists.map
-                                  (λc. ListItem{[Block{paragraph = Paragraph{content = c, anchor = none}}]})
+                                  (λc. ListItem{[Block{paragraph = Paragraph{content = c}}]})
                                   (lists.map
                                     (λft. lists.concat2
                                         [
@@ -660,11 +640,9 @@ term generateModuleDoc = λmod.
                                 (λv. strings.concat2 (strings.concat2 "Deprecated since: " (Version/ v)) ".")
                                 mdepr in
                             let parts := lists.concat2 (optionals.toList availText) (optionals.toList deprText) in
-                            Paragraph{
-                              content = [Inline{emphasis = [Inline{text = strings.join " " parts}]}],
-                              anchor = none}})
+                            Paragraph{content = [Inline{emphasis = [Inline{text = strings.join " " parts}]}]}})
                       (optionals.toList mlifecycle),
-                    lists.map (λc. Block{paragraph = Paragraph{content = [Inline{text = c}], anchor = none}}) comments,
+                    lists.map (λc. Block{paragraph = Paragraph{content = [Inline{text = c}]}}) comments,
                     lists.map
                       (λp. Block{
                           paragraph = let pname := Provision/name p in
@@ -679,8 +657,7 @@ term generateModuleDoc = λmod.
                                     Inline{text = strings.concat2 (strings.concat2 (strings.concat2 (strings.concat2 "[" upperDashed) "] (") kindStr) ")"}]},
                                 Inline{text = strings.concat2 " " pstatement}],
                               anchor = given upperDashed}})
-                      provisions],
-              anchor = none}})
+                      provisions]}})
       (Module/definitions mod) in
   let introBlocks := let comments := optionals.withDefault
         []
@@ -688,10 +665,7 @@ term generateModuleDoc = λmod.
           (λem. EntityMetadata/comments em)
           (Module/metadata mod))
     in lists.map
-      (λc. Block{
-          paragraph = Paragraph{
-            content = [Inline{text = c}],
-            anchor = none}})
+      (λc. Block{paragraph = Paragraph{content = [Inline{text = c}]}})
       comments in
   Document{
     title = ModuleName/ (Module/name mod),
@@ -1004,7 +978,6 @@ term generateSourceFiles = λprintDefinitions, lang, doInfer, bsGraph, universeM
                                       (λb. Definition{
                                           term = TermDefinition{
                                             name = Binding/name b,
-                                            metadata = none,
                                             signature = optionals.map
                                                 typeSchemeToTermSignature
                                                 (Binding/typeScheme b),
@@ -1348,7 +1321,6 @@ term lowerPrimitiveDefinitions = λm.
             primitive pd = Definition{
               term = TermDefinition{
                 name = PrimitiveDefinition/name pd,
-                metadata = none,
                 signature = given primDefSig,
                 body = encode.packaging.primitiveDefinition pd}},
             _ = d})
@@ -1361,7 +1333,7 @@ term lowerPrimitiveDefinitions = λm.
         currentDeps in
     let newDeps := lists.concat2
         filteredDeps
-        [ModuleDependency{module = pkgNs, package = none}, ModuleDependency{module = coreNs, package = none}] in
+        [ModuleDependency{module = pkgNs}, ModuleDependency{module = coreNs}] in
     Module{
       name = Module/name m,
       metadata = Module/metadata m,
@@ -1410,7 +1382,6 @@ term moduleToSourceModule = λm.
       name = Name{strings.concat2
         (ModuleName/ sourceNs)
         ".module_"},
-      metadata = none,
       signature = given (typeSchemeToTermSignature
           TypeScheme{
             variables = [],
@@ -1426,9 +1397,8 @@ term moduleToSourceModule = λm.
             (ModuleName/ (Module/name m))),
         comments = [],
         seeAlso = [],
-        lifecycle = none,
         provisions = []},
-    dependencies = [ModuleDependency{module = modTypeNs, package = none}],
+    dependencies = [ModuleDependency{module = modTypeNs}],
     definitions = [moduleDef]}
 
 ## Build a graph from universe modules and working modules, using an explicit bootstrap graph
@@ -1553,7 +1523,6 @@ term refreshModule = λinferredElements, m. ifElse
                     (λb. Definition{
                         term = TermDefinition{
                           name = Binding/name b,
-                          metadata = none,
                           signature = optionals.map
                               typeSchemeToTermSignature
                               (Binding/typeScheme b),

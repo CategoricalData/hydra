@@ -377,47 +377,39 @@
 >## The default layout options, reproducing the historical, non-configurable behavior of printJson byte-for-byte: pretty-printed, two-space indent, 120-column adaptive width, no indent-depth limit.
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term defaultJsonWriterOptions =
+>term defaultJsonWriterOptions = JsonWriterOptions{compact = false, indent = "  ", maxLineWidth = 120:int32}
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
 #                             ^ source.hydra
 #                              ^ source.hydra keyword.operator.equals.hydra
->  JsonWriterOptions{compact = false, indent = "  ", maxLineWidth = 120:int32, maxIndentDepth = none}
-#^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                   ^ source.hydra punctuation.definition.fields.begin.hydra
-#                    ^^^^^^^ source.hydra variable.other.member.hydra
-#                           ^ source.hydra
-#                            ^ source.hydra keyword.operator.equals.hydra
-#                             ^ source.hydra
-#                              ^^^^^ source.hydra constant.language.boolean.hydra
-#                                   ^ source.hydra
-#                                    ^ source.hydra
-#                                     ^^^^^^ source.hydra variable.other.member.hydra
-#                                           ^ source.hydra
-#                                            ^ source.hydra keyword.operator.equals.hydra
-#                                             ^ source.hydra
-#                                              ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                               ^^ source.hydra string.quoted.double.hydra
-#                                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                  ^ source.hydra
-#                                                   ^ source.hydra
-#                                                    ^^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                                ^ source.hydra
-#                                                                 ^ source.hydra keyword.operator.equals.hydra
+#                               ^ source.hydra
+#                                ^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                 ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                                  ^^^^^^^ source.hydra variable.other.member.hydra
+#                                                         ^ source.hydra
+#                                                          ^ source.hydra keyword.operator.equals.hydra
+#                                                           ^ source.hydra
+#                                                            ^^^^^ source.hydra constant.language.boolean.hydra
+#                                                                 ^ source.hydra
 #                                                                  ^ source.hydra
-#                                                                   ^^^ source.hydra constant.numeric.integer.hydra
-#                                                                      ^ source.hydra punctuation.separator.type.hydra
-#                                                                       ^^^^^ source.hydra support.type.literal.integer.hydra
-#                                                                            ^ source.hydra
-#                                                                             ^ source.hydra
-#                                                                              ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                                                            ^ source.hydra
-#                                                                                             ^ source.hydra keyword.operator.equals.hydra
+#                                                                   ^^^^^^ source.hydra variable.other.member.hydra
+#                                                                         ^ source.hydra
+#                                                                          ^ source.hydra keyword.operator.equals.hydra
+#                                                                           ^ source.hydra
+#                                                                            ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                                                             ^^ source.hydra string.quoted.double.hydra
+#                                                                               ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                                ^ source.hydra
+#                                                                                 ^ source.hydra
+#                                                                                  ^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                              ^ source.hydra
-#                                                                                               ^^^^ source.hydra keyword.control.hydra
-#                                                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                               ^ source.hydra keyword.operator.equals.hydra
+#                                                                                                ^ source.hydra
+#                                                                                                 ^^^ source.hydra constant.numeric.integer.hydra
+#                                                                                                    ^ source.hydra punctuation.separator.type.hydra
+#                                                                                                     ^^^^^ source.hydra support.type.literal.integer.hydra
+#                                                                                                          ^ source.hydra punctuation.definition.fields.end.hydra
 >
 >## A half-block style (newline before content, none after) using the options' indent string.
 #^^ source.hydra comment.block.documentation.hydra

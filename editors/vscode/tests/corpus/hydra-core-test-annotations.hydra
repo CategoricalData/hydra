@@ -14,11 +14,9 @@ import hydra.core.testing
 term allTests =
   TestGroup{
     name = "annotations",
-    description = none,
     subgroups = [
       TestGroup{
         name = "arbitrary annotations",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -145,7 +143,6 @@ term allTests =
                                                                         literal = Literal{
                                                                           integer = IntegerValue{
                                                                             int32 = 42:int32}}}}}}}}}}}})]}}}}}]}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -272,7 +269,6 @@ term allTests =
                                                                         literal = Literal{
                                                                           integer = IntegerValue{
                                                                             int32 = -17:int32}}}}}}}}}}}})]}}}}}]}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -397,7 +393,6 @@ term allTests =
                                                                 term = Term{
                                                                   literal = Literal{
                                                                     string = "hello"}}}}}}}})]}}}}}]}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -485,7 +480,6 @@ term allTests =
                                       term = Term{
                                         literal = Literal{
                                           string = "value"}}}}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -573,7 +567,6 @@ term allTests =
                                       term = Term{
                                         literal = Literal{
                                           string = ""}}}}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -667,7 +660,6 @@ term allTests =
                                               literal = Literal{
                                                 integer = IntegerValue{
                                                   int32 = 123:int32}}}}}}}}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -713,7 +705,6 @@ term allTests =
                                                   integer = IntegerValue{
                                                     int16 = 42:int16}}}}}}}}}}}}}}),
                 expected = λ_. `term` Term{optional = none}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -753,7 +744,6 @@ term allTests =
                                           literal = Literal{
                                             string = "hello"}}}}}}}}}}),
                 expected = λ_. `term` Term{optional = none}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -833,7 +823,6 @@ term allTests =
                                                       integer = IntegerValue{
                                                         int32 = 42:int32}}}}}}}}}}}}}}}}),
                 expected = λ_. `term` Term{optional = none}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1013,7 +1002,6 @@ term allTests =
                                                                         literal = Literal{
                                                                           integer = IntegerValue{
                                                                             int32 = 200:int32}}}}}}}}}}}})]}}}}}]}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1201,7 +1189,6 @@ term allTests =
                                                                         literal = Literal{
                                                                           integer = IntegerValue{
                                                                             int32 = 0:int32}}}}}}}}}}}})]}}}}}]}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1344,7 +1331,6 @@ term allTests =
                                                                 term = Term{
                                                                   literal = Literal{
                                                                     string = "outer"}}}}}}}})]}}}}}]}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1497,7 +1483,6 @@ term allTests =
                                                                 term = Term{
                                                                   literal = Literal{
                                                                     string = "new"}}}}}}}})]}}}}}]}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1658,7 +1643,6 @@ term allTests =
                                                                         literal = Literal{
                                                                           integer = IntegerValue{
                                                                             int32 = 999:int32}}}}}}}}}}}})]}}}}}]}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1755,7 +1739,6 @@ term allTests =
                                           literal = Literal{
                                             integer = IntegerValue{
                                               int64 = 137:int64}}}}}}}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1846,7 +1829,6 @@ term allTests =
                                   term = Term{
                                     literal = Literal{
                                       string = "test"}}}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2029,7 +2011,6 @@ term allTests =
                                                                         literal = Literal{
                                                                           integer = IntegerValue{
                                                                             int32 = 200:int32}}}}}}}}}}}})]}}}}}]}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2204,12 +2185,10 @@ term allTests =
                                                                         literal = Literal{
                                                                           integer = IntegerValue{
                                                                             int32 = 1:int32}}}}}}}}}}}})]}}}}}]}}}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "descriptions",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -2306,7 +2285,6 @@ term allTests =
                                                                 term = Term{
                                                                   literal = Literal{
                                                                     string = "my description"}}}}}}}})]}}}}}]}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2415,7 +2393,6 @@ term allTests =
                                                                 term = Term{
                                                                   literal = Literal{
                                                                     string = ""}}}}}}}})]}}}}}]}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2512,7 +2489,6 @@ term allTests =
                                                                 term = Term{
                                                                   literal = Literal{
                                                                     string = "A longer description with spaces"}}}}}}}})]}}}}}]}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2573,7 +2549,6 @@ term allTests =
                             optional = given Term{
                                 literal = Literal{
                                   string = "hello"}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2628,7 +2603,6 @@ term allTests =
                             optional = given Term{
                                 literal = Literal{
                                   string = ""}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2683,7 +2657,6 @@ term allTests =
                             optional = given Term{
                                 literal = Literal{
                                   string = "desc"}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2732,7 +2705,6 @@ term allTests =
                       Term{
                         either = right Term{
                             optional = none}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2775,7 +2747,6 @@ term allTests =
                       Term{
                         either = right Term{
                             optional = none}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2824,7 +2795,6 @@ term allTests =
                       Term{
                         either = right Term{
                             optional = none}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2931,7 +2901,6 @@ term allTests =
                                                                 term = Term{
                                                                   literal = Literal{
                                                                     string = "outer"}}}}}}}})]}}}}}]}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3050,7 +3019,6 @@ term allTests =
                                                                 term = Term{
                                                                   literal = Literal{
                                                                     string = "new"}}}}}}}})]}}}}}]}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3121,7 +3089,6 @@ term allTests =
                                           literal = Literal{
                                             integer = IntegerValue{
                                               int64 = 137:int64}}}}}}}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3180,12 +3147,10 @@ term allTests =
                                   term = Term{
                                     literal = Literal{
                                       string = "test"}}}}}}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "layered annotations",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -3231,7 +3196,6 @@ term allTests =
                                                   integer = IntegerValue{
                                                     int32 = 42:int32}}}}}}}}}}}}}}),
                 expected = λ_. `term` Term{optional = none}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3349,7 +3313,6 @@ term allTests =
                                               literal = Literal{
                                                 integer = IntegerValue{
                                                   int32 = 1:int32}}}}}}}}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3519,7 +3482,6 @@ term allTests =
                                               literal = Literal{
                                                 integer = IntegerValue{
                                                   int32 = 1:int32}}}}}}}}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3689,7 +3651,6 @@ term allTests =
                                               literal = Literal{
                                                 integer = IntegerValue{
                                                   int32 = 2:int32}}}}}}}}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3911,7 +3872,6 @@ term allTests =
                                               literal = Literal{
                                                 integer = IntegerValue{
                                                   int32 = 2:int32}}}}}}}}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -4133,7 +4093,6 @@ term allTests =
                                               literal = Literal{
                                                 integer = IntegerValue{
                                                   int32 = 99:int32}}}}}}}}}}}}}}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}

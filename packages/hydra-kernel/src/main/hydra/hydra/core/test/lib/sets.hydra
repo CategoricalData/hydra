@@ -13,11 +13,9 @@ import hydra.core.testing
 term allTests =
   TestGroup{
     name = "hydra.core.lib.sets primitives",
-    description = none,
     subgroups = [
       TestGroup{
         name = "hasNoElements",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -28,12 +26,10 @@ term allTests =
                       sets.empty,
                 expected = λ_. (λs. `set` (λn. printInt32 n) s)
                       set{}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.sets.empty.hasNoElements"}]}]},
       TestGroup{
         name = "wrapsOneElement",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -44,16 +40,13 @@ term allTests =
                       (sets.singleton 42:int32),
                 expected = λ_. (λs. `set` (λn. printInt32 n) s)
                       set{42:int32}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.sets.singleton.wrapsOneElement"}]}]},
       TestGroup{
         name = "fromList",
-        description = none,
         subgroups = [
           TestGroup{
             name = "collectsDistinctElements",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -65,7 +58,6 @@ term allTests =
                             [1:int32, 2:int32, 3:int32]),
                     expected = λ_. (λs. `set` (λn. printInt32 n) s)
                           set{1:int32, 2:int32, 3:int32}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.fromList.collectsDistinctElements"}]},
               TestCaseWithMetadata{
@@ -77,12 +69,10 @@ term allTests =
                             [1:int32, 2:int32, 1:int32, 3:int32]),
                     expected = λ_. (λs. `set` (λn. printInt32 n) s)
                           set{1:int32, 2:int32, 3:int32}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.fromList.collectsDistinctElements"}]}]},
           TestGroup{
             name = "emptyListYieldsEmptySet",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -93,17 +83,14 @@ term allTests =
                           (sets.fromList []),
                     expected = λ_. (λs. `set` (λn. printInt32 n) s)
                           set{}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.fromList.emptyListYieldsEmptySet"}]}]}],
         cases = []},
       TestGroup{
         name = "toList",
-        description = none,
         subgroups = [
           TestGroup{
             name = "ordersAscending",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -115,7 +102,6 @@ term allTests =
                             set{1:int32, 2:int32, 3:int32}),
                     expected = λ_. (λxs. `list` (λn. printInt32 n) xs)
                           [1:int32, 2:int32, 3:int32]}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.toList.ordersAscending"}]},
               TestCaseWithMetadata{
@@ -127,12 +113,10 @@ term allTests =
                             set{1:int32, 2:int32, 3:int32}),
                     expected = λ_. (λxs. `list` (λn. printInt32 n) xs)
                           [1:int32, 2:int32, 3:int32]}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.toList.ordersAscending"}]}]},
           TestGroup{
             name = "emptySetYieldsEmptyList",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -143,17 +127,14 @@ term allTests =
                           (sets.toList set{}),
                     expected = λ_. (λxs. `list` (λn. printInt32 n) xs)
                           []}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.toList.emptySetYieldsEmptyList"}]}]}],
         cases = []},
       TestGroup{
         name = "insert",
-        description = none,
         subgroups = [
           TestGroup{
             name = "addsElement",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -170,7 +151,6 @@ term allTests =
                             2:int32,
                             3:int32,
                             4:int32}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.insert.addsElement"}]},
               TestCaseWithMetadata{
@@ -181,12 +161,10 @@ term allTests =
                           (sets.insert 1:int32 set{}),
                     expected = λ_. (λs. `set` (λn. printInt32 n) s)
                           set{1:int32}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.insert.addsElement"}]}]},
           TestGroup{
             name = "noOpWhenAlreadyPresent",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -199,17 +177,14 @@ term allTests =
                             set{1:int32, 2:int32, 3:int32}),
                     expected = λ_. (λs. `set` (λn. printInt32 n) s)
                           set{1:int32, 2:int32, 3:int32}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.insert.noOpWhenAlreadyPresent"}]}]}],
         cases = []},
       TestGroup{
         name = "delete",
-        description = none,
         subgroups = [
           TestGroup{
             name = "removesElement",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -222,12 +197,10 @@ term allTests =
                             set{1:int32, 2:int32, 3:int32}),
                     expected = λ_. (λs. `set` (λn. printInt32 n) s)
                           set{1:int32, 3:int32}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.delete.removesElement"}]}]},
           TestGroup{
             name = "noOpWhenAbsentOrEmpty",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -240,7 +213,6 @@ term allTests =
                             set{1:int32, 2:int32, 3:int32}),
                     expected = λ_. (λs. `set` (λn. printInt32 n) s)
                           set{1:int32, 2:int32, 3:int32}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.delete.noOpWhenAbsentOrEmpty"}]},
               TestCaseWithMetadata{
@@ -251,17 +223,14 @@ term allTests =
                           (sets.delete 1:int32 set{}),
                     expected = λ_. (λs. `set` (λn. printInt32 n) s)
                           set{}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.delete.noOpWhenAbsentOrEmpty"}]}]}],
         cases = []},
       TestGroup{
         name = "member",
-        description = none,
         subgroups = [
           TestGroup{
             name = "testsSetMembership",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -273,12 +242,10 @@ term allTests =
                             2:int32
                             set{1:int32, 2:int32, 3:int32}),
                     expected = λ_. (λb. printBoolean b) true}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.member.testsSetMembership"}]}]},
           TestGroup{
             name = "falseWhenAbsentOrEmpty",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -290,7 +257,6 @@ term allTests =
                             4:int32
                             set{1:int32, 2:int32, 3:int32}),
                     expected = λ_. (λb. printBoolean b) false}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.member.falseWhenAbsentOrEmpty"}]},
               TestCaseWithMetadata{
@@ -300,13 +266,11 @@ term allTests =
                     actual = λ_. (λb. printBoolean b)
                           (sets.member 1:int32 set{}),
                     expected = λ_. (λb. printBoolean b) false}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.member.falseWhenAbsentOrEmpty"}]}]}],
         cases = []},
       TestGroup{
         name = "countsElements",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -316,7 +280,6 @@ term allTests =
                 actual = λ_. (λn. printInt32 n)
                       (sets.size set{1:int32, 2:int32, 3:int32}),
                 expected = λ_. (λn. printInt32 n) 3:int32}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.sets.size.countsElements"}]},
           TestCaseWithMetadata{
@@ -326,7 +289,6 @@ term allTests =
                 actual = λ_. (λn. printInt32 n)
                       (sets.size set{42:int32}),
                 expected = λ_. (λn. printInt32 n) 1:int32}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.sets.size.countsElements"}]},
           TestCaseWithMetadata{
@@ -335,12 +297,10 @@ term allTests =
               universal = UniversalTestCase{
                 actual = λ_. (λn. printInt32 n) (sets.size set{}),
                 expected = λ_. (λn. printInt32 n) 0:int32}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.sets.size.countsElements"}]}]},
       TestGroup{
         name = "testsZeroSize",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -350,7 +310,6 @@ term allTests =
                 actual = λ_. (λb. printBoolean b)
                       (sets.isEmpty set{}),
                 expected = λ_. (λb. printBoolean b) true}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.sets.isEmpty.testsZeroSize"}]},
           TestCaseWithMetadata{
@@ -360,16 +319,13 @@ term allTests =
                 actual = λ_. (λb. printBoolean b)
                       (sets.isEmpty set{1:int32, 2:int32}),
                 expected = λ_. (λb. printBoolean b) false}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.sets.isEmpty.testsZeroSize"}]}]},
       TestGroup{
         name = "union",
-        description = none,
         subgroups = [
           TestGroup{
             name = "keepsElementsInEither",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -382,12 +338,10 @@ term allTests =
                             set{2:int32, 3:int32}),
                     expected = λ_. (λs. `set` (λn. printInt32 n) s)
                           set{1:int32, 2:int32, 3:int32}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.union.keepsElementsInEither"}]}]},
           TestGroup{
             name = "identityWhenEitherEmpty",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -398,7 +352,6 @@ term allTests =
                           (sets.union set{1:int32, 2:int32} set{}),
                     expected = λ_. (λs. `set` (λn. printInt32 n) s)
                           set{1:int32, 2:int32}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.union.identityWhenEitherEmpty"}]},
               TestCaseWithMetadata{
@@ -409,17 +362,14 @@ term allTests =
                           (sets.union set{} set{1:int32, 2:int32}),
                     expected = λ_. (λs. `set` (λn. printInt32 n) s)
                           set{1:int32, 2:int32}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.union.identityWhenEitherEmpty"}]}]}],
         cases = []},
       TestGroup{
         name = "unions",
-        description = none,
         subgroups = [
           TestGroup{
             name = "keepsElementsInAny",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -435,7 +385,6 @@ term allTests =
                             2:int32,
                             3:int32,
                             4:int32}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.unions.keepsElementsInAny"}]},
               TestCaseWithMetadata{
@@ -447,7 +396,6 @@ term allTests =
                             [set{1:int32, 2:int32}, set{}, set{3:int32}]),
                     expected = λ_. (λs. `set` (λn. printInt32 n) s)
                           set{1:int32, 2:int32, 3:int32}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.unions.keepsElementsInAny"}]},
               TestCaseWithMetadata{
@@ -459,12 +407,10 @@ term allTests =
                             [set{1:int32, 2:int32, 3:int32}]),
                     expected = λ_. (λs. `set` (λn. printInt32 n) s)
                           set{1:int32, 2:int32, 3:int32}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.unions.keepsElementsInAny"}]}]},
           TestGroup{
             name = "emptyListOfSetsYieldsEmptySet",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -475,17 +421,14 @@ term allTests =
                           (sets.unions []),
                     expected = λ_. (λs. `set` (λn. printInt32 n) s)
                           set{}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.unions.emptyListOfSetsYieldsEmptySet"}]}]}],
         cases = []},
       TestGroup{
         name = "intersection",
-        description = none,
         subgroups = [
           TestGroup{
             name = "keepsElementsInBoth",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -498,12 +441,10 @@ term allTests =
                             set{2:int32, 3:int32, 4:int32}),
                     expected = λ_. (λs. `set` (λn. printInt32 n) s)
                           set{2:int32, 3:int32}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.intersection.keepsElementsInBoth"}]}]},
           TestGroup{
             name = "emptyWhenNoOverlapOrEitherEmpty",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -516,7 +457,6 @@ term allTests =
                             set{3:int32, 4:int32}),
                     expected = λ_. (λs. `set` (λn. printInt32 n) s)
                           set{}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.intersection.emptyWhenNoOverlapOrEitherEmpty"}]},
               TestCaseWithMetadata{
@@ -529,17 +469,14 @@ term allTests =
                             set{}),
                     expected = λ_. (λs. `set` (λn. printInt32 n) s)
                           set{}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.intersection.emptyWhenNoOverlapOrEitherEmpty"}]}]}],
         cases = []},
       TestGroup{
         name = "difference",
-        description = none,
         subgroups = [
           TestGroup{
             name = "removesElementsOfSecondSet",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -552,7 +489,6 @@ term allTests =
                             set{2:int32, 4:int32}),
                     expected = λ_. (λs. `set` (λn. printInt32 n) s)
                           set{1:int32, 3:int32}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.difference.removesElementsOfSecondSet"}]},
               TestCaseWithMetadata{
@@ -565,12 +501,10 @@ term allTests =
                             set{3:int32, 4:int32}),
                     expected = λ_. (λs. `set` (λn. printInt32 n) s)
                           set{1:int32, 2:int32}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.difference.removesElementsOfSecondSet"}]}]},
           TestGroup{
             name = "identityWhenSecondEmpty",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -583,17 +517,14 @@ term allTests =
                             set{}),
                     expected = λ_. (λs. `set` (λn. printInt32 n) s)
                           set{1:int32, 2:int32}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.difference.identityWhenSecondEmpty"}]}]}],
         cases = []},
       TestGroup{
         name = "map",
-        description = none,
         subgroups = [
           TestGroup{
             name = "appliesFunctionToEachElement",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -606,12 +537,10 @@ term allTests =
                             set{1:int32, 2:int32, 3:int32}),
                     expected = λ_. (λs. `set` (λn. printInt32 n) s)
                           set{2:int32, 4:int32, 6:int32}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.map.appliesFunctionToEachElement"}]}]},
           TestGroup{
             name = "emptyInput",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -622,7 +551,6 @@ term allTests =
                           (sets.map (λx. mul x 2:int32) set{}),
                     expected = λ_. (λs. `set` (λn. printInt32 n) s)
                           set{}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.sets.map.emptyInput"}]}]}],
         cases = []}],

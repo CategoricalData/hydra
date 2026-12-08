@@ -7,13 +7,12 @@ import hydra.core.names
 import hydra.core.testing
 
 ## Test cases for hydra.core.names
-term allTests = TestGroup{name = "names", description = none, subgroups = [composeProvisionNameTests], cases = []}
+term allTests = TestGroup{name = "names", subgroups = [composeProvisionNameTests], cases = []}
 
 ## Test cases for composeProvisionName
 term composeProvisionNameTests =
   TestGroup{
     name = "composeProvisionName",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -25,7 +24,6 @@ term composeProvisionNameTests =
                     Name{"hydra.core.lib.lists.concat"}
                     "emptyLists"),
             expected = λ_. "hydra.core.lib.lists.concat.emptyLists"}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -37,7 +35,6 @@ term composeProvisionNameTests =
                     Name{"concat"}
                     "emptyLists"),
             expected = λ_. "concat.emptyLists"}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -49,7 +46,6 @@ term composeProvisionNameTests =
                     Name{"hydra.core.model"}
                     "termOrdering"),
             expected = λ_. "hydra.core.model.termOrdering"}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -63,6 +59,5 @@ term composeProvisionNameTests =
                       "concat")
                     "emptyLists"),
             expected = λ_. "hydra.core.lib.lists.concat.emptyLists"}},
-        description = none,
         tags = [],
         provisions = []}]}

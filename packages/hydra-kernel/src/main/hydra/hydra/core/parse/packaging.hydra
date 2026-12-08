@@ -603,6 +603,106 @@ term expandTypeNameRefSelfAware = λmodName, aliases, ownNames, bound, n.
         n)
       expanded)
 
+## Fill missing optional fields in a definition's term bodies, per the type env (#877)
+term fillOptionalFieldsInDefinition = λenv, def.
+  let fill := λdname, t. eithers.bimap
+        (λe. strings.concat [Name/ dname, ": ", e])
+        (λx. x)
+        (fillOptionalFieldsInTerm env t)
+  in case Definition def {
+    type _ = right def,
+    term td = eithers.map
+        (λbody. Definition{
+            term = TermDefinition{
+              name = TermDefinition/name td,
+              metadata = TermDefinition/metadata td,
+              signature = TermDefinition/signature td,
+              body = body}})
+        (fill (TermDefinition/name td) (TermDefinition/body td)),
+    primitive pd = eithers.map
+        (λimpl. Definition{
+            primitive = PrimitiveDefinition{
+              name = PrimitiveDefinition/name pd,
+              metadata = PrimitiveDefinition/metadata pd,
+              signature = PrimitiveDefinition/signature pd,
+              isPure = PrimitiveDefinition/isPure pd,
+              isTotal = PrimitiveDefinition/isTotal pd,
+              defaultImplementation = impl}})
+        (eithers.mapOptional
+          (fill (PrimitiveDefinition/name pd))
+          (PrimitiveDefinition/defaultImplementation pd))}
+
+## Fill missing optional fields in every definition of a module, per the type env (#877)
+term fillOptionalFieldsInModule = λenv, mod. eithers.map
+    (λdefs. Module{
+        name = Module/name mod,
+        metadata = Module/metadata mod,
+        dependencies = Module/dependencies mod,
+        definitions = defs})
+    (eithers.mapList
+      (fillOptionalFieldsInDefinition env)
+      (Module/definitions mod))
+
+## Fill a record term's missing optional fields with none, per the type env; a missing required field is an error (#877)
+term fillOptionalFieldsInTerm = λenv, t0.
+  let rewrite := λrecurse, `term`. case Term `term` {
+        record r = let tname := Record/typeName r in
+          let flds := Record/fields r in
+          optionals.match
+            (optionals.bind
+              (maps.lookup tname env)
+              recordFieldTypesOf)
+            (recurse `term`)
+            (λfts.
+              let `given` := maps.fromList
+                  (lists.map
+                    (λf. (Field/name f, Field/term f))
+                    flds) in
+              let schemaNames := sets.fromList
+                  (lists.map (λft. FieldType/name ft) fts) in
+              let wellFormed := and
+                  (equal
+                    (maps.size `given`)
+                    (lists.length flds))
+                  (lists.isEmpty
+                    (lists.filter
+                      (λf. not
+                          (sets.member (Field/name f) schemaNames))
+                      flds)) in
+              ifElse
+                (and
+                  wellFormed
+                  (not
+                    (equal
+                      (lists.length flds)
+                      (lists.length fts))))
+                (eithers.bind
+                  (eithers.mapList
+                    (λft.
+                      let fname := FieldType/name ft
+                      in optionals.match
+                        (maps.lookup fname `given`)
+                        (ifElse
+                          (isOptionalType (FieldType/type ft))
+                          (right Field{
+                            name = fname,
+                            term = Term{
+                              optional = none}})
+                          (left (strings.concat
+                            ["record term of type ", Name/ tname, " is missing required field ", Name/ fname])))
+                        (λt. right Field{
+                            name = fname,
+                            term = t}))
+                    fts)
+                  (λfilled. recurse
+                      Term{
+                        record = Record{
+                          typeName = tname,
+                          fields = filled}}))
+                (recurse `term`)),
+        _ = recurse `term`}
+  in rewriteTermM rewrite t0
+
 ## Parse a bare dotted name (TODO: backtick-escaped form per syntax.md 2.4)
 term identifier = token (parsers.map (λxs. strings.fromList xs) (parsers.some (parsers.satisfy (λc. isAlphaNum c))))
 
@@ -617,6 +717,9 @@ term importDecl =
             (λmalias. parsers.bind
                 (parsers.optional modulePackage)
                 (λmpkg. parsers.pure (ModuleDependency{module = modName, package = mpkg}, malias)))))
+
+## True iff a type (after stripping annotations) is an optional type (#877)
+term isOptionalType = λtyp. case Type (deannotateType typ) {optional _ = true, _ = false}
 
 ## True iff a type (after stripping foralls/annotations) is a union type (#809)
 term isUnionType = λtyp. case Type (deannotateType (deannotateTypeParameters typ)) {union _ = true, _ = false}
@@ -900,7 +1003,10 @@ term parseModuleRaw = λinput. case ParseResult (parsers.runParser (parsers.bind
     success s = let remainder := ParseSuccess/remainder s
       in ifElse
         (lists.isEmpty (ParseInput/codepoints remainder))
-        (right (ParseSuccess/value s))
+        (let parsed := ParseSuccess/value s
+        in fillOptionalFieldsInModule
+          (typeEnvFromDefinitions (Module/definitions parsed))
+          parsed)
         (left (formatParseFailure
           input
           (ParseInput/offset remainder)
@@ -951,6 +1057,22 @@ term parseModuleWith = λuniverse, unionTypeNames, input. eithers.bind
             dependencies = Module/dependencies parsed,
             definitions = cdefs}))
 
+## Parse a module against the universe and a type env, filling missing optional fields with none (#877)
+term parseModuleWithTypes = λuniverse, typeEnv, input.
+  let unionNames := sets.fromList
+      (lists.map
+        (λp. first p)
+        (lists.filter
+          (λp. isUnionType (second p))
+          (maps.toList typeEnv)))
+  in eithers.bind
+    (parseModuleWith universe unionNames input)
+    (λm. fillOptionalFieldsInModule
+        (maps.union
+          (typeEnvFromDefinitions (Module/definitions m))
+          typeEnv)
+        m)
+
 ## Parse several '.hydra' sources (path, text) that may reference each other and the given dependency modules (#842)
 term parseModules = λdepModules, sources.
   let parseOne := λpathText.
@@ -991,12 +1113,12 @@ term parseModules = λdepModules, sources.
         dupError
         (let allMods := lists.concat2 depModules pass1 in
         let universe := universeNamesOf allMods in
-        let unionNames := unionTypeNamesOf allMods in
+        let typeEnv := typeEnvOf allMods in
         eithers.mapList
           (λpathText. eithers.bimap
               (λe. strings.concat [first pathText, ": ", e])
               (λm. m)
-              (parseModuleWith universe unionNames (second pathText)))
+              (parseModuleWithTypes universe typeEnv (second pathText)))
           sources)
         (λerr. left err))
 
@@ -1329,7 +1451,6 @@ term reattachTermDescriptionToBody = λmmeta, t. optionals.match
           let newMmeta := ifElse
               hasOtherFields
               (given EntityMetadata{
-                description = none,
                 comments = restComments,
                 seeAlso = restSeeAlso,
                 lifecycle = restLifecycle,
@@ -1362,13 +1483,15 @@ term reattachTypeDescriptionToBody = λmmeta, t. optionals.match
           let newMmeta := ifElse
               hasOtherFields
               (given EntityMetadata{
-                description = none,
                 comments = restComments,
                 seeAlso = restSeeAlso,
                 lifecycle = restLifecycle,
                 provisions = restProvisions})
               none in
           (newMmeta, newT)))
+
+## The field types of a record type (after stripping foralls/annotations), if it is one (#877)
+term recordFieldTypesOf = λtyp. case Type (deannotateType (deannotateTypeParameters typ)) {record rt = given rt, _ = none}
 
 ## Requalify a primitive's provision names to '<module>.<primitive>.<name>' (#711/#837)
 term requalifyProvisionNamesForPrimitive = λmodName, local, mmeta. optionals.map
@@ -2000,6 +2123,9 @@ term typeEnvFromDefinitions = λdefs. maps.fromList
             type td = given (TypeDefinition/name td, TypeScheme/body (TypeDefinition/body td)),
             _ = none})
         defs))
+
+## Map every type definition across a list of modules to its scheme body (#877)
+term typeEnvOf = λmods. typeEnvFromDefinitions (lists.concat (lists.map (λmod. Module/definitions mod) mods))
 
 ## Build the flat set of fully-qualified union type names across a list of modules (#842)
 term unionTypeNamesOf = λmods. sets.fromList

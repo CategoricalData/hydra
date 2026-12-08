@@ -17,7 +17,6 @@ import hydra.core.testing
 term allTests =
   TestGroup{
     name = "inference",
-    description = none,
     subgroups = [
       algebraicTypes.allTests,
       algorithmW.allTests,

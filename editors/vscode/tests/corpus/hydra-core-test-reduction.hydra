@@ -13,11 +13,9 @@ import hydra.core.testing
 term allTests =
   TestGroup{
     name = "reduction",
-    description = none,
     subgroups = [
       TestGroup{
         name = "beta reduction",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -36,7 +34,6 @@ term allTests =
                             function = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{
                                   variable = Name{"x"}}}},
                             argument = Term{
@@ -48,7 +45,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             int32 = 42:int32}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -67,7 +63,6 @@ term allTests =
                             function = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
@@ -81,7 +76,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             int32 = 1:int32}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -102,11 +96,9 @@ term allTests =
                                 function = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"y"},
-                                        domain = none,
                                         body = Term{
                                           variable = Name{"x"}}}}}},
                                 argument = Term{
@@ -122,12 +114,10 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             int32 = 1:int32}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "monomorphic primitives",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -152,7 +142,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "HELLO"}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -177,7 +166,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "HELLO WORLD"}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -202,7 +190,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = ""}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -227,7 +214,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "hello"}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -253,7 +239,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             int32 = 5:int32}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -279,7 +264,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             int32 = 0:int32}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -312,7 +296,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             int32 = 8:int32}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -345,7 +328,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             int32 = -7:int32}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -378,7 +360,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             int32 = 42:int32}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -411,7 +392,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             int32 = 7:int32}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -444,7 +424,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             int32 = 42:int32}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -477,7 +456,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             int32 = 0:int32}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -511,7 +489,6 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = 5:int32}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -545,7 +522,6 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = 2:int32}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -577,7 +553,6 @@ term allTests =
                           Term{literal = Literal{string = "a"}},
                           Term{literal = Literal{string = "b"}},
                           Term{literal = Literal{string = "c"}}]}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -607,12 +582,10 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "helloworld"}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "polymorphic primitives",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -640,7 +613,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             int32 = 3:int32}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -665,7 +637,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             int32 = 2:int32}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -690,7 +661,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             int32 = 0:int32}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -715,7 +685,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             int32 = 1:int32}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -744,7 +713,6 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = 10:int32}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -769,7 +737,6 @@ term allTests =
                         optional = given Term{
                             literal = Literal{
                               string = "first"}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -798,7 +765,6 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = 30:int32}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -833,7 +799,6 @@ term allTests =
                           Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                           Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}},
                           Term{literal = Literal{integer = IntegerValue{int32 = 4:int32}}}]}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -864,7 +829,6 @@ term allTests =
                         list = [
                           Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                           Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -893,7 +857,6 @@ term allTests =
                           Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}},
                           Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                           Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}]}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -914,12 +877,10 @@ term allTests =
                             argument = Term{
                               list = []}}}),
                 expected = λ_. `term` Term{list = []}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "nullary primitives",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -944,12 +905,10 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             int32 = 0:int32}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "literals as values",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -972,7 +931,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             int32 = 42:int32}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -995,7 +953,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             int32 = -17:int32}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1018,7 +975,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             int32 = 0:int32}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1039,7 +995,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "hello"}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1060,7 +1015,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = ""}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1081,7 +1035,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "hello\nworld\ttab"}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1102,7 +1055,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = true}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1123,7 +1075,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = false}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1146,7 +1097,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = 3.14:float64}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1169,7 +1119,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = -2.718:float64}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1192,12 +1141,10 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = 0.0:float64}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "list reduction",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1213,7 +1160,6 @@ term allTests =
                         true
                         Term{list = []}),
                 expected = λ_. `term` Term{list = []}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1238,7 +1184,6 @@ term allTests =
                           Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                           Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}},
                           Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1259,18 +1204,15 @@ term allTests =
                                 function = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{variable = Name{"x"}}}},
                                 argument = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}}]}),
                 expected = λ_. `term`
                       Term{
                         list = [Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}]}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "optional reduction",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1286,7 +1228,6 @@ term allTests =
                         true
                         Term{optional = none}),
                 expected = λ_. `term` Term{optional = none}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1311,7 +1252,6 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = 42:int32}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1331,7 +1271,6 @@ term allTests =
                                 function = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       variable = Name{"x"}}}},
                                 argument = Term{
@@ -1344,12 +1283,10 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = 42:int32}}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "alpha conversion",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1362,7 +1299,6 @@ term allTests =
                         Name{"y"}
                         Term{variable = Name{"x"}}),
                 expected = λ_. `term` Term{variable = Name{"y"}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1378,7 +1314,6 @@ term allTests =
                 expected = λ_. `term`
                       Term{
                         list = [Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}, Term{variable = Name{"y"}}]}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1392,7 +1327,6 @@ term allTests =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"z"},
-                            domain = none,
                             body = Term{
                               list = [
                                 Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
@@ -1402,13 +1336,11 @@ term allTests =
                       Term{
                         lambda = Lambda{
                           parameter = Name{"z"},
-                          domain = none,
                           body = Term{
                             list = [
                               Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                               Term{variable = Name{"y"}},
                               Term{variable = Name{"z"}}]}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1422,7 +1354,6 @@ term allTests =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               list = [
                                 Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
@@ -1432,13 +1363,11 @@ term allTests =
                       Term{
                         lambda = Lambda{
                           parameter = Name{"x"},
-                          domain = none,
                           body = Term{
                             list = [
                               Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                               Term{variable = Name{"x"}},
                               Term{variable = Name{"z"}}]}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1452,25 +1381,20 @@ term allTests =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"a"},
-                            domain = none,
                             body = Term{
                               lambda = Lambda{
                                 parameter = Name{"b"},
-                                domain = none,
                                 body = Term{
                                   variable = Name{"x"}}}}}}),
                 expected = λ_. `term`
                       Term{
                         lambda = Lambda{
                           parameter = Name{"a"},
-                          domain = none,
                           body = Term{
                             lambda = Lambda{
                               parameter = Name{"b"},
-                              domain = none,
                               body = Term{
                                 variable = Name{"y"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1484,25 +1408,20 @@ term allTests =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               lambda = Lambda{
                                 parameter = Name{"y"},
-                                domain = none,
                                 body = Term{
                                   variable = Name{"x"}}}}}}),
                 expected = λ_. `term`
                       Term{
                         lambda = Lambda{
                           parameter = Name{"x"},
-                          domain = none,
                           body = Term{
                             lambda = Lambda{
                               parameter = Name{"y"},
-                              domain = none,
                               body = Term{
                                 variable = Name{"x"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1526,7 +1445,6 @@ term allTests =
                             variable = Name{"f"}},
                           argument = Term{
                             variable = Name{"y"}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1550,12 +1468,10 @@ term allTests =
                             variable = Name{"y"}},
                           argument = Term{
                             variable = Name{"y"}}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "type reduction",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1570,7 +1486,6 @@ term allTests =
                         testGraph
                         Type{`unit`}),
                 expected = λ_. `type` Type{`unit`}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1588,7 +1503,6 @@ term allTests =
                       Type{
                         literal = LiteralType{
                           `string`}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1610,7 +1524,6 @@ term allTests =
                         literal = LiteralType{
                           integer = IntegerType{
                             `int32`}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1646,7 +1559,6 @@ term allTests =
                           codomain = Type{
                             literal = LiteralType{
                               `string`}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1676,7 +1588,6 @@ term allTests =
                         literal = LiteralType{
                           integer = IntegerType{
                             `int32`}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1719,7 +1630,6 @@ term allTests =
                                     `int32`}}},
                               codomain = Type{
                                 variable = Name{"y"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1765,7 +1675,6 @@ term allTests =
                           codomain = Type{
                             literal = LiteralType{
                               `string`}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1796,7 +1705,6 @@ term allTests =
                           literal = LiteralType{
                             integer = IntegerType{
                               `int32`}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1825,12 +1733,10 @@ term allTests =
                         optional = Type{
                           literal = LiteralType{
                             `string`}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "etaExpandTerm",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1852,7 +1758,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             int32 = 42:int32}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1870,7 +1775,6 @@ term allTests =
                 expected = λ_. `term`
                       Term{
                         list = [Term{literal = Literal{string = "foo"}}, Term{literal = Literal{string = "bar"}}]}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1908,7 +1812,6 @@ term allTests =
                           argument = Term{
                             literal = Literal{
                               string = "bar"}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1924,7 +1827,6 @@ term allTests =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -1940,7 +1842,6 @@ term allTests =
                       Term{
                         lambda = Lambda{
                           parameter = Name{"x"},
-                          domain = none,
                           body = Term{
                             application = Application{
                               function = Term{
@@ -1952,7 +1853,6 @@ term allTests =
                                       string = ","}}}},
                               argument = Term{
                                 variable = Name{"x"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1968,7 +1868,6 @@ term allTests =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               literal = Literal{
                                 integer = IntegerValue{
@@ -1977,12 +1876,10 @@ term allTests =
                       Term{
                         lambda = Lambda{
                           parameter = Name{"x"},
-                          domain = none,
                           body = Term{
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = 42:int32}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2000,7 +1897,6 @@ term allTests =
                 expected = λ_. `term`
                       Term{
                         variable = Name{"hydra.core.lib.strings.toLower"}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2018,7 +1914,6 @@ term allTests =
                 expected = λ_. `term`
                       Term{
                         variable = Name{"hydra.core.lib.strings.splitOn"}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2041,7 +1936,6 @@ term allTests =
                       Term{
                         lambda = Lambda{
                           parameter = Name{"v1"},
-                          domain = none,
                           body = Term{
                             application = Application{
                               function = Term{
@@ -2052,7 +1946,6 @@ term allTests =
                                     variable = Name{"foo"}}}},
                               argument = Term{
                                 variable = Name{"v1"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2073,7 +1966,6 @@ term allTests =
                       Term{
                         lambda = Lambda{
                           parameter = Name{"v1"},
-                          domain = none,
                           body = Term{
                             application = Application{
                               function = Term{
@@ -2082,7 +1974,6 @@ term allTests =
                                   fieldName = Name{"firstName"}}},
                               argument = Term{
                                 variable = Name{"v1"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2098,7 +1989,6 @@ term allTests =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -2109,11 +1999,9 @@ term allTests =
                       Term{
                         lambda = Lambda{
                           parameter = Name{"x"},
-                          domain = none,
                           body = Term{
                             lambda = Lambda{
                               parameter = Name{"v1"},
-                              domain = none,
                               body = Term{
                                 application = Application{
                                   function = Term{
@@ -2124,7 +2012,6 @@ term allTests =
                                         variable = Name{"x"}}}},
                                   argument = Term{
                                     variable = Name{"v1"}}}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2139,11 +2026,7 @@ term allTests =
                         testGraph
                         Term{
                           let = Let{
-                            bindings = [
-                              Binding{
-                                name = Name{"foo"},
-                                term = Term{literal = Literal{integer = IntegerValue{int32 = 137:int32}}},
-                                typeScheme = none}],
+                            bindings = [Binding{name = Name{"foo"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 137:int32}}}}],
                             body = Term{
                               literal = Literal{
                                 integer = IntegerValue{
@@ -2151,16 +2034,11 @@ term allTests =
                 expected = λ_. `term`
                       Term{
                         let = Let{
-                          bindings = [
-                            Binding{
-                              name = Name{"foo"},
-                              term = Term{literal = Literal{integer = IntegerValue{int32 = 137:int32}}},
-                              typeScheme = none}],
+                          bindings = [Binding{name = Name{"foo"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 137:int32}}}}],
                           body = Term{
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = 42:int32}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2175,16 +2053,15 @@ term allTests =
                         testGraph
                         Term{
                           let = Let{
-                            bindings = [Binding{name = Name{"foo"}, term = Term{variable = Name{"hydra.core.lib.strings.splitOn"}}, typeScheme = none}],
+                            bindings = [Binding{name = Name{"foo"}, term = Term{variable = Name{"hydra.core.lib.strings.splitOn"}}}],
                             body = Term{
                               variable = Name{"foo"}}}}),
                 expected = λ_. `term`
                       Term{
                         let = Let{
-                          bindings = [Binding{name = Name{"foo"}, term = Term{variable = Name{"hydra.core.lib.strings.splitOn"}}, typeScheme = none}],
+                          bindings = [Binding{name = Name{"foo"}, term = Term{variable = Name{"hydra.core.lib.strings.splitOn"}}}],
                           body = Term{
                             variable = Name{"foo"}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2212,7 +2089,6 @@ term allTests =
                           argument = Term{
                             literal = Literal{
                               string = "FOO"}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2227,11 +2103,7 @@ term allTests =
                         testGraph
                         Term{
                           list = [
-                            Term{
-                              lambda = Lambda{
-                                parameter = Name{"x"},
-                                domain = none,
-                                body = Term{list = [Term{literal = Literal{string = "foo"}}]}}},
+                            Term{lambda = Lambda{parameter = Name{"x"}, body = Term{list = [Term{literal = Literal{string = "foo"}}]}}},
                             Term{
                               application = Application{
                                 function = Term{variable = Name{"hydra.core.lib.strings.splitOn"}},
@@ -2239,15 +2111,10 @@ term allTests =
                 expected = λ_. `term`
                       Term{
                         list = [
-                          Term{
-                            lambda = Lambda{
-                              parameter = Name{"x"},
-                              domain = none,
-                              body = Term{list = [Term{literal = Literal{string = "foo"}}]}}},
+                          Term{lambda = Lambda{parameter = Name{"x"}, body = Term{list = [Term{literal = Literal{string = "foo"}}]}}},
                           Term{
                             lambda = Lambda{
                               parameter = Name{"v1"},
-                              domain = none,
                               body = Term{
                                 application = Application{
                                   function = Term{
@@ -2258,7 +2125,6 @@ term allTests =
                                         literal = Literal{
                                           string = "bar"}}}},
                                   argument = Term{variable = Name{"v1"}}}}}}]}}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}

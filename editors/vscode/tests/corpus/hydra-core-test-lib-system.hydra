@@ -24,15 +24,12 @@ import hydra.core.time
 term allTests =
   TestGroup{
     name = "hydra.core.lib.system primitives",
-    description = none,
     subgroups = [
       TestGroup{
         name = "execute",
-        description = none,
         subgroups = [
           TestGroup{
             name = "capturesStdoutByteExactly",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -50,11 +47,8 @@ term allTests =
                           (execute
                             Command{
                               program = FilePath{"/bin/echo"},
-                              arguments = ["hydra"],
-                              workingDirectory = none,
-                              environment = none}),
+                              arguments = ["hydra"]}),
                     expected = λ_. "hydra\n"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.system.execute.capturesStdoutByteExactly"}]},
               TestCaseWithMetadata{
@@ -72,11 +66,8 @@ term allTests =
                           (execute
                             Command{
                               program = FilePath{"/bin/echo"},
-                              arguments = ["a", "b", "c"],
-                              workingDirectory = none,
-                              environment = none}),
+                              arguments = ["a", "b", "c"]}),
                     expected = λ_. "a b c\n"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.system.execute.capturesStdoutByteExactly"}]},
               TestCaseWithMetadata{
@@ -94,16 +85,12 @@ term allTests =
                           (execute
                             Command{
                               program = FilePath{"/usr/bin/printf"},
-                              arguments = ["abc"],
-                              workingDirectory = none,
-                              environment = none}),
+                              arguments = ["abc"]}),
                     expected = λ_. "abc"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.system.execute.capturesStdoutByteExactly"}]}]},
           TestGroup{
             name = "reportsExitStatusAsRight",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -119,11 +106,8 @@ term allTests =
                           (execute
                             Command{
                               program = FilePath{"/usr/bin/true"},
-                              arguments = [],
-                              workingDirectory = none,
-                              environment = none}),
+                              arguments = []}),
                     expected = λ_. "0"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.system.execute.reportsExitStatusAsRight"}]},
               TestCaseWithMetadata{
@@ -141,16 +125,12 @@ term allTests =
                           (execute
                             Command{
                               program = FilePath{"/usr/bin/false"},
-                              arguments = [],
-                              workingDirectory = none,
-                              environment = none}),
+                              arguments = []}),
                     expected = λ_. "true"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.system.execute.reportsExitStatusAsRight"}]}]},
           TestGroup{
             name = "capturesStderrSeparately",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -171,11 +151,8 @@ term allTests =
                           (execute
                             Command{
                               program = FilePath{"/bin/ls"},
-                              arguments = ["/hydra-nonexistent-498"],
-                              workingDirectory = none,
-                              environment = none}),
+                              arguments = ["/hydra-nonexistent-498"]}),
                     expected = λ_. "true"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.system.execute.capturesStderrSeparately"}]},
               TestCaseWithMetadata{
@@ -193,16 +170,12 @@ term allTests =
                           (execute
                             Command{
                               program = FilePath{"/bin/ls"},
-                              arguments = ["/hydra-nonexistent-498"],
-                              workingDirectory = none,
-                              environment = none}),
+                              arguments = ["/hydra-nonexistent-498"]}),
                     expected = λ_. ""}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.system.execute.capturesStderrSeparately"}]}]},
           TestGroup{
             name = "honorsWorkingDirectoryAndEnvironmentFields",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -221,10 +194,8 @@ term allTests =
                             Command{
                               program = FilePath{"/bin/pwd"},
                               arguments = [],
-                              workingDirectory = given FilePath{"/"},
-                              environment = none}),
+                              workingDirectory = given FilePath{"/"}}),
                     expected = λ_. "/\n"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.system.execute.honorsWorkingDirectoryAndEnvironmentFields"}]},
               TestCaseWithMetadata{
@@ -243,16 +214,13 @@ term allTests =
                             Command{
                               program = FilePath{"/usr/bin/env"},
                               arguments = [],
-                              workingDirectory = none,
                               environment = given map{
                                   EnvironmentVariable{"HYDRA_X"} = "hydra-value"}}),
                     expected = λ_. "HYDRA_X=hydra-value\n"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.system.execute.honorsWorkingDirectoryAndEnvironmentFields"}]}]},
           TestGroup{
             name = "leftCommandNotFoundOnMissingProgram",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -272,17 +240,13 @@ term allTests =
                           (execute
                             Command{
                               program = FilePath{"/hydra/no/such/program-498"},
-                              arguments = [],
-                              workingDirectory = none,
-                              environment = none}),
+                              arguments = []}),
                     expected = λ_. "commandNotFound"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.system.execute.leftCommandNotFoundOnMissingProgram"}]}]}],
         cases = []},
       TestGroup{
         name = "returnsExactEnvironmentContents",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -296,12 +260,10 @@ term allTests =
                             m))
                       getEnvironment,
                 expected = λ_. "false"}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.system.getEnvironment.returnsExactEnvironmentContents"}]}]},
       TestGroup{
         name = "noneForAbsentVariable",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -313,16 +275,13 @@ term allTests =
                       (getEnvironmentVariable
                         EnvironmentVariable{"HYDRA_DEFINITELY_NOT_SET_498"}),
                 expected = λ_. "absent"}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.system.getEnvironmentVariable.noneForAbsentVariable"}]}]},
       TestGroup{
         name = "getTime",
-        description = none,
         subgroups = [
           TestGroup{
             name = "returnsPositiveEpochSeconds",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -334,12 +293,10 @@ term allTests =
                               (gt (Timespec/seconds t) 0:int64))
                           getTime,
                     expected = λ_. "true"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.system.getTime.returnsPositiveEpochSeconds"}]}]},
           TestGroup{
             name = "returnsNanosecondsInValidRange",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -355,12 +312,10 @@ term allTests =
                                   1000000000:uint32)))
                           getTime,
                     expected = λ_. "true"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.system.getTime.returnsNanosecondsInValidRange"}]}]},
           TestGroup{
             name = "readsTheClockWhenRun",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -373,9 +328,7 @@ term allTests =
                               (execute
                                 Command{
                                   program = FilePath{"/bin/sleep"},
-                                  arguments = ["0.05"],
-                                  workingDirectory = none,
-                                  environment = none})
+                                  arguments = ["0.05"]})
                               (λ`_r`. effects.map
                                   (λt2. printBoolean
                                       (or
@@ -391,13 +344,11 @@ term allTests =
                                             (Timespec/nanoseconds t1)))))
                                   getTime)),
                     expected = λ_. "true"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.system.getTime.readsTheClockWhenRun"}]}]}],
         cases = []},
       TestGroup{
         name = "returnsNonEmptyPath",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -412,12 +363,10 @@ term allTests =
                           r)
                       getWorkingDirectory,
                 expected = λ_. "true"}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.system.getWorkingDirectory.returnsNonEmptyPath"}]}]},
       TestGroup{
         name = "writeStderr",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -431,12 +380,10 @@ term allTests =
                           r)
                       (writeStderr (encodeUtf8 "")),
                 expected = λ_. "OK"}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "writeStdout",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -450,7 +397,6 @@ term allTests =
                           r)
                       (writeStdout (encodeUtf8 "")),
                 expected = λ_. "OK"}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}

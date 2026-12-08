@@ -12,20 +12,17 @@ import hydra.core.test.testGraph
 import hydra.core.test.testTypes
 import hydra.core.testing
 
-term allTests =
-  TestGroup{name = "Collections", description = none, subgroups = [listsTests, setsTests, mapsTests], cases = []}
+term allTests = TestGroup{name = "Collections", subgroups = [listsTests, setsTests, mapsTests], cases = []}
 
 term listsTests =
   TestGroup{
     name = "Lists",
-    description = none,
     subgroups = [listsOfLiteralsTests, emptyListsTests, polymorphicListsTests, nestedListsTests, listsInComplexContextsTests],
     cases = []}
 
 term listsOfLiteralsTests =
   TestGroup{
     name = "Lists of literals",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -50,7 +47,6 @@ term listsOfLiteralsTests =
                       literal = LiteralType{
                         integer = IntegerType{
                           `int32`}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -72,7 +68,6 @@ term listsOfLiteralsTests =
                     list = Type{
                       literal = LiteralType{
                         `string`}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -95,7 +90,6 @@ term listsOfLiteralsTests =
                       literal = LiteralType{
                         integer = IntegerType{
                           `bigint`}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -121,14 +115,12 @@ term listsOfLiteralsTests =
                       literal = LiteralType{
                         float = FloatType{
                           `float32`}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term emptyListsTests =
   TestGroup{
     name = "Empty lists",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -151,7 +143,6 @@ term emptyListsTests =
                       body = Type{
                         list = Type{
                           variable = Name{"t0"}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -183,7 +174,6 @@ term emptyListsTests =
                               second = Type{
                                 list = Type{
                                   variable = Name{"t1"}}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -212,14 +202,12 @@ term emptyListsTests =
                           second = Type{
                             literal = LiteralType{
                               `string`}}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term polymorphicListsTests =
   TestGroup{
     name = "Polymorphic lists",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -237,7 +225,6 @@ term polymorphicListsTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"x"},
-                        domain = none,
                         body = Term{
                           list = [Term{variable = Name{"x"}}]}}}),
             expected = λ_. `type`
@@ -251,7 +238,6 @@ term polymorphicListsTests =
                           codomain = Type{
                             list = Type{
                               variable = Name{"t0"}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -269,7 +255,6 @@ term polymorphicListsTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"x"},
-                        domain = none,
                         body = Term{
                           list = [Term{variable = Name{"x"}}, Term{variable = Name{"x"}}]}}}),
             expected = λ_. `type`
@@ -283,7 +268,6 @@ term polymorphicListsTests =
                           codomain = Type{
                             list = Type{
                               variable = Name{"t0"}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -301,11 +285,9 @@ term polymorphicListsTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"x"},
-                        domain = none,
                         body = Term{
                           lambda = Lambda{
                             parameter = Name{"y"},
-                            domain = none,
                             body = Term{
                               list = [Term{variable = Name{"x"}}, Term{variable = Name{"y"}}]}}}}}),
             expected = λ_. `type`
@@ -323,14 +305,12 @@ term polymorphicListsTests =
                               codomain = Type{
                                 list = Type{
                                   variable = Name{"t0"}}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term nestedListsTests =
   TestGroup{
     name = "Nested lists",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -359,7 +339,6 @@ term nestedListsTests =
                         literal = LiteralType{
                           integer = IntegerType{
                             `int32`}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -384,7 +363,6 @@ term nestedListsTests =
                         list = Type{
                           list = Type{
                             variable = Name{"t0"}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -402,7 +380,6 @@ term nestedListsTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"x"},
-                        domain = none,
                         body = Term{
                           list = [Term{list = [Term{variable = Name{"x"}}]}]}}}),
             expected = λ_. `type`
@@ -417,14 +394,12 @@ term nestedListsTests =
                             list = Type{
                               list = Type{
                                 variable = Name{"t0"}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term listsInComplexContextsTests =
   TestGroup{
     name = "Lists in complex contexts",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -458,21 +433,18 @@ term listsInComplexContextsTests =
                         list = Type{
                           literal = LiteralType{
                             `string`}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term mapsTests =
   TestGroup{
     name = "Maps",
-    description = none,
     subgroups = [monomorphicMapsTests, polymorphicMapsTests, mapsInComplexContextsTests, mapsWithComplexTypesTests],
     cases = []}
 
 term monomorphicMapsTests =
   TestGroup{
     name = "Monomorphic maps",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -501,7 +473,6 @@ term monomorphicMapsTests =
                                 variable = Name{"t0"}},
                               values = Type{
                                 variable = Name{"t1"}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -530,7 +501,6 @@ term monomorphicMapsTests =
                       values = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -559,7 +529,6 @@ term monomorphicMapsTests =
                         literal = LiteralType{
                           integer = IntegerType{
                             `int32`}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -587,14 +556,12 @@ term monomorphicMapsTests =
                       values = Type{
                         literal = LiteralType{
                           `boolean`}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term polymorphicMapsTests =
   TestGroup{
     name = "Polymorphic maps",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -612,7 +579,6 @@ term polymorphicMapsTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"k"},
-                        domain = none,
                         body = Term{
                           map = map{
                             Term{variable = Name{"k"}} = Term{literal = Literal{string = "value"}}}}}}),
@@ -631,7 +597,6 @@ term polymorphicMapsTests =
                               values = Type{
                                 literal = LiteralType{
                                   `string`}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -649,7 +614,6 @@ term polymorphicMapsTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"v"},
-                        domain = none,
                         body = Term{
                           map = map{
                             Term{literal = Literal{string = "key"}} = Term{variable = Name{"v"}}}}}}),
@@ -668,7 +632,6 @@ term polymorphicMapsTests =
                                   `string`}},
                               values = Type{
                                 variable = Name{"t0"}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -686,11 +649,9 @@ term polymorphicMapsTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"k"},
-                        domain = none,
                         body = Term{
                           lambda = Lambda{
                             parameter = Name{"v"},
-                            domain = none,
                             body = Term{
                               map = map{
                                 Term{variable = Name{"k"}} = Term{variable = Name{"v"}}}}}}}}),
@@ -715,7 +676,6 @@ term polymorphicMapsTests =
                                         variable = Name{"t0"}},
                                       values = Type{
                                         variable = Name{"t1"}}}}}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -733,7 +693,6 @@ term polymorphicMapsTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"x"},
-                        domain = none,
                         body = Term{
                           map = map{
                             Term{variable = Name{"x"}} = Term{variable = Name{"x"}}}}}}),
@@ -751,14 +710,12 @@ term polymorphicMapsTests =
                                 variable = Name{"t0"}},
                               values = Type{
                                 variable = Name{"t0"}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term mapsInComplexContextsTests =
   TestGroup{
     name = "Maps in complex contexts",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -794,7 +751,6 @@ term mapsInComplexContextsTests =
                       second = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -829,7 +785,6 @@ term mapsInComplexContextsTests =
                           values = Type{
                             literal = LiteralType{
                               `boolean`}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -852,8 +807,7 @@ term mapsInComplexContextsTests =
                             term = Term{
                               map = map{
                                 Term{literal = Literal{string = "key1"}} = Term{literal = Literal{integer = IntegerValue{int32 = 100:int32}}},
-                                Term{literal = Literal{string = "key2"}} = Term{literal = Literal{integer = IntegerValue{int32 = 200:int32}}}}},
-                            typeScheme = none}],
+                                Term{literal = Literal{string = "key2"}} = Term{literal = Literal{integer = IntegerValue{int32 = 200:int32}}}}}}],
                         body = Term{
                           variable = Name{"lookup"}}}}),
             expected = λ_. `type`
@@ -866,14 +820,12 @@ term mapsInComplexContextsTests =
                         literal = LiteralType{
                           integer = IntegerType{
                             `int32`}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term mapsWithComplexTypesTests =
   TestGroup{
     name = "Maps with complex types",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -905,7 +857,6 @@ term mapsWithComplexTypesTests =
                           `string`}},
                       values = Type{
                         variable = testTypePersonName}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -935,7 +886,6 @@ term mapsWithComplexTypesTests =
                         list = Type{
                           literal = LiteralType{
                             `string`}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -972,21 +922,18 @@ term mapsWithComplexTypesTests =
                             literal = LiteralType{
                               integer = IntegerType{
                                 `int32`}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term setsTests =
   TestGroup{
     name = "Sets",
-    description = none,
     subgroups = [monomorphicSetsTests, polymorphicSetsTests, setsInComplexContextsTests, nestedSetsTests, setsWithComplexTypesTests],
     cases = []}
 
 term monomorphicSetsTests =
   TestGroup{
     name = "Monomorphic sets",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -1009,7 +956,6 @@ term monomorphicSetsTests =
                       body = Type{
                         set = Type{
                           variable = Name{"t0"}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1035,7 +981,6 @@ term monomorphicSetsTests =
                       literal = LiteralType{
                         integer = IntegerType{
                           `int32`}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1060,7 +1005,6 @@ term monomorphicSetsTests =
                     set = Type{
                       literal = LiteralType{
                         `string`}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1083,14 +1027,12 @@ term monomorphicSetsTests =
                     set = Type{
                       literal = LiteralType{
                         `boolean`}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term polymorphicSetsTests =
   TestGroup{
     name = "Polymorphic sets",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -1108,7 +1050,6 @@ term polymorphicSetsTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"x"},
-                        domain = none,
                         body = Term{
                           set = set{
                             Term{variable = Name{"x"}}}}}}),
@@ -1123,7 +1064,6 @@ term polymorphicSetsTests =
                           codomain = Type{
                             set = Type{
                               variable = Name{"t0"}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1141,7 +1081,6 @@ term polymorphicSetsTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"x"},
-                        domain = none,
                         body = Term{
                           set = set{
                             Term{variable = Name{"x"}}}}}}),
@@ -1156,7 +1095,6 @@ term polymorphicSetsTests =
                           codomain = Type{
                             set = Type{
                               variable = Name{"t0"}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1174,11 +1112,9 @@ term polymorphicSetsTests =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"x"},
-                        domain = none,
                         body = Term{
                           lambda = Lambda{
                             parameter = Name{"y"},
-                            domain = none,
                             body = Term{
                               set = set{
                                 Term{variable = Name{"x"}},
@@ -1198,14 +1134,12 @@ term polymorphicSetsTests =
                               codomain = Type{
                                 set = Type{
                                   variable = Name{"t0"}}}}}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term setsInComplexContextsTests =
   TestGroup{
     name = "Sets in complex contexts",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -1238,7 +1172,6 @@ term setsInComplexContextsTests =
                       second = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1262,8 +1195,7 @@ term setsInComplexContextsTests =
                               set = set{
                                 Term{literal = Literal{integer = IntegerValue{int32 = 10:int32}}},
                                 Term{literal = Literal{integer = IntegerValue{int32 = 20:int32}}},
-                                Term{literal = Literal{integer = IntegerValue{int32 = 30:int32}}}}},
-                            typeScheme = none}],
+                                Term{literal = Literal{integer = IntegerValue{int32 = 30:int32}}}}}}],
                         body = Term{
                           variable = Name{"numbers"}}}}),
             expected = λ_. `type`
@@ -1272,14 +1204,12 @@ term setsInComplexContextsTests =
                       literal = LiteralType{
                         integer = IntegerType{
                           `int32`}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term nestedSetsTests =
   TestGroup{
     name = "Nested sets",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -1304,7 +1234,6 @@ term nestedSetsTests =
                       list = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1341,7 +1270,6 @@ term nestedSetsTests =
                           literal = LiteralType{
                             integer = IntegerType{
                               `int32`}}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1365,14 +1293,12 @@ term nestedSetsTests =
                       set = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term setsWithComplexTypesTests =
   TestGroup{
     name = "Sets with complex types",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -1400,7 +1326,6 @@ term setsWithComplexTypesTests =
                   Type{
                     set = Type{
                       variable = testTypePersonName}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1426,7 +1351,6 @@ term setsWithComplexTypesTests =
                         literal = LiteralType{
                           integer = IntegerType{
                             `int32`}}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1457,6 +1381,5 @@ term setsWithComplexTypesTests =
                           literal = LiteralType{
                             integer = IntegerType{
                               `int32`}}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}

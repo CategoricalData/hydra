@@ -166,13 +166,13 @@ term qualifyName = λname.
   let parts := lists.reverse (strings.splitOn "." (Name/ name))
   in match
     (lists.uncons parts)
-    QualifiedName{moduleName = none, local = Name/ name}
+    QualifiedName{local = Name/ name}
     (λuc.
       let localName := first uc in
       let restReversed := second uc in
       ifElse
         (lists.isEmpty restReversed)
-        QualifiedName{moduleName = none, local = Name/ name}
+        QualifiedName{local = Name/ name}
         QualifiedName{
           moduleName = given ModuleName{strings.join
               "."

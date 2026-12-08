@@ -16,7 +16,7 @@
 >## Type checking failure test cases
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term allTests = TestGroup{name = "Failures", description = none, subgroups = [failOnUntypedTests], cases = []}
+>term allTests = TestGroup{name = "Failures", subgroups = [failOnUntypedTests], cases = []}
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^ source.hydra entity.name.function.hydra
@@ -34,29 +34,22 @@
 #                                          ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                           ^ source.hydra
 #                                            ^ source.hydra
-#                                             ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                             ^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                      ^ source.hydra
+#                                                       ^ source.hydra keyword.operator.equals.hydra
 #                                                        ^ source.hydra
-#                                                         ^ source.hydra keyword.operator.equals.hydra
-#                                                          ^ source.hydra
-#                                                           ^^^^ source.hydra keyword.control.hydra
-#                                                               ^ source.hydra
-#                                                                ^ source.hydra
-#                                                                 ^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                                          ^ source.hydra
-#                                                                           ^ source.hydra keyword.operator.equals.hydra
+#                                                         ^ source.hydra
+#                                                          ^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
 #                                                                            ^ source.hydra
 #                                                                             ^ source.hydra
-#                                                                              ^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                                                ^ source.hydra
-#                                                                                                 ^ source.hydra
-#                                                                                                  ^ source.hydra
-#                                                                                                   ^^^^^ source.hydra variable.other.member.hydra
-#                                                                                                        ^ source.hydra
-#                                                                                                         ^ source.hydra keyword.operator.equals.hydra
-#                                                                                                          ^ source.hydra
-#                                                                                                           ^ source.hydra
-#                                                                                                            ^ source.hydra
-#                                                                                                             ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                              ^ source.hydra
+#                                                                               ^^^^^ source.hydra variable.other.member.hydra
+#                                                                                    ^ source.hydra
+#                                                                                     ^ source.hydra keyword.operator.equals.hydra
+#                                                                                      ^ source.hydra
+#                                                                                       ^ source.hydra
+#                                                                                        ^ source.hydra
+#                                                                                         ^ source.hydra punctuation.definition.fields.end.hydra
 >
 >term failOnUntypedTests =
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -64,49 +57,37 @@
 #     ^^^^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
 #                       ^ source.hydra
 #                        ^ source.hydra keyword.operator.equals.hydra
->  TestGroup{
+>  TestGroup{name = "Fail on untyped (pre-inference) terms", subgroups = [untypedLambdasTests], cases = []}
 #^^ source.hydra
 #  ^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #           ^ source.hydra punctuation.definition.fields.begin.hydra
->    name = "Fail on untyped (pre-inference) terms",
-#^^^^ source.hydra
-#    ^^^^ source.hydra variable.other.member.hydra
-#        ^ source.hydra
-#         ^ source.hydra keyword.operator.equals.hydra
-#          ^ source.hydra
-#           ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                  ^^ source.hydra
->    description = none,
-#^^^^ source.hydra
-#    ^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#               ^ source.hydra
-#                ^ source.hydra keyword.operator.equals.hydra
-#                 ^ source.hydra
-#                  ^^^^ source.hydra keyword.control.hydra
-#                      ^^ source.hydra
->    subgroups = [untypedLambdasTests],
-#^^^^ source.hydra
-#    ^^^^^^^^^ source.hydra variable.other.member.hydra
-#             ^ source.hydra
-#              ^ source.hydra keyword.operator.equals.hydra
-#               ^ source.hydra
+#            ^^^^ source.hydra variable.other.member.hydra
 #                ^ source.hydra
-#                 ^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                    ^ source.hydra
-#                                     ^^ source.hydra
->    cases = []}
-#^^^^ source.hydra
-#    ^^^^^ source.hydra variable.other.member.hydra
-#         ^ source.hydra
-#          ^ source.hydra keyword.operator.equals.hydra
-#           ^ source.hydra
-#            ^ source.hydra
-#             ^ source.hydra
-#              ^ source.hydra punctuation.definition.fields.end.hydra
+#                 ^ source.hydra keyword.operator.equals.hydra
+#                  ^ source.hydra
+#                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                         ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                          ^ source.hydra
+#                                                           ^ source.hydra
+#                                                            ^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                                     ^ source.hydra
+#                                                                      ^ source.hydra keyword.operator.equals.hydra
+#                                                                       ^ source.hydra
+#                                                                        ^ source.hydra
+#                                                                         ^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                                            ^ source.hydra
+#                                                                                             ^ source.hydra
+#                                                                                              ^ source.hydra
+#                                                                                               ^^^^^ source.hydra variable.other.member.hydra
+#                                                                                                    ^ source.hydra
+#                                                                                                     ^ source.hydra keyword.operator.equals.hydra
+#                                                                                                      ^ source.hydra
+#                                                                                                       ^ source.hydra
+#                                                                                                        ^ source.hydra
+#                                                                                                         ^ source.hydra punctuation.definition.fields.end.hydra
 >
->term untypedLambdasTests = TestGroup{name = "Untyped lambdas", description = none, subgroups = [], cases = []}
+>term untypedLambdasTests = TestGroup{name = "Untyped lambdas", subgroups = [], cases = []}
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
@@ -124,25 +105,18 @@
 #                                                            ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                             ^ source.hydra
 #                                                              ^ source.hydra
-#                                                               ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                               ^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                                        ^ source.hydra
+#                                                                         ^ source.hydra keyword.operator.equals.hydra
 #                                                                          ^ source.hydra
-#                                                                           ^ source.hydra keyword.operator.equals.hydra
+#                                                                           ^ source.hydra
 #                                                                            ^ source.hydra
-#                                                                             ^^^^ source.hydra keyword.control.hydra
-#                                                                                 ^ source.hydra
-#                                                                                  ^ source.hydra
-#                                                                                   ^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                                                            ^ source.hydra
-#                                                                                             ^ source.hydra keyword.operator.equals.hydra
-#                                                                                              ^ source.hydra
-#                                                                                               ^ source.hydra
-#                                                                                                ^ source.hydra
-#                                                                                                 ^ source.hydra
-#                                                                                                  ^ source.hydra
-#                                                                                                   ^^^^^ source.hydra variable.other.member.hydra
-#                                                                                                        ^ source.hydra
-#                                                                                                         ^ source.hydra keyword.operator.equals.hydra
-#                                                                                                          ^ source.hydra
-#                                                                                                           ^ source.hydra
-#                                                                                                            ^ source.hydra
-#                                                                                                             ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                             ^ source.hydra
+#                                                                              ^ source.hydra
+#                                                                               ^^^^^ source.hydra variable.other.member.hydra
+#                                                                                    ^ source.hydra
+#                                                                                     ^ source.hydra keyword.operator.equals.hydra
+#                                                                                      ^ source.hydra
+#                                                                                       ^ source.hydra
+#                                                                                        ^ source.hydra
+#                                                                                         ^ source.hydra punctuation.definition.fields.end.hydra

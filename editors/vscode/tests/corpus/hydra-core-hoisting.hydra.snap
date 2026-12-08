@@ -4284,24 +4284,16 @@
 #                        ^ source.hydra
 #                         ^^^^^^^^^^^ source.hydra variable.other.hydra
 #                                    ^^ source.hydra
->                  term = wrappedTerm,
+>                  term = wrappedTerm} in
 #^^^^^^^^^^^^^^^^^^ source.hydra
 #                  ^^^^ source.hydra variable.other.member.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra keyword.operator.equals.hydra
 #                        ^ source.hydra
 #                         ^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                    ^^ source.hydra
->                  typeScheme = none} in
-#^^^^^^^^^^^^^^^^^^ source.hydra
-#                  ^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                            ^ source.hydra
-#                             ^ source.hydra keyword.operator.equals.hydra
-#                              ^ source.hydra
-#                               ^^^^ source.hydra keyword.control.hydra
-#                                   ^ source.hydra punctuation.definition.fields.end.hydra
-#                                    ^ source.hydra
-#                                     ^^ source.hydra keyword.control.hydra
+#                                    ^ source.hydra punctuation.definition.fields.end.hydra
+#                                     ^ source.hydra
+#                                      ^^ source.hydra keyword.control.hydra
 >                ((add newCounter 1:int32, lists.cons newBinding newBindings), reference))
 #^^^^^^^^^^^^^^^^^^ source.hydra
 #                  ^^^ source.hydra variable.other.hydra

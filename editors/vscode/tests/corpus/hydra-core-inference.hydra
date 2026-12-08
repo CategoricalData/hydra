@@ -66,8 +66,7 @@ term bindUnboundTypeVariables = λcx, term0.
                 (Binding/typeScheme b)
                 Binding{
                   name = bname,
-                  term = bindUnboundTypeVariables cx bterm,
-                  typeScheme = none}
+                  term = bindUnboundTypeVariables cx bterm}
                 (λts.
                   let bvars := sets.fromList (TypeScheme/variables ts) in
                   let excluded := sets.union svars bvars in
@@ -327,7 +326,7 @@ term inferTypeOf = λfcx, cx, `term`.
   let schema := Graph/schemaTypes cx in
   let letTerm := Term{
     let = Let{
-      bindings = [Binding{name = Name{"ignoredVariableName"}, term = `term`, typeScheme = none}],
+      bindings = [Binding{name = Name{"ignoredVariableName"}, term = `term`}],
       body = Term{
         literal = Literal{
           string = "ignoredBody"}}}} in

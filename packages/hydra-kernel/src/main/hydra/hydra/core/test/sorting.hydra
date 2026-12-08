@@ -13,11 +13,9 @@ import hydra.core.testing
 term allTests =
   TestGroup{
     name = "sorting",
-    description = none,
     subgroups = [
       TestGroup{
         name = "topological sort",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -44,7 +42,6 @@ term allTests =
                           "right("
                           (concat2 (`list` printInt32 xs) ")"))
                       (right [])}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -71,7 +68,6 @@ term allTests =
                           "right("
                           (concat2 (`list` printInt32 xs) ")"))
                       (right [1:int32])}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -99,7 +95,6 @@ term allTests =
                           "right("
                           (concat2 (`list` printInt32 xs) ")"))
                       (right [1:int32, 2:int32, 3:int32])}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -127,7 +122,6 @@ term allTests =
                           "right("
                           (concat2 (`list` printInt32 xs) ")"))
                       (right [1:int32, 3:int32, 2:int32])}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -161,7 +155,6 @@ term allTests =
                           "right("
                           (concat2 (`list` printInt32 xs) ")"))
                       (right [5:int32, 1:int32, 2:int32, 6:int32, 4:int32, 3:int32])}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -196,7 +189,6 @@ term allTests =
                           "right("
                           (concat2 (`list` printInt32 xs) ")"))
                       (right [1:int32, 7:int32, 2:int32, 4:int32, 3:int32, 6:int32, 5:int32])}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -224,7 +216,6 @@ term allTests =
                           "right("
                           (concat2 (`list` printInt32 xs) ")"))
                       (right [5:int32, 2:int32, 3:int32, 4:int32, 1:int32])}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -252,7 +243,6 @@ term allTests =
                           "right("
                           (concat2 (`list` printInt32 xs) ")"))
                       (left [[1:int32, 2:int32]])}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -280,12 +270,10 @@ term allTests =
                           "right("
                           (concat2 (`list` printInt32 xs) ")"))
                       (left [[2:int32, 3:int32]])}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "topological sort SCC",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -296,7 +284,6 @@ term allTests =
                       (`list` printInt32)
                       (topologicalSortComponents []),
                 expected = λ_. `list` (`list` printInt32) []}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -308,7 +295,6 @@ term allTests =
                       (topologicalSortComponents
                         [(1:int32, [])]),
                 expected = λ_. `list` (`list` printInt32) [[1:int32]]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -322,7 +308,6 @@ term allTests =
                 expected = λ_. `list`
                       (`list` printInt32)
                       [[1:int32], [2:int32], [3:int32]]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -336,7 +321,6 @@ term allTests =
                 expected = λ_. `list`
                       (`list` printInt32)
                       [[2:int32], [1:int32]]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -350,7 +334,6 @@ term allTests =
                 expected = λ_. `list`
                       (`list` printInt32)
                       [[1:int32], [2:int32]]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -364,7 +347,6 @@ term allTests =
                 expected = λ_. `list`
                       (`list` printInt32)
                       [[3:int32], [1:int32], [2:int32]]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -378,7 +360,6 @@ term allTests =
                 expected = λ_. `list`
                       (`list` printInt32)
                       [[1:int32, 2:int32]]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -392,7 +373,6 @@ term allTests =
                 expected = λ_. `list`
                       (`list` printInt32)
                       [[1:int32, 2:int32]]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -406,7 +386,6 @@ term allTests =
                 expected = λ_. `list`
                       (`list` printInt32)
                       [[1:int32, 2:int32, 3:int32]]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -420,7 +399,6 @@ term allTests =
                 expected = λ_. `list`
                       (`list` printInt32)
                       [[1:int32, 2:int32, 3:int32]]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -442,7 +420,6 @@ term allTests =
                 expected = λ_. `list`
                       (`list` printInt32)
                       [[1:int32, 2:int32, 3:int32], [10:int32, 20:int32], [100:int32], [200:int32], [300:int32]]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -456,7 +433,6 @@ term allTests =
                 expected = λ_. `list`
                       (`list` printInt32)
                       [[1:int32, 2:int32, 3:int32]]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -476,7 +452,6 @@ term allTests =
                 expected = λ_. `list`
                       (`list` printInt32)
                       [[100:int32], [10:int32, 20:int32], [1:int32, 2:int32, 3:int32]]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -510,7 +485,6 @@ term allTests =
                         [300:int32],
                         [1000:int32],
                         [2000:int32]]}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}

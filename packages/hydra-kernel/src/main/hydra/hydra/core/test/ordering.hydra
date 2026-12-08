@@ -15,11 +15,9 @@ import hydra.core.util
 term allTests =
   TestGroup{
     name = "ordering",
-    description = none,
     subgroups = [
       TestGroup{
         name = "Name comparison",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -41,7 +39,6 @@ term allTests =
                               literal = Literal{
                                 string = "banana"}}}}),
                 expected = λ_. comparison Comparison{lessThan}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -63,7 +60,6 @@ term allTests =
                               literal = Literal{
                                 string = "hello"}}}}),
                 expected = λ_. comparison Comparison{equalTo}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -85,7 +81,6 @@ term allTests =
                               literal = Literal{
                                 string = "apple"}}}}),
                 expected = λ_. comparison Comparison{greaterThan}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -107,7 +102,6 @@ term allTests =
                               literal = Literal{
                                 string = "hydra.core.model.Type"}}}}),
                 expected = λ_. comparison Comparison{lessThan}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -129,7 +123,6 @@ term allTests =
                               literal = Literal{
                                 string = "hydra.core.model.Term"}}}}),
                 expected = λ_. comparison Comparison{equalTo}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -151,7 +144,6 @@ term allTests =
                               literal = Literal{
                                 string = "foo"}}}}),
                 expected = λ_. (λb. printBoolean b) true}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -173,12 +165,10 @@ term allTests =
                               literal = Literal{
                                 string = "bar"}}}}),
                 expected = λ_. (λb. printBoolean b) false}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Literal comparison",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -196,7 +186,6 @@ term allTests =
                             integer = IntegerValue{
                               int32 = 20:int32}}}),
                 expected = λ_. comparison Comparison{lessThan}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -214,7 +203,6 @@ term allTests =
                             integer = IntegerValue{
                               int32 = 42:int32}}}),
                 expected = λ_. comparison Comparison{equalTo}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -230,7 +218,6 @@ term allTests =
                           literal = Literal{
                             string = "bbb"}}),
                 expected = λ_. comparison Comparison{lessThan}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -246,7 +233,6 @@ term allTests =
                           literal = Literal{
                             boolean = true}}),
                 expected = λ_. comparison Comparison{lessThan}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -262,12 +248,10 @@ term allTests =
                           literal = Literal{
                             boolean = true}}),
                 expected = λ_. comparison Comparison{equalTo}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Decimal comparison",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -283,7 +267,6 @@ term allTests =
                           literal = Literal{
                             decimal = 1.2}}),
                 expected = λ_. comparison Comparison{lessThan}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -299,7 +282,6 @@ term allTests =
                           literal = Literal{
                             decimal = 1.1}}),
                 expected = λ_. comparison Comparison{equalTo}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -315,12 +297,10 @@ term allTests =
                           literal = Literal{
                             decimal = 1.1}}),
                 expected = λ_. (λb. printBoolean b) true}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Record comparison (monomorphic)",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -344,7 +324,6 @@ term allTests =
                               Field{name = Name{"lastName"}, term = Term{literal = Literal{string = "Smith"}}},
                               Field{name = Name{"age"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 30:int32}}}}]}}),
                 expected = λ_. comparison Comparison{lessThan}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -368,7 +347,6 @@ term allTests =
                               Field{name = Name{"lastName"}, term = Term{literal = Literal{string = "Smith"}}},
                               Field{name = Name{"age"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 30:int32}}}}]}}),
                 expected = λ_. comparison Comparison{lessThan}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -392,7 +370,6 @@ term allTests =
                               Field{name = Name{"lastName"}, term = Term{literal = Literal{string = "Smith"}}},
                               Field{name = Name{"age"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 30:int32}}}}]}}),
                 expected = λ_. comparison Comparison{lessThan}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -416,7 +393,6 @@ term allTests =
                               Field{name = Name{"lastName"}, term = Term{literal = Literal{string = "Smith"}}},
                               Field{name = Name{"age"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 30:int32}}}}]}}),
                 expected = λ_. comparison Comparison{equalTo}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -438,7 +414,6 @@ term allTests =
                               Field{name = Name{"lat"}, term = Term{literal = Literal{float = FloatValue{float32 = 15.0:float32}}}},
                               Field{name = Name{"lon"}, term = Term{literal = Literal{float = FloatValue{float32 = 20.0:float32}}}}]}}),
                 expected = λ_. comparison Comparison{lessThan}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -460,7 +435,6 @@ term allTests =
                               Field{name = Name{"lat"}, term = Term{literal = Literal{float = FloatValue{float32 = 10.0:float32}}}},
                               Field{name = Name{"lon"}, term = Term{literal = Literal{float = FloatValue{float32 = 25.0:float32}}}}]}}),
                 expected = λ_. comparison Comparison{lessThan}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -482,7 +456,6 @@ term allTests =
                               Field{name = Name{"lat"}, term = Term{literal = Literal{float = FloatValue{float32 = 10.0:float32}}}},
                               Field{name = Name{"lon"}, term = Term{literal = Literal{float = FloatValue{float32 = 20.0:float32}}}}]}}),
                 expected = λ_. comparison Comparison{equalTo}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -506,7 +479,6 @@ term allTests =
                               Field{name = Name{"lastName"}, term = Term{literal = Literal{string = "Smith"}}},
                               Field{name = Name{"age"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 30:int32}}}}]}}),
                 expected = λ_. (λb. printBoolean b) true}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -530,12 +502,10 @@ term allTests =
                               Field{name = Name{"lastName"}, term = Term{literal = Literal{string = "Smith"}}},
                               Field{name = Name{"age"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 30:int32}}}}]}}),
                 expected = λ_. (λb. printBoolean b) false}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Polymorphic type comparison",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -569,7 +539,6 @@ term allTests =
                                 integer = IntegerType{
                                   `int32`}}}}}),
                 expected = λ_. comparison Comparison{lessThan}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -603,7 +572,6 @@ term allTests =
                                 integer = IntegerType{
                                   `int32`}}}}}),
                 expected = λ_. comparison Comparison{lessThan}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -637,7 +605,6 @@ term allTests =
                                 integer = IntegerType{
                                   `int32`}}}}}),
                 expected = λ_. comparison Comparison{equalTo}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -669,7 +636,6 @@ term allTests =
                               literal = LiteralType{
                                 `string`}}}}),
                 expected = λ_. comparison Comparison{lessThan}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -701,7 +667,6 @@ term allTests =
                               literal = LiteralType{
                                 `string`}}}}),
                 expected = λ_. comparison Comparison{equalTo}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -745,7 +710,6 @@ term allTests =
                               list = Type{
                                 variable = testTypePersonName}}}}),
                 expected = λ_. comparison Comparison{lessThan}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -789,7 +753,6 @@ term allTests =
                               list = Type{
                                 variable = testTypePersonName}}}}),
                 expected = λ_. comparison Comparison{equalTo}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -823,7 +786,6 @@ term allTests =
                                 integer = IntegerType{
                                   `int32`}}}}}),
                 expected = λ_. (λb. printBoolean b) true}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -857,12 +819,10 @@ term allTests =
                                 integer = IntegerType{
                                   `int32`}}}}}),
                 expected = λ_. (λb. printBoolean b) false}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Union comparison",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -890,7 +850,6 @@ term allTests =
                                   integer = IntegerValue{
                                     int32 = 20:int32}}}}}}),
                 expected = λ_. comparison Comparison{lessThan}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -918,7 +877,6 @@ term allTests =
                                   integer = IntegerValue{
                                     int32 = 42:int32}}}}}}),
                 expected = λ_. comparison Comparison{equalTo}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -946,7 +904,6 @@ term allTests =
                                   float = FloatValue{
                                     float32 = 2.5:float32}}}}}}),
                 expected = λ_. comparison Comparison{lessThan}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -974,7 +931,6 @@ term allTests =
                                   integer = IntegerValue{
                                     int32 = 1:int32}}}}}}),
                 expected = λ_. comparison Comparison{lessThan}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1002,7 +958,6 @@ term allTests =
                                   float = FloatValue{
                                     float32 = 100.0:float32}}}}}}),
                 expected = λ_. comparison Comparison{greaterThan}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1030,7 +985,6 @@ term allTests =
                                   integer = IntegerValue{
                                     int32 = 42:int32}}}}}}),
                 expected = λ_. (λb. printBoolean b) true}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1058,7 +1012,6 @@ term allTests =
                                   integer = IntegerValue{
                                     int32 = 43:int32}}}}}}),
                 expected = λ_. (λb. printBoolean b) false}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1086,7 +1039,6 @@ term allTests =
                                   float = FloatValue{
                                     float32 = 42.0:float32}}}}}}),
                 expected = λ_. (λb. printBoolean b) false}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}

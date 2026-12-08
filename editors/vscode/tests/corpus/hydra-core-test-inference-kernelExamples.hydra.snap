@@ -48,53 +48,40 @@
 >## Examples from the Hydra kernel
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term allTests =
+>term allTests = TestGroup{name = "Examples from the Hydra kernel", subgroups = [testGroupForNestedLet], cases = []}
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^ source.hydra entity.name.function.hydra
 #             ^ source.hydra
 #              ^ source.hydra keyword.operator.equals.hydra
->  TestGroup{
-#^^ source.hydra
-#  ^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#           ^ source.hydra punctuation.definition.fields.begin.hydra
->    name = "Examples from the Hydra kernel",
-#^^^^ source.hydra
-#    ^^^^ source.hydra variable.other.member.hydra
-#        ^ source.hydra
-#         ^ source.hydra keyword.operator.equals.hydra
-#          ^ source.hydra
-#           ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                          ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                           ^^ source.hydra
->    description = none,
-#^^^^ source.hydra
-#    ^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #               ^ source.hydra
-#                ^ source.hydra keyword.operator.equals.hydra
-#                 ^ source.hydra
-#                  ^^^^ source.hydra keyword.control.hydra
-#                      ^^ source.hydra
->    subgroups = [testGroupForNestedLet],
-#^^^^ source.hydra
-#    ^^^^^^^^^ source.hydra variable.other.member.hydra
-#             ^ source.hydra
-#              ^ source.hydra keyword.operator.equals.hydra
-#               ^ source.hydra
-#                ^ source.hydra
-#                 ^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                      ^ source.hydra
-#                                       ^^ source.hydra
->    cases = []}
-#^^^^ source.hydra
-#    ^^^^^ source.hydra variable.other.member.hydra
-#         ^ source.hydra
-#          ^ source.hydra keyword.operator.equals.hydra
-#           ^ source.hydra
-#            ^ source.hydra
-#             ^ source.hydra
-#              ^ source.hydra punctuation.definition.fields.end.hydra
+#                ^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                         ^ source.hydra punctuation.definition.fields.begin.hydra
+#                          ^^^^ source.hydra variable.other.member.hydra
+#                              ^ source.hydra
+#                               ^ source.hydra keyword.operator.equals.hydra
+#                                ^ source.hydra
+#                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                                ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                 ^ source.hydra
+#                                                                  ^ source.hydra
+#                                                                   ^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                                            ^ source.hydra
+#                                                                             ^ source.hydra keyword.operator.equals.hydra
+#                                                                              ^ source.hydra
+#                                                                               ^ source.hydra
+#                                                                                ^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                                                     ^ source.hydra
+#                                                                                                      ^ source.hydra
+#                                                                                                       ^ source.hydra
+#                                                                                                        ^^^^^ source.hydra variable.other.member.hydra
+#                                                                                                             ^ source.hydra
+#                                                                                                              ^ source.hydra keyword.operator.equals.hydra
+#                                                                                                               ^ source.hydra
+#                                                                                                                ^ source.hydra
+#                                                                                                                 ^ source.hydra
+#                                                                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
 >
 >term testGroupForNestedLet =
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -116,14 +103,6 @@
 #            ^^^^^^^^^^ source.hydra string.quoted.double.hydra
 #                      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                       ^^ source.hydra
->    description = none,
-#^^^^ source.hydra
-#    ^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#               ^ source.hydra
-#                ^ source.hydra keyword.operator.equals.hydra
-#                 ^ source.hydra
-#                  ^^^^ source.hydra keyword.control.hydra
-#                      ^^ source.hydra
 >    subgroups = [
 #^^^^ source.hydra
 #    ^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -145,14 +124,6 @@
 #                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
 #                                                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                     ^^ source.hydra
->        description = none,
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                   ^ source.hydra
-#                    ^ source.hydra keyword.operator.equals.hydra
-#                     ^ source.hydra
-#                      ^^^^ source.hydra keyword.control.hydra
-#                          ^^ source.hydra
 >        subgroups = [],
 #^^^^^^^^ source.hydra
 #        ^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -281,14 +252,6 @@
 #                                                     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                      ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                       ^^ source.hydra
->                            domain = none,
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                            ^^^^^^ source.hydra variable.other.member.hydra
-#                                  ^ source.hydra
-#                                   ^ source.hydra keyword.operator.equals.hydra
-#                                    ^ source.hydra
-#                                     ^^^^ source.hydra keyword.control.hydra
-#                                         ^^ source.hydra
 >                            body = Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^ source.hydra variable.other.member.hydra
@@ -318,14 +281,6 @@
 #                                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                     ^^ source.hydra
->                                domain = none,
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                ^^^^^^ source.hydra variable.other.member.hydra
-#                                      ^ source.hydra
-#                                       ^ source.hydra keyword.operator.equals.hydra
-#                                        ^ source.hydra
-#                                         ^^^^ source.hydra keyword.control.hydra
-#                                             ^^ source.hydra
 >                                body = Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                ^^^^ source.hydra variable.other.member.hydra
@@ -402,7 +357,7 @@
 #                                                                                                           ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                            ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                             ^^ source.hydra
->                                            argument = Term{variable = Name{"s"}}}},
+>                                            argument = Term{variable = Name{"s"}}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                            ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                    ^ source.hydra
@@ -423,16 +378,8 @@
 #                                                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                   ^^ source.hydra
->                                        typeScheme = none},
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                        ^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                  ^ source.hydra
-#                                                   ^ source.hydra keyword.operator.equals.hydra
-#                                                    ^ source.hydra
-#                                                     ^^^^ source.hydra keyword.control.hydra
-#                                                         ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                          ^^ source.hydra
+#                                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                    ^^ source.hydra
 >                                      Binding{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                      ^^^^^^^ source.hydra entity.name.type.nominal.hydra
@@ -609,7 +556,7 @@
 #                                                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                                        ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                                         ^^ source.hydra
->                                                            argument = Term{variable = Name{"list"}}}}]}}}}}}},
+>                                                            argument = Term{variable = Name{"list"}}}}]}}}}}}}}],
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                                            ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                    ^ source.hydra
@@ -638,17 +585,9 @@
 #                                                                                                           ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                            ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                             ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                              ^^ source.hydra
->                                        typeScheme = none}],
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                        ^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                  ^ source.hydra
-#                                                   ^ source.hydra keyword.operator.equals.hydra
-#                                                    ^ source.hydra
-#                                                     ^^^^ source.hydra keyword.control.hydra
-#                                                         ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                          ^ source.hydra
-#                                                           ^^ source.hydra
+#                                                                                                              ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                                               ^ source.hydra
+#                                                                                                                ^^ source.hydra
 >                                    body = Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                    ^^^^ source.hydra variable.other.member.hydra
@@ -1240,14 +1179,6 @@
 #                                            ^ source.hydra punctuation.definition.fields.end.hydra
 #                                             ^ source.hydra punctuation.definition.fields.end.hydra
 #                                              ^^ source.hydra
->            description = none,
-#^^^^^^^^^^^^ source.hydra
-#            ^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                       ^ source.hydra
-#                        ^ source.hydra keyword.operator.equals.hydra
-#                         ^ source.hydra
-#                          ^^^^ source.hydra keyword.control.hydra
-#                              ^^ source.hydra
 >            tags = [],
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^ source.hydra variable.other.member.hydra
@@ -1283,14 +1214,6 @@
 #                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
 #                                                       ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                        ^^ source.hydra
->        description = none,
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                   ^ source.hydra
-#                    ^ source.hydra keyword.operator.equals.hydra
-#                     ^ source.hydra
-#                      ^^^^ source.hydra keyword.control.hydra
-#                          ^^ source.hydra
 >        subgroups = [],
 #^^^^^^^^ source.hydra
 #        ^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -1419,14 +1342,6 @@
 #                                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                     ^^ source.hydra
->                            domain = none,
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                            ^^^^^^ source.hydra variable.other.member.hydra
-#                                  ^ source.hydra
-#                                   ^ source.hydra keyword.operator.equals.hydra
-#                                    ^ source.hydra
-#                                     ^^^^ source.hydra keyword.control.hydra
-#                                         ^^ source.hydra
 >                            body = Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^ source.hydra variable.other.member.hydra
@@ -1496,14 +1411,6 @@
 #                                                               ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                 ^^ source.hydra
->                                        domain = none,
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                        ^^^^^^ source.hydra variable.other.member.hydra
-#                                              ^ source.hydra
-#                                               ^ source.hydra keyword.operator.equals.hydra
-#                                                ^ source.hydra
-#                                                 ^^^^ source.hydra keyword.control.hydra
-#                                                     ^^ source.hydra
 >                                        body = Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                        ^^^^ source.hydra variable.other.member.hydra
@@ -1533,14 +1440,6 @@
 #                                                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                     ^^ source.hydra
->                                            domain = none,
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                            ^^^^^^ source.hydra variable.other.member.hydra
-#                                                  ^ source.hydra
-#                                                   ^ source.hydra keyword.operator.equals.hydra
-#                                                    ^ source.hydra
-#                                                     ^^^^ source.hydra keyword.control.hydra
-#                                                         ^^ source.hydra
 >                                            body = Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                            ^^^^ source.hydra variable.other.member.hydra
@@ -1570,14 +1469,6 @@
 #                                                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                     ^^ source.hydra
->                                                domain = none,
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                                ^^^^^^ source.hydra variable.other.member.hydra
-#                                                      ^ source.hydra
-#                                                       ^ source.hydra keyword.operator.equals.hydra
-#                                                        ^ source.hydra
-#                                                         ^^^^ source.hydra keyword.control.hydra
-#                                                             ^^ source.hydra
 >                                                body = Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                                ^^^^ source.hydra variable.other.member.hydra
@@ -2112,7 +2003,7 @@
 #                                                                  ^ source.hydra
 #                                                                   ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                                       ^ source.hydra punctuation.definition.fields.begin.hydra
->                                                          variable = Name{"s"}}}}}}}}}}}},
+>                                                          variable = Name{"s"}}}}}}}}}}}}}],
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                                          ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                  ^ source.hydra
@@ -2135,17 +2026,9 @@
 #                                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                        ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                         ^^ source.hydra
->                                    typeScheme = none}],
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                    ^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                              ^ source.hydra
-#                                               ^ source.hydra keyword.operator.equals.hydra
-#                                                ^ source.hydra
-#                                                 ^^^^ source.hydra keyword.control.hydra
-#                                                     ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                      ^ source.hydra
-#                                                       ^^ source.hydra
+#                                                                                         ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                          ^ source.hydra
+#                                                                                           ^^ source.hydra
 >                                body = Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                ^^^^ source.hydra variable.other.member.hydra
@@ -2319,7 +2202,7 @@
 #                                                                                               ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                 ^^ source.hydra
->                                            argument = Term{variable = Name{"input"}}}},
+>                                            argument = Term{variable = Name{"input"}}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                            ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                    ^ source.hydra
@@ -2340,16 +2223,8 @@
 #                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                     ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                       ^^ source.hydra
->                                        typeScheme = none},
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                        ^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                  ^ source.hydra
-#                                                   ^ source.hydra keyword.operator.equals.hydra
-#                                                    ^ source.hydra
-#                                                     ^^^^ source.hydra keyword.control.hydra
-#                                                         ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                          ^^ source.hydra
+#                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                        ^^ source.hydra
 >                                      Binding{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                      ^^^^^^^ source.hydra entity.name.type.nominal.hydra
@@ -2403,7 +2278,7 @@
 #                                                                                                        ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                         ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                          ^^ source.hydra
->                                            argument = Term{variable = Name{"result"}}}},
+>                                            argument = Term{variable = Name{"result"}}}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                            ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                    ^ source.hydra
@@ -2424,16 +2299,8 @@
 #                                                                                     ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                        ^^ source.hydra
->                                        typeScheme = none},
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                        ^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                  ^ source.hydra
-#                                                   ^ source.hydra keyword.operator.equals.hydra
-#                                                    ^ source.hydra
-#                                                     ^^^^ source.hydra keyword.control.hydra
-#                                                         ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                          ^^ source.hydra
+#                                                                                        ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                         ^^ source.hydra
 >                                      Binding{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                      ^^^^^^^ source.hydra entity.name.type.nominal.hydra
@@ -2487,7 +2354,7 @@
 #                                                                                                         ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                          ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                           ^^ source.hydra
->                                            argument = Term{variable = Name{"result"}}}},
+>                                            argument = Term{variable = Name{"result"}}}}}],
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                            ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                    ^ source.hydra
@@ -2508,17 +2375,9 @@
 #                                                                                     ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                        ^^ source.hydra
->                                        typeScheme = none}],
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                        ^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                  ^ source.hydra
-#                                                   ^ source.hydra keyword.operator.equals.hydra
-#                                                    ^ source.hydra
-#                                                     ^^^^ source.hydra keyword.control.hydra
-#                                                         ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                          ^ source.hydra
-#                                                           ^^ source.hydra
+#                                                                                        ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                         ^ source.hydra
+#                                                                                          ^^ source.hydra
 >                                    body = Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                    ^^^^ source.hydra variable.other.member.hydra
@@ -2758,14 +2617,6 @@
 #                                            ^ source.hydra punctuation.definition.fields.end.hydra
 #                                             ^ source.hydra punctuation.definition.fields.end.hydra
 #                                              ^^ source.hydra
->            description = none,
-#^^^^^^^^^^^^ source.hydra
-#            ^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                       ^ source.hydra
-#                        ^ source.hydra keyword.operator.equals.hydra
-#                         ^ source.hydra
-#                          ^^^^ source.hydra keyword.control.hydra
-#                              ^^ source.hydra
 >            tags = [],
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^ source.hydra variable.other.member.hydra
@@ -2801,14 +2652,6 @@
 #                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
 #                                                             ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                              ^^ source.hydra
->        description = none,
-#^^^^^^^^ source.hydra
-#        ^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                   ^ source.hydra
-#                    ^ source.hydra keyword.operator.equals.hydra
-#                     ^ source.hydra
-#                      ^^^^ source.hydra keyword.control.hydra
-#                          ^^ source.hydra
 >        subgroups = [],
 #^^^^^^^^ source.hydra
 #        ^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -2937,14 +2780,6 @@
 #                                                 ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                  ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                   ^^ source.hydra
->                            domain = none,
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                            ^^^^^^ source.hydra variable.other.member.hydra
-#                                  ^ source.hydra
-#                                   ^ source.hydra keyword.operator.equals.hydra
-#                                    ^ source.hydra
-#                                     ^^^^ source.hydra keyword.control.hydra
-#                                         ^^ source.hydra
 >                            body = Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^ source.hydra variable.other.member.hydra
@@ -3014,14 +2849,6 @@
 #                                                               ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                 ^^ source.hydra
->                                        domain = none,
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                        ^^^^^^ source.hydra variable.other.member.hydra
-#                                              ^ source.hydra
-#                                               ^ source.hydra keyword.operator.equals.hydra
-#                                                ^ source.hydra
-#                                                 ^^^^ source.hydra keyword.control.hydra
-#                                                     ^^ source.hydra
 >                                        body = Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                        ^^^^ source.hydra variable.other.member.hydra
@@ -3051,14 +2878,6 @@
 #                                                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                     ^^ source.hydra
->                                            domain = none,
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                            ^^^^^^ source.hydra variable.other.member.hydra
-#                                                  ^ source.hydra
-#                                                   ^ source.hydra keyword.operator.equals.hydra
-#                                                    ^ source.hydra
-#                                                     ^^^^ source.hydra keyword.control.hydra
-#                                                         ^^ source.hydra
 >                                            body = Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                            ^^^^ source.hydra variable.other.member.hydra
@@ -3088,14 +2907,6 @@
 #                                                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                     ^^ source.hydra
->                                                domain = none,
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                                ^^^^^^ source.hydra variable.other.member.hydra
-#                                                      ^ source.hydra
-#                                                       ^ source.hydra keyword.operator.equals.hydra
-#                                                        ^ source.hydra
-#                                                         ^^^^ source.hydra keyword.control.hydra
-#                                                             ^^ source.hydra
 >                                                body = Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                                ^^^^ source.hydra variable.other.member.hydra
@@ -3241,14 +3052,6 @@
 #                                                                                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                                                     ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                      ^^ source.hydra
->                                                                domain = none,
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                                                ^^^^^^ source.hydra variable.other.member.hydra
-#                                                                      ^ source.hydra
-#                                                                       ^ source.hydra keyword.operator.equals.hydra
-#                                                                        ^ source.hydra
-#                                                                         ^^^^ source.hydra keyword.control.hydra
-#                                                                             ^^ source.hydra
 >                                                                body = Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                                                ^^^^ source.hydra variable.other.member.hydra
@@ -3901,7 +3704,7 @@
 #                                                              ^ source.hydra
 #                                                               ^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                                   ^ source.hydra punctuation.definition.fields.begin.hydra
->                                                      variable = Name{"t"}}}}}}}}}},
+>                                                      variable = Name{"t"}}}}}}}}}}}],
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                                      ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                              ^ source.hydra
@@ -3922,17 +3725,9 @@
 #                                                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                   ^^ source.hydra
->                                    typeScheme = none}],
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                    ^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                              ^ source.hydra
-#                                               ^ source.hydra keyword.operator.equals.hydra
-#                                                ^ source.hydra
-#                                                 ^^^^ source.hydra keyword.control.hydra
-#                                                     ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                      ^ source.hydra
-#                                                       ^^ source.hydra
+#                                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                    ^ source.hydra
+#                                                                                     ^^ source.hydra
 >                                body = Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                ^^^^ source.hydra variable.other.member.hydra
@@ -4106,7 +3901,7 @@
 #                                                                                               ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                 ^^ source.hydra
->                                            argument = Term{variable = Name{"typ"}}}},
+>                                            argument = Term{variable = Name{"typ"}}}}}],
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                            ^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                    ^ source.hydra
@@ -4127,17 +3922,9 @@
 #                                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                     ^^ source.hydra
->                                        typeScheme = none}],
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                                        ^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                                                  ^ source.hydra
-#                                                   ^ source.hydra keyword.operator.equals.hydra
-#                                                    ^ source.hydra
-#                                                     ^^^^ source.hydra keyword.control.hydra
-#                                                         ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                          ^ source.hydra
-#                                                           ^^ source.hydra
+#                                                                                     ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                      ^ source.hydra
+#                                                                                       ^^ source.hydra
 >                                    body = Term{
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                                    ^^^^ source.hydra variable.other.member.hydra
@@ -4449,14 +4236,6 @@
 #                                            ^ source.hydra punctuation.definition.fields.end.hydra
 #                                             ^ source.hydra punctuation.definition.fields.end.hydra
 #                                              ^^ source.hydra
->            description = none,
-#^^^^^^^^^^^^ source.hydra
-#            ^^^^^^^^^^^ source.hydra variable.other.member.hydra
-#                       ^ source.hydra
-#                        ^ source.hydra keyword.operator.equals.hydra
-#                         ^ source.hydra
-#                          ^^^^ source.hydra keyword.control.hydra
-#                              ^^ source.hydra
 >            tags = [],
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^ source.hydra variable.other.member.hydra

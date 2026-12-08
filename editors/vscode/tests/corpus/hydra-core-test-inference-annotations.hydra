@@ -12,17 +12,14 @@ import hydra.core.test.testGraph
 import hydra.core.testing
 
 ## Inference tests for annotated terms
-term allTests =
-  TestGroup{name = "Annotated terms", description = none, subgroups = [transparencyTests, failureTests], cases = []}
+term allTests = TestGroup{name = "Annotated terms", subgroups = [transparencyTests, failureTests], cases = []}
 
 term transparencyTests =
   TestGroup{
     name = "Annotation is transparent to the inferred type",
-    description = none,
     subgroups = [
       TestGroup{
         name = "Arbitrary-term annotation",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -52,7 +49,6 @@ term transparencyTests =
                             integer = IntegerType{
                               `int32`}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -81,7 +77,6 @@ term transparencyTests =
                           literal = LiteralType{
                             `string`}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -99,7 +94,6 @@ term transparencyTests =
                             body = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{
                                   variable = Name{"x"}}}},
                             annotation = Term{
@@ -116,12 +110,10 @@ term transparencyTests =
                             codomain = Type{
                               variable = Name{"t0"}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Map-term annotation (conventional form)",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -150,7 +142,6 @@ term transparencyTests =
                             integer = IntegerType{
                               `int32`}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -180,12 +171,10 @@ term transparencyTests =
                             integer = IntegerType{
                               `int32`}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Nested annotations",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -220,7 +209,6 @@ term transparencyTests =
                             integer = IntegerType{
                               `int32`}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -253,7 +241,6 @@ term transparencyTests =
                             integer = IntegerType{
                               `int32`}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}
@@ -261,11 +248,9 @@ term transparencyTests =
 term failureTests =
   TestGroup{
     name = "Errors in the body propagate",
-    description = none,
     subgroups = [
       TestGroup{
         name = "Type error in body propagates",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -300,7 +285,6 @@ term failureTests =
                                 integer = IntegerValue{
                                   int32 = 0:int32}}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}

@@ -533,7 +533,6 @@ term etaExpandTypedTerm = λcx, tx0, term0.
               Term{
                 lambda = Lambda{
                   parameter = v0,
-                  domain = none,
                   body = pad
                       vrest
                       Term{

@@ -46,8 +46,7 @@ term compactList = λbr, els. ifElse
     (brackets br inlineStyle (sep compactCommaOp els))
 
 ## The default layout options, reproducing the historical, non-configurable behavior of printJson byte-for-byte: pretty-printed, two-space indent, 120-column adaptive width, no indent-depth limit.
-term defaultJsonWriterOptions =
-  JsonWriterOptions{compact = false, indent = "  ", maxLineWidth = 120:int32, maxIndentDepth = none}
+term defaultJsonWriterOptions = JsonWriterOptions{compact = false, indent = "  ", maxLineWidth = 120:int32}
 
 ## A half-block style (newline before content, none after) using the options' indent string.
 term halfBlockStyleWith = λoptions. BlockStyle{

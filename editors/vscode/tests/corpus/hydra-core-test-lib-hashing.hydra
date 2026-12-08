@@ -12,11 +12,9 @@ import hydra.core.testing
 term allTests =
   TestGroup{
     name = "hydra.core.lib.hashing primitives",
-    description = none,
     subgroups = [
       TestGroup{
         name = "matchesKnownAnswerVectors",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -27,7 +25,6 @@ term allTests =
                       (binaryToBase64 (sha256 (encodeUtf8 ""))),
                 expected = λ_. (λs. s)
                       "47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU="}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.hashing.sha256.matchesKnownAnswerVectors"}]},
           TestCaseWithMetadata{
@@ -39,16 +36,13 @@ term allTests =
                         (sha256 (encodeUtf8 "abc"))),
                 expected = λ_. (λs. s)
                       "ungWv48Bz+pBQUDeXa4iI7ADYaOWF3qctBD/YfIAFa0="}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.hashing.sha256.matchesKnownAnswerVectors"}]}]},
       TestGroup{
         name = "sha256Hex",
-        description = none,
         subgroups = [
           TestGroup{
             name = "matchesKnownAnswerVectors",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -58,7 +52,6 @@ term allTests =
                     actual = λ_. (λs. s) (sha256Hex (encodeUtf8 "")),
                     expected = λ_. (λs. s)
                           "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.hashing.sha256Hex.matchesKnownAnswerVectors"}]},
               TestCaseWithMetadata{
@@ -68,7 +61,6 @@ term allTests =
                     actual = λ_. (λs. s) (sha256Hex (encodeUtf8 "abc")),
                     expected = λ_. (λs. s)
                           "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.hashing.sha256Hex.matchesKnownAnswerVectors"}]},
               TestCaseWithMetadata{
@@ -81,12 +73,10 @@ term allTests =
                               "The quick brown fox jumps over the lazy dog. Pack my box with five dozen liquor jugs.")),
                     expected = λ_. (λs. s)
                           "d51712a8d1852b5acf942c19caddf168f80120d2f3a72c2d917227fd37f22788"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.hashing.sha256Hex.matchesKnownAnswerVectors"}]}]},
           TestGroup{
             name = "handlesPaddingBoundariesCorrectly",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -99,7 +89,6 @@ term allTests =
                               "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")),
                     expected = λ_. (λs. s)
                           "9f4390f8d30c2dd92ec9f095b65e2b9ae9b0a925a5258e241c9f1e910f734318"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.hashing.sha256Hex.handlesPaddingBoundariesCorrectly"}]},
               TestCaseWithMetadata{
@@ -112,7 +101,6 @@ term allTests =
                               "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")),
                     expected = λ_. (λs. s)
                           "b35439a4ac6f0948b6d6f9e3c6af0f5f590ce20f1bde7090ef7970686ec6738a"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.hashing.sha256Hex.handlesPaddingBoundariesCorrectly"}]},
               TestCaseWithMetadata{
@@ -125,7 +113,6 @@ term allTests =
                               "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")),
                     expected = λ_. (λs. s)
                           "7d3e74a05d7db15bce4ad9ec0658ea98e3f06eeecf16b4c6fff2da457ddc2f34"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.hashing.sha256Hex.handlesPaddingBoundariesCorrectly"}]},
               TestCaseWithMetadata{
@@ -138,7 +125,6 @@ term allTests =
                               "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")),
                     expected = λ_. (λs. s)
                           "ffe054fe7ae0cb6dc65c3af9b61d5209f439851db43d0ba5997337df154668eb"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.hashing.sha256Hex.handlesPaddingBoundariesCorrectly"}]}]}],
         cases = []}],

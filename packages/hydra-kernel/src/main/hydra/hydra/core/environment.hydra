@@ -159,8 +159,7 @@ term typesToDefinitions = λtypeMap.
       let name := first pair
       in Binding{
         name = name,
-        term = encode.model.type (second pair),
-        typeScheme = none}
+        term = encode.model.type (second pair)}
   in lists.map toElement (maps.toList typeMap)
 
 ## Execute a computation in the context of a lambda body, extending the type context with the lambda parameter

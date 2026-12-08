@@ -13,15 +13,12 @@ import hydra.core.testing
 term allTests =
   TestGroup{
     name = "hydra.core.lib.regex primitives",
-    description = none,
     subgroups = [
       TestGroup{
         name = "matches",
-        description = none,
         subgroups = [
           TestGroup{
             name = "isWholeStringAnchored",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -51,7 +48,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.isWholeStringAnchored"}]},
               TestCaseWithMetadata{
@@ -81,7 +77,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.isWholeStringAnchored"}]},
               TestCaseWithMetadata{
@@ -111,12 +106,10 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.isWholeStringAnchored"}]}]},
           TestGroup{
             name = "testsMinimalCoreGrammar",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -146,7 +139,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
               TestCaseWithMetadata{
@@ -176,7 +168,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
               TestCaseWithMetadata{
@@ -206,7 +197,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
               TestCaseWithMetadata{
@@ -236,7 +226,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
               TestCaseWithMetadata{
@@ -266,7 +255,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
               TestCaseWithMetadata{
@@ -296,7 +284,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
               TestCaseWithMetadata{
@@ -326,7 +313,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
               TestCaseWithMetadata{
@@ -356,12 +342,10 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]}]},
           TestGroup{
             name = "falseWhenNoMatchOrIllFormed",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -391,7 +375,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.falseWhenNoMatchOrIllFormed"}]},
               TestCaseWithMetadata{
@@ -421,7 +404,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.falseWhenNoMatchOrIllFormed"}]},
               TestCaseWithMetadata{
@@ -451,17 +433,14 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.falseWhenNoMatchOrIllFormed"}]}]}],
         cases = []},
       TestGroup{
         name = "find",
-        description = none,
         subgroups = [
           TestGroup{
             name = "returnsLeftmostLongestMatch",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -492,7 +471,6 @@ term allTests =
                             optional = given Term{
                                 literal = Literal{
                                   string = "123"}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.find.returnsLeftmostLongestMatch"}]},
               TestCaseWithMetadata{
@@ -523,7 +501,6 @@ term allTests =
                             optional = given Term{
                                 literal = Literal{
                                   string = "abc"}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.find.returnsLeftmostLongestMatch"}]},
               TestCaseWithMetadata{
@@ -554,12 +531,10 @@ term allTests =
                             optional = given Term{
                                 literal = Literal{
                                   string = "hello"}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.find.returnsLeftmostLongestMatch"}]}]},
           TestGroup{
             name = "noneWhenNoMatch",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -586,7 +561,6 @@ term allTests =
                                   literal = Literal{
                                     string = "abcdef"}}}}),
                     expected = λ_. `term` Term{optional = none}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.find.noneWhenNoMatch"}]},
               TestCaseWithMetadata{
@@ -613,17 +587,14 @@ term allTests =
                                   literal = Literal{
                                     string = ""}}}}),
                     expected = λ_. `term` Term{optional = none}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.find.noneWhenNoMatch"}]}]}],
         cases = []},
       TestGroup{
         name = "findAll",
-        description = none,
         subgroups = [
           TestGroup{
             name = "returnsAllNonOverlappingMatchesInOrder",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -655,7 +626,6 @@ term allTests =
                               Term{literal = Literal{string = "1"}},
                               Term{literal = Literal{string = "2"}},
                               Term{literal = Literal{string = "3"}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.findAll.returnsAllNonOverlappingMatchesInOrder"}]},
               TestCaseWithMetadata{
@@ -687,7 +657,6 @@ term allTests =
                               Term{literal = Literal{string = "abc"}},
                               Term{literal = Literal{string = "def"}},
                               Term{literal = Literal{string = "ghi"}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.findAll.returnsAllNonOverlappingMatchesInOrder"}]},
               TestCaseWithMetadata{
@@ -716,12 +685,10 @@ term allTests =
                     expected = λ_. `term`
                           Term{
                             list = [Term{literal = Literal{string = "hello"}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.findAll.returnsAllNonOverlappingMatchesInOrder"}]}]},
           TestGroup{
             name = "emptyListWhenNoMatch",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -748,17 +715,14 @@ term allTests =
                                   literal = Literal{
                                     string = "abc"}}}}),
                     expected = λ_. `term` Term{list = []}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.findAll.emptyListWhenNoMatch"}]}]}],
         cases = []},
       TestGroup{
         name = "replace",
-        description = none,
         subgroups = [
           TestGroup{
             name = "replacesLeftmostLongestMatch",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -793,7 +757,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               string = "abcXdef456"}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.replace.replacesLeftmostLongestMatch"}]},
               TestCaseWithMetadata{
@@ -828,7 +791,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               string = "X123"}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.replace.replacesLeftmostLongestMatch"}]},
               TestCaseWithMetadata{
@@ -863,12 +825,10 @@ term allTests =
                           Term{
                             literal = Literal{
                               string = "abcdef"}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.replace.replacesLeftmostLongestMatch"}]}]},
           TestGroup{
             name = "unchangedWhenNoMatch",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -903,17 +863,14 @@ term allTests =
                           Term{
                             literal = Literal{
                               string = "abcdef"}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.replace.unchangedWhenNoMatch"}]}]}],
         cases = []},
       TestGroup{
         name = "replaceAll",
-        description = none,
         subgroups = [
           TestGroup{
             name = "replacesEveryNonOverlappingMatch",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -948,7 +905,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               string = "aXbXcX"}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.replaceAll.replacesEveryNonOverlappingMatch"}]},
               TestCaseWithMetadata{
@@ -983,7 +939,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               string = "X 123 X"}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.replaceAll.replacesEveryNonOverlappingMatch"}]},
               TestCaseWithMetadata{
@@ -1018,12 +973,10 @@ term allTests =
                           Term{
                             literal = Literal{
                               string = "abc"}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.replaceAll.replacesEveryNonOverlappingMatch"}]}]},
           TestGroup{
             name = "unchangedWhenNoMatch",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -1058,17 +1011,14 @@ term allTests =
                           Term{
                             literal = Literal{
                               string = "abc"}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.replaceAll.unchangedWhenNoMatch"}]}]}],
         cases = []},
       TestGroup{
         name = "split",
-        description = none,
         subgroups = [
           TestGroup{
             name = "splitsOnEveryNonOverlappingMatch",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -1100,7 +1050,6 @@ term allTests =
                               Term{literal = Literal{string = "a"}},
                               Term{literal = Literal{string = "b"}},
                               Term{literal = Literal{string = "c"}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.split.splitsOnEveryNonOverlappingMatch"}]},
               TestCaseWithMetadata{
@@ -1132,7 +1081,6 @@ term allTests =
                               Term{literal = Literal{string = "a"}},
                               Term{literal = Literal{string = "b"}},
                               Term{literal = Literal{string = "c"}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.split.splitsOnEveryNonOverlappingMatch"}]},
               TestCaseWithMetadata{
@@ -1164,7 +1112,6 @@ term allTests =
                               Term{literal = Literal{string = "a"}},
                               Term{literal = Literal{string = "b"}},
                               Term{literal = Literal{string = "c"}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.split.splitsOnEveryNonOverlappingMatch"}]},
               TestCaseWithMetadata{
@@ -1196,12 +1143,10 @@ term allTests =
                               Term{literal = Literal{string = "a"}},
                               Term{literal = Literal{string = "b"}},
                               Term{literal = Literal{string = ""}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.split.splitsOnEveryNonOverlappingMatch"}]}]},
           TestGroup{
             name = "singleElementListWhenNoMatchOrIllFormed",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -1230,17 +1175,14 @@ term allTests =
                     expected = λ_. `term`
                           Term{
                             list = [Term{literal = Literal{string = "abc"}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.split.singleElementListWhenNoMatchOrIllFormed"}]}]}],
         cases = []},
       TestGroup{
         name = "conformance (docs/specification/regex.md)",
-        description = none,
         subgroups = [
           TestGroup{
             name = "dot includes newline",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -1270,7 +1212,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
               TestCaseWithMetadata{
@@ -1300,7 +1241,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
               TestCaseWithMetadata{
@@ -1331,7 +1271,6 @@ term allTests =
                             optional = given Term{
                                 literal = Literal{
                                   string = "\n"}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.find.returnsLeftmostLongestMatch"}]},
               TestCaseWithMetadata{
@@ -1361,7 +1300,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
               TestCaseWithMetadata{
@@ -1391,12 +1329,10 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]}]},
           TestGroup{
             name = "leftmost-longest match preference",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -1427,7 +1363,6 @@ term allTests =
                             optional = given Term{
                                 literal = Literal{
                                   string = "ab"}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.find.returnsLeftmostLongestMatch"}]},
               TestCaseWithMetadata{
@@ -1458,7 +1393,6 @@ term allTests =
                             optional = given Term{
                                 literal = Literal{
                                   string = "ab"}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.find.returnsLeftmostLongestMatch"}]},
               TestCaseWithMetadata{
@@ -1488,7 +1422,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
               TestCaseWithMetadata{
@@ -1519,12 +1452,10 @@ term allTests =
                             optional = given Term{
                                 literal = Literal{
                                   string = "aaa"}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.find.returnsLeftmostLongestMatch"}]}]},
           TestGroup{
             name = "whole-string anchors",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -1554,7 +1485,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
               TestCaseWithMetadata{
@@ -1584,7 +1514,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
               TestCaseWithMetadata{
@@ -1614,7 +1543,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
               TestCaseWithMetadata{
@@ -1641,7 +1569,6 @@ term allTests =
                                   literal = Literal{
                                     string = "a\nb"}}}}),
                     expected = λ_. `term` Term{optional = none}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.find.noneWhenNoMatch"}]},
               TestCaseWithMetadata{
@@ -1668,7 +1595,6 @@ term allTests =
                                   literal = Literal{
                                     string = "b\nc"}}}}),
                     expected = λ_. `term` Term{optional = none}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.find.noneWhenNoMatch"}]},
               TestCaseWithMetadata{
@@ -1698,12 +1624,10 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]}]},
           TestGroup{
             name = "minimal-core grammar",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -1733,7 +1657,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
               TestCaseWithMetadata{
@@ -1763,7 +1686,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
               TestCaseWithMetadata{
@@ -1793,7 +1715,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
               TestCaseWithMetadata{
@@ -1823,7 +1744,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
               TestCaseWithMetadata{
@@ -1853,7 +1773,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
               TestCaseWithMetadata{
@@ -1883,7 +1802,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
               TestCaseWithMetadata{
@@ -1913,7 +1831,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
               TestCaseWithMetadata{
@@ -1943,7 +1860,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
               TestCaseWithMetadata{
@@ -1973,7 +1889,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
               TestCaseWithMetadata{
@@ -2003,7 +1918,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
               TestCaseWithMetadata{
@@ -2033,7 +1947,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
               TestCaseWithMetadata{
@@ -2063,7 +1976,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
               TestCaseWithMetadata{
@@ -2093,7 +2005,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
               TestCaseWithMetadata{
@@ -2123,7 +2034,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
               TestCaseWithMetadata{
@@ -2153,7 +2063,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
               TestCaseWithMetadata{
@@ -2183,7 +2092,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
               TestCaseWithMetadata{
@@ -2213,7 +2121,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
               TestCaseWithMetadata{
@@ -2243,7 +2150,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]},
               TestCaseWithMetadata{
@@ -2273,12 +2179,10 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.testsMinimalCoreGrammar"}]}]},
           TestGroup{
             name = "escaping rules",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -2308,7 +2212,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.treatsEscapedMetacharactersAsLiterals"}]},
               TestCaseWithMetadata{
@@ -2338,7 +2241,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.treatsEscapedMetacharactersAsLiterals"}]},
               TestCaseWithMetadata{
@@ -2368,7 +2270,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.treatsEscapedMetacharactersAsLiterals"}]},
               TestCaseWithMetadata{
@@ -2398,7 +2299,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.treatsEscapedMetacharactersAsLiterals"}]},
               TestCaseWithMetadata{
@@ -2428,7 +2328,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.treatsEscapedMetacharactersAsLiterals"}]},
               TestCaseWithMetadata{
@@ -2458,7 +2357,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.treatsEscapedMetacharactersAsLiterals"}]},
               TestCaseWithMetadata{
@@ -2488,7 +2386,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.treatsEscapedMetacharactersAsLiterals"}]},
               TestCaseWithMetadata{
@@ -2518,7 +2415,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.treatsEscapedMetacharactersAsLiterals"}]},
               TestCaseWithMetadata{
@@ -2548,7 +2444,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.treatsEscapedMetacharactersAsLiterals"}]},
               TestCaseWithMetadata{
@@ -2578,7 +2473,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.treatsEscapedMetacharactersAsLiterals"}]},
               TestCaseWithMetadata{
@@ -2608,7 +2502,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.treatsEscapedMetacharactersAsLiterals"}]},
               TestCaseWithMetadata{
@@ -2638,12 +2531,10 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.treatsEscapedMetacharactersAsLiterals"}]}]},
           TestGroup{
             name = "ill-formed patterns fail as portable no-match",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -2673,7 +2564,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.falseWhenNoMatchOrIllFormed"}]},
               TestCaseWithMetadata{
@@ -2700,7 +2590,6 @@ term allTests =
                                   literal = Literal{
                                     string = "a"}}}}),
                     expected = λ_. `term` Term{optional = none}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.find.noneWhenNoMatch"}]},
               TestCaseWithMetadata{
@@ -2727,7 +2616,6 @@ term allTests =
                                   literal = Literal{
                                     string = "aaa"}}}}),
                     expected = λ_. `term` Term{list = []}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.findAll.emptyListWhenNoMatch"}]},
               TestCaseWithMetadata{
@@ -2762,7 +2650,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               string = "aaa"}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.replace.unchangedWhenNoMatch"}]},
               TestCaseWithMetadata{
@@ -2797,7 +2684,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               string = "aaa"}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.replaceAll.unchangedWhenNoMatch"}]},
               TestCaseWithMetadata{
@@ -2826,7 +2712,6 @@ term allTests =
                     expected = λ_. `term`
                           Term{
                             list = [Term{literal = Literal{string = "aaa"}}]}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.split.singleElementListWhenNoMatchOrIllFormed"}]},
               TestCaseWithMetadata{
@@ -2856,7 +2741,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.falseWhenNoMatchOrIllFormed"}]},
               TestCaseWithMetadata{
@@ -2886,7 +2770,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.falseWhenNoMatchOrIllFormed"}]},
               TestCaseWithMetadata{
@@ -2916,7 +2799,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.regex.matches.falseWhenNoMatchOrIllFormed"}]}]}],
         cases = []}],

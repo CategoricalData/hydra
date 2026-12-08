@@ -22,7 +22,6 @@ import hydra.core.validation
 term allTests =
   TestGroup{
     name = "validate.packaging",
-    description = none,
     subgroups = [
       checkConflictingModuleNamesTests,
       checkConflictingVariantNamesTests,
@@ -47,7 +46,6 @@ term allTests =
 term checkConflictingModuleNamesTests =
   TestGroup{
     name = "checkConflictingModuleNames",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -62,7 +60,6 @@ term checkConflictingModuleNamesTests =
                           description = given "Test package test-pkg",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       modules = []})
@@ -72,7 +69,6 @@ term checkConflictingModuleNamesTests =
                   none
                   "valid"
                   (λe. invalidPackageError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -87,7 +83,6 @@ term checkConflictingModuleNamesTests =
                           description = given "Test package test-pkg",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       modules = [
@@ -97,7 +92,6 @@ term checkConflictingModuleNamesTests =
                               description = given "Test module hydra.foo",
                               comments = [],
                               seeAlso = [],
-                              lifecycle = none,
                               provisions = []},
                           dependencies = [],
                           definitions = []}]})
@@ -107,7 +101,6 @@ term checkConflictingModuleNamesTests =
                   none
                   "valid"
                   (λe. invalidPackageError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -122,7 +115,6 @@ term checkConflictingModuleNamesTests =
                           description = given "Test package test-pkg",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       modules = [
@@ -132,7 +124,6 @@ term checkConflictingModuleNamesTests =
                               description = given "Test module hydra.foo",
                               comments = [],
                               seeAlso = [],
-                              lifecycle = none,
                               provisions = []},
                           dependencies = [],
                           definitions = []},
@@ -142,7 +133,6 @@ term checkConflictingModuleNamesTests =
                               description = given "Test module hydra.bar",
                               comments = [],
                               seeAlso = [],
-                              lifecycle = none,
                               provisions = []},
                           dependencies = [],
                           definitions = []}]})
@@ -152,7 +142,6 @@ term checkConflictingModuleNamesTests =
                   none
                   "valid"
                   (λe. invalidPackageError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -167,7 +156,6 @@ term checkConflictingModuleNamesTests =
                           description = given "Test package test-pkg",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       modules = [
@@ -177,7 +165,6 @@ term checkConflictingModuleNamesTests =
                               description = given "Test module hydra.fooBar",
                               comments = [],
                               seeAlso = [],
-                              lifecycle = none,
                               provisions = []},
                           dependencies = [],
                           definitions = []},
@@ -187,7 +174,6 @@ term checkConflictingModuleNamesTests =
                               description = given "Test module hydra.foobar",
                               comments = [],
                               seeAlso = [],
-                              lifecycle = none,
                               provisions = []},
                           dependencies = [],
                           definitions = []}]})
@@ -200,14 +186,12 @@ term checkConflictingModuleNamesTests =
                       second = ModuleName{"hydra.foobar"}}})
                   "valid"
                   (λe. invalidPackageError e)}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term checkConflictingVariantNamesTests =
   TestGroup{
     name = "checkConflictingVariantNames",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -222,7 +206,6 @@ term checkConflictingVariantNamesTests =
                           description = given "Test module hydra.foo",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       definitions = []})
@@ -232,14 +215,12 @@ term checkConflictingVariantNamesTests =
                   none
                   "valid"
                   (λe. invalidModuleError e)}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term checkDefinitionDocumentationTests =
   TestGroup{
     name = "checkDefinitionDocumentation",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -254,7 +235,6 @@ term checkDefinitionDocumentationTests =
                           description = given "Test module hydra.foo",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       definitions = []})
@@ -264,7 +244,6 @@ term checkDefinitionDocumentationTests =
                   none
                   "valid"
                   (λe. invalidModuleError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -279,15 +258,12 @@ term checkDefinitionDocumentationTests =
                           description = given "Test module hydra.foo",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       definitions = [
                         Definition{
                           term = TermDefinition{
                             name = Name{"hydra.foo.bar"},
-                            metadata = none,
-                            signature = none,
                             body = Term{
                               annotated = AnnotatedTerm{
                                 body = Term{
@@ -302,7 +278,6 @@ term checkDefinitionDocumentationTests =
                   none
                   "valid"
                   (λe. invalidModuleError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -317,16 +292,9 @@ term checkDefinitionDocumentationTests =
                           description = given "Test module hydra.foo",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
-                      definitions = [
-                        Definition{
-                          term = TermDefinition{
-                            name = Name{"hydra.foo.bar"},
-                            metadata = none,
-                            signature = none,
-                            body = Term{literal = Literal{string = "value"}}}}]})
+                      definitions = [Definition{term = TermDefinition{name = Name{"hydra.foo.bar"}, body = Term{literal = Literal{string = "value"}}}}]})
                   "valid"
                   (λe. invalidModuleError e),
             expected = λ_. match
@@ -336,14 +304,12 @@ term checkDefinitionDocumentationTests =
                       name = Name{"hydra.foo.bar"}}})
                   "valid"
                   (λe. invalidModuleError e)}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term checkDefinitionNameConventionTests =
   TestGroup{
     name = "checkDefinitionNameConvention",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -358,7 +324,6 @@ term checkDefinitionNameConventionTests =
                           description = given "Test module hydra.foo",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       definitions = []})
@@ -368,7 +333,6 @@ term checkDefinitionNameConventionTests =
                   none
                   "valid"
                   (λe. invalidModuleError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -383,15 +347,12 @@ term checkDefinitionNameConventionTests =
                           description = given "Test module hydra.foo",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       definitions = [
                         Definition{
                           term = TermDefinition{
                             name = Name{"hydra.foo.someName"},
-                            metadata = none,
-                            signature = none,
                             body = Term{
                               annotated = AnnotatedTerm{
                                 body = Term{
@@ -406,7 +367,6 @@ term checkDefinitionNameConventionTests =
                   none
                   "valid"
                   (λe. invalidModuleError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -421,15 +381,12 @@ term checkDefinitionNameConventionTests =
                           description = given "Test module hydra.foo",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       definitions = [
                         Definition{
                           term = TermDefinition{
                             name = Name{"hydra.foo.x"},
-                            metadata = none,
-                            signature = none,
                             body = Term{
                               annotated = AnnotatedTerm{
                                 body = Term{
@@ -444,7 +401,6 @@ term checkDefinitionNameConventionTests =
                   none
                   "valid"
                   (λe. invalidModuleError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -459,15 +415,12 @@ term checkDefinitionNameConventionTests =
                           description = given "Test module hydra.foo",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       definitions = [
                         Definition{
                           term = TermDefinition{
                             name = Name{"hydra.foo.bad_name"},
-                            metadata = none,
-                            signature = none,
                             body = Term{
                               annotated = AnnotatedTerm{
                                 body = Term{
@@ -487,7 +440,6 @@ term checkDefinitionNameConventionTests =
                         camel}}})
                   "valid"
                   (λe. invalidModuleError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -502,15 +454,12 @@ term checkDefinitionNameConventionTests =
                           description = given "Test module hydra.foo",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       definitions = [
                         Definition{
                           term = TermDefinition{
                             name = Name{"hydra.foo.BadName"},
-                            metadata = none,
-                            signature = none,
                             body = Term{
                               annotated = AnnotatedTerm{
                                 body = Term{
@@ -530,14 +479,12 @@ term checkDefinitionNameConventionTests =
                         camel}}})
                   "valid"
                   (λe. invalidModuleError e)}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term checkDefinitionModuleNamesTests =
   TestGroup{
     name = "checkDefinitionModuleNames",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -552,7 +499,6 @@ term checkDefinitionModuleNamesTests =
                           description = given "Test module hydra.foo",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       definitions = []})
@@ -562,7 +508,6 @@ term checkDefinitionModuleNamesTests =
                   none
                   "valid"
                   (λe. invalidModuleError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -577,15 +522,12 @@ term checkDefinitionModuleNamesTests =
                           description = given "Test module hydra.foo",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       definitions = [
                         Definition{
                           term = TermDefinition{
                             name = Name{"hydra.foo.bar"},
-                            metadata = none,
-                            signature = none,
                             body = Term{
                               annotated = AnnotatedTerm{
                                 body = Term{
@@ -600,7 +542,6 @@ term checkDefinitionModuleNamesTests =
                   none
                   "valid"
                   (λe. invalidModuleError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -615,15 +556,12 @@ term checkDefinitionModuleNamesTests =
                           description = given "Test module hydra.foo",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       definitions = [
                         Definition{
                           term = TermDefinition{
                             name = Name{"hydra.baz.qux"},
-                            metadata = none,
-                            signature = none,
                             body = Term{
                               annotated = AnnotatedTerm{
                                 body = Term{
@@ -641,14 +579,12 @@ term checkDefinitionModuleNamesTests =
                       name = Name{"hydra.baz.qux"}}})
                   "valid"
                   (λe. invalidModuleError e)}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term checkDefinitionOrderingTests =
   TestGroup{
     name = "checkDefinitionOrdering",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -663,7 +599,6 @@ term checkDefinitionOrderingTests =
                           description = given "Test module hydra.foo",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       definitions = []})
@@ -673,7 +608,6 @@ term checkDefinitionOrderingTests =
                   none
                   "valid"
                   (λe. invalidModuleError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -688,15 +622,12 @@ term checkDefinitionOrderingTests =
                           description = given "Test module hydra.foo",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       definitions = [
                         Definition{
                           term = TermDefinition{
                             name = Name{"hydra.foo.aaa"},
-                            metadata = none,
-                            signature = none,
                             body = Term{
                               annotated = AnnotatedTerm{
                                 body = Term{
@@ -711,7 +642,6 @@ term checkDefinitionOrderingTests =
                   none
                   "valid"
                   (λe. invalidModuleError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -726,15 +656,12 @@ term checkDefinitionOrderingTests =
                           description = given "Test module hydra.foo",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       definitions = [
                         Definition{
                           term = TermDefinition{
                             name = Name{"hydra.foo.aaa"},
-                            metadata = none,
-                            signature = none,
                             body = Term{
                               annotated = AnnotatedTerm{
                                 body = Term{
@@ -746,8 +673,6 @@ term checkDefinitionOrderingTests =
                         Definition{
                           term = TermDefinition{
                             name = Name{"hydra.foo.bbb"},
-                            metadata = none,
-                            signature = none,
                             body = Term{
                               annotated = AnnotatedTerm{
                                 body = Term{
@@ -762,7 +687,6 @@ term checkDefinitionOrderingTests =
                   none
                   "valid"
                   (λe. invalidModuleError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -777,15 +701,12 @@ term checkDefinitionOrderingTests =
                           description = given "Test module hydra.foo",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       definitions = [
                         Definition{
                           term = TermDefinition{
                             name = Name{"hydra.foo.bbb"},
-                            metadata = none,
-                            signature = none,
                             body = Term{
                               annotated = AnnotatedTerm{
                                 body = Term{
@@ -797,8 +718,6 @@ term checkDefinitionOrderingTests =
                         Definition{
                           term = TermDefinition{
                             name = Name{"hydra.foo.aaa"},
-                            metadata = none,
-                            signature = none,
                             body = Term{
                               annotated = AnnotatedTerm{
                                 body = Term{
@@ -817,7 +736,6 @@ term checkDefinitionOrderingTests =
                       followingName = Name{"hydra.foo.aaa"}}})
                   "valid"
                   (λe. invalidModuleError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -832,15 +750,12 @@ term checkDefinitionOrderingTests =
                           description = given "Test module hydra.foo",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       definitions = [
                         Definition{
                           term = TermDefinition{
                             name = Name{"hydra.foo.IndentedExpression"},
-                            metadata = none,
-                            signature = none,
                             body = Term{
                               annotated = AnnotatedTerm{
                                 body = Term{
@@ -852,8 +767,6 @@ term checkDefinitionOrderingTests =
                         Definition{
                           term = TermDefinition{
                             name = Name{"hydra.foo.IndentStyle"},
-                            metadata = none,
-                            signature = none,
                             body = Term{
                               annotated = AnnotatedTerm{
                                 body = Term{
@@ -872,14 +785,12 @@ term checkDefinitionOrderingTests =
                       followingName = Name{"hydra.foo.IndentStyle"}}})
                   "valid"
                   (λe. invalidModuleError e)}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term checkDuplicateDefinitionNamesTests =
   TestGroup{
     name = "checkDuplicateDefinitionNames",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -894,7 +805,6 @@ term checkDuplicateDefinitionNamesTests =
                           description = given "Test module hydra.foo",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       definitions = []})
@@ -904,7 +814,6 @@ term checkDuplicateDefinitionNamesTests =
                   none
                   "valid"
                   (λe. invalidModuleError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -919,15 +828,12 @@ term checkDuplicateDefinitionNamesTests =
                           description = given "Test module hydra.foo",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       definitions = [
                         Definition{
                           term = TermDefinition{
                             name = Name{"hydra.foo.aaa"},
-                            metadata = none,
-                            signature = none,
                             body = Term{
                               annotated = AnnotatedTerm{
                                 body = Term{
@@ -939,8 +845,6 @@ term checkDuplicateDefinitionNamesTests =
                         Definition{
                           term = TermDefinition{
                             name = Name{"hydra.foo.bbb"},
-                            metadata = none,
-                            signature = none,
                             body = Term{
                               annotated = AnnotatedTerm{
                                 body = Term{
@@ -955,7 +859,6 @@ term checkDuplicateDefinitionNamesTests =
                   none
                   "valid"
                   (λe. invalidModuleError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -970,15 +873,12 @@ term checkDuplicateDefinitionNamesTests =
                           description = given "Test module hydra.foo",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       definitions = [
                         Definition{
                           term = TermDefinition{
                             name = Name{"hydra.foo.aaa"},
-                            metadata = none,
-                            signature = none,
                             body = Term{
                               annotated = AnnotatedTerm{
                                 body = Term{
@@ -990,8 +890,6 @@ term checkDuplicateDefinitionNamesTests =
                         Definition{
                           term = TermDefinition{
                             name = Name{"hydra.foo.aaa"},
-                            metadata = none,
-                            signature = none,
                             body = Term{
                               annotated = AnnotatedTerm{
                                 body = Term{
@@ -1009,14 +907,12 @@ term checkDuplicateDefinitionNamesTests =
                       name = Name{"hydra.foo.aaa"}}})
                   "valid"
                   (λe. invalidModuleError e)}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term checkDuplicateModuleNamesTests =
   TestGroup{
     name = "checkDuplicateModuleNames",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -1031,7 +927,6 @@ term checkDuplicateModuleNamesTests =
                           description = given "Test package test-pkg",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       modules = []})
@@ -1041,7 +936,6 @@ term checkDuplicateModuleNamesTests =
                   none
                   "valid"
                   (λe. invalidPackageError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1056,7 +950,6 @@ term checkDuplicateModuleNamesTests =
                           description = given "Test package test-pkg",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       modules = [
@@ -1066,7 +959,6 @@ term checkDuplicateModuleNamesTests =
                               description = given "Test module hydra.foo",
                               comments = [],
                               seeAlso = [],
-                              lifecycle = none,
                               provisions = []},
                           dependencies = [],
                           definitions = []},
@@ -1076,7 +968,6 @@ term checkDuplicateModuleNamesTests =
                               description = given "Test module hydra.bar",
                               comments = [],
                               seeAlso = [],
-                              lifecycle = none,
                               provisions = []},
                           dependencies = [],
                           definitions = []}]})
@@ -1086,7 +977,6 @@ term checkDuplicateModuleNamesTests =
                   none
                   "valid"
                   (λe. invalidPackageError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1101,7 +991,6 @@ term checkDuplicateModuleNamesTests =
                           description = given "Test package test-pkg",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       modules = [
@@ -1111,7 +1000,6 @@ term checkDuplicateModuleNamesTests =
                               description = given "Test module hydra.foo",
                               comments = [],
                               seeAlso = [],
-                              lifecycle = none,
                               provisions = []},
                           dependencies = [],
                           definitions = []},
@@ -1121,7 +1009,6 @@ term checkDuplicateModuleNamesTests =
                               description = given "Test module hydra.foo",
                               comments = [],
                               seeAlso = [],
-                              lifecycle = none,
                               provisions = []},
                           dependencies = [],
                           definitions = []}]})
@@ -1133,14 +1020,12 @@ term checkDuplicateModuleNamesTests =
                       moduleName = ModuleName{"hydra.foo"}}})
                   "valid"
                   (λe. invalidPackageError e)}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term checkModuleNameConventionTests =
   TestGroup{
     name = "checkModuleNameConvention",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -1155,7 +1040,6 @@ term checkModuleNameConventionTests =
                           description = given "Test module hydra",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       definitions = []})
@@ -1165,7 +1049,6 @@ term checkModuleNameConventionTests =
                   none
                   "valid"
                   (λe. invalidModuleError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1180,7 +1063,6 @@ term checkModuleNameConventionTests =
                           description = given "Test module hydra.foo.bar",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       definitions = []})
@@ -1190,7 +1072,6 @@ term checkModuleNameConventionTests =
                   none
                   "valid"
                   (λe. invalidModuleError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1205,7 +1086,6 @@ term checkModuleNameConventionTests =
                           description = given "Test module hydra.core.test.testGraph",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       definitions = []})
@@ -1215,7 +1095,6 @@ term checkModuleNameConventionTests =
                   none
                   "valid"
                   (λe. invalidModuleError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1230,7 +1109,6 @@ term checkModuleNameConventionTests =
                           description = given "Test module hydra.Foo",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       definitions = []})
@@ -1242,7 +1120,6 @@ term checkModuleNameConventionTests =
                       moduleName = ModuleName{"hydra.Foo"}}})
                   "valid"
                   (λe. invalidModuleError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1257,7 +1134,6 @@ term checkModuleNameConventionTests =
                           description = given "Test module hydra.foo_bar",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       definitions = []})
@@ -1269,14 +1145,12 @@ term checkModuleNameConventionTests =
                       moduleName = ModuleName{"hydra.foo_bar"}}})
                   "valid"
                   (λe. invalidModuleError e)}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term checkModulePartitionTests =
   TestGroup{
     name = "checkModulePartition",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -1301,7 +1175,6 @@ term checkModulePartitionTests =
                         (λe. invalidPackageError e)
                         []))
                     "]")}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1327,7 +1200,6 @@ term checkModulePartitionTests =
                         (λe. invalidPackageError e)
                         []))
                     "]")}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1353,7 +1225,6 @@ term checkModulePartitionTests =
                         (λe. invalidPackageError e)
                         []))
                     "]")}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1379,7 +1250,6 @@ term checkModulePartitionTests =
                         (λe. invalidPackageError e)
                         []))
                     "]")}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1410,7 +1280,6 @@ term checkModulePartitionTests =
                               firstPackage = PackageName{"hydra-kernel"},
                               secondPackage = PackageName{"hydra-java"}}}]))
                     "]")}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1444,14 +1313,12 @@ term checkModulePartitionTests =
                               firstPackage = PackageName{"hydra-kernel"},
                               secondPackage = PackageName{"hydra-java"}}}]))
                     "]")}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term checkNestedModuleNamesTests =
   TestGroup{
     name = "checkNestedModuleNames",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -1466,7 +1333,6 @@ term checkNestedModuleNamesTests =
                           description = given "Test package test-pkg",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       modules = []})
@@ -1476,7 +1342,6 @@ term checkNestedModuleNamesTests =
                   none
                   "valid"
                   (λe. invalidPackageError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1491,7 +1356,6 @@ term checkNestedModuleNamesTests =
                           description = given "Test package test-pkg",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       modules = [
@@ -1501,7 +1365,6 @@ term checkNestedModuleNamesTests =
                               description = given "Test module hydra.foo",
                               comments = [],
                               seeAlso = [],
-                              lifecycle = none,
                               provisions = []},
                           dependencies = [],
                           definitions = []}]})
@@ -1511,7 +1374,6 @@ term checkNestedModuleNamesTests =
                   none
                   "valid"
                   (λe. invalidPackageError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1526,7 +1388,6 @@ term checkNestedModuleNamesTests =
                           description = given "Test package test-pkg",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       modules = [
@@ -1536,7 +1397,6 @@ term checkNestedModuleNamesTests =
                               description = given "Test module hydra.foo",
                               comments = [],
                               seeAlso = [],
-                              lifecycle = none,
                               provisions = []},
                           dependencies = [],
                           definitions = []},
@@ -1546,7 +1406,6 @@ term checkNestedModuleNamesTests =
                               description = given "Test module hydra.bar",
                               comments = [],
                               seeAlso = [],
-                              lifecycle = none,
                               provisions = []},
                           dependencies = [],
                           definitions = []}]})
@@ -1556,7 +1415,6 @@ term checkNestedModuleNamesTests =
                   none
                   "valid"
                   (λe. invalidPackageError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1571,7 +1429,6 @@ term checkNestedModuleNamesTests =
                           description = given "Test package test-pkg",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       modules = [
@@ -1581,7 +1438,6 @@ term checkNestedModuleNamesTests =
                               description = given "Test module hydra.build.assembly",
                               comments = [],
                               seeAlso = [],
-                              lifecycle = none,
                               provisions = []},
                           dependencies = [],
                           definitions = []},
@@ -1591,7 +1447,6 @@ term checkNestedModuleNamesTests =
                               description = given "Test module hydra.build.modules",
                               comments = [],
                               seeAlso = [],
-                              lifecycle = none,
                               provisions = []},
                           dependencies = [],
                           definitions = []}]})
@@ -1601,7 +1456,6 @@ term checkNestedModuleNamesTests =
                   none
                   "valid"
                   (λe. invalidPackageError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1616,7 +1470,6 @@ term checkNestedModuleNamesTests =
                           description = given "Test package test-pkg",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       modules = [
@@ -1626,7 +1479,6 @@ term checkNestedModuleNamesTests =
                               description = given "Test module hydra.foo",
                               comments = [],
                               seeAlso = [],
-                              lifecycle = none,
                               provisions = []},
                           dependencies = [],
                           definitions = []},
@@ -1636,7 +1488,6 @@ term checkNestedModuleNamesTests =
                               description = given "Test module hydra.foobar",
                               comments = [],
                               seeAlso = [],
-                              lifecycle = none,
                               provisions = []},
                           dependencies = [],
                           definitions = []}]})
@@ -1646,7 +1497,6 @@ term checkNestedModuleNamesTests =
                   none
                   "valid"
                   (λe. invalidPackageError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1661,7 +1511,6 @@ term checkNestedModuleNamesTests =
                           description = given "Test package test-pkg",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       modules = [
@@ -1671,7 +1520,6 @@ term checkNestedModuleNamesTests =
                               description = given "Test module hydra.core.codegen",
                               comments = [],
                               seeAlso = [],
-                              lifecycle = none,
                               provisions = []},
                           dependencies = [],
                           definitions = []},
@@ -1681,7 +1529,6 @@ term checkNestedModuleNamesTests =
                               description = given "Test module hydra.core.codegen.docs",
                               comments = [],
                               seeAlso = [],
-                              lifecycle = none,
                               provisions = []},
                           dependencies = [],
                           definitions = []}]})
@@ -1694,7 +1541,6 @@ term checkNestedModuleNamesTests =
                       inner = ModuleName{"hydra.core.codegen.docs"}}})
                   "valid"
                   (λe. invalidPackageError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1709,7 +1555,6 @@ term checkNestedModuleNamesTests =
                           description = given "Test package test-pkg",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       modules = [
@@ -1719,7 +1564,6 @@ term checkNestedModuleNamesTests =
                               description = given "Test module hydra.core.codegen.docs",
                               comments = [],
                               seeAlso = [],
-                              lifecycle = none,
                               provisions = []},
                           dependencies = [],
                           definitions = []},
@@ -1729,7 +1573,6 @@ term checkNestedModuleNamesTests =
                               description = given "Test module hydra.core.codegen",
                               comments = [],
                               seeAlso = [],
-                              lifecycle = none,
                               provisions = []},
                           dependencies = [],
                           definitions = []}]})
@@ -1742,14 +1585,12 @@ term checkNestedModuleNamesTests =
                       inner = ModuleName{"hydra.core.codegen.docs"}}})
                   "valid"
                   (λe. invalidPackageError e)}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term checkPackageNameConventionTests =
   TestGroup{
     name = "checkPackageNameConvention",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -1764,7 +1605,6 @@ term checkPackageNameConventionTests =
                           description = given "Test package hydra",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       modules = []})
@@ -1774,7 +1614,6 @@ term checkPackageNameConventionTests =
                   none
                   "valid"
                   (λe. invalidPackageError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1789,7 +1628,6 @@ term checkPackageNameConventionTests =
                           description = given "Test package hydra-kernel",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       modules = []})
@@ -1799,7 +1637,6 @@ term checkPackageNameConventionTests =
                   none
                   "valid"
                   (λe. invalidPackageError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1814,7 +1651,6 @@ term checkPackageNameConventionTests =
                           description = given "Test package Hydra-kernel",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       modules = []})
@@ -1826,7 +1662,6 @@ term checkPackageNameConventionTests =
                       packageName = PackageName{"Hydra-kernel"}}})
                   "valid"
                   (λe. invalidPackageError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1841,7 +1676,6 @@ term checkPackageNameConventionTests =
                           description = given "Test package hydra_kernel",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       modules = []})
@@ -1853,7 +1687,6 @@ term checkPackageNameConventionTests =
                       packageName = PackageName{"hydra_kernel"}}})
                   "valid"
                   (λe. invalidPackageError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1868,7 +1701,6 @@ term checkPackageNameConventionTests =
                           description = given "Test package hydra.kernel",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       modules = []})
@@ -1880,14 +1712,12 @@ term checkPackageNameConventionTests =
                       packageName = PackageName{"hydra.kernel"}}})
                   "valid"
                   (λe. invalidPackageError e)}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term checkParameterNameMismatchTests =
   TestGroup{
     name = "checkParameterNameMismatch",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -1902,15 +1732,12 @@ term checkParameterNameMismatchTests =
                           description = given "Test module hydra.foo",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       definitions = [
                         Definition{
                           term = TermDefinition{
                             name = Name{"hydra.foo.bar"},
-                            metadata = none,
-                            signature = none,
                             body = Term{
                               annotated = AnnotatedTerm{
                                 body = Term{
@@ -1925,7 +1752,6 @@ term checkParameterNameMismatchTests =
                   none
                   "valid"
                   (λe. invalidModuleError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -1940,44 +1766,28 @@ term checkParameterNameMismatchTests =
                           description = given "Test module hydra.foo",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       definitions = [
                         Definition{
                           term = TermDefinition{
                             name = Name{"hydra.foo.bar"},
-                            metadata = none,
                             signature = given TermSignature{
                                 typeParameters = [],
                                 parameters = [
-                                  Parameter{
-                                    name = given Name{"x"},
-                                    description = none,
-                                    type = Type{variable = Name{"hydra.foo.T"}},
-                                    isLazy = false,
-                                    annotations = none},
-                                  Parameter{
-                                    name = given Name{"y"},
-                                    description = none,
-                                    type = Type{variable = Name{"hydra.foo.T"}},
-                                    isLazy = false,
-                                    annotations = none}],
+                                  Parameter{name = given Name{"x"}, type = Type{variable = Name{"hydra.foo.T"}}, isLazy = false},
+                                  Parameter{name = given Name{"y"}, type = Type{variable = Name{"hydra.foo.T"}}, isLazy = false}],
                                 result = Result{
-                                  description = none,
                                   type = Type{
-                                    variable = Name{"hydra.foo.T"}},
-                                  annotations = none}},
+                                    variable = Name{"hydra.foo.T"}}}},
                             body = Term{
                               annotated = AnnotatedTerm{
                                 body = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"y"},
-                                        domain = none,
                                         body = Term{
                                           literal = Literal{
                                             string = "value"}}}}}},
@@ -1990,7 +1800,6 @@ term checkParameterNameMismatchTests =
                   none
                   "valid"
                   (λe. invalidModuleError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -2005,44 +1814,28 @@ term checkParameterNameMismatchTests =
                           description = given "Test module hydra.foo",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       definitions = [
                         Definition{
                           term = TermDefinition{
                             name = Name{"hydra.foo.bar"},
-                            metadata = none,
                             signature = given TermSignature{
                                 typeParameters = [],
                                 parameters = [
-                                  Parameter{
-                                    name = none,
-                                    description = none,
-                                    type = Type{variable = Name{"hydra.foo.T"}},
-                                    isLazy = false,
-                                    annotations = none},
-                                  Parameter{
-                                    name = none,
-                                    description = none,
-                                    type = Type{variable = Name{"hydra.foo.T"}},
-                                    isLazy = false,
-                                    annotations = none}],
+                                  Parameter{type = Type{variable = Name{"hydra.foo.T"}}, isLazy = false},
+                                  Parameter{type = Type{variable = Name{"hydra.foo.T"}}, isLazy = false}],
                                 result = Result{
-                                  description = none,
                                   type = Type{
-                                    variable = Name{"hydra.foo.T"}},
-                                  annotations = none}},
+                                    variable = Name{"hydra.foo.T"}}}},
                             body = Term{
                               annotated = AnnotatedTerm{
                                 body = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"y"},
-                                        domain = none,
                                         body = Term{
                                           literal = Literal{
                                             string = "value"}}}}}},
@@ -2055,7 +1848,6 @@ term checkParameterNameMismatchTests =
                   none
                   "valid"
                   (λe. invalidModuleError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -2070,44 +1862,28 @@ term checkParameterNameMismatchTests =
                           description = given "Test module hydra.foo",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       definitions = [
                         Definition{
                           term = TermDefinition{
                             name = Name{"hydra.foo.bar"},
-                            metadata = none,
                             signature = given TermSignature{
                                 typeParameters = [],
                                 parameters = [
-                                  Parameter{
-                                    name = given Name{"arg0"},
-                                    description = none,
-                                    type = Type{variable = Name{"hydra.foo.T"}},
-                                    isLazy = false,
-                                    annotations = none},
-                                  Parameter{
-                                    name = given Name{"arg1"},
-                                    description = none,
-                                    type = Type{variable = Name{"hydra.foo.T"}},
-                                    isLazy = false,
-                                    annotations = none}],
+                                  Parameter{name = given Name{"arg0"}, type = Type{variable = Name{"hydra.foo.T"}}, isLazy = false},
+                                  Parameter{name = given Name{"arg1"}, type = Type{variable = Name{"hydra.foo.T"}}, isLazy = false}],
                                 result = Result{
-                                  description = none,
                                   type = Type{
-                                    variable = Name{"hydra.foo.T"}},
-                                  annotations = none}},
+                                    variable = Name{"hydra.foo.T"}}}},
                             body = Term{
                               annotated = AnnotatedTerm{
                                 body = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"y"},
-                                        domain = none,
                                         body = Term{
                                           literal = Literal{
                                             string = "value"}}}}}},
@@ -2120,7 +1896,6 @@ term checkParameterNameMismatchTests =
                   none
                   "valid"
                   (λe. invalidModuleError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -2135,34 +1910,23 @@ term checkParameterNameMismatchTests =
                           description = given "Test module hydra.foo",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       definitions = [
                         Definition{
                           term = TermDefinition{
                             name = Name{"hydra.foo.bar"},
-                            metadata = none,
                             signature = given TermSignature{
                                 typeParameters = [],
-                                parameters = [
-                                  Parameter{
-                                    name = given Name{"arg1"},
-                                    description = none,
-                                    type = Type{variable = Name{"hydra.foo.T"}},
-                                    isLazy = false,
-                                    annotations = none}],
+                                parameters = [Parameter{name = given Name{"arg1"}, type = Type{variable = Name{"hydra.foo.T"}}, isLazy = false}],
                                 result = Result{
-                                  description = none,
                                   type = Type{
-                                    variable = Name{"hydra.foo.T"}},
-                                  annotations = none}},
+                                    variable = Name{"hydra.foo.T"}}}},
                             body = Term{
                               annotated = AnnotatedTerm{
                                 body = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       literal = Literal{
                                         string = "value"}}}},
@@ -2181,7 +1945,6 @@ term checkParameterNameMismatchTests =
                       binderName = Name{"x"}}})
                   "valid"
                   (λe. invalidModuleError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -2196,44 +1959,28 @@ term checkParameterNameMismatchTests =
                           description = given "Test module hydra.foo",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       definitions = [
                         Definition{
                           term = TermDefinition{
                             name = Name{"hydra.foo.bar"},
-                            metadata = none,
                             signature = given TermSignature{
                                 typeParameters = [],
                                 parameters = [
-                                  Parameter{
-                                    name = given Name{"x"},
-                                    description = none,
-                                    type = Type{variable = Name{"hydra.foo.T"}},
-                                    isLazy = false,
-                                    annotations = none},
-                                  Parameter{
-                                    name = given Name{"y"},
-                                    description = none,
-                                    type = Type{variable = Name{"hydra.foo.T"}},
-                                    isLazy = false,
-                                    annotations = none}],
+                                  Parameter{name = given Name{"x"}, type = Type{variable = Name{"hydra.foo.T"}}, isLazy = false},
+                                  Parameter{name = given Name{"y"}, type = Type{variable = Name{"hydra.foo.T"}}, isLazy = false}],
                                 result = Result{
-                                  description = none,
                                   type = Type{
-                                    variable = Name{"hydra.foo.T"}},
-                                  annotations = none}},
+                                    variable = Name{"hydra.foo.T"}}}},
                             body = Term{
                               annotated = AnnotatedTerm{
                                 body = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"z"},
-                                        domain = none,
                                         body = Term{
                                           literal = Literal{
                                             string = "value"}}}}}},
@@ -2252,14 +1999,12 @@ term checkParameterNameMismatchTests =
                       binderName = Name{"z"}}})
                   "valid"
                   (λe. invalidModuleError e)}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term checkPrimitiveParameterNamesTests =
   TestGroup{
     name = "checkPrimitiveParameterNames",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -2274,44 +2019,28 @@ term checkPrimitiveParameterNamesTests =
                           description = given "Test module hydra.foo",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       definitions = [
                         Definition{
                           primitive = PrimitiveDefinition{
                             name = Name{"hydra.foo.prim"},
-                            metadata = none,
                             signature = TermSignature{
                               typeParameters = [],
                               parameters = [
-                                Parameter{
-                                  name = given Name{"x"},
-                                  description = none,
-                                  type = Type{variable = Name{"hydra.foo.T"}},
-                                  isLazy = false,
-                                  annotations = none},
-                                Parameter{
-                                  name = given Name{"y"},
-                                  description = none,
-                                  type = Type{variable = Name{"hydra.foo.T"}},
-                                  isLazy = false,
-                                  annotations = none}],
+                                Parameter{name = given Name{"x"}, type = Type{variable = Name{"hydra.foo.T"}}, isLazy = false},
+                                Parameter{name = given Name{"y"}, type = Type{variable = Name{"hydra.foo.T"}}, isLazy = false}],
                               result = Result{
-                                description = none,
                                 type = Type{
-                                  variable = Name{"hydra.foo.T"}},
-                                annotations = none}},
+                                  variable = Name{"hydra.foo.T"}}}},
                             isPure = true,
-                            isTotal = true,
-                            defaultImplementation = none}}]})
+                            isTotal = true}}]})
                   "valid"
                   (λe. invalidModuleError e),
             expected = λ_. match
                   none
                   "valid"
                   (λe. invalidModuleError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -2326,37 +2055,22 @@ term checkPrimitiveParameterNamesTests =
                           description = given "Test module hydra.foo",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       definitions = [
                         Definition{
                           primitive = PrimitiveDefinition{
                             name = Name{"hydra.foo.prim"},
-                            metadata = none,
                             signature = TermSignature{
                               typeParameters = [],
                               parameters = [
-                                Parameter{
-                                  name = given Name{"x"},
-                                  description = none,
-                                  type = Type{variable = Name{"hydra.foo.T"}},
-                                  isLazy = false,
-                                  annotations = none},
-                                Parameter{
-                                  name = none,
-                                  description = none,
-                                  type = Type{variable = Name{"hydra.foo.T"}},
-                                  isLazy = false,
-                                  annotations = none}],
+                                Parameter{name = given Name{"x"}, type = Type{variable = Name{"hydra.foo.T"}}, isLazy = false},
+                                Parameter{type = Type{variable = Name{"hydra.foo.T"}}, isLazy = false}],
                               result = Result{
-                                description = none,
                                 type = Type{
-                                  variable = Name{"hydra.foo.T"}},
-                                annotations = none}},
+                                  variable = Name{"hydra.foo.T"}}}},
                             isPure = true,
-                            isTotal = true,
-                            defaultImplementation = none}}]})
+                            isTotal = true}}]})
                   "valid"
                   (λe. invalidModuleError e),
             expected = λ_. match
@@ -2367,14 +2081,12 @@ term checkPrimitiveParameterNamesTests =
                       position = 1:int32}})
                   "valid"
                   (λe. invalidModuleError e)}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term checkUndeclaredDependenciesTests =
   TestGroup{
     name = "checkUndeclaredDependencies",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -2397,15 +2109,12 @@ term checkUndeclaredDependenciesTests =
                                     description = given "Test module hydra.foo",
                                     comments = [],
                                     seeAlso = [],
-                                    lifecycle = none,
                                     provisions = []},
                                 dependencies = [],
                                 definitions = [
                                   Definition{
                                     term = TermDefinition{
                                       name = Name{"hydra.foo.a"},
-                                      metadata = none,
-                                      signature = none,
                                       body = Term{
                                         annotated = AnnotatedTerm{
                                           body = Term{
@@ -2421,15 +2130,12 @@ term checkUndeclaredDependenciesTests =
                                 description = given "Test module hydra.foo",
                                 comments = [],
                                 seeAlso = [],
-                                lifecycle = none,
                                 provisions = []},
                             dependencies = [],
                             definitions = [
                               Definition{
                                 term = TermDefinition{
                                   name = Name{"hydra.foo.a"},
-                                  metadata = none,
-                                  signature = none,
                                   body = Term{
                                     annotated = AnnotatedTerm{
                                       body = Term{
@@ -2448,7 +2154,6 @@ term checkUndeclaredDependenciesTests =
                         (λe. invalidPackageError e)
                         []))
                     "]")}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -2471,15 +2176,12 @@ term checkUndeclaredDependenciesTests =
                                     description = given "Test module hydra.bar",
                                     comments = [],
                                     seeAlso = [],
-                                    lifecycle = none,
                                     provisions = []},
                                 dependencies = [],
                                 definitions = [
                                   Definition{
                                     term = TermDefinition{
                                       name = Name{"hydra.bar.b"},
-                                      metadata = none,
-                                      signature = none,
                                       body = Term{
                                         annotated = AnnotatedTerm{
                                           body = Term{
@@ -2494,16 +2196,9 @@ term checkUndeclaredDependenciesTests =
                                     description = given "Test module hydra.foo",
                                     comments = [],
                                     seeAlso = [],
-                                    lifecycle = none,
                                     provisions = []},
-                                dependencies = [ModuleDependency{module = ModuleName{"hydra.bar"}, package = none}],
-                                definitions = [
-                                  Definition{
-                                    term = TermDefinition{
-                                      name = Name{"hydra.foo.a"},
-                                      metadata = none,
-                                      signature = none,
-                                      body = Term{variable = Name{"hydra.bar.b"}}}}]}])
+                                dependencies = [ModuleDependency{module = ModuleName{"hydra.bar"}}],
+                                definitions = [Definition{term = TermDefinition{name = Name{"hydra.foo.a"}, body = Term{variable = Name{"hydra.bar.b"}}}}]}])
                           sets.empty
                           Module{
                             name = ModuleName{"hydra.foo"},
@@ -2511,16 +2206,9 @@ term checkUndeclaredDependenciesTests =
                                 description = given "Test module hydra.foo",
                                 comments = [],
                                 seeAlso = [],
-                                lifecycle = none,
                                 provisions = []},
-                            dependencies = [ModuleDependency{module = ModuleName{"hydra.bar"}, package = none}],
-                            definitions = [
-                              Definition{
-                                term = TermDefinition{
-                                  name = Name{"hydra.foo.a"},
-                                  metadata = none,
-                                  signature = none,
-                                  body = Term{variable = Name{"hydra.bar.b"}}}}]})))
+                            dependencies = [ModuleDependency{module = ModuleName{"hydra.bar"}}],
+                            definitions = [Definition{term = TermDefinition{name = Name{"hydra.foo.a"}, body = Term{variable = Name{"hydra.bar.b"}}}}]})))
                     "]"),
             expected = λ_. strings.concat2
                   "["
@@ -2531,7 +2219,6 @@ term checkUndeclaredDependenciesTests =
                         (λe. invalidPackageError e)
                         []))
                     "]")}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -2554,15 +2241,12 @@ term checkUndeclaredDependenciesTests =
                                     description = given "Test module hydra.core.dsls",
                                     comments = [],
                                     seeAlso = [],
-                                    lifecycle = none,
                                     provisions = []},
                                 dependencies = [],
                                 definitions = [
                                   Definition{
                                     term = TermDefinition{
                                       name = Name{"hydra.core.dsls.dslModuleName"},
-                                      metadata = none,
-                                      signature = none,
                                       body = Term{
                                         annotated = AnnotatedTerm{
                                           body = Term{
@@ -2577,15 +2261,12 @@ term checkUndeclaredDependenciesTests =
                                     description = given "Test module hydra.build.routing",
                                     comments = [],
                                     seeAlso = [],
-                                    lifecycle = none,
                                     provisions = []},
                                 dependencies = [],
                                 definitions = [
                                   Definition{
                                     term = TermDefinition{
                                       name = Name{"hydra.build.routing.route"},
-                                      metadata = none,
-                                      signature = none,
                                       body = Term{variable = Name{"hydra.core.dsls.dslModuleName"}}}}]}])
                           sets.empty
                           Module{
@@ -2594,15 +2275,12 @@ term checkUndeclaredDependenciesTests =
                                 description = given "Test module hydra.build.routing",
                                 comments = [],
                                 seeAlso = [],
-                                lifecycle = none,
                                 provisions = []},
                             dependencies = [],
                             definitions = [
                               Definition{
                                 term = TermDefinition{
                                   name = Name{"hydra.build.routing.route"},
-                                  metadata = none,
-                                  signature = none,
                                   body = Term{variable = Name{"hydra.core.dsls.dslModuleName"}}}}]})))
                     "]"),
             expected = λ_. strings.concat2
@@ -2619,7 +2297,6 @@ term checkUndeclaredDependenciesTests =
                               referencedName = Name{"hydra.core.dsls.dslModuleName"},
                               owningModuleName = ModuleName{"hydra.core.dsls"}}}]))
                     "]")}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -2642,15 +2319,12 @@ term checkUndeclaredDependenciesTests =
                                     description = given "Test module hydra.baz",
                                     comments = [],
                                     seeAlso = [],
-                                    lifecycle = none,
                                     provisions = []},
                                 dependencies = [],
                                 definitions = [
                                   Definition{
                                     term = TermDefinition{
                                       name = Name{"hydra.baz.c"},
-                                      metadata = none,
-                                      signature = none,
                                       body = Term{
                                         annotated = AnnotatedTerm{
                                           body = Term{
@@ -2665,15 +2339,12 @@ term checkUndeclaredDependenciesTests =
                                     description = given "Test module hydra.bar",
                                     comments = [],
                                     seeAlso = [],
-                                    lifecycle = none,
                                     provisions = []},
-                                dependencies = [ModuleDependency{module = ModuleName{"hydra.baz"}, package = none}],
+                                dependencies = [ModuleDependency{module = ModuleName{"hydra.baz"}}],
                                 definitions = [
                                   Definition{
                                     term = TermDefinition{
                                       name = Name{"hydra.bar.b"},
-                                      metadata = none,
-                                      signature = none,
                                       body = Term{
                                         annotated = AnnotatedTerm{
                                           body = Term{
@@ -2688,16 +2359,9 @@ term checkUndeclaredDependenciesTests =
                                     description = given "Test module hydra.foo",
                                     comments = [],
                                     seeAlso = [],
-                                    lifecycle = none,
                                     provisions = []},
-                                dependencies = [ModuleDependency{module = ModuleName{"hydra.bar"}, package = none}],
-                                definitions = [
-                                  Definition{
-                                    term = TermDefinition{
-                                      name = Name{"hydra.foo.a"},
-                                      metadata = none,
-                                      signature = none,
-                                      body = Term{variable = Name{"hydra.baz.c"}}}}]}])
+                                dependencies = [ModuleDependency{module = ModuleName{"hydra.bar"}}],
+                                definitions = [Definition{term = TermDefinition{name = Name{"hydra.foo.a"}, body = Term{variable = Name{"hydra.baz.c"}}}}]}])
                           sets.empty
                           Module{
                             name = ModuleName{"hydra.foo"},
@@ -2705,16 +2369,9 @@ term checkUndeclaredDependenciesTests =
                                 description = given "Test module hydra.foo",
                                 comments = [],
                                 seeAlso = [],
-                                lifecycle = none,
                                 provisions = []},
-                            dependencies = [ModuleDependency{module = ModuleName{"hydra.bar"}, package = none}],
-                            definitions = [
-                              Definition{
-                                term = TermDefinition{
-                                  name = Name{"hydra.foo.a"},
-                                  metadata = none,
-                                  signature = none,
-                                  body = Term{variable = Name{"hydra.baz.c"}}}}]})))
+                            dependencies = [ModuleDependency{module = ModuleName{"hydra.bar"}}],
+                            definitions = [Definition{term = TermDefinition{name = Name{"hydra.foo.a"}, body = Term{variable = Name{"hydra.baz.c"}}}}]})))
                     "]"),
             expected = λ_. strings.concat2
                   "["
@@ -2730,7 +2387,6 @@ term checkUndeclaredDependenciesTests =
                               referencedName = Name{"hydra.baz.c"},
                               owningModuleName = ModuleName{"hydra.baz"}}}]))
                     "]")}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -2753,16 +2409,9 @@ term checkUndeclaredDependenciesTests =
                                     description = given "Test module hydra.foo",
                                     comments = [],
                                     seeAlso = [],
-                                    lifecycle = none,
                                     provisions = []},
                                 dependencies = [],
-                                definitions = [
-                                  Definition{
-                                    term = TermDefinition{
-                                      name = Name{"hydra.foo.a"},
-                                      metadata = none,
-                                      signature = none,
-                                      body = Term{variable = Name{"hydra.nonexistent.thing"}}}}]}])
+                                definitions = [Definition{term = TermDefinition{name = Name{"hydra.foo.a"}, body = Term{variable = Name{"hydra.nonexistent.thing"}}}}]}])
                           sets.empty
                           Module{
                             name = ModuleName{"hydra.foo"},
@@ -2770,16 +2419,9 @@ term checkUndeclaredDependenciesTests =
                                 description = given "Test module hydra.foo",
                                 comments = [],
                                 seeAlso = [],
-                                lifecycle = none,
                                 provisions = []},
                             dependencies = [],
-                            definitions = [
-                              Definition{
-                                term = TermDefinition{
-                                  name = Name{"hydra.foo.a"},
-                                  metadata = none,
-                                  signature = none,
-                                  body = Term{variable = Name{"hydra.nonexistent.thing"}}}}]})))
+                            definitions = [Definition{term = TermDefinition{name = Name{"hydra.foo.a"}, body = Term{variable = Name{"hydra.nonexistent.thing"}}}}]})))
                     "]"),
             expected = λ_. strings.concat2
                   "["
@@ -2790,7 +2432,6 @@ term checkUndeclaredDependenciesTests =
                         (λe. invalidPackageError e)
                         []))
                     "]")}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -2813,15 +2454,12 @@ term checkUndeclaredDependenciesTests =
                                     description = given "Test module hydra.core.lib.lists",
                                     comments = [],
                                     seeAlso = [],
-                                    lifecycle = none,
                                     provisions = []},
                                 dependencies = [],
                                 definitions = [
                                   Definition{
                                     term = TermDefinition{
                                       name = Name{"hydra.core.lib.lists.map"},
-                                      metadata = none,
-                                      signature = none,
                                       body = Term{
                                         annotated = AnnotatedTerm{
                                           body = Term{
@@ -2836,16 +2474,10 @@ term checkUndeclaredDependenciesTests =
                                     description = given "Test module hydra.foo",
                                     comments = [],
                                     seeAlso = [],
-                                    lifecycle = none,
                                     provisions = []},
                                 dependencies = [],
                                 definitions = [
-                                  Definition{
-                                    term = TermDefinition{
-                                      name = Name{"hydra.foo.a"},
-                                      metadata = none,
-                                      signature = none,
-                                      body = Term{variable = Name{"hydra.core.lib.lists.map"}}}}]}])
+                                  Definition{term = TermDefinition{name = Name{"hydra.foo.a"}, body = Term{variable = Name{"hydra.core.lib.lists.map"}}}}]}])
                           (sets.fromList
                             [Name{"hydra.core.lib.lists.map"}])
                           Module{
@@ -2854,16 +2486,10 @@ term checkUndeclaredDependenciesTests =
                                 description = given "Test module hydra.foo",
                                 comments = [],
                                 seeAlso = [],
-                                lifecycle = none,
                                 provisions = []},
                             dependencies = [],
                             definitions = [
-                              Definition{
-                                term = TermDefinition{
-                                  name = Name{"hydra.foo.a"},
-                                  metadata = none,
-                                  signature = none,
-                                  body = Term{variable = Name{"hydra.core.lib.lists.map"}}}}]})))
+                              Definition{term = TermDefinition{name = Name{"hydra.foo.a"}, body = Term{variable = Name{"hydra.core.lib.lists.map"}}}}]})))
                     "]"),
             expected = λ_. strings.concat2
                   "["
@@ -2874,7 +2500,6 @@ term checkUndeclaredDependenciesTests =
                         (λe. invalidPackageError e)
                         []))
                     "]")}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -2897,15 +2522,12 @@ term checkUndeclaredDependenciesTests =
                                     description = given "Test module hydra.foo",
                                     comments = [],
                                     seeAlso = [],
-                                    lifecycle = none,
                                     provisions = []},
                                 dependencies = [],
                                 definitions = [
                                   Definition{
                                     term = TermDefinition{
                                       name = Name{"hydra.foo.a"},
-                                      metadata = none,
-                                      signature = none,
                                       body = Term{
                                         annotated = AnnotatedTerm{
                                           body = Term{
@@ -2914,12 +2536,7 @@ term checkUndeclaredDependenciesTests =
                                           annotation = wrapAnnotationMap
                                               (maps.fromList
                                                 [(Name{"description"}, Term{literal = Literal{string = "test description"}})])}}}},
-                                  Definition{
-                                    term = TermDefinition{
-                                      name = Name{"hydra.foo.b"},
-                                      metadata = none,
-                                      signature = none,
-                                      body = Term{variable = Name{"hydra.foo.a"}}}}]}])
+                                  Definition{term = TermDefinition{name = Name{"hydra.foo.b"}, body = Term{variable = Name{"hydra.foo.a"}}}}]}])
                           sets.empty
                           Module{
                             name = ModuleName{"hydra.foo"},
@@ -2927,15 +2544,12 @@ term checkUndeclaredDependenciesTests =
                                 description = given "Test module hydra.foo",
                                 comments = [],
                                 seeAlso = [],
-                                lifecycle = none,
                                 provisions = []},
                             dependencies = [],
                             definitions = [
                               Definition{
                                 term = TermDefinition{
                                   name = Name{"hydra.foo.a"},
-                                  metadata = none,
-                                  signature = none,
                                   body = Term{
                                     annotated = AnnotatedTerm{
                                       body = Term{
@@ -2944,12 +2558,7 @@ term checkUndeclaredDependenciesTests =
                                       annotation = wrapAnnotationMap
                                           (maps.fromList
                                             [(Name{"description"}, Term{literal = Literal{string = "test description"}})])}}}},
-                              Definition{
-                                term = TermDefinition{
-                                  name = Name{"hydra.foo.b"},
-                                  metadata = none,
-                                  signature = none,
-                                  body = Term{variable = Name{"hydra.foo.a"}}}}]})))
+                              Definition{term = TermDefinition{name = Name{"hydra.foo.b"}, body = Term{variable = Name{"hydra.foo.a"}}}}]})))
                     "]"),
             expected = λ_. strings.concat2
                   "["
@@ -2960,14 +2569,12 @@ term checkUndeclaredDependenciesTests =
                         (λe. invalidPackageError e)
                         []))
                     "]")}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term kernelModuleTests =
   TestGroup{
     name = "kernelModule (orchestrator)",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -2982,15 +2589,12 @@ term kernelModuleTests =
                           description = given "Test module hydra.foo",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       definitions = [
                         Definition{
                           term = TermDefinition{
                             name = Name{"hydra.foo.bar"},
-                            metadata = none,
-                            signature = none,
                             body = Term{
                               annotated = AnnotatedTerm{
                                 body = Term{
@@ -3005,7 +2609,6 @@ term kernelModuleTests =
                   none
                   "valid"
                   (λe. invalidModuleError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -3020,16 +2623,9 @@ term kernelModuleTests =
                           description = given "Test module hydra.foo",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
-                      definitions = [
-                        Definition{
-                          term = TermDefinition{
-                            name = Name{"hydra.foo.bar"},
-                            metadata = none,
-                            signature = none,
-                            body = Term{literal = Literal{string = "value"}}}}]})
+                      definitions = [Definition{term = TermDefinition{name = Name{"hydra.foo.bar"}, body = Term{literal = Literal{string = "value"}}}}]})
                   "valid"
                   (λe. invalidModuleError e),
             expected = λ_. match
@@ -3039,7 +2635,6 @@ term kernelModuleTests =
                       name = Name{"hydra.foo.bar"}}})
                   "valid"
                   (λe. invalidModuleError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -3054,15 +2649,12 @@ term kernelModuleTests =
                           description = given "Test module hydra.foo",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       definitions = [
                         Definition{
                           term = TermDefinition{
                             name = Name{"hydra.foo.bbb"},
-                            metadata = none,
-                            signature = none,
                             body = Term{
                               annotated = AnnotatedTerm{
                                 body = Term{
@@ -3074,8 +2666,6 @@ term kernelModuleTests =
                         Definition{
                           term = TermDefinition{
                             name = Name{"hydra.foo.aaa"},
-                            metadata = none,
-                            signature = none,
                             body = Term{
                               annotated = AnnotatedTerm{
                                 body = Term{
@@ -3094,14 +2684,12 @@ term kernelModuleTests =
                       followingName = Name{"hydra.foo.aaa"}}})
                   "valid"
                   (λe. invalidModuleError e)}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term kernelPackageTests =
   TestGroup{
     name = "kernelPackage (orchestrator)",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -3116,7 +2704,6 @@ term kernelPackageTests =
                           description = given "Test package test-pkg",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       modules = [
@@ -3126,15 +2713,12 @@ term kernelPackageTests =
                               description = given "Test module hydra.foo",
                               comments = [],
                               seeAlso = [],
-                              lifecycle = none,
                               provisions = []},
                           dependencies = [],
                           definitions = [
                             Definition{
                               term = TermDefinition{
                                 name = Name{"hydra.foo.bar"},
-                                metadata = none,
-                                signature = none,
                                 body = Term{
                                   annotated = AnnotatedTerm{
                                     body = Term{
@@ -3149,7 +2733,6 @@ term kernelPackageTests =
                   none
                   "valid"
                   (λe. invalidPackageError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -3164,7 +2747,6 @@ term kernelPackageTests =
                           description = given "Test package BadName",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       modules = [
@@ -3174,15 +2756,12 @@ term kernelPackageTests =
                               description = given "Test module hydra.foo",
                               comments = [],
                               seeAlso = [],
-                              lifecycle = none,
                               provisions = []},
                           dependencies = [],
                           definitions = [
                             Definition{
                               term = TermDefinition{
                                 name = Name{"hydra.foo.bar"},
-                                metadata = none,
-                                signature = none,
                                 body = Term{
                                   annotated = AnnotatedTerm{
                                     body = Term{
@@ -3199,7 +2778,6 @@ term kernelPackageTests =
                       packageName = PackageName{"BadName"}}})
                   "valid"
                   (λe. invalidPackageError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -3214,7 +2792,6 @@ term kernelPackageTests =
                           description = given "Test package test-pkg",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       modules = [
@@ -3224,7 +2801,6 @@ term kernelPackageTests =
                               description = given "Test module hydra.foo",
                               comments = [],
                               seeAlso = [],
-                              lifecycle = none,
                               provisions = []},
                           dependencies = [],
                           definitions = []},
@@ -3234,7 +2810,6 @@ term kernelPackageTests =
                               description = given "Test module hydra.foo",
                               comments = [],
                               seeAlso = [],
-                              lifecycle = none,
                               provisions = []},
                           dependencies = [],
                           definitions = []}]})
@@ -3247,7 +2822,6 @@ term kernelPackageTests =
                       second = ModuleName{"hydra.foo"}}})
                   "valid"
                   (λe. invalidPackageError e)}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -3262,7 +2836,6 @@ term kernelPackageTests =
                           description = given "Test package test-pkg",
                           comments = [],
                           seeAlso = [],
-                          lifecycle = none,
                           provisions = []},
                       dependencies = [],
                       modules = [
@@ -3272,7 +2845,6 @@ term kernelPackageTests =
                               description = given "Test module hydra.core.codegen",
                               comments = [],
                               seeAlso = [],
-                              lifecycle = none,
                               provisions = []},
                           dependencies = [],
                           definitions = []},
@@ -3282,7 +2854,6 @@ term kernelPackageTests =
                               description = given "Test module hydra.core.codegen.docs",
                               comments = [],
                               seeAlso = [],
-                              lifecycle = none,
                               provisions = []},
                           dependencies = [],
                           definitions = []}]})
@@ -3295,14 +2866,12 @@ term kernelPackageTests =
                       inner = ModuleName{"hydra.core.codegen.docs"}}})
                   "valid"
                   (λe. invalidPackageError e)}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term profileBehaviourTests =
   TestGroup{
     name = "profile-aware behaviour",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -3336,22 +2905,11 @@ term profileBehaviourTests =
                                     description = given "Test module hydra.foo",
                                     comments = [],
                                     seeAlso = [],
-                                    lifecycle = none,
                                     provisions = []},
                                 dependencies = [],
                                 definitions = [
-                                  Definition{
-                                    term = TermDefinition{
-                                      name = Name{"hydra.foo.aaa"},
-                                      metadata = none,
-                                      signature = none,
-                                      body = Term{literal = Literal{string = "value"}}}},
-                                  Definition{
-                                    term = TermDefinition{
-                                      name = Name{"hydra.foo.aaa"},
-                                      metadata = none,
-                                      signature = none,
-                                      body = Term{literal = Literal{string = "value"}}}}]}))))
+                                  Definition{term = TermDefinition{name = Name{"hydra.foo.aaa"}, body = Term{literal = Literal{string = "value"}}}},
+                                  Definition{term = TermDefinition{name = Name{"hydra.foo.aaa"}, body = Term{literal = Literal{string = "value"}}}}]}))))
                       "]"))
                   (strings.concat2
                     " warnings=["
@@ -3379,22 +2937,11 @@ term profileBehaviourTests =
                                     description = given "Test module hydra.foo",
                                     comments = [],
                                     seeAlso = [],
-                                    lifecycle = none,
                                     provisions = []},
                                 dependencies = [],
                                 definitions = [
-                                  Definition{
-                                    term = TermDefinition{
-                                      name = Name{"hydra.foo.aaa"},
-                                      metadata = none,
-                                      signature = none,
-                                      body = Term{literal = Literal{string = "value"}}}},
-                                  Definition{
-                                    term = TermDefinition{
-                                      name = Name{"hydra.foo.aaa"},
-                                      metadata = none,
-                                      signature = none,
-                                      body = Term{literal = Literal{string = "value"}}}}]}))))
+                                  Definition{term = TermDefinition{name = Name{"hydra.foo.aaa"}, body = Term{literal = Literal{string = "value"}}}},
+                                  Definition{term = TermDefinition{name = Name{"hydra.foo.aaa"}, body = Term{literal = Literal{string = "value"}}}}]}))))
                       "]")),
             expected = λ_. strings.concat2
                   (strings.concat2
@@ -3437,7 +2984,6 @@ term profileBehaviourTests =
                                     name = Name{"hydra.foo.aaa"}}}],
                               warnings = []})))
                       "]"))}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -3471,22 +3017,11 @@ term profileBehaviourTests =
                                     description = given "Test module hydra.foo",
                                     comments = [],
                                     seeAlso = [],
-                                    lifecycle = none,
                                     provisions = []},
                                 dependencies = [],
                                 definitions = [
-                                  Definition{
-                                    term = TermDefinition{
-                                      name = Name{"hydra.foo.aaa"},
-                                      metadata = none,
-                                      signature = none,
-                                      body = Term{literal = Literal{string = "value"}}}},
-                                  Definition{
-                                    term = TermDefinition{
-                                      name = Name{"hydra.foo.aaa"},
-                                      metadata = none,
-                                      signature = none,
-                                      body = Term{literal = Literal{string = "value"}}}}]}))))
+                                  Definition{term = TermDefinition{name = Name{"hydra.foo.aaa"}, body = Term{literal = Literal{string = "value"}}}},
+                                  Definition{term = TermDefinition{name = Name{"hydra.foo.aaa"}, body = Term{literal = Literal{string = "value"}}}}]}))))
                       "]"))
                   (strings.concat2
                     " warnings=["
@@ -3514,22 +3049,11 @@ term profileBehaviourTests =
                                     description = given "Test module hydra.foo",
                                     comments = [],
                                     seeAlso = [],
-                                    lifecycle = none,
                                     provisions = []},
                                 dependencies = [],
                                 definitions = [
-                                  Definition{
-                                    term = TermDefinition{
-                                      name = Name{"hydra.foo.aaa"},
-                                      metadata = none,
-                                      signature = none,
-                                      body = Term{literal = Literal{string = "value"}}}},
-                                  Definition{
-                                    term = TermDefinition{
-                                      name = Name{"hydra.foo.aaa"},
-                                      metadata = none,
-                                      signature = none,
-                                      body = Term{literal = Literal{string = "value"}}}}]}))))
+                                  Definition{term = TermDefinition{name = Name{"hydra.foo.aaa"}, body = Term{literal = Literal{string = "value"}}}},
+                                  Definition{term = TermDefinition{name = Name{"hydra.foo.aaa"}, body = Term{literal = Literal{string = "value"}}}}]}))))
                       "]")),
             expected = λ_. strings.concat2
                   (strings.concat2
@@ -3572,7 +3096,6 @@ term profileBehaviourTests =
                                     moduleName = ModuleName{"hydra.foo"},
                                     name = Name{"hydra.foo.aaa"}}}]})))
                       "]"))}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -3604,22 +3127,11 @@ term profileBehaviourTests =
                                     description = given "Test module hydra.foo",
                                     comments = [],
                                     seeAlso = [],
-                                    lifecycle = none,
                                     provisions = []},
                                 dependencies = [],
                                 definitions = [
-                                  Definition{
-                                    term = TermDefinition{
-                                      name = Name{"hydra.foo.aaa"},
-                                      metadata = none,
-                                      signature = none,
-                                      body = Term{literal = Literal{string = "value"}}}},
-                                  Definition{
-                                    term = TermDefinition{
-                                      name = Name{"hydra.foo.aaa"},
-                                      metadata = none,
-                                      signature = none,
-                                      body = Term{literal = Literal{string = "value"}}}}]}))))
+                                  Definition{term = TermDefinition{name = Name{"hydra.foo.aaa"}, body = Term{literal = Literal{string = "value"}}}},
+                                  Definition{term = TermDefinition{name = Name{"hydra.foo.aaa"}, body = Term{literal = Literal{string = "value"}}}}]}))))
                       "]"))
                   (strings.concat2
                     " warnings=["
@@ -3645,22 +3157,11 @@ term profileBehaviourTests =
                                     description = given "Test module hydra.foo",
                                     comments = [],
                                     seeAlso = [],
-                                    lifecycle = none,
                                     provisions = []},
                                 dependencies = [],
                                 definitions = [
-                                  Definition{
-                                    term = TermDefinition{
-                                      name = Name{"hydra.foo.aaa"},
-                                      metadata = none,
-                                      signature = none,
-                                      body = Term{literal = Literal{string = "value"}}}},
-                                  Definition{
-                                    term = TermDefinition{
-                                      name = Name{"hydra.foo.aaa"},
-                                      metadata = none,
-                                      signature = none,
-                                      body = Term{literal = Literal{string = "value"}}}}]}))))
+                                  Definition{term = TermDefinition{name = Name{"hydra.foo.aaa"}, body = Term{literal = Literal{string = "value"}}}},
+                                  Definition{term = TermDefinition{name = Name{"hydra.foo.aaa"}, body = Term{literal = Literal{string = "value"}}}}]}))))
                       "]")),
             expected = λ_. strings.concat2
                   (strings.concat2
@@ -3695,7 +3196,6 @@ term profileBehaviourTests =
                                     name = Name{"hydra.foo.aaa"}}}],
                               warnings = []})))
                       "]"))}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -3729,22 +3229,11 @@ term profileBehaviourTests =
                                     description = given "Test module hydra.foo",
                                     comments = [],
                                     seeAlso = [],
-                                    lifecycle = none,
                                     provisions = []},
                                 dependencies = [],
                                 definitions = [
-                                  Definition{
-                                    term = TermDefinition{
-                                      name = Name{"hydra.foo.aaa"},
-                                      metadata = none,
-                                      signature = none,
-                                      body = Term{literal = Literal{string = "value"}}}},
-                                  Definition{
-                                    term = TermDefinition{
-                                      name = Name{"hydra.foo.aaa"},
-                                      metadata = none,
-                                      signature = none,
-                                      body = Term{literal = Literal{string = "value"}}}}]}))))
+                                  Definition{term = TermDefinition{name = Name{"hydra.foo.aaa"}, body = Term{literal = Literal{string = "value"}}}},
+                                  Definition{term = TermDefinition{name = Name{"hydra.foo.aaa"}, body = Term{literal = Literal{string = "value"}}}}]}))))
                       "]"))
                   (strings.concat2
                     " warnings=["
@@ -3772,22 +3261,11 @@ term profileBehaviourTests =
                                     description = given "Test module hydra.foo",
                                     comments = [],
                                     seeAlso = [],
-                                    lifecycle = none,
                                     provisions = []},
                                 dependencies = [],
                                 definitions = [
-                                  Definition{
-                                    term = TermDefinition{
-                                      name = Name{"hydra.foo.aaa"},
-                                      metadata = none,
-                                      signature = none,
-                                      body = Term{literal = Literal{string = "value"}}}},
-                                  Definition{
-                                    term = TermDefinition{
-                                      name = Name{"hydra.foo.aaa"},
-                                      metadata = none,
-                                      signature = none,
-                                      body = Term{literal = Literal{string = "value"}}}}]}))))
+                                  Definition{term = TermDefinition{name = Name{"hydra.foo.aaa"}, body = Term{literal = Literal{string = "value"}}}},
+                                  Definition{term = TermDefinition{name = Name{"hydra.foo.aaa"}, body = Term{literal = Literal{string = "value"}}}}]}))))
                       "]")),
             expected = λ_. strings.concat2
                   (strings.concat2
@@ -3822,6 +3300,5 @@ term profileBehaviourTests =
                                     name = Name{"hydra.foo.aaa"}}}],
                               warnings = []})))
                       "]"))}},
-        description = none,
         tags = [],
         provisions = []}]}

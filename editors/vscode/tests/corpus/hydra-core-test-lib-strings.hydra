@@ -16,15 +16,12 @@ import hydra.core.testing
 term allTests =
   TestGroup{
     name = "hydra.core.lib.strings primitives",
-    description = none,
     subgroups = [
       TestGroup{
         name = "concat",
-        description = none,
         subgroups = [
           TestGroup{
             name = "flattensPreservingOrderAndContent",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -34,7 +31,6 @@ term allTests =
                     actual = λ_. (λs. s)
                           (strings.concat ["one", "two", "three"]),
                     expected = λ_. (λs. s) "onetwothree"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.concat.flattensPreservingOrderAndContent"}]},
               TestCaseWithMetadata{
@@ -43,7 +39,6 @@ term allTests =
                   universal = UniversalTestCase{
                     actual = λ_. (λs. s) (strings.concat ["hello"]),
                     expected = λ_. (λs. s) "hello"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.concat.flattensPreservingOrderAndContent"}]},
               TestCaseWithMetadata{
@@ -53,7 +48,6 @@ term allTests =
                     actual = λ_. (λs. s)
                           (strings.concat ["ñ", "世", "🌍"]),
                     expected = λ_. (λs. s) "ñ世🌍"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.concat.flattensPreservingOrderAndContent"}]},
               TestCaseWithMetadata{
@@ -62,7 +56,6 @@ term allTests =
                   universal = UniversalTestCase{
                     actual = λ_. (λs. s) (strings.concat ["e", "́"]),
                     expected = λ_. (λs. s) "é"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.concat.flattensPreservingOrderAndContent"}]},
               TestCaseWithMetadata{
@@ -72,7 +65,6 @@ term allTests =
                     actual = λ_. (λs. s)
                           (strings.concat ["\n", "\t", "\r"]),
                     expected = λ_. (λs. s) "\n\t\r"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.concat.flattensPreservingOrderAndContent"}]},
               TestCaseWithMetadata{
@@ -83,12 +75,10 @@ term allTests =
                           (strings.concat
                             ["hello", "\u0000", "world"]),
                     expected = λ_. (λs. s) "hello\u0000world"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.concat.flattensPreservingOrderAndContent"}]}]},
           TestGroup{
             name = "emptyInputs",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -97,7 +87,6 @@ term allTests =
                   universal = UniversalTestCase{
                     actual = λ_. (λs. s) (strings.concat []),
                     expected = λ_. (λs. s) ""}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.concat.emptyInputs"}]},
               TestCaseWithMetadata{
@@ -107,7 +96,6 @@ term allTests =
                     actual = λ_. (λs. s)
                           (strings.concat ["", "one", "", ""]),
                     expected = λ_. (λs. s) "one"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.concat.emptyInputs"}]},
               TestCaseWithMetadata{
@@ -117,17 +105,14 @@ term allTests =
                     actual = λ_. (λs. s)
                           (strings.concat ["", "", "", ""]),
                     expected = λ_. (λs. s) ""}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.concat.emptyInputs"}]}]}],
         cases = []},
       TestGroup{
         name = "concat2",
-        description = none,
         subgroups = [
           TestGroup{
             name = "appendsPreservingContent",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -137,7 +122,6 @@ term allTests =
                     actual = λ_. (λs. s)
                           (strings.concat2 "hello" "world"),
                     expected = λ_. (λs. s) "helloworld"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.concat2.appendsPreservingContent"}]},
               TestCaseWithMetadata{
@@ -146,7 +130,6 @@ term allTests =
                   universal = UniversalTestCase{
                     actual = λ_. (λs. s) (strings.concat2 "ñ" "世"),
                     expected = λ_. (λs. s) "ñ世"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.concat2.appendsPreservingContent"}]},
               TestCaseWithMetadata{
@@ -155,7 +138,6 @@ term allTests =
                   universal = UniversalTestCase{
                     actual = λ_. (λs. s) (strings.concat2 "\n" "\t"),
                     expected = λ_. (λs. s) "\n\t"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.concat2.appendsPreservingContent"}]},
               TestCaseWithMetadata{
@@ -165,12 +147,10 @@ term allTests =
                     actual = λ_. (λs. s)
                           (strings.concat2 "hello\u0000" "world"),
                     expected = λ_. (λs. s) "hello\u0000world"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.concat2.appendsPreservingContent"}]}]},
           TestGroup{
             name = "identityOnEmpty",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -179,7 +159,6 @@ term allTests =
                   universal = UniversalTestCase{
                     actual = λ_. (λs. s) (strings.concat2 "" "world"),
                     expected = λ_. (λs. s) "world"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.concat2.identityOnEmpty"}]},
               TestCaseWithMetadata{
@@ -188,7 +167,6 @@ term allTests =
                   universal = UniversalTestCase{
                     actual = λ_. (λs. s) (strings.concat2 "hello" ""),
                     expected = λ_. (λs. s) "hello"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.concat2.identityOnEmpty"}]},
               TestCaseWithMetadata{
@@ -197,17 +175,14 @@ term allTests =
                   universal = UniversalTestCase{
                     actual = λ_. (λs. s) (strings.concat2 "" ""),
                     expected = λ_. (λs. s) ""}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.concat2.identityOnEmpty"}]}]}],
         cases = []},
       TestGroup{
         name = "fromList",
-        description = none,
         subgroups = [
           TestGroup{
             name = "buildsStringFromCodePoints",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -218,7 +193,6 @@ term allTests =
                           (strings.fromList
                             [104:int32, 101:int32, 108:int32, 108:int32, 111:int32]),
                     expected = λ_. (λs. s) "hello"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.fromList.buildsStringFromCodePoints"}]},
               TestCaseWithMetadata{
@@ -227,7 +201,6 @@ term allTests =
                   universal = UniversalTestCase{
                     actual = λ_. (λs. s) (strings.fromList [97:int32]),
                     expected = λ_. (λs. s) "a"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.fromList.buildsStringFromCodePoints"}]},
               TestCaseWithMetadata{
@@ -238,7 +211,6 @@ term allTests =
                           (strings.fromList
                             [241:int32, 19990:int32, 127757:int32]),
                     expected = λ_. (λs. s) "ñ世🌍"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.fromList.buildsStringFromCodePoints"}]},
               TestCaseWithMetadata{
@@ -248,7 +220,6 @@ term allTests =
                     actual = λ_. (λs. s)
                           (strings.fromList [101:int32, 769:int32]),
                     expected = λ_. (λs. s) "é"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.fromList.buildsStringFromCodePoints"}]},
               TestCaseWithMetadata{
@@ -259,7 +230,6 @@ term allTests =
                           (strings.fromList
                             [10:int32, 9:int32, 13:int32]),
                     expected = λ_. (λs. s) "\n\t\r"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.fromList.buildsStringFromCodePoints"}]},
               TestCaseWithMetadata{
@@ -270,12 +240,10 @@ term allTests =
                           (strings.fromList
                             [104:int32, 0:int32, 105:int32]),
                     expected = λ_. (λs. s) "h\u0000i"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.fromList.buildsStringFromCodePoints"}]}]},
           TestGroup{
             name = "emptyInput",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -284,17 +252,14 @@ term allTests =
                   universal = UniversalTestCase{
                     actual = λ_. (λs. s) (strings.fromList []),
                     expected = λ_. (λs. s) ""}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.fromList.emptyInput"}]}]}],
         cases = []},
       TestGroup{
         name = "join",
-        description = none,
         subgroups = [
           TestGroup{
             name = "insertsSeparatorBetweenStrings",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -304,7 +269,6 @@ term allTests =
                     actual = λ_. (λs. s)
                           (strings.join "," ["one", "two", "three"]),
                     expected = λ_. (λs. s) "one,two,three"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.join.insertsSeparatorBetweenStrings"}]},
               TestCaseWithMetadata{
@@ -314,7 +278,6 @@ term allTests =
                     actual = λ_. (λs. s)
                           (strings.join "" ["a", "b", "c"]),
                     expected = λ_. (λs. s) "abc"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.join.insertsSeparatorBetweenStrings"}]},
               TestCaseWithMetadata{
@@ -324,7 +287,6 @@ term allTests =
                     actual = λ_. (λs. s)
                           (strings.join " | " ["A", "B", "C"]),
                     expected = λ_. (λs. s) "A | B | C"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.join.insertsSeparatorBetweenStrings"}]},
               TestCaseWithMetadata{
@@ -334,7 +296,6 @@ term allTests =
                     actual = λ_. (λs. s)
                           (strings.join "," ["", "a", ""]),
                     expected = λ_. (λs. s) ",a,"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.join.insertsSeparatorBetweenStrings"}]},
               TestCaseWithMetadata{
@@ -344,7 +305,6 @@ term allTests =
                     actual = λ_. (λs. s)
                           (strings.join "🌍" ["link1", "link2"]),
                     expected = λ_. (λs. s) "link1🌍link2"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.join.insertsSeparatorBetweenStrings"}]},
               TestCaseWithMetadata{
@@ -354,12 +314,10 @@ term allTests =
                     actual = λ_. (λs. s)
                           (strings.join "\n" ["line1", "line2"]),
                     expected = λ_. (λs. s) "line1\nline2"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.join.insertsSeparatorBetweenStrings"}]}]},
           TestGroup{
             name = "boundaryInputs",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -368,7 +326,6 @@ term allTests =
                   universal = UniversalTestCase{
                     actual = λ_. (λs. s) (strings.join "," []),
                     expected = λ_. (λs. s) ""}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.join.boundaryInputs"}]},
               TestCaseWithMetadata{
@@ -377,13 +334,11 @@ term allTests =
                   universal = UniversalTestCase{
                     actual = λ_. (λs. s) (strings.join "," ["only"]),
                     expected = λ_. (λs. s) "only"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.join.boundaryInputs"}]}]}],
         cases = []},
       TestGroup{
         name = "countsCodePoints",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -392,7 +347,6 @@ term allTests =
               universal = UniversalTestCase{
                 actual = λ_. (λn. printInt32 n) (strings.length ""),
                 expected = λ_. (λn. printInt32 n) 0:int32}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.strings.length.countsCodePoints"}]},
           TestCaseWithMetadata{
@@ -402,7 +356,6 @@ term allTests =
                 actual = λ_. (λn. printInt32 n)
                       (strings.length "a"),
                 expected = λ_. (λn. printInt32 n) 1:int32}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.strings.length.countsCodePoints"}]},
           TestCaseWithMetadata{
@@ -412,7 +365,6 @@ term allTests =
                 actual = λ_. (λn. printInt32 n)
                       (strings.length "hello"),
                 expected = λ_. (λn. printInt32 n) 5:int32}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.strings.length.countsCodePoints"}]},
           TestCaseWithMetadata{
@@ -422,7 +374,6 @@ term allTests =
                 actual = λ_. (λn. printInt32 n)
                       (strings.length "ñ世🌍"),
                 expected = λ_. (λn. printInt32 n) 3:int32}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.strings.length.countsCodePoints"}]},
           TestCaseWithMetadata{
@@ -432,7 +383,6 @@ term allTests =
                 actual = λ_. (λn. printInt32 n)
                       (strings.length "é"),
                 expected = λ_. (λn. printInt32 n) 2:int32}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.strings.length.countsCodePoints"}]},
           TestCaseWithMetadata{
@@ -442,16 +392,13 @@ term allTests =
                 actual = λ_. (λn. printInt32 n)
                       (strings.length "\n\t\r"),
                 expected = λ_. (λn. printInt32 n) 3:int32}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.strings.length.countsCodePoints"}]}]},
       TestGroup{
         name = "charAt",
-        description = none,
         subgroups = [
           TestGroup{
             name = "returnsCodePointAtIndex",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -484,7 +431,6 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     int32 = 104:int32}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.charAt.returnsCodePointAtIndex"}]},
               TestCaseWithMetadata{
@@ -517,7 +463,6 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     int32 = 108:int32}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.charAt.returnsCodePointAtIndex"}]},
               TestCaseWithMetadata{
@@ -550,7 +495,6 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     int32 = 111:int32}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.charAt.returnsCodePointAtIndex"}]},
               TestCaseWithMetadata{
@@ -583,7 +527,6 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     int32 = 97:int32}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.charAt.returnsCodePointAtIndex"}]},
               TestCaseWithMetadata{
@@ -616,7 +559,6 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     int32 = 241:int32}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.charAt.returnsCodePointAtIndex"}]},
               TestCaseWithMetadata{
@@ -649,7 +591,6 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     int32 = 19990:int32}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.charAt.returnsCodePointAtIndex"}]},
               TestCaseWithMetadata{
@@ -682,7 +623,6 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     int32 = 769:int32}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.charAt.returnsCodePointAtIndex"}]},
               TestCaseWithMetadata{
@@ -715,7 +655,6 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     int32 = 127757:int32}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.charAt.returnsCodePointAtIndex"}]},
               TestCaseWithMetadata{
@@ -748,12 +687,10 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     int32 = 97:int32}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.charAt.returnsCodePointAtIndex"}]}]},
           TestGroup{
             name = "noneWhenOutOfRange",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -781,7 +718,6 @@ term allTests =
                                   literal = Literal{
                                     string = "hello"}}}}),
                     expected = λ_. `term` Term{optional = none}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.charAt.noneWhenOutOfRange"}]},
               TestCaseWithMetadata{
@@ -809,7 +745,6 @@ term allTests =
                                   literal = Literal{
                                     string = "hello"}}}}),
                     expected = λ_. `term` Term{optional = none}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.charAt.noneWhenOutOfRange"}]},
               TestCaseWithMetadata{
@@ -837,13 +772,11 @@ term allTests =
                                   literal = Literal{
                                     string = ""}}}}),
                     expected = λ_. `term` Term{optional = none}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.charAt.noneWhenOutOfRange"}]}]}],
         cases = []},
       TestGroup{
         name = "testsZeroLength",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -853,7 +786,6 @@ term allTests =
                 actual = λ_. (λb. printBoolean b)
                       (strings.isEmpty ""),
                 expected = λ_. (λb. printBoolean b) true}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.strings.isEmpty.testsZeroLength"}]},
           TestCaseWithMetadata{
@@ -863,7 +795,6 @@ term allTests =
                 actual = λ_. (λb. printBoolean b)
                       (strings.isEmpty "a"),
                 expected = λ_. (λb. printBoolean b) false}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.strings.isEmpty.testsZeroLength"}]},
           TestCaseWithMetadata{
@@ -873,7 +804,6 @@ term allTests =
                 actual = λ_. (λb. printBoolean b)
                       (strings.isEmpty " "),
                 expected = λ_. (λb. printBoolean b) false}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.strings.isEmpty.testsZeroLength"}]},
           TestCaseWithMetadata{
@@ -883,7 +813,6 @@ term allTests =
                 actual = λ_. (λb. printBoolean b)
                       (strings.isEmpty " "),
                 expected = λ_. (λb. printBoolean b) false}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.strings.isEmpty.testsZeroLength"}]},
           TestCaseWithMetadata{
@@ -893,7 +822,6 @@ term allTests =
                 actual = λ_. (λb. printBoolean b)
                       (strings.isEmpty "\n"),
                 expected = λ_. (λb. printBoolean b) false}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.strings.isEmpty.testsZeroLength"}]},
           TestCaseWithMetadata{
@@ -903,7 +831,6 @@ term allTests =
                 actual = λ_. (λb. printBoolean b)
                       (strings.isEmpty "\u0000"),
                 expected = λ_. (λb. printBoolean b) false}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.strings.isEmpty.testsZeroLength"}]},
           TestCaseWithMetadata{
@@ -913,16 +840,13 @@ term allTests =
                 actual = λ_. (λb. printBoolean b)
                       (strings.isEmpty "hello"),
                 expected = λ_. (λb. printBoolean b) false}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.strings.isEmpty.testsZeroLength"}]}]},
       TestGroup{
         name = "splitOn",
-        description = none,
         subgroups = [
           TestGroup{
             name = "splitsOnEveryOccurrence",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -933,7 +857,6 @@ term allTests =
                           (strings.splitOn "ss" "Mississippi"),
                     expected = λ_. (λxs. printString (strings.join ", " xs))
                           ["Mi", "i", "ippi"]}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.splitOn.splitsOnEveryOccurrence"}]},
               TestCaseWithMetadata{
@@ -944,7 +867,6 @@ term allTests =
                           (strings.splitOn " " "one two three"),
                     expected = λ_. (λxs. printString (strings.join ", " xs))
                           ["one", "two", "three"]}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.splitOn.splitsOnEveryOccurrence"}]},
               TestCaseWithMetadata{
@@ -955,7 +877,6 @@ term allTests =
                           (strings.splitOn "  " "a  b  c"),
                     expected = λ_. (λxs. printString (strings.join ", " xs))
                           ["a", "b", "c"]}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.splitOn.splitsOnEveryOccurrence"}]},
               TestCaseWithMetadata{
@@ -966,7 +887,6 @@ term allTests =
                           (strings.splitOn "h" "hello"),
                     expected = λ_. (λxs. printString (strings.join ", " xs))
                           ["", "ello"]}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.splitOn.splitsOnEveryOccurrence"}]},
               TestCaseWithMetadata{
@@ -977,7 +897,6 @@ term allTests =
                           (strings.splitOn "o" "hello"),
                     expected = λ_. (λxs. printString (strings.join ", " xs))
                           ["hell", ""]}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.splitOn.splitsOnEveryOccurrence"}]},
               TestCaseWithMetadata{
@@ -988,7 +907,6 @@ term allTests =
                           (strings.splitOn " " " one two "),
                     expected = λ_. (λxs. printString (strings.join ", " xs))
                           ["", "one", "two", ""]}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.splitOn.splitsOnEveryOccurrence"}]},
               TestCaseWithMetadata{
@@ -1001,7 +919,6 @@ term allTests =
                             "Mississippi"),
                     expected = λ_. (λxs. printString (strings.join ", " xs))
                           ["", ""]}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.splitOn.splitsOnEveryOccurrence"}]},
               TestCaseWithMetadata{
@@ -1012,7 +929,6 @@ term allTests =
                           (strings.splitOn " " "a  b"),
                     expected = λ_. (λxs. printString (strings.join ", " xs))
                           ["a", "", "b"]}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.splitOn.splitsOnEveryOccurrence"}]},
               TestCaseWithMetadata{
@@ -1023,7 +939,6 @@ term allTests =
                           (strings.splitOn "l" "hello"),
                     expected = λ_. (λxs. printString (strings.join ", " xs))
                           ["he", "", "o"]}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.splitOn.splitsOnEveryOccurrence"}]},
               TestCaseWithMetadata{
@@ -1034,7 +949,6 @@ term allTests =
                           (strings.splitOn "aa" "aaa"),
                     expected = λ_. (λxs. printString (strings.join ", " xs))
                           ["", "a"]}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.splitOn.splitsOnEveryOccurrence"}]},
               TestCaseWithMetadata{
@@ -1045,7 +959,6 @@ term allTests =
                           (strings.splitOn "a" "a"),
                     expected = λ_. (λxs. printString (strings.join ", " xs))
                           ["", ""]}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.splitOn.splitsOnEveryOccurrence"}]},
               TestCaseWithMetadata{
@@ -1056,7 +969,6 @@ term allTests =
                           (strings.splitOn "世" "hello世world"),
                     expected = λ_. (λxs. printString (strings.join ", " xs))
                           ["hello", "world"]}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.splitOn.splitsOnEveryOccurrence"}]},
               TestCaseWithMetadata{
@@ -1067,7 +979,6 @@ term allTests =
                           (strings.splitOn "," "ñ,世,🌍"),
                     expected = λ_. (λxs. printString (strings.join ", " xs))
                           ["ñ", "世", "🌍"]}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.splitOn.splitsOnEveryOccurrence"}]},
               TestCaseWithMetadata{
@@ -1080,12 +991,10 @@ term allTests =
                             "line1\nline2\nline3"),
                     expected = λ_. (λxs. printString (strings.join ", " xs))
                           ["line1", "line2", "line3"]}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.splitOn.splitsOnEveryOccurrence"}]}]},
           TestGroup{
             name = "noSplitWhenAbsent",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -1096,12 +1005,10 @@ term allTests =
                           (strings.splitOn "x" "hello"),
                     expected = λ_. (λxs. printString (strings.join ", " xs))
                           ["hello"]}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.splitOn.noSplitWhenAbsent"}]}]},
           TestGroup{
             name = "emptyStringOperands",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -1112,7 +1019,6 @@ term allTests =
                           (strings.splitOn "" "abc"),
                     expected = λ_. (λxs. printString (strings.join ", " xs))
                           ["", "a", "b", "c"]}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.splitOn.emptyStringOperands"}]},
               TestCaseWithMetadata{
@@ -1123,7 +1029,6 @@ term allTests =
                           (strings.splitOn "x" ""),
                     expected = λ_. (λxs. printString (strings.join ", " xs))
                           [""]}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.splitOn.emptyStringOperands"}]},
               TestCaseWithMetadata{
@@ -1134,7 +1039,6 @@ term allTests =
                           (strings.splitOn "" ""),
                     expected = λ_. (λxs. printString (strings.join ", " xs))
                           [""]}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.splitOn.emptyStringOperands"}]},
               TestCaseWithMetadata{
@@ -1145,17 +1049,14 @@ term allTests =
                           (strings.splitOn "" "a🌍b"),
                     expected = λ_. (λxs. printString (strings.join ", " xs))
                           ["", "a", "🌍", "b"]}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.splitOn.emptyStringOperands"}]}]}],
         cases = []},
       TestGroup{
         name = "toList",
-        description = none,
         subgroups = [
           TestGroup{
             name = "decomposesIntoCodePoints",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -1170,7 +1071,6 @@ term allTests =
                             ", "
                             (lists.map (λn. printInt32 n) xs))
                           [97:int32]}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.toList.decomposesIntoCodePoints"}]},
               TestCaseWithMetadata{
@@ -1185,7 +1085,6 @@ term allTests =
                             ", "
                             (lists.map (λn. printInt32 n) xs))
                           [104:int32, 101:int32, 108:int32, 108:int32, 111:int32]}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.toList.decomposesIntoCodePoints"}]},
               TestCaseWithMetadata{
@@ -1200,7 +1099,6 @@ term allTests =
                             ", "
                             (lists.map (λn. printInt32 n) xs))
                           [241:int32, 19990:int32, 127757:int32]}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.toList.decomposesIntoCodePoints"}]},
               TestCaseWithMetadata{
@@ -1215,7 +1113,6 @@ term allTests =
                             ", "
                             (lists.map (λn. printInt32 n) xs))
                           [101:int32, 769:int32]}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.toList.decomposesIntoCodePoints"}]},
               TestCaseWithMetadata{
@@ -1230,7 +1127,6 @@ term allTests =
                             ", "
                             (lists.map (λn. printInt32 n) xs))
                           [10:int32, 9:int32, 13:int32]}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.toList.decomposesIntoCodePoints"}]},
               TestCaseWithMetadata{
@@ -1245,12 +1141,10 @@ term allTests =
                             ", "
                             (lists.map (λn. printInt32 n) xs))
                           [104:int32, 0:int32, 105:int32]}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.toList.decomposesIntoCodePoints"}]}]},
           TestGroup{
             name = "emptyInput",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -1265,17 +1159,14 @@ term allTests =
                             ", "
                             (lists.map (λn. printInt32 n) xs))
                           []}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.toList.emptyInput"}]}]}],
         cases = []},
       TestGroup{
         name = "toLower",
-        description = none,
         subgroups = [
           TestGroup{
             name = "appliesSimpleLowercaseMapping",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -1285,7 +1176,6 @@ term allTests =
                     actual = λ_. (λs. s)
                           (strings.toLower "Hello World"),
                     expected = λ_. (λs. s) "hello world"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.toLower.appliesSimpleLowercaseMapping"}]},
               TestCaseWithMetadata{
@@ -1294,7 +1184,6 @@ term allTests =
                   universal = UniversalTestCase{
                     actual = λ_. (λs. s) (strings.toLower "HELLO"),
                     expected = λ_. (λs. s) "hello"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.toLower.appliesSimpleLowercaseMapping"}]},
               TestCaseWithMetadata{
@@ -1303,7 +1192,6 @@ term allTests =
                   universal = UniversalTestCase{
                     actual = λ_. (λs. s) (strings.toLower "hello"),
                     expected = λ_. (λs. s) "hello"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.toLower.appliesSimpleLowercaseMapping"}]},
               TestCaseWithMetadata{
@@ -1312,7 +1200,6 @@ term allTests =
                   universal = UniversalTestCase{
                     actual = λ_. (λs. s) (strings.toLower ""),
                     expected = λ_. (λs. s) ""}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.toLower.appliesSimpleLowercaseMapping"}]},
               TestCaseWithMetadata{
@@ -1322,7 +1209,6 @@ term allTests =
                     actual = λ_. (λs. s)
                           (strings.toLower "Abc123, XYZ!"),
                     expected = λ_. (λs. s) "abc123, xyz!"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.toLower.appliesSimpleLowercaseMapping"}]},
               TestCaseWithMetadata{
@@ -1331,7 +1217,6 @@ term allTests =
                   universal = UniversalTestCase{
                     actual = λ_. (λs. s) (strings.toLower "\n\t\r"),
                     expected = λ_. (λs. s) "\n\t\r"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.toLower.appliesSimpleLowercaseMapping"}]},
               TestCaseWithMetadata{
@@ -1340,12 +1225,10 @@ term allTests =
                   universal = UniversalTestCase{
                     actual = λ_. (λs. s) (strings.toLower "ÑÁÉÍÓÚ"),
                     expected = λ_. (λs. s) "ñáéíóú"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.toLower.appliesSimpleLowercaseMapping"}]}]},
           TestGroup{
             name = "noFullCaseFoldingExpansion",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -1354,17 +1237,14 @@ term allTests =
                   universal = UniversalTestCase{
                     actual = λ_. (λs. s) (strings.toLower "İ"),
                     expected = λ_. (λs. s) "i"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.toLower.noFullCaseFoldingExpansion"}]}]}],
         cases = []},
       TestGroup{
         name = "toUpper",
-        description = none,
         subgroups = [
           TestGroup{
             name = "appliesSimpleUppercaseMapping",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -1374,7 +1254,6 @@ term allTests =
                     actual = λ_. (λs. s)
                           (strings.toUpper "hello World"),
                     expected = λ_. (λs. s) "HELLO WORLD"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.toUpper.appliesSimpleUppercaseMapping"}]},
               TestCaseWithMetadata{
@@ -1383,7 +1262,6 @@ term allTests =
                   universal = UniversalTestCase{
                     actual = λ_. (λs. s) (strings.toUpper "hello"),
                     expected = λ_. (λs. s) "HELLO"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.toUpper.appliesSimpleUppercaseMapping"}]},
               TestCaseWithMetadata{
@@ -1392,7 +1270,6 @@ term allTests =
                   universal = UniversalTestCase{
                     actual = λ_. (λs. s) (strings.toUpper "HELLO"),
                     expected = λ_. (λs. s) "HELLO"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.toUpper.appliesSimpleUppercaseMapping"}]},
               TestCaseWithMetadata{
@@ -1401,7 +1278,6 @@ term allTests =
                   universal = UniversalTestCase{
                     actual = λ_. (λs. s) (strings.toUpper ""),
                     expected = λ_. (λs. s) ""}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.toUpper.appliesSimpleUppercaseMapping"}]},
               TestCaseWithMetadata{
@@ -1411,7 +1287,6 @@ term allTests =
                     actual = λ_. (λs. s)
                           (strings.toUpper "abc123, xyz!"),
                     expected = λ_. (λs. s) "ABC123, XYZ!"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.toUpper.appliesSimpleUppercaseMapping"}]},
               TestCaseWithMetadata{
@@ -1420,7 +1295,6 @@ term allTests =
                   universal = UniversalTestCase{
                     actual = λ_. (λs. s) (strings.toUpper "\n\t\r"),
                     expected = λ_. (λs. s) "\n\t\r"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.toUpper.appliesSimpleUppercaseMapping"}]},
               TestCaseWithMetadata{
@@ -1429,12 +1303,10 @@ term allTests =
                   universal = UniversalTestCase{
                     actual = λ_. (λs. s) (strings.toUpper "ñáéíóú"),
                     expected = λ_. (λs. s) "ÑÁÉÍÓÚ"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.toUpper.appliesSimpleUppercaseMapping"}]}]},
           TestGroup{
             name = "noFullCaseFoldingExpansion",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -1443,7 +1315,6 @@ term allTests =
                   universal = UniversalTestCase{
                     actual = λ_. (λs. s) (strings.toUpper "straße"),
                     expected = λ_. (λs. s) "STRAßE"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.toUpper.noFullCaseFoldingExpansion"}]},
               TestCaseWithMetadata{
@@ -1452,7 +1323,6 @@ term allTests =
                   universal = UniversalTestCase{
                     actual = λ_. (λs. s) (strings.toUpper "ŉ"),
                     expected = λ_. (λs. s) "ŉ"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.toUpper.noFullCaseFoldingExpansion"}]},
               TestCaseWithMetadata{
@@ -1461,7 +1331,6 @@ term allTests =
                   universal = UniversalTestCase{
                     actual = λ_. (λs. s) (strings.toUpper "ᾀ"),
                     expected = λ_. (λs. s) "ᾈ"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.strings.toUpper.noFullCaseFoldingExpansion"}]}]}],
         cases = []}],

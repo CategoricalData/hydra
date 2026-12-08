@@ -54,7 +54,6 @@ import hydra.core.testing
 term allTests =
   TestGroup{
     name = "common",
-    description = none,
     subgroups = [
       chars.allTests,
       effects.allTests,

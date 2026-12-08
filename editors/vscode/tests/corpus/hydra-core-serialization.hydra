@@ -244,7 +244,7 @@ term infixWsList = λop, opers.
   spaceSep (lists.foldl foldFun [] (lists.reverse opers))
 
 ## Block style with no indent and no surrounding newlines: contents stay on a single line
-term inlineStyle = BlockStyle{indent = none, newlineBeforeContent = false, newlineAfterContent = false}
+term inlineStyle = BlockStyle{newlineBeforeContent = false, newlineAfterContent = false}
 
 ## The canonical maximum line width used by Hydra writers. Adaptive helpers compare estimated expression widths against this threshold to decide whether to render inline or break across lines. Set to 120 to match the project-wide line-length convention.
 term maxLineWidth = 120:int32

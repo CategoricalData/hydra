@@ -20,11 +20,9 @@ import hydra.core.testing
 term allTests =
   TestGroup{
     name = "generation",
-    description = none,
     subgroups = [
       TestGroup{
         name = "generateModuleDoc",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -35,7 +33,6 @@ term allTests =
                       (generateModuleDoc
                         Module{
                           name = ModuleName{"hydra.testInput.doc"},
-                          metadata = none,
                           dependencies = [],
                           definitions = [
                             Definition{
@@ -45,7 +42,6 @@ term allTests =
                                     description = given "The identity function",
                                     comments = [],
                                     seeAlso = [],
-                                    lifecycle = none,
                                     provisions = []},
                                 signature = given (typeSchemeToTermSignature
                                     TypeScheme{
@@ -60,10 +56,8 @@ term allTests =
                                 body = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{variable = Name{"x"}}}}}}]}),
                 expected = λ_. "# hydra.testInput.doc\n\n## identity\n\nThe identity function\n\n`∀a.identity(arg0: a) → a`\n\n**Parameters**\n\n- `arg0` (`a`)\n\n**Returns** `a`"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -74,7 +68,6 @@ term allTests =
                       (generateModuleDoc
                         Module{
                           name = ModuleName{"hydra.testInput.doc"},
-                          metadata = none,
                           dependencies = [],
                           definitions = [
                             Definition{
@@ -84,7 +77,6 @@ term allTests =
                                     description = given "The identity function",
                                     comments = [],
                                     seeAlso = [],
-                                    lifecycle = none,
                                     provisions = []},
                                 signature = given (typeSchemeToTermSignature
                                     TypeScheme{
@@ -99,12 +91,10 @@ term allTests =
                                 body = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{variable = Name{"x"}}}}}},
                             Definition{
                               term = TermDefinition{
                                 name = Name{"hydra.testInput.doc.identity2"},
-                                metadata = none,
                                 signature = given (typeSchemeToTermSignature
                                     TypeScheme{
                                       variables = [Name{"a"}],
@@ -118,10 +108,8 @@ term allTests =
                                 body = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{variable = Name{"x"}}}}}}]}),
                 expected = λ_. "# hydra.testInput.doc\n\n## identity\n\nThe identity function\n\n`∀a.identity(arg0: a) → a`\n\n**Parameters**\n\n- `arg0` (`a`)\n\n**Returns** `a`\n\n## identity2\n\n*(undocumented)*\n\n`∀a.identity2(arg0: a) → a`\n\n**Parameters**\n\n- `arg0` (`a`)\n\n**Returns** `a`"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -132,7 +120,6 @@ term allTests =
                       (generateModuleDoc
                         Module{
                           name = ModuleName{"hydra.testInput.prim"},
-                          metadata = none,
                           dependencies = [],
                           definitions = [
                             Definition{
@@ -142,7 +129,6 @@ term allTests =
                                     description = given "A trivial constant primitive",
                                     comments = [],
                                     seeAlso = [],
-                                    lifecycle = none,
                                     provisions = [
                                       Provision{
                                         name = Name{"hydra.testInput.prim.example.constantValue"},
@@ -154,10 +140,8 @@ term allTests =
                                       body = Type{literal = LiteralType{`string`}},
                                       constraints = empty},
                                 isPure = true,
-                                isTotal = true,
-                                defaultImplementation = none}}]}),
+                                isTotal = true}}]}),
                 expected = λ_. "# hydra.testInput.prim\n\n## example\n\nA trivial constant primitive\n\n`example : string`\n\n**[HYDRA-TEST-INPUT-PRIM-EXAMPLE-CONSTANT-VALUE] (requirement)** This primitive always returns the same string value."}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -168,7 +152,6 @@ term allTests =
                       (generateModuleDoc
                         Module{
                           name = ModuleName{"hydra.testInput.typ"},
-                          metadata = none,
                           dependencies = [],
                           definitions = [
                             Definition{
@@ -178,14 +161,12 @@ term allTests =
                                     description = given "A type alias for string",
                                     comments = [],
                                     seeAlso = [],
-                                    lifecycle = none,
                                     provisions = []},
                                 body = TypeScheme{
                                   variables = [],
                                   body = Type{literal = LiteralType{`string`}},
                                   constraints = empty}}}]}),
                 expected = λ_. "# hydra.testInput.typ\n\n## Example\n\nA type alias for string\n\n`string`"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -196,13 +177,11 @@ term allTests =
                       (generateModuleDoc
                         Module{
                           name = ModuleName{"hydra.testInput.undoc"},
-                          metadata = none,
                           dependencies = [],
                           definitions = [
                             Definition{
                               term = TermDefinition{
                                 name = Name{"hydra.testInput.undoc.identity"},
-                                metadata = none,
                                 signature = given (typeSchemeToTermSignature
                                     TypeScheme{
                                       variables = [Name{"a"}],
@@ -216,15 +195,12 @@ term allTests =
                                 body = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{variable = Name{"x"}}}}}}]}),
                 expected = λ_. "# hydra.testInput.undoc\n\n## identity\n\n*(undocumented)*\n\n`∀a.identity(arg0: a) → a`\n\n**Parameters**\n\n- `arg0` (`a`)\n\n**Returns** `a`"}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "inferModulesGiven",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -260,13 +236,11 @@ term allTests =
                         [
                           Module{
                             name = ModuleName{"hydra.testInput.a"},
-                            metadata = none,
                             dependencies = [],
                             definitions = [
                               Definition{
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.a.idA"},
-                                  metadata = none,
                                   signature = given (typeSchemeToTermSignature
                                       TypeScheme{
                                         variables = [Name{"a"}],
@@ -280,18 +254,14 @@ term allTests =
                                   body = Term{
                                     lambda = Lambda{
                                       parameter = Name{"x"},
-                                      domain = none,
                                       body = Term{variable = Name{"x"}}}}}}]},
                           Module{
                             name = ModuleName{"hydra.testInput.b"},
-                            metadata = none,
-                            dependencies = [ModuleDependency{module = ModuleName{"hydra.testInput.a"}, package = none}],
+                            dependencies = [ModuleDependency{module = ModuleName{"hydra.testInput.a"}}],
                             definitions = [
                               Definition{
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.b.useId"},
-                                  metadata = none,
-                                  signature = none,
                                   body = Term{
                                     application = Application{
                                       function = Term{
@@ -303,14 +273,11 @@ term allTests =
                         [
                           Module{
                             name = ModuleName{"hydra.testInput.b"},
-                            metadata = none,
-                            dependencies = [ModuleDependency{module = ModuleName{"hydra.testInput.a"}, package = none}],
+                            dependencies = [ModuleDependency{module = ModuleName{"hydra.testInput.a"}}],
                             definitions = [
                               Definition{
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.b.useId"},
-                                  metadata = none,
-                                  signature = none,
                                   body = Term{
                                     application = Application{
                                       function = Term{
@@ -348,13 +315,11 @@ term allTests =
                         [
                           Module{
                             name = ModuleName{"hydra.testInput.a"},
-                            metadata = none,
                             dependencies = [],
                             definitions = [
                               Definition{
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.a.idA"},
-                                  metadata = none,
                                   signature = given (typeSchemeToTermSignature
                                       TypeScheme{
                                         variables = [Name{"a"}],
@@ -368,18 +333,14 @@ term allTests =
                                   body = Term{
                                     lambda = Lambda{
                                       parameter = Name{"x"},
-                                      domain = none,
                                       body = Term{variable = Name{"x"}}}}}}]},
                           Module{
                             name = ModuleName{"hydra.testInput.b"},
-                            metadata = none,
-                            dependencies = [ModuleDependency{module = ModuleName{"hydra.testInput.a"}, package = none}],
+                            dependencies = [ModuleDependency{module = ModuleName{"hydra.testInput.a"}}],
                             definitions = [
                               Definition{
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.b.useId"},
-                                  metadata = none,
-                                  signature = none,
                                   body = Term{
                                     application = Application{
                                       function = Term{
@@ -391,14 +352,11 @@ term allTests =
                         [
                           Module{
                             name = ModuleName{"hydra.testInput.b"},
-                            metadata = none,
-                            dependencies = [ModuleDependency{module = ModuleName{"hydra.testInput.a"}, package = none}],
+                            dependencies = [ModuleDependency{module = ModuleName{"hydra.testInput.a"}}],
                             definitions = [
                               Definition{
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.b.useId"},
-                                  metadata = none,
-                                  signature = none,
                                   body = Term{
                                     application = Application{
                                       function = Term{
@@ -407,7 +365,6 @@ term allTests =
                                         literal = Literal{
                                           integer = IntegerValue{
                                             int32 = 42:int32}}}}}}}]}])}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -443,13 +400,11 @@ term allTests =
                         [
                           Module{
                             name = ModuleName{"hydra.testInput.a"},
-                            metadata = none,
                             dependencies = [],
                             definitions = [
                               Definition{
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.a.idA"},
-                                  metadata = none,
                                   signature = given (typeSchemeToTermSignature
                                       TypeScheme{
                                         variables = [Name{"a"}],
@@ -463,18 +418,14 @@ term allTests =
                                   body = Term{
                                     lambda = Lambda{
                                       parameter = Name{"x"},
-                                      domain = none,
                                       body = Term{variable = Name{"x"}}}}}}]},
                           Module{
                             name = ModuleName{"hydra.testInput.b"},
-                            metadata = none,
-                            dependencies = [ModuleDependency{module = ModuleName{"hydra.testInput.a"}, package = none}],
+                            dependencies = [ModuleDependency{module = ModuleName{"hydra.testInput.a"}}],
                             definitions = [
                               Definition{
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.b.useId"},
-                                  metadata = none,
-                                  signature = none,
                                   body = Term{
                                     application = Application{
                                       function = Term{
@@ -486,13 +437,11 @@ term allTests =
                         [
                           Module{
                             name = ModuleName{"hydra.testInput.a"},
-                            metadata = none,
                             dependencies = [],
                             definitions = [
                               Definition{
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.a.idA"},
-                                  metadata = none,
                                   signature = given (typeSchemeToTermSignature
                                       TypeScheme{
                                         variables = [Name{"a"}],
@@ -506,18 +455,14 @@ term allTests =
                                   body = Term{
                                     lambda = Lambda{
                                       parameter = Name{"x"},
-                                      domain = none,
                                       body = Term{variable = Name{"x"}}}}}}]},
                           Module{
                             name = ModuleName{"hydra.testInput.b"},
-                            metadata = none,
-                            dependencies = [ModuleDependency{module = ModuleName{"hydra.testInput.a"}, package = none}],
+                            dependencies = [ModuleDependency{module = ModuleName{"hydra.testInput.a"}}],
                             definitions = [
                               Definition{
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.b.useId"},
-                                  metadata = none,
-                                  signature = none,
                                   body = Term{
                                     application = Application{
                                       function = Term{
@@ -555,13 +500,11 @@ term allTests =
                         [
                           Module{
                             name = ModuleName{"hydra.testInput.a"},
-                            metadata = none,
                             dependencies = [],
                             definitions = [
                               Definition{
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.a.idA"},
-                                  metadata = none,
                                   signature = given (typeSchemeToTermSignature
                                       TypeScheme{
                                         variables = [Name{"a"}],
@@ -575,18 +518,14 @@ term allTests =
                                   body = Term{
                                     lambda = Lambda{
                                       parameter = Name{"x"},
-                                      domain = none,
                                       body = Term{variable = Name{"x"}}}}}}]},
                           Module{
                             name = ModuleName{"hydra.testInput.b"},
-                            metadata = none,
-                            dependencies = [ModuleDependency{module = ModuleName{"hydra.testInput.a"}, package = none}],
+                            dependencies = [ModuleDependency{module = ModuleName{"hydra.testInput.a"}}],
                             definitions = [
                               Definition{
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.b.useId"},
-                                  metadata = none,
-                                  signature = none,
                                   body = Term{
                                     application = Application{
                                       function = Term{
@@ -598,13 +537,11 @@ term allTests =
                         [
                           Module{
                             name = ModuleName{"hydra.testInput.a"},
-                            metadata = none,
                             dependencies = [],
                             definitions = [
                               Definition{
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.a.idA"},
-                                  metadata = none,
                                   signature = given (typeSchemeToTermSignature
                                       TypeScheme{
                                         variables = [Name{"a"}],
@@ -618,18 +555,14 @@ term allTests =
                                   body = Term{
                                     lambda = Lambda{
                                       parameter = Name{"x"},
-                                      domain = none,
                                       body = Term{variable = Name{"x"}}}}}}]},
                           Module{
                             name = ModuleName{"hydra.testInput.b"},
-                            metadata = none,
-                            dependencies = [ModuleDependency{module = ModuleName{"hydra.testInput.a"}, package = none}],
+                            dependencies = [ModuleDependency{module = ModuleName{"hydra.testInput.a"}}],
                             definitions = [
                               Definition{
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.b.useId"},
-                                  metadata = none,
-                                  signature = none,
                                   body = Term{
                                     application = Application{
                                       function = Term{
@@ -638,7 +571,6 @@ term allTests =
                                         literal = Literal{
                                           integer = IntegerValue{
                                             int32 = 42:int32}}}}}}}]}])}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -674,13 +606,11 @@ term allTests =
                         [
                           Module{
                             name = ModuleName{"hydra.testInput.v"},
-                            metadata = none,
                             dependencies = [],
                             definitions = [
                               Definition{
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.v.funky"},
-                                  metadata = none,
                                   signature = given (typeSchemeToTermSignature
                                       TypeScheme{
                                         variables = [Name{"t0"}, Name{"t1"}, Name{"t2"}],
@@ -702,27 +632,21 @@ term allTests =
                                   body = Term{
                                     lambda = Lambda{
                                       parameter = Name{"x"},
-                                      domain = none,
                                       body = Term{
                                         lambda = Lambda{
                                           parameter = Name{"y"},
-                                          domain = none,
                                           body = Term{
                                             lambda = Lambda{
                                               parameter = Name{"z"},
-                                              domain = none,
                                               body = Term{
                                                 variable = Name{"z"}}}}}}}}}}]},
                           Module{
                             name = ModuleName{"hydra.testInput.w"},
-                            metadata = none,
-                            dependencies = [ModuleDependency{module = ModuleName{"hydra.testInput.v"}, package = none}],
+                            dependencies = [ModuleDependency{module = ModuleName{"hydra.testInput.v"}}],
                             definitions = [
                               Definition{
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.w.useFunky"},
-                                  metadata = none,
-                                  signature = none,
                                   body = Term{
                                     application = Application{
                                       function = Term{
@@ -745,14 +669,11 @@ term allTests =
                         [
                           Module{
                             name = ModuleName{"hydra.testInput.w"},
-                            metadata = none,
-                            dependencies = [ModuleDependency{module = ModuleName{"hydra.testInput.v"}, package = none}],
+                            dependencies = [ModuleDependency{module = ModuleName{"hydra.testInput.v"}}],
                             definitions = [
                               Definition{
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.w.useFunky"},
-                                  metadata = none,
-                                  signature = none,
                                   body = Term{
                                     application = Application{
                                       function = Term{
@@ -773,7 +694,6 @@ term allTests =
                                           integer = IntegerValue{
                                             int32 = 100:int32}}}}}}}]}]),
                 expected = λ_. "hydra.testInput.w.useFunky :: int32 = hydra.testInput.v.funky⟨string⟩⟨int32⟩⟨int32⟩ \"foo\" 7:int32 100:int32\n"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -810,13 +730,11 @@ term allTests =
                         [
                           Module{
                             name = ModuleName{"hydra.testInput.a"},
-                            metadata = none,
                             dependencies = [],
                             definitions = [
                               Definition{
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.a.idA"},
-                                  metadata = none,
                                   signature = given (typeSchemeToTermSignature
                                       TypeScheme{
                                         variables = [Name{"a"}],
@@ -830,18 +748,14 @@ term allTests =
                                   body = Term{
                                     lambda = Lambda{
                                       parameter = Name{"x"},
-                                      domain = none,
                                       body = Term{variable = Name{"x"}}}}}}]},
                           Module{
                             name = ModuleName{"hydra.testInput.b"},
-                            metadata = none,
-                            dependencies = [ModuleDependency{module = ModuleName{"hydra.testInput.a"}, package = none}],
+                            dependencies = [ModuleDependency{module = ModuleName{"hydra.testInput.a"}}],
                             definitions = [
                               Definition{
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.b.useId"},
-                                  metadata = none,
-                                  signature = none,
                                   body = Term{
                                     application = Application{
                                       function = Term{
@@ -879,13 +793,11 @@ term allTests =
                         [
                           Module{
                             name = ModuleName{"hydra.testInput.a"},
-                            metadata = none,
                             dependencies = [],
                             definitions = [
                               Definition{
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.a.idA"},
-                                  metadata = none,
                                   signature = given (typeSchemeToTermSignature
                                       TypeScheme{
                                         variables = [Name{"a"}],
@@ -899,18 +811,14 @@ term allTests =
                                   body = Term{
                                     lambda = Lambda{
                                       parameter = Name{"x"},
-                                      domain = none,
                                       body = Term{variable = Name{"x"}}}}}}]},
                           Module{
                             name = ModuleName{"hydra.testInput.b"},
-                            metadata = none,
-                            dependencies = [ModuleDependency{module = ModuleName{"hydra.testInput.a"}, package = none}],
+                            dependencies = [ModuleDependency{module = ModuleName{"hydra.testInput.a"}}],
                             definitions = [
                               Definition{
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.b.useId"},
-                                  metadata = none,
-                                  signature = none,
                                   body = Term{
                                     application = Application{
                                       function = Term{
@@ -922,13 +830,11 @@ term allTests =
                         [
                           Module{
                             name = ModuleName{"hydra.testInput.a"},
-                            metadata = none,
                             dependencies = [],
                             definitions = [
                               Definition{
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.a.idA"},
-                                  metadata = none,
                                   signature = given (typeSchemeToTermSignature
                                       TypeScheme{
                                         variables = [Name{"a"}],
@@ -942,18 +848,14 @@ term allTests =
                                   body = Term{
                                     lambda = Lambda{
                                       parameter = Name{"x"},
-                                      domain = none,
                                       body = Term{variable = Name{"x"}}}}}}]},
                           Module{
                             name = ModuleName{"hydra.testInput.b"},
-                            metadata = none,
-                            dependencies = [ModuleDependency{module = ModuleName{"hydra.testInput.a"}, package = none}],
+                            dependencies = [ModuleDependency{module = ModuleName{"hydra.testInput.a"}}],
                             definitions = [
                               Definition{
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.b.useId"},
-                                  metadata = none,
-                                  signature = none,
                                   body = Term{
                                     application = Application{
                                       function = Term{
@@ -962,7 +864,6 @@ term allTests =
                                         literal = Literal{
                                           integer = IntegerValue{
                                             int32 = 42:int32}}}}}}}]}])}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -999,13 +900,11 @@ term allTests =
                         [
                           Module{
                             name = ModuleName{"hydra.testInput.a"},
-                            metadata = none,
                             dependencies = [],
                             definitions = [
                               Definition{
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.a.idA"},
-                                  metadata = none,
                                   signature = given (typeSchemeToTermSignature
                                       TypeScheme{
                                         variables = [Name{"a"}],
@@ -1019,18 +918,14 @@ term allTests =
                                   body = Term{
                                     lambda = Lambda{
                                       parameter = Name{"x"},
-                                      domain = none,
                                       body = Term{variable = Name{"x"}}}}}}]},
                           Module{
                             name = ModuleName{"hydra.testInput.b"},
-                            metadata = none,
-                            dependencies = [ModuleDependency{module = ModuleName{"hydra.testInput.a"}, package = none}],
+                            dependencies = [ModuleDependency{module = ModuleName{"hydra.testInput.a"}}],
                             definitions = [
                               Definition{
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.b.useId"},
-                                  metadata = none,
-                                  signature = none,
                                   body = Term{
                                     application = Application{
                                       function = Term{
@@ -1068,13 +963,11 @@ term allTests =
                         [
                           Module{
                             name = ModuleName{"hydra.testInput.a"},
-                            metadata = none,
                             dependencies = [],
                             definitions = [
                               Definition{
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.a.idA"},
-                                  metadata = none,
                                   signature = given (typeSchemeToTermSignature
                                       TypeScheme{
                                         variables = [Name{"a"}],
@@ -1088,18 +981,14 @@ term allTests =
                                   body = Term{
                                     lambda = Lambda{
                                       parameter = Name{"x"},
-                                      domain = none,
                                       body = Term{variable = Name{"x"}}}}}}]},
                           Module{
                             name = ModuleName{"hydra.testInput.b"},
-                            metadata = none,
-                            dependencies = [ModuleDependency{module = ModuleName{"hydra.testInput.a"}, package = none}],
+                            dependencies = [ModuleDependency{module = ModuleName{"hydra.testInput.a"}}],
                             definitions = [
                               Definition{
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.b.useId"},
-                                  metadata = none,
-                                  signature = none,
                                   body = Term{
                                     application = Application{
                                       function = Term{
@@ -1111,13 +1000,11 @@ term allTests =
                         [
                           Module{
                             name = ModuleName{"hydra.testInput.a"},
-                            metadata = none,
                             dependencies = [],
                             definitions = [
                               Definition{
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.a.idA"},
-                                  metadata = none,
                                   signature = given (typeSchemeToTermSignature
                                       TypeScheme{
                                         variables = [Name{"a"}],
@@ -1131,18 +1018,14 @@ term allTests =
                                   body = Term{
                                     lambda = Lambda{
                                       parameter = Name{"x"},
-                                      domain = none,
                                       body = Term{variable = Name{"x"}}}}}}]},
                           Module{
                             name = ModuleName{"hydra.testInput.b"},
-                            metadata = none,
-                            dependencies = [ModuleDependency{module = ModuleName{"hydra.testInput.a"}, package = none}],
+                            dependencies = [ModuleDependency{module = ModuleName{"hydra.testInput.a"}}],
                             definitions = [
                               Definition{
                                 term = TermDefinition{
                                   name = Name{"hydra.testInput.b.useId"},
-                                  metadata = none,
-                                  signature = none,
                                   body = Term{
                                     application = Application{
                                       function = Term{
@@ -1151,7 +1034,6 @@ term allTests =
                                         literal = Literal{
                                           integer = IntegerValue{
                                             int32 = 42:int32}}}}}}}]}])}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}

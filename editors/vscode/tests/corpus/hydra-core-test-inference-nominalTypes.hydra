@@ -17,14 +17,12 @@ import hydra.core.testing
 term allTests =
   TestGroup{
     name = "Nominal terms",
-    description = none,
     subgroups = [testGroupForCaseStatements, testGroupForProjections, testGroupForRecords, testGroupForVariants, testGroupForWrappers],
     cases = []}
 
 term testGroupForCaseStatements =
   TestGroup{
     name = "Case statements",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -40,21 +38,15 @@ term testGroupForCaseStatements =
                     Term{
                       cases = CaseStatement{
                         typeName = testTypeSimpleNumberName,
-                        default = none,
                         cases = [
                           CaseAlternative{
                             name = Name{"int"},
-                            handler = Term{
-                              lambda = Lambda{
-                                parameter = Name{"x"},
-                                domain = none,
-                                body = Term{variable = Name{"x"}}}}},
+                            handler = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{variable = Name{"x"}}}}},
                           CaseAlternative{
                             name = Name{"float"},
                             handler = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{
                                   literal = Literal{
                                     integer = IntegerValue{
@@ -71,7 +63,6 @@ term testGroupForCaseStatements =
                             integer = IntegerType{
                               `int32`}}}}},
                     constraints = map{}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -87,28 +78,24 @@ term testGroupForCaseStatements =
                     Term{
                       cases = CaseStatement{
                         typeName = testTypeUnionMonomorphicName,
-                        default = none,
                         cases = [
                           CaseAlternative{
                             name = Name{"bool"},
                             handler = Term{
                               lambda = Lambda{
                                 parameter = Name{"_"},
-                                domain = none,
                                 body = Term{literal = Literal{boolean = true}}}}},
                           CaseAlternative{
                             name = Name{"string"},
                             handler = Term{
                               lambda = Lambda{
                                 parameter = Name{"_"},
-                                domain = none,
                                 body = Term{literal = Literal{boolean = false}}}}},
                           CaseAlternative{
                             name = Name{"unit"},
                             handler = Term{
                               lambda = Lambda{
                                 parameter = Name{"_"},
-                                domain = none,
                                 body = Term{literal = Literal{boolean = false}}}}}]}}),
             expected = λ_. typeScheme
                   TypeScheme{
@@ -121,18 +108,15 @@ term testGroupForCaseStatements =
                           literal = LiteralType{
                             `boolean`}}}},
                     constraints = map{}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term testGroupForProjections =
   TestGroup{
     name = "Projections",
-    description = none,
     subgroups = [
       TestGroup{
         name = "Record eliminations",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -160,12 +144,10 @@ term testGroupForProjections =
                               literal = LiteralType{
                                 `string`}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Pair projections",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -194,7 +176,6 @@ term testGroupForProjections =
                             codomain = Type{
                               variable = Name{"t0"}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -220,7 +201,6 @@ term testGroupForProjections =
                           literal = LiteralType{
                             `string`}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}
@@ -228,11 +208,9 @@ term testGroupForProjections =
 term testGroupForRecords =
   TestGroup{
     name = "Records",
-    description = none,
     subgroups = [
       TestGroup{
         name = "Simple records",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -257,7 +235,6 @@ term testGroupForRecords =
                         body = Type{
                           variable = testTypeLatLonName},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -288,7 +265,6 @@ term testGroupForRecords =
                                 float = FloatType{
                                   `float32`}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -304,7 +280,6 @@ term testGroupForRecords =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"lon"},
-                            domain = none,
                             body = Term{
                               record = Record{
                                 typeName = testTypeLatLonPolyName,
@@ -329,7 +304,6 @@ term testGroupForRecords =
                                     float = FloatType{
                                       `float32`}}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -345,7 +319,6 @@ term testGroupForRecords =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"latlon"},
-                            domain = none,
                             body = Term{
                               record = Record{
                                 typeName = testTypeLatLonPolyName,
@@ -366,7 +339,6 @@ term testGroupForRecords =
                                 argument = Type{
                                   variable = Name{"t0"}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -386,12 +358,10 @@ term testGroupForRecords =
                         body = Type{
                           variable = testTypePersonName},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Record instances of simply recursive record types",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -424,7 +394,6 @@ term testGroupForRecords =
                         body = Type{
                           variable = testTypeIntListName},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -442,7 +411,6 @@ term testGroupForRecords =
                             function = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{
                                   record = Record{
                                     typeName = testTypeIntListName,
@@ -467,7 +435,6 @@ term testGroupForRecords =
                         body = Type{
                           variable = testTypeIntListName},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -506,7 +473,6 @@ term testGroupForRecords =
                                 integer = IntegerType{
                                   `int32`}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -524,7 +490,6 @@ term testGroupForRecords =
                             function = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{
                                   record = Record{
                                     typeName = testTypeListName,
@@ -555,7 +520,6 @@ term testGroupForRecords =
                                 integer = IntegerType{
                                   `int32`}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -571,7 +535,6 @@ term testGroupForRecords =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               record = Record{
                                 typeName = testTypeListName,
@@ -600,12 +563,10 @@ term testGroupForRecords =
                                 argument = Type{
                                   variable = Name{"t0"}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Record instances of mutually recursive record types",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -623,7 +584,6 @@ term testGroupForRecords =
                             function = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{
                                   record = Record{
                                     typeName = testTypeBuddyListAName,
@@ -654,7 +614,6 @@ term testGroupForRecords =
                                 integer = IntegerType{
                                   `int32`}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -670,7 +629,6 @@ term testGroupForRecords =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               record = Record{
                                 typeName = testTypeBuddyListAName,
@@ -699,7 +657,6 @@ term testGroupForRecords =
                                 argument = Type{
                                   variable = Name{"t0"}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}
@@ -707,11 +664,9 @@ term testGroupForRecords =
 term testGroupForVariants =
   TestGroup{
     name = "Variant terms",
-    description = none,
     subgroups = [
       TestGroup{
         name = "Variants",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -739,7 +694,6 @@ term testGroupForVariants =
                         body = Type{
                           variable = testTypeTimestampName},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -766,12 +720,10 @@ term testGroupForVariants =
                         body = Type{
                           variable = testTypeUnionMonomorphicName},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Polymorphic and recursive variants",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -802,7 +754,6 @@ term testGroupForVariants =
                             argument = Type{
                               variable = Name{"t0"}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -834,7 +785,6 @@ term testGroupForVariants =
                               literal = LiteralType{
                                 `string`}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -860,8 +810,7 @@ term testGroupForVariants =
                                       term = Term{
                                         literal = Literal{
                                           integer = IntegerValue{
-                                            int32 = 42:int32}}}}}},
-                                typeScheme = none}],
+                                            int32 = 42:int32}}}}}}}],
                             body = Term{
                               inject = Injection{
                                 typeName = testTypeUnionPolymorphicRecursiveName,
@@ -881,7 +830,6 @@ term testGroupForVariants =
                                 integer = IntegerType{
                                   `int32`}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}
@@ -889,11 +837,9 @@ term testGroupForVariants =
 term testGroupForWrappers =
   TestGroup{
     name = "Wrapper introductions and eliminations",
-    description = none,
     subgroups = [
       TestGroup{
         name = "Wrapper introductions",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -918,7 +864,6 @@ term testGroupForWrappers =
                         body = Type{
                           variable = testTypeStringAliasName},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -934,7 +879,6 @@ term testGroupForWrappers =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"v"},
-                            domain = none,
                             body = Term{
                               wrap = WrappedTerm{
                                 typeName = testTypeStringAliasName,
@@ -951,12 +895,10 @@ term testGroupForWrappers =
                             codomain = Type{
                               variable = testTypeStringAliasName}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Wrapper eliminations",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -982,7 +924,6 @@ term testGroupForWrappers =
                               literal = LiteralType{
                                 `string`}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1012,7 +953,6 @@ term testGroupForWrappers =
                           literal = LiteralType{
                             `string`}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}

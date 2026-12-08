@@ -14,15 +14,12 @@ import hydra.core.testing
 term allTests =
   TestGroup{
     name = "hydra.core.lib.ordering primitives",
-    description = none,
     subgroups = [
       TestGroup{
         name = "compare",
-        description = none,
         subgroups = [
           TestGroup{
             name = "threeWayClassification",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -58,7 +55,6 @@ term allTests =
                                 name = Name{"lessThan"},
                                 term = Term{
                                   `unit`}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.compare.threeWayClassification"}]},
               TestCaseWithMetadata{
@@ -94,7 +90,6 @@ term allTests =
                                 name = Name{"equalTo"},
                                 term = Term{
                                   `unit`}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.compare.threeWayClassification"}]},
               TestCaseWithMetadata{
@@ -130,12 +125,10 @@ term allTests =
                                 name = Name{"greaterThan"},
                                 term = Term{
                                   `unit`}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.compare.threeWayClassification"}]}]},
           TestGroup{
             name = "threeWayClassification",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -171,7 +164,6 @@ term allTests =
                                 name = Name{"lessThan"},
                                 term = Term{
                                   `unit`}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.compare.threeWayClassification"}]},
               TestCaseWithMetadata{
@@ -207,7 +199,6 @@ term allTests =
                                 name = Name{"equalTo"},
                                 term = Term{
                                   `unit`}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.compare.threeWayClassification"}]},
               TestCaseWithMetadata{
@@ -243,7 +234,6 @@ term allTests =
                                 name = Name{"greaterThan"},
                                 term = Term{
                                   `unit`}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.compare.threeWayClassification"}]},
               TestCaseWithMetadata{
@@ -279,12 +269,10 @@ term allTests =
                                 name = Name{"lessThan"},
                                 term = Term{
                                   `unit`}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.compare.threeWayClassification"}]}]},
           TestGroup{
             name = "decimalScaleTiebreak",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -318,7 +306,6 @@ term allTests =
                                 name = Name{"lessThan"},
                                 term = Term{
                                   `unit`}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.compare.decimalScaleTiebreak"}]},
               TestCaseWithMetadata{
@@ -352,7 +339,6 @@ term allTests =
                                 name = Name{"equalTo"},
                                 term = Term{
                                   `unit`}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.compare.decimalScaleTiebreak"}]},
               TestCaseWithMetadata{
@@ -386,7 +372,6 @@ term allTests =
                                 name = Name{"lessThan"},
                                 term = Term{
                                   `unit`}}}}}},
-                description = none,
                 tags = [Tag{"scaleDistinct"}],
                 provisions = [Name{"hydra.core.lib.ordering.compare.decimalScaleTiebreak"}]},
               TestCaseWithMetadata{
@@ -420,7 +405,6 @@ term allTests =
                                 name = Name{"lessThan"},
                                 term = Term{
                                   `unit`}}}}}},
-                description = none,
                 tags = [Tag{"scaleDistinct"}],
                 provisions = [Name{"hydra.core.lib.ordering.compare.decimalScaleTiebreak"}]},
               TestCaseWithMetadata{
@@ -454,12 +438,10 @@ term allTests =
                                 name = Name{"lessThan"},
                                 term = Term{
                                   `unit`}}}}}},
-                description = none,
                 tags = [Tag{"scaleDistinct"}],
                 provisions = [Name{"hydra.core.lib.ordering.compare.decimalScaleTiebreak"}]}]},
           TestGroup{
             name = "threeWayClassification",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -493,7 +475,6 @@ term allTests =
                                 name = Name{"lessThan"},
                                 term = Term{
                                   `unit`}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.compare.threeWayClassification"}]},
               TestCaseWithMetadata{
@@ -527,7 +508,6 @@ term allTests =
                                 name = Name{"equalTo"},
                                 term = Term{
                                   `unit`}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.compare.threeWayClassification"}]},
               TestCaseWithMetadata{
@@ -561,7 +541,6 @@ term allTests =
                                 name = Name{"greaterThan"},
                                 term = Term{
                                   `unit`}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.compare.threeWayClassification"}]},
               TestCaseWithMetadata{
@@ -595,7 +574,6 @@ term allTests =
                                 name = Name{"lessThan"},
                                 term = Term{
                                   `unit`}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.compare.threeWayClassification"}]},
               TestCaseWithMetadata{
@@ -629,7 +607,6 @@ term allTests =
                                 name = Name{"lessThan"},
                                 term = Term{
                                   `unit`}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.compare.threeWayClassification"}]},
               TestCaseWithMetadata{
@@ -663,12 +640,10 @@ term allTests =
                                 name = Name{"greaterThan"},
                                 term = Term{
                                   `unit`}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.compare.threeWayClassification"}]}]},
           TestGroup{
             name = "threeWayClassification",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -704,7 +679,6 @@ term allTests =
                                 name = Name{"lessThan"},
                                 term = Term{
                                   `unit`}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.compare.threeWayClassification"}]},
               TestCaseWithMetadata{
@@ -741,7 +715,6 @@ term allTests =
                                 name = Name{"lessThan"},
                                 term = Term{
                                   `unit`}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.compare.threeWayClassification"}]},
               TestCaseWithMetadata{
@@ -779,7 +752,6 @@ term allTests =
                                 name = Name{"equalTo"},
                                 term = Term{
                                   `unit`}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.compare.threeWayClassification"}]},
               TestCaseWithMetadata{
@@ -815,12 +787,10 @@ term allTests =
                                 name = Name{"greaterThan"},
                                 term = Term{
                                   `unit`}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.compare.threeWayClassification"}]}]},
           TestGroup{
             name = "threeWayClassification",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -858,7 +828,6 @@ term allTests =
                                 name = Name{"equalTo"},
                                 term = Term{
                                   `unit`}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.compare.threeWayClassification"}]},
               TestCaseWithMetadata{
@@ -896,7 +865,6 @@ term allTests =
                                 name = Name{"equalTo"},
                                 term = Term{
                                   `unit`}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.compare.threeWayClassification"}]},
               TestCaseWithMetadata{
@@ -932,7 +900,6 @@ term allTests =
                                 name = Name{"lessThan"},
                                 term = Term{
                                   `unit`}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.compare.threeWayClassification"}]},
               TestCaseWithMetadata{
@@ -968,12 +935,10 @@ term allTests =
                                 name = Name{"greaterThan"},
                                 term = Term{
                                   `unit`}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.compare.threeWayClassification"}]}]},
           TestGroup{
             name = "threeWayClassification",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -1009,7 +974,6 @@ term allTests =
                                 name = Name{"equalTo"},
                                 term = Term{
                                   `unit`}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.compare.threeWayClassification"}]},
               TestCaseWithMetadata{
@@ -1045,7 +1009,6 @@ term allTests =
                                 name = Name{"equalTo"},
                                 term = Term{
                                   `unit`}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.compare.threeWayClassification"}]},
               TestCaseWithMetadata{
@@ -1079,7 +1042,6 @@ term allTests =
                                 name = Name{"lessThan"},
                                 term = Term{
                                   `unit`}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.compare.threeWayClassification"}]},
               TestCaseWithMetadata{
@@ -1113,17 +1075,14 @@ term allTests =
                                 name = Name{"lessThan"},
                                 term = Term{
                                   `unit`}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.compare.threeWayClassification"}]}]}],
         cases = []},
       TestGroup{
         name = "gt",
-        description = none,
         subgroups = [
           TestGroup{
             name = "strictGreaterThan",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -1155,7 +1114,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.gt.strictGreaterThan"}]},
               TestCaseWithMetadata{
@@ -1187,7 +1145,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.gt.strictGreaterThan"}]},
               TestCaseWithMetadata{
@@ -1219,12 +1176,10 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.gt.strictGreaterThan"}]}]},
           TestGroup{
             name = "strictGreaterThan",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -1256,7 +1211,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.gt.strictGreaterThan"}]},
               TestCaseWithMetadata{
@@ -1288,7 +1242,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.gt.strictGreaterThan"}]},
               TestCaseWithMetadata{
@@ -1320,12 +1273,10 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.gt.strictGreaterThan"}]}]},
           TestGroup{
             name = "strictGreaterThan",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -1355,7 +1306,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.gt.strictGreaterThan"}]},
               TestCaseWithMetadata{
@@ -1385,7 +1335,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.gt.strictGreaterThan"}]},
               TestCaseWithMetadata{
@@ -1415,17 +1364,14 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.gt.strictGreaterThan"}]}]}],
         cases = []},
       TestGroup{
         name = "gte",
-        description = none,
         subgroups = [
           TestGroup{
             name = "greaterThanOrEqual",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -1457,7 +1403,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.gte.greaterThanOrEqual"}]},
               TestCaseWithMetadata{
@@ -1489,7 +1434,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.gte.greaterThanOrEqual"}]},
               TestCaseWithMetadata{
@@ -1521,12 +1465,10 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.gte.greaterThanOrEqual"}]}]},
           TestGroup{
             name = "greaterThanOrEqual",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -1558,7 +1500,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.gte.greaterThanOrEqual"}]},
               TestCaseWithMetadata{
@@ -1590,7 +1531,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.gte.greaterThanOrEqual"}]},
               TestCaseWithMetadata{
@@ -1622,12 +1562,10 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.gte.greaterThanOrEqual"}]}]},
           TestGroup{
             name = "greaterThanOrEqual",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -1657,7 +1595,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.gte.greaterThanOrEqual"}]},
               TestCaseWithMetadata{
@@ -1687,7 +1624,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.gte.greaterThanOrEqual"}]},
               TestCaseWithMetadata{
@@ -1717,12 +1653,10 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.gte.greaterThanOrEqual"}]}]},
           TestGroup{
             name = "greaterThanOrEqual",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -1752,7 +1686,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.gte.greaterThanOrEqual"}]},
               TestCaseWithMetadata{
@@ -1782,7 +1715,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.gte.greaterThanOrEqual"}]},
               TestCaseWithMetadata{
@@ -1812,7 +1744,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.gte.greaterThanOrEqual"}]},
               TestCaseWithMetadata{
@@ -1842,17 +1773,14 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.gte.greaterThanOrEqual"}]}]}],
         cases = []},
       TestGroup{
         name = "lt",
-        description = none,
         subgroups = [
           TestGroup{
             name = "strictLessThan",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -1884,7 +1812,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.lt.strictLessThan"}]},
               TestCaseWithMetadata{
@@ -1916,7 +1843,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.lt.strictLessThan"}]},
               TestCaseWithMetadata{
@@ -1948,12 +1874,10 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.lt.strictLessThan"}]}]},
           TestGroup{
             name = "strictLessThan",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -1985,7 +1909,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.lt.strictLessThan"}]},
               TestCaseWithMetadata{
@@ -2017,7 +1940,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.lt.strictLessThan"}]},
               TestCaseWithMetadata{
@@ -2049,12 +1971,10 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.lt.strictLessThan"}]}]},
           TestGroup{
             name = "strictLessThan",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -2084,7 +2004,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.lt.strictLessThan"}]},
               TestCaseWithMetadata{
@@ -2114,7 +2033,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.lt.strictLessThan"}]},
               TestCaseWithMetadata{
@@ -2144,17 +2062,14 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.lt.strictLessThan"}]}]}],
         cases = []},
       TestGroup{
         name = "lte",
-        description = none,
         subgroups = [
           TestGroup{
             name = "lessThanOrEqual",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -2186,7 +2101,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.lte.lessThanOrEqual"}]},
               TestCaseWithMetadata{
@@ -2218,7 +2132,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.lte.lessThanOrEqual"}]},
               TestCaseWithMetadata{
@@ -2250,12 +2163,10 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.lte.lessThanOrEqual"}]}]},
           TestGroup{
             name = "lessThanOrEqual",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -2287,7 +2198,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.lte.lessThanOrEqual"}]},
               TestCaseWithMetadata{
@@ -2319,7 +2229,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.lte.lessThanOrEqual"}]},
               TestCaseWithMetadata{
@@ -2351,12 +2260,10 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.lte.lessThanOrEqual"}]}]},
           TestGroup{
             name = "lessThanOrEqual",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -2386,7 +2293,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.lte.lessThanOrEqual"}]},
               TestCaseWithMetadata{
@@ -2416,7 +2322,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.lte.lessThanOrEqual"}]},
               TestCaseWithMetadata{
@@ -2446,12 +2351,10 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.lte.lessThanOrEqual"}]}]},
           TestGroup{
             name = "lessThanOrEqual",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -2481,7 +2384,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.lte.lessThanOrEqual"}]},
               TestCaseWithMetadata{
@@ -2511,7 +2413,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.lte.lessThanOrEqual"}]},
               TestCaseWithMetadata{
@@ -2541,7 +2442,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.lte.lessThanOrEqual"}]},
               TestCaseWithMetadata{
@@ -2571,17 +2471,14 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.lte.lessThanOrEqual"}]}]}],
         cases = []},
       TestGroup{
         name = "max",
-        description = none,
         subgroups = [
           TestGroup{
             name = "returnsLargerOperand",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -2614,7 +2511,6 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = 5:int32}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.max.returnsLargerOperand"}]},
               TestCaseWithMetadata{
@@ -2647,7 +2543,6 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = 5:int32}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.max.returnsLargerOperand"}]},
               TestCaseWithMetadata{
@@ -2680,12 +2575,10 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = 5:int32}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.max.returnsLargerOperand"}]}]},
           TestGroup{
             name = "returnsLargerOperand",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -2715,7 +2608,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               string = "zebra"}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.max.returnsLargerOperand"}]},
               TestCaseWithMetadata{
@@ -2745,7 +2637,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               string = "zebra"}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.max.returnsLargerOperand"}]},
               TestCaseWithMetadata{
@@ -2775,12 +2666,10 @@ term allTests =
                           Term{
                             literal = Literal{
                               string = "hello"}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.max.returnsLargerOperand"}]}]},
           TestGroup{
             name = "returnsLargerOperand",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -2813,7 +2702,6 @@ term allTests =
                             literal = Literal{
                               float = FloatValue{
                                 float64 = 5.0:float64}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.max.returnsLargerOperand"}]},
               TestCaseWithMetadata{
@@ -2846,7 +2734,6 @@ term allTests =
                             literal = Literal{
                               float = FloatValue{
                                 float64 = 5.0:float64}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.max.returnsLargerOperand"}]},
               TestCaseWithMetadata{
@@ -2879,12 +2766,10 @@ term allTests =
                             literal = Literal{
                               float = FloatValue{
                                 float64 = 3.14:float64}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.max.returnsLargerOperand"}]}]},
           TestGroup{
             name = "returnsLargerOperand",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -2914,7 +2799,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               decimal = 1.2}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.max.returnsLargerOperand"}]},
               TestCaseWithMetadata{
@@ -2944,17 +2828,14 @@ term allTests =
                           Term{
                             literal = Literal{
                               decimal = 1.2}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.max.returnsLargerOperand"}]}]}],
         cases = []},
       TestGroup{
         name = "min",
-        description = none,
         subgroups = [
           TestGroup{
             name = "returnsSmallerOperand",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -2987,7 +2868,6 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = 3:int32}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.min.returnsSmallerOperand"}]},
               TestCaseWithMetadata{
@@ -3020,7 +2900,6 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = 3:int32}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.min.returnsSmallerOperand"}]},
               TestCaseWithMetadata{
@@ -3053,12 +2932,10 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = 5:int32}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.min.returnsSmallerOperand"}]}]},
           TestGroup{
             name = "returnsSmallerOperand",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -3088,7 +2965,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               string = "apple"}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.min.returnsSmallerOperand"}]},
               TestCaseWithMetadata{
@@ -3118,7 +2994,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               string = "apple"}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.min.returnsSmallerOperand"}]},
               TestCaseWithMetadata{
@@ -3148,12 +3023,10 @@ term allTests =
                           Term{
                             literal = Literal{
                               string = "hello"}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.min.returnsSmallerOperand"}]}]},
           TestGroup{
             name = "returnsSmallerOperand",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -3186,7 +3059,6 @@ term allTests =
                             literal = Literal{
                               float = FloatValue{
                                 float64 = 1.5:float64}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.min.returnsSmallerOperand"}]},
               TestCaseWithMetadata{
@@ -3219,7 +3091,6 @@ term allTests =
                             literal = Literal{
                               float = FloatValue{
                                 float64 = 1.5:float64}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.min.returnsSmallerOperand"}]},
               TestCaseWithMetadata{
@@ -3252,12 +3123,10 @@ term allTests =
                             literal = Literal{
                               float = FloatValue{
                                 float64 = 3.14:float64}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.min.returnsSmallerOperand"}]}]},
           TestGroup{
             name = "returnsSmallerOperand",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -3287,7 +3156,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               decimal = 1.1}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.min.returnsSmallerOperand"}]},
               TestCaseWithMetadata{
@@ -3317,17 +3185,14 @@ term allTests =
                           Term{
                             literal = Literal{
                               decimal = 1.1}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.min.returnsSmallerOperand"}]}]}],
         cases = []},
       TestGroup{
         name = "object-level values",
-        description = none,
         subgroups = [
           TestGroup{
             name = "declared variant order",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -3373,7 +3238,6 @@ term allTests =
                                 name = Name{"lessThan"},
                                 term = Term{
                                   `unit`}}}}}},
-                description = none,
                 tags = [],
                 provisions = []},
               TestCaseWithMetadata{
@@ -3419,7 +3283,6 @@ term allTests =
                                 name = Name{"greaterThan"},
                                 term = Term{
                                   `unit`}}}}}},
-                description = none,
                 tags = [],
                 provisions = []},
               TestCaseWithMetadata{
@@ -3465,7 +3328,6 @@ term allTests =
                                 name = Name{"greaterThan"},
                                 term = Term{
                                   `unit`}}}}}},
-                description = none,
                 tags = [],
                 provisions = []},
               TestCaseWithMetadata{
@@ -3513,7 +3375,6 @@ term allTests =
                                   literal = Literal{
                                     float = FloatValue{
                                       float32 = 100.0:float32}}}}}}}},
-                description = none,
                 tags = [],
                 provisions = []},
               TestCaseWithMetadata{
@@ -3560,7 +3421,6 @@ term allTests =
                                   field = Field{
                                     name = Name{"float"},
                                     term = Term{literal = Literal{float = FloatValue{float32 = 100.0:float32}}}}}}]}}},
-                description = none,
                 tags = [],
                 provisions = []},
               TestCaseWithMetadata{
@@ -3607,7 +3467,6 @@ term allTests =
                                   field = Field{
                                     name = Name{"float"},
                                     term = Term{literal = Literal{float = FloatValue{float32 = 100.0:float32}}}}}}]}}},
-                description = none,
                 tags = [],
                 provisions = []},
               TestCaseWithMetadata{
@@ -3654,12 +3513,10 @@ term allTests =
                                   field = Field{
                                     name = Name{"float"},
                                     term = Term{literal = Literal{float = FloatValue{float32 = 100.0:float32}}}}}}]}}},
-                description = none,
                 tags = [],
                 provisions = []}]},
           TestGroup{
             name = "annotations are ignored",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -3695,7 +3552,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = []},
               TestCaseWithMetadata{
@@ -3735,7 +3591,6 @@ term allTests =
                                 name = Name{"equalTo"},
                                 term = Term{
                                   `unit`}}}}}},
-                description = none,
                 tags = [],
                 provisions = []},
               TestCaseWithMetadata{
@@ -3784,7 +3639,6 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = 1:int32}}}}},
-                description = none,
                 tags = [],
                 provisions = []},
               TestCaseWithMetadata{
@@ -3817,7 +3671,6 @@ term allTests =
                     expected = λ_. `term`
                           Term{
                             list = [Term{list = [Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}]}]}}},
-                description = none,
                 tags = [],
                 provisions = []},
               TestCaseWithMetadata{
@@ -3850,7 +3703,6 @@ term allTests =
                     expected = λ_. `term`
                           Term{
                             list = [Term{list = [Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}]}]}}},
-                description = none,
                 tags = [],
                 provisions = []}]}],
         cases = []}],

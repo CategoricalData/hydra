@@ -20,11 +20,9 @@ import hydra.core.unification
 term allTests =
   TestGroup{
     name = "unification",
-    description = none,
     subgroups = [
       TestGroup{
         name = "variableOccursInType",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -36,7 +34,6 @@ term allTests =
                         Name{"a"}
                         Type{variable = Name{"a"}}),
                 expected = λ_. printBoolean true}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -48,7 +45,6 @@ term allTests =
                         Name{"a"}
                         Type{variable = Name{"b"}}),
                 expected = λ_. printBoolean false}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -63,7 +59,6 @@ term allTests =
                             integer = IntegerType{
                               `int32`}}}),
                 expected = λ_. printBoolean false}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -75,7 +70,6 @@ term allTests =
                         Name{"a"}
                         Type{literal = LiteralType{`string`}}),
                 expected = λ_. printBoolean false}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -89,7 +83,6 @@ term allTests =
                           list = Type{
                             variable = Name{"a"}}}),
                 expected = λ_. printBoolean true}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -103,7 +96,6 @@ term allTests =
                           list = Type{
                             variable = Name{"b"}}}),
                 expected = λ_. printBoolean false}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -122,7 +114,6 @@ term allTests =
                                 integer = IntegerType{
                                   `int32`}}}}}),
                 expected = λ_. printBoolean true}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -141,7 +132,6 @@ term allTests =
                             codomain = Type{
                               variable = Name{"a"}}}}),
                 expected = λ_. printBoolean true}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -158,7 +148,6 @@ term allTests =
                             codomain = Type{
                               variable = Name{"c"}}}}),
                 expected = λ_. printBoolean false}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -172,7 +161,6 @@ term allTests =
                           optional = Type{
                             variable = Name{"a"}}}),
                 expected = λ_. printBoolean true}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -191,7 +179,6 @@ term allTests =
                                 integer = IntegerType{
                                   `int32`}}}}}),
                 expected = λ_. printBoolean true}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -210,7 +197,6 @@ term allTests =
                             second = Type{
                               variable = Name{"a"}}}}),
                 expected = λ_. printBoolean true}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -229,7 +215,6 @@ term allTests =
                                 integer = IntegerType{
                                   `int32`}}}}}),
                 expected = λ_. printBoolean true}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -248,7 +233,6 @@ term allTests =
                             right = Type{
                               variable = Name{"a"}}}}),
                 expected = λ_. printBoolean true}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -267,7 +251,6 @@ term allTests =
                                 integer = IntegerType{
                                   `int32`}}}}}),
                 expected = λ_. printBoolean true}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -285,7 +268,6 @@ term allTests =
                             values = Type{
                               variable = Name{"a"}}}}),
                 expected = λ_. printBoolean true}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -299,7 +281,6 @@ term allTests =
                           set = Type{
                             variable = Name{"a"}}}),
                 expected = λ_. printBoolean true}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -314,7 +295,6 @@ term allTests =
                             list = Type{
                               variable = Name{"a"}}}}),
                 expected = λ_. printBoolean true}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -334,7 +314,6 @@ term allTests =
                               codomain = Type{
                                 variable = Name{"a"}}}}}),
                 expected = λ_. printBoolean true}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -360,7 +339,6 @@ term allTests =
                                   second = Type{
                                     variable = Name{"b"}}}}}}}),
                 expected = λ_. printBoolean false}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -386,7 +364,6 @@ term allTests =
                                   second = Type{
                                     variable = Name{"a"}}}}}}}),
                 expected = λ_. printBoolean true}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -406,7 +383,6 @@ term allTests =
                                 codomain = Type{
                                   variable = Name{"a"}}}}}}),
                 expected = λ_. printBoolean true}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -426,12 +402,10 @@ term allTests =
                                 codomain = Type{
                                   variable = Name{"a"}}}}}}),
                 expected = λ_. printBoolean true}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "unifyTypes",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -469,7 +443,6 @@ term allTests =
                           ", "
                           (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ TypeSubst{map{}}))),
                         "}"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -501,7 +474,6 @@ term allTests =
                           ", "
                           (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ TypeSubst{map{}}))),
                         "}"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -533,7 +505,6 @@ term allTests =
                           ", "
                           (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ TypeSubst{map{}}))),
                         "}"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -570,7 +541,6 @@ term allTests =
                             (λp. strings.concat [Name/ (first p), ": ", `type` (second p)])
                             (maps.toList (TypeSubst/ TypeSubst{map{Name{"a"} = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}))),
                         "}"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -607,7 +577,6 @@ term allTests =
                             (λp. strings.concat [Name/ (first p), ": ", `type` (second p)])
                             (maps.toList (TypeSubst/ TypeSubst{map{Name{"a"} = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}))),
                         "}"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -641,7 +610,6 @@ term allTests =
                             (λp. strings.concat [Name/ (first p), ": ", `type` (second p)])
                             (maps.toList (TypeSubst/ TypeSubst{map{Name{"a"} = Type{variable = Name{"b"}}}}))),
                         "}"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -681,7 +649,6 @@ term allTests =
                             (λp. strings.concat [Name/ (first p), ": ", `type` (second p)])
                             (maps.toList (TypeSubst/ TypeSubst{map{Name{"a"} = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}))),
                         "}"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -719,7 +686,6 @@ term allTests =
                           ", "
                           (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ TypeSubst{map{}}))),
                         "}"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -770,7 +736,6 @@ term allTests =
                                   Name{"a"} = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                   Name{"b"} = Type{literal = LiteralType{`string`}}}}))),
                         "}"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -818,7 +783,6 @@ term allTests =
                           ", "
                           (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ TypeSubst{map{}}))),
                         "}"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -858,7 +822,6 @@ term allTests =
                             (λp. strings.concat [Name/ (first p), ": ", `type` (second p)])
                             (maps.toList (TypeSubst/ TypeSubst{map{Name{"a"} = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}))),
                         "}"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -909,7 +872,6 @@ term allTests =
                                   Name{"a"} = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                   Name{"b"} = Type{literal = LiteralType{`string`}}}}))),
                         "}"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -960,7 +922,6 @@ term allTests =
                                   Name{"a"} = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                   Name{"b"} = Type{literal = LiteralType{`string`}}}}))),
                         "}"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1011,7 +972,6 @@ term allTests =
                                   Name{"k"} = Type{literal = LiteralType{`string`}},
                                   Name{"v"} = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}))),
                         "}"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1051,7 +1011,6 @@ term allTests =
                             (λp. strings.concat [Name/ (first p), ": ", `type` (second p)])
                             (maps.toList (TypeSubst/ TypeSubst{map{Name{"a"} = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}))),
                         "}"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1083,7 +1042,6 @@ term allTests =
                           ", "
                           (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ TypeSubst{map{}}))),
                         "}"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1112,7 +1070,6 @@ term allTests =
                         Type{literal = LiteralType{`string`}}
                         "test"),
                 expected = λ_. "failure"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1151,7 +1108,6 @@ term allTests =
                                   `int32`}}}}}
                         "test"),
                 expected = λ_. "failure"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1179,7 +1135,6 @@ term allTests =
                             variable = Name{"a"}}}
                         "test"),
                 expected = λ_. "failure"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1211,7 +1166,6 @@ term allTests =
                           ", "
                           (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ TypeSubst{map{}}))),
                         "}"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1245,7 +1199,6 @@ term allTests =
                             (λp. strings.concat [Name/ (first p), ": ", `type` (second p)])
                             (maps.toList (TypeSubst/ TypeSubst{map{Name{"a"} = Type{variable = Name{"Foo"}}}}))),
                         "}"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1279,7 +1232,6 @@ term allTests =
                             (λp. strings.concat [Name/ (first p), ": ", `type` (second p)])
                             (maps.toList (TypeSubst/ TypeSubst{map{Name{"a"} = Type{variable = Name{"Foo"}}}}))),
                         "}"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1308,7 +1260,6 @@ term allTests =
                               `int32`}}}
                         "test"),
                 expected = λ_. "failure"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1337,7 +1288,6 @@ term allTests =
                         Type{variable = Name{"Foo"}}
                         "test"),
                 expected = λ_. "failure"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1373,7 +1323,6 @@ term allTests =
                           ", "
                           (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ TypeSubst{map{}}))),
                         "}"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1409,7 +1358,6 @@ term allTests =
                           ", "
                           (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ TypeSubst{map{}}))),
                         "}"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1435,12 +1383,10 @@ term allTests =
                         Type{variable = Name{"Bar"}}
                         "test"),
                 expected = λ_. "failure"}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "joinTypes",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1474,7 +1420,6 @@ term allTests =
                           ", "
                           (lists.map (λc. strings.concat ["(", `type` (TypeConstraint/left c), " ~ ", `type` (TypeConstraint/right c), ")"]) []),
                         "]"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1502,7 +1447,6 @@ term allTests =
                           ", "
                           (lists.map (λc. strings.concat ["(", `type` (TypeConstraint/left c), " ~ ", `type` (TypeConstraint/right c), ")"]) []),
                         "]"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1542,7 +1486,6 @@ term allTests =
                                 right = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                 comment = "join types; test"}]),
                         "]"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1593,7 +1536,6 @@ term allTests =
                                 right = Type{literal = LiteralType{`string`}},
                                 comment = "join types; test"}]),
                         "]"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1633,7 +1575,6 @@ term allTests =
                                 right = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                 comment = "join types; test"}]),
                         "]"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1684,7 +1625,6 @@ term allTests =
                                 right = Type{literal = LiteralType{`string`}},
                                 comment = "join types; test"}]),
                         "]"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1735,7 +1675,6 @@ term allTests =
                                 right = Type{literal = LiteralType{`string`}},
                                 comment = "join types; test"}]),
                         "]"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1786,7 +1725,6 @@ term allTests =
                                 right = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                 comment = "join types; test"}]),
                         "]"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1826,7 +1764,6 @@ term allTests =
                                 right = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
                                 comment = "join types; test"}]),
                         "]"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1854,7 +1791,6 @@ term allTests =
                           ", "
                           (lists.map (λc. strings.concat ["(", `type` (TypeConstraint/left c), " ~ ", `type` (TypeConstraint/right c), ")"]) []),
                         "]"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1879,7 +1815,6 @@ term allTests =
                         Type{literal = LiteralType{`string`}}
                         "test"),
                 expected = λ_. "failure"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1914,7 +1849,6 @@ term allTests =
                                   `int32`}}}}}
                         "test"),
                 expected = λ_. "failure"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1952,12 +1886,10 @@ term allTests =
                                 `string`}}}}
                         "test"),
                 expected = λ_. "failure"}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "unifyTerms",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1991,7 +1923,6 @@ term allTests =
                           ", "
                           (lists.map (λp. strings.concat [Name/ (first p), ": ", `term` (second p)]) (maps.toList (TermSubst/ TermSubst{map{}}))),
                         "}"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2019,7 +1950,6 @@ term allTests =
                           ", "
                           (lists.map (λp. strings.concat [Name/ (first p), ": ", `term` (second p)]) (maps.toList (TermSubst/ TermSubst{map{}}))),
                         "}"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2051,7 +1981,6 @@ term allTests =
                             (λp. strings.concat [Name/ (first p), ": ", `term` (second p)])
                             (maps.toList (TermSubst/ TermSubst{map{Name{"x"} = Term{literal = Literal{string = "a"}}}}))),
                         "}"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2083,7 +2012,6 @@ term allTests =
                             (λp. strings.concat [Name/ (first p), ": ", `term` (second p)])
                             (maps.toList (TermSubst/ TermSubst{map{Name{"x"} = Term{literal = Literal{string = "a"}}}}))),
                         "}"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2113,7 +2041,6 @@ term allTests =
                             (λp. strings.concat [Name/ (first p), ": ", `term` (second p)])
                             (maps.toList (TermSubst/ TermSubst{map{Name{"x"} = Term{variable = Name{"y"}}}}))),
                         "}"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2151,7 +2078,6 @@ term allTests =
                                   Name{"x"} = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
                                   Name{"y"} = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}}))),
                         "}"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2185,7 +2111,6 @@ term allTests =
                             (λp. strings.concat [Name/ (first p), ": ", `term` (second p)])
                             (maps.toList (TermSubst/ TermSubst{map{Name{"x"} = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}))),
                         "}"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2221,7 +2146,6 @@ term allTests =
                             (λp. strings.concat [Name/ (first p), ": ", `term` (second p)])
                             (maps.toList (TermSubst/ TermSubst{map{Name{"x"} = Term{literal = Literal{string = "Ford"}}}}))),
                         "}"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2257,7 +2181,6 @@ term allTests =
                             (λp. strings.concat [Name/ (first p), ": ", `term` (second p)])
                             (maps.toList (TermSubst/ TermSubst{map{Name{"x"} = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}))),
                         "}"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2291,7 +2214,6 @@ term allTests =
                             (λp. strings.concat [Name/ (first p), ": ", `term` (second p)])
                             (maps.toList (TermSubst/ TermSubst{map{Name{"x"} = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}))),
                         "}"]}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2317,7 +2239,6 @@ term allTests =
                               Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}})}
                         "test"),
                 expected = λ_. "failure"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2341,7 +2262,6 @@ term allTests =
                             string = "a"}}
                         "test"),
                 expected = λ_. "failure"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2363,7 +2283,6 @@ term allTests =
                         Term{variable = Name{"s"}}
                         "test"),
                 expected = λ_. "failure"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2386,7 +2305,6 @@ term allTests =
                           list = [Term{variable = Name{"x"}}]}
                         "test"),
                 expected = λ_. "failure"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2414,7 +2332,6 @@ term allTests =
                               int32 = 2:int32}}}
                         "test"),
                 expected = λ_. "failure"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2440,7 +2357,6 @@ term allTests =
                             Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]}
                         "test"),
                 expected = λ_. "failure"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2468,7 +2384,6 @@ term allTests =
                             fields = [Field{name = Name{"name"}, term = Term{literal = Literal{string = "a"}}}]}}
                         "test"),
                 expected = λ_. "failure"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2492,7 +2407,6 @@ term allTests =
                         Term{optional = none}
                         "test"),
                 expected = λ_. "failure"}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}

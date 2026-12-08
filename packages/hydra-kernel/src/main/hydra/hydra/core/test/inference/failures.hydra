@@ -15,7 +15,6 @@ import hydra.core.testing
 term allTests =
   TestGroup{
     name = "Expected failures",
-    description = none,
     subgroups = [
       undefinedVariableTests,
       unificationFailureTests,
@@ -35,11 +34,9 @@ term allTests =
 term undefinedVariableTests =
   TestGroup{
     name = "Undefined variable",
-    description = none,
     subgroups = [
       TestGroup{
         name = "Basic unbound variables",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -56,7 +53,6 @@ term undefinedVariableTests =
                         testGraph
                         Term{variable = Name{"x"}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -74,11 +70,9 @@ term undefinedVariableTests =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               variable = Name{"y"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -95,20 +89,14 @@ term undefinedVariableTests =
                         testGraph
                         Term{
                           let = Let{
-                            bindings = [
-                              Binding{
-                                name = Name{"x"},
-                                term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
-                                typeScheme = none}],
+                            bindings = [Binding{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}],
                             body = Term{
                               variable = Name{"y"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Unbound in let expressions",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -125,11 +113,10 @@ term undefinedVariableTests =
                         testGraph
                         Term{
                           let = Let{
-                            bindings = [Binding{name = Name{"x"}, term = Term{variable = Name{"y"}}, typeScheme = none}],
+                            bindings = [Binding{name = Name{"x"}, term = Term{variable = Name{"y"}}}],
                             body = Term{
                               variable = Name{"x"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -147,15 +134,11 @@ term undefinedVariableTests =
                         Term{
                           let = Let{
                             bindings = [
-                              Binding{name = Name{"x"}, term = Term{variable = Name{"y"}}, typeScheme = none},
-                              Binding{
-                                name = Name{"z"},
-                                term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
-                                typeScheme = none}],
+                              Binding{name = Name{"x"}, term = Term{variable = Name{"y"}}},
+                              Binding{name = Name{"z"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}],
                             body = Term{
                               variable = Name{"x"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -173,20 +156,15 @@ term undefinedVariableTests =
                         Term{
                           let = Let{
                             bindings = [
-                              Binding{
-                                name = Name{"x"},
-                                term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
-                                typeScheme = none},
-                              Binding{name = Name{"y"}, term = Term{variable = Name{"z"}}, typeScheme = none}],
+                              Binding{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}},
+                              Binding{name = Name{"y"}, term = Term{variable = Name{"z"}}}],
                             body = Term{
                               pair = (Term{variable = Name{"x"}}, Term{variable = Name{"y"}})}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Shadowing scope errors",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -204,14 +182,12 @@ term undefinedVariableTests =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               let = Let{
-                                bindings = [Binding{name = Name{"y"}, term = Term{variable = Name{"x"}}, typeScheme = none}],
+                                bindings = [Binding{name = Name{"y"}, term = Term{variable = Name{"x"}}}],
                                 body = Term{
                                   variable = Name{"z"}}}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -228,18 +204,13 @@ term undefinedVariableTests =
                         testGraph
                         Term{
                           let = Let{
-                            bindings = [
-                              Binding{
-                                name = Name{"x"},
-                                term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
-                                typeScheme = none}],
+                            bindings = [Binding{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}],
                             body = Term{
                               let = Let{
-                                bindings = [Binding{name = Name{"y"}, term = Term{variable = Name{"x"}}, typeScheme = none}],
+                                bindings = [Binding{name = Name{"y"}, term = Term{variable = Name{"x"}}}],
                                 body = Term{
                                   variable = Name{"z"}}}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -256,15 +227,10 @@ term undefinedVariableTests =
                         testGraph
                         Term{
                           let = Let{
-                            bindings = [
-                              Binding{
-                                name = Name{"x"},
-                                term = Term{lambda = Lambda{parameter = Name{"y"}, domain = none, body = Term{variable = Name{"z"}}}},
-                                typeScheme = none}],
+                            bindings = [Binding{name = Name{"x"}, term = Term{lambda = Lambda{parameter = Name{"y"}, body = Term{variable = Name{"z"}}}}}],
                             body = Term{
                               variable = Name{"x"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}
@@ -272,11 +238,9 @@ term undefinedVariableTests =
 term unificationFailureTests =
   TestGroup{
     name = "Unification failure",
-    description = none,
     subgroups = [
       TestGroup{
         name = "Basic type mismatches",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -305,7 +269,6 @@ term unificationFailureTests =
                               literal = Literal{
                                 string = "foo"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -323,7 +286,6 @@ term unificationFailureTests =
                         Term{
                           list = [Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}, Term{literal = Literal{string = "foo"}}]}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -343,7 +305,6 @@ term unificationFailureTests =
                             Term{list = [Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}]},
                             Term{literal = Literal{string = "foo"}}]}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -366,12 +327,10 @@ term unificationFailureTests =
                               literal = Literal{
                                 string = "bar"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Collection type mismatches",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -400,7 +359,6 @@ term unificationFailureTests =
                               literal = Literal{
                                 string = "not a list"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -420,7 +378,6 @@ term unificationFailureTests =
                             Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
                             Term{list = [Term{literal = Literal{string = "foo"}}]}]}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -446,7 +403,6 @@ term unificationFailureTests =
                                 integer = IntegerValue{
                                   int32 = 137:int32}}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -470,12 +426,10 @@ term unificationFailureTests =
                                 Term{list = [Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}]},
                                 Term{list = [Term{literal = Literal{string = "foo"}}]}]}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Conditional type mismatches",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -509,7 +463,6 @@ term unificationFailureTests =
                               literal = Literal{
                                 string = "foo"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -541,7 +494,6 @@ term unificationFailureTests =
                               literal = Literal{
                                 string = "foo"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -570,7 +522,6 @@ term unificationFailureTests =
                                 argument = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       variable = Name{"x"}}}}}},
                             argument = Term{
@@ -578,12 +529,10 @@ term unificationFailureTests =
                                 integer = IntegerValue{
                                   int32 = 42:int32}}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Polymorphic instantiation conflicts",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -600,11 +549,7 @@ term unificationFailureTests =
                         testGraph
                         Term{
                           let = Let{
-                            bindings = [
-                              Binding{
-                                name = Name{"f"},
-                                term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
-                                typeScheme = none}],
+                            bindings = [Binding{name = Name{"f"}, term = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{variable = Name{"x"}}}}}],
                             body = Term{
                               list = [
                                 Term{
@@ -616,7 +561,6 @@ term unificationFailureTests =
                                     function = Term{variable = Name{"f"}},
                                     argument = Term{literal = Literal{string = "foo"}}}}]}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -633,11 +577,7 @@ term unificationFailureTests =
                         testGraph
                         Term{
                           let = Let{
-                            bindings = [
-                              Binding{
-                                name = Name{"id"},
-                                term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
-                                typeScheme = none}],
+                            bindings = [Binding{name = Name{"id"}, term = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{variable = Name{"x"}}}}}],
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -654,7 +594,6 @@ term unificationFailureTests =
                                   literal = Literal{
                                     boolean = true}}}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -671,7 +610,7 @@ term unificationFailureTests =
                         testGraph
                         Term{
                           let = Let{
-                            bindings = [Binding{name = Name{"cons"}, term = Term{variable = Name{"hydra.core.lib.lists.cons"}}, typeScheme = none}],
+                            bindings = [Binding{name = Name{"cons"}, term = Term{variable = Name{"hydra.core.lib.lists.cons"}}}],
                             body = Term{
                               list = [
                                 Term{
@@ -683,7 +622,6 @@ term unificationFailureTests =
                                     function = Term{variable = Name{"cons"}},
                                     argument = Term{literal = Literal{string = "foo"}}}}]}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}
@@ -691,11 +629,9 @@ term unificationFailureTests =
 term invalidApplicationTests =
   TestGroup{
     name = "Invalid application",
-    description = none,
     subgroups = [
       TestGroup{
         name = "Non-function application",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -721,7 +657,6 @@ term invalidApplicationTests =
                                 integer = IntegerValue{
                                   int32 = 137:int32}}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -746,7 +681,6 @@ term invalidApplicationTests =
                                 integer = IntegerValue{
                                   int32 = 42:int32}}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -770,7 +704,6 @@ term invalidApplicationTests =
                               literal = Literal{
                                 boolean = false}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -796,12 +729,10 @@ term invalidApplicationTests =
                                 integer = IntegerValue{
                                   int32 = 42:int32}}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Collection application",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -824,7 +755,6 @@ term invalidApplicationTests =
                               literal = Literal{
                                 string = "bar"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -847,7 +777,6 @@ term invalidApplicationTests =
                               literal = Literal{
                                 boolean = true}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -871,7 +800,6 @@ term invalidApplicationTests =
                                 integer = IntegerValue{
                                   int32 = 42:int32}}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -899,12 +827,10 @@ term invalidApplicationTests =
                               literal = Literal{
                                 string = "index"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Primitive misapplication",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -927,7 +853,6 @@ term invalidApplicationTests =
                               literal = Literal{
                                 string = "foo"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -951,7 +876,6 @@ term invalidApplicationTests =
                                 integer = IntegerValue{
                                   int32 = 42:int32}}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -974,7 +898,6 @@ term invalidApplicationTests =
                               literal = Literal{
                                 string = "value"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -997,7 +920,6 @@ term invalidApplicationTests =
                               literal = Literal{
                                 boolean = true}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}
@@ -1005,11 +927,9 @@ term invalidApplicationTests =
 term selfApplicationTests =
   TestGroup{
     name = "Self-application",
-    description = none,
     subgroups = [
       TestGroup{
         name = "Direct self-application",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1027,7 +947,6 @@ term selfApplicationTests =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -1035,7 +954,6 @@ term selfApplicationTests =
                                 argument = Term{
                                   variable = Name{"x"}}}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1058,17 +976,14 @@ term selfApplicationTests =
                                 term = Term{
                                   application = Application{
                                     function = Term{variable = Name{"f"}},
-                                    argument = Term{variable = Name{"f"}}}},
-                                typeScheme = none}],
+                                    argument = Term{variable = Name{"f"}}}}}],
                             body = Term{
                               variable = Name{"f"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Indirect self-application",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1091,27 +1006,22 @@ term selfApplicationTests =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{variable = Name{"g"}},
-                                        argument = Term{variable = Name{"f"}}}}}},
-                                typeScheme = none},
+                                        argument = Term{variable = Name{"f"}}}}}}},
                               Binding{
                                 name = Name{"g"},
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"y"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{variable = Name{"y"}},
-                                        argument = Term{variable = Name{"y"}}}}}},
-                                typeScheme = none}],
+                                        argument = Term{variable = Name{"y"}}}}}}}],
                             body = Term{
                               variable = Name{"f"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1134,23 +1044,19 @@ term selfApplicationTests =
                                 term = Term{
                                   application = Application{
                                     function = Term{variable = Name{"b"}},
-                                    argument = Term{variable = Name{"a"}}}},
-                                typeScheme = none},
+                                    argument = Term{variable = Name{"a"}}}}},
                               Binding{
                                 name = Name{"b"},
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{variable = Name{"x"}},
-                                        argument = Term{variable = Name{"x"}}}}}},
-                                typeScheme = none}],
+                                        argument = Term{variable = Name{"x"}}}}}}}],
                             body = Term{
                               variable = Name{"a"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1173,12 +1079,10 @@ term selfApplicationTests =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"f"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{variable = Name{"f"}},
-                                        argument = Term{variable = Name{"cycle"}}}}}},
-                                typeScheme = none}],
+                                        argument = Term{variable = Name{"cycle"}}}}}}}],
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -1186,7 +1090,6 @@ term selfApplicationTests =
                                 argument = Term{
                                   variable = Name{"cycle"}}}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}
@@ -1194,11 +1097,9 @@ term selfApplicationTests =
 term arityMismatchTests =
   TestGroup{
     name = "Arity mismatch",
-    description = none,
     subgroups = [
       TestGroup{
         name = "Too many arguments",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1234,7 +1135,6 @@ term arityMismatchTests =
                                 integer = IntegerValue{
                                   int32 = 999:int32}}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1258,11 +1158,9 @@ term arityMismatchTests =
                                     function = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
-                                        domain = none,
                                         body = Term{
                                           lambda = Lambda{
                                             parameter = Name{"y"},
-                                            domain = none,
                                             body = Term{
                                               variable = Name{"x"}}}}}},
                                     argument = Term{
@@ -1276,7 +1174,6 @@ term arityMismatchTests =
                               literal = Literal{
                                 boolean = true}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1309,12 +1206,10 @@ term arityMismatchTests =
                               literal = Literal{
                                 string = "extra"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Wrong argument types with extra args",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1343,7 +1238,6 @@ term arityMismatchTests =
                               literal = Literal{
                                 string = "extra"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1372,7 +1266,6 @@ term arityMismatchTests =
                               literal = Literal{
                                 boolean = true}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1396,7 +1289,6 @@ term arityMismatchTests =
                                     function = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
-                                        domain = none,
                                         body = Term{
                                           literal = Literal{
                                             integer = IntegerValue{
@@ -1412,7 +1304,6 @@ term arityMismatchTests =
                               literal = Literal{
                                 boolean = true}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}
@@ -1420,11 +1311,9 @@ term arityMismatchTests =
 term recursiveTypeTests =
   TestGroup{
     name = "Recursive type construction",
-    description = none,
     subgroups = [
       TestGroup{
         name = "Direct recursive types",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1441,11 +1330,10 @@ term recursiveTypeTests =
                         testGraph
                         Term{
                           let = Let{
-                            bindings = [Binding{name = Name{"x"}, term = Term{list = [Term{variable = Name{"x"}}]}, typeScheme = none}],
+                            bindings = [Binding{name = Name{"x"}, term = Term{list = [Term{variable = Name{"x"}}]}}],
                             body = Term{
                               variable = Name{"x"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1466,12 +1354,10 @@ term recursiveTypeTests =
                               Binding{
                                 name = Name{"x"},
                                 term = Term{
-                                  pair = (Term{variable = Name{"x"}}, Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}})},
-                                typeScheme = none}],
+                                  pair = (Term{variable = Name{"x"}}, Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}})}}],
                             body = Term{
                               variable = Name{"x"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1488,20 +1374,14 @@ term recursiveTypeTests =
                         testGraph
                         Term{
                           let = Let{
-                            bindings = [
-                              Binding{
-                                name = Name{"x"},
-                                term = Term{pair = (Term{variable = Name{"x"}}, Term{variable = Name{"x"}})},
-                                typeScheme = none}],
+                            bindings = [Binding{name = Name{"x"}, term = Term{pair = (Term{variable = Name{"x"}}, Term{variable = Name{"x"}})}}],
                             body = Term{
                               variable = Name{"x"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Recursive function types",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1518,15 +1398,10 @@ term recursiveTypeTests =
                         testGraph
                         Term{
                           let = Let{
-                            bindings = [
-                              Binding{
-                                name = Name{"f"},
-                                term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"f"}}}},
-                                typeScheme = none}],
+                            bindings = [Binding{name = Name{"f"}, term = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{variable = Name{"f"}}}}}],
                             body = Term{
                               variable = Name{"f"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1549,22 +1424,18 @@ term recursiveTypeTests =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"y"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
                                               variable = Name{"f"}},
                                             argument = Term{
-                                              variable = Name{"f"}}}}}}}},
-                                typeScheme = none}],
+                                              variable = Name{"f"}}}}}}}}}],
                             body = Term{
                               variable = Name{"f"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1584,21 +1455,14 @@ term recursiveTypeTests =
                             bindings = [
                               Binding{
                                 name = Name{"f"},
-                                term = Term{
-                                  lambda = Lambda{
-                                    parameter = Name{"x"},
-                                    domain = none,
-                                    body = Term{list = [Term{variable = Name{"f"}}]}}},
-                                typeScheme = none}],
+                                term = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{list = [Term{variable = Name{"f"}}]}}}}],
                             body = Term{
                               variable = Name{"f"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Mutually recursive types",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1616,16 +1480,14 @@ term recursiveTypeTests =
                         Term{
                           let = Let{
                             bindings = [
-                              Binding{name = Name{"x"}, term = Term{list = [Term{variable = Name{"y"}}]}, typeScheme = none},
+                              Binding{name = Name{"x"}, term = Term{list = [Term{variable = Name{"y"}}]}},
                               Binding{
                                 name = Name{"y"},
                                 term = Term{
-                                  pair = (Term{variable = Name{"x"}}, Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}})},
-                                typeScheme = none}],
+                                  pair = (Term{variable = Name{"x"}}, Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}})}}],
                             body = Term{
                               variable = Name{"x"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1643,15 +1505,11 @@ term recursiveTypeTests =
                         Term{
                           let = Let{
                             bindings = [
-                              Binding{
-                                name = Name{"a"},
-                                term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"b"}}}},
-                                typeScheme = none},
-                              Binding{name = Name{"b"}, term = Term{variable = Name{"a"}}, typeScheme = none}],
+                              Binding{name = Name{"a"}, term = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{variable = Name{"b"}}}}},
+                              Binding{name = Name{"b"}, term = Term{variable = Name{"a"}}}],
                             body = Term{
                               variable = Name{"a"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1669,15 +1527,11 @@ term recursiveTypeTests =
                         Term{
                           let = Let{
                             bindings = [
-                              Binding{name = Name{"f"}, term = Term{list = [Term{variable = Name{"g"}}]}, typeScheme = none},
-                              Binding{
-                                name = Name{"g"},
-                                term = Term{pair = (Term{variable = Name{"f"}}, Term{variable = Name{"f"}})},
-                                typeScheme = none}],
+                              Binding{name = Name{"f"}, term = Term{list = [Term{variable = Name{"g"}}]}},
+                              Binding{name = Name{"g"}, term = Term{pair = (Term{variable = Name{"f"}}, Term{variable = Name{"f"}})}}],
                             body = Term{
                               variable = Name{"f"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}
@@ -1685,11 +1539,9 @@ term recursiveTypeTests =
 term occurCheckTests =
   TestGroup{
     name = "Occur check failures",
-    description = none,
     subgroups = [
       TestGroup{
         name = "Function occur checks",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1712,7 +1564,6 @@ term occurCheckTests =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"h"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -1721,17 +1572,14 @@ term occurCheckTests =
                                               variable = Name{"g"}},
                                             argument = Term{
                                               variable = Name{"g"}}}},
-                                        argument = Term{variable = Name{"h"}}}}}},
-                                typeScheme = none}],
+                                        argument = Term{variable = Name{"h"}}}}}}}],
                             body = Term{
                               variable = Name{"g"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Mutual occur checks",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1754,27 +1602,22 @@ term occurCheckTests =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{variable = Name{"g"}},
-                                        argument = Term{variable = Name{"f"}}}}}},
-                                typeScheme = none},
+                                        argument = Term{variable = Name{"f"}}}}}}},
                               Binding{
                                 name = Name{"g"},
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"y"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{variable = Name{"f"}},
-                                        argument = Term{variable = Name{"g"}}}}}},
-                                typeScheme = none}],
+                                        argument = Term{variable = Name{"g"}}}}}}}],
                             body = Term{
                               variable = Name{"f"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1797,7 +1640,6 @@ term occurCheckTests =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -1806,23 +1648,19 @@ term occurCheckTests =
                                               variable = Name{"b"}},
                                             argument = Term{
                                               variable = Name{"a"}}}},
-                                        argument = Term{variable = Name{"x"}}}}}},
-                                typeScheme = none},
+                                        argument = Term{variable = Name{"x"}}}}}}},
                               Binding{
                                 name = Name{"b"},
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"y"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{variable = Name{"a"}},
-                                        argument = Term{variable = Name{"b"}}}}}},
-                                typeScheme = none}],
+                                        argument = Term{variable = Name{"b"}}}}}}}],
                             body = Term{
                               variable = Name{"a"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1845,29 +1683,24 @@ term occurCheckTests =
                                 term = Term{
                                   application = Application{
                                     function = Term{variable = Name{"cycle2"}},
-                                    argument = Term{variable = Name{"cycle1"}}}},
-                                typeScheme = none},
+                                    argument = Term{variable = Name{"cycle1"}}}}},
                               Binding{
                                 name = Name{"cycle2"},
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
                                           variable = Name{"cycle1"}},
-                                        argument = Term{variable = Name{"x"}}}}}},
-                                typeScheme = none}],
+                                        argument = Term{variable = Name{"x"}}}}}}}],
                             body = Term{
                               variable = Name{"cycle1"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Complex occur checks",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1890,7 +1723,6 @@ term occurCheckTests =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -1899,12 +1731,10 @@ term occurCheckTests =
                                               variable = Name{"x"}},
                                             argument = Term{
                                               variable = Name{"x"}}}},
-                                        argument = Term{variable = Name{"omega"}}}}}},
-                                typeScheme = none}],
+                                        argument = Term{variable = Name{"omega"}}}}}}}],
                             body = Term{
                               variable = Name{"omega"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1927,11 +1757,9 @@ term occurCheckTests =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"y"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -1945,12 +1773,10 @@ term occurCheckTests =
                                                     argument = Term{
                                                       variable = Name{"loop"}}}}}},
                                             argument = Term{
-                                              variable = Name{"y"}}}}}}}},
-                                typeScheme = none}],
+                                              variable = Name{"y"}}}}}}}}}],
                             body = Term{
                               variable = Name{"loop"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}
@@ -1958,11 +1784,9 @@ term occurCheckTests =
 term typeConstructorMisuseTests =
   TestGroup{
     name = "Type constructor misuse",
-    description = none,
     subgroups = [
       TestGroup{
         name = "List constructor errors",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1990,7 +1814,6 @@ term typeConstructorMisuseTests =
                                 integer = IntegerValue{
                                   int32 = 137:int32}}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2014,7 +1837,6 @@ term typeConstructorMisuseTests =
                                 integer = IntegerValue{
                                   int32 = 42:int32}}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2037,7 +1859,6 @@ term typeConstructorMisuseTests =
                               literal = Literal{
                                 string = "not a list"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2061,12 +1882,10 @@ term typeConstructorMisuseTests =
                                 integer = IntegerValue{
                                   int32 = 42:int32}}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "String constructor errors",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -2088,7 +1907,6 @@ term typeConstructorMisuseTests =
                             argument = Term{
                               list = [Term{literal = Literal{string = "foo"}}]}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2112,7 +1930,6 @@ term typeConstructorMisuseTests =
                                 integer = IntegerValue{
                                   int32 = 42:int32}}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2135,7 +1952,6 @@ term typeConstructorMisuseTests =
                               literal = Literal{
                                 string = "not a list"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2159,12 +1975,10 @@ term typeConstructorMisuseTests =
                                 integer = IntegerValue{
                                   int32 = 42:int32}}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Math constructor errors",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -2192,7 +2006,6 @@ term typeConstructorMisuseTests =
                                 integer = IntegerValue{
                                   int32 = 137:int32}}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2221,7 +2034,6 @@ term typeConstructorMisuseTests =
                                 integer = IntegerValue{
                                   int32 = 42:int32}}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2250,7 +2062,6 @@ term typeConstructorMisuseTests =
                               literal = Literal{
                                 string = "not a number"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2278,7 +2089,6 @@ term typeConstructorMisuseTests =
                               literal = Literal{
                                 boolean = false}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}
@@ -2286,11 +2096,9 @@ term typeConstructorMisuseTests =
 term polymorphismViolationTests =
   TestGroup{
     name = "Polymorphism violations",
-    description = none,
     subgroups = [
       TestGroup{
         name = "Identity function violations",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -2307,11 +2115,7 @@ term polymorphismViolationTests =
                         testGraph
                         Term{
                           let = Let{
-                            bindings = [
-                              Binding{
-                                name = Name{"id"},
-                                term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
-                                typeScheme = none}],
+                            bindings = [Binding{name = Name{"id"}, term = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{variable = Name{"x"}}}}}],
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -2334,7 +2138,6 @@ term polymorphismViolationTests =
                                       literal = Literal{
                                         string = "foo"}}}}}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2351,11 +2154,7 @@ term polymorphismViolationTests =
                         testGraph
                         Term{
                           let = Let{
-                            bindings = [
-                              Binding{
-                                name = Name{"id"},
-                                term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
-                                typeScheme = none}],
+                            bindings = [Binding{name = Name{"id"}, term = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{variable = Name{"x"}}}}}],
                             body = Term{
                               list = [
                                 Term{
@@ -2367,7 +2166,6 @@ term polymorphismViolationTests =
                                     function = Term{variable = Name{"id"}},
                                     argument = Term{literal = Literal{string = "foo"}}}}]}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2384,11 +2182,7 @@ term polymorphismViolationTests =
                         testGraph
                         Term{
                           let = Let{
-                            bindings = [
-                              Binding{
-                                name = Name{"id"},
-                                term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
-                                typeScheme = none}],
+                            bindings = [Binding{name = Name{"id"}, term = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{variable = Name{"x"}}}}}],
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -2405,12 +2199,10 @@ term polymorphismViolationTests =
                                   literal = Literal{
                                     boolean = true}}}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Constrained polymorphism violations",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -2433,10 +2225,8 @@ term polymorphismViolationTests =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
-                                      list = [Term{variable = Name{"x"}}, Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}]}}},
-                                typeScheme = none}],
+                                      list = [Term{variable = Name{"x"}}, Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}]}}}}],
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -2445,7 +2235,6 @@ term polymorphismViolationTests =
                                   literal = Literal{
                                     string = "foo"}}}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2468,10 +2257,8 @@ term polymorphismViolationTests =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
-                                      pair = (Term{variable = Name{"x"}}, Term{literal = Literal{string = "constant"}})}}},
-                                typeScheme = none}],
+                                      pair = (Term{variable = Name{"x"}}, Term{literal = Literal{string = "constant"}})}}}}],
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -2502,7 +2289,6 @@ term polymorphismViolationTests =
                                           literal = Literal{
                                             string = "bad"}}}}}}}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2525,7 +2311,6 @@ term polymorphismViolationTests =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -2535,8 +2320,7 @@ term polymorphismViolationTests =
                                             argument = Term{
                                               variable = Name{"x"}}}},
                                         argument = Term{
-                                          list = [Term{literal = Literal{integer = IntegerValue{int32 = 0:int32}}}]}}}}},
-                                typeScheme = none}],
+                                          list = [Term{literal = Literal{integer = IntegerValue{int32 = 0:int32}}}]}}}}}}],
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -2545,12 +2329,10 @@ term polymorphismViolationTests =
                                   literal = Literal{
                                     string = "incompatible"}}}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Higher-order polymorphism violations",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -2568,7 +2350,6 @@ term polymorphismViolationTests =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"f"},
-                            domain = none,
                             body = Term{
                               pair = (
                                   Term{
@@ -2580,7 +2361,6 @@ term polymorphismViolationTests =
                                       function = Term{variable = Name{"f"}},
                                       argument = Term{literal = Literal{string = "foo"}}}})}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2598,7 +2378,6 @@ term polymorphismViolationTests =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"g"},
-                            domain = none,
                             body = Term{
                               list = [
                                 Term{
@@ -2610,7 +2389,6 @@ term polymorphismViolationTests =
                                     function = Term{variable = Name{"g"}},
                                     argument = Term{literal = Literal{string = "bad"}}}}]}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2628,7 +2406,6 @@ term polymorphismViolationTests =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"h"},
-                            domain = none,
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -2651,7 +2428,6 @@ term polymorphismViolationTests =
                                       literal = Literal{
                                         string = "error"}}}}}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}
@@ -2659,11 +2435,9 @@ term polymorphismViolationTests =
 term letBindingMismatchTests =
   TestGroup{
     name = "Let binding type mismatches",
-    description = none,
     subgroups = [
       TestGroup{
         name = "Application type mismatches",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -2681,21 +2455,16 @@ term letBindingMismatchTests =
                         Term{
                           let = Let{
                             bindings = [
-                              Binding{
-                                name = Name{"x"},
-                                term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
-                                typeScheme = none},
+                              Binding{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}},
                               Binding{
                                 name = Name{"y"},
                                 term = Term{
                                   application = Application{
                                     function = Term{variable = Name{"x"}},
-                                    argument = Term{literal = Literal{string = "foo"}}}},
-                                typeScheme = none}],
+                                    argument = Term{literal = Literal{string = "foo"}}}}}],
                             body = Term{
                               variable = Name{"y"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2715,12 +2484,7 @@ term letBindingMismatchTests =
                             bindings = [
                               Binding{
                                 name = Name{"f"},
-                                term = Term{
-                                  lambda = Lambda{
-                                    parameter = Name{"x"},
-                                    domain = none,
-                                    body = Term{literal = Literal{string = "result"}}}},
-                                typeScheme = none},
+                                term = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{literal = Literal{string = "result"}}}}},
                               Binding{
                                 name = Name{"g"},
                                 term = Term{
@@ -2733,12 +2497,10 @@ term letBindingMismatchTests =
                                           literal = Literal{
                                             integer = IntegerValue{
                                               int32 = 42:int32}}}}},
-                                    argument = Term{literal = Literal{string = "extra"}}}},
-                                typeScheme = none}],
+                                    argument = Term{literal = Literal{string = "extra"}}}}}],
                             body = Term{
                               variable = Name{"g"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2756,26 +2518,20 @@ term letBindingMismatchTests =
                         Term{
                           let = Let{
                             bindings = [
-                              Binding{
-                                name = Name{"num"},
-                                term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}},
-                                typeScheme = none},
+                              Binding{name = Name{"num"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}},
                               Binding{
                                 name = Name{"bad"},
                                 term = Term{
                                   application = Application{
                                     function = Term{variable = Name{"num"}},
-                                    argument = Term{variable = Name{"num"}}}},
-                                typeScheme = none}],
+                                    argument = Term{variable = Name{"num"}}}}}],
                             body = Term{
                               variable = Name{"bad"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Collection type mismatches",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -2793,10 +2549,7 @@ term letBindingMismatchTests =
                         Term{
                           let = Let{
                             bindings = [
-                              Binding{
-                                name = Name{"list1"},
-                                term = Term{list = [Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}]},
-                                typeScheme = none},
+                              Binding{name = Name{"list1"}, term = Term{list = [Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}]}},
                               Binding{
                                 name = Name{"list2"},
                                 term = Term{
@@ -2808,12 +2561,10 @@ term letBindingMismatchTests =
                                         argument = Term{
                                           literal = Literal{
                                             string = "foo"}}}},
-                                    argument = Term{variable = Name{"list1"}}}},
-                                typeScheme = none}],
+                                    argument = Term{variable = Name{"list1"}}}}}],
                             body = Term{
                               variable = Name{"list2"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2836,8 +2587,7 @@ term letBindingMismatchTests =
                                 term = Term{
                                   list = [
                                     Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
-                                    Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]},
-                                typeScheme = none},
+                                    Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}]}},
                               Binding{
                                 name = Name{"mixed"},
                                 term = Term{
@@ -2849,12 +2599,10 @@ term letBindingMismatchTests =
                                         argument = Term{
                                           literal = Literal{
                                             string = "bad"}}}},
-                                    argument = Term{variable = Name{"nums"}}}},
-                                typeScheme = none}],
+                                    argument = Term{variable = Name{"nums"}}}}}],
                             body = Term{
                               variable = Name{"mixed"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2875,12 +2623,10 @@ term letBindingMismatchTests =
                               Binding{
                                 name = Name{"pair1"},
                                 term = Term{
-                                  pair = (Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}, Term{literal = Literal{string = "foo"}})},
-                                typeScheme = none},
+                                  pair = (Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}, Term{literal = Literal{string = "foo"}})}},
                               Binding{
                                 name = Name{"pair2"},
-                                term = Term{pair = (Term{literal = Literal{string = "bar"}}, Term{variable = Name{"pair1"}})},
-                                typeScheme = none}],
+                                term = Term{pair = (Term{literal = Literal{string = "bar"}}, Term{variable = Name{"pair1"}})}}],
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -2898,12 +2644,10 @@ term letBindingMismatchTests =
                                     integer = IntegerValue{
                                       int32 = 1:int32}}}}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Function binding mismatches",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -2921,7 +2665,7 @@ term letBindingMismatchTests =
                         Term{
                           let = Let{
                             bindings = [
-                              Binding{name = Name{"add"}, term = Term{variable = Name{"hydra.core.lib.math.add"}}, typeScheme = none},
+                              Binding{name = Name{"add"}, term = Term{variable = Name{"hydra.core.lib.math.add"}}},
                               Binding{
                                 name = Name{"badCall"},
                                 term = Term{
@@ -2936,12 +2680,10 @@ term letBindingMismatchTests =
                                     argument = Term{
                                       literal = Literal{
                                         integer = IntegerValue{
-                                          int32 = 42:int32}}}}},
-                                typeScheme = none}],
+                                          int32 = 42:int32}}}}}}],
                             body = Term{
                               variable = Name{"badCall"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2964,13 +2706,10 @@ term letBindingMismatchTests =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"y"},
-                                        domain = none,
-                                        body = Term{variable = Name{"x"}}}}}},
-                                typeScheme = none},
+                                        body = Term{variable = Name{"x"}}}}}}},
                               Binding{
                                 name = Name{"g"},
                                 term = Term{
@@ -2979,8 +2718,7 @@ term letBindingMismatchTests =
                                     argument = Term{
                                       literal = Literal{
                                         integer = IntegerValue{
-                                          int32 = 42:int32}}}}},
-                                typeScheme = none},
+                                          int32 = 42:int32}}}}}},
                               Binding{
                                 name = Name{"bad"},
                                 term = Term{
@@ -2992,12 +2730,10 @@ term letBindingMismatchTests =
                                         argument = Term{
                                           literal = Literal{
                                             string = "foo"}}}},
-                                    argument = Term{literal = Literal{boolean = true}}}},
-                                typeScheme = none}],
+                                    argument = Term{literal = Literal{boolean = true}}}}}],
                             body = Term{
                               variable = Name{"bad"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}
@@ -3005,11 +2741,9 @@ term letBindingMismatchTests =
 term constraintSolverEdgeCaseTests =
   TestGroup{
     name = "Constraint solver edge cases",
-    description = none,
     subgroups = [
       TestGroup{
         name = "Complex constraint propagation",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -3032,15 +2766,12 @@ term constraintSolverEdgeCaseTests =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"f"},
-                                    domain = none,
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"g"},
-                                        domain = none,
                                         body = Term{
                                           lambda = Lambda{
                                             parameter = Name{"x"},
-                                            domain = none,
                                             body = Term{
                                               application = Application{
                                                 function = Term{
@@ -3062,8 +2793,7 @@ term constraintSolverEdgeCaseTests =
                                                         function = Term{
                                                           variable = Name{"f"}},
                                                         argument = Term{
-                                                          variable = Name{"x"}}}}}}}}}}}}}},
-                                typeScheme = none},
+                                                          variable = Name{"x"}}}}}}}}}}}}}}},
                               Binding{
                                 name = Name{"bad"},
                                 term = Term{
@@ -3075,7 +2805,6 @@ term constraintSolverEdgeCaseTests =
                                         argument = Term{
                                           lambda = Lambda{
                                             parameter = Name{"a"},
-                                            domain = none,
                                             body = Term{
                                               literal = Literal{
                                                 integer = IntegerValue{
@@ -3083,20 +2812,16 @@ term constraintSolverEdgeCaseTests =
                                     argument = Term{
                                       lambda = Lambda{
                                         parameter = Name{"b"},
-                                        domain = none,
                                         body = Term{
                                           literal = Literal{
-                                            string = "foo"}}}}}},
-                                typeScheme = none}],
+                                            string = "foo"}}}}}}}],
                             body = Term{
                               variable = Name{"bad"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Fixed point combinators",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -3119,12 +2844,10 @@ term constraintSolverEdgeCaseTests =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"f"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{variable = Name{"f"}},
-                                        argument = Term{variable = Name{"f"}}}}}},
-                                typeScheme = none},
+                                        argument = Term{variable = Name{"f"}}}}}}},
                               Binding{
                                 name = Name{"bad"},
                                 term = Term{
@@ -3133,18 +2856,15 @@ term constraintSolverEdgeCaseTests =
                                     argument = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
                                               variable = Name{"x"}},
                                             argument = Term{
-                                              variable = Name{"x"}}}}}}}},
-                                typeScheme = none}],
+                                              variable = Name{"x"}}}}}}}}}],
                             body = Term{
                               variable = Name{"bad"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3167,13 +2887,11 @@ term constraintSolverEdgeCaseTests =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"f"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
                                           lambda = Lambda{
                                             parameter = Name{"x"},
-                                            domain = none,
                                             body = Term{
                                               application = Application{
                                                 function = Term{
@@ -3187,7 +2905,6 @@ term constraintSolverEdgeCaseTests =
                                         argument = Term{
                                           lambda = Lambda{
                                             parameter = Name{"x"},
-                                            domain = none,
                                             body = Term{
                                               application = Application{
                                                 function = Term{
@@ -3197,8 +2914,7 @@ term constraintSolverEdgeCaseTests =
                                                     function = Term{
                                                       variable = Name{"x"}},
                                                     argument = Term{
-                                                      variable = Name{"x"}}}}}}}}}}}},
-                                typeScheme = none},
+                                                      variable = Name{"x"}}}}}}}}}}}}},
                               Binding{
                                 name = Name{"bad"},
                                 term = Term{
@@ -3207,22 +2923,18 @@ term constraintSolverEdgeCaseTests =
                                     argument = Term{
                                       lambda = Lambda{
                                         parameter = Name{"rec"},
-                                        domain = none,
                                         body = Term{
                                           lambda = Lambda{
                                             parameter = Name{"n"},
-                                            domain = none,
                                             body = Term{
                                               application = Application{
                                                 function = Term{
                                                   variable = Name{"rec"}},
                                                 argument = Term{
-                                                  variable = Name{"rec"}}}}}}}}}},
-                                typeScheme = none}],
+                                                  variable = Name{"rec"}}}}}}}}}}}],
                             body = Term{
                               variable = Name{"bad"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3245,28 +2957,23 @@ term constraintSolverEdgeCaseTests =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{variable = Name{"x"}},
-                                        argument = Term{variable = Name{"x"}}}}}},
-                                typeScheme = none},
+                                        argument = Term{variable = Name{"x"}}}}}}},
                               Binding{
                                 name = Name{"bad"},
                                 term = Term{
                                   application = Application{
                                     function = Term{variable = Name{"omega"}},
-                                    argument = Term{variable = Name{"omega"}}}},
-                                typeScheme = none}],
+                                    argument = Term{variable = Name{"omega"}}}}}],
                             body = Term{
                               variable = Name{"bad"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Constraint cycles",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -3289,7 +2996,6 @@ term constraintSolverEdgeCaseTests =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -3298,14 +3004,12 @@ term constraintSolverEdgeCaseTests =
                                               variable = Name{"b"}},
                                             argument = Term{
                                               variable = Name{"c"}}}},
-                                        argument = Term{variable = Name{"x"}}}}}},
-                                typeScheme = none},
+                                        argument = Term{variable = Name{"x"}}}}}}},
                               Binding{
                                 name = Name{"b"},
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"y"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -3314,14 +3018,12 @@ term constraintSolverEdgeCaseTests =
                                               variable = Name{"c"}},
                                             argument = Term{
                                               variable = Name{"a"}}}},
-                                        argument = Term{variable = Name{"y"}}}}}},
-                                typeScheme = none},
+                                        argument = Term{variable = Name{"y"}}}}}}},
                               Binding{
                                 name = Name{"c"},
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"z"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -3330,8 +3032,7 @@ term constraintSolverEdgeCaseTests =
                                               variable = Name{"a"}},
                                             argument = Term{
                                               variable = Name{"b"}}}},
-                                        argument = Term{variable = Name{"z"}}}}}},
-                                typeScheme = none}],
+                                        argument = Term{variable = Name{"z"}}}}}}}],
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -3341,7 +3042,6 @@ term constraintSolverEdgeCaseTests =
                                     integer = IntegerValue{
                                       int32 = 42:int32}}}}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3364,7 +3064,6 @@ term constraintSolverEdgeCaseTests =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"f"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -3373,8 +3072,7 @@ term constraintSolverEdgeCaseTests =
                                               variable = Name{"f"}},
                                             argument = Term{
                                               variable = Name{"circular"}}}},
-                                        argument = Term{variable = Name{"f"}}}}}},
-                                typeScheme = none}],
+                                        argument = Term{variable = Name{"f"}}}}}}}],
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -3382,7 +3080,6 @@ term constraintSolverEdgeCaseTests =
                                 argument = Term{
                                   variable = Name{"circular"}}}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}
@@ -3390,11 +3087,9 @@ term constraintSolverEdgeCaseTests =
 term primitiveTypeErrorTests =
   TestGroup{
     name = "Primitive function type errors",
-    description = none,
     subgroups = [
       TestGroup{
         name = "Logic primitive errors",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -3428,7 +3123,6 @@ term primitiveTypeErrorTests =
                               literal = Literal{
                                 boolean = false}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3462,7 +3156,6 @@ term primitiveTypeErrorTests =
                               literal = Literal{
                                 boolean = false}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3491,7 +3184,6 @@ term primitiveTypeErrorTests =
                               literal = Literal{
                                 boolean = true}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3519,12 +3211,10 @@ term primitiveTypeErrorTests =
                               literal = Literal{
                                 string = "not boolean"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Collection primitive errors",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -3553,7 +3243,6 @@ term primitiveTypeErrorTests =
                               literal = Literal{
                                 string = "not a map"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3581,7 +3270,6 @@ term primitiveTypeErrorTests =
                             argument = Term{
                               list = [Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}]}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3604,7 +3292,6 @@ term primitiveTypeErrorTests =
                               literal = Literal{
                                 string = "not a list"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3633,12 +3320,10 @@ term primitiveTypeErrorTests =
                               literal = Literal{
                                 string = "not optional"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Math primitive errors",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -3667,7 +3352,6 @@ term primitiveTypeErrorTests =
                                 integer = IntegerValue{
                                   int32 = 42:int32}}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3695,7 +3379,6 @@ term primitiveTypeErrorTests =
                               literal = Literal{
                                 boolean = false}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3723,7 +3406,6 @@ term primitiveTypeErrorTests =
                                 integer = IntegerValue{
                                   int32 = 2:int32}}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3752,12 +3434,10 @@ term primitiveTypeErrorTests =
                               literal = Literal{
                                 string = "not a number"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Constraint discharge coverage (#317/#648)",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -3787,7 +3467,6 @@ term primitiveTypeErrorTests =
                                 integer = IntegerValue{
                                   int32 = 3:int32}}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3820,12 +3499,10 @@ term primitiveTypeErrorTests =
                                     argument = Term{
                                       literal = Literal{
                                         integer = IntegerValue{
-                                          int32 = 3:int32}}}}},
-                                typeScheme = none}],
+                                          int32 = 3:int32}}}}}}],
                             body = Term{
                               variable = Name{"x"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3861,7 +3538,6 @@ term primitiveTypeErrorTests =
                                 integer = IntegerValue{
                                   int32 = 3:int32}}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3896,7 +3572,6 @@ term primitiveTypeErrorTests =
                             float = FloatType{
                               `float64`}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -3927,8 +3602,7 @@ term primitiveTypeErrorTests =
                                     argument = Term{
                                       literal = Literal{
                                         float = FloatValue{
-                                          float64 = 3.0:float64}}}}},
-                                typeScheme = none}],
+                                          float64 = 3.0:float64}}}}}}],
                             body = Term{
                               variable = Name{"x"}}}}),
                 expected = λ_. typeScheme
@@ -3939,7 +3613,6 @@ term primitiveTypeErrorTests =
                             float = FloatType{
                               `float64`}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}
@@ -3947,11 +3620,9 @@ term primitiveTypeErrorTests =
 term complexConstraintFailureTests =
   TestGroup{
     name = "Complex constraint failures",
-    description = none,
     subgroups = [
       TestGroup{
         name = "Multi-level constraint conflicts",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -3974,20 +3645,16 @@ term complexConstraintFailureTests =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"y"},
-                                        domain = none,
                                         body = Term{
-                                          pair = (Term{variable = Name{"x"}}, Term{variable = Name{"y"}})}}}}},
-                                typeScheme = none},
+                                          pair = (Term{variable = Name{"x"}}, Term{variable = Name{"y"}})}}}}}},
                               Binding{
                                 name = Name{"g"},
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"a"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -3996,8 +3663,7 @@ term complexConstraintFailureTests =
                                               variable = Name{"f"}},
                                             argument = Term{
                                               variable = Name{"a"}}}},
-                                        argument = Term{variable = Name{"a"}}}}}},
-                                typeScheme = none},
+                                        argument = Term{variable = Name{"a"}}}}}}},
                               Binding{
                                 name = Name{"h"},
                                 term = Term{
@@ -4006,9 +3672,7 @@ term complexConstraintFailureTests =
                                     argument = Term{
                                       lambda = Lambda{
                                         parameter = Name{"z"},
-                                        domain = none,
-                                        body = Term{variable = Name{"z"}}}}}},
-                                typeScheme = none}],
+                                        body = Term{variable = Name{"z"}}}}}}}],
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -4018,7 +3682,6 @@ term complexConstraintFailureTests =
                                     integer = IntegerValue{
                                       int32 = 42:int32}}}}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -4041,11 +3704,9 @@ term complexConstraintFailureTests =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"f"},
-                                    domain = none,
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -4055,8 +3716,7 @@ term complexConstraintFailureTests =
                                                 function = Term{
                                                   variable = Name{"f"}},
                                                 argument = Term{
-                                                  variable = Name{"x"}}}}}}}}}},
-                                typeScheme = none},
+                                                  variable = Name{"x"}}}}}}}}}}},
                               Binding{
                                 name = Name{"bad"},
                                 term = Term{
@@ -4065,14 +3725,11 @@ term complexConstraintFailureTests =
                                     argument = Term{
                                       lambda = Lambda{
                                         parameter = Name{"y"},
-                                        domain = none,
                                         body = Term{
-                                          pair = (Term{variable = Name{"y"}}, Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}})}}}}},
-                                typeScheme = none}],
+                                          pair = (Term{variable = Name{"y"}}, Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}})}}}}}}],
                             body = Term{
                               variable = Name{"bad"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -4095,15 +3752,12 @@ term complexConstraintFailureTests =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"f"},
-                                    domain = none,
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"g"},
-                                        domain = none,
                                         body = Term{
                                           lambda = Lambda{
                                             parameter = Name{"x"},
-                                            domain = none,
                                             body = Term{
                                               application = Application{
                                                 function = Term{
@@ -4121,14 +3775,12 @@ term complexConstraintFailureTests =
                                                             function = Term{
                                                               variable = Name{"g"}},
                                                             argument = Term{
-                                                              variable = Name{"x"}}}}}}}}}}}}}}}},
-                                typeScheme = none},
+                                                              variable = Name{"x"}}}}}}}}}}}}}}}}},
                               Binding{
                                 name = Name{"int_f"},
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"n"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -4140,21 +3792,18 @@ term complexConstraintFailureTests =
                                         argument = Term{
                                           literal = Literal{
                                             integer = IntegerValue{
-                                              int32 = 1:int32}}}}}}},
-                                typeScheme = none},
+                                              int32 = 1:int32}}}}}}}},
                               Binding{
                                 name = Name{"str_g"},
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"s"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
                                           variable = Name{"hydra.core.lib.strings.concat"}},
                                         argument = Term{
-                                          list = [Term{variable = Name{"s"}}, Term{literal = Literal{string = "!"}}]}}}}},
-                                typeScheme = none},
+                                          list = [Term{variable = Name{"s"}}, Term{literal = Literal{string = "!"}}]}}}}}},
                               Binding{
                                 name = Name{"bad"},
                                 term = Term{
@@ -4165,17 +3814,14 @@ term complexConstraintFailureTests =
                                           variable = Name{"nested"}},
                                         argument = Term{
                                           variable = Name{"int_f"}}}},
-                                    argument = Term{variable = Name{"str_g"}}}},
-                                typeScheme = none}],
+                                    argument = Term{variable = Name{"str_g"}}}}}],
                             body = Term{
                               variable = Name{"bad"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Function composition failures",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -4198,11 +3844,9 @@ term complexConstraintFailureTests =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"f"},
-                                    domain = none,
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -4216,14 +3860,12 @@ term complexConstraintFailureTests =
                                                     function = Term{
                                                       variable = Name{"f"}},
                                                     argument = Term{
-                                                      variable = Name{"x"}}}}}}}}}}}},
-                                typeScheme = none},
+                                                      variable = Name{"x"}}}}}}}}}}}}},
                               Binding{
                                 name = Name{"increment"},
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"n"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -4235,21 +3877,18 @@ term complexConstraintFailureTests =
                                         argument = Term{
                                           literal = Literal{
                                             integer = IntegerValue{
-                                              int32 = 1:int32}}}}}}},
-                                typeScheme = none},
+                                              int32 = 1:int32}}}}}}}},
                               Binding{
                                 name = Name{"stringify"},
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"s"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
                                           variable = Name{"hydra.core.lib.strings.concat"}},
                                         argument = Term{
-                                          list = [Term{variable = Name{"s"}}, Term{literal = Literal{string = "!"}}]}}}}},
-                                typeScheme = none},
+                                          list = [Term{variable = Name{"s"}}, Term{literal = Literal{string = "!"}}]}}}}}},
                               Binding{
                                 name = Name{"bad"},
                                 term = Term{
@@ -4260,12 +3899,10 @@ term complexConstraintFailureTests =
                                           variable = Name{"triple"}},
                                         argument = Term{
                                           variable = Name{"increment"}}}},
-                                    argument = Term{variable = Name{"stringify"}}}},
-                                typeScheme = none}],
+                                    argument = Term{variable = Name{"stringify"}}}}}],
                             body = Term{
                               variable = Name{"bad"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -4288,15 +3925,12 @@ term complexConstraintFailureTests =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"f"},
-                                    domain = none,
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"g"},
-                                        domain = none,
                                         body = Term{
                                           lambda = Lambda{
                                             parameter = Name{"x"},
-                                            domain = none,
                                             body = Term{
                                               application = Application{
                                                 function = Term{
@@ -4306,22 +3940,18 @@ term complexConstraintFailureTests =
                                                     function = Term{
                                                       variable = Name{"g"}},
                                                     argument = Term{
-                                                      variable = Name{"x"}}}}}}}}}}}},
-                                typeScheme = none},
+                                                      variable = Name{"x"}}}}}}}}}}}}},
                               Binding{
                                 name = Name{"reverse_compose"},
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"g"},
-                                    domain = none,
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"f"},
-                                        domain = none,
                                         body = Term{
                                           lambda = Lambda{
                                             parameter = Name{"x"},
-                                            domain = none,
                                             body = Term{
                                               application = Application{
                                                 function = Term{
@@ -4331,14 +3961,12 @@ term complexConstraintFailureTests =
                                                     function = Term{
                                                       variable = Name{"g"}},
                                                     argument = Term{
-                                                      variable = Name{"x"}}}}}}}}}}}},
-                                typeScheme = none},
+                                                      variable = Name{"x"}}}}}}}}}}}}},
                               Binding{
                                 name = Name{"increment"},
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"n"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -4350,8 +3978,7 @@ term complexConstraintFailureTests =
                                         argument = Term{
                                           literal = Literal{
                                             integer = IntegerValue{
-                                              int32 = 1:int32}}}}}}},
-                                typeScheme = none},
+                                              int32 = 1:int32}}}}}}}},
                               Binding{
                                 name = Name{"bad"},
                                 term = Term{
@@ -4366,12 +3993,10 @@ term complexConstraintFailureTests =
                                               variable = Name{"reverse_compose"}}}},
                                         argument = Term{
                                           variable = Name{"increment"}}}},
-                                    argument = Term{variable = Name{"hydra.core.lib.strings.length"}}}},
-                                typeScheme = none}],
+                                    argument = Term{variable = Name{"hydra.core.lib.strings.length"}}}}}],
                             body = Term{
                               variable = Name{"bad"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}

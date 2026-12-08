@@ -13,11 +13,9 @@ import hydra.core.testing
 term allTests =
   TestGroup{
     name = "hydra.core.lib.chars primitives",
-    description = none,
     subgroups = [
       TestGroup{
         name = "isAlpha",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -43,7 +41,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = true}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -69,7 +66,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = true}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -95,7 +91,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = false}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -121,7 +116,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = false}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -147,16 +141,13 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = false}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "isAlphaNum",
-        description = none,
         subgroups = [
           TestGroup{
             name = "classifiesAlphanumeric",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -182,7 +173,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.isAlphaNum.classifiesAlphanumeric"}]},
               TestCaseWithMetadata{
@@ -208,12 +198,10 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.isAlphaNum.classifiesAlphanumeric"}]}]},
           TestGroup{
             name = "classifiesNonAlphanumeric",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -239,7 +227,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.isAlphaNum.classifiesNonAlphanumeric"}]},
               TestCaseWithMetadata{
@@ -265,13 +252,11 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.isAlphaNum.classifiesNonAlphanumeric"}]}]}],
         cases = []},
       TestGroup{
         name = "isDigit",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -297,7 +282,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = true}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -323,7 +307,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = true}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -349,7 +332,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = true}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -375,7 +357,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = false}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -401,16 +382,13 @@ term allTests =
                       Term{
                         literal = Literal{
                           boolean = false}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "isLower",
-        description = none,
         subgroups = [
           TestGroup{
             name = "classifiesLowercase",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -436,12 +414,10 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.isLower.classifiesLowercase"}]}]},
           TestGroup{
             name = "classifiesNonLowercase",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -467,7 +443,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.isLower.classifiesNonLowercase"}]},
               TestCaseWithMetadata{
@@ -493,17 +468,14 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.isLower.classifiesNonLowercase"}]}]}],
         cases = []},
       TestGroup{
         name = "isSpace",
-        description = none,
         subgroups = [
           TestGroup{
             name = "classifiesWhitespace",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -529,7 +501,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.isSpace.classifiesWhitespace"}]},
               TestCaseWithMetadata{
@@ -555,7 +526,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.isSpace.classifiesWhitespace"}]},
               TestCaseWithMetadata{
@@ -581,12 +551,10 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.isSpace.classifiesWhitespace"}]}]},
           TestGroup{
             name = "classifiesNonWhitespace",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -612,17 +580,14 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.isSpace.classifiesNonWhitespace"}]}]}],
         cases = []},
       TestGroup{
         name = "isUpper",
-        description = none,
         subgroups = [
           TestGroup{
             name = "classifiesUppercase",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -648,12 +613,10 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = true}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.isUpper.classifiesUppercase"}]}]},
           TestGroup{
             name = "classifiesNonUppercase",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -679,7 +642,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.isUpper.classifiesNonUppercase"}]},
               TestCaseWithMetadata{
@@ -705,17 +667,14 @@ term allTests =
                           Term{
                             literal = Literal{
                               boolean = false}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.isUpper.classifiesNonUppercase"}]}]}],
         cases = []},
       TestGroup{
         name = "toLower",
-        description = none,
         subgroups = [
           TestGroup{
             name = "mapsToLowercaseOrUnchanged",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -742,7 +701,6 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = 97:int32}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.toLower.mapsToLowercaseOrUnchanged"}]},
               TestCaseWithMetadata{
@@ -769,7 +727,6 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = 97:int32}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.toLower.mapsToLowercaseOrUnchanged"}]},
               TestCaseWithMetadata{
@@ -796,12 +753,10 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = 53:int32}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.toLower.mapsToLowercaseOrUnchanged"}]}]},
           TestGroup{
             name = "usesSimpleNotFullMapping",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -828,17 +783,14 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = 105:int32}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.toLower.usesSimpleNotFullMapping"}]}]}],
         cases = []},
       TestGroup{
         name = "toUpper",
-        description = none,
         subgroups = [
           TestGroup{
             name = "mapsToUppercaseOrUnchanged",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -865,7 +817,6 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = 65:int32}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.toUpper.mapsToUppercaseOrUnchanged"}]},
               TestCaseWithMetadata{
@@ -892,7 +843,6 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = 65:int32}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.toUpper.mapsToUppercaseOrUnchanged"}]},
               TestCaseWithMetadata{
@@ -919,12 +869,10 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = 53:int32}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.toUpper.mapsToUppercaseOrUnchanged"}]}]},
           TestGroup{
             name = "usesSimpleNotFullMapping",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -951,7 +899,6 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = 223:int32}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.toUpper.usesSimpleNotFullMapping"}]},
               TestCaseWithMetadata{
@@ -978,7 +925,6 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = 329:int32}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.toUpper.usesSimpleNotFullMapping"}]},
               TestCaseWithMetadata{
@@ -1005,7 +951,6 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = 8072:int32}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.chars.toUpper.usesSimpleNotFullMapping"}]}]}],
         cases = []}],

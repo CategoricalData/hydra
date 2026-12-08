@@ -74,8 +74,7 @@ term removeTypeAnnotationsFromTerm = λ`term`.
       let rewritten := recurse `term` in
       let stripBinding := λb. Binding{
             name = Binding/name b,
-            term = Binding/term b,
-            typeScheme = none} in
+            term = Binding/term b} in
       case Term rewritten {
         let lt = Term{
           let = Let{
@@ -92,13 +91,11 @@ term removeTypesFromTerm = λ`term`.
       let rewritten := recurse `term` in
       let stripBinding := λb. Binding{
             name = Binding/name b,
-            term = Binding/term b,
-            typeScheme = none} in
+            term = Binding/term b} in
       case Term rewritten {
         lambda l = Term{
           lambda = Lambda{
             parameter = Lambda/parameter l,
-            domain = none,
             body = Lambda/body l}},
         let lt = Term{
           let = Let{

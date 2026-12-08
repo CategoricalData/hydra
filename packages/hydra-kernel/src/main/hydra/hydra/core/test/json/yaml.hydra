@@ -13,11 +13,9 @@ import hydra.core.testing
 term allTests =
   TestGroup{
     name = "JSON<->YAML bridge",
-    description = none,
     subgroups = [
       TestGroup{
         name = "decimal round-trip",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -30,7 +28,6 @@ term allTests =
                       (yamlToJson
                         (jsonToYaml Value{number = 0})),
                 expected = λ_. printJson Value{number = 0}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -43,7 +40,6 @@ term allTests =
                       (yamlToJson
                         (jsonToYaml Value{number = 42})),
                 expected = λ_. printJson Value{number = 42}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -56,7 +52,6 @@ term allTests =
                       (yamlToJson
                         (jsonToYaml Value{number = -17})),
                 expected = λ_. printJson Value{number = -17}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -69,7 +64,6 @@ term allTests =
                       (yamlToJson
                         (jsonToYaml Value{number = 3.14})),
                 expected = λ_. printJson Value{number = 3.14}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -82,7 +76,6 @@ term allTests =
                       (yamlToJson
                         (jsonToYaml Value{number = -2.5})),
                 expected = λ_. printJson Value{number = -2.5}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -95,7 +88,6 @@ term allTests =
                       (yamlToJson
                         (jsonToYaml Value{number = 1.0e-20})),
                 expected = λ_. printJson Value{number = 1.0e-20}}},
-            description = none,
             tags = [Tag{"scaleDistinct"}],
             provisions = []},
           TestCaseWithMetadata{
@@ -112,7 +104,6 @@ term allTests =
                 expected = λ_. printJson
                       Value{
                         number = 100000000000000000000}}},
-            description = none,
             tags = [Tag{"scaleDistinct"}],
             provisions = []},
           TestCaseWithMetadata{
@@ -124,7 +115,6 @@ term allTests =
                       (λback. printJson back)
                       (yamlToJson (jsonToYaml Value{null})),
                 expected = λ_. printJson Value{null}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -137,7 +127,6 @@ term allTests =
                       (yamlToJson
                         (jsonToYaml Value{boolean = true})),
                 expected = λ_. printJson Value{boolean = true}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -150,7 +139,6 @@ term allTests =
                       (yamlToJson
                         (jsonToYaml Value{boolean = false})),
                 expected = λ_. printJson Value{boolean = false}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -163,7 +151,6 @@ term allTests =
                       (yamlToJson
                         (jsonToYaml Value{string = "hello"})),
                 expected = λ_. printJson Value{string = "hello"}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -180,7 +167,6 @@ term allTests =
                 expected = λ_. printJson
                       Value{
                         array = [Value{number = 1}, Value{number = 1.0e-20}, Value{string = "note"}]}}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}

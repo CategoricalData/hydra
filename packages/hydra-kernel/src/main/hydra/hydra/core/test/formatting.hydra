@@ -9,18 +9,12 @@ import hydra.core.testing
 import hydra.core.util
 
 ## Test cases for hydra.core.formatting
-term allTests =
-  TestGroup{
-    name = "formatting",
-    description = none,
-    subgroups = [caseConversionTests, nameToUpperDashedTests],
-    cases = []}
+term allTests = TestGroup{name = "formatting", subgroups = [caseConversionTests, nameToUpperDashedTests], cases = []}
 
 ## Test cases for case conversion
 term caseConversionTests =
   TestGroup{
     name = "case conversion",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -32,7 +26,6 @@ term caseConversionTests =
                   CaseConvention{upperSnake}
                   "a_hello_world_42_a42_42a_b",
             expected = λ_. "A_HELLO_WORLD_42_A42_42A_B"}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -44,7 +37,6 @@ term caseConversionTests =
                   CaseConvention{camel}
                   "a_hello_world_42_a42_42a_b",
             expected = λ_. "aHelloWorld42A4242aB"}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -56,7 +48,6 @@ term caseConversionTests =
                   CaseConvention{pascal}
                   "a_hello_world_42_a42_42a_b",
             expected = λ_. "AHelloWorld42A4242aB"}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -68,7 +59,6 @@ term caseConversionTests =
                   CaseConvention{lowerSnake}
                   "a_hello_world_42_a42_42a_b",
             expected = λ_. "a_hello_world_42_a42_42a_b"}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -80,7 +70,6 @@ term caseConversionTests =
                   CaseConvention{upperDashed}
                   "a_hello_world_42_a42_42a_b",
             expected = λ_. "A-HELLO-WORLD-42-A42-42A-B"}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -92,7 +81,6 @@ term caseConversionTests =
                   CaseConvention{lowerSnake}
                   "A_HELLO_WORLD_42_A42_42A_B",
             expected = λ_. "a_hello_world_42_a42_42a_b"}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -104,7 +92,6 @@ term caseConversionTests =
                   CaseConvention{camel}
                   "A_HELLO_WORLD_42_A42_42A_B",
             expected = λ_. "aHelloWorld42A4242aB"}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -116,7 +103,6 @@ term caseConversionTests =
                   CaseConvention{pascal}
                   "A_HELLO_WORLD_42_A42_42A_B",
             expected = λ_. "AHelloWorld42A4242aB"}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -128,7 +114,6 @@ term caseConversionTests =
                   CaseConvention{upperSnake}
                   "A_HELLO_WORLD_42_A42_42A_B",
             expected = λ_. "A_HELLO_WORLD_42_A42_42A_B"}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -140,7 +125,6 @@ term caseConversionTests =
                   CaseConvention{upperDashed}
                   "A_HELLO_WORLD_42_A42_42A_B",
             expected = λ_. "A-HELLO-WORLD-42-A42-42A-B"}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -152,7 +136,6 @@ term caseConversionTests =
                   CaseConvention{lowerSnake}
                   "aHelloWorld42A4242aB",
             expected = λ_. "a_hello_world42_a4242a_b"}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -164,7 +147,6 @@ term caseConversionTests =
                   CaseConvention{upperSnake}
                   "aHelloWorld42A4242aB",
             expected = λ_. "A_HELLO_WORLD42_A4242A_B"}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -176,7 +158,6 @@ term caseConversionTests =
                   CaseConvention{pascal}
                   "aHelloWorld42A4242aB",
             expected = λ_. "AHelloWorld42A4242aB"}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -188,7 +169,6 @@ term caseConversionTests =
                   CaseConvention{camel}
                   "aHelloWorld42A4242aB",
             expected = λ_. "aHelloWorld42A4242aB"}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -200,7 +180,6 @@ term caseConversionTests =
                   CaseConvention{upperDashed}
                   "aHelloWorld42A4242aB",
             expected = λ_. "A-HELLO-WORLD42-A4242A-B"}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -212,7 +191,6 @@ term caseConversionTests =
                   CaseConvention{lowerSnake}
                   "AHelloWorld42A4242aB",
             expected = λ_. "a_hello_world42_a4242a_b"}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -224,7 +202,6 @@ term caseConversionTests =
                   CaseConvention{upperSnake}
                   "AHelloWorld42A4242aB",
             expected = λ_. "A_HELLO_WORLD42_A4242A_B"}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -236,7 +213,6 @@ term caseConversionTests =
                   CaseConvention{camel}
                   "AHelloWorld42A4242aB",
             expected = λ_. "aHelloWorld42A4242aB"}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -248,7 +224,6 @@ term caseConversionTests =
                   CaseConvention{pascal}
                   "AHelloWorld42A4242aB",
             expected = λ_. "AHelloWorld42A4242aB"}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -260,7 +235,6 @@ term caseConversionTests =
                   CaseConvention{upperDashed}
                   "AHelloWorld42A4242aB",
             expected = λ_. "A-HELLO-WORLD42-A4242A-B"}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -272,7 +246,6 @@ term caseConversionTests =
                   CaseConvention{lowerSnake}
                   "A-HELLO-WORLD-42-A42-42A-B",
             expected = λ_. "a_hello_world_42_a42_42a_b"}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -284,7 +257,6 @@ term caseConversionTests =
                   CaseConvention{upperSnake}
                   "A-HELLO-WORLD-42-A42-42A-B",
             expected = λ_. "A_HELLO_WORLD_42_A42_42A_B"}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -296,7 +268,6 @@ term caseConversionTests =
                   CaseConvention{camel}
                   "A-HELLO-WORLD-42-A42-42A-B",
             expected = λ_. "aHelloWorld42A4242aB"}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -308,7 +279,6 @@ term caseConversionTests =
                   CaseConvention{pascal}
                   "A-HELLO-WORLD-42-A42-42A-B",
             expected = λ_. "AHelloWorld42A4242aB"}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -320,7 +290,6 @@ term caseConversionTests =
                   CaseConvention{upperDashed}
                   "A-HELLO-WORLD-42-A42-42A-B",
             expected = λ_. "A-HELLO-WORLD-42-A42-42A-B"}},
-        description = none,
         tags = [],
         provisions = []}]}
 
@@ -328,7 +297,6 @@ term caseConversionTests =
 term nameToUpperDashedTests =
   TestGroup{
     name = "name to upper-dashed",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -338,7 +306,6 @@ term nameToUpperDashedTests =
             actual = λ_. nameToUpperDashed
                   Name{"hydra.core.lib.lists.concat.emptyLists"},
             expected = λ_. "HYDRA-CORE-LIB-LISTS-CONCAT-EMPTY-LISTS"}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -348,7 +315,6 @@ term nameToUpperDashedTests =
             actual = λ_. nameToUpperDashed
                   Name{"hydra.core.model.Name"},
             expected = λ_. "HYDRA-CORE-MODEL-NAME"}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -357,6 +323,5 @@ term nameToUpperDashedTests =
           universal = UniversalTestCase{
             actual = λ_. nameToUpperDashed Name{"singlePart"},
             expected = λ_. "SINGLE-PART"}},
-        description = none,
         tags = [],
         provisions = []}]}

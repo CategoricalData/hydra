@@ -15,11 +15,9 @@ import hydra.core.variables
 term allTests =
   TestGroup{
     name = "differentiation",
-    description = none,
     subgroups = [
       TestGroup{
         name = "basic rules",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -35,7 +33,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = 1.0:float64}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -51,7 +48,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = 0.0:float64}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -70,7 +66,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = 0.0:float64}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -89,7 +84,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = 0.0:float64}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -101,19 +95,16 @@ term allTests =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               variable = Name{"x"}}}}),
                 expected = λ_. `term`
                       Term{
                         lambda = Lambda{
                           parameter = Name{"x"},
-                          domain = none,
                           body = Term{
                             literal = Literal{
                               float = FloatValue{
                                 float64 = 1.0:float64}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -125,7 +116,6 @@ term allTests =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               literal = Literal{
                                 float = FloatValue{
@@ -134,12 +124,10 @@ term allTests =
                       Term{
                         lambda = Lambda{
                           parameter = Name{"x"},
-                          domain = none,
                           body = Term{
                             literal = Literal{
                               float = FloatValue{
                                 float64 = 0.0:float64}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -152,19 +140,16 @@ term allTests =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"y"},
-                            domain = none,
                             body = Term{
                               variable = Name{"x"}}}}),
                 expected = λ_. `term`
                       Term{
                         lambda = Lambda{
                           parameter = Name{"y"},
-                          domain = none,
                           body = Term{
                             literal = Literal{
                               float = FloatValue{
                                 float64 = 1.0:float64}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -177,24 +162,20 @@ term allTests =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               variable = Name{"x"}}}}),
                 expected = λ_. `term`
                       Term{
                         lambda = Lambda{
                           parameter = Name{"x"},
-                          domain = none,
                           body = Term{
                             literal = Literal{
                               float = FloatValue{
                                 float64 = 0.0:float64}}}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "unary primitives",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -227,7 +208,6 @@ term allTests =
                             literal = Literal{
                               float = FloatValue{
                                 float64 = 1.0:float64}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -260,7 +240,6 @@ term allTests =
                             literal = Literal{
                               float = FloatValue{
                                 float64 = 1.0:float64}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -293,12 +272,10 @@ term allTests =
                             literal = Literal{
                               float = FloatValue{
                                 float64 = 0.0:float64}}}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "binary primitives",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -333,7 +310,6 @@ term allTests =
                             literal = Literal{
                               float = FloatValue{
                                 float64 = 1.0:float64}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -384,7 +360,6 @@ term allTests =
                                 literal = Literal{
                                   float = FloatValue{
                                     float64 = 1.0:float64}}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -421,12 +396,10 @@ term allTests =
                             literal = Literal{
                               float = FloatValue{
                                 float64 = 0.0:float64}}}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "chain rule",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -474,7 +447,6 @@ term allTests =
                                       function = Term{
                                         lambda = Lambda{
                                           parameter = Name{"_x"},
-                                          domain = none,
                                           body = Term{
                                             application = Application{
                                               function = Term{
@@ -491,12 +463,10 @@ term allTests =
                                 literal = Literal{
                                   float = FloatValue{
                                     float64 = 1.0:float64}}}}}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "structural",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -513,7 +483,6 @@ term allTests =
                         list = [
                           Term{literal = Literal{float = FloatValue{float64 = 1.0:float64}}},
                           Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}}]}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -530,7 +499,6 @@ term allTests =
                         pair = (
                             Term{literal = Literal{float = FloatValue{float64 = 1.0:float64}}},
                             Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}})}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -544,12 +512,10 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = 0.0:float64}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "evaluate derivatives",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -588,7 +554,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = 1.0:float64}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -629,7 +594,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = 0.0:float64}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -676,7 +640,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = 2.0:float64}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -723,7 +686,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = 6.0:float64}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -770,7 +732,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = 10.0:float64}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -819,7 +780,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = 1.0:float64}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -862,7 +822,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = 1.0:float64}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -905,7 +864,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = 6.12323399574e-17:float64}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -948,7 +906,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = -0.841470984808:float64}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -991,7 +948,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = -1.22464679915e-16:float64}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1034,7 +990,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = 1.0:float64}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1077,7 +1032,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = 2.71828182846:float64}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1120,7 +1074,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = 1.0:float64}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1163,7 +1116,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = 0.367879441171:float64}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1206,7 +1158,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = 0.25:float64}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1255,7 +1206,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = 12.0:float64}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1302,7 +1252,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = -0.30635890919:float64}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1349,7 +1298,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = -0.721606149063:float64}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1396,7 +1344,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = 1.0:float64}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1447,12 +1394,10 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = -3.14159265359:float64}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "gradient check",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1499,7 +1444,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = 4.0:float64}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1542,7 +1486,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = 0.5403:float64}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1585,7 +1528,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = 1.6487:float64}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1634,7 +1576,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = 6.75:float64}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1677,7 +1618,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = 0.5:float64}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1720,7 +1660,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = -0.84147:float64}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1767,7 +1706,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = -0.72161:float64}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1818,12 +1756,10 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = 7.7004e-2:float64}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "gradient",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1881,7 +1817,6 @@ term allTests =
                                     literal = Literal{
                                       float = FloatValue{
                                         float64 = 1.0:float64}}}}}}]}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1971,7 +1906,6 @@ term allTests =
                                         literal = Literal{
                                           float = FloatValue{
                                             float64 = 0.0:float64}}}}}}}}]}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1990,7 +1924,6 @@ term allTests =
                           fields = [
                             Field{name = Name{"x"}, term = Term{literal = Literal{float = FloatValue{float64 = 1.0:float64}}}},
                             Field{name = Name{"y"}, term = Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}}}]}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2012,7 +1945,6 @@ term allTests =
                           fields = [
                             Field{name = Name{"x"}, term = Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}}},
                             Field{name = Name{"y"}, term = Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}}}]}}}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}

@@ -15,11 +15,9 @@ import hydra.core.testing
 term allTests =
   TestGroup{
     name = "hydra.core.lib.optionals primitives",
-    description = none,
     subgroups = [
       TestGroup{
         name = "appliesFunctionWhenBothGiven",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -32,7 +30,6 @@ term allTests =
                         (given 5:int32)),
                 expected = λ_. (λmx. `optional` (λn. printInt32 n) mx)
                       (given 8:int32)}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.optionals.apply.appliesFunctionWhenBothGiven"}]},
           TestCaseWithMetadata{
@@ -43,7 +40,6 @@ term allTests =
                       (optionals.apply none (given 5:int32)),
                 expected = λ_. (λmx. `optional` (λn. printInt32 n) mx)
                       none}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.optionals.apply.appliesFunctionWhenBothGiven"}]},
           TestCaseWithMetadata{
@@ -56,12 +52,10 @@ term allTests =
                         none),
                 expected = λ_. (λmx. `optional` (λn. printInt32 n) mx)
                       none}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.optionals.apply.appliesFunctionWhenBothGiven"}]}]},
       TestGroup{
         name = "chainsOnGivenPropagatesNone",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -74,7 +68,6 @@ term allTests =
                         (λx. given (mul x 2:int32))),
                 expected = λ_. (λmx. `optional` (λn. printInt32 n) mx)
                       (given 10:int32)}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.optionals.bind.chainsOnGivenPropagatesNone"}]},
           TestCaseWithMetadata{
@@ -87,12 +80,10 @@ term allTests =
                         (λx. given (mul x 2:int32))),
                 expected = λ_. (λmx. `optional` (λn. printInt32 n) mx)
                       none}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.optionals.bind.chainsOnGivenPropagatesNone"}]}]},
       TestGroup{
         name = "kleisliComposesShortCircuitingOnNone",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -112,7 +103,6 @@ term allTests =
                         5:int32),
                 expected = λ_. (λmx. `optional` (λn. printInt32 n) mx)
                       (given 12:int32)}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.optionals.compose.kleisliComposesShortCircuitingOnNone"}]},
           TestCaseWithMetadata{
@@ -132,7 +122,6 @@ term allTests =
                         10:int32),
                 expected = λ_. (λmx. `optional` (λn. printInt32 n) mx)
                       none}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.optionals.compose.kleisliComposesShortCircuitingOnNone"}]},
           TestCaseWithMetadata{
@@ -152,12 +141,10 @@ term allTests =
                         3:int32),
                 expected = λ_. (λmx. `optional` (λn. printInt32 n) mx)
                       none}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.optionals.compose.kleisliComposesShortCircuitingOnNone"}]}]},
       TestGroup{
         name = "wrapsValueAsPresent",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -168,7 +155,6 @@ term allTests =
                       (optionals.given 42:int32),
                 expected = λ_. (λmx. `optional` (λn. printInt32 n) mx)
                       (given 42:int32)}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.optionals.given.wrapsValueAsPresent"}]},
           TestCaseWithMetadata{
@@ -179,12 +165,10 @@ term allTests =
                       (optionals.given "hello"),
                 expected = λ_. (λmx. `optional` (λs. printString s) mx)
                       (given "hello")}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.optionals.given.wrapsValueAsPresent"}]}]},
       TestGroup{
         name = "keepsPresentValuesPreservingOrder",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -196,7 +180,6 @@ term allTests =
                         [given 1:int32, none, given 3:int32]),
                 expected = λ_. (λxs. `list` (λn. printInt32 n) xs)
                       [1:int32, 3:int32]}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.optionals.givens.keepsPresentValuesPreservingOrder"}]},
           TestCaseWithMetadata{
@@ -207,7 +190,6 @@ term allTests =
                       (optionals.givens [given 5:int32]),
                 expected = λ_. (λxs. `list` (λn. printInt32 n) xs)
                       [5:int32]}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.optionals.givens.keepsPresentValuesPreservingOrder"}]},
           TestCaseWithMetadata{
@@ -218,7 +200,6 @@ term allTests =
                       (optionals.givens [none, none]),
                 expected = λ_. (λxs. `list` (λn. printInt32 n) xs)
                       []}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.optionals.givens.keepsPresentValuesPreservingOrder"}]},
           TestCaseWithMetadata{
@@ -229,12 +210,10 @@ term allTests =
                       (optionals.givens []),
                 expected = λ_. (λxs. `list` (λn. printInt32 n) xs)
                       []}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.optionals.givens.keepsPresentValuesPreservingOrder"}]}]},
       TestGroup{
         name = "testsPresentVariant",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -244,7 +223,6 @@ term allTests =
                 actual = λ_. (λb. printBoolean b)
                       (optionals.isGiven (given 42:int32)),
                 expected = λ_. (λb. printBoolean b) true}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.optionals.isGiven.testsPresentVariant"}]},
           TestCaseWithMetadata{
@@ -254,12 +232,10 @@ term allTests =
                 actual = λ_. (λb. printBoolean b)
                       (optionals.isGiven none),
                 expected = λ_. (λb. printBoolean b) false}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.optionals.isGiven.testsPresentVariant"}]}]},
       TestGroup{
         name = "testsAbsentVariant",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -269,7 +245,6 @@ term allTests =
                 actual = λ_. (λb. printBoolean b)
                       (optionals.isNone (given 42:int32)),
                 expected = λ_. (λb. printBoolean b) false}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.optionals.isNone.testsAbsentVariant"}]},
           TestCaseWithMetadata{
@@ -279,12 +254,10 @@ term allTests =
                 actual = λ_. (λb. printBoolean b)
                       (optionals.isNone none),
                 expected = λ_. (λb. printBoolean b) true}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.optionals.isNone.testsAbsentVariant"}]}]},
       TestGroup{
         name = "mapsGivenLeavesNoneUnchanged",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -297,7 +270,6 @@ term allTests =
                         (given 5:int32)),
                 expected = λ_. (λmx. `optional` (λn. printInt32 n) mx)
                       (given 10:int32)}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.optionals.map.mapsGivenLeavesNoneUnchanged"}]},
           TestCaseWithMetadata{
@@ -308,12 +280,10 @@ term allTests =
                       (optionals.map (λx. mul x 2:int32) none),
                 expected = λ_. (λmx. `optional` (λn. printInt32 n) mx)
                       none}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.optionals.map.mapsGivenLeavesNoneUnchanged"}]}]},
       TestGroup{
         name = "filtersAndTransformsKeepingGiven",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -329,7 +299,6 @@ term allTests =
                         [1:int32, 2:int32, 3:int32, 4:int32, 5:int32]),
                 expected = λ_. (λxs. `list` (λn. printInt32 n) xs)
                       [6:int32, 8:int32, 10:int32]}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.optionals.mapOptional.filtersAndTransformsKeepingGiven"}]},
           TestCaseWithMetadata{
@@ -345,7 +314,6 @@ term allTests =
                         [1:int32, 2:int32]),
                 expected = λ_. (λxs. `list` (λn. printInt32 n) xs)
                       []}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.optionals.mapOptional.filtersAndTransformsKeepingGiven"}]},
           TestCaseWithMetadata{
@@ -361,12 +329,10 @@ term allTests =
                         []),
                 expected = λ_. (λxs. `list` (λn. printInt32 n) xs)
                       []}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.optionals.mapOptional.filtersAndTransformsKeepingGiven"}]}]},
       TestGroup{
         name = "eliminatesByVariant",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -379,7 +345,6 @@ term allTests =
                         0:int32
                         (λx. mul x 2:int32)),
                 expected = λ_. (λn. printInt32 n) 10:int32}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.optionals.match.eliminatesByVariant"}]},
           TestCaseWithMetadata{
@@ -392,12 +357,10 @@ term allTests =
                         99:int32
                         (λx. mul x 2:int32)),
                 expected = λ_. (λn. printInt32 n) 99:int32}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.optionals.match.eliminatesByVariant"}]}]},
       TestGroup{
         name = "convertsGivenToSingletonNoneToEmpty",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -408,7 +371,6 @@ term allTests =
                       (optionals.toList (given 42:int32)),
                 expected = λ_. (λxs. `list` (λn. printInt32 n) xs)
                       [42:int32]}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.optionals.toList.convertsGivenToSingletonNoneToEmpty"}]},
           TestCaseWithMetadata{
@@ -419,12 +381,10 @@ term allTests =
                       (optionals.toList none),
                 expected = λ_. (λxs. `list` (λn. printInt32 n) xs)
                       []}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.optionals.toList.convertsGivenToSingletonNoneToEmpty"}]}]},
       TestGroup{
         name = "returnsContainedValueOrDefault",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -436,7 +396,6 @@ term allTests =
                         0:int32
                         (given 7:int32)),
                 expected = λ_. (λn. printInt32 n) 7:int32}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.optionals.withDefault.returnsContainedValueOrDefault"}]},
           TestCaseWithMetadata{
@@ -446,7 +405,6 @@ term allTests =
                 actual = λ_. (λn. printInt32 n)
                       (optionals.withDefault 99:int32 none),
                 expected = λ_. (λn. printInt32 n) 99:int32}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.optionals.withDefault.returnsContainedValueOrDefault"}]}]}],
     cases = []}

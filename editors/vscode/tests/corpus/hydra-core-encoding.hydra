@@ -298,11 +298,7 @@ term encodeLiteralType = λlt. case LiteralType lt {
                         floatType
                         Term{
                           variable = Name{"x"}}}}}}}}}},
-    _ = Term{
-      lambda = Lambda{
-        parameter = Name{"x"},
-        domain = none,
-        body = Term{variable = Name{"x"}}}}}
+    _ = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{variable = Name{"x"}}}}}
 
 ## Generate an encoder for a map type
 term encodeMapType = λmt. Term{
@@ -392,12 +388,10 @@ term encodeModule = λcx, graph, mod. eithers.bind
                       ["Term encoders for ", ModuleName/ (Module/name mod)]),
                   comments = [],
                   seeAlso = [],
-                  lifecycle = none,
                   provisions = []},
               dependencies = lists.map
                   (λns. ModuleDependency{
-                      module = ns,
-                      package = none})
+                      module = ns})
                   (lists.distinct
                     (lists.concat2
                       (lists.map
@@ -410,7 +404,6 @@ term encodeModule = λcx, graph, mod. eithers.bind
                   (λb. Definition{
                       term = TermDefinition{
                         name = Binding/name b,
-                        metadata = none,
                         signature = optionals.map
                             typeSchemeToTermSignature
                             (Binding/typeScheme b),
@@ -585,11 +578,7 @@ term encodeType = λtyp. case Type typ {
     effect elemType = encodeType elemType,
     either et = encodeEitherType et,
     forall ft = encodeForallType ft,
-    function _ = Term{
-      lambda = Lambda{
-        parameter = Name{"x"},
-        domain = none,
-        body = Term{variable = Name{"x"}}}},
+    function _ = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{variable = Name{"x"}}}},
     list elemType = encodeListType elemType,
     literal lt = encodeLiteralType lt,
     map mt = encodeMapType mt,
@@ -622,11 +611,7 @@ term encodeType = λtyp. case Type typ {
               term = Term{
                 `unit`}}}}}},
     variable typeName = Term{variable = encodeBindingName typeName},
-    _ = Term{
-      lambda = Lambda{
-        parameter = Name{"x"},
-        domain = none,
-        body = Term{variable = Name{"x"}}}}}
+    _ = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{variable = Name{"x"}}}}}
 
 ## Generate an encoder term for a Type, with the element name for nominal types
 term encodeTypeNamed = λename, typ. case Type typ {
@@ -659,7 +644,6 @@ term encodeTypeNamed = λename, typ. case Type typ {
     function _ = Term{
       lambda = Lambda{
         parameter = Name{"x"},
-        domain = none,
         body = Term{variable = Name{"x"}}}},
     list elemType = encodeListType elemType,
     literal lt = encodeLiteralType lt,
@@ -696,7 +680,6 @@ term encodeTypeNamed = λename, typ. case Type typ {
     _ = Term{
       lambda = Lambda{
         parameter = Name{"x"},
-        domain = none,
         body = Term{variable = Name{"x"}}}}}
 
 ## Generate an encoder for a union type (placeholder name)
@@ -706,7 +689,6 @@ term encodeUnionType = λrt. encodeUnionTypeNamed Name{"unknown"} rt
 term encodeUnionTypeNamed = λename, rt. Term{
     cases = CaseStatement{
       typeName = ename,
-      default = none,
       cases = lists.map
           (λft. CaseAlternative{
               name = FieldType/name ft,

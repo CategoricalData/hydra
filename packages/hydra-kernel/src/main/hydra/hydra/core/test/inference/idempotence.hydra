@@ -15,14 +15,12 @@ import hydra.core.testing
 term allTests =
   TestGroup{
     name = "Idempotence",
-    description = none,
     subgroups = [testGroupForLambdas, testGroupForLet, testGroupForPrimitives],
     cases = []}
 
 term testGroupForLambdas =
   TestGroup{
     name = "Lambdas",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -49,7 +47,6 @@ term testGroupForLambdas =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"x"},
-                        domain = none,
                         body = Term{
                           variable = Name{"x"}}}}),
             expected = λ_. eithers.either
@@ -64,10 +61,8 @@ term testGroupForLambdas =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"x"},
-                        domain = none,
                         body = Term{
                           variable = Name{"x"}}}})}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -94,11 +89,9 @@ term testGroupForLambdas =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"x"},
-                        domain = none,
                         body = Term{
                           lambda = Lambda{
                             parameter = Name{"y"},
-                            domain = none,
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -121,11 +114,9 @@ term testGroupForLambdas =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"x"},
-                        domain = none,
                         body = Term{
                           lambda = Lambda{
                             parameter = Name{"y"},
-                            domain = none,
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -136,7 +127,6 @@ term testGroupForLambdas =
                                       variable = Name{"x"}}}},
                                 argument = Term{
                                   variable = Name{"y"}}}}}}}})}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -163,11 +153,9 @@ term testGroupForLambdas =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"x"},
-                        domain = none,
                         body = Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -192,11 +180,9 @@ term testGroupForLambdas =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"x"},
-                        domain = none,
                         body = Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -209,14 +195,12 @@ term testGroupForLambdas =
                                   literal = Literal{
                                     integer = IntegerValue{
                                       int32 = 42:int32}}}}}}}}})}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term testGroupForLet =
   TestGroup{
     name = "Let terms",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -242,11 +226,7 @@ term testGroupForLet =
                     testGraph
                     Term{
                       let = Let{
-                        bindings = [
-                          Binding{
-                            name = Name{"id"},
-                            term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
-                            typeScheme = none}],
+                        bindings = [Binding{name = Name{"id"}, term = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{variable = Name{"x"}}}}}],
                         body = Term{
                           pair = (
                               Term{
@@ -268,11 +248,7 @@ term testGroupForLet =
                     testGraph
                     Term{
                       let = Let{
-                        bindings = [
-                          Binding{
-                            name = Name{"id"},
-                            term = Term{lambda = Lambda{parameter = Name{"x"}, domain = none, body = Term{variable = Name{"x"}}}},
-                            typeScheme = none}],
+                        bindings = [Binding{name = Name{"id"}, term = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{variable = Name{"x"}}}}}],
                         body = Term{
                           pair = (
                               Term{
@@ -283,7 +259,6 @@ term testGroupForLet =
                                 application = Application{
                                   function = Term{variable = Name{"id"}},
                                   argument = Term{literal = Literal{string = "foo"}}}})}}})}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -312,12 +287,7 @@ term testGroupForLet =
                         bindings = [
                           Binding{
                             name = Name{"sng"},
-                            term = Term{
-                              lambda = Lambda{
-                                parameter = Name{"x"},
-                                domain = none,
-                                body = Term{list = [Term{variable = Name{"x"}}]}}},
-                            typeScheme = none}],
+                            term = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{list = [Term{variable = Name{"x"}}]}}}}],
                         body = Term{
                           let = Let{
                             bindings = [
@@ -329,26 +299,22 @@ term testGroupForLet =
                                     argument = Term{
                                       literal = Literal{
                                         integer = IntegerValue{
-                                          int32 = 42:int32}}}}},
-                                typeScheme = none},
+                                          int32 = 42:int32}}}}}},
                               Binding{
                                 name = Name{"bar"},
                                 term = Term{
                                   application = Application{
                                     function = Term{variable = Name{"sng"}},
-                                    argument = Term{literal = Literal{string = "bar"}}}},
-                                typeScheme = none},
+                                    argument = Term{literal = Literal{string = "bar"}}}}},
                               Binding{
                                 name = Name{"quux"},
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{variable = Name{"sng"}},
-                                        argument = Term{variable = Name{"x"}}}}}},
-                                typeScheme = none}],
+                                        argument = Term{variable = Name{"x"}}}}}}}],
                             body = Term{
                               pair = (
                                   Term{variable = Name{"foo"}},
@@ -370,12 +336,7 @@ term testGroupForLet =
                         bindings = [
                           Binding{
                             name = Name{"sng"},
-                            term = Term{
-                              lambda = Lambda{
-                                parameter = Name{"x"},
-                                domain = none,
-                                body = Term{list = [Term{variable = Name{"x"}}]}}},
-                            typeScheme = none}],
+                            term = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{list = [Term{variable = Name{"x"}}]}}}}],
                         body = Term{
                           let = Let{
                             bindings = [
@@ -387,26 +348,22 @@ term testGroupForLet =
                                     argument = Term{
                                       literal = Literal{
                                         integer = IntegerValue{
-                                          int32 = 42:int32}}}}},
-                                typeScheme = none},
+                                          int32 = 42:int32}}}}}},
                               Binding{
                                 name = Name{"bar"},
                                 term = Term{
                                   application = Application{
                                     function = Term{variable = Name{"sng"}},
-                                    argument = Term{literal = Literal{string = "bar"}}}},
-                                typeScheme = none},
+                                    argument = Term{literal = Literal{string = "bar"}}}}},
                               Binding{
                                 name = Name{"quux"},
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{variable = Name{"sng"}},
-                                        argument = Term{variable = Name{"x"}}}}}},
-                                typeScheme = none}],
+                                        argument = Term{variable = Name{"x"}}}}}}}],
                             body = Term{
                               pair = (
                                   Term{variable = Name{"foo"}},
@@ -414,7 +371,6 @@ term testGroupForLet =
                                     pair = (
                                         Term{variable = Name{"bar"}},
                                         Term{application = Application{function = Term{variable = Name{"quux"}}, argument = Term{list = []}}})})}}}}})}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -446,11 +402,9 @@ term testGroupForLet =
                             term = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{
                                   lambda = Lambda{
                                     parameter = Name{"y"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -462,8 +416,7 @@ term testGroupForLet =
                                                 integer = IntegerValue{
                                                   int32 = 0:int32}}}}},
                                         argument = Term{
-                                          variable = Name{"x"}}}}}}}},
-                            typeScheme = none}],
+                                          variable = Name{"x"}}}}}}}}}],
                         body = Term{
                           variable = Name{"f"}}}}),
             expected = λ_. eithers.either
@@ -483,11 +436,9 @@ term testGroupForLet =
                             term = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{
                                   lambda = Lambda{
                                     parameter = Name{"y"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -499,18 +450,15 @@ term testGroupForLet =
                                                 integer = IntegerValue{
                                                   int32 = 0:int32}}}}},
                                         argument = Term{
-                                          variable = Name{"x"}}}}}}}},
-                            typeScheme = none}],
+                                          variable = Name{"x"}}}}}}}}}],
                         body = Term{
                           variable = Name{"f"}}}})}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term testGroupForPrimitives =
   TestGroup{
     name = "Primitives",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -547,7 +495,6 @@ term testGroupForPrimitives =
                     testGraph
                     Term{
                       variable = Name{"hydra.core.lib.lists.concat"}})}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -574,7 +521,6 @@ term testGroupForPrimitives =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"lists"},
-                        domain = none,
                         body = Term{
                           application = Application{
                             function = Term{
@@ -597,7 +543,6 @@ term testGroupForPrimitives =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"lists"},
-                        domain = none,
                         body = Term{
                           application = Application{
                             function = Term{
@@ -608,7 +553,6 @@ term testGroupForPrimitives =
                                   variable = Name{"hydra.core.lib.lists.concat"}},
                                 argument = Term{
                                   variable = Name{"lists"}}}}}}}})}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -659,7 +603,6 @@ term testGroupForPrimitives =
                               literal = Literal{
                                 integer = IntegerValue{
                                   int32 = 42:int32}}}}}})}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -686,15 +629,12 @@ term testGroupForPrimitives =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"b"},
-                        domain = none,
                         body = Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               lambda = Lambda{
                                 parameter = Name{"y"},
-                                domain = none,
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -721,15 +661,12 @@ term testGroupForPrimitives =
                     Term{
                       lambda = Lambda{
                         parameter = Name{"b"},
-                        domain = none,
                         body = Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               lambda = Lambda{
                                 parameter = Name{"y"},
-                                domain = none,
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -744,6 +681,5 @@ term testGroupForPrimitives =
                                           list = [Term{variable = Name{"x"}}]}}},
                                     argument = Term{
                                       list = [Term{variable = Name{"y"}}]}}}}}}}}})}},
-        description = none,
         tags = [],
         provisions = []}]}

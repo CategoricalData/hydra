@@ -12,11 +12,9 @@ import hydra.core.testing
 term allTests =
   TestGroup{
     name = "strip",
-    description = none,
     subgroups = [
       TestGroup{
         name = "deannotateTerm",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -34,7 +32,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             int32 = 42:int32}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -45,7 +42,6 @@ term allTests =
                       (deannotateTerm
                         Term{variable = Name{"x"}}),
                 expected = λ_. `term` Term{variable = Name{"x"}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -57,17 +53,14 @@ term allTests =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               variable = Name{"x"}}}}),
                 expected = λ_. `term`
                       Term{
                         lambda = Lambda{
                           parameter = Name{"x"},
-                          domain = none,
                           body = Term{
                             variable = Name{"x"}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -92,7 +85,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             int32 = 42:int32}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -124,7 +116,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             int32 = 42:int32}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -138,7 +129,6 @@ term allTests =
                             body = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{
                                   variable = Name{"x"}}}},
                             annotation = Term{
@@ -150,10 +140,8 @@ term allTests =
                       Term{
                         lambda = Lambda{
                           parameter = Name{"x"},
-                          domain = none,
                           body = Term{
                             variable = Name{"x"}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -182,12 +170,10 @@ term allTests =
                             variable = Name{"f"}},
                           argument = Term{
                             variable = Name{"x"}}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "deannotateType",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -205,7 +191,6 @@ term allTests =
                         literal = LiteralType{
                           integer = IntegerType{
                             `int32`}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -219,7 +204,6 @@ term allTests =
                       Type{
                         literal = LiteralType{
                           `string`}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -247,7 +231,6 @@ term allTests =
                           codomain = Type{
                             literal = LiteralType{
                               `string`}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -272,7 +255,6 @@ term allTests =
                         literal = LiteralType{
                           integer = IntegerType{
                             `int32`}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -302,7 +284,6 @@ term allTests =
                       Type{
                         literal = LiteralType{
                           `string`}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -329,7 +310,6 @@ term allTests =
                           literal = LiteralType{
                             integer = IntegerType{
                               `int32`}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -364,7 +344,6 @@ term allTests =
                           codomain = Type{
                             literal = LiteralType{
                               `string`}}}}}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}

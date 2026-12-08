@@ -16,7 +16,6 @@ import hydra.core.testing
 term allTests =
   TestGroup{
     name = "Type classes",
-    description = none,
     subgroups = [
       testGroupForMonomorphicConstraints,
       testGroupForPrimitiveReferences,
@@ -31,11 +30,9 @@ term allTests =
 term testGroupForMonomorphicConstraints =
   TestGroup{
     name = "Monomorphic (constraints vanish)",
-    description = none,
     subgroups = [
       TestGroup{
         name = "Map operations with concrete types",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -69,7 +66,6 @@ term testGroupForMonomorphicConstraints =
                                 integer = IntegerType{
                                   `int32`}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -113,7 +109,6 @@ term testGroupForMonomorphicConstraints =
                               integer = IntegerType{
                                 `int32`}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -156,12 +151,10 @@ term testGroupForMonomorphicConstraints =
                                 integer = IntegerType{
                                   `int32`}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Set operations with concrete types",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -192,7 +185,6 @@ term testGroupForMonomorphicConstraints =
                               integer = IntegerType{
                                 `int32`}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -230,12 +222,10 @@ term testGroupForMonomorphicConstraints =
                           literal = LiteralType{
                             `boolean`}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Equality operations with concrete types",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -269,7 +259,6 @@ term testGroupForMonomorphicConstraints =
                           literal = LiteralType{
                             `boolean`}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -300,12 +289,10 @@ term testGroupForMonomorphicConstraints =
                         body = Type{
                           variable = Name{"hydra.core.util.Comparison"}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "List operations with concrete types",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -336,7 +323,6 @@ term testGroupForMonomorphicConstraints =
                               integer = IntegerType{
                                 `int32`}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}
@@ -344,11 +330,9 @@ term testGroupForMonomorphicConstraints =
 term testGroupForPrimitiveReferences =
   TestGroup{
     name = "Primitive references with constraints",
-    description = none,
     subgroups = [
       TestGroup{
         name = "Map primitives (ordering on key type)",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -383,7 +367,6 @@ term testGroupForPrimitiveReferences =
                                   variable = Name{"t1"}}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -418,7 +401,6 @@ term testGroupForPrimitiveReferences =
                                     variable = Name{"t1"}}}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -460,7 +442,6 @@ term testGroupForPrimitiveReferences =
                                           variable = Name{"t1"}}}}}}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -502,7 +483,6 @@ term testGroupForPrimitiveReferences =
                                       variable = Name{"t1"}}}}}}}},
                         constraints = map{
                           Name{"t2"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -528,12 +508,10 @@ term testGroupForPrimitiveReferences =
                               variable = Name{"t1"}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Set primitives (ordering on element type)",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -561,7 +539,6 @@ term testGroupForPrimitiveReferences =
                                 variable = Name{"t0"}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -593,7 +570,6 @@ term testGroupForPrimitiveReferences =
                                     `boolean`}}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -625,7 +601,6 @@ term testGroupForPrimitiveReferences =
                                     variable = Name{"t0"}}}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -662,12 +637,10 @@ term testGroupForPrimitiveReferences =
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}},
                           Name{"t1"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Equality primitives",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -698,7 +671,6 @@ term testGroupForPrimitiveReferences =
                                     `boolean`}}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"equality"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -728,12 +700,10 @@ term testGroupForPrimitiveReferences =
                                   variable = Name{"hydra.core.util.Comparison"}}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Numeric primitives (numeric on argument type)",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -763,7 +733,6 @@ term testGroupForPrimitiveReferences =
                                   variable = Name{"t0"}}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -793,7 +762,6 @@ term testGroupForPrimitiveReferences =
                                   variable = Name{"t0"}}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -823,7 +791,6 @@ term testGroupForPrimitiveReferences =
                                   variable = Name{"t0"}}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -849,12 +816,10 @@ term testGroupForPrimitiveReferences =
                               variable = Name{"t0"}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "List primitives with constraints",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -882,7 +847,6 @@ term testGroupForPrimitiveReferences =
                                 variable = Name{"t0"}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -910,7 +874,6 @@ term testGroupForPrimitiveReferences =
                                 variable = Name{"t0"}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"equality"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -942,7 +905,6 @@ term testGroupForPrimitiveReferences =
                                     `boolean`}}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"equality"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}
@@ -950,11 +912,9 @@ term testGroupForPrimitiveReferences =
 term testGroupForPartialApplication =
   TestGroup{
     name = "Partial application preserving constraints",
-    description = none,
     subgroups = [
       TestGroup{
         name = "Map partial application",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -970,7 +930,6 @@ term testGroupForPartialApplication =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"k"},
-                            domain = none,
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -997,7 +956,6 @@ term testGroupForPartialApplication =
                                     variable = Name{"t1"}}}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1013,11 +971,9 @@ term testGroupForPartialApplication =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"k"},
-                            domain = none,
                             body = Term{
                               lambda = Lambda{
                                 parameter = Name{"v"},
-                                domain = none,
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -1047,12 +1003,10 @@ term testGroupForPartialApplication =
                                       variable = Name{"t1"}}}}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Set partial application",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1068,7 +1022,6 @@ term testGroupForPartialApplication =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -1092,12 +1045,10 @@ term testGroupForPartialApplication =
                                     `boolean`}}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Equality partial application",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1113,11 +1064,9 @@ term testGroupForPartialApplication =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               lambda = Lambda{
                                 parameter = Name{"y"},
-                                domain = none,
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -1144,12 +1093,10 @@ term testGroupForPartialApplication =
                                     `boolean`}}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"equality"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Partial application fixing the constrained variable",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1165,7 +1112,6 @@ term testGroupForPartialApplication =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"v"},
-                            domain = none,
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -1192,7 +1138,6 @@ term testGroupForPartialApplication =
                                 values = Type{
                                   variable = Name{"t0"}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}
@@ -1200,11 +1145,9 @@ term testGroupForPartialApplication =
 term testGroupForLetBindings =
   TestGroup{
     name = "Let binding constraint propagation",
-    description = none,
     subgroups = [
       TestGroup{
         name = "Simple let-bound wrappers",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1225,11 +1168,9 @@ term testGroupForLetBindings =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"k"},
-                                    domain = none,
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"m"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -1239,8 +1180,7 @@ term testGroupForLetBindings =
                                                 argument = Term{
                                                   variable = Name{"k"}}}},
                                             argument = Term{
-                                              variable = Name{"m"}}}}}}}},
-                                typeScheme = none}],
+                                              variable = Name{"m"}}}}}}}}}],
                             body = Term{
                               variable = Name{"lookup"}}}}),
                 expected = λ_. typeScheme
@@ -1263,7 +1203,6 @@ term testGroupForLetBindings =
                                     variable = Name{"t1"}}}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1284,11 +1223,9 @@ term testGroupForLetBindings =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       lambda = Lambda{
                                         parameter = Name{"s"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -1298,8 +1235,7 @@ term testGroupForLetBindings =
                                                 argument = Term{
                                                   variable = Name{"x"}}}},
                                             argument = Term{
-                                              variable = Name{"s"}}}}}}}},
-                                typeScheme = none}],
+                                              variable = Name{"s"}}}}}}}}}],
                             body = Term{
                               variable = Name{"member"}}}}),
                 expected = λ_. typeScheme
@@ -1319,7 +1255,6 @@ term testGroupForLetBindings =
                                     `boolean`}}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1334,7 +1269,7 @@ term testGroupForLetBindings =
                         testGraph
                         Term{
                           let = Let{
-                            bindings = [Binding{name = Name{"fromList"}, term = Term{variable = Name{"hydra.core.lib.maps.fromList"}}, typeScheme = none}],
+                            bindings = [Binding{name = Name{"fromList"}, term = Term{variable = Name{"hydra.core.lib.maps.fromList"}}}],
                             body = Term{
                               variable = Name{"fromList"}}}}),
                 expected = λ_. typeScheme
@@ -1357,12 +1292,10 @@ term testGroupForLetBindings =
                                   variable = Name{"t1"}}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Let-bound with partial instantiation",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1383,7 +1316,6 @@ term testGroupForLetBindings =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"m"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -1392,8 +1324,7 @@ term testGroupForLetBindings =
                                               variable = Name{"hydra.core.lib.maps.map"}},
                                             argument = Term{
                                               variable = Name{"hydra.core.lib.math.negate"}}}},
-                                        argument = Term{variable = Name{"m"}}}}}},
-                                typeScheme = none}],
+                                        argument = Term{variable = Name{"m"}}}}}}}],
                             body = Term{
                               variable = Name{"f"}}}}),
                 expected = λ_. typeScheme
@@ -1416,7 +1347,6 @@ term testGroupForLetBindings =
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}},
                           Name{"t1"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"numeric"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1437,13 +1367,11 @@ term testGroupForLetBindings =
                                 term = Term{
                                   lambda = Lambda{
                                     parameter = Name{"xs"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
                                           variable = Name{"hydra.core.lib.sets.fromList"}},
-                                        argument = Term{variable = Name{"xs"}}}}}},
-                                typeScheme = none}],
+                                        argument = Term{variable = Name{"xs"}}}}}}}],
                             body = Term{
                               variable = Name{"f"}}}}),
                 expected = λ_. typeScheme
@@ -1459,12 +1387,10 @@ term testGroupForLetBindings =
                                 variable = Name{"t0"}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Multiple uses of a constrained let binding",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1479,7 +1405,7 @@ term testGroupForLetBindings =
                         testGraph
                         Term{
                           let = Let{
-                            bindings = [Binding{name = Name{"f"}, term = Term{variable = Name{"hydra.core.lib.maps.fromList"}}, typeScheme = none}],
+                            bindings = [Binding{name = Name{"f"}, term = Term{variable = Name{"hydra.core.lib.maps.fromList"}}}],
                             body = Term{
                               pair = (
                                   Term{
@@ -1517,7 +1443,6 @@ term testGroupForLetBindings =
                                   literal = LiteralType{
                                     `string`}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}
@@ -1525,11 +1450,9 @@ term testGroupForLetBindings =
 term testGroupForComposition =
   TestGroup{
     name = "Composition and constraint merging",
-    description = none,
     subgroups = [
       TestGroup{
         name = "Composing constrained primitives",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1545,7 +1468,6 @@ term testGroupForComposition =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"xs"},
-                            domain = none,
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -1559,7 +1481,6 @@ term testGroupForComposition =
                                         argument = Term{
                                           lambda = Lambda{
                                             parameter = Name{"x"},
-                                            domain = none,
                                             body = Term{
                                               pair = (Term{variable = Name{"x"}}, Term{variable = Name{"x"}})}}}}},
                                     argument = Term{
@@ -1580,7 +1501,6 @@ term testGroupForComposition =
                                   variable = Name{"t0"}}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -1596,11 +1516,9 @@ term testGroupForComposition =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"f"},
-                            domain = none,
                             body = Term{
                               lambda = Lambda{
                                 parameter = Name{"xs"},
-                                domain = none,
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -1636,12 +1554,10 @@ term testGroupForComposition =
                                     variable = Name{"t1"}}}}}}},
                         constraints = map{
                           Name{"t1"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Composing map and sort",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1657,7 +1573,6 @@ term testGroupForComposition =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"m"},
-                            domain = none,
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -1690,12 +1605,10 @@ term testGroupForComposition =
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}},
                           Name{"t1"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Constraint propagation through a function argument's domain position (#702)",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1711,15 +1624,12 @@ term testGroupForComposition =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"fk"},
-                            domain = none,
                             body = Term{
                               lambda = Lambda{
                                 parameter = Name{"fv"},
-                                domain = none,
                                 body = Term{
                                   lambda = Lambda{
                                     parameter = Name{"m"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -1770,7 +1680,6 @@ term testGroupForComposition =
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}},
                           Name{"t1"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}
@@ -1778,11 +1687,9 @@ term testGroupForComposition =
 term testGroupForNestedContainers =
   TestGroup{
     name = "Nested containers",
-    description = none,
     subgroups = [
       TestGroup{
         name = "Maps of sets",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1798,7 +1705,6 @@ term testGroupForNestedContainers =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"m"},
-                            domain = none,
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -1831,12 +1737,10 @@ term testGroupForNestedContainers =
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}},
                           Name{"t1"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Sets of sets",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1852,7 +1756,6 @@ term testGroupForNestedContainers =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"xss"},
-                            domain = none,
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -1878,12 +1781,10 @@ term testGroupForNestedContainers =
                                   variable = Name{"t0"}}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Map from sorted list",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1899,7 +1800,6 @@ term testGroupForNestedContainers =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"xs"},
-                            domain = none,
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -1913,7 +1813,6 @@ term testGroupForNestedContainers =
                                         argument = Term{
                                           lambda = Lambda{
                                             parameter = Name{"x"},
-                                            domain = none,
                                             body = Term{
                                               pair = (
                                                   Term{variable = Name{"x"}},
@@ -1940,7 +1839,6 @@ term testGroupForNestedContainers =
                                     variable = Name{"t0"}}}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}
@@ -1948,11 +1846,9 @@ term testGroupForNestedContainers =
 term testGroupForCollectionTerms =
   TestGroup{
     name = "Collection term constraints",
-    description = none,
     subgroups = [
       TestGroup{
         name = "Set literals",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1968,7 +1864,6 @@ term testGroupForCollectionTerms =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               set = set{
                                 Term{variable = Name{"x"}}}}}}),
@@ -1984,7 +1879,6 @@ term testGroupForCollectionTerms =
                                 variable = Name{"t0"}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2000,11 +1894,9 @@ term testGroupForCollectionTerms =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               lambda = Lambda{
                                 parameter = Name{"y"},
-                                domain = none,
                                 body = Term{
                                   set = set{
                                     Term{variable = Name{"x"}},
@@ -2025,7 +1917,6 @@ term testGroupForCollectionTerms =
                                     variable = Name{"t0"}}}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2051,12 +1942,10 @@ term testGroupForCollectionTerms =
                               integer = IntegerType{
                                 `int32`}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Map literals",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -2072,11 +1961,9 @@ term testGroupForCollectionTerms =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"k"},
-                            domain = none,
                             body = Term{
                               lambda = Lambda{
                                 parameter = Name{"v"},
-                                domain = none,
                                 body = Term{
                                   map = map{
                                     Term{variable = Name{"k"}} = Term{variable = Name{"v"}}}}}}}}),
@@ -2099,7 +1986,6 @@ term testGroupForCollectionTerms =
                                       variable = Name{"t1"}}}}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2128,12 +2014,10 @@ term testGroupForCollectionTerms =
                                 integer = IntegerType{
                                   `int32`}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Collection terms with primitives",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -2149,7 +2033,6 @@ term testGroupForCollectionTerms =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               set = set{
                                 Term{
@@ -2172,7 +2055,6 @@ term testGroupForCollectionTerms =
                             classes = set{
                               TypeClassConstraint{simple = Name{"numeric"}},
                               TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2188,7 +2070,6 @@ term testGroupForCollectionTerms =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"k"},
-                            domain = none,
                             body = Term{
                               map = map{
                                 Term{variable = Name{"k"}} = Term{
@@ -2211,12 +2092,10 @@ term testGroupForCollectionTerms =
                                     variable = Name{"t0"}}}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Constraint propagation through collection elements",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -2232,7 +2111,6 @@ term testGroupForCollectionTerms =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"xs"},
-                            domain = none,
                             body = Term{
                               map = map{
                                 Term{
@@ -2261,7 +2139,6 @@ term testGroupForCollectionTerms =
                                     variable = Name{"t0"}}}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2290,7 +2167,6 @@ term testGroupForCollectionTerms =
                                   variable = Name{"t0"}}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2326,7 +2202,6 @@ term testGroupForCollectionTerms =
                                   `int32`}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2342,7 +2217,6 @@ term testGroupForCollectionTerms =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"xs"},
-                            domain = none,
                             body = Term{
                               set = set{
                                 Term{
@@ -2363,7 +2237,6 @@ term testGroupForCollectionTerms =
                                   variable = Name{"t0"}}}}}},
                         constraints = map{
                           Name{"t0"} = TypeVariableConstraints{classes = set{TypeClassConstraint{simple = Name{"ordering"}}}}}}}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}
@@ -2371,11 +2244,9 @@ term testGroupForCollectionTerms =
 term testGroupForComparability =
   TestGroup{
     name = "Comparability",
-    description = none,
     subgroups = [
       TestGroup{
         name = "Function types are not comparable",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -2399,7 +2270,6 @@ term testGroupForComparability =
                                 argument = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -2415,7 +2285,6 @@ term testGroupForComparability =
                             argument = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -2429,7 +2298,6 @@ term testGroupForComparability =
                                         integer = IntegerValue{
                                           int32 = 1:int32}}}}}}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2453,17 +2321,14 @@ term testGroupForComparability =
                                 argument = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       variable = Name{"x"}}}}}},
                             argument = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{
                                   variable = Name{"x"}}}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2487,7 +2352,6 @@ term testGroupForComparability =
                                 argument = Term{
                                   lambda = Lambda{
                                     parameter = Name{"x"},
-                                    domain = none,
                                     body = Term{
                                       application = Application{
                                         function = Term{
@@ -2504,12 +2368,10 @@ term testGroupForComparability =
                               literal = Literal{
                                 string = "v"}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Nested function types are not comparable",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -2534,7 +2396,6 @@ term testGroupForComparability =
                                   Term{
                                     lambda = Lambda{
                                       parameter = Name{"x"},
-                                      domain = none,
                                       body = Term{
                                         application = Application{
                                           function = Term{
@@ -2548,7 +2409,6 @@ term testGroupForComparability =
                                               integer = IntegerValue{
                                                 int32 = 1:int32}}}}}}})}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2566,7 +2426,6 @@ term testGroupForComparability =
                         Term{
                           lambda = Lambda{
                             parameter = Name{"y"},
-                            domain = none,
                             body = Term{
                               application = Application{
                                 function = Term{
@@ -2577,7 +2436,6 @@ term testGroupForComparability =
                                       Term{
                                         lambda = Lambda{
                                           parameter = Name{"x"},
-                                          domain = none,
                                           body = Term{
                                             application = Application{
                                               function = Term{
@@ -2591,7 +2449,6 @@ term testGroupForComparability =
                                                   integer = IntegerValue{
                                                     int32 = 1:int32}}}}}}})}}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2619,7 +2476,6 @@ term testGroupForComparability =
                                     term = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -2637,7 +2493,6 @@ term testGroupForComparability =
                                     term = Term{
                                       lambda = Lambda{
                                         parameter = Name{"x"},
-                                        domain = none,
                                         body = Term{
                                           application = Application{
                                             function = Term{
@@ -2651,12 +2506,10 @@ term testGroupForComparability =
                                                 integer = IntegerValue{
                                                   int32 = 1:int32}}}}}}}}]}}}}),
                 expected = λ_. "FAIL"}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "Comparable types are accepted",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -2681,7 +2534,6 @@ term testGroupForComparability =
                             argument = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{
                                   application = Application{
                                     function = Term{
@@ -2713,7 +2565,6 @@ term testGroupForComparability =
                                     integer = IntegerType{
                                       `int32`}}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2749,7 +2600,6 @@ term testGroupForComparability =
                                   float = FloatType{
                                     `float32`}}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -2782,7 +2632,6 @@ term testGroupForComparability =
                                 literal = LiteralType{
                                   `string`}}}}},
                         constraints = map{}}}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}

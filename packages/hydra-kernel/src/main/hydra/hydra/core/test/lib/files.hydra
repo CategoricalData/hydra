@@ -16,11 +16,9 @@ import hydra.core.testing
 term allTests =
   TestGroup{
     name = "hydra.core.lib.files primitives",
-    description = none,
     subgroups = [
       TestGroup{
         name = "preservesExistingContentsAndAppends",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -46,16 +44,13 @@ term allTests =
                               (readFile
                                 FilePath{"/tmp/hydra-testing/ap.txt"}))),
                 expected = λ_. "ABCD"}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.files.appendFile.preservesExistingContentsAndAppends"}]}]},
       TestGroup{
         name = "copy",
-        description = none,
         subgroups = [
           TestGroup{
             name = "copiesSingleFile",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -82,12 +77,10 @@ term allTests =
                                   (readFile
                                     FilePath{"/tmp/hydra-testing/cp-dst.txt"}))),
                     expected = λ_. "copied"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.files.copy.copiesSingleFile"}]}]},
           TestGroup{
             name = "copiesDirectoryTreeWhenRecursive",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -118,7 +111,6 @@ term allTests =
                                       (readFile
                                         FilePath{"/tmp/hydra-testing/cp-dir-2/inner.txt"})))),
                     expected = λ_. "nested"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.files.copy.copiesDirectoryTreeWhenRecursive"}]},
               TestCaseWithMetadata{
@@ -153,12 +145,10 @@ term allTests =
                                           (readFile
                                             FilePath{"/tmp/hydra-testing/cp-dir3-dst/inner.txt"}))))),
                     expected = λ_. "again"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.files.copy.copiesDirectoryTreeWhenRecursive"}]}]},
           TestGroup{
             name = "errorsOnNonRecursiveDirectory",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -179,13 +169,11 @@ term allTests =
                                 FilePath{"/tmp/hydra-testing/cp-src-dir"}
                                 FilePath{"/tmp/hydra-testing/cp-src-dir-copy"})),
                     expected = λ_. "ERR"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.files.copy.errorsOnNonRecursiveDirectory"}]}]}],
         cases = []},
       TestGroup{
         name = "createsDirectoryThatThenExists",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -204,16 +192,13 @@ term allTests =
                           (exists
                             FilePath{"/tmp/hydra-testing/sub"})),
                 expected = λ_. "true"}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.files.createDirectory.createsDirectoryThatThenExists"}]}]},
       TestGroup{
         name = "exists",
-        description = none,
         subgroups = [
           TestGroup{
             name = "falseForMissingPath",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -228,12 +213,10 @@ term allTests =
                           (exists
                             FilePath{"/tmp/hydra-testing/nope.txt"}),
                     expected = λ_. "false"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.files.exists.falseForMissingPath"}]}]},
           TestGroup{
             name = "trueAfterCreation",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -252,13 +235,11 @@ term allTests =
                               (exists
                                 FilePath{"/tmp/hydra-testing/there.txt"})),
                     expected = λ_. "true"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.files.exists.trueAfterCreation"}]}]}],
         cases = []},
       TestGroup{
         name = "listsImmediateEntries",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -277,12 +258,10 @@ term allTests =
                           (listDirectory
                             FilePath{"/tmp/hydra-testing"})),
                 expected = λ_. "1"}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.files.listDirectory.listsImmediateEntries"}]}]},
       TestGroup{
         name = "roundTripsWithWriteFile",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -304,16 +283,13 @@ term allTests =
                           (readFile
                             FilePath{"/tmp/hydra-testing/rw.txt"})),
                 expected = λ_. "hello world"}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.files.readFile.roundTripsWithWriteFile"}]}]},
       TestGroup{
         name = "removeDirectory",
-        description = none,
         subgroups = [
           TestGroup{
             name = "removesEmptyDirectoryWhenNonRecursive",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -336,12 +312,10 @@ term allTests =
                                   (exists
                                     FilePath{"/tmp/hydra-testing/rmdir-empty"}))),
                     expected = λ_. "false"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.files.removeDirectory.removesEmptyDirectoryWhenNonRecursive"}]}]},
           TestGroup{
             name = "errorsOnNonEmptyDirectoryWhenNonRecursive",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -365,12 +339,10 @@ term allTests =
                                     false
                                     FilePath{"/tmp/hydra-testing/rmdir-nonempty"}))),
                     expected = λ_. "ERR"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.files.removeDirectory.errorsOnNonEmptyDirectoryWhenNonRecursive"}]}]},
           TestGroup{
             name = "removesPopulatedDirectoryWhenRecursive",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -397,13 +369,11 @@ term allTests =
                                       (exists
                                         FilePath{"/tmp/hydra-testing/rmdir-full"})))),
                     expected = λ_. "false"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.files.removeDirectory.removesPopulatedDirectoryWhenRecursive"}]}]}],
         cases = []},
       TestGroup{
         name = "deletesFileSoItNoLongerExists",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -425,12 +395,10 @@ term allTests =
                               (exists
                                 FilePath{"/tmp/hydra-testing/rm.txt"}))),
                 expected = λ_. "false"}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.files.removeFile.deletesFileSoItNoLongerExists"}]}]},
       TestGroup{
         name = "movesToNewPathPreservingContents",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -456,16 +424,13 @@ term allTests =
                               (readFile
                                 FilePath{"/tmp/hydra-testing/new.txt"}))),
                 expected = λ_. "moved"}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.files.rename.movesToNewPathPreservingContents"}]}]},
       TestGroup{
         name = "status",
-        description = none,
         subgroups = [
           TestGroup{
             name = "reportsCorrectTypeAndSizeForRegularFileAndDirectory",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -485,7 +450,6 @@ term allTests =
                                 true
                                 FilePath{"/tmp/hydra-testing/stat.txt"})),
                     expected = λ_. "5"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.files.status.reportsCorrectTypeAndSizeForRegularFileAndDirectory"}]},
               TestCaseWithMetadata{
@@ -512,12 +476,10 @@ term allTests =
                                 true
                                 FilePath{"/tmp/hydra-testing/stat-dir"})),
                     expected = λ_. "directory"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.files.status.reportsCorrectTypeAndSizeForRegularFileAndDirectory"}]}]},
           TestGroup{
             name = "notFoundOnMissingOrDanglingTarget",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -533,17 +495,14 @@ term allTests =
                             true
                             FilePath{"/tmp/hydra-testing/stat-missing.txt"}),
                     expected = λ_. "ERR"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.files.status.notFoundOnMissingOrDanglingTarget"}]}]}],
         cases = []},
       TestGroup{
         name = "symlinks",
-        description = none,
         subgroups = [
           TestGroup{
             name = "createsLinkObservableAsLinkType",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -574,12 +533,10 @@ term allTests =
                                     false
                                     FilePath{"/tmp/hydra-testing/link-to-target"}))),
                     expected = λ_. "link"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.files.createSymlink.createsLinkObservableAsLinkType"}]}]},
           TestGroup{
             name = "followLinksControlsLinkResolution",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -610,7 +567,6 @@ term allTests =
                                     false
                                     FilePath{"/tmp/hydra-testing/link-to-target4"}))),
                     expected = λ_. "link"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.files.status.followLinksControlsLinkResolution"}]},
               TestCaseWithMetadata{
@@ -641,12 +597,10 @@ term allTests =
                                     true
                                     FilePath{"/tmp/hydra-testing/link-to-target3"}))),
                     expected = λ_. "regular"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.files.status.followLinksControlsLinkResolution"}]}]},
           TestGroup{
             name = "allowsDanglingTargets",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -673,7 +627,6 @@ term allTests =
                                 false
                                 FilePath{"/tmp/hydra-testing/dangling-link"})),
                     expected = λ_. "link"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.files.createSymlink.allowsDanglingTargets"}]},
               TestCaseWithMetadata{
@@ -693,7 +646,6 @@ term allTests =
                                 true
                                 FilePath{"/tmp/hydra-testing/dangling-link2"})),
                     expected = λ_. "ERR"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.files.createSymlink.allowsDanglingTargets"}]},
               TestCaseWithMetadata{
@@ -712,12 +664,10 @@ term allTests =
                               (exists
                                 FilePath{"/tmp/hydra-testing/dangling-link3"})),
                     expected = λ_. "false"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.files.createSymlink.allowsDanglingTargets"}]}]},
           TestGroup{
             name = "preservesTargetVerbatim",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -736,12 +686,10 @@ term allTests =
                               (readSymlink
                                 FilePath{"/tmp/hydra-testing/relative-link"})),
                     expected = λ_. "relative-target.txt"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.files.createSymlink.preservesTargetVerbatim"}]}]},
           TestGroup{
             name = "returnsStoredTargetVerbatim",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -764,12 +712,10 @@ term allTests =
                                   (readSymlink
                                     FilePath{"/tmp/hydra-testing/link-to-target2"}))),
                     expected = λ_. "/tmp/hydra-testing/link-target2.txt"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.files.readSymlink.returnsStoredTargetVerbatim"}]}]},
           TestGroup{
             name = "errorsOnExistingLinkPath",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -789,7 +735,6 @@ term allTests =
                                 FilePath{"/tmp/hydra-testing/some-target"}
                                 FilePath{"/tmp/hydra-testing/occupied.txt"})),
                     expected = λ_. "ERR"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.files.createSymlink.errorsOnExistingLinkPath"}]},
               TestCaseWithMetadata{
@@ -809,12 +754,10 @@ term allTests =
                                 FilePath{"/tmp/hydra-testing/another-target"}
                                 FilePath{"/tmp/hydra-testing/occupied-link"})),
                     expected = λ_. "ERR"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.files.createSymlink.errorsOnExistingLinkPath"}]}]},
           TestGroup{
             name = "errorsOnNonLinkOrMissingPath",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -833,7 +776,6 @@ term allTests =
                               (readSymlink
                                 FilePath{"/tmp/hydra-testing/not-a-link.txt"})),
                     expected = λ_. "ERR"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.files.readSymlink.errorsOnNonLinkOrMissingPath"}]},
               TestCaseWithMetadata{
@@ -848,13 +790,11 @@ term allTests =
                           (readSymlink
                             FilePath{"/tmp/hydra-testing/no-such-link"}),
                     expected = λ_. "ERR"}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.files.readSymlink.errorsOnNonLinkOrMissingPath"}]}]}],
         cases = []},
       TestGroup{
         name = "replacesCompleteFileContents",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -880,7 +820,6 @@ term allTests =
                               (readFile
                                 FilePath{"/tmp/hydra-testing/overwrite.txt"}))),
                 expected = λ_. "short"}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.files.writeFile.replacesCompleteFileContents"}]}]}],
     cases = []}

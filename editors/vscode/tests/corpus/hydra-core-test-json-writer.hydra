@@ -10,11 +10,9 @@ import hydra.core.testing
 term allTests =
   TestGroup{
     name = "JSON serialization",
-    description = none,
     subgroups = [
       TestGroup{
         name = "primitives",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -23,7 +21,6 @@ term allTests =
               universal = UniversalTestCase{
                 actual = λ_. printJson Value{null},
                 expected = λ_. "null"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -32,7 +29,6 @@ term allTests =
               universal = UniversalTestCase{
                 actual = λ_. printJson Value{boolean = true},
                 expected = λ_. "true"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -41,7 +37,6 @@ term allTests =
               universal = UniversalTestCase{
                 actual = λ_. printJson Value{boolean = false},
                 expected = λ_. "false"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -50,7 +45,6 @@ term allTests =
               universal = UniversalTestCase{
                 actual = λ_. printJson Value{number = 0},
                 expected = λ_. "0"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -59,7 +53,6 @@ term allTests =
               universal = UniversalTestCase{
                 actual = λ_. printJson Value{number = 42},
                 expected = λ_. "42"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -68,7 +61,6 @@ term allTests =
               universal = UniversalTestCase{
                 actual = λ_. printJson Value{number = -17},
                 expected = λ_. "-17"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -77,7 +69,6 @@ term allTests =
               universal = UniversalTestCase{
                 actual = λ_. printJson Value{number = 1000000},
                 expected = λ_. "1000000"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -86,7 +77,6 @@ term allTests =
               universal = UniversalTestCase{
                 actual = λ_. printJson Value{number = 3.14},
                 expected = λ_. "3.14"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -95,7 +85,6 @@ term allTests =
               universal = UniversalTestCase{
                 actual = λ_. printJson Value{number = -2.5},
                 expected = λ_. "-2.5"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -104,7 +93,6 @@ term allTests =
               universal = UniversalTestCase{
                 actual = λ_. printJson Value{number = 0.01},
                 expected = λ_. "0.01"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -113,12 +101,10 @@ term allTests =
               universal = UniversalTestCase{
                 actual = λ_. printJson Value{number = 0.001},
                 expected = λ_. "0.001"}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "decimal precision",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -127,7 +113,6 @@ term allTests =
               universal = UniversalTestCase{
                 actual = λ_. printJson Value{number = 1.0e-20},
                 expected = λ_. "1.0e-20"}},
-            description = none,
             tags = [Tag{"scaleDistinct"}],
             provisions = []},
           TestCaseWithMetadata{
@@ -138,12 +123,10 @@ term allTests =
                       Value{
                         number = 100000000000000000000},
                 expected = λ_. "100000000000000000000"}},
-            description = none,
             tags = [Tag{"scaleDistinct"}],
             provisions = []}]},
       TestGroup{
         name = "strings",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -152,7 +135,6 @@ term allTests =
               universal = UniversalTestCase{
                 actual = λ_. printJson Value{string = ""},
                 expected = λ_. "\"\""}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -161,7 +143,6 @@ term allTests =
               universal = UniversalTestCase{
                 actual = λ_. printJson Value{string = "hello"},
                 expected = λ_. "\"hello\""}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -171,7 +152,6 @@ term allTests =
                 actual = λ_. printJson
                       Value{string = "hello world"},
                 expected = λ_. "\"hello world\""}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -180,7 +160,6 @@ term allTests =
               universal = UniversalTestCase{
                 actual = λ_. printJson Value{string = "say \"hi\""},
                 expected = λ_. "\"say \\\"hi\\\"\""}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -190,7 +169,6 @@ term allTests =
                 actual = λ_. printJson
                       Value{string = "path\\to\\file"},
                 expected = λ_. "\"path\\\\to\\\\file\""}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -200,7 +178,6 @@ term allTests =
                 actual = λ_. printJson
                       Value{string = "line1\nline2"},
                 expected = λ_. "\"line1\\nline2\""}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -210,7 +187,6 @@ term allTests =
                 actual = λ_. printJson
                       Value{string = "line1\rline2"},
                 expected = λ_. "\"line1\\rline2\""}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -219,7 +195,6 @@ term allTests =
               universal = UniversalTestCase{
                 actual = λ_. printJson Value{string = "col1\tcol2"},
                 expected = λ_. "\"col1\\tcol2\""}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -228,12 +203,10 @@ term allTests =
               universal = UniversalTestCase{
                 actual = λ_. printJson Value{string = "a\"b\\c\nd"},
                 expected = λ_. "\"a\\\"b\\\\c\\nd\""}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "arrays",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -242,7 +215,6 @@ term allTests =
               universal = UniversalTestCase{
                 actual = λ_. printJson Value{array = []},
                 expected = λ_. "[]"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -252,7 +224,6 @@ term allTests =
                 actual = λ_. printJson
                       Value{array = [Value{number = 1}]},
                 expected = λ_. "[1]"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -263,7 +234,6 @@ term allTests =
                       Value{
                         array = [Value{number = 1}, Value{number = 2}, Value{number = 3}]},
                 expected = λ_. "[1, 2, 3]"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -274,7 +244,6 @@ term allTests =
                       Value{
                         array = [Value{string = "a"}, Value{string = "b"}]},
                 expected = λ_. "[\"a\", \"b\"]"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -285,12 +254,10 @@ term allTests =
                       Value{
                         array = [Value{number = 1}, Value{string = "two"}, Value{boolean = true}, Value{null}]},
                 expected = λ_. "[1, \"two\", true, null]"}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "objects",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -299,7 +266,6 @@ term allTests =
               universal = UniversalTestCase{
                 actual = λ_. printJson Value{object = []},
                 expected = λ_. "{}"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -310,7 +276,6 @@ term allTests =
                       Value{
                         object = [("name", Value{string = "Alice"})]},
                 expected = λ_. "{\"name\": \"Alice\"}"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -321,7 +286,6 @@ term allTests =
                       Value{
                         object = [("a", Value{number = 1}), ("b", Value{number = 2})]},
                 expected = λ_. "{\"a\": 1, \"b\": 2}"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -332,12 +296,10 @@ term allTests =
                       Value{
                         object = [("count", Value{number = 42}), ("name", Value{string = "test"}), ("active", Value{boolean = true})]},
                 expected = λ_. "{\"count\": 42, \"name\": \"test\", \"active\": true}"}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "nested structures",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -348,7 +310,6 @@ term allTests =
                       Value{
                         array = [Value{array = [Value{number = 1}, Value{number = 2}]}, Value{array = [Value{number = 3}, Value{number = 4}]}]},
                 expected = λ_. "[[1, 2], [3, 4]]"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -359,7 +320,6 @@ term allTests =
                       Value{
                         object = [("items", Value{array = [Value{number = 1}, Value{number = 2}]})]},
                 expected = λ_. "{\"items\": [1, 2]}"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -370,7 +330,6 @@ term allTests =
                       Value{
                         array = [Value{object = [("id", Value{number = 1})]}, Value{object = [("id", Value{number = 2})]}]},
                 expected = λ_. "[{\"id\": 1}, {\"id\": 2}]"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -381,12 +340,10 @@ term allTests =
                       Value{
                         object = [("user", Value{object = [("name", Value{string = "Bob"})]})]},
                 expected = λ_. "{\"user\": {\"name\": \"Bob\"}}"}},
-            description = none,
             tags = [],
             provisions = []}]},
       TestGroup{
         name = "layout options",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -398,7 +355,6 @@ term allTests =
                       Value{
                         object = [("items", Value{array = [Value{number = 1}, Value{number = 2}]})]},
                 expected = λ_. "{\"items\": [1, 2]}"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -409,11 +365,9 @@ term allTests =
                       JsonWriterOptions{
                         compact = true,
                         indent = "  ",
-                        maxLineWidth = 120:int32,
-                        maxIndentDepth = none}
+                        maxLineWidth = 120:int32}
                       Value{array = []},
                 expected = λ_. "[]"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -424,11 +378,9 @@ term allTests =
                       JsonWriterOptions{
                         compact = true,
                         indent = "  ",
-                        maxLineWidth = 120:int32,
-                        maxIndentDepth = none}
+                        maxLineWidth = 120:int32}
                       Value{object = []},
                 expected = λ_. "{}"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -439,12 +391,10 @@ term allTests =
                       JsonWriterOptions{
                         compact = true,
                         indent = "  ",
-                        maxLineWidth = 120:int32,
-                        maxIndentDepth = none}
+                        maxLineWidth = 120:int32}
                       Value{
                         array = [Value{number = 1}, Value{number = 2}, Value{number = 3}]},
                 expected = λ_. "[1,2,3]"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -455,12 +405,10 @@ term allTests =
                       JsonWriterOptions{
                         compact = true,
                         indent = "  ",
-                        maxLineWidth = 120:int32,
-                        maxIndentDepth = none}
+                        maxLineWidth = 120:int32}
                       Value{
                         object = [("a", Value{number = 1}), ("b", Value{number = 2})]},
                 expected = λ_. "{\"a\":1,\"b\":2}"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -471,12 +419,10 @@ term allTests =
                       JsonWriterOptions{
                         compact = true,
                         indent = "  ",
-                        maxLineWidth = 120:int32,
-                        maxIndentDepth = none}
+                        maxLineWidth = 120:int32}
                       Value{
                         object = [("items", Value{array = [Value{number = 1}, Value{number = 2}]})]},
                 expected = λ_. "{\"items\":[1,2]}"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -487,12 +433,10 @@ term allTests =
                       JsonWriterOptions{
                         compact = false,
                         indent = "  ",
-                        maxLineWidth = 5:int32,
-                        maxIndentDepth = none}
+                        maxLineWidth = 5:int32}
                       Value{
                         array = [Value{number = 1}, Value{number = 2}, Value{number = 3}]},
                 expected = λ_. "[\n  1,\n  2,\n  3]"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -503,12 +447,10 @@ term allTests =
                       JsonWriterOptions{
                         compact = false,
                         indent = "    ",
-                        maxLineWidth = 5:int32,
-                        maxIndentDepth = none}
+                        maxLineWidth = 5:int32}
                       Value{
                         object = [("items", Value{array = [Value{number = 1}, Value{number = 2}]})]},
                 expected = λ_. "{\n    \"items\": [\n        1,\n        2]}"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -524,7 +466,6 @@ term allTests =
                       Value{
                         object = [("items", Value{array = [Value{number = 1}, Value{number = 2}]})]},
                 expected = λ_. "{\"items\": [1, 2]}"}},
-            description = none,
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
@@ -540,7 +481,6 @@ term allTests =
                       Value{
                         object = [("items", Value{array = [Value{number = 1}, Value{number = 2}]})]},
                 expected = λ_. "{\n  \"items\": [1, 2]}"}},
-            description = none,
             tags = [],
             provisions = []}]}],
     cases = []}

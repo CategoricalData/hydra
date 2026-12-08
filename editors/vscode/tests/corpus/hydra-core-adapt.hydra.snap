@@ -5543,14 +5543,6 @@
 #                                               ^ source.hydra
 #                                                ^^ source.hydra variable.other.hydra
 #                                                  ^^ source.hydra
->                            metadata = none,
-#^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                            ^^^^^^^^ source.hydra variable.other.member.hydra
-#                                    ^ source.hydra
-#                                     ^ source.hydra keyword.operator.equals.hydra
-#                                      ^ source.hydra
-#                                       ^^^^ source.hydra keyword.control.hydra
-#                                           ^^ source.hydra
 >                            signature = given (typeSchemeToTermSignature ts),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                            ^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -8424,14 +8416,6 @@
 #                            ^ source.hydra
 #                             ^^^^ source.hydra variable.other.hydra
 #                                 ^^ source.hydra
->                metadata = none,
-#^^^^^^^^^^^^^^^^ source.hydra
-#                ^^^^^^^^ source.hydra variable.other.member.hydra
-#                        ^ source.hydra
-#                         ^ source.hydra keyword.operator.equals.hydra
-#                          ^ source.hydra
-#                           ^^^^ source.hydra keyword.control.hydra
-#                               ^^ source.hydra
 >                body = TypeScheme{
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^ source.hydra variable.other.member.hydra

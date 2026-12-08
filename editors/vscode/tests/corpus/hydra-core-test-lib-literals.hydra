@@ -13,15 +13,12 @@ import hydra.core.testing
 term allTests =
   TestGroup{
     name = "hydra.core.lib.literals primitives",
-    description = none,
     subgroups = [
       TestGroup{
         name = "bigintToInt8",
-        description = none,
         subgroups = [
           TestGroup{
             name = "convertsInRange",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -48,7 +45,6 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int8 = 42:int8}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.bigintToInt8.convertsInRange"}]},
               TestCaseWithMetadata{
@@ -75,12 +71,10 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int8 = -42:int8}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.bigintToInt8.convertsInRange"}]}]},
           TestGroup{
             name = "wrapsTwosComplementOutOfRange",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -107,7 +101,6 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int8 = -128:int8}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.bigintToInt8.wrapsTwosComplementOutOfRange"}]},
               TestCaseWithMetadata{
@@ -134,17 +127,14 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int8 = -1:int8}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.bigintToInt8.wrapsTwosComplementOutOfRange"}]}]}],
         cases = []},
       TestGroup{
         name = "bigintToInt16",
-        description = none,
         subgroups = [
           TestGroup{
             name = "convertsInRange",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -171,7 +161,6 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int16 = 1000:int16}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.bigintToInt16.convertsInRange"}]},
               TestCaseWithMetadata{
@@ -198,12 +187,10 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int16 = -1000:int16}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.bigintToInt16.convertsInRange"}]}]},
           TestGroup{
             name = "wrapsTwosComplementOutOfRange",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -230,7 +217,6 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int16 = -32768:int16}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.bigintToInt16.wrapsTwosComplementOutOfRange"}]},
               TestCaseWithMetadata{
@@ -257,17 +243,14 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int16 = -1:int16}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.bigintToInt16.wrapsTwosComplementOutOfRange"}]}]}],
         cases = []},
       TestGroup{
         name = "bigintToInt32",
-        description = none,
         subgroups = [
           TestGroup{
             name = "convertsInRange",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -294,7 +277,6 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = 42:int32}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.bigintToInt32.convertsInRange"}]},
               TestCaseWithMetadata{
@@ -321,7 +303,6 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = -42:int32}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.bigintToInt32.convertsInRange"}]},
               TestCaseWithMetadata{
@@ -348,12 +329,10 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = 0:int32}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.bigintToInt32.convertsInRange"}]}]},
           TestGroup{
             name = "wrapsTwosComplementOutOfRange",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -380,7 +359,6 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = -2147483648:int32}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.bigintToInt32.wrapsTwosComplementOutOfRange"}]},
               TestCaseWithMetadata{
@@ -407,13 +385,11 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 int32 = -1:int32}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.bigintToInt32.wrapsTwosComplementOutOfRange"}]}]}],
         cases = []},
       TestGroup{
         name = "convertsInRange",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -440,7 +416,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             int64 = 1000000:int64}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.bigintToInt64.convertsInRange"}]},
           TestCaseWithMetadata{
@@ -467,12 +442,10 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             int64 = -1000000:int64}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.bigintToInt64.convertsInRange"}]}]},
       TestGroup{
         name = "convertsInRange",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -499,7 +472,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             uint8 = 0:uint8}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.bigintToUint8.convertsInRange"}]},
           TestCaseWithMetadata{
@@ -526,12 +498,10 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             uint8 = 100:uint8}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.bigintToUint8.convertsInRange"}]}]},
       TestGroup{
         name = "convertsInRange",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -558,7 +528,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             uint16 = 0:uint16}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.bigintToUint16.convertsInRange"}]},
           TestCaseWithMetadata{
@@ -585,12 +554,10 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             uint16 = 1000:uint16}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.bigintToUint16.convertsInRange"}]}]},
       TestGroup{
         name = "convertsInRange",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -617,7 +584,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             uint32 = 0:uint32}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.bigintToUint32.convertsInRange"}]},
           TestCaseWithMetadata{
@@ -644,12 +610,10 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             uint32 = 100000:uint32}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.bigintToUint32.convertsInRange"}]}]},
       TestGroup{
         name = "convertsInRange",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -676,7 +640,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             uint64 = 0:uint64}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.bigintToUint64.convertsInRange"}]},
           TestCaseWithMetadata{
@@ -703,12 +666,10 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             uint64 = 1000000:uint64}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.bigintToUint64.convertsInRange"}]}]},
       TestGroup{
         name = "losslessConversion",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -735,7 +696,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             bigint = 42:bigint}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.int8ToBigint.losslessConversion"}]},
           TestCaseWithMetadata{
@@ -762,7 +722,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             bigint = -42:bigint}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.int8ToBigint.losslessConversion"}]},
           TestCaseWithMetadata{
@@ -789,7 +748,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             bigint = 127:bigint}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.int8ToBigint.losslessConversion"}]},
           TestCaseWithMetadata{
@@ -816,12 +774,10 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             bigint = -128:bigint}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.int8ToBigint.losslessConversion"}]}]},
       TestGroup{
         name = "losslessConversion",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -848,7 +804,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             bigint = 1000:bigint}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.int16ToBigint.losslessConversion"}]},
           TestCaseWithMetadata{
@@ -875,12 +830,10 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             bigint = -1000:bigint}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.int16ToBigint.losslessConversion"}]}]},
       TestGroup{
         name = "losslessConversion",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -907,7 +860,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             bigint = 42:bigint}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.int32ToBigint.losslessConversion"}]},
           TestCaseWithMetadata{
@@ -934,7 +886,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             bigint = -42:bigint}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.int32ToBigint.losslessConversion"}]},
           TestCaseWithMetadata{
@@ -961,12 +912,10 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             bigint = 0:bigint}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.int32ToBigint.losslessConversion"}]}]},
       TestGroup{
         name = "losslessConversion",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -993,7 +942,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             bigint = 1000000:bigint}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.int64ToBigint.losslessConversion"}]},
           TestCaseWithMetadata{
@@ -1020,12 +968,10 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             bigint = -1000000:bigint}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.int64ToBigint.losslessConversion"}]}]},
       TestGroup{
         name = "losslessConversion",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1052,7 +998,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             bigint = 0:bigint}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.uint8ToBigint.losslessConversion"}]},
           TestCaseWithMetadata{
@@ -1079,12 +1024,10 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             bigint = 255:bigint}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.uint8ToBigint.losslessConversion"}]}]},
       TestGroup{
         name = "losslessConversion",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1111,7 +1054,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             bigint = 0:bigint}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.uint16ToBigint.losslessConversion"}]},
           TestCaseWithMetadata{
@@ -1138,12 +1080,10 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             bigint = 1000:bigint}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.uint16ToBigint.losslessConversion"}]}]},
       TestGroup{
         name = "losslessConversion",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1170,7 +1110,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             bigint = 0:bigint}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.uint32ToBigint.losslessConversion"}]},
           TestCaseWithMetadata{
@@ -1197,12 +1136,10 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             bigint = 100000:bigint}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.uint32ToBigint.losslessConversion"}]}]},
       TestGroup{
         name = "losslessConversion",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1229,7 +1166,6 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             bigint = 0:bigint}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.uint64ToBigint.losslessConversion"}]},
           TestCaseWithMetadata{
@@ -1256,12 +1192,10 @@ term allTests =
                         literal = Literal{
                           integer = IntegerValue{
                             bigint = 1000000:bigint}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.uint64ToBigint.losslessConversion"}]}]},
       TestGroup{
         name = "losslessWidening",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1288,7 +1222,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = 2.5:float64}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.float32ToFloat64.losslessWidening"}]},
           TestCaseWithMetadata{
@@ -1315,7 +1248,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = -2.5:float64}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.float32ToFloat64.losslessWidening"}]},
           TestCaseWithMetadata{
@@ -1342,12 +1274,10 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = 0.0:float64}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.float32ToFloat64.losslessWidening"}]}]},
       TestGroup{
         name = "convertsExactlyRepresentableValues",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1374,7 +1304,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float32 = 2.5:float32}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.float64ToFloat32.convertsExactlyRepresentableValues"}]},
           TestCaseWithMetadata{
@@ -1401,7 +1330,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float32 = -2.5:float32}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.float64ToFloat32.convertsExactlyRepresentableValues"}]},
           TestCaseWithMetadata{
@@ -1428,12 +1356,10 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float32 = 0.0:float32}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.float64ToFloat32.convertsExactlyRepresentableValues"}]}]},
       TestGroup{
         name = "losslessConversion",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1459,7 +1385,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           decimal = 42}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.bigintToDecimal.losslessConversion"}]},
           TestCaseWithMetadata{
@@ -1485,7 +1410,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           decimal = -42}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.bigintToDecimal.losslessConversion"}]},
           TestCaseWithMetadata{
@@ -1511,16 +1435,13 @@ term allTests =
                       Term{
                         literal = Literal{
                           decimal = 0}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.bigintToDecimal.losslessConversion"}]}]},
       TestGroup{
         name = "decimalToBigint",
-        description = none,
         subgroups = [
           TestGroup{
             name = "convertsWholeNumbers",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -1546,7 +1467,6 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 bigint = 42:bigint}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.decimalToBigint.convertsWholeNumbers"}]},
               TestCaseWithMetadata{
@@ -1572,7 +1492,6 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 bigint = -42:bigint}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.decimalToBigint.convertsWholeNumbers"}]},
               TestCaseWithMetadata{
@@ -1598,12 +1517,10 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 bigint = 0:bigint}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.decimalToBigint.convertsWholeNumbers"}]}]},
           TestGroup{
             name = "truncatesFractionTowardZero",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -1629,7 +1546,6 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 bigint = 42:bigint}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.decimalToBigint.truncatesFractionTowardZero"}]},
               TestCaseWithMetadata{
@@ -1655,13 +1571,11 @@ term allTests =
                             literal = Literal{
                               integer = IntegerValue{
                                 bigint = 43:bigint}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.decimalToBigint.truncatesFractionTowardZero"}]}]}],
         cases = []},
       TestGroup{
         name = "convertsExactlyRepresentableValues",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1687,7 +1601,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float32 = 0.0:float32}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.decimalToFloat32.convertsExactlyRepresentableValues"}]},
           TestCaseWithMetadata{
@@ -1713,7 +1626,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float32 = 2.0:float32}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.decimalToFloat32.convertsExactlyRepresentableValues"}]},
           TestCaseWithMetadata{
@@ -1739,12 +1651,10 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float32 = -2.0:float32}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.decimalToFloat32.convertsExactlyRepresentableValues"}]}]},
       TestGroup{
         name = "convertsExactlyRepresentableValues",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -1770,7 +1680,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = 0.0:float64}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.decimalToFloat64.convertsExactlyRepresentableValues"}]},
           TestCaseWithMetadata{
@@ -1796,7 +1705,6 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = 2.0:float64}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.decimalToFloat64.convertsExactlyRepresentableValues"}]},
           TestCaseWithMetadata{
@@ -1822,16 +1730,13 @@ term allTests =
                         literal = Literal{
                           float = FloatValue{
                             float64 = -2.0:float64}}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.decimalToFloat64.convertsExactlyRepresentableValues"}]}]},
       TestGroup{
         name = "float32ToDecimal",
-        description = none,
         subgroups = [
           TestGroup{
             name = "convertsExactlyRepresentableValues",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -1857,7 +1762,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               decimal = 0}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.float32ToDecimal.convertsExactlyRepresentableValues"}]},
               TestCaseWithMetadata{
@@ -1883,7 +1787,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               decimal = 2}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.float32ToDecimal.convertsExactlyRepresentableValues"}]},
               TestCaseWithMetadata{
@@ -1909,12 +1812,10 @@ term allTests =
                           Term{
                             literal = Literal{
                               decimal = -2}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.float32ToDecimal.convertsExactlyRepresentableValues"}]}]},
           TestGroup{
             name = "convertsToMinimalScale",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -1940,7 +1841,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               decimal = 0.1}}}},
-                description = none,
                 tags = [Tag{"scaleDistinct"}],
                 provisions = [Name{"hydra.core.lib.literals.float32ToDecimal.convertsToMinimalScale"}]},
               TestCaseWithMetadata{
@@ -1966,7 +1866,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               decimal = 0.00001}}}},
-                description = none,
                 tags = [Tag{"scaleDistinct"}],
                 provisions = [Name{"hydra.core.lib.literals.float32ToDecimal.convertsToMinimalScale"}]},
               TestCaseWithMetadata{
@@ -1992,17 +1891,14 @@ term allTests =
                           Term{
                             literal = Literal{
                               decimal = 10000000000000000}}}},
-                description = none,
                 tags = [Tag{"scaleDistinct"}],
                 provisions = [Name{"hydra.core.lib.literals.float32ToDecimal.convertsToMinimalScale"}]}]}],
         cases = []},
       TestGroup{
         name = "float64ToDecimal",
-        description = none,
         subgroups = [
           TestGroup{
             name = "convertsExactlyRepresentableValues",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -2028,7 +1924,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               decimal = 0}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.float64ToDecimal.convertsExactlyRepresentableValues"}]},
               TestCaseWithMetadata{
@@ -2054,7 +1949,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               decimal = 2}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.float64ToDecimal.convertsExactlyRepresentableValues"}]},
               TestCaseWithMetadata{
@@ -2080,12 +1974,10 @@ term allTests =
                           Term{
                             literal = Literal{
                               decimal = -2}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.float64ToDecimal.convertsExactlyRepresentableValues"}]}]},
           TestGroup{
             name = "convertsToMinimalScale",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -2111,7 +2003,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               decimal = 0.00001}}}},
-                description = none,
                 tags = [Tag{"scaleDistinct"}],
                 provisions = [Name{"hydra.core.lib.literals.float64ToDecimal.convertsToMinimalScale"}]},
               TestCaseWithMetadata{
@@ -2137,7 +2028,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               decimal = 0.0002}}}},
-                description = none,
                 tags = [Tag{"scaleDistinct"}],
                 provisions = [Name{"hydra.core.lib.literals.float64ToDecimal.convertsToMinimalScale"}]},
               TestCaseWithMetadata{
@@ -2163,7 +2053,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               decimal = 0.000001}}}},
-                description = none,
                 tags = [Tag{"scaleDistinct"}],
                 provisions = [Name{"hydra.core.lib.literals.float64ToDecimal.convertsToMinimalScale"}]},
               TestCaseWithMetadata{
@@ -2189,7 +2078,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               decimal = 10000000000000000}}}},
-                description = none,
                 tags = [Tag{"scaleDistinct"}],
                 provisions = [Name{"hydra.core.lib.literals.float64ToDecimal.convertsToMinimalScale"}]},
               TestCaseWithMetadata{
@@ -2215,7 +2103,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               decimal = 100}}}},
-                description = none,
                 tags = [Tag{"scaleDistinct"}],
                 provisions = [Name{"hydra.core.lib.literals.float64ToDecimal.convertsToMinimalScale"}]},
               TestCaseWithMetadata{
@@ -2241,13 +2128,11 @@ term allTests =
                           Term{
                             literal = Literal{
                               decimal = 5.0e-324}}}},
-                description = none,
                 tags = [Tag{"scaleDistinct"}],
                 provisions = [Name{"hydra.core.lib.literals.float64ToDecimal.convertsToMinimalScale"}]}]}],
         cases = []},
       TestGroup{
         name = "rendersCanonicalDecimal",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -2272,7 +2157,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "0"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printDecimal.rendersCanonicalDecimal"}]},
           TestCaseWithMetadata{
@@ -2297,7 +2181,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "42"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printDecimal.rendersCanonicalDecimal"}]},
           TestCaseWithMetadata{
@@ -2322,7 +2205,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "-42"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printDecimal.rendersCanonicalDecimal"}]},
           TestCaseWithMetadata{
@@ -2347,7 +2229,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "3.14"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printDecimal.rendersCanonicalDecimal"}]},
           TestCaseWithMetadata{
@@ -2372,16 +2253,13 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "-2.5"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printDecimal.rendersCanonicalDecimal"}]}]},
       TestGroup{
         name = "parseDecimal",
-        description = none,
         subgroups = [
           TestGroup{
             name = "parsesValidLiterals",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -2407,7 +2285,6 @@ term allTests =
                             optional = given Term{
                                 literal = Literal{
                                   decimal = 3.14}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseDecimal.parsesValidLiterals"}]},
               TestCaseWithMetadata{
@@ -2433,7 +2310,6 @@ term allTests =
                             optional = given Term{
                                 literal = Literal{
                                   decimal = 0}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseDecimal.parsesValidLiterals"}]},
               TestCaseWithMetadata{
@@ -2459,12 +2335,10 @@ term allTests =
                             optional = given Term{
                                 literal = Literal{
                                   decimal = -42}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseDecimal.parsesValidLiterals"}]}]},
           TestGroup{
             name = "noneOnInvalidInput",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -2486,13 +2360,11 @@ term allTests =
                                   literal = Literal{
                                     string = "abc"}}}}),
                     expected = λ_. `term` Term{optional = none}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseDecimal.noneOnInvalidInput"}]}]}],
         cases = []},
       TestGroup{
         name = "rendersCanonicalDecimal",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -2518,7 +2390,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "42"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printInt8.rendersCanonicalDecimal"}]},
           TestCaseWithMetadata{
@@ -2544,12 +2415,10 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "-42"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printInt8.rendersCanonicalDecimal"}]}]},
       TestGroup{
         name = "rendersCanonicalDecimal",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -2575,7 +2444,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "1000"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printInt16.rendersCanonicalDecimal"}]},
           TestCaseWithMetadata{
@@ -2601,12 +2469,10 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "-1000"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printInt16.rendersCanonicalDecimal"}]}]},
       TestGroup{
         name = "rendersCanonicalDecimal",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -2632,7 +2498,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "42"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printInt32.rendersCanonicalDecimal"}]},
           TestCaseWithMetadata{
@@ -2658,7 +2523,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "-42"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printInt32.rendersCanonicalDecimal"}]},
           TestCaseWithMetadata{
@@ -2684,12 +2548,10 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "0"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printInt32.rendersCanonicalDecimal"}]}]},
       TestGroup{
         name = "rendersCanonicalDecimal",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -2715,7 +2577,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "1000000"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printInt64.rendersCanonicalDecimal"}]},
           TestCaseWithMetadata{
@@ -2741,12 +2602,10 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "-1000000"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printInt64.rendersCanonicalDecimal"}]}]},
       TestGroup{
         name = "rendersCanonicalDecimal",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -2772,7 +2631,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "0"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printUint8.rendersCanonicalDecimal"}]},
           TestCaseWithMetadata{
@@ -2798,12 +2656,10 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "255"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printUint8.rendersCanonicalDecimal"}]}]},
       TestGroup{
         name = "rendersCanonicalDecimal",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -2829,7 +2685,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "0"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printUint16.rendersCanonicalDecimal"}]},
           TestCaseWithMetadata{
@@ -2855,12 +2710,10 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "1000"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printUint16.rendersCanonicalDecimal"}]}]},
       TestGroup{
         name = "rendersCanonicalDecimal",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -2886,7 +2739,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "0"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printUint32.rendersCanonicalDecimal"}]},
           TestCaseWithMetadata{
@@ -2912,12 +2764,10 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "100000"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printUint32.rendersCanonicalDecimal"}]}]},
       TestGroup{
         name = "rendersCanonicalDecimal",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -2943,7 +2793,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "0"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printUint64.rendersCanonicalDecimal"}]},
           TestCaseWithMetadata{
@@ -2969,12 +2818,10 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "1000000"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printUint64.rendersCanonicalDecimal"}]}]},
       TestGroup{
         name = "rendersCanonicalDecimal",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -3000,7 +2847,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "42"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printBigint.rendersCanonicalDecimal"}]},
           TestCaseWithMetadata{
@@ -3026,7 +2872,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "-42"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printBigint.rendersCanonicalDecimal"}]},
           TestCaseWithMetadata{
@@ -3052,12 +2897,10 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "0"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printBigint.rendersCanonicalDecimal"}]}]},
       TestGroup{
         name = "rendersRoundTrippableRepresentation",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -3083,7 +2926,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "3.14"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printFloat32.rendersRoundTrippableRepresentation"}]},
           TestCaseWithMetadata{
@@ -3109,7 +2951,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "-2.5"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printFloat32.rendersRoundTrippableRepresentation"}]},
           TestCaseWithMetadata{
@@ -3135,7 +2976,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "0.0"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printFloat32.rendersRoundTrippableRepresentation"}]},
           TestCaseWithMetadata{
@@ -3161,7 +3001,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "-0.0"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printFloat32.rendersRoundTrippableRepresentation"}]},
           TestCaseWithMetadata{
@@ -3187,7 +3026,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "5.0e-2"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printFloat32.rendersRoundTrippableRepresentation"}]},
           TestCaseWithMetadata{
@@ -3213,7 +3051,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "3.0e-2"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printFloat32.rendersRoundTrippableRepresentation"}]},
           TestCaseWithMetadata{
@@ -3239,7 +3076,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "1.0e-3"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printFloat32.rendersRoundTrippableRepresentation"}]},
           TestCaseWithMetadata{
@@ -3265,7 +3101,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "0.1"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printFloat32.rendersRoundTrippableRepresentation"}]},
           TestCaseWithMetadata{
@@ -3291,7 +3126,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "9999999.0"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printFloat32.rendersRoundTrippableRepresentation"}]},
           TestCaseWithMetadata{
@@ -3317,7 +3151,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "1.0e7"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printFloat32.rendersRoundTrippableRepresentation"}]},
           TestCaseWithMetadata{
@@ -3343,12 +3176,10 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "1.0e-45"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printFloat32.rendersRoundTrippableRepresentation"}]}]},
       TestGroup{
         name = "rendersRoundTrippableRepresentation",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -3374,7 +3205,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "3.14159"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printFloat64.rendersRoundTrippableRepresentation"}]},
           TestCaseWithMetadata{
@@ -3400,7 +3230,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "0.0"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printFloat64.rendersRoundTrippableRepresentation"}]},
           TestCaseWithMetadata{
@@ -3426,7 +3255,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "-0.0"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printFloat64.rendersRoundTrippableRepresentation"}]},
           TestCaseWithMetadata{
@@ -3452,7 +3280,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "5.0e-2"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printFloat64.rendersRoundTrippableRepresentation"}]},
           TestCaseWithMetadata{
@@ -3478,7 +3305,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "3.0e-2"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printFloat64.rendersRoundTrippableRepresentation"}]},
           TestCaseWithMetadata{
@@ -3504,7 +3330,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "1.0e-3"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printFloat64.rendersRoundTrippableRepresentation"}]},
           TestCaseWithMetadata{
@@ -3530,7 +3355,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "0.1"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printFloat64.rendersRoundTrippableRepresentation"}]},
           TestCaseWithMetadata{
@@ -3556,7 +3380,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "9999999.0"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printFloat64.rendersRoundTrippableRepresentation"}]},
           TestCaseWithMetadata{
@@ -3582,7 +3405,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "1.0e7"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printFloat64.rendersRoundTrippableRepresentation"}]},
           TestCaseWithMetadata{
@@ -3608,12 +3430,10 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "5.0e-324"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printFloat64.rendersRoundTrippableRepresentation"}]}]},
       TestGroup{
         name = "rendersLowercaseLiterals",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -3638,7 +3458,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "true"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printBoolean.rendersLowercaseLiterals"}]},
           TestCaseWithMetadata{
@@ -3663,16 +3482,13 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "false"}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.printBoolean.rendersLowercaseLiterals"}]}]},
       TestGroup{
         name = "printString",
-        description = none,
         subgroups = [
           TestGroup{
             name = "quotesAndPassesThroughPlainCharacters",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -3697,7 +3513,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               string = "\"hello\""}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.printString.quotesAndPassesThroughPlainCharacters"}]},
               TestCaseWithMetadata{
@@ -3722,12 +3537,10 @@ term allTests =
                           Term{
                             literal = Literal{
                               string = "\"\""}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.printString.quotesAndPassesThroughPlainCharacters"}]}]},
           TestGroup{
             name = "escapesNonAsciiAsDecimalCodes",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -3752,7 +3565,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               string = "\"caf\\233\""}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.printString.escapesNonAsciiAsDecimalCodes"}]},
               TestCaseWithMetadata{
@@ -3777,7 +3589,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               string = "\"\\955\""}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.printString.escapesNonAsciiAsDecimalCodes"}]},
               TestCaseWithMetadata{
@@ -3802,12 +3613,10 @@ term allTests =
                           Term{
                             literal = Literal{
                               string = "\"A\\233B\""}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.printString.escapesNonAsciiAsDecimalCodes"}]}]},
           TestGroup{
             name = "escapesNamedControlCharacters",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -3832,7 +3641,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               string = "\"\\t\""}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.printString.escapesNamedControlCharacters"}]},
               TestCaseWithMetadata{
@@ -3857,7 +3665,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               string = "\"\\n\""}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.printString.escapesNamedControlCharacters"}]},
               TestCaseWithMetadata{
@@ -3882,7 +3689,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               string = "\"\\r\""}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.printString.escapesNamedControlCharacters"}]},
               TestCaseWithMetadata{
@@ -3907,7 +3713,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               string = "\"\\\\\""}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.printString.escapesNamedControlCharacters"}]},
               TestCaseWithMetadata{
@@ -3932,7 +3737,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               string = "\"\\\"\""}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.printString.escapesNamedControlCharacters"}]},
               TestCaseWithMetadata{
@@ -3957,7 +3761,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               string = "\"\\NUL\""}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.printString.escapesNamedControlCharacters"}]},
               TestCaseWithMetadata{
@@ -3982,7 +3785,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               string = "\"\\a\""}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.printString.escapesNamedControlCharacters"}]},
               TestCaseWithMetadata{
@@ -4007,7 +3809,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               string = "\"\\b\""}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.printString.escapesNamedControlCharacters"}]},
               TestCaseWithMetadata{
@@ -4032,7 +3833,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               string = "\"\\f\""}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.printString.escapesNamedControlCharacters"}]},
               TestCaseWithMetadata{
@@ -4057,7 +3857,6 @@ term allTests =
                           Term{
                             literal = Literal{
                               string = "\"\\v\""}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.printString.escapesNamedControlCharacters"}]},
               TestCaseWithMetadata{
@@ -4082,17 +3881,14 @@ term allTests =
                           Term{
                             literal = Literal{
                               string = "\"\\DEL\""}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.printString.escapesNamedControlCharacters"}]}]}],
         cases = []},
       TestGroup{
         name = "parseInt8",
-        description = none,
         subgroups = [
           TestGroup{
             name = "parsesValidLiterals",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -4119,7 +3915,6 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     int8 = 42:int8}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseInt8.parsesValidLiterals"}]},
               TestCaseWithMetadata{
@@ -4146,7 +3941,6 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     int8 = -42:int8}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseInt8.parsesValidLiterals"}]},
               TestCaseWithMetadata{
@@ -4173,7 +3967,6 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     int8 = 127:int8}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseInt8.parsesValidLiterals"}]},
               TestCaseWithMetadata{
@@ -4200,12 +3993,10 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     int8 = -128:int8}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseInt8.parsesValidLiterals"}]}]},
           TestGroup{
             name = "noneOnOutOfRangeOrInvalidInput",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -4227,7 +4018,6 @@ term allTests =
                                   literal = Literal{
                                     string = "abc"}}}}),
                     expected = λ_. `term` Term{optional = none}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseInt8.noneOnOutOfRangeOrInvalidInput"}]},
               TestCaseWithMetadata{
@@ -4249,17 +4039,14 @@ term allTests =
                                   literal = Literal{
                                     string = "128"}}}}),
                     expected = λ_. `term` Term{optional = none}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseInt8.noneOnOutOfRangeOrInvalidInput"}]}]}],
         cases = []},
       TestGroup{
         name = "parseInt16",
-        description = none,
         subgroups = [
           TestGroup{
             name = "parsesValidLiterals",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -4286,7 +4073,6 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     int16 = 1000:int16}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseInt16.parsesValidLiterals"}]},
               TestCaseWithMetadata{
@@ -4313,12 +4099,10 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     int16 = -1000:int16}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseInt16.parsesValidLiterals"}]}]},
           TestGroup{
             name = "noneOnInvalidInput",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -4340,17 +4124,14 @@ term allTests =
                                   literal = Literal{
                                     string = "abc"}}}}),
                     expected = λ_. `term` Term{optional = none}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseInt16.noneOnInvalidInput"}]}]}],
         cases = []},
       TestGroup{
         name = "parseInt32",
-        description = none,
         subgroups = [
           TestGroup{
             name = "parsesValidLiterals",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -4377,7 +4158,6 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     int32 = 42:int32}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseInt32.parsesValidLiterals"}]},
               TestCaseWithMetadata{
@@ -4404,12 +4184,10 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     int32 = -42:int32}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseInt32.parsesValidLiterals"}]}]},
           TestGroup{
             name = "noneOnInvalidInput",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -4431,17 +4209,14 @@ term allTests =
                                   literal = Literal{
                                     string = "abc"}}}}),
                     expected = λ_. `term` Term{optional = none}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseInt32.noneOnInvalidInput"}]}]}],
         cases = []},
       TestGroup{
         name = "parseInt64",
-        description = none,
         subgroups = [
           TestGroup{
             name = "parsesValidLiterals",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -4468,7 +4243,6 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     int64 = 1000000:int64}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseInt64.parsesValidLiterals"}]},
               TestCaseWithMetadata{
@@ -4495,12 +4269,10 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     int64 = -1000000:int64}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseInt64.parsesValidLiterals"}]}]},
           TestGroup{
             name = "noneOnInvalidInput",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -4522,17 +4294,14 @@ term allTests =
                                   literal = Literal{
                                     string = "abc"}}}}),
                     expected = λ_. `term` Term{optional = none}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseInt64.noneOnInvalidInput"}]}]}],
         cases = []},
       TestGroup{
         name = "parseUint8",
-        description = none,
         subgroups = [
           TestGroup{
             name = "parsesValidLiterals",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -4559,7 +4328,6 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     uint8 = 0:uint8}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseUint8.parsesValidLiterals"}]},
               TestCaseWithMetadata{
@@ -4586,7 +4354,6 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     uint8 = 100:uint8}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseUint8.parsesValidLiterals"}]},
               TestCaseWithMetadata{
@@ -4613,12 +4380,10 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     uint8 = 255:uint8}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseUint8.parsesValidLiterals"}]}]},
           TestGroup{
             name = "noneOnInvalidOrNegativeInput",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -4640,7 +4405,6 @@ term allTests =
                                   literal = Literal{
                                     string = "abc"}}}}),
                     expected = λ_. `term` Term{optional = none}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseUint8.noneOnInvalidOrNegativeInput"}]},
               TestCaseWithMetadata{
@@ -4662,17 +4426,14 @@ term allTests =
                                   literal = Literal{
                                     string = "-1"}}}}),
                     expected = λ_. `term` Term{optional = none}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseUint8.noneOnInvalidOrNegativeInput"}]}]}],
         cases = []},
       TestGroup{
         name = "parseUint16",
-        description = none,
         subgroups = [
           TestGroup{
             name = "parsesValidLiterals",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -4699,7 +4460,6 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     uint16 = 0:uint16}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseUint16.parsesValidLiterals"}]},
               TestCaseWithMetadata{
@@ -4726,12 +4486,10 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     uint16 = 1000:uint16}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseUint16.parsesValidLiterals"}]}]},
           TestGroup{
             name = "noneOnInvalidOrNegativeInput",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -4753,7 +4511,6 @@ term allTests =
                                   literal = Literal{
                                     string = "abc"}}}}),
                     expected = λ_. `term` Term{optional = none}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseUint16.noneOnInvalidOrNegativeInput"}]},
               TestCaseWithMetadata{
@@ -4775,17 +4532,14 @@ term allTests =
                                   literal = Literal{
                                     string = "-1"}}}}),
                     expected = λ_. `term` Term{optional = none}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseUint16.noneOnInvalidOrNegativeInput"}]}]}],
         cases = []},
       TestGroup{
         name = "parseUint32",
-        description = none,
         subgroups = [
           TestGroup{
             name = "parsesValidLiterals",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -4812,7 +4566,6 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     uint32 = 0:uint32}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseUint32.parsesValidLiterals"}]},
               TestCaseWithMetadata{
@@ -4839,7 +4592,6 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     uint32 = 100000:uint32}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseUint32.parsesValidLiterals"}]},
               TestCaseWithMetadata{
@@ -4866,12 +4618,10 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     uint32 = 4294967295:uint32}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseUint32.parsesValidLiterals"}]}]},
           TestGroup{
             name = "noneOnInvalidOrNegativeInput",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -4893,7 +4643,6 @@ term allTests =
                                   literal = Literal{
                                     string = "abc"}}}}),
                     expected = λ_. `term` Term{optional = none}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseUint32.noneOnInvalidOrNegativeInput"}]},
               TestCaseWithMetadata{
@@ -4915,12 +4664,10 @@ term allTests =
                                   literal = Literal{
                                     string = "-1"}}}}),
                     expected = λ_. `term` Term{optional = none}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseUint32.noneOnInvalidOrNegativeInput"}]}]},
           TestGroup{
             name = "noneOnOverflow",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -4942,17 +4689,14 @@ term allTests =
                                   literal = Literal{
                                     string = "4294967296"}}}}),
                     expected = λ_. `term` Term{optional = none}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseUint32.noneOnOverflow"}]}]}],
         cases = []},
       TestGroup{
         name = "parseUint64",
-        description = none,
         subgroups = [
           TestGroup{
             name = "parsesValidLiterals",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -4979,7 +4723,6 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     uint64 = 0:uint64}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseUint64.parsesValidLiterals"}]},
               TestCaseWithMetadata{
@@ -5006,7 +4749,6 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     uint64 = 1000000:uint64}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseUint64.parsesValidLiterals"}]},
               TestCaseWithMetadata{
@@ -5033,12 +4775,10 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     uint64 = 9007199254740991:uint64}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseUint64.parsesValidLiterals"}]}]},
           TestGroup{
             name = "noneOnInvalidOrNegativeInput",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -5060,7 +4800,6 @@ term allTests =
                                   literal = Literal{
                                     string = "abc"}}}}),
                     expected = λ_. `term` Term{optional = none}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseUint64.noneOnInvalidOrNegativeInput"}]},
               TestCaseWithMetadata{
@@ -5082,12 +4821,10 @@ term allTests =
                                   literal = Literal{
                                     string = "-1"}}}}),
                     expected = λ_. `term` Term{optional = none}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseUint64.noneOnInvalidOrNegativeInput"}]}]},
           TestGroup{
             name = "noneOnOverflow",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -5109,17 +4846,14 @@ term allTests =
                                   literal = Literal{
                                     string = "18446744073709551616"}}}}),
                     expected = λ_. `term` Term{optional = none}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseUint64.noneOnOverflow"}]}]}],
         cases = []},
       TestGroup{
         name = "parseBigint",
-        description = none,
         subgroups = [
           TestGroup{
             name = "parsesValidLiterals",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -5146,7 +4880,6 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     bigint = 42:bigint}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseBigint.parsesValidLiterals"}]},
               TestCaseWithMetadata{
@@ -5173,7 +4906,6 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     bigint = -42:bigint}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseBigint.parsesValidLiterals"}]},
               TestCaseWithMetadata{
@@ -5200,7 +4932,6 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     bigint = 0:bigint}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseBigint.parsesValidLiterals"}]},
               TestCaseWithMetadata{
@@ -5227,12 +4958,10 @@ term allTests =
                                 literal = Literal{
                                   integer = IntegerValue{
                                     bigint = 123456789012345678901234567890:bigint}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseBigint.parsesValidLiterals"}]}]},
           TestGroup{
             name = "noneOnInvalidInput",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -5254,17 +4983,14 @@ term allTests =
                                   literal = Literal{
                                     string = "abc"}}}}),
                     expected = λ_. `term` Term{optional = none}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseBigint.noneOnInvalidInput"}]}]}],
         cases = []},
       TestGroup{
         name = "parseFloat32",
-        description = none,
         subgroups = [
           TestGroup{
             name = "parsesValidLiterals",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -5291,7 +5017,6 @@ term allTests =
                                 literal = Literal{
                                   float = FloatValue{
                                     float32 = 3.14:float32}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseFloat32.parsesValidLiterals"}]},
               TestCaseWithMetadata{
@@ -5318,12 +5043,10 @@ term allTests =
                                 literal = Literal{
                                   float = FloatValue{
                                     float32 = -2.5:float32}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseFloat32.parsesValidLiterals"}]}]},
           TestGroup{
             name = "noneOnInvalidInput",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -5345,17 +5068,14 @@ term allTests =
                                   literal = Literal{
                                     string = "abc"}}}}),
                     expected = λ_. `term` Term{optional = none}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseFloat32.noneOnInvalidInput"}]}]}],
         cases = []},
       TestGroup{
         name = "parseFloat64",
-        description = none,
         subgroups = [
           TestGroup{
             name = "parsesValidLiterals",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -5382,7 +5102,6 @@ term allTests =
                                 literal = Literal{
                                   float = FloatValue{
                                     float64 = 3.14159:float64}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseFloat64.parsesValidLiterals"}]},
               TestCaseWithMetadata{
@@ -5409,12 +5128,10 @@ term allTests =
                                 literal = Literal{
                                   float = FloatValue{
                                     float64 = -2.71828:float64}}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseFloat64.parsesValidLiterals"}]}]},
           TestGroup{
             name = "noneOnInvalidInput",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -5436,17 +5153,14 @@ term allTests =
                                   literal = Literal{
                                     string = "abc"}}}}),
                     expected = λ_. `term` Term{optional = none}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseFloat64.noneOnInvalidInput"}]}]}],
         cases = []},
       TestGroup{
         name = "parseBoolean",
-        description = none,
         subgroups = [
           TestGroup{
             name = "parsesExactLowercaseLiterals",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -5472,7 +5186,6 @@ term allTests =
                             optional = given Term{
                                 literal = Literal{
                                   boolean = true}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseBoolean.parsesExactLowercaseLiterals"}]},
               TestCaseWithMetadata{
@@ -5498,12 +5211,10 @@ term allTests =
                             optional = given Term{
                                 literal = Literal{
                                   boolean = false}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseBoolean.parsesExactLowercaseLiterals"}]}]},
           TestGroup{
             name = "noneOnInvalidInput",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -5525,17 +5236,14 @@ term allTests =
                                   literal = Literal{
                                     string = "yes"}}}}),
                     expected = λ_. `term` Term{optional = none}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseBoolean.noneOnInvalidInput"}]}]}],
         cases = []},
       TestGroup{
         name = "parseString",
-        description = none,
         subgroups = [
           TestGroup{
             name = "parsesQuotedLiterals",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -5561,7 +5269,6 @@ term allTests =
                             optional = given Term{
                                 literal = Literal{
                                   string = "hello"}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseString.parsesQuotedLiterals"}]},
               TestCaseWithMetadata{
@@ -5587,12 +5294,10 @@ term allTests =
                             optional = given Term{
                                 literal = Literal{
                                   string = ""}}}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseString.parsesQuotedLiterals"}]}]},
           TestGroup{
             name = "noneOnUnquotedInput",
-            description = none,
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
@@ -5614,13 +5319,11 @@ term allTests =
                                   literal = Literal{
                                     string = "hello"}}}}),
                     expected = λ_. `term` Term{optional = none}}},
-                description = none,
                 tags = [],
                 provisions = [Name{"hydra.core.lib.literals.parseString.noneOnUnquotedInput"}]}]}],
         cases = []},
       TestGroup{
         name = "decodesStandardBase64",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -5645,7 +5348,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           binary = "aGVsbG8=":binary}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.base64ToBinary.decodesStandardBase64"}]},
           TestCaseWithMetadata{
@@ -5670,12 +5372,10 @@ term allTests =
                       Term{
                         literal = Literal{
                           binary = "":binary}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.base64ToBinary.decodesStandardBase64"}]}]},
       TestGroup{
         name = "encodesStandardBase64",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -5700,7 +5400,6 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = "aGVsbG8="}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.binaryToBase64.encodesStandardBase64"}]},
           TestCaseWithMetadata{
@@ -5725,12 +5424,10 @@ term allTests =
                       Term{
                         literal = Literal{
                           string = ""}}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.binaryToBase64.encodesStandardBase64"}]}]},
       TestGroup{
         name = "returnsUnsignedByteValues",
-        description = none,
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
@@ -5752,7 +5449,6 @@ term allTests =
                               literal = Literal{
                                 binary = "":binary}}}}),
                 expected = λ_. `term` Term{list = []}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.binaryToBytes.returnsUnsignedByteValues"}]},
           TestCaseWithMetadata{
@@ -5778,7 +5474,6 @@ term allTests =
                         list = [
                           Term{literal = Literal{integer = IntegerValue{int32 = 97:int32}}},
                           Term{literal = Literal{integer = IntegerValue{int32 = 98:int32}}}]}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.binaryToBytes.returnsUnsignedByteValues"}]},
           TestCaseWithMetadata{
@@ -5805,7 +5500,6 @@ term allTests =
                           Term{literal = Literal{integer = IntegerValue{int32 = 255:int32}}},
                           Term{literal = Literal{integer = IntegerValue{int32 = 0:int32}}},
                           Term{literal = Literal{integer = IntegerValue{int32 = 128:int32}}}]}}},
-            description = none,
             tags = [],
             provisions = [Name{"hydra.core.lib.literals.binaryToBytes.returnsUnsignedByteValues"}]}]}],
     cases = []}

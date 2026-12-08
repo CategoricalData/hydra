@@ -117,12 +117,10 @@ term dslModule = λcx, graph, mod. eithers.bind
                           ["DSL functions for ", ModuleName/ (Module/name mod)]),
                       comments = [],
                       seeAlso = [],
-                      lifecycle = none,
                       provisions = []},
                   dependencies = lists.map
                       (λns. ModuleDependency{
-                          module = ns,
-                          package = none})
+                          module = ns})
                       (lists.distinct
                         (lists.concat2
                           [
@@ -145,7 +143,6 @@ term dslModule = λcx, graph, mod. eithers.bind
                       (λb. Definition{
                           term = TermDefinition{
                             name = Binding/name b,
-                            metadata = none,
                             signature = optionals.map
                                 typeSchemeToTermSignature
                                 (Binding/typeScheme b),

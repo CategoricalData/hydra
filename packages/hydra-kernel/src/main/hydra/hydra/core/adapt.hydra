@@ -626,7 +626,6 @@ term dataGraphToDefinitions = λconstraints, doInfer, doExpand, doHoistCaseState
                   let toDef := λel. optionals.map
                         (λts. TermDefinition{
                             name = Binding/name el,
-                            metadata = none,
                             signature = given (typeSchemeToTermSignature ts),
                             body = Binding/term el})
                         (Binding/typeScheme el) in
@@ -876,7 +875,6 @@ term schemaGraphToDefinitions = λconstraints, graph, nameLists, cx.
         (λtmap1.
           let toDef := λpair. TypeDefinition{
                 name = first pair,
-                metadata = none,
                 body = TypeScheme{
                   variables = [],
                   body = second pair,

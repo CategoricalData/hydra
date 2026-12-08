@@ -14,19 +14,17 @@ import hydra.core.test.testTypes
 import hydra.core.testing
 
 ## Advanced type checking test cases
-term allTests = TestGroup{name = "Advanced", description = none, subgroups = [annotatedTermsTests], cases = []}
+term allTests = TestGroup{name = "Advanced", subgroups = [annotatedTermsTests], cases = []}
 
 term annotatedTermsTests =
   TestGroup{
     name = "Annotated terms",
-    description = none,
     subgroups = [topLevelAnnotationsTests, nestedAnnotationsTests, annotationsInComplexContextsTests],
     cases = []}
 
 term topLevelAnnotationsTests =
   TestGroup{
     name = "Top-level annotations",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -57,7 +55,6 @@ term topLevelAnnotationsTests =
                     literal = LiteralType{
                       integer = IntegerType{
                         `int32`}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -86,7 +83,6 @@ term topLevelAnnotationsTests =
                     list = Type{
                       literal = LiteralType{
                         `string`}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -118,7 +114,6 @@ term topLevelAnnotationsTests =
             expected = λ_. `type`
                   Type{
                     variable = testTypePersonName}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -138,7 +133,6 @@ term topLevelAnnotationsTests =
                         body = Term{
                           lambda = Lambda{
                             parameter = Name{"x"},
-                            domain = none,
                             body = Term{
                               variable = Name{"x"}}}},
                         annotation = Term{
@@ -156,14 +150,12 @@ term topLevelAnnotationsTests =
                             variable = Name{"t0"}},
                           codomain = Type{
                             variable = Name{"t0"}}}}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term nestedAnnotationsTests =
   TestGroup{
     name = "Nested annotations",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -201,7 +193,6 @@ term nestedAnnotationsTests =
                     literal = LiteralType{
                       integer = IntegerType{
                         `int32`}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -236,7 +227,6 @@ term nestedAnnotationsTests =
                       second = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -258,7 +248,6 @@ term nestedAnnotationsTests =
                             body = Term{
                               lambda = Lambda{
                                 parameter = Name{"x"},
-                                domain = none,
                                 body = Term{
                                   variable = Name{"x"}}}},
                             annotation = Term{
@@ -282,14 +271,12 @@ term nestedAnnotationsTests =
                     literal = LiteralType{
                       integer = IntegerType{
                         `int32`}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
 
 term annotationsInComplexContextsTests =
   TestGroup{
     name = "Annotations in complex contexts",
-    description = none,
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
@@ -315,15 +302,13 @@ term annotationsInComplexContextsTests =
                                   literal = Literal{
                                     integer = IntegerValue{
                                       int32 = 5:int32}}},
-                                annotation = Term{map = mapKeys (λn. Term{variable = n}) map{}}}},
-                            typeScheme = none},
+                                annotation = Term{map = mapKeys (λn. Term{variable = n}) map{}}}}},
                           Binding{
                             name = Name{"y"},
                             term = Term{
                               annotated = AnnotatedTerm{
                                 body = Term{literal = Literal{string = "world"}},
-                                annotation = Term{map = mapKeys (λn. Term{variable = n}) map{}}}},
-                            typeScheme = none}],
+                                annotation = Term{map = mapKeys (λn. Term{variable = n}) map{}}}}}],
                         body = Term{
                           annotated = AnnotatedTerm{
                             body = Term{
@@ -343,7 +328,6 @@ term annotationsInComplexContextsTests =
                       second = Type{
                         literal = LiteralType{
                           `string`}}}}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -386,7 +370,6 @@ term annotationsInComplexContextsTests =
             expected = λ_. `type`
                   Type{
                     variable = testTypePersonName}}},
-        description = none,
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -409,8 +392,7 @@ term annotationsInComplexContextsTests =
                             term = Term{
                               annotated = AnnotatedTerm{
                                 body = Term{variable = Name{"hydra.core.lib.math.add"}},
-                                annotation = Term{map = mapKeys (λn. Term{variable = n}) map{}}}},
-                            typeScheme = none}],
+                                annotation = Term{map = mapKeys (λn. Term{variable = n}) map{}}}}}],
                         body = Term{
                           application = Application{
                             function = Term{
@@ -444,6 +426,5 @@ term annotationsInComplexContextsTests =
                     literal = LiteralType{
                       integer = IntegerType{
                         `int32`}}}}},
-        description = none,
         tags = [],
         provisions = []}]}
