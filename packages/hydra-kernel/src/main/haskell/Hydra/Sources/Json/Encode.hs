@@ -105,6 +105,7 @@ module_ = Module {
       toDefinition encodeFloat,
       toDefinition encodeInteger,
       toDefinition encodeLiteral,
+      toDefinition recordFieldsMismatch,
       toDefinition requiresJsonStringSentinel,
       toDefinition toJson,
       toDefinition toJsonUntyped]
@@ -229,7 +230,7 @@ compileEncoder = define "compileEncoder" $
             var "fieldNode" @@ ("run" ~> "f" ~>
               "fname" <~ (Core.unName $ Core.fieldName $ var "f") $
               match _Term (Strip.deannotateTerm @@ (Core.fieldTerm $ var "f"))
-                (Just $ left $ string "expected maybe term for optional field") [
+                (Just $ left $ Strings.concat (list [string "expected maybe term for optional field ", Core.unName $ Core.fieldTypeName $ var "ft"])) [
                 _Term_optional>>: "opt" ~> optCases (var "opt")
                   (right nothing)
                   ("v" ~> Eithers.map ("ev" ~> just $ pair (var "fname") (var "ev"))
@@ -242,10 +243,12 @@ compileEncoder = define "compileEncoder" $
       var "node" @@ ("run" ~> "term" ~> "strippedTerm" ~>
         match _Term (var "strippedTerm")
           (Just $ left $ string "expected record term") [
-          _Term_record>>: "r" ~> Eithers.map ("ps" ~> Json.valueObject $ Optionals.givens $ var "ps")
-            (Eithers.mapList
-              ("ef" ~> Coders.coderEncode (Pairs.first $ var "ef") @@ pair (var "run") (Pairs.second $ var "ef"))
-              (Lists.zip (var "encoders") (Core.recordFields $ var "r")))]),
+          _Term_record>>: "r" ~> Optionals.match (recordFieldsMismatch @@ var "rt" @@ var "r")
+            (Eithers.map ("ps" ~> Json.valueObject $ Optionals.givens $ var "ps")
+              (Eithers.mapList
+                ("ef" ~> Coders.coderEncode (Pairs.first $ var "ef") @@ pair (var "run") (Pairs.second $ var "ef"))
+                (Lists.zip (var "encoders") (Core.recordFields $ var "r"))))
+            ("err" ~> left (var "err"))]),
 
     -- Variants are tabulated by name once; reversed so that the first of any duplicate names
     -- wins, as with toJson's linear search.
@@ -406,6 +409,28 @@ encodeLiteral = define "encodeLiteral" $
 -- to keep those IEEE values round-trippable through JSON.
 -- | Check whether a float's string form is an IEEE value that the JSON number grammar or
 -- Scientific-backed decoding cannot round-trip: NaN, Infinity, -Infinity, or -0.0.
+-- | Name the fields a record term is missing, or has that its record type lacks, or nothing if
+-- there are none (#877). Field encoders pair fields with field types by position, so a record term
+-- with a missing or extra field would otherwise fail on the wrong field, or not at all.
+recordFieldsMismatch :: TypedTermDefinition ([FieldType] -> Record -> Maybe String)
+recordFieldsMismatch = define "recordFieldsMismatch" $
+  doc "Name the fields a record term is missing or has in excess of its type, or nothing if there are none (#877)" $
+  "fts" ~> "r" ~>
+  "typeNames" <~ Lists.map ("ft" ~> Core.fieldTypeName $ var "ft") (var "fts") $
+  "termNames" <~ Lists.map ("f" ~> Core.fieldName $ var "f") (Core.recordFields $ var "r") $
+  "showNames" <~ ("ns" ~> Strings.join (string ", ") (Lists.map ("n" ~> Core.unName $ var "n") (var "ns"))) $
+  "missing" <~ Lists.filter ("n" ~> Logic.not (Sets.member (var "n") (Sets.fromList $ var "termNames"))) (var "typeNames") $
+  "extra" <~ Lists.filter ("n" ~> Logic.not (Sets.member (var "n") (Sets.fromList $ var "typeNames"))) (var "termNames") $
+  Logic.ifElse (Logic.and (Lists.isEmpty $ var "missing") (Lists.isEmpty $ var "extra"))
+    nothing
+    (just $ Strings.concat (list [
+      string "record term of type ", Core.unName (Core.recordTypeName $ var "r"),
+      string " does not match its type's fields",
+      Logic.ifElse (Lists.isEmpty $ var "missing") (string "")
+        (Strings.concat (list [string "; missing: ", var "showNames" @@ var "missing"])),
+      Logic.ifElse (Lists.isEmpty $ var "extra") (string "")
+        (Strings.concat (list [string "; unexpected: ", var "showNames" @@ var "extra"]))]))
+
 requiresJsonStringSentinel :: TypedTermDefinition (String -> Bool)
 requiresJsonStringSentinel = define "requiresJsonStringSentinel" $
   doc "True for IEEE sentinel strings that JSON must escape as a string to preserve." $
@@ -542,7 +567,7 @@ toJson = define "toJson" $
             Logic.ifElse (var "isSimpleMaybe" @@ var "ftype")
               -- Simple Maybe field: omit Nothing, encode Just as plain value
               (match _Term (Strip.deannotateTerm @@ var "fterm")
-                (Just $ left $ string "expected maybe term for optional field") [
+                (Just $ left $ Strings.concat (list [string "expected maybe term for optional field ", Core.unName $ Core.fieldTypeName $ var "ft"])) [
                 _Term_optional>>: "opt" ~> optCases (var "opt")
                   (right nothing)  -- Nothing -> omit field (signal with Nothing)
                   ("v" ~>
@@ -560,9 +585,11 @@ toJson = define "toJson" $
             ("ftf" ~> var "encodeFieldWithType" @@ (Pairs.first $ var "ftf") @@ (Pairs.second $ var "ftf"))
             (Lists.zip (var "fieldTypes") (var "fields"))) $
           -- Filter out Nothing entries (omitted optional fields) and build object
-          Eithers.map ("pairs" ~>
-            Json.valueObject $ Optionals.givens $ var "pairs")
-            (var "encodedPairs")],
+          Optionals.match (recordFieldsMismatch @@ var "fieldTypes" @@ var "r")
+            (Eithers.map ("pairs" ~>
+              Json.valueObject $ Optionals.givens $ var "pairs")
+              (var "encodedPairs"))
+            ("err" ~> left (var "err"))],
 
     -- Unions (single-key object)
     _Type_union>>: "rt" ~>
