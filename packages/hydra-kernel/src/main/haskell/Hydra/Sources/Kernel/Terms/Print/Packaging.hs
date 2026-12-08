@@ -59,7 +59,9 @@ import qualified Hydra.Sources.Kernel.Terms.Parse.Packaging as ParsePackaging
 import qualified Hydra.Sources.Kernel.Terms.Print.Core as PrintCore
 import qualified Hydra.Sources.Kernel.Terms.Names as Names
 import qualified Hydra.Sources.Kernel.Terms.Positions as Positions
+import qualified Hydra.Sources.Kernel.Terms.Rewriting as Rewriting
 import qualified Hydra.Sources.Kernel.Terms.Serialization as Serialization
+import qualified Hydra.Sources.Kernel.Terms.Strip as Strip
 
 
 -- NOTE: this module is a work-in-progress skeleton for #710. All syntax-design questions were
@@ -79,7 +81,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = Bootstrap.unqualifiedDep <$> ([Analysis.ns, ParsePackaging.ns, Positions.ns, PrintCore.ns, Names.ns, Serialization.ns] L.++ kernelTypesModuleNames),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> ([Analysis.ns, ParsePackaging.ns, Positions.ns, PrintCore.ns, Names.ns, Rewriting.ns, Serialization.ns, Strip.ns] L.++ kernelTypesModuleNames),
             moduleMetadata = Bootstrap.descriptionMetadata (Just "String representations of hydra.core.packaging types")}
   where
    definitions = [
@@ -94,7 +96,10 @@ module_ = Module {
      toDefinition moduleAliasesWith,
      toDefinition module',
      toDefinition moduleDefinitionWith,
+     toDefinition moduleDefinitionWithTypes,
      toDefinition moduleNameString,
+     toDefinition omitNoneFieldsInDefinition,
+     toDefinition omitNoneFieldsInTerm,
      toDefinition primitiveDefinitionDoc,
      toDefinition primitiveSignatureDocLines,
      toDefinition reformatModule,
@@ -104,6 +109,26 @@ module_ = Module {
 
 define :: String -> TypedTerm a -> TypedTermDefinition a
 define = definitionInModule module_
+-- | Print a module as a string, given the declared-name universe and a type env (every type
+-- definition across the universe), leaving out record fields whose value is 'none' wherever the
+-- record type is known (#877), as the JSON format does. 'moduleDefinitionWith' is the full form,
+-- which prints every field. The parse-side counterpart is 'Parse.Packaging.parseModuleWithTypes',
+-- which fills those fields back in, so the compact form round-trips.
+moduleDefinitionWithTypes :: TypedTermDefinition (M.Map ModuleName (S.Set Name) -> M.Map Name Type -> Module -> String)
+moduleDefinitionWithTypes = define "moduleDefinitionWithTypes" $
+  doc "Print a module as a string, leaving out none-valued fields of known record types (#877)" $
+  "universe" ~> "typeEnv" ~> "mod" ~>
+  "ownTypes" <~ Maps.fromList (Optionals.givens (Lists.map
+    ("def" ~> match _Definition (var "def") (Just nothing) [
+      _Definition_type>>: "td" ~> just (pair
+        (Packaging.typeDefinitionName $ var "td")
+        (Core.typeSchemeBody $ Packaging.typeDefinitionBody $ var "td"))])
+    (Packaging.moduleDefinitions $ var "mod"))) $
+  "env" <~ Maps.union (var "ownTypes" :: TypedTerm (M.Map Name Type)) (var "typeEnv" :: TypedTerm (M.Map Name Type)) $
+  moduleDefinitionWith @@ var "universe" @@ (Packaging.module_
+    (Packaging.moduleName $ var "mod") (Packaging.moduleMetadata $ var "mod") (Packaging.moduleDependencies $ var "mod")
+    (Lists.map (omitNoneFieldsInDefinition @@ var "env") (Packaging.moduleDefinitions $ var "mod")))
+
 
 -- | Show a module name as a dotted string, e.g. "hydra.example.geometry".
 moduleNameString :: TypedTermDefinition (ModuleName -> String)
@@ -649,6 +674,58 @@ termDefinition = define "termDefinition" $
     (var "declStr")
     ("d" ~> Strings.concat $ list [Strings.join (string "\n") (docCommentLinesOf @@ var "d"), string "\n", var "declStr"]) $
   withDescribedDefinitionDoc @@ var "mdesc" @@ (Packaging.termDefinitionMetadata $ var "td") @@ var "declStr"
+
+-- | Leave out none-valued fields in a definition's term-bearing bodies, per the type env (#877).
+omitNoneFieldsInDefinition :: TypedTermDefinition (M.Map Name Type -> Definition -> Definition)
+omitNoneFieldsInDefinition = define "omitNoneFieldsInDefinition" $
+  doc "Leave out none-valued fields of known record types in a definition's term bodies (#877)" $
+  "env" ~> "def" ~>
+  "omit" <~ (omitNoneFieldsInTerm @@ (var "env" :: TypedTerm (M.Map Name Type))) $
+  match _Definition (var "def") Nothing [
+    _Definition_type>>: constant $ var "def",
+    _Definition_term>>: "td" ~> Packaging.definitionTerm (Packaging.termDefinition
+      (Packaging.termDefinitionName $ var "td") (Packaging.termDefinitionMetadata $ var "td")
+      (Packaging.termDefinitionSignature $ var "td")
+      (var "omit" @@ (Packaging.termDefinitionBody $ var "td"))),
+    _Definition_primitive>>: "pd" ~> Packaging.definitionPrimitive (Packaging.primitiveDefinition
+      (Packaging.primitiveDefinitionName $ var "pd") (Packaging.primitiveDefinitionMetadata $ var "pd")
+      (Packaging.primitiveDefinitionSignature $ var "pd")
+      (Packaging.primitiveDefinitionIsPure $ var "pd") (Packaging.primitiveDefinitionIsTotal $ var "pd")
+      (Optionals.map (var "omit") (Packaging.primitiveDefinitionDefaultImplementation $ var "pd")))]
+
+-- | Leave out a record term's fields whose value is a bare 'none', per the type env (#877). A field
+-- is left out only if the record's type is a record type in the env and the field's type is
+-- 'optional<T>' for a T that is not itself optional (as in the JSON format). A 'none' carrying an
+-- annotation is kept, as are empty lists, sets and maps.
+omitNoneFieldsInTerm :: TypedTermDefinition (M.Map Name Type -> Term -> Term)
+omitNoneFieldsInTerm = define "omitNoneFieldsInTerm" $
+  doc "Leave out a record term's none-valued simple optional fields, per the type env (#877)" $
+  "env" ~> "t0" ~>
+  "isSimpleOptional" <~ ("typ" ~> match _Type (Strip.deannotateType @@ var "typ") (Just false) [
+    _Type_optional>>: "inner" ~> match _Type (Strip.deannotateType @@ var "inner") (Just true) [
+      _Type_optional>>: constant false]]) $
+  "isBareNone" <~ ("t" ~> match _Term (var "t") (Just false) [
+    _Term_optional>>: "m" ~> Optionals.isNone (var "m")]) $
+  "rewrite" <~ ("recurse" ~> "term" ~>
+    match _Term (var "term")
+      (Just $ var "recurse" @@ var "term") [
+      _Term_record>>: "r" ~>
+        "tname" <~ Core.recordTypeName (var "r") $
+        Optionals.match (Maps.lookup (var "tname") (var "env" :: TypedTerm (M.Map Name Type)))
+          (var "recurse" @@ var "term")
+          ("ty" ~> match _Type (Strip.deannotateType @@ (Strip.deannotateTypeParameters @@ var "ty"))
+            (Just $ var "recurse" @@ var "term") [
+            _Type_record>>: "fts" ~>
+              "omittable" <~ Sets.fromList (Lists.map ("ft" ~> Core.fieldTypeName $ var "ft")
+                (Lists.filter ("ft" ~> var "isSimpleOptional" @@ (Core.fieldTypeType $ var "ft")) (var "fts"))) $
+              "kept" <~ Lists.filter
+                ("f" ~> Logic.not (Logic.and
+                  (Sets.member (Core.fieldName $ var "f") (var "omittable" :: TypedTerm (S.Set Name)))
+                  (var "isBareNone" @@ (Core.fieldTerm $ var "f"))))
+                (Core.recordFields $ var "r") $
+              var "recurse" @@ (Core.termRecord (Core.record (var "tname") (var "kept")))])]) $
+  Rewriting.rewriteTerm @@ var "rewrite" @@ var "t0"
+
 
 -- | Show a primitive definition: '[impure] [partial] primitive name : <typeScheme> [= <term>]',
 -- with its doc-comment block (if any) prepended. isPure/isTotal surface as prefix keywords

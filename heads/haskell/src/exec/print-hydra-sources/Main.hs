@@ -16,6 +16,7 @@
 -- Usage (run under bin/with-stack-slot.sh or via the bin/print-hydra-sources.sh wrapper):
 --   stack exec print-hydra-sources                      -- every kernel module declared textually sourced
 --   stack exec print-hydra-sources -- <ns1> <ns2> ...    -- only the named modules (must be in the textual-sources scope)
+--   stack exec print-hydra-sources -- --full-fields ...  -- print every record field, including none-valued ones (#877)
 -- Exits non-zero if any selected module fails to round-trip.
 module Main where
 
@@ -30,7 +31,7 @@ import Hydra.Sources.Ext (
   hydraBuildModules, hydraExtPackageModules)
 import qualified Hydra.Sources.Demos.GenPG.Transform as GenPGTransform
 import qualified Hydra.Sources.Test.All as TestAll
-import Hydra.TextualSources (TextualSources(..), readTextualSources, readTextualExcludes, unionTypeNamesOf, universeNamesOf)
+import Hydra.TextualSources (TextualSources(..), readTextualSources, readTextualExcludes, universeNamesOf)
 import qualified Hydra.Core.Codegen as CodeGeneration
 import qualified Hydra.Core.Print.Packaging as PrintPackaging
 import qualified Hydra.Core.Parse.Packaging as ParsePackaging
@@ -121,30 +122,37 @@ existingFileHasComments path = do
 -- existing file on disk (if any) carries no '#' comment that this plain DSL-print would silently
 -- drop -- see 'existingFileHasComments'. A file with real comments is left untouched and
 -- reported; re-printing it requires 'reformatModule' (not yet wired into any CLI tool here),
--- never this one.
-printModule :: M.Map ModuleName (S.Set Name) -> S.Set Name -> FilePath -> Module -> IO Bool
-printModule universe unionNames outPath m = do
+-- never this one. By default the module is printed compactly, leaving out none-valued fields of
+-- known record types (#877); with 'fullFields', every field is printed. Either way, the parsed-back
+-- module must reprint to the same text, and must also print in full form to the same text as the
+-- original (so the parser filled back exactly the fields the compact form left out).
+printModule :: Bool -> M.Map ModuleName (S.Set Name) -> M.Map Name Type -> FilePath -> Module -> IO Bool
+printModule fullFields universe typeEnv outPath m = do
   hasComments <- existingFileHasComments outPath
   if hasComments
     then do
       flushPut $ "  ✗ " ++ unModuleName (moduleName m) ++ " (existing file has '#' comments; refusing to overwrite via plain print -- use reformatModule, #842)"
       return False
     else do
-      let printed = PrintPackaging.moduleDefinitionWith universe m
-      case ParsePackaging.parseModuleWith universe unionNames printed of
+      let printWith = if fullFields
+            then PrintPackaging.moduleDefinitionWith universe
+            else PrintPackaging.moduleDefinitionWithTypes universe typeEnv
+          printed = printWith m
+      case ParsePackaging.parseModuleWithTypes universe typeEnv printed of
         Left err -> do
           flushPut $ "  ✗ " ++ unModuleName (moduleName m) ++ " (parse-back failed: " ++ take 300 err ++ ")"
           return False
         Right parsed ->
-          let reprinted = PrintPackaging.moduleDefinitionWith universe parsed
-          in if printed == reprinted
+          let reprinted = printWith parsed
+              fullMatches = PrintPackaging.moduleDefinitionWith universe parsed == PrintPackaging.moduleDefinitionWith universe m
+          in if printed == reprinted && fullMatches
             then do
               createDirectoryIfMissing True (takeDirectory outPath)
               writeFile outPath printed
               flushPut $ "  ✓ " ++ unModuleName (moduleName m) ++ " -> " ++ outPath
               return True
             else do
-              flushPut $ "  ✗ " ++ unModuleName (moduleName m) ++ " (round-trip mismatch, NOT written)"
+              flushPut $ "  ✗ " ++ unModuleName (moduleName m) ++ " (round-trip mismatch" ++ (if fullMatches then "" else ", optional fields not restored") ++ ", NOT written)"
               let diffs = [(i, a, b) | (i, (a, b)) <- zip [0 :: Int ..] (zip printed reprinted), a /= b]
               case diffs of
                 ((i, a, b):_) -> flushPut $ "    first differing char at offset " ++ show i ++ ": " ++ show a ++ " vs " ++ show b
@@ -154,8 +162,10 @@ printModule universe unionNames outPath m = do
 main :: IO ()
 main = do
   hSetEncoding stdout utf8
-  args <- getArgs
-  let packagesRoot = "../../packages"
+  allArgs <- getArgs
+  let fullFields = "--full-fields" `elem` allArgs
+      args = filter (/= "--full-fields") allArgs
+      packagesRoot = "../../packages"
       wanted = fmap ModuleName args
   rootOk <- doesDirectoryExist packagesRoot
   unless rootOk $ flushPut ("packages root not found: " ++ packagesRoot) >> exitFailure
@@ -163,7 +173,7 @@ main = do
   let allMods = dedupByName (kernelModules ++ fullDslUniverse)
       inUniverse = M.fromList [(moduleName m, m) | m <- allMods]
       universe = universeNamesOf allMods
-      unionNames = unionTypeNamesOf allMods
+      typeEnv = ParsePackaging.typeEnvOf allMods
   flushPut $ "=== print-hydra-sources: " ++ show (M.size inUniverse) ++ "-module universe ==="
   -- (package dir, [(module name, output path)]) per package that declares any textual sources.
   perPackage <- forM pkgs $ \pkg -> do
@@ -178,7 +188,7 @@ main = do
   flushPut $ show (length targets) ++ " module(s) selected for printing."
   requestedButMissing <- return [ns | ns <- wanted, not (any (\(_, n, _, _) -> n == ns) targets)]
   mapM_ (\ns -> flushPut $ "  ✗ requested module not in textual-sources scope: " ++ unModuleName ns) requestedButMissing
-  results <- forM targets $ \(_, _, path, m) -> printModule universe unionNames path m
+  results <- forM targets $ \(_, _, path, m) -> printModule fullFields universe typeEnv path m
   let failures = length (filter not results)
   if failures == 0 && null requestedButMissing
     then flushPut "=== SUCCESS ===" >> exitSuccess

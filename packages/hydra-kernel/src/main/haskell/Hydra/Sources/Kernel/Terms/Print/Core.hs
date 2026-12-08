@@ -117,6 +117,7 @@ module_ = Module {
      toDefinition literalType,
      toDefinition (map_ :: TypedTermDefinition ((Int -> String) -> (v -> String) -> M.Map Int v -> String)),
      toDefinition mapTermExpr,
+     toDefinition omitNoneFieldsWhenSchemaFree,
      toDefinition optional_,
      toDefinition pair_,
      toDefinition peelCommentForExpr,
@@ -131,6 +132,7 @@ module_ = Module {
      toDefinition printNameAliased,
      toDefinition printStringLit,
      toDefinition projection,
+     toDefinition recordFieldsToPrint,
      toDefinition (set_ :: TypedTermDefinition ((Int -> String) -> S.Set Int -> String)),
      toDefinition signatureAnnotations,
      toDefinition sugarField,
@@ -1343,6 +1345,15 @@ mapTermExpr = define "mapTermExpr" $
       @@ (Serialization.curlyBracesList @@ nothing @@ Serialization.halfBlockStyle @@ var "entryExprs") $
     Logic.ifElse (var "headed") (Serialization.prefix @@ string "map" @@ var "braces") (var "braces"))
 
+-- | Whether schema-free term printing ('term', 'termAliased') leaves out record fields whose value
+-- is a bare 'none' (#877). Off: without the record type, the parser cannot fill such a field back
+-- in. Module printing with a type env ('Print.Packaging.moduleDefinitionWithTypes') leaves out
+-- 'none' fields of known record types regardless of this switch.
+omitNoneFieldsWhenSchemaFree :: TypedTermDefinition Bool
+omitNoneFieldsWhenSchemaFree = define "omitNoneFieldsWhenSchemaFree" $
+  doc "Whether schema-free term printing leaves out record fields whose value is a bare none (#877)" $
+  false
+
 optional_ :: TypedTermDefinition ((a -> String) -> Maybe a -> String)
 optional_ = define "optional" $
   doc "Print an optional value using a given function to print the element" $
@@ -1394,6 +1405,19 @@ projection = define "projection" $
     (Core.unName $ Core.projectionFieldName $ var "proj")    -- #857 R1: a field name is never escaped
     (printNameAliased @@ var "aliases" @@ (Core.projectionFieldName $ var "proj")) $
   eliminationPath @@ var "tname" @@ just (pair (var "fname") (var "bareField"))
+
+-- | The fields of a record term to print: all of them, or, if 'omitNoneFieldsWhenSchemaFree' is
+-- on, those whose value is not a bare 'none' (#877).
+recordFieldsToPrint :: TypedTermDefinition ([Field] -> [Field])
+recordFieldsToPrint = define "recordFieldsToPrint" $
+  doc "The fields of a record term to print, leaving out bare none fields if omitNoneFieldsWhenSchemaFree is on (#877)" $
+  "flds" ~> Logic.ifElse (asTerm omitNoneFieldsWhenSchemaFree)
+    (Lists.filter
+      ("f" ~> match _Term (Core.fieldTerm $ var "f") (Just true) [
+        _Term_optional>>: "m" ~> Optionals.isGiven (var "m")])
+      (var "flds"))
+    (var "flds")
+
 
 set_ :: forall a. Ord a => TypedTermDefinition ((a -> String) -> S.Set a -> String)
 set_ = define "set" $
@@ -1590,7 +1614,7 @@ termExprAtPrecBudget = define "termExprAtPrecBudget" $
       -- injection by the packaging pass -- but a genuine record is never over a union, so it
       -- round-trips as a record).
       "tname" <~ printNameAliased @@ var "aliases" @@ (Core.recordTypeName $ var "rec") $
-      "flds" <~ Core.recordFields (var "rec") $
+      "flds" <~ recordFieldsToPrint @@ Core.recordFields (var "rec") $
       Serialization.ifx @@ (Ast.op
         (Serialization.sym @@ string "")
         (Ast.padding Ast.wsNone Ast.wsNone)

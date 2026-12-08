@@ -23,7 +23,7 @@ import Hydra.Sources.Ext (
   hydraBuildModules, hydraExtPackageModules, allEncodingModules)
 import qualified Hydra.Sources.Demos.GenPG.Transform as GenPGTransform
 import qualified Hydra.Sources.Test.All as TestAll
-import Hydra.TextualSources (unionTypeNamesOf, universeNamesOf)
+import Hydra.TextualSources (universeNamesOf)
 import qualified Hydra.Core.Codegen as CodeGeneration
 import qualified Hydra.Core.Parse.Packaging as ParsePackaging
 import qualified Hydra.Core.Variables as Variables
@@ -95,7 +95,7 @@ main = do
       graph = modulesToGraph allMods allMods
       schemaMap = buildSchemaMap graph
       universe = universeNamesOf allMods
-      unionNames = unionTypeNamesOf allMods
+      typeEnv = ParsePackaging.typeEnvOf allMods
   -- Step 1: parse every .hydra file (per-module failures are reported, not fatal yet).
   parsed <- forM allMods $ \dsl -> do
     let ns = moduleName dsl
@@ -104,7 +104,7 @@ main = do
       Nothing -> return (ns, Nothing)
       Just fp -> do
         src <- readFile fp
-        return (ns, Just (fp, ParsePackaging.parseModuleWith universe unionNames src))
+        return (ns, Just (fp, ParsePackaging.parseModuleWithTypes universe typeEnv src))
   -- A .hydra file that fails to parse must be reported, not skipped.
   let parseErrors = [(ns, fp, err) | (ns, Just (fp, Left err)) <- parsed]
   mapM_ (\(ns, fp, err) -> flushPut $ "  ✗ " ++ unModuleName ns ++ " (parse error in " ++ fp ++ ")\n    " ++ take 600 err) parseErrors
