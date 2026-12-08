@@ -4937,9 +4937,10 @@ def _encode_union_elimination_inline():
 
 def _encode_union_field():
     body = lambdas(
-        ["cx", "env", "unionName", "fieldType"],
+        ["cx", "env", "unionName", "variantsExpr", "fieldType"],
         let_chain(
             [
+                ("variantsGroup", list_([_kref.utils_assignment_statement(_py_name("__variants__"), var("variantsExpr"))])),
                 ("fname", Core.field_type_name(var("fieldType"))),
                 ("ftype", Core.field_type_type(var("fieldType"))),
             ],
@@ -4991,6 +4992,7 @@ def _encode_union_field():
                                     var("isUnit"),
                                     _kref.utils_indented_block(var("fcomment"), list_(
                                             [
+                                                var("variantsGroup"),
                                                 _kref.utils_unit_variant_methods(var("varName"))
                                             ]
                                         )),
@@ -4998,10 +5000,11 @@ def _encode_union_field():
                                         var("isDecimal"),
                                         _kref.utils_indented_block(var("fcomment"), list_(
                                                 [
+                                                    var("variantsGroup"),
                                                     _kref.utils_decimal_variant_methods
                                                 ]
                                             )),
-                                        _kref.utils_indented_block(var("fcomment"), list_([])),
+                                        _kref.utils_indented_block(var("fcomment"), list_([var("variantsGroup")])),
                                     ),
                                 ),
                             ),
@@ -5596,10 +5599,28 @@ def _encode_union_type():
                 "constStmts",
                 _local("encodeNameConstants")(var("env"), var("name"), var("rowType")),
             ),
+            (
+                "variantsExpr",
+                _kref.utils_py_atom_to_py_expression(PySyn.atom_tuple(
+                        getattr(PySyn, "tuple")(
+                            Lists.map(
+                                lam(
+                                    "ft",
+                                    _kref.utils_py_expression_to_py_star_named_expression(
+                                        _kref.utils_double_quoted_string(
+                                            PySyn.un_name(_local("deconflictVariantName")(false(), var("env"), var("name"), Core.field_type_name(var("ft")), _env("graph", "env")))
+                                        )
+                                    ),
+                                ),
+                                var("rowType"),
+                            )
+                        )
+                    )),
+            ),
         ],
         Eithers.bind(
             Eithers.map_list(
-                _local("encodeUnionField")(var("cx"), var("env"), var("name")),
+                _local("encodeUnionField")(var("cx"), var("env"), var("name"), var("variantsExpr")),
                 var("rowType"),
             ),
             lam(

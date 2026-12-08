@@ -19,39 +19,6 @@ from decimal import Decimal
 from functools import cmp_to_key
 from typing import Any
 
-# Declared-variant order for each coder-generated union family, mirroring the
-# DSL declaration order (packages/hydra-kernel/.../Sources/Kernel/Types/Core.hs)
-# and the ordinal Java/Scala derive natively. Keyed by class name (not the
-# class object) to avoid importing hydra.core.model at module load time.
-_VARIANT_ORDER: dict[str, tuple[str, ...]] = {
-    "Term": (
-        "TermAnnotated", "TermApplication", "TermCases", "TermEither", "TermInject",
-        "TermLambda", "TermLet", "TermList", "TermLiteral", "TermMap", "TermOptional",
-        "TermPair", "TermProject", "TermRecord", "TermSet", "TermTypeApplication",
-        "TermTypeLambda", "TermUnit", "TermUnwrap", "TermVariable", "TermWrap"),
-    "Literal": (
-        "LiteralBinary", "LiteralBoolean", "LiteralDecimal", "LiteralFloat",
-        "LiteralInteger", "LiteralString"),
-    "Type": (
-        "TypeAnnotated", "TypeApplication", "TypeEffect", "TypeEither", "TypeForall",
-        "TypeFunction", "TypeList", "TypeLiteral", "TypeMap", "TypeOptional", "TypePair",
-        "TypeRecord", "TypeSet", "TypeUnion", "TypeUnit", "TypeVariable", "TypeVoid",
-        "TypeWrap"),
-    "LiteralType": (
-        "LiteralTypeBinary", "LiteralTypeBoolean", "LiteralTypeDecimal",
-        "LiteralTypeFloat", "LiteralTypeInteger", "LiteralTypeString"),
-    "IntegerValue": (
-        "IntegerValueBigint", "IntegerValueInt8", "IntegerValueInt16", "IntegerValueInt32",
-        "IntegerValueInt64", "IntegerValueUint8", "IntegerValueUint16",
-        "IntegerValueUint32", "IntegerValueUint64"),
-    "FloatValue": ("FloatValueFloat32", "FloatValueFloat64"),
-}
-# variant class name -> (family name, ordinal), built once from the table above.
-_VARIANT_FAMILY_AND_ORDINAL: dict[str, tuple[str, int]] = {
-    variant: (family, i)
-    for family, variants in _VARIANT_ORDER.items()
-    for i, variant in enumerate(variants)
-}
 
 
 class OrderedTerm:
@@ -100,16 +67,15 @@ def compare(x: Any, y: Any) -> int:
         sx, sy = -x.as_tuple().exponent, -y.as_tuple().exponent
         return -1 if sx < sy else (1 if sx > sy else 0)
 
-    # Coder-generated union variants: declared-variant order, then payload.
-    fx = _VARIANT_FAMILY_AND_ORDINAL.get(tx.__name__)
-    fy = _VARIANT_FAMILY_AND_ORDINAL.get(ty.__name__)
-    if fx is not None and fy is not None and fx[0] == fy[0]:
-        ox, oy = fx[1], fy[1]
+    # Coder-generated union variants: declared-variant order, then payload. The Python coder emits the
+    # union's variant class names, in declaration order, as ``__variants__`` on every variant class.
+    vx = getattr(tx, "__variants__", None)
+    vy = getattr(ty, "__variants__", None)
+    if vx is not None and vx == vy:
+        ox, oy = vx.index(tx.__name__), vx.index(ty.__name__)
         if ox != oy:
             return -1 if ox < oy else 1
-        xv = getattr(x, "value", None)
-        yv = getattr(y, "value", None)
-        return compare(xv, yv)
+        return compare(getattr(x, "value", None), getattr(y, "value", None))
 
     # Enum members (e.g. IntegerType, FloatType): declaration order.
     if isinstance(x, enum.Enum) and isinstance(y, enum.Enum) and tx is ty:
